@@ -2,7 +2,9 @@
 
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using System.Drawing;
 
 namespace AQUA_CORE.Controllers.TaxCatalog
 {
@@ -46,39 +48,50 @@ namespace AQUA_CORE.Controllers.TaxCatalog
 
         // GET: TaxRegimeController/Create
         public ActionResult Create()
-        {
-            return View();
+        {           
+
+            var viewModelUsuario = new CRegimenfiscal(); // Crea una instancia del modelo de vista
+            return View(viewModelUsuario); // Pasa el modelo de vista a la vista
+          
         }
 
         // POST: TaxRegimeController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
+        public ActionResult Create(CRegimenfiscal regime)
         {
             try
             {
-                return RedirectToAction(nameof(Index));
+               
+                _context.CRegimenfiscals.Add(regime);
+                _context.SaveChanges();
+
+                return RedirectToAction("Index");
             }
             catch
             {
-                return View();
+                return View(regime);
             }
         }
 
         // GET: TaxRegimeController/Edit/5
         public ActionResult Edit(int id)
         {
-            return View();
+            var viewModel = _context.CRegimenfiscals.Find(id); // Crea una instancia del modelo de vista
+            return View(viewModel);
         }
 
         // POST: TaxRegimeController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
+        public ActionResult Edit(int id, CRegimenfiscal regime)
         {
             try
             {
-                return RedirectToAction(nameof(Index));
+                _context.Update(regime);
+                _context.SaveChanges();
+
+                return RedirectToAction("Details" , new {id=regime.IdregimenFiscal});
             }
             catch
             {
@@ -89,7 +102,18 @@ namespace AQUA_CORE.Controllers.TaxCatalog
         // GET: TaxRegimeController/Delete/5
         public ActionResult Delete(int id)
         {
-            return View();
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var product = _context.CRegimenfiscals.FirstOrDefault(p => p.IdregimenFiscal == id);
+            if (product == null)
+            {
+                return NotFound();
+            }
+
+            return View(product);
         }
 
         // POST: TaxRegimeController/Delete/5
@@ -99,6 +123,14 @@ namespace AQUA_CORE.Controllers.TaxCatalog
         {
             try
             {
+                var product = _context.CRegimenfiscals.Find(id);
+                if (product == null)
+                {
+                    return NotFound();
+                }
+
+                _context.CRegimenfiscals.Remove(product);
+                _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }
             catch
