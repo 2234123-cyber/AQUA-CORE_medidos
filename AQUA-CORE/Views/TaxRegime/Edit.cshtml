@@ -1,0 +1,50 @@
+﻿@model AQUA_CORE.Models.CRegimenfiscal
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>CRegimenfiscal</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+           
+                <label asp-for="IdregimenFiscal" class="control-label" hidden></label>
+                <input asp-for="IdregimenFiscal" class="form-control" hidden />
+                <span asp-validation-for="IdregimenFiscal" class="text-danger" hidden></span>
+           
+            <div class="form-group">
+                <label asp-for="ClaveRegimenFiscal" class="control-label"></label>
+                <input asp-for="ClaveRegimenFiscal" class="form-control" />
+                <span asp-validation-for="ClaveRegimenFiscal" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Descripcion" class="control-label"></label>
+                <input asp-for="Descripcion" class="form-control" />
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AplicaFisica" class="control-label"></label>
+                <input asp-for="AplicaFisica" class="form-control" />
+                <span asp-validation-for="AplicaFisica" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AplicaMoral" class="control-label"></label>
+                <input asp-for="AplicaMoral" class="form-control" />
+                <span asp-validation-for="AplicaMoral" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+

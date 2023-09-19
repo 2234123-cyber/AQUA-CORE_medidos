@@ -1,19 +1,14 @@
 ﻿@model IEnumerable<AQUA_CORE.Models.CRegimenfiscal>
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Regimen Fiscal</title>
-    <link href="~/css/Estilos.css" rel="stylesheet" type="text/css">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-</head>
-<body>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
 
-    <div class="header-container">
 
         <h1>Lista de Regímenes</h1>
-        <a asp-action="CrearUsuario" class="btn btn-outline-primary">Agregar Nuevo</a>
+        <a asp-action="Create" class="btn btn-outline-primary">Agregar Nuevo</a>
 
-    </div>
+
 
 
     <table class="table" width: 100%;>
@@ -61,18 +56,14 @@
             // Selecciona el botón por su identificador
             $('#btnCrearNuevo').click(function () {
                 // Redirige a la acción de creación
-                window.location.href = '@Url.Action("CrearUsuario", "UsuariosController")';
+                window.location.href = '@Url.Action("Create", "TaxRegime")';
             });
         });
     </script>
 
 
 
-</body>
-
-</html>
-
-                div id="pagination" class="text-center">
+<div id="pagination" class="text-center">
 @if (ViewBag.TotalPages > 1)
 {
     <ul class="pagination">
