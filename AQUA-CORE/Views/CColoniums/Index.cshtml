@@ -1,0 +1,48 @@
+﻿@model IEnumerable<AQUA_CORE.Models.CColonium>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Lista de Colonias</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline-primary">Agregar Colonia</a>
+</p>
+<table class="table" width: 100%;>
+    <thead class="table-dark" width: 100%;>
+
+        <tr>
+            <th scope="col">
+                Colonia
+            </th>
+            <th scope="col">
+                Codigo Postal
+            </th>
+
+            <th scope="col">
+                Nombre del Asentamiento
+            </th>
+            <th></th>
+        </tr>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CColonia)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CCodigoPostal)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NomAsentamiento)
+            </td>
+            <td>
+                    <a asp-action="Edit" asp-route-id="@item.Idcolonia" class="btn btn-outline-primary">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Idcolonia" class="btn btn-outline-secondary">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Idcolonia" class="btn btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

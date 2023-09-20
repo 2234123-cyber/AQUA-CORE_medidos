@@ -1,0 +1,43 @@
+﻿@model AQUA_CORE.Models.CColonium
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Editar</h1>
+
+<h4>Colonia</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Idcolonia" />
+            <div class="form-group">
+                <label asp-for="CColonia" class="control-label">Colonia</label>
+                <input asp-for="CColonia" class="form-control" />
+                <span asp-validation-for="CColonia" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CCodigoPostal" class="control-label">Codigo Postal</label>
+                <input asp-for="CCodigoPostal" class="form-control" />
+                <span asp-validation-for="CCodigoPostal" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NomAsentamiento" class="control-label">Nombre del Asentamiento</label>
+                <input asp-for="NomAsentamiento" class="form-control" />
+                <span asp-validation-for="NomAsentamiento" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
