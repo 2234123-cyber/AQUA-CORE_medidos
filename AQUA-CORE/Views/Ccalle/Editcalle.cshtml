@@ -1,0 +1,45 @@
+﻿@model AQUA_CORE.Models.CCalle
+
+@{
+    ViewData["Title"] = "Editcalle";
+}
+
+<h1>Editar calle</h1>
+
+<h4>Calle</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Editcalle">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="IdCalle" class="control-label"></label>
+                <input asp-for="IdCalle" class="form-control" />
+                <span asp-validation-for="IdCalle" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Nombre" class="control-label"></label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NUsuarios" class="control-label">Numero de Usuarios</label>
+                <input asp-for="NUsuarios" class="form-control" />
+                <span asp-validation-for="NUsuarios" class="text-danger"></span>
+            </div>
+            <br>
+            <div class="form-group">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
