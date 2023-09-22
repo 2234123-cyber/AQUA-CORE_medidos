@@ -1,0 +1,42 @@
+﻿@model IEnumerable<AQUA_CORE.Models.CFormapago>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Formas de Pago</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline-primary">Agregar forma de pago </a>
+</p>
+<table class="table" width: 100%;>
+    <thead class="table-dark" width: 100%;>
+
+        <tr>
+            <th scope="col">
+                Clave de Forma de pago
+            </th>
+            <th scope="col">
+                Descripcion
+            </th>
+
+            <th></th>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ClaveFormaPago)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Descripcion)
+            </td>
+            <td>
+                    <a asp-action="Edit" asp-route-id="@item.IdformaPago" class="btn btn-outline-primary">Editar</a> |
+                    <a asp-action="Details" asp-route-id="@item.IdformaPago" class="btn btn-outline-secondary">Detalles</a> |
+                    <a asp-action="Delete" asp-route-id="@item.IdformaPago" class="btn btn-outline-danger">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

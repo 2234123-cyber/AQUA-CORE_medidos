@@ -21,9 +21,9 @@ namespace AQUA_CORE.Controllers.Colonias
         // GET: CColoniums
         public async Task<IActionResult> Index()
         {
-              return _context.CColonia != null ? 
-                          View(await _context.CColonia.ToListAsync()) :
-                          Problem("Entity set 'DbA8c8a1Aquan6Context.CColonia'  is null.");
+            return _context.CColonia != null ?
+                        View(await _context.CColonia.ToListAsync()) :
+                        Problem("Entity set 'DbA8c8a1Aquan6Context.CColonia'  is null.");
         }
 
         // GET: CColoniums/Details/5
@@ -149,14 +149,14 @@ namespace AQUA_CORE.Controllers.Colonias
             {
                 _context.CColonia.Remove(cColonium);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
         private bool CColoniumExists(int id)
         {
-          return (_context.CColonia?.Any(e => e.Idcolonia == id)).GetValueOrDefault();
+            return (_context.CColonia?.Any(e => e.Idcolonia == id)).GetValueOrDefault();
         }
     }
 }
