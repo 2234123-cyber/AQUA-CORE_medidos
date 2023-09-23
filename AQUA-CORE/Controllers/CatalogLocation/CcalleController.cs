@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.CatalogLocation
 {
     public class CcalleController : Controller
     {
@@ -26,16 +26,16 @@ namespace AQUA_CORE.Controllers
         }
 
         // GET: CcalleController/Details/5
-        public async Task<IActionResult> Detailscalle(int Id)
+        public async Task<IActionResult> Detailscalle(int? Id)
         {
-            
-           // var rolesUsuario = _context.Roles.ToList();
-           // var NombUsuario = _context.Estadosusuarios.ToList();
+
+            // var rolesUsuario = _context.Roles.ToList();
+            // var NombUsuario = _context.Estadosusuarios.ToList();
             if (Id == 0 || _dbCcalle.CCalles == null)
             {
                 return NotFound();
             }
-            
+
             var calle1 = await _dbCcalle.CCalles.FirstOrDefaultAsync(m => m.Id == Id);
             if (calle1 == null)
             {
@@ -51,7 +51,7 @@ namespace AQUA_CORE.Controllers
         {
             var viewModelCcalle = new CCalle(); // Crea una instancia del modelo de vista
             return View(viewModelCcalle); // Pasa el modelo de vista a la vista
-            
+
         }
 
         // POST: CcalleController/Create
@@ -60,7 +60,7 @@ namespace AQUA_CORE.Controllers
         public ActionResult Createcalle(CCalle nuevaCalle)
         {
 
-            
+
             _dbCcalle.CCalles.Add(nuevaCalle);
             _dbCcalle.SaveChanges();
 

@@ -13,19 +13,19 @@
     <hr />
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.IdCalle)
+            <span>Id calle</span>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.IdCalle)
         </dd>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Nombre)
+            <span>Nombre de la Calle</span>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Nombre)
         </dd>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.NUsuarios)
+            <span>Número de Usuarios</span>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.NUsuarios)
@@ -35,6 +35,6 @@
     <form asp-action="Deletecalle">
         <input type="hidden" asp-for="Id" />
         <input type="submit" value="Eliminar" class="btn btn-danger" /> |
-        <a asp-action="Index">Regresa a la Lista</a>
+        <a asp-action="Index" class="btn btn-secondary">Regresar a la Lista</a>
     </form>
 </div>
