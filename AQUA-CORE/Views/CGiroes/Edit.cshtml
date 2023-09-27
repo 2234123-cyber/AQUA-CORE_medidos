@@ -1,0 +1,49 @@
+﻿@model AQUA_CORE.Models.CGiro
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Editar</h1>
+
+<h4>Giro</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="IdcodGir" />
+            <div class="form-group">
+                <label asp-for="Codgir" class="control-label"></label>
+                <input asp-for="Codgir" maxlength="3" class="form-control" />
+                <span asp-validation-for="Codgir" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Descripcion" class="control-label"></label>
+                <input asp-for="Descripcion" maxlength="80" class="form-control" />
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NUsuarios" class="control-label"></label>
+                <input asp-for="NUsuarios" maxlength="19.2" class="form-control" />
+                <span asp-validation-for="NUsuarios" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ProAnual" class="control-label"></label>
+                <input asp-for="ProAnual" maxlength="19.2" class="form-control" />
+                <span asp-validation-for="ProAnual" class="text-danger"></span>
+            </div>
+            <br>
+            <div class="form-group">
+                <input type="submit" value="Guardar" class="btn btn-primary" /> |
+                <a asp-action="Index" class="btn btn-secondary">Regresa a la Lista</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,53 @@
+﻿@model IEnumerable<AQUA_CORE.Models.CGiro>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Lista de Giro</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline-primary">Crear Nuevo</a>
+</p>
+<table class="table" width: 100%;>
+    <thead class="table-dark" width: 100%;>
+        <tr>
+            <th>
+                <span>Codigo de Giro</span>
+            </th>
+            <th>
+                <span>Descripción</span>
+            </th>
+            <th>
+                <span>Numero de Usuarios</span>
+            </th>
+            <th>
+                <span>Promedio Anual</span>
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Codgir)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Descripcion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NUsuarios)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProAnual)
+            </td>
+            <td>
+                    <a asp-action="Edit" asp-route-id="@item.IdcodGir" class="btn btn-outline-primary">Editar</a> |
+                    <a asp-action="Details" asp-route-id="@item.IdcodGir" class="btn btn-outline-secondary">Detalles</a> |
+                    <a asp-action="Delete" asp-route-id="@item.IdcodGir" class="btn btn-outline-danger">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

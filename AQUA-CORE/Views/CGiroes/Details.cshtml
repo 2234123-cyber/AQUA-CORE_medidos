@@ -1,0 +1,42 @@
+﻿@model AQUA_CORE.Models.CGiro
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Detalles</h1>
+
+<div>
+    <h4>Giro</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            <span>Codigo de Giro</span>
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Codgir)
+        </dd>
+        <dt class = "col-sm-2">
+            <span>Descripción</span>
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Descripcion)
+        </dd>
+        <dt class = "col-sm-2">
+            <span>Numero de Usuarios</span>
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.NUsuarios)
+        </dd>
+        <dt class = "col-sm-2">
+            <span>Promedio Anual</span>
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ProAnual)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.IdcodGir" class="btn btn-primary">Ir a Editar</a> |
+    <a asp-action="Index" class="btn btn-secondary">Regresar a la Lista</a>
+</div>
