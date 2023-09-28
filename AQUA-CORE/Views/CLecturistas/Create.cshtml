@@ -15,19 +15,19 @@
 
             <div class="form-group">
                 <label asp-for="Nombre" class="control-label"></label>
-                <input asp-for="Nombre" class="form-control" type="text" pattern="[A-Za-záéíóúÁÉÍÓÚñÑ\s]+" title="Ingrese solo letras" />
+                <input asp-for="Nombre" class="form-control" type="text" pattern="[A-Za-záéíóúÁÉÍÓÚñÑ\s]+" title="Ingrese solo letras" maxlength="250" />
                 <span asp-validation-for="Nombre" class="text-danger"></span>
             </div>
 
             <div class="form-group">
                 <label asp-for="Telefono" class="control-label"></label>
-                <input asp-for="Telefono" class="form-control" type="tel" pattern="^[0-9]+$" title="Ingrese solo números" />
+                <input asp-for="Telefono" class="form-control" type="tel" pattern="^[0-9]+$" title="Ingrese solo números" maxlength="12" />
                 <span asp-validation-for="Telefono" class="text-danger"></span>
             </div>
 
             <br>
             <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <input type="submit" value="Crear" class="btn btn-primary" />
             </div>
 
         </form>
