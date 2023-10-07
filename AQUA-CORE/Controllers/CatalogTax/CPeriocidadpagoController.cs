@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using AQUA_CORE.Models;
+using Rotativa.AspNetCore;
 
 namespace AQUA_CORE.Controllers.CatalogTax
 {
@@ -21,9 +22,18 @@ namespace AQUA_CORE.Controllers.CatalogTax
         // GET: CPeriocidadpago
         public async Task<IActionResult> Index()
         {
-              return _context.CPeriocidadpagos != null ? 
-                          View(await _context.CPeriocidadpagos.ToListAsync()) :
-                          Problem("Entity set 'DbA8c8a1Aquan6Context.CPeriocidadpagos'  is null.");
+            return _context.CPeriocidadpagos != null ?
+                        View(await _context.CPeriocidadpagos.ToListAsync()) :
+                        Problem("Entity set 'DbA8c8a1Aquan6Context.CPeriocidadpagos'  is null.");
+        }
+        public async Task<IActionResult> Imprimir()
+        {
+            // var calle = _dbCcalle.CCalles.ToList();
+            // return View(calle);
+            return new ViewAsPdf("Imprimir", _context.CPeriocidadpagos.ToList())
+            {
+
+            };
         }
 
         // GET: CPeriocidadpago/Details/5

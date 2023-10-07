@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using AQUA_CORE.Models;
+using Rotativa.AspNetCore;
 
 namespace AQUA_CORE.Controllers.CatalogTax
 {
@@ -24,6 +25,15 @@ namespace AQUA_CORE.Controllers.CatalogTax
             return _context.CFormapagos != null ?
                         View(await _context.CFormapagos.ToListAsync()) :
                         Problem("Entity set 'DbA8c8a1Aquan6Context.CFormapagos'  is null.");
+        }
+        public async Task<IActionResult> Imprimir()
+        {
+            // var calle = _dbCcalle.CCalles.ToList();
+            // return View(calle);
+            return new ViewAsPdf("Imprimir",_context.CFormapagos.ToList())
+            {
+
+            };
         }
 
         // GET: CFormapagoes/Details/5

@@ -2,6 +2,12 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Rotativa.AspNetCore;
+
+
+
+
+
 
 namespace AQUA_CORE.Controllers.CatalogLocation
 {
@@ -24,10 +30,19 @@ namespace AQUA_CORE.Controllers.CatalogLocation
             var calle = _dbCcalle.CCalles.ToList();
             return View(calle);
         }
+        public async Task<IActionResult> Imprimir()
+        {
+           // var calle = _dbCcalle.CCalles.ToList();
+           // return View(calle);
+            return new ViewAsPdf("Imprimir" ,_dbCcalle.CCalles.ToList())
+            {
+
+            };
+        }
 
         // GET: CcalleController/Details/5
         public async Task<IActionResult> Detailscalle(int? Id)
-        {
+        { 
 
             // var rolesUsuario = _context.Roles.ToList();
             // var NombUsuario = _context.Estadosusuarios.ToList();
@@ -127,4 +142,7 @@ namespace AQUA_CORE.Controllers.CatalogLocation
             return RedirectToAction("Index");
         }
     }
+
+   
+ 
 }
