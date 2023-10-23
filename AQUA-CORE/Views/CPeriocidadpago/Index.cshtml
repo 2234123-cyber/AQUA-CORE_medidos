@@ -1,4 +1,6 @@
-﻿@model IEnumerable<AQUA_CORE.Models.CPeriocidadpago>
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model IEnumerable<AQUA_CORE.Models.CPeriocidadpago>
 
 @{
     ViewData["Title"] = "Index";
@@ -7,9 +9,9 @@
 <h1>Periocidad de Pagos</h1>
 
 <p>
-    <a asp-action="Create" class="btn btn-outline-primary">Agregar nueva peracidad </a>
-    <a asp-action="Imprimir" class="btn btn-outline-primary">Imprimir</a>
-</p>
+        <a asp-action="Create" class="btn btn-outline-primary">Agregar nueva Periocidad </a>
+        <a asp-action="Pdf" class="btn btn-outline-primary">Imprimir Catalogo</a>
+    </p>
 <table class="table" width: 100%;>
     <thead class="table-dark" width: 100%;>
         <tr>
@@ -41,3 +43,4 @@
 }
     </tbody>
 </table>
+</div>

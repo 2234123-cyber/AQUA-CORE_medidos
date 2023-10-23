@@ -1,4 +1,6 @@
-﻿@model AQUA_CORE.Models.CCalle
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model AQUA_CORE.Models.CCalle
 
 @{
     ViewData["Title"] = "Detailscalle";
@@ -33,4 +35,5 @@
 <div>
     <a asp-action="Editcalle" class="btn btn-primary" asp-route-id="@Model?.Id">Editar</a> |
     <a asp-action="Index" class="btn btn-secondary">Regresar a la Lista</a>
+</div>
 </div>

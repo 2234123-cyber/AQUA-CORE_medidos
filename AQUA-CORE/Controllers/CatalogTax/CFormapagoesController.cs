@@ -1,12 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using AQUA_CORE.Models;
+using iText.Kernel.Colors;
+using iText.Kernel.Geom;
+using iText.Kernel.Pdf;
+using iText.Layout;
+using iText.Layout.Borders;
+using iText.Layout.Element;
+using iText.Layout.Properties;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using AQUA_CORE.Models;
 using Rotativa.AspNetCore;
+using System.Reflection.Metadata;
+using Document = iText.Layout.Document;
 
 namespace AQUA_CORE.Controllers.CatalogTax
 {
@@ -26,14 +31,72 @@ namespace AQUA_CORE.Controllers.CatalogTax
                         View(await _context.CFormapagos.ToListAsync()) :
                         Problem("Entity set 'DbA8c8a1Aquan6Context.CFormapagos'  is null.");
         }
-        public async Task<IActionResult> Imprimir()
+        public ActionResult Pdf()
         {
-            // var calle = _dbCcalle.CCalles.ToList();
-            // return View(calle);
-            return new ViewAsPdf("Imprimir",_context.CFormapagos.ToList())
-            {
+            //Variable estrin con igualado DateTime para obtener la fecha
+            string date1 = DateTime.UtcNow.ToString("MM-dd-yyyy");
 
-            };
+            MemoryStream ms = new MemoryStream();
+
+            PdfWriter pw = new PdfWriter(ms);
+            PdfDocument pdfDocument = new PdfDocument(pw);
+            Document doc = new Document(pdfDocument, PageSize.LETTER);
+            doc.SetMargins(75, 35, 70, 35);
+
+
+            doc.Add(new Paragraph("COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO").SetTextAlignment(TextAlignment.CENTER).SetFontSize(11));
+            doc.Add(new Paragraph(date1).SetTextAlignment(TextAlignment.RIGHT).SetFontSize(9));
+
+
+            Table table1 = new Table(1).UseAllAvailableWidth();
+            Cell cell1 = new Cell().Add(new Paragraph("Reporte de Formas de Pago").SetFontSize(9).SetTextAlignment(TextAlignment.CENTER).SetBorder(Border.NO_BORDER));
+
+            table1.AddCell(cell1);
+
+            doc.Add(table1);
+
+            //Style es dato el cual contiene las configuraciones de las celdas para utilizarlas en diferentes partes del documento
+            Style styleCell = new Style().SetBackgroundColor(ColorConstants.LIGHT_GRAY).SetFontSize(9);
+
+            //aqui se genera la tabla 
+            Table _table = new Table(3).UseAllAvailableWidth();
+            Cell _cell = new Cell().Add(new Paragraph("#"));
+            _table.AddHeaderCell(_cell.AddStyle(styleCell));
+            _cell = new Cell().Add(new Paragraph("Clave de Forma de Pago"));
+            _table.AddHeaderCell(_cell.AddStyle(styleCell));
+            _cell = new Cell().Add(new Paragraph("Descripcion"));
+            _table.AddHeaderCell(_cell.AddStyle(styleCell));
+
+
+
+            //lista que Obtiene los datos de la base de datos de acuerdo al id para colocarlos en lista
+            List<CFormapago> model = _context.CFormapagos.Where(t => t.IdformaPago > 0).ToList();
+
+            //se extraen los datos a la variable modelo anteriormente mostrada con los item
+            int x = 0;
+            foreach (var item in model)
+            {
+                x++;
+                _cell = new Cell().Add(new Paragraph(x.ToString()).SetFontSize(8));
+                _table.AddCell(_cell);
+                _cell = new Cell().Add(new Paragraph(item.ClaveFormaPago.ToString()).SetFontSize(8));
+                _table.AddCell(_cell);
+                _cell = new Cell().Add(new Paragraph(item.Descripcion.ToString()).SetFontSize(8));
+                _table.AddCell(_cell);
+
+            }
+
+            doc.Add(_table);
+
+            doc.Close();
+
+
+            byte[] bytesStream = ms.ToArray();
+            ms = new MemoryStream();
+            ms.Write(bytesStream, 0, bytesStream.Length);
+            ms.Position = 0;
+
+            return new FileStreamResult(ms, "application/pdf");
         }
 
         // GET: CFormapagoes/Details/5

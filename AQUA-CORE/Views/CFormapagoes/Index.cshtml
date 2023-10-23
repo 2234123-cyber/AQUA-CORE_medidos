@@ -1,4 +1,6 @@
-﻿@model IEnumerable<AQUA_CORE.Models.CFormapago>
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model IEnumerable<AQUA_CORE.Models.CFormapago>
 
 @{
     ViewData["Title"] = "Index";
@@ -8,8 +10,8 @@
 
 <p>
     <a asp-action="Create" class="btn btn-outline-primary">Agregar forma de pago </a>
-    <a asp-action="Imprimir" class="btn btn-outline-primary">Imprimir</a>
-</p>
+        <a asp-action="Pdf" class="btn btn-outline-primary">Imprimir Catalogo</a>
+    </p>
 <table class="table" width: 100%;>
     <thead class="table-dark" width: 100%;>
 
@@ -41,3 +43,4 @@
 }
     </tbody>
 </table>
+</div>

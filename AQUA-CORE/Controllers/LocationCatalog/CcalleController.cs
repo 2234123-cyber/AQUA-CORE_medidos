@@ -35,15 +35,7 @@ namespace AQUA_CORE.Controllers.CatalogLocation
             var calle = _dbCcalle.CCalles.ToList();
             return View(calle);
         }
-        public async Task<IActionResult> Imprimir()
-        {
-           // var calle = _dbCcalle.CCalles.ToList();
-           // return View(calle);
-            return new ViewAsPdf("Imprimir" ,_dbCcalle.CCalles.ToList())
-            {
-
-            };
-        }
+        
         
         public ActionResult Pdf()
         {

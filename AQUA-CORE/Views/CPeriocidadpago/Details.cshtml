@@ -1,4 +1,6 @@
-﻿@model AQUA_CORE.Models.CPeriocidadpago
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model AQUA_CORE.Models.CPeriocidadpago
 
 @{
     ViewData["Title"] = "Details";
@@ -27,4 +29,5 @@
 <div>
     <a asp-action="Edit" asp-route-id="@Model?.IdperiocidadPago" class="btn btn-outline-primary">Edit</a> |
     <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+</div>
 </div>
