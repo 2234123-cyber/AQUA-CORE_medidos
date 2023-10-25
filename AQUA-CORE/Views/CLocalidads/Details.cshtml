@@ -1,0 +1,38 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model AQUA_CORE.Models.CLocalidad
+
+@{
+    ViewData["Title"] = "Detalles Localidad";
+}
+
+<h1>Detalles</h1>
+
+<div>
+    <h4>Localidad</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+                <span>Localidad</span>
+        </dt> 
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CLocalidad1)
+        </dd>
+        <dt class = "col-sm-2">
+                <span>Estado</span>
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CEstado)
+        </dd>
+        <dt class = "col-sm-2">
+                <span>Descripción</span>
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Descripcion)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" class="btn btn-primary" asp-route-id="@Model?.Idlocalidad">Editar</a> |
+    <a asp-action="Index" class="btn btn-secondary">Regresar a la Lista</a>
+</div>

@@ -1,0 +1,50 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model IEnumerable<AQUA_CORE.Models.CLocalidad>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Lista de localidades</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline-primary">Crear nuevo</a>
+    <a asp-action="Pdf" class="btn btn-outline-primary">Imprimir Catalogo</a>
+</p>
+    <table class=" table" width: 100%;>
+        <thead class="table-dark" width: 100%;>
+            <tr>
+            <th>
+                C localidad
+            </th>
+            <th>
+                C Estado
+            </th>
+            <th>
+                Descripción
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CLocalidad1)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CEstado)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Descripcion)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Idlocalidad" class="btn btn-outline-primary">Editar</a> |
+                <a asp-action="Details" asp-route-id="@item.Idlocalidad" class="btn btn-outline-secondary">Detalles</a> |
+                <a asp-action="Delete" asp-route-id="@item.Idlocalidad" class="btn btn-outline-danger">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

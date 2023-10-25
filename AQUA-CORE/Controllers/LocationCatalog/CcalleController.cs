@@ -39,7 +39,7 @@ namespace AQUA_CORE.Controllers.CatalogLocation
         
         public ActionResult Pdf()
         {
-            //Variable estrin con igualado DateTime para obtener la fecha
+            //Variable string igualado con DateTime para obtener la fecha
             string date1 = DateTime.UtcNow.ToString("MM-dd-yyyy");
             
             MemoryStream ms = new MemoryStream();
