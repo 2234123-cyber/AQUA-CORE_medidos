@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+
 
 namespace AQUA_CORE.Models;
 
@@ -11,7 +13,9 @@ public partial class CClavetipocarga
 
     public string Descripcion { get; set; } = null!;
 
-    public DateOnly? Fivigencia { get; set; }
 
-    public DateOnly? Ffvigencia { get; set; }
+    public DateTime Fivigencia { get; set; }
+
+ 
+    public  DateTime Ffvigencia { get; set; }
 }

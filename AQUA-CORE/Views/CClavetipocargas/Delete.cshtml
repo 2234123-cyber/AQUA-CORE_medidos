@@ -1,0 +1,47 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+@model AQUA_CORE.Models.CClavetipocarga
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Eliminar</h1>
+
+<h3>¿Estás seguro de que quieres eliminar esto?</h3>
+<div>
+    <h4>Clave de tipo de carga</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+           Clave
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Clave)
+        </dd>
+        <dt class = "col-sm-2">
+            Descripcion
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Descripcion)
+        </dd>
+        <dt class = "col-sm-2">
+            Fecha de inicio de la vigencia
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Fivigencia)
+        </dd>
+        <dt class = "col-sm-2">
+            Fecha de finalizcion de la vigencia
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Ffvigencia)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="IdtipoCarga" />
+        <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+        <a asp-action="Index" class="btn btn-secondary">Regresar a la Lista</a>
+    </form>
+</div>
+</div>
