@@ -12,12 +12,17 @@ using Microsoft.EntityFrameworkCore;
 using Rotativa.AspNetCore;
 using System.Reflection.Metadata;
 using Document = iText.Layout.Document;
+using OfficeOpenXml;
+using System.Diagnostics;
 
 namespace AQUA_CORE.Controllers.CatalogoCartaPorte
 {
     public class CClavetipocargasController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
+        private const string URL_EXCEL= "C:\\Users\\pingu\\OneDrive\\Escritorio\\Programa\\AQUA-CORE\\AQUA-CORE\\Reportes Excel\\Reportes.xlsx";
+        private const string MIMETYPE_XLXS = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
 
         public CClavetipocargasController(DbA8c8a1Aquan6Context context)
         {
@@ -33,7 +38,48 @@ namespace AQUA_CORE.Controllers.CatalogoCartaPorte
         }
 
 
-        public ActionResult Pdf()
+        public async Task<IActionResult> DescargarExcel()
+        {
+
+
+            byte[] data;
+            Stopwatch stopwatch = Stopwatch.StartNew();
+            List<CClavetipocarga> lista = await _context.CClavetipocargas.ToListAsync();
+            ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+            stopwatch.Stop();
+
+
+            stopwatch.Restart();
+            using var paquete = new ExcelPackage(URL_EXCEL);
+            using var hoja = paquete.Workbook.Worksheets[0];
+
+
+
+            int i = 0, fila = 5;
+
+            foreach(CClavetipocarga item in lista)
+            {
+                hoja.Cells[fila, 1].Value = ++i;
+                hoja.Cells[fila, 2].Value = item.Clave;
+                hoja.Cells[fila, 3].Value = item.Descripcion;
+                hoja.Cells[fila, 4].Value = item.Fivigencia.ToString("dd-MM-yyyy");
+                hoja.Cells[fila, 5].Value = item.Ffvigencia.ToString("dd-MM-yyyy");
+
+                fila++;
+
+
+            }
+            stopwatch.Stop();
+
+            data = paquete.GetAsByteArray();
+            return File(data, MIMETYPE_XLXS, "Reporte");
+
+
+        }
+
+
+
+            public ActionResult Pdf()
         {
             //Variable string igualado con DateTime para obtener la fecha
             string date1 = DateTime.UtcNow.ToString("dd-MM-yyyy");
