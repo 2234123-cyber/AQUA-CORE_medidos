@@ -72,7 +72,7 @@ namespace AQUA_CORE.Controllers.CatalogoCartaPorte
             stopwatch.Stop();
 
             data = paquete.GetAsByteArray();
-            return File(data, MIMETYPE_XLXS, "Reporte");
+            return File(data, MIMETYPE_XLXS, "Reporte.xlsx");
 
 
         }
