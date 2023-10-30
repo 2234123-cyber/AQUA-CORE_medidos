@@ -20,7 +20,7 @@ namespace AQUA_CORE.Controllers.CatalogoCartaPorte
     public class CClavetipocargasController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
-        private const string URL_EXCEL= "C:\\Users\\pingu\\OneDrive\\Escritorio\\Programa\\AQUA-CORE\\AQUA-CORE\\Reportes Excel\\Reportes.xlsx";
+        private const string URL_EXCEL= "Reportes Excel/Reportes.xlsx";
         private const string MIMETYPE_XLXS = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
 
