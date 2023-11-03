@@ -1,0 +1,48 @@
+﻿@model AQUA_CORE.Models.CClaveprodstcc
+
+@{
+    ViewData["Title"] = "Edit";
+}
+<div style="margin-left:15px;margin-right:15px">
+
+<h1>Editar</h1>
+
+<h4>Clave productos</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="IdclaveStcc" />
+            <div class="form-group">
+                <label asp-for="Clave" class="control-label"></label>
+                <input asp-for="Clave" class="form-control" />
+                <span asp-validation-for="Clave" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Descripcion" class="control-label"></label>
+                <input asp-for="Descripcion" class="form-control" />
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Fivigencia" class="control-label">Fecha de inicio de la vigencia</label>
+                <input asp-for="Fivigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" />
+                <span asp-validation-for="Fivigencia" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Ffvigencia" class="control-label">Fecha de finalizcion de la vigencia</label>
+                <input asp-for="Ffvigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" />
+                <span asp-validation-for="Ffvigencia" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Regresa a la Lista</a>
+            </div>
+        </form>
+    </div>
+</div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

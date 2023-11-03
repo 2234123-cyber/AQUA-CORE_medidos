@@ -34,18 +34,18 @@
     </thead>
     <tbody>
 @foreach (var item in Model) {
-            <tr>
-                <td>
-                @Html.DisplayFor(modelItem => item.Clave)
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Clave)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Descripcion)
             </td>
             <td>
-                    @Html.DisplayFor(modelItem => item.Fivigencia)
+                        @Html.ValueFor(modelItem => @item.Fivigencia, "{0:dd/MM/yyyy}")
             </td>
             <td>
-                    @Html.DisplayFor(modelItem => item.Ffvigencia)
+                        @Html.DisplayFor(modelItem => @item.Ffvigencia, "{0:dd/MM/yyyy}")
             </td>
             <td>
                     <a asp-action="Edit" asp-route-id="@item.IdtipoCarga" class="btn btn-outline-primary">Editar</a> |

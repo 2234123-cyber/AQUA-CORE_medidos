@@ -1,0 +1,47 @@
+﻿@model AQUA_CORE.Models.CClaveprodstcc
+
+@{
+    ViewData["Title"] = "Delete";
+}
+<div style="margin-left:15px;margin-right:15px">
+
+<h1>Eliminar</h1>
+
+<h3>¿Estás seguro de que quieres eliminar esto?</h3>
+<div>
+    <h4>Clave productos</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Clave
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Clave)
+        </dd>
+        <dt class="col-sm-2">
+            Descripcion
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Descripcion)
+        </dd>
+        <dt class="col-sm-2">
+            Fecha de inicio de la vigencia
+        </dt>
+        <dd class="col-sm-10">
+            @Html.ValueFor(model => model.Fivigencia, "{0:dd/MM/yyyy}")
+        </dd>
+        <dt class="col-sm-2">
+            Fecha de finalizcion de la vigencia
+        </dt>
+        <dd class="col-sm-10">
+            @Html.ValueFor(model => model.Ffvigencia, "{0:dd/MM/yyyy}")
+        </dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="IdclaveStcc" />
+        <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+        <a asp-action="Index" class="btn btn-secondary">Regresar a la Lista</a>
+    </form>
+</div>
+</div>
