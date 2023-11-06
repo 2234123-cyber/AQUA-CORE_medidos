@@ -15,9 +15,9 @@ public partial class CClaveunidadpeso
 
     public string? Nota { get; set; }
 
-    public DateOnly? Fivigencia { get; set; }
+    public DateTime Fivigencia { get; set; }
 
-    public DateOnly? Ffvigencia { get; set; }
+    public DateTime Ffvigencia { get; set; }
 
     public string? Simbolo { get; set; }
 
