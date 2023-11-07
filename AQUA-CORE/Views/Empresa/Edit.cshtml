@@ -1,0 +1,89 @@
+﻿@model AQUA_CORE.Models.Empresa
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Empresa</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Cod_Empresa" />
+            <div class="form-group">
+                <label asp-for="Nombre_Empresa" class="control-label"></label>
+                <input asp-for="Nombre_Empresa" class="form-control" />
+                <span asp-validation-for="Nombre_Empresa" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Nom_Admin_Empresa" class="control-label"></label>
+                <input asp-for="Nom_Admin_Empresa" class="form-control" />
+                <span asp-validation-for="Nom_Admin_Empresa" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Domicilio_Empresa" class="control-label"></label>
+                <input asp-for="Domicilio_Empresa" class="form-control" />
+                <span asp-validation-for="Domicilio_Empresa" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Colonia_Empresa" class="control-label"></label>
+                <input asp-for="Colonia_Empresa" class="form-control" />
+                <span asp-validation-for="Colonia_Empresa" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Poblacion_Empresa" class="control-label"></label>
+                <input asp-for="Poblacion_Empresa" class="form-control" />
+                <span asp-validation-for="Poblacion_Empresa" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Provincia_Empresa" class="control-label"></label>
+                <input asp-for="Provincia_Empresa" class="form-control" />
+                <span asp-validation-for="Provincia_Empresa" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Cod_Postal_Empresa" class="control-label"></label>
+                <input asp-for="Cod_Postal_Empresa" class="form-control" />
+                <span asp-validation-for="Cod_Postal_Empresa" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email_Empresa" class="control-label"></label>
+                <input asp-for="Email_Empresa" class="form-control" />
+                <span asp-validation-for="Email_Empresa" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RFC_Empresa" class="control-label"></label>
+                <input asp-for="RFC_Empresa" class="form-control" />
+                <span asp-validation-for="RFC_Empresa" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Siglas_Empresa" class="control-label"></label>
+                <input asp-for="Siglas_Empresa" class="form-control" />
+                <span asp-validation-for="Siglas_Empresa" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Logo_Empresa" class="control-label"></label>
+                <input asp-for="Logo_Empresa" class="form-control" />
+                <span asp-validation-for="Logo_Empresa" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Folio_OrdTrabajo" class="control-label"></label>
+                <input asp-for="Folio_OrdTrabajo" class="form-control" />
+                <span asp-validation-for="Folio_OrdTrabajo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

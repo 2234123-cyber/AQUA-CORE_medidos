@@ -1,0 +1,55 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+@model AQUA_CORE.Models.CCodigotransporteaereo
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Detalles</h1>
+
+<div>
+    <h4>Codigo de transporte aereo</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Clave)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Clave)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Nacionalidad)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Nacionalidad)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Aerolinea)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Aerolinea)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Designador)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Designador)
+        </dd>
+        <dt class = "col-sm-2">
+            Fecha de inicio de la vigencia
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Fivigencia)
+        </dd>
+        <dt class = "col-sm-2">
+            Fecha de finalizacion de la vigencia
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Ffvigencia)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" class="btn btn-primary" asp-route-id="@Model?.IdtransAereo">Editar</a> |
+    <a asp-action="Index" class="btn btn-secondary">Regresar a la Lista</a>
+</div>

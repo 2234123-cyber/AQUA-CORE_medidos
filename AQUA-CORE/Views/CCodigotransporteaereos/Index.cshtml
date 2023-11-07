@@ -1,0 +1,68 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+@model IEnumerable<AQUA_CORE.Models.CCodigotransporteaereo>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Lista de Codigo Transporte Aereos</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline-primary">Crear Nuevo</a>
+    <a asp-action="Pdf" class="btn btn-outline-primary">Imprimir Catalogo</a>
+        <a asp-action="DescargarExcel" class="btn btn-outline-primary">Imprimir Catalogo Excel</a>
+</p>
+<table class="table" width: 100%;>
+    <thead class="table-dark" width: 100%;>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Clave)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nacionalidad)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Aerolinea)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Designador)
+            </th>
+            <th>
+                Fecha de inicio de la vigencia
+            </th>
+            <th>
+                Fecha de finalizacion de la vigencia
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Clave)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nacionalidad)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Aerolinea)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Designador)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Fivigencia)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Ffvigencia)
+            </td>
+            <td>
+                    <a asp-action="Edit" asp-route-id="@item.IdtransAereo" class="btn btn-outline-primary">Editar</a> |
+                <a asp-action="Details" asp-route-id="@item.IdtransAereo" class="btn btn-outline-secondary">Detalles</a> |
+                    <a asp-action="Delete" asp-route-id="@item.IdtransAereo" class="btn btn-outline-danger">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
