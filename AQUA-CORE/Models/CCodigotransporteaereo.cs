@@ -15,7 +15,7 @@ public partial class CCodigotransporteaereo
 
     public string Designador { get; set; } = null!;
 
-    public DateOnly? Fivigencia { get; set; }
+    public DateTime Fivigencia { get; set; }
 
-    public DateOnly? Ffvigencia { get; set; }
+    public DateTime Ffvigencia { get; set; }
 }

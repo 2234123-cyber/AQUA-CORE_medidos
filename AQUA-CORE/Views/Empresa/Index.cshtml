@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 @model IEnumerable<AQUA_CORE.Models.Empresa>
 
 <h2>Detalles de Empresa</h2>
@@ -20,3 +21,127 @@
     <!-- Repite esto para todas las propiedades del modelo -->
 
 </dl>
+=======
+﻿@model IEnumerable<AQUA_CORE.Models.Empresa>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Nombre_Empresa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nom_Admin_Empresa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Domicilio_Empresa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Colonia_Empresa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Poblacion_Empresa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Provincia_Empresa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Cod_Postal_Empresa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email_Empresa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RFC_Empresa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Siglas_Empresa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Logo_Empresa)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Folio_OrdTrabajo)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nom_Admin_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Domicilio_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Colonia_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Poblacion_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Provincia_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cod_Postal_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RFC_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Siglas_Empresa)
+            </td>
+            <td>
+                    @Html.DisplayFor(modelItem => item.Logo_Empresa)
+                <td>
+                    <img src="/Content/RetrieveImage/@item.Colonia_Empresa" alt="" height=100 width=200 />
+                </td>
+                public ActionResult RetrieveImage(int id)
+                {
+                byte[] cover = GetImageFromDataBase(id);
+                if (cover != null)
+                {
+                return File(cover, "image/jpg");
+                }
+                else
+                {
+                return null;
+                }
+                }
+                public byte[] GetImageFromDataBase(int Id)
+                {
+                var q = from temp in db.Contents where temp.ID == Id select temp.Image;
+                byte[] cover = q.First();
+                return cover;
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Folio_OrdTrabajo)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Cod_Empresa">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Cod_Empresa">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Cod_Empresa">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+>>>>>>> 3e7a50acba63ba20d2777afd5bbf27a8ba520991
