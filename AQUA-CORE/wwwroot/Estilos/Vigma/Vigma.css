@@ -1067,3 +1067,11 @@ fieldset[disabled] .navbar-Vigma-inverse .btn-link:focus {
     .info-box .progress-description {
         margin: 0;
     }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #f8f9fa; /* Cambia el color de fondo según tus preferencias */
+    }
