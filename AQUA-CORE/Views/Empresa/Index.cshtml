@@ -1,0 +1,22 @@
+@model IEnumerable<AQUA_CORE.Models.Empresa>
+
+<h2>Detalles de Empresa</h2>
+
+<dl class="row">
+    <dt class="col-sm-2">
+        @Html.DisplayNameFor(model => model.Cod_Empresa)
+    </dt>
+    @* <dd class="col-sm-10">
+        @Html.DisplayFor(model => model.Cod_Empresa)
+    </dd> *@
+
+    <dt class="col-sm-2">
+        @Html.DisplayNameFor(model => model.Nombre_Empresa)
+    </dt>
+    @* <dd class="col-sm-10">
+        @Html.DisplayFor(model => model.Nombre_Empresa)
+    </dd> *@
+
+    <!-- Repite esto para todas las propiedades del modelo -->
+
+</dl>

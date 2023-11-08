@@ -20,9 +20,9 @@ namespace AQUA_CORE.Controllers
 
         public IActionResult Index()
         {
-            return _context.EmpresaContext != null ? 
-                          View(_context.CBancos.ToList()) :
-                          Problem("Entity set 'DbA8c8a1Aquan6Context.EmpresaContext'  is null.");
+            return _context.Empresa != null ? 
+                          View(_context.Empresa.ToList()) :
+                          Problem("Entity set 'DbA8c8a1Aquan6Context.Empresa'  is null.");
         }
         
 

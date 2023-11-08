@@ -197,7 +197,7 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
     public virtual DbSet<Vium> Via { get; set; }
 
-    public virtual DbSet<Empresa> EmpresaContext { get; set; }
+    public virtual DbSet<Empresa> Empresa { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
