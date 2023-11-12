@@ -5,33 +5,33 @@
     ViewData["Title"] = "Index";
 }
 
-<h1>Lista de Codigo Transporte Aereos</h1>
+<h1>Lista de código transporte aéreos</h1>
 
 <p>
-    <a asp-action="Create" class="btn btn-outline-primary">Crear Nuevo</a>
-    <a asp-action="Pdf" class="btn btn-outline-primary">Imprimir Catalogo</a>
-        <a asp-action="DescargarExcel" class="btn btn-outline-primary">Imprimir Catalogo Excel</a>
+    <a asp-action="Create" class="btn btn-outline-primary">Crear nuevo</a>
+    <a asp-action="Pdf" class="btn btn-outline-primary">Imprimir catálogo</a>
+        <a asp-action="DescargarExcel" class="btn btn-outline-primary">Imprimir catálogo excel</a>
 </p>
 <table class="table" width: 100%;>
     <thead class="table-dark" width: 100%;>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Clave)
+            <th scope="col" style="margin-bottom: 15px;">
+                Clave
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Nacionalidad)
+            <th scope="col" style="margin-bottom: 15px;">
+               Nacionalidad
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Aerolinea)
+            <th scope="col" style="margin-bottom: 15px;">
+                Aerolínea
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Designador)
+            <th scope="col" style="margin-bottom: 15px;">
+                Designador
             </th>
-            <th>
+            <th scope="col" style="margin-bottom: 15px;">
                 Fecha de inicio de la vigencia
             </th>
-            <th>
-                Fecha de finalizacion de la vigencia
+            <th scope="col" style="margin-bottom: 15px;">
+                Fecha de finalización de la vigencia
             </th>
             <th></th>
         </tr>
@@ -60,7 +60,7 @@
             <td>
                     <a asp-action="Edit" asp-route-id="@item.IdtransAereo" class="btn btn-outline-primary">Editar</a> |
                 <a asp-action="Details" asp-route-id="@item.IdtransAereo" class="btn btn-outline-secondary">Detalles</a> |
-                    <a asp-action="Delete" asp-route-id="@item.IdtransAereo" class="btn btn-outline-danger">Eliminar</a>
+                        <a asp-action="Delete" asp-route-id="@item.IdtransAereo" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
             </td>
         </tr>
 }

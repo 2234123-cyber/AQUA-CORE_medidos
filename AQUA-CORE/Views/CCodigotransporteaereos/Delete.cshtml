@@ -9,29 +9,29 @@
 
 <h3>¿Estás seguro de que quieres eliminar esto?</h3>
 <div>
-    <h4>Codigo de transporte aereo</h4>
+    <h4>Código de transporte aéreo</h4>
     <hr />
-    <dl class="row">
+        <dl class="row" style="margin-bottom: 15px;">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Clave)
+            Clave
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Clave)
         </dd>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Nacionalidad)
+            Nacionalidad
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Nacionalidad)
         </dd>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Aerolinea)
+           Aerolínea
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Aerolinea)
         </dd>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Designador)
+            Designador
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Designador)
@@ -43,13 +43,15 @@
             @Html.DisplayFor(model => model.Fivigencia)
         </dd>
         <dt class = "col-sm-2">
-            Fecha de finalizacion de la vigencia
+            Fecha de finalización de la vigencia
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Ffvigencia)
         </dd>
     </dl>
-    
+    </div>
+
+    <div style="margin-bottom: 15px;">
     <form asp-action="Delete">
         <input type="hidden" asp-for="IdtransAereo" />
         <input type="submit" value="Eliminar" class="btn btn-danger" /> |

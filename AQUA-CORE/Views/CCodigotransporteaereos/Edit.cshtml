@@ -7,47 +7,47 @@
 
 <h1>Editar</h1>
 
-<h4>Codigo de transporte aereo</h4>
+<h4>Código de transporte aéreo</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="IdtransAereo" />
-            <div class="form-group">
+                <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Clave" class="control-label"></label>
                 <input asp-for="Clave" class="form-control" />
                 <span asp-validation-for="Clave" class="text-danger"></span>
             </div>
-            <div class="form-group">
+                <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Nacionalidad" class="control-label"></label>
                 <input asp-for="Nacionalidad" class="form-control" />
                 <span asp-validation-for="Nacionalidad" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Aerolinea" class="control-label"></label>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="Aerolinea" class="control-label">Aerolínea</label>
                 <input asp-for="Aerolinea" class="form-control" />
                 <span asp-validation-for="Aerolinea" class="text-danger"></span>
             </div>
-            <div class="form-group">
+                <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Designador" class="control-label"></label>
                 <input asp-for="Designador" class="form-control" />
                 <span asp-validation-for="Designador" class="text-danger"></span>
             </div>
-            <div class="form-group">
+                <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Fivigencia" class="control-label">Fecha de inicio de la vigencia</label>
                 <input asp-for="Fivigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" />
                 <span asp-validation-for="Fivigencia" class="text-danger"></span>
             </div>
-            <div class="form-group">
+                <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Ffvigencia" class="control-label">Fecha de finalizcion de la vigencia</label>
                 <input asp-for="Ffvigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" />
                 <span asp-validation-for="Ffvigencia" class="text-danger"></span>
             </div>
             <br />
-            <div class="form-group">
+            <div class="form-group" style="margin-bottom: 15px;">
                 <input type="submit" value="Guardar" class="btn btn-primary" />
-                <a asp-action="Index" class="btn btn-secondary">Regresa a la Lista</a>
+                <a asp-action="Index" class="btn btn-secondary">Regresa a la lista</a>
 
             </div>
         </form>
