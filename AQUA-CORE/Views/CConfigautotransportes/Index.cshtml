@@ -1,0 +1,67 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model IEnumerable<AQUA_CORE.Models.CConfigautotransporte>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Configuración de autotransporte</h1>
+
+<p>
+        <a asp-action="Create" class="btn btn-outline-primary">Crear una configuración de autotransformación</a>
+</p>
+    <table class="table" width: 100%;>
+        <thead class="table-dark" width: 100%;>
+        <tr>
+            <th scope="col" style="margin-bottom: 15px;">
+                Clave nombre
+            </th>
+            <th>
+                Descripción
+            </th>
+            <th>
+                Número de ejes
+            </th>
+            <th>
+                Número de llantas
+            </th>
+            <th>
+                Fecha inicio
+            </th>
+            <th>
+                Fecha final
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ClaveNom)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Descripcion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NoEjes)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NoLlantas)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaIn)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaFin)
+            </td>
+            <td>
+                        <a asp-action="Edit" asp-route-id="@item.IdconfAutoT" class="btn btn-outline-primary">Editar</a> |
+                        <a asp-action="Details" asp-route-id="@item.IdconfAutoT" class="btn btn-outline-secondary">Detalles</a> |
+                        <a asp-action="Delete" asp-route-id="@item.IdconfAutoT" class="btn btn-outline-danger" margin-right: 30px;>Elimar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

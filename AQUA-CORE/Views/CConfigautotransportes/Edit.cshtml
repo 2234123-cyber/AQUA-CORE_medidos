@@ -1,0 +1,62 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model AQUA_CORE.Models.CConfigautotransporte
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Editar</h1>
+
+<h4>Configuración de autotransporte</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="IdconfAutoT" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="ClaveNom" class="control-label">Clave nombre</label>
+                <input asp-for="ClaveNom" class="form-control" />
+                <span asp-validation-for="ClaveNom" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="Descripcion" class="control-label">Descripción</label>
+                <input asp-for="Descripcion" class="form-control" />
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="NoEjes" class="control-label">Número de ejes</label>
+                <input asp-for="NoEjes" class="form-control" />
+                <span asp-validation-for="NoEjes" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="NoLlantas" class="control-label">Número de llantas</label>
+                <input asp-for="NoLlantas" class="form-control" />
+                <span asp-validation-for="NoLlantas" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="FechaIn" class="control-label">Fecha de inicio</label>
+                <input asp-for="FechaIn" class="form-control" />
+                <span asp-validation-for="FechaIn" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="FechaFin" class="control-label">Fecha final</label>
+                <input asp-for="FechaFin" class="form-control" />
+                <span asp-validation-for="FechaFin" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
