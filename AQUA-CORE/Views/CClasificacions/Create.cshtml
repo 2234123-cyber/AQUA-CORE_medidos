@@ -16,8 +16,8 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Descripcion" class="control-label">Descripción</label>
-                <input asp-for="Descripcion" class="form-control"/>
-                <p class="help-block">Ingrese una descripción.</p>
+                <input asp-for="Descripcion" class="form-control" placeholder="Ingresa la descripción"/>
+                @* <p class="help-block">Ingrese una descripción.</p> *@
                 <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
