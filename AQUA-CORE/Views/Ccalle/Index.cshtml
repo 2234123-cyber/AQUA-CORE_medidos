@@ -1,5 +1,4 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
-
 @model IEnumerable<AQUA_CORE.Models.CCalle>
 
 @{
@@ -9,19 +8,21 @@
 <h1>Lista de Calles</h1>
 
 <p>
-    <a asp-action="Createcalle" class="btn btn-outline-primary">Crear nuevo</a>
-    <a asp-action="Pdf" class="btn btn-outline-primary">Imprimir Catalogo</a>
+        <a asp-action="Createcalle" class="btn btn-outline-secondary">Agregar una Calle</a>
+        <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo PDF</a>
+        <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo Excel</a>
 </p>
 <table class="table" width: 100%;>
     <thead class ="table-dark" width: 100%;>
-        <tr>
-            <th>
+        <tr >
+
+                <th scope ="col" style="margin-bottom: 15px;">
                 Id Calle
             </th>
-            <th>
+                <th scope="col" style="margin-bottom: 15px;">
                 Nombre de la Calle
             </th>
-            <th>
+                <th scope="col" style="margin-bottom: 15px;">
                 Número de Usuarios
             </th>
             <th></th>
@@ -39,10 +40,10 @@
             <td>
                 @Html.DisplayFor(modelItem => item.NUsuarios)
             </td>
-            <td>
+                    <td style="margin-bottom: 15px;">
                     <a asp-action="Editcalle" asp-route-id="@item.Id" class="btn btn-outline-primary">Editar</a> |
                     <a asp-action="Detailscalle" asp-route-id="@item.Id" class="btn btn-outline-secondary">Detalles</a> |
-                    <a asp-action="Deletecalle" asp-route-id="@item.Id" class="btn btn-outline-danger">Eliminar</a>
+                        <a asp-action="Deletecalle" asp-route-id="@item.Id" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
             </td>
         </tr>
 }
@@ -99,4 +100,3 @@
         }
     });
 </script>
-</div>

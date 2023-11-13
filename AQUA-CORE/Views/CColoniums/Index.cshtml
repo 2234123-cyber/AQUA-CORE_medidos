@@ -1,27 +1,28 @@
-﻿@model IEnumerable<AQUA_CORE.Models.CColonium>
+﻿<div style="margin-left:10px;margin-right:10px">
+@model IEnumerable<AQUA_CORE.Models.CColonium>
 
 @{
     ViewData["Title"] = "Index";
 }
 
-<h1>Lista de Colonias</h1>
+<h1>Colonias</h1>
 
 <p>
-    <a asp-action="Create" class="btn btn-outline-primary">Agregar Colonia</a>
-</p>
+        <a asp-action="Create" class="btn btn-outline-secondary">Agregar una Colonia</a>
+    </p>
 <table class="table" width: 100%; >
     <thead class="table-dark" width: 100%;>
 
         <tr>
-            <th scope="col">
-                Colonia
+                <th scope="col" style="margin-bottom: 15px;">
+                    Colonia
             </th>
-            <th scope="col">
-                Codigo Postal
+                <th scope="col" style="margin-bottom: 15px;">
+                    Codigo Postal
             </th>
 
-            <th scope="col">
-                Nombre de la Colonia
+                <th scope="col" style="margin-bottom: 15px;">
+                    Nombre de la Colonia
             </th>
             <th></th>
         </tr>
@@ -37,10 +38,10 @@
             <td>
                 @Html.DisplayFor(modelItem => item.NomAsentamiento)
             </td>
-            <td>
-                    <a asp-action="Edit" asp-route-id="@item.Idcolonia" class="btn btn-outline-primary">Editar</a> |
+                    <td style="margin-bottom: 15px;">
+                        <a asp-action="Edit" asp-route-id="@item.Idcolonia" class="btn btn-outline-primary">Editar</a> |
                     <a asp-action="Details" asp-route-id="@item.Idcolonia" class="btn btn-outline-secondary">Detalles</a> |
-                    <a asp-action="Delete" asp-route-id="@item.Idcolonia" class="btn btn-outline-danger">Eliminar</a>
+                        <a asp-action="Delete" asp-route-id="@item.Idcolonia" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
             </td>
         </tr>
 }

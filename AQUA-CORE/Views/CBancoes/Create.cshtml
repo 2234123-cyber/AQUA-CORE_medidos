@@ -1,10 +1,12 @@
-﻿@model AQUA_CORE.Models.CBanco
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model AQUA_CORE.Models.CBanco
 
 @{
     ViewData["Title"] = "Create";
 }
 
-<h1>Crear</h1>
+    <h1>Agregar</h1>
 
 <h4>Banco</h4>
 <hr />
@@ -12,30 +14,30 @@
     <div class="col-md-4">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="ClaveBanco" class="control-label"></label>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="ClaveBanco" class="control-label"></label>
                 <input asp-for="ClaveBanco" class="form-control" />
                 <span asp-validation-for="ClaveBanco" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Nombre" class="control-label"></label>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Nombre" class="control-label"></label>
                 <input asp-for="Nombre" class="form-control" />
                 <span asp-validation-for="Nombre" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="RazonSocial" class="control-label"></label>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="RazonSocial" class="control-label"></label>
                 <input asp-for="RazonSocial" class="form-control" />
                 <span asp-validation-for="RazonSocial" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Rfc" class="control-label"></label>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Rfc" class="control-label"></label>
                 <input asp-for="Rfc" class="form-control" />
                 <span asp-validation-for="Rfc" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <input type="submit" value="Crear" class="btn btn-primary" />
-                <a asp-action="Index" class="btn btn-outline-secondary">Volver a la lista</a>
-            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Crear" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
         </form>
     </div>
 </div>
