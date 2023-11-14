@@ -1,0 +1,54 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model AQUA_CORE.Models.CContenedor
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Editar</h1>
+
+<h4>Contenedor</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Idcontenedor" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="CColonia" class="control-label">Colonia</label>
+                <input asp-for="CColonia" class="form-control" />
+                <span asp-validation-for="CColonia" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="CCodigoPostal" class="control-label">Código postal</label>
+                <input asp-for="CCodigoPostal" class="form-control" />
+                <span asp-validation-for="CCodigoPostal" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="NomAsentamiento" class="control-label">Nombre del asentamiento</label>
+                <input asp-for="NomAsentamiento" class="form-control" />
+                <span asp-validation-for="NomAsentamiento" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="Fivigencia" class="control-label"></label>
+                <input asp-for="Fivigencia" class="form-control" />
+                <span asp-validation-for="Fivigencia" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="Ffvigencia" class="control-label"></label>
+                <input asp-for="Ffvigencia" class="form-control" />
+                <span asp-validation-for="Ffvigencia" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

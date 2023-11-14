@@ -1,0 +1,61 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model IEnumerable<AQUA_CORE.Models.CContenedor>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Contenedores</h1>
+
+<p>
+        <a asp-action="Create" class="btn btn-outline-secondary">Agregar un nuevo contenedor</a>
+</p>
+    <table class="table" width: 100%;>
+        <thead class="table-dark" width: 100%;>
+        <tr>
+            <th scope="col" style="margin-bottom: 15px;">
+                Colonia
+            </th>
+            <th scope="col" style="margin-bottom: 15px;">
+                Código postal
+            </th>
+            <th scope="col" style="margin-bottom: 15px;">
+                Nombre de asentamiento
+            </th>
+            <th scope="col" style="margin-bottom: 15px;">
+                Fivigencia
+            </th>
+            <th scope="col" style="margin-bottom: 15px;">
+                Ffvigencia
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CColonia)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CCodigoPostal)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NomAsentamiento)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Fivigencia)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Ffvigencia)
+            </td>
+                    <td style="margin-bottom: 15px;">
+                        <a asp-action="Edit" asp-route-id="@item.Idcontenedor" class="btn btn-outline-primary">Editar</a> |
+                        <a asp-action="Details" asp-route-id="@item.Idcontenedor" class="btn btn-outline-secondary">Detalles</a> |
+                            <a asp-action="Delete" asp-route-id="@item.Idcontenedor" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
