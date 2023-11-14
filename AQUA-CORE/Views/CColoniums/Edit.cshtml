@@ -1,4 +1,5 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
+    <link rel="stylesheet" href="~/css/estilo.css">
 
 @model AQUA_CORE.Models.CColonium
 
@@ -18,16 +19,19 @@
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="CColonia" class="control-label">Colonia</label>
                 <input asp-for="CColonia" class="form-control" />
+                    <p class="help-block">Editar el codigo de la colonia</p>
                 <span asp-validation-for="CColonia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="CCodigoPostal" class="control-label">Codigo Postal</label>
                 <input asp-for="CCodigoPostal" class="form-control" />
+                    <p class="help-block">Editar el codigo postal de la colonia</p>
                 <span asp-validation-for="CCodigoPostal" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="NomAsentamiento" class="control-label">Nombre de la colonia</label>
+                    <label asp-for="NomAsentamiento" class="control-label">Nombre de asentamiento la colonia</label>
                 <input asp-for="NomAsentamiento" class="form-control" />
+                    <p class="help-block">Editar el nombre del asentamiento de la colonia</p>
                 <span asp-validation-for="NomAsentamiento" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">

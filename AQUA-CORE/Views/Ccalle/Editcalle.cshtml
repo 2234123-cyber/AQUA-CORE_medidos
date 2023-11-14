@@ -1,10 +1,12 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
+<link rel="stylesheet" href="~/css/estilo.css">
 
 @model AQUA_CORE.Models.CCalle
 
 @{
     ViewData["Title"] = "Editcalle";
 }
+
 
 <h1>Editar</h1>
 
@@ -18,16 +20,19 @@
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="IdCalle" class="control-label">Id Calle</label>
                 <input asp-for="IdCalle" maxlength="5" class="form-control" />
+                    <p class="help-block">Editar el ID</p>
                 <span asp-validation-for="IdCalle" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Nombre" class="control-label">Nombre de la Calle</label>
                 <input asp-for="Nombre" class="form-control" />
+                    <p class="help-block">Editar el nombre de la calle</p>
                 <span asp-validation-for="Nombre" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="NUsuarios" class="control-label">Número de Usuarios</label>
                 <input asp-for="NUsuarios" class="form-control" />
+                    <p class="help-block">Editar el numero de usuario</p>
                 <span asp-validation-for="NUsuarios" class="text-danger"></span>
             </div>
             <br>
