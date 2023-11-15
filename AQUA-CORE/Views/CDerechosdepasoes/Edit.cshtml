@@ -1,0 +1,68 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model AQUA_CORE.Models.CDerechosdepaso
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Editar</h1>
+
+<h4>Derechos de paso</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Idderecho" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="ClavePaso" class="control-label">Claves de paso</label>
+                <input asp-for="ClavePaso" class="form-control" />
+                <span asp-validation-for="ClavePaso" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="DerechoPaso" class="control-label">Derechos de paso</label>
+                <input asp-for="DerechoPaso" class="form-control" />
+                <span asp-validation-for="DerechoPaso" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="Entre" class="control-label"></label>
+                <input asp-for="Entre" class="form-control" />
+                <span asp-validation-for="Entre" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="Hasta" class="control-label"></label>
+                <input asp-for="Hasta" class="form-control" />
+                <span asp-validation-for="Hasta" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="OtorgaRecibe" class="control-label">Otorga recibe</label>
+                <input asp-for="OtorgaRecibe" class="form-control" />
+                <span asp-validation-for="OtorgaRecibe" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="Concesionario" class="control-label"></label>
+                <input asp-for="Concesionario" class="form-control" />
+                <span asp-validation-for="Concesionario" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="Fivigencia" class="control-label">Final vigencia</label>
+                <input asp-for="Fivigencia" class="form-control" />
+                <span asp-validation-for="Fivigencia" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="Ffvigencia" class="control-label"></label>
+                <input asp-for="Ffvigencia" class="form-control" />
+                <span asp-validation-for="Ffvigencia" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

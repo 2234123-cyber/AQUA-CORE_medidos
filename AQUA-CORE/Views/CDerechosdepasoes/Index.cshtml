@@ -1,0 +1,79 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model IEnumerable<AQUA_CORE.Models.CDerechosdepaso>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Derecho de paso</h1>
+
+<p>
+        <a asp-action="Create" class="btn btn-outline-secondary">Creación de derechos de paso</a>
+</p>
+    <table class="table" width: 100%;>
+        <thead class="table-dark" width: 100%;>
+        <tr>
+            <th scope="col" style="margin-bottom: 15px;">
+                Clave de paso
+            </th>
+            <th scope="col" style="margin-bottom: 15px;">
+                Derecho de paso
+            </th>
+            <th scope="col" style="margin-bottom: 15px;">
+                Entre
+            </th>
+            <th scope="col" style="margin-bottom: 15px;">
+                Hasta
+            </th>
+            <th scope="col" style="margin-bottom: 15px;">
+                Otorga recibe
+            </th>
+            <th scope="col" style="margin-bottom: 15px;">
+                Concesionario
+            </th>
+            <th scope="col" style="margin-bottom: 15px;">
+                Final vigencia
+            </th>
+            <th scope="col" style="margin-bottom: 15px;">
+                Ffvigencia
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ClavePaso)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DerechoPaso)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Entre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Hasta)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OtorgaRecibe)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Concesionario)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Fivigencia)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Ffvigencia)
+            </td>
+                    <td style="margin-bottom: 15px;">
+                <a asp-action="Edit" asp-route-id="@item.Idderecho" class="btn btn-outline-primary">Editar</a> |
+                <a asp-action="Details" asp-route-id="@item.Idderecho" class="btn btn-outline-secondary">Detalles</a> |
+                <a asp-action="Delete" asp-route-id="@item.Idderecho" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
