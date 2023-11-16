@@ -1,4 +1,6 @@
-﻿@model IEnumerable<AQUA_CORE.Models.CFuente>
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model IEnumerable<AQUA_CORE.Models.CFuente>
 
 @{
     ViewData["Title"] = "Index";
@@ -7,17 +9,17 @@
 <h1>Fuentes</h1>
 
 <p>
-    <a asp-action="Create" class="btn btn-outline-primary">Crear nueva fuente</a>
+    <a asp-action="Create" class="btn btn-outline-primary">Agregar fuente</a>
 </p>
 <table class="table" width: 100%;>
     <thead class="table-dark" width: 100%;>
         <tr>
-            <th scope="col">
-                Nombre de la fuente
+                <th scope="col" style="margin-bottom: 15px;">
+                    Nombre de la fuente
             </th>
-            <th scope="col">
-               
-            </th>
+                <th scope="col" style="margin-bottom: 15px;">
+
+                </th>
         </tr>
     </thead>
     <tbody>
@@ -26,12 +28,12 @@
             <td>
                 @Html.DisplayFor(modelItem => item.Nombre)
             </td>
-            
-            <td>
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary">Editar</a> |
-                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-secondary">Detalles</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger">Eliminar</a>
-            </td>
+
+                    <td style="margin-bottom: 15px;">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary">Editar</a> |
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-secondary">Detalles</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                    </td>
         </tr>
 }
     </tbody>

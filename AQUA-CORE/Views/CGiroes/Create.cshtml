@@ -1,10 +1,12 @@
-﻿@model AQUA_CORE.Models.CGiro
+﻿<div style="margin-left:10px;margin-right:10px">
+    <link rel="stylesheet" href="~/css/estilo.css">
+@model AQUA_CORE.Models.CGiro
 
 @{
     ViewData["Title"] = "Create";
 }
 
-<h1>Crear</h1>
+<h1>Agregar</h1>
 
 <h4>Giro</h4>
 <hr />
@@ -12,31 +14,31 @@
     <div class="col-md-4">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="Codgir" class="control-label">Codigo de Giro</label>
-                <input asp-for="Codgir" maxlength="3" class="form-control" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Codgir" class="control-label">Codigo de Giro</label>
+                    <input asp-for="Codgir" maxlength="3" class="form-control" placeholder="Ingresar el codigo del giro" />
                 <span asp-validation-for="Codgir" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Descripcion" class="control-label">Descripción</label>
-                <input asp-for="Descripcion" maxlength="80" class="form-control" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Descripcion" class="control-label">Descripción</label>
+                    <input asp-for="Descripcion" maxlength="80" class="form-control" placeholder="Ingresar la descripcion del giro" />
                 <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="NUsuarios" class="control-label">Numero de Usuarios</label>
-                <input asp-for="NUsuarios" maxlength="19.2" class="form-control" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="NUsuarios" class="control-label">Numero de Usuarios</label>
+                    <input asp-for="NUsuarios" maxlength="19.2" class="form-control" placeholder="Ingresar el numero de usuario" />
                 <span asp-validation-for="NUsuarios" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="ProAnual" class="control-label">Promedio Anual</label>
-                <input asp-for="ProAnual" maxlength="19.2" class="form-control" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="ProAnual" class="control-label">Promedio Anual</label>
+                    <input asp-for="ProAnual" maxlength="19.2" class="form-control" placeholder="Ingresar el promedio anual" />
                 <span asp-validation-for="ProAnual" class="text-danger"></span>
             </div>
             <br>
-            <div class="form-group">
-                <input type="submit" value="Crear" class="btn btn-primary" /> |
-                <a asp-action="Index" class="btn btn-secondary">Regresa a la Lista</a>
-            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Crear" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
         </form>
     </div>
 </div>

@@ -1,10 +1,12 @@
-﻿@model IEnumerable<AQUA_CORE.Models.CUsocfdi>
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model IEnumerable<AQUA_CORE.Models.CUsocfdi>
 
 @{
     ViewData["Title"] = "Index";
 }
 
-<h1>Lista de Uso de CFDI</h1>
+<h1>Uso de CFDI</h1>
 
 <p>
     <a asp-action="Create" class="btn btn-outline-primary">Crear Nuevo</a>
@@ -12,10 +14,10 @@
 <table class="table" width: 100%;>
     <thead class="table-dark" width: 100%;>
         <tr>
-            <th>
-                Clave CFDI
+                <th scope="col" style="margin-bottom: 15px;">
+                    Clave CFDI
             </th>
-            <th>
+                <th scope ="col" style="margin-bottom: 15px;">
                 Descripción
             </th>
             <th></th>
@@ -30,11 +32,11 @@
             <td>
                 @Html.DisplayFor(modelItem => item.Descripcion)
             </td>
-            <td>
-                    <a asp-action="Edit" asp-route-id="@item.IdusoCfdi" class="btn btn-outline-primary">Editar</a> |
-                <a asp-action="Details" asp-route-id="@item.IdusoCfdi" class="btn btn-outline-secondary">Detalles</a> |
-                <a asp-action="Delete" asp-route-id="@item.IdusoCfdi" class="btn btn-outline-danger">Eliminar</a>
-            </td>
+                    <td style="margin-bottom: 15px;">
+                        <a asp-action="Edit" asp-route-id="@item.IdusoCfdi" class="btn btn-outline-primary">Editar</a> |
+                        <a asp-action="Details" asp-route-id="@item.IdusoCfdi" class="btn btn-outline-secondary">Detalles</a> |
+                        <a asp-action="Delete" asp-route-id="@item.IdusoCfdi" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                    </td>
         </tr>
 }
     </tbody>

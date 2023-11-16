@@ -1,4 +1,5 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
+    <link rel="stylesheet" href="~/css/estilo.css">
 
 @model AQUA_CORE.Models.CPeriocidadpago
 
@@ -14,20 +15,20 @@
     <div class="col-md-4">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="ClavePeriocidad" class="control-label">Clave de la periocidad</label>
-                <input asp-for="ClavePeriocidad" class="form-control" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="ClavePeriocidad" class="control-label">Clave de la periocidad</label>
+                    <input asp-for="ClavePeriocidad" class="form-control" placeholder="Ingresar la clave de perocidad de pago" />
                 <span asp-validation-for="ClavePeriocidad" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Descripcion" class="control-label">Descripcion</label>
-                <input asp-for="Descripcion" class="form-control" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Descripcion" class="control-label">Descripcion</label>
+                    <input asp-for="Descripcion" class="form-control" placeholder="Ingresar la descripcion de la perocidad de pago" />
                 <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <input type="submit" value="Agregar" class="btn btn-primary" />
-                <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
-            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Crear" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
         </form>
     </div>
 </div>
@@ -37,4 +38,3 @@
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }
-</div>

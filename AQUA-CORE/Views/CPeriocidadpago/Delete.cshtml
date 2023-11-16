@@ -8,12 +8,12 @@
 
 <h1>Eliminar</h1>
 
-<h3>¿Estas seguro deseás eliminar este registro?</h3>
-<div>
+    <h3>¿Estás seguro que deseas eliminar este registro?</h3>
+    <div>
     <h4>Periocidad de pago</h4>
     <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
+        <dl class="row" style="margin-bottom: 15px;">
+            <dt class="col-sm-2">
             Clave de periocidad
        
         </dt>
@@ -29,10 +29,13 @@
         </dd>
     </dl>
     
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="IdperiocidadPago" />
-        <input type="submit" value="Eliminar" class="btn btn-danger" /> |
-        <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
-    </form>
-</div>
+        <div style="margin-bottom: 15px;">
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="IdperiocidadPago" />
+                <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+                <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+            </form>
+
+        </div>
 </div>
