@@ -7,8 +7,8 @@
 
 <h1>Eliminar</h1>
 
-<h3>¿Estás seguro de que quieres eliminar esto?</h3>
-<div>
+    <h3>¿Estás seguro que deseas eliminar este registro?</h3>
+    <div>
     <h4>Código de transporte aéreo</h4>
     <hr />
         <dl class="row" style="margin-bottom: 15px;">
@@ -52,9 +52,11 @@
     </div>
 
     <div style="margin-bottom: 15px;">
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="IdtransAereo" />
-        <input type="submit" value="Eliminar" class="btn btn-danger" /> |
-        <a asp-action="Index" class="btn btn-secondary">Regresar a la Lista</a>
-    </form>
-</div>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="IdtransAereo" />
+            <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+        </form>
+
+    </div>

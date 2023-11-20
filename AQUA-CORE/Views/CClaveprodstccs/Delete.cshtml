@@ -1,18 +1,19 @@
-﻿@model AQUA_CORE.Models.CClaveprodstcc
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model AQUA_CORE.Models.CClaveprodstcc
 
 @{
     ViewData["Title"] = "Delete";
 }
-<div style="margin-left:15px;margin-right:15px">
 
 <h1>Eliminar</h1>
 
-<h3>¿Estás seguro de que quieres eliminar esto?</h3>
-<div>
-    <h4>Clave productos</h4>
+    <h3>¿Estás seguro que deseas eliminar este registro?</h3>
+    <div>
+    <h4>Clave producto</h4>
     <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
+        <dl class="row" style="margin-bottom: 15px;">
+            <dt class="col-sm-2">
             Clave
         </dt>
         <dd class="col-sm-10">
@@ -38,10 +39,13 @@
         </dd>
     </dl>
 
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="IdclaveStcc" />
-        <input type="submit" value="Eliminar" class="btn btn-danger" /> |
-        <a asp-action="Index" class="btn btn-secondary">Regresar a la Lista</a>
-    </form>
-</div>
+        <div style="margin-bottom: 15px;">
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="IdclaveStcc" />
+                <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+                <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+            </form>
+
+        </div>
 </div>

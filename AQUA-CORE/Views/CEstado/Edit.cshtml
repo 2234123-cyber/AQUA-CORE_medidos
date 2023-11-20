@@ -1,4 +1,7 @@
-﻿<div style="margin-left:10px;margin-right:10px">
+﻿
+<div style="margin-left:10px;margin-right:10px">
+    <link rel="stylesheet" href="~/css/estilo.css">
+
 
 @model AQUA_CORE.Models.CEstado
 
@@ -15,26 +18,34 @@
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Idestado" />
-            <div class="form-group">
-                <label asp-for="Estado" class="control-label">Estado</label>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Estado" class="control-label">Estado</label>
                 <input asp-for="Estado" class="form-control" />
+
+                    <p class="help-block">Editar el estado</p>
+
                 <span asp-validation-for="Estado" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Idpais" class="control-label">ID Pais</label>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Idpais" class="control-label">ID Pais</label>
                 <input asp-for="Idpais" class="form-control" />
+
+                    <p class="help-block">Editar el id del pais</p>
+
                 <span asp-validation-for="Idpais" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="CEstado1" class="control-label">Estado</label>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="CEstado1" class="control-label">Estado</label>
                 <input asp-for="CEstado1" class="form-control" />
+
+                    <p class="help-block">Editar la clave del estado</p>
+
                 <span asp-validation-for="CEstado1" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <input type="submit" value="Guardar" class="btn btn-primary" />
-                <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
-
-            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Guardar cambios" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
         </form>
     </div>
 </div>

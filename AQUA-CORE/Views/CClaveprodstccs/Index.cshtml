@@ -1,9 +1,9 @@
-﻿@model IEnumerable<AQUA_CORE.Models.CClaveprodstcc>
+﻿<div style="margin-left:10px;margin-right:10px">
+@model IEnumerable<AQUA_CORE.Models.CClaveprodstcc>
 
 @{
     ViewData["Title"] = "Index";
 }
-<div style="margin-left:15px;margin-right:15px">
 
 <h1>Clave productos</h1>
 
@@ -13,17 +13,17 @@
 <table class="table" width: 100%;>
     <thead class="table-dark" width: 100%;>
         <tr>
-            <th>
-                Clave
+                <th scope="col" style="margin-bottom: 15px;">
+                    Clave
             </th>
-            <th>
-                Descripcion
+                <th scope="col" style="margin-bottom: 15px;">
+                    Descripcion
             </th>
-            <th>
-                Fecha de inicio de vigencia
+                <th scope="col" style="margin-bottom: 15px;">
+                    Fecha de inicio de vigencia
             </th>
-            <th>
-                Fecha de finalizacion de la vigencia
+                <th scope="col" style="margin-bottom: 15px;">
+                    Fecha de finalizacion de la vigencia
             </th>
             <th></th>
         </tr>
@@ -43,11 +43,11 @@
             <td>
                     @Html.ValueFor(modelItem => item.Ffvigencia, "{0:dd/MM/yyyy}")
             </td>
-            <td>
-                    <a asp-action="Edit" asp-route-id="@item.IdclaveStcc" class="btn btn-outline-primary">Editar</a> |
-                    <a asp-action="Details" asp-route-id="@item.IdclaveStcc" class="btn btn-outline-secondary">Detalles</a> |
-                    <a asp-action="Delete" asp-route-id="@item.IdclaveStcc" class="btn btn-outline-danger">Eliminar</a>
-            </td>
+                    <td style="margin-bottom: 15px;">
+                        <a asp-action="Edit" asp-route-id="@item.IdclaveStcc" class="btn btn-outline-primary">Editar</a> |
+                        <a asp-action="Details" asp-route-id="@item.IdclaveStcc" class="btn btn-outline-secondary">Detalles</a> |
+                        <a asp-action="Delete" asp-route-id="@item.IdclaveStcc" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                    </td>
         </tr>
 }
     </tbody>

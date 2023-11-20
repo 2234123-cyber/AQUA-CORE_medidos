@@ -6,23 +6,23 @@
     ViewData["Title"] = "Index";
 }
 
-<h1>Lista de localidades</h1>
+<h1>Localidades</h1>
 
 <p>
-    <a asp-action="Create" class="btn btn-outline-primary">Crear nuevo</a>
+    <a asp-action="Create" class="btn btn-outline-primary">Agregar</a>
     <a asp-action="Pdf" class="btn btn-outline-primary">Imprimir Catalogo</a>
 </p>
     <table class=" table" width: 100%;>
         <thead class="table-dark" width: 100%;>
             <tr>
-            <th>
-                C localidad
+                <th scope="col" style="margin-bottom: 15px;">
+                    Localidad
             </th>
-            <th>
-                C Estado
+                <th scope="col" style="margin-bottom: 15px;">
+                    Estado
             </th>
-            <th>
-                Descripción
+                <th scope="col" style="margin-bottom: 15px;">
+                    Descripción
             </th>
             <th></th>
         </tr>
@@ -39,11 +39,12 @@
             <td>
                 @Html.DisplayFor(modelItem => item.Descripcion)
             </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Idlocalidad" class="btn btn-outline-primary">Editar</a> |
-                <a asp-action="Details" asp-route-id="@item.Idlocalidad" class="btn btn-outline-secondary">Detalles</a> |
-                <a asp-action="Delete" asp-route-id="@item.Idlocalidad" class="btn btn-outline-danger">Eliminar</a>
-            </td>
+                    <td style="margin-bottom: 15px;">
+                        <a asp-action="Edit" asp-route-id="@item.Idlocalidad" class="btn btn-outline-primary">Editar</a> |
+                        <a asp-action="Details" asp-route-id="@item.Idlocalidad" class="btn btn-outline-secondary">Detalles</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Idlocalidad" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                    </td>
+                </tr>
         </tr>
 }
     </tbody>

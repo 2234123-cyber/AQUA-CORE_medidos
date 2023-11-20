@@ -1,4 +1,6 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
+    <link rel="stylesheet" href="~/css/estilo.css">
+
 @model AQUA_CORE.Models.CCodigotransporteaereo
 
 @{
@@ -17,39 +19,56 @@
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Clave" class="control-label"></label>
                 <input asp-for="Clave" class="form-control" />
+
+                    <p class="help-block">Editar la clave del transporte aero</p>
+
                 <span asp-validation-for="Clave" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Nacionalidad" class="control-label"></label>
                 <input asp-for="Nacionalidad" class="form-control" />
+
+                    <p class="help-block">Editar la nacionalidad</p>
+
                 <span asp-validation-for="Nacionalidad" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Aerolinea" class="control-label">Aerolínea</label>
                 <input asp-for="Aerolinea" class="form-control" />
+
+                    <p class="help-block">Editar la aerolinea</p>
+
                 <span asp-validation-for="Aerolinea" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Designador" class="control-label"></label>
                 <input asp-for="Designador" class="form-control" />
+
+                    <p class="help-block">Editar el Designador</p>
+
                 <span asp-validation-for="Designador" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Fivigencia" class="control-label">Fecha de inicio de la vigencia</label>
                 <input asp-for="Fivigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" />
+
+                    <p class="help-block">Editar la fecha de inicio de la vigencia</p>
+
                 <span asp-validation-for="Fivigencia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Ffvigencia" class="control-label">Fecha de finalizcion de la vigencia</label>
                 <input asp-for="Ffvigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" />
+
+                    <p class="help-block">Editar la fecha de finalizacion de la vigencia</p>
+
                 <span asp-validation-for="Ffvigencia" class="text-danger"></span>
             </div>
             <br />
-            <div class="form-group" style="margin-bottom: 15px;">
-                <input type="submit" value="Guardar" class="btn btn-primary" />
-                <a asp-action="Index" class="btn btn-secondary">Regresa a la lista</a>
-
-            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Guardar cambios" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
         </form>
     </div>
 </div>
