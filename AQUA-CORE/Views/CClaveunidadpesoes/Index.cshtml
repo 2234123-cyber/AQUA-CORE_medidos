@@ -1,10 +1,12 @@
-﻿@model IEnumerable<AQUA_CORE.Models.CClaveunidadpeso>
+﻿<div style="margin-left:10px;margin-right:10px">
+
+
+@model IEnumerable<AQUA_CORE.Models.CClaveunidadpeso>
 
 @{
     ViewData["Title"] = "Index";
 }
 
-<div style="margin-left:15px;margin-right:15px">
 
     <h1>Clave unidad de peso</h1>
 
@@ -16,29 +18,29 @@
     <table class="table" width: 100%;>
         <thead class="table-dark" width: 100%;>
         <tr>
-            <th>
-                Clave Unidad
+                <th scope="col" style="margin-bottom: 15px;">
+                    Clave Unidad
             </th>
-            <th>
-                Nombre
+                <th scope="col" style="margin-bottom: 15px;">
+                    Nombre
             </th>
-            <th>
-                Descripcion
+                <th scope="col" style="margin-bottom: 15px;">
+                    Descripcion
             </th>
-            <th>
-                Nota
+                <th scope="col" style="margin-bottom: 15px;">
+                    Nota
             </th>
-            <th>
-                Fecha de inicio de vigencia
+                <th scope="col" style="margin-bottom: 15px;">
+                    Fecha de inicio de vigencia
             </th>
-            <th>
-                Fecha de finalizacion de la vigencia
+                <th scope="col" style="margin-bottom: 15px;">
+                    Fecha de finalizacion de la vigencia
             </th>
-            <th>
-                Simbolo
+                <th scope="col" style="margin-bottom: 15px;">
+                    Simbolo
             </th>
-            <th>
-                Bandera
+                <th scope="col" style="margin-bottom: 15px;">
+                    Bandera
             </th>
             <th></th>
         </tr>
@@ -70,11 +72,11 @@
             <td>
                 @Html.DisplayFor(modelItem => item.Bandera)
             </td>
-            <td>
+       <td style="margin-bottom: 15px;">
                     <a asp-action="Edit" asp-route-id="@item.Idpeso" class="btn btn-outline-primary">Editar</a> |
                     <a asp-action="Details" asp-route-id="@item.Idpeso" class="btn btn-outline-secondary">Detalles</a> |
-                    <a asp-action="Delete" asp-route-id="@item.Idpeso" class="btn btn-outline-danger">Eliminar</a>
-            </td>
+                        <a asp-action="Delete" asp-route-id="@item.Idpeso" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                    </td>
         </tr>
 }
     </tbody>

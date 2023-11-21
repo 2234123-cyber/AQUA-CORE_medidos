@@ -1,4 +1,7 @@
-﻿@model AQUA_CORE.Models.CClaveunidadpeso
+﻿<div style="margin-left:10px;margin-right:10px">
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+@model AQUA_CORE.Models.CClaveunidadpeso
 
 @{
     ViewData["Title"] = "Create";
@@ -12,50 +15,50 @@
     <div class="col-md-4">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="ClaveUnidad" class="control-label"></label>
-                <input asp-for="ClaveUnidad" class="form-control" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="ClaveUnidad" class="control-label"></label>
+                    <input asp-for="ClaveUnidad" class="form-control" placeholder="Ingresar la clave de la unidad" />
                 <span asp-validation-for="ClaveUnidad" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Nombre" class="control-label"></label>
-                <input asp-for="Nombre" class="form-control" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Nombre" class="control-label"></label>
+                    <input asp-for="Nombre" class="form-control" placeholder="Ingresa el nombre de la unidad" />
                 <span asp-validation-for="Nombre" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Descripcion" class="control-label"></label>
-                <input asp-for="Descripcion" class="form-control" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Descripcion" class="control-label"></label>
+                    <input asp-for="Descripcion" class="form-control" placeholder="Ingresar la descripcion de la unidad" />
                 <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Nota" class="control-label"></label>
-                <input asp-for="Nota" class="form-control" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Nota" class="control-label"></label>
+                    <input asp-for="Nota" class="form-control" placeholder="Ingresar la nota de la unidad" />
                 <span asp-validation-for="Nota" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Fivigencia" class="control-label">Fecha de inicio de la vigencia</label>
-                <input asp-for="Fivigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Fivigencia" class="control-label">Fecha de inicio de la vigencia</label>
+                    <input asp-for="Fivigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Ingresar la fecha de inicio de la vigencia" />
                 <span asp-validation-for="Fivigencia" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Ffvigencia" class="control-label">Fecha de finalizacion de la vigencia</label>
-                <input asp-for="Ffvigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Ffvigencia" class="control-label">Fecha de finalizacion de la vigencia</label>
+                    <input asp-for="Ffvigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Ingresar la fecha de finalizacion de la vigencia" />
                 <span asp-validation-for="Ffvigencia" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Simbolo" class="control-label"></label>
-                <input asp-for="Simbolo" class="form-control" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Simbolo" class="control-label"></label>
+                    <input asp-for="Simbolo" class="form-control" placeholder="Ingresar el simbolo de la unidad" />
                 <span asp-validation-for="Simbolo" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Bandera" class="control-label"></label>
-                <input asp-for="Bandera" class="form-control" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Bandera" class="control-label"></label>
+                    <input asp-for="Bandera" class="form-control" placeholder="Ingresar la bandera de la unidad" />
                 <span asp-validation-for="Bandera" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <input type="submit" value="Agregar" class="btn btn-primary" /> |
-                <a asp-action="Index" class="btn btn-secondary">Regresa a la Lista</a>
-            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Agregar" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
         </form>
     </div>
 </div>
