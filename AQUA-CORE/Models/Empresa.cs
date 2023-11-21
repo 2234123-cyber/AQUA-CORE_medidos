@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AQUA_CORE.Models
 {
@@ -32,5 +33,11 @@ namespace AQUA_CORE.Models
 
         public int? Folio_OrdTrabajo { get; set; } = null;
 
+        //public byte[] fimagen { get; set; }
+
+        [NotMapped]
+        public IFormFile File { get; set; }
+        
+        //public virtual TActIMAGE? IdImagen { get; set; }
     }
 }
