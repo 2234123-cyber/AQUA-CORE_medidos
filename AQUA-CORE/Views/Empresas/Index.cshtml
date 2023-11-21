@@ -1,0 +1,111 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+@model IEnumerable<AQUA_CORE.Models.Empresa>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+    <h1>Lista de la Empresa</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline-primary">Agregar Nuevo</a>
+</p>
+<table class="table" width: 100%;>
+    <thead class="table-dark" width: 100%;>
+        <tr>
+            <th>
+                Nombre de la Empresa
+            </th>
+            <th>
+                Nombre del Administrador de la Empresa
+            </th>
+            <th>
+                Domicilio de la Empresa
+            </th>
+            <th>
+                Colonia de la Empresa
+            </th>
+            <th>
+                Poblacion de la Empresa
+            </th>
+            <th>
+                Provincia de la Empresa
+            </th>
+            <th>
+                Codigo Postal de laEmpresa
+            </th>
+            <th>
+                Email de la Empresa
+            </th>
+            <th>
+                RFC de la Empresa
+            </th>
+            <th>
+                Siglas de la Empresa
+            </th>
+            <th>
+                Logo de la Empresa
+            </th>
+            <th>
+               Folio Ord de Trabajo
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nom_Admin_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Domicilio_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Colonia_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Poblacion_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Provincia_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cod_Postal_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RFC_Empresa)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Siglas_Empresa)
+            </td>
+            <td>
+                @if(item.Logo_Empresa != null && item.Logo_Empresa.Length > 0)
+                    {
+      
+                        <img src="data:image;base64,@Convert.ToBase64String(item.Logo_Empresa)" alt="Logo" width="100" height="100" />
+                }else{
+                    <p>Imagen no Encontrada</p>
+                }
+
+                   
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Folio_OrdTrabajo)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Cod_Empresa" class="btn btn-outline-primary">Editar</a> |
+                    <a asp-action="Details" asp-route-id="@item.Cod_Empresa" class="btn btn-outline-secondary">Detalles</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Cod_Empresa" class="btn btn-outline-danger">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+</div>
