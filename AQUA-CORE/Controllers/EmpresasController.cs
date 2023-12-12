@@ -29,13 +29,29 @@ namespace AQUA_CORE.Controllers
         }
 
         // GET: Empresas
-        public async Task<IActionResult> Index(Empresa empresa)
+        List<Empresa> listEmp;
+        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            List<Empresa> empresas = _context.Empresa.ToList(); 
-            return View(empresas);
-            
+            listEmp = _context.Empresa.ToList();
 
+            //Paginación
+            //var usuarios1 = _context.TaxRegimes.ToList();
+            var emp = listEmp.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = _context.Empresa.OrderBy(e => e.Cod_Empresa).Count(); // Total number of elements
+
+
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+            return View(emp);
+            //Paginación
         }
+        
 
         // GET: Empresas/Details/5
         public async Task<IActionResult> Details(int? id)

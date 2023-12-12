@@ -49,3 +49,42 @@
 }
     </tbody>
 </table>
+    <div id="pagination" class="text-center">
+        @if (ViewBag.TotalPages > 1)
+        {
+            <ul class="pagination">
+                @if (ViewBag.CurrentPage > 1)
+                {
+                    @*  <li><a href="#" data-page="1">&laquo; Primera</a></li> *@
+
+                    <li>
+
+                        <a href="#" data-page="@((int)ViewBag.CurrentPage - 1)" class="btn btn-outline-primary">
+                            <span class="fa fa-arrow-left fa-3x" aria-hidden="true" title="Regresar"></span>
+                        </a>
+
+                    </li>
+                }
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="@(ViewBag.CurrentPage == i ? "active" : "")"><a href="#" data-page="@i">@i</a></li>
+                }
+                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                {
+                    <li><a href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a></li>
+                    <li><a href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a></li>
+                }
+            </ul>
+        }
+    </div>
+
+    <script>
+        // Manejar clics en los enlaces de paginación
+        document.getElementById("pagination").addEventListener("click", function (e) {
+            if (e.target.tagName === "A") {
+                e.preventDefault();
+                var page = parseInt(e.target.getAttribute("data-page"));
+                window.location.href = "@Url.Action("Index")" + "?page=" + page;
+            }
+        });
+    </script>

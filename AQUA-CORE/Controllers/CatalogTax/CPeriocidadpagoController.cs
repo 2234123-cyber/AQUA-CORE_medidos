@@ -25,11 +25,27 @@ namespace AQUA_CORE.Controllers.CatalogTax
         }
 
         // GET: CPeriocidadpago
-        public async Task<IActionResult> Index()
+        List<CPeriocidadpago> listPerPag;
+        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            return _context.CPeriocidadpagos != null ?
-                        View(await _context.CPeriocidadpagos.ToListAsync()) :
-                        Problem("Entity set 'DbA8c8a1Aquan6Context.CPeriocidadpagos'  is null.");
+            listPerPag = _context.CPeriocidadpagos.ToList();
+
+            //Paginación
+            //var usuarios1 = _context.TaxRegimes.ToList();
+            var perPag = listPerPag.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = _context.CPeriocidadpagos.OrderBy(e => e.IdperiocidadPago).Count(); // Total number of elements
+
+
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+            return View(perPag);
+            //Paginación
         }
         public ActionResult Pdf()
         {

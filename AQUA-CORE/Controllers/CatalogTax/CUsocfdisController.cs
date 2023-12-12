@@ -19,11 +19,27 @@ namespace AQUA_CORE.Controllers.CatalogTax
         }
 
         // GET: CUsocfdis
-        public async Task<IActionResult> Index()
+        List<CUsocfdi> listUseC;
+        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-              return _context.CUsocfdis != null ? 
-                          View(await _context.CUsocfdis.ToListAsync()) :
-                          Problem("Entity set 'DbA8c8a1Aquan6Context.CUsocfdis'  is null.");
+            listUseC = _context.CUsocfdis.ToList();
+
+            //Paginación
+            //var usuarios1 = _context.TaxRegimes.ToList();
+            var useC = listUseC.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = _context.CUsocfdis.OrderBy(e => e.IdusoCfdi).Count(); // Total number of elements
+
+
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+            return View(useC);
+            //Paginación
         }
 
         // GET: CUsocfdis/Details/5

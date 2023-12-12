@@ -1,4 +1,5 @@
 ﻿using AQUA_CORE.Models;
+using iText.Commons.Actions.Contexts;
 using iText.Kernel.Colors;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
@@ -30,13 +31,30 @@ namespace AQUA_CORE.Controllers.CatalogLocation
 
 
         // GET: CcalleController
-        public ActionResult Index()
+        List<CCalle> listWalk;
+        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            var calle = _dbCcalle.CCalles.ToList();
-            return View(calle);
+            listWalk = _dbCcalle.CCalles.ToList();
+
+            //Paginación
+            //var usuarios1 = _context.TaxRegimes.ToList();
+            var Walk = listWalk.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = _dbCcalle.CCalles.OrderBy(e => e.IdCalle).Count(); // Total number of elements
+
+
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+            return View(Walk);
+            //Paginación
         }
-        
-        
+
+
         public ActionResult Pdf()
         {
             //Variable string igualado con DateTime para obtener la fecha

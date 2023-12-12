@@ -19,11 +19,27 @@ namespace AQUA_CORE.Controllers.ContractsCatalog
         }
 
         // GET: CEstadopredios
-        public async Task<IActionResult> Index()
+        List<CEstadopredio> listEstPr;
+        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-              return _context.CEstadopredios != null ? 
-                          View(await _context.CEstadopredios.ToListAsync()) :
-                          Problem("Entity set 'DbA8c8a1Aquan6Context.CEstadopredios'  is null.");
+            listEstPr = _context.CEstadopredios.ToList();
+
+            //Paginación
+            //var usuarios1 = _context.TaxRegimes.ToList();
+            var estPr = listEstPr.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = _context.CEstadopredios.OrderBy(e => e.IdEstadoPredio).Count(); // Total number of elements
+
+
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+            return View(estPr);
+            //Paginación
         }
 
         // GET: CEstadopredios/Details/5

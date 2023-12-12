@@ -19,11 +19,27 @@ namespace AQUA_CORE.Controllers.CatalogoCartaPorte
         }
 
         // GET: CConfigautotransportes
-        public async Task<IActionResult> Index()
+        List<CConfigautotransporte> listOfConfgTrans;
+        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-              return _context.CConfigautotransportes != null ? 
-                          View(await _context.CConfigautotransportes.ToListAsync()) :
-                          Problem("Entity set 'DbA8c8a1Aquan6Context.CConfigautotransportes'  is null.");
+            listOfConfgTrans = _context.CConfigautotransportes.ToList();
+
+            //Paginación
+            //var usuarios1 = _context.TaxRegimes.ToList();
+            var confgTrans= listOfConfgTrans.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = _context.CConfigautotransportes.OrderBy(e => e.IdconfAutoT).Count(); // Total number of elements
+
+
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+            return View(confgTrans);
+            //Paginación
         }
 
         // GET: CConfigautotransportes/Details/5

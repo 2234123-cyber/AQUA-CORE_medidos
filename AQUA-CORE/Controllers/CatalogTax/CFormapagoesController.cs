@@ -25,11 +25,27 @@ namespace AQUA_CORE.Controllers.CatalogTax
         }
 
         // GET: CFormapagoes
-        public async Task<IActionResult> Index()
+        List<CFormapago> listFormC;
+        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            return _context.CFormapagos != null ?
-                        View(await _context.CFormapagos.ToListAsync()) :
-                        Problem("Entity set 'DbA8c8a1Aquan6Context.CFormapagos'  is null.");
+            listFormC = _context.CFormapagos.ToList();
+
+            //Paginación
+            //var usuarios1 = _context.TaxRegimes.ToList();
+            var formC = listFormC.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = _context.CFormapagos.OrderBy(e => e.IdformaPago).Count(); // Total number of elements
+
+
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+            return View(formC);
+            //Paginación
         }
         public ActionResult Pdf()
         {

@@ -19,11 +19,28 @@ namespace AQUA_CORE.Controllers.CatalogoCartaPorte
         }
 
         // GET: CConfigmaritimas
-        public async Task<IActionResult> Index()
+
+        List<CConfigmaritima> listOfSea;
+        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-              return _context.CConfigmaritimas != null ? 
-                          View(await _context.CConfigmaritimas.ToListAsync()) :
-                          Problem("Entity set 'DbA8c8a1Aquan6Context.CConfigmaritimas'  is null.");
+            listOfSea = _context.CConfigmaritimas.ToList();
+
+            //Paginación
+            //var usuarios1 = _context.TaxRegimes.ToList();
+            var sea = listOfSea.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = _context.CConfigmaritimas.OrderBy(e => e.Idcmaritima).Count(); // Total number of elements
+
+
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+            return View(sea);
+            //Paginación
         }
 
         // GET: CConfigmaritimas/Details/5

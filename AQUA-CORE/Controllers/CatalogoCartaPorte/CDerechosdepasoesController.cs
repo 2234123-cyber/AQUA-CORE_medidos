@@ -19,11 +19,27 @@ namespace AQUA_CORE.Controllers.CatalogoCartaPorte
         }
 
         // GET: CDerechosdepasoes
-        public async Task<IActionResult> Index()
+        List<CDerechosdepaso> listOfDer;
+        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-              return _context.CDerechosdepasos != null ? 
-                          View(await _context.CDerechosdepasos.ToListAsync()) :
-                          Problem("Entity set 'DbA8c8a1Aquan6Context.CDerechosdepasos'  is null.");
+            listOfDer = _context.CDerechosdepasos.ToList();
+
+            //Paginación
+            //var usuarios1 = _context.TaxRegimes.ToList();
+            var Der = listOfDer.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = _context.CDerechosdepasos.OrderBy(e => e.Idderecho).Count(); // Total number of elements
+
+
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+            return View(Der);
+            //Paginación
         }
 
         // GET: CDerechosdepasoes/Details/5

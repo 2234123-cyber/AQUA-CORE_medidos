@@ -30,11 +30,26 @@ namespace AQUA_CORE.Controllers.CatalogoCartaPorte
         }
 
         // GET: CClavetipocargas
-        public async Task<IActionResult> Index()
+        List<CClavetipocarga> listOfLoad;
+        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            return _context.CClavetipocargas != null ?
-                        View(await _context.CClavetipocargas.ToListAsync()) :
-                        Problem("Entity set 'DbA8c8a1Aquan6Context.CClavetipocargas'  is null.");
+            listOfLoad = _context.CClavetipocargas.ToList();
+
+            //Paginación
+            //var usuarios1 = _context.TaxRegimes.ToList();
+            var Loadss = listOfLoad.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = _context.CClavetipocargas.OrderBy(e => e.IdtipoCarga).Count(); // Total number of elements
+
+
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+            return View(Loadss);
         }
 
 

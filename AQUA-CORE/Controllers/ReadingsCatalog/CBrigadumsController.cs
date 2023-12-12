@@ -19,11 +19,27 @@ namespace AQUA_CORE.Controllers.ReadingsCatalog
         }
 
         // GET: CBrigadums
-        public async Task<IActionResult> Index()
+        List<CBrigadum> listBri;
+        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-              return _context.CBrigada != null ? 
-                          View(await _context.CBrigada.ToListAsync()) :
-                          Problem("Entity set 'DbA8c8a1Aquan6Context.CBrigada'  is null.");
+            listBri = _context.CBrigada.ToList();
+
+            //Paginación
+            //var usuarios1 = _context.TaxRegimes.ToList();
+            var bri = listBri.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = _context.CBrigada.OrderBy(e => e.Id).Count(); // Total number of elements
+
+
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+            return View(bri);
+            //Paginación
         }
 
         // GET: CBrigadums/Details/5

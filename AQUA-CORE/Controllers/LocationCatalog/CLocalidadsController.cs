@@ -13,6 +13,7 @@ using iText.Layout.Borders;
 using iText.Layout.Element;
 using iText.Layout.Properties;
 using iText.Layout;
+using iText.Commons.Actions.Contexts;
 
 namespace AQUA_CORE.Controllers.LocationCatalog
 {
@@ -26,11 +27,27 @@ namespace AQUA_CORE.Controllers.LocationCatalog
         }
 
         // GET: CLocalidads
-        public async Task<IActionResult> Index()
+        List<CLocalidad> listLoc;
+        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-              return _contextLocalidad.CLocalidads != null ? 
-                          View(await _contextLocalidad.CLocalidads.ToListAsync()) :
-                          Problem("Entity set 'DbA8c8a1Aquan6Context.CLocalidads'  is null.");
+            listLoc = _contextLocalidad.CLocalidads.ToList();
+
+            //Paginación
+            //var usuarios1 = _context.TaxRegimes.ToList();
+            var uloc = listLoc.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = _contextLocalidad.CLocalidads.OrderBy(e => e.Idlocalidad).Count(); // Total number of elements
+
+
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+            return View(uloc);
+            //Paginación
         }
 
         public ActionResult Pdf()

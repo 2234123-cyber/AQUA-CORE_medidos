@@ -19,11 +19,27 @@ namespace AQUA_CORE.Controllers.CatalogReadings
         }
 
         // GET: CLecturistas
-        public async Task<IActionResult> Index()
+        List<CLecturista> listRead;
+        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-              return _context.CLecturistas != null ? 
-                          View(await _context.CLecturistas.ToListAsync()) :
-                          Problem("Entity set 'DbA8c8a1Aquan6Context.CLecturistas'  is null.");
+            listRead = _context.CLecturistas.ToList();
+
+            //Paginación
+            //var usuarios1 = _context.TaxRegimes.ToList();
+            var read = listRead.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = _context.CLecturistas.OrderBy(e => e.Id).Count(); // Total number of elements
+
+
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+            return View(read);
+            //Paginación
         }
 
         // GET: CLecturistas/Details/5

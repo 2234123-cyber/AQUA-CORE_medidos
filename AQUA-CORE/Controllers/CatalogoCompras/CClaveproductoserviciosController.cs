@@ -19,11 +19,27 @@ namespace AQUA_CORE.Controllers.CatalogoCompras
         }
 
         // GET: CClaveproductoservicios
-        public async Task<IActionResult> Index()
+        List<CClaveproductoservicio> listClavServ;
+        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-              return _context.CClaveproductoservicios != null ? 
-                          View(await _context.CClaveproductoservicios.ToListAsync()) :
-                          Problem("Entity set 'DbA8c8a1Aquan6Context.CClaveproductoservicios'  is null.");
+            listClavServ = _context.CClaveproductoservicios.ToList();
+
+            //Paginación
+            //var usuarios1 = _context.TaxRegimes.ToList();
+            var ClavServ = listClavServ.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = _context.CClaveproductoservicios.OrderBy(e => e.IdprodServ).Count(); // Total number of elements
+
+
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+            return View(ClavServ);
+            //Paginación
         }
 
         // GET: CClaveproductoservicios/Details/5

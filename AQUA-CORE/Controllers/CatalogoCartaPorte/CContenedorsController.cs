@@ -19,11 +19,27 @@ namespace AQUA_CORE.Controllers.CatalogoCartaPorte
         }
 
         // GET: CContenedors
-        public async Task<IActionResult> Index()
+        List<CContenedor> listOfCont;
+        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-              return _context.CContenedors != null ? 
-                          View(await _context.CContenedors.ToListAsync()) :
-                          Problem("Entity set 'DbA8c8a1Aquan6Context.CContenedors'  is null.");
+            listOfCont = _context.CContenedors.ToList();
+
+            //Paginación
+            //var usuarios1 = _context.TaxRegimes.ToList();
+            var coont = listOfCont.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = _context.CContenedors.OrderBy(e => e.Idcontenedor).Count(); // Total number of elements
+
+
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+            return View(coont);
+            //Paginación
         }
 
         // GET: CContenedors/Details/5

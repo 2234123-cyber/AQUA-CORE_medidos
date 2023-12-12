@@ -19,11 +19,27 @@ namespace AQUA_CORE.Controllers.ReadingsCatalog
         }
 
         // GET: CMarcasmedidors
-        public async Task<IActionResult> Index()
+        List<CMarcasmedidor> listMed;
+        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-              return _context.CMarcasmedidors != null ? 
-                          View(await _context.CMarcasmedidors.ToListAsync()) :
-                          Problem("Entity set 'DbA8c8a1Aquan6Context.CMarcasmedidors'  is null.");
+            listMed = _context.CMarcasmedidors.ToList();
+
+            //Paginación
+            //var usuarios1 = _context.TaxRegimes.ToList();
+            var med = listMed.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = _context.CMarcasmedidors.OrderBy(e => e.IdMarcaMedidor).Count(); // Total number of elements
+
+
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+            return View(med);
+            //Paginación
         }
 
         // GET: CMarcasmedidors/Details/5

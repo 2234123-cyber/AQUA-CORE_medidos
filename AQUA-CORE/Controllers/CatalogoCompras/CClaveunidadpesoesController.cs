@@ -29,11 +29,27 @@ namespace AQUA_CORE.Controllers.CatalogoCompras
         }
 
         // GET: CClaveunidadpesoes
-        public async Task<IActionResult> Index()
+        List<CClaveunidadpeso> listClavPes;
+        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-              return _context.CClaveunidadpesos != null ? 
-                          View(await _context.CClaveunidadpesos.ToListAsync()) :
-                          Problem("Entity set 'DbA8c8a1Aquan6Context.CClaveunidadpesos'  is null.");
+            listClavPes = _context.CClaveunidadpesos.ToList();
+
+            //Paginación
+            //var usuarios1 = _context.TaxRegimes.ToList();
+            var ClavPes = listClavPes.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = _context.CClaveunidadpesos.OrderBy(e => e.Idpeso).Count(); // Total number of elements
+
+
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+            return View(ClavPes);
+            //Paginación
         }
 
         public async Task<IActionResult> DescargarExcel()
