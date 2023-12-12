@@ -109,33 +109,44 @@
     </tbody>
 </table>
 </div>
-<div id="pagination" class="text-center">
-    @if (ViewBag.TotalPages > 1)
-    {
-        <ul class="pagination">
-            @if (ViewBag.CurrentPage > 1)
-            {
-                @*  <li><a href="#" data-page="1">&laquo; Primera</a></li> *@
+<div>
+    <nav id="pagination" aria-label="Page navigation example">
+        @if (ViewBag.TotalPages > 1)
+        {
+            <ul class="pagination justify-content-center">
+                @if (ViewBag.CurrentPage > 1)
+                {
+                    @* <li class="page-item disabled"><a class="page-link" aria-disabled="true" href="#" data-page="1">&laquo;
+            Primera</a></li> *@
 
-                <li>
+                    <li class="page-item">
 
-                    <a href="#" data-page="@((int)ViewBag.CurrentPage - 1)" class="btn btn-outline-primary">
-                        <span class="fa fa-arrow-left fa-3x" aria-hidden="true" title="Regresar"></span>
-                    </a>
+                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage - 1)"
+                           class="btn btn-outline-primary">
+                            Regresar
+                        </a>
 
-                </li>
-            }
-            @for (int i = 1; i <= ViewBag.TotalPages; i++)
-            {
-                <li class="@(ViewBag.CurrentPage == i ? "active" : "")"><a href="#" data-page="@i">@i</a></li>
-            }
-            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
-            {
-                <li><a href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a></li>
-                <li><a href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a></li>
-            }
-        </ul>
-    }
+                    </li>
+                }
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(ViewBag.CurrentPage == i ? " active"
+                : "" )">
+                        <a class="page-link" href="#" data-page="@i">@i</a>
+                    </li>
+                }
+                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
+                    </li>
+                }
+            </ul>
+        }
+    </nav>
 </div>
 
 <script>
@@ -148,3 +159,5 @@
         }
     });
 </script>
+
+
