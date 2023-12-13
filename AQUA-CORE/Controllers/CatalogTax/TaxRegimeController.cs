@@ -41,10 +41,24 @@ namespace AQUA_CORE.Controllers.TaxCatalog
             //Paginación
         }
         // GET: TaxRegimeController/Details/5
-        public ActionResult Details(int id)
+
+        public async Task<IActionResult> Details(int? id)
         {
-            return View();
+            if (id == null || _context.CRegimenfiscals == null)
+            {
+                return NotFound();
+            }
+
+            var cRegimenfiscal = await _context.CRegimenfiscals
+                .FirstOrDefaultAsync(m => m.IdregimenFiscal == id);
+            if (cRegimenfiscal == null)
+            {
+                return NotFound();
+            }
+
+            return View(cRegimenfiscal);
         }
+
 
         // GET: TaxRegimeController/Create
         public ActionResult Create()
