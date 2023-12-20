@@ -1,0 +1,100 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.Models.CEstacione
+
+    @{
+        ViewData["Title"] = "Delete";
+    }
+
+    <h1>Eliminar</h1>
+
+    <h3>¿Estás seguro que deseas eliminar este registro?</h3>
+    <div>
+        <h4>Estación</h4>
+        <hr />
+        <dl class="row" style="margin-bottom: 15px;">
+
+            <dt class="col-sm-2">
+                Clave de la Estación
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Clave)
+            </dd>
+
+            <dt class="col-sm-2">
+                Clave Id de la Estación
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.ClaveId)
+            </dd>
+
+            <dt class="col-sm-2">
+                Descripcion
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Descripcion)
+            </dd>
+
+            <dt class="col-sm-2">
+                Nacionalidad
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Nacionalidad)
+            </dd>
+
+            <dt class="col-sm-2">
+                Designador
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Designador)
+            </dd>
+
+            <dt class="col-sm-2">
+                Linea
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Linea)
+            </dd>
+
+            <dt class="col-sm-2">
+                Fecha Inicio Vigencia
+            </dt>
+            <dd class="col-sm-10">
+                @{
+                    if (Model.Fivigencia.HasValue)
+                    {
+                        DateTime fecha = new DateTime(Model.Fivigencia.Value.Year, Model.Fivigencia.Value.Month, Model.Fivigencia.Value.Day);
+                        @fecha.ToString("dd-MM-yyyy")
+                    }
+                    else
+                    {
+                        <text>No hay fecha definida</text>
+                    }
+                }
+            </dd>
+
+            <dt class="col-sm-2">
+                Fecha Final Vigencia
+            </dt>
+            <dd class="col-sm-10">
+                @{
+                    if (Model.Ffvigencia.HasValue)
+                    {
+                        DateTime fecha = new DateTime(Model.Ffvigencia.Value.Year, Model.Ffvigencia.Value.Month, Model.Ffvigencia.Value.Day);
+                        @fecha.ToString("dd-MM-yyyy")
+                    }
+                    else
+                    {
+                        <text>No hay fecha definida</text>
+                    }
+                }
+            </dd>
+
+        </dl>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Idestacion" />
+            <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+        </form>
+    </div>
+</div>

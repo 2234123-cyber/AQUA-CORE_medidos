@@ -1,0 +1,91 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.Models.CEstacione
+
+    @{
+        ViewData["Title"] = "Edit";
+    }
+
+    <h1>Editar</h1>
+
+    <h4>Estación</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+
+            <form asp-action="Edit">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <input type="hidden" asp-for="Idestacion" />
+
+                <div class="form-group">
+                    <label asp-for="Clave" class="control-label">Clave de la Estación</label>
+                    <input asp-for="Clave" class="form-control" maxlength="10" />
+                    <p class="help-block">Editar la clave de la Estación</p>
+                    <span asp-validation-for="Clave" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ClaveId" class="control-label">Clave Id de la Estación</label>
+                    <input asp-for="ClaveId" class="form-control" maxlength="20" />
+                    <p class="help-block">Editar la clave Id de la Estación</p>
+                    <span asp-validation-for="ClaveId" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Descripcion" class="control-label">Descripción</label>
+                    <input asp-for="Descripcion" class="form-control" maxlength="200" />
+                    <p class="help-block">Editar la Descripción</p>
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Nacionalidad" class="control-label">Nacionalidad</label>
+                    <input asp-for="Nacionalidad" class="form-control" maxlength="50" />
+                    <p class="help-block">Editar la Nacionalidad</p>
+                    <span asp-validation-for="Nacionalidad" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Designador" class="control-label">Designador</label>
+                    <input asp-for="Designador" class="form-control" maxlength="20" />
+                    <p class="help-block">Editar el Designador</p>
+                    <span asp-validation-for="Designador" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Linea" class="control-label">Linea</label>
+                    <input asp-for="Linea" class="form-control" maxlength="50" />
+                    <p class="help-block">Editar la Linea</p>
+                    <span asp-validation-for="Linea" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Fivigencia" class="control-label">Fecha Inicio Vigencia</label>
+                    <input asp-for="Fivigencia" class="form-control" />
+                    <p class="help-block">Editar la Fecha Inicial de Vigencia</p>
+                    <span asp-validation-for="Fivigencia" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Ffvigencia" class="control-label">Fecha Final Vigencia</label>
+                    <input asp-for="Ffvigencia" class="form-control" />
+                    <p class="help-block">Editar la Fecha Final de Vigencia</p>
+                    <span asp-validation-for="Ffvigencia" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="Guardar" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+</div>
