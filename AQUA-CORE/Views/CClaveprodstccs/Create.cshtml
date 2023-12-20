@@ -17,11 +17,13 @@
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Clave" class="control-label"></label>
                     <input asp-for="Clave" class="form-control" placeholder="Ingresar la clave del producto" />
+                    @* <p class="help-block">Ingrese una clave del producto.</p> *@
                 <span asp-validation-for="Clave" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Descripcion" class="control-label"></label>
                     <input asp-for="Descripcion" class="form-control" placeholder="Ingresar la descripcion" />
+                    @* <p class="help-block">Ingrese la descripción.</p> *@
                 <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">

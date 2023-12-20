@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace AQUA_CORE.Models;
 
@@ -13,7 +14,7 @@ public partial class CTipopermiso
 
     public string? ClaveT { get; set; }
 
-    public DateOnly? Fivigencia { get; set; }
+    public DateTime? Fivigencia { get; set; }
 
-    public DateOnly? Ffvigencia { get; set; }
+    public DateTime? Ffvigencia { get; set; }
 }
