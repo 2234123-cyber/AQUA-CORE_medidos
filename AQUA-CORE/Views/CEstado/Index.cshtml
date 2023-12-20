@@ -9,8 +9,8 @@
 <h1>Estados</h1>
 
 <p>
-        <a asp-action="Create" class="btn btn-outline-primary">Agregar nuevo estado</a>
-        <a asp-action="Pdf" class="btn btn-outline-primary">Imprimir Catalogo</a>
+        <a asp-action="Create" class="btn btn-outline-secondary">Agregar nuevo estado</a>
+        <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo</a>
 </p>
 
 
@@ -41,7 +41,7 @@
             <td>
                 @Html.DisplayFor(modelItem => item.CEstado1)
             </td>
-                    <td style="margin-bottom: 15px;">
+                    <td >
                     <a asp-action="Edit" asp-route-id="@item.Idestado" class="btn btn-outline-primary">Editar</a> |
                     <a asp-action="Details" asp-route-id="@item.Idestado" class="btn btn-outline-secondary">Detalles</a> |
                     <a asp-action="Delete" asp-route-id="@item.Idestado" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>

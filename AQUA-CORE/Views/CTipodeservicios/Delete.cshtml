@@ -1,0 +1,47 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+
+@model AQUA_CORE.Models.CTipodeservicio
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Eliminar</h1>
+
+<h3>¿Estás seguro que deseas eliminar este registro?</h3>
+<div>
+    <h4>Tipo de servicio</h4>
+    <hr />
+    <dl class="row" style="margin-bottom: 15px;">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Clave)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Clave)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Descripcion)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Descripcion)
+        </dd>
+        <dt class="col-sm-2">
+            Fecha de inicio de la vigencia
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Fivigencia, "{0:dd/MM/yyyy}")
+        </dd>
+        <dt class="col-sm-2">
+            Fecha de finalizacion de la vigencia
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Ffvigencia, "{0:dd/MM/yyyy}")
+        </dd>
+    </dl>
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Idtservicio" />
+            <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+        </form>
+</div>

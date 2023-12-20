@@ -1,0 +1,47 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+
+@model AQUA_CORE.Models.COrigenrecurso
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Editar</h1>
+
+<h4>Origen recurso</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="COrigenRecurso1" class="control-label">Codigo de Origen de Recurso</label>
+                <input asp-for="COrigenRecurso1" class="form-control" />
+
+                    <p class="help-block">Editar el codigol codigo de origen de recurso</p>
+
+                <span asp-validation-for="COrigenRecurso1" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Descripcion" class="control-label">Descripcion</label>
+                <input asp-for="Descripcion" class="form-control" />
+
+                    <p class="help-block">Editar la Descripcion</p>
+
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+            <input type="hidden" asp-for="Int" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Guardar" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

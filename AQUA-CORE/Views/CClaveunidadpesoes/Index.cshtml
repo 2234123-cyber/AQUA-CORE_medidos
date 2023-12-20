@@ -11,9 +11,9 @@
     <h1>Clave unidad de peso</h1>
 
     <p>
-        <a asp-action="Create" class="btn btn-outline-primary">Agregar</a>
-        <a asp-action="Pdf" class="btn btn-outline-primary">Imprimir Catalogo</a>
-        <a asp-action="DescargarExcel" class="btn btn-outline-primary">Imprimir Catalogo Excel</a>
+        <a asp-action="Create" class="btn btn-outline-secondary">Agregar</a>
+        <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo</a>
+        <a asp-action="DescargarExcel" class="btn btn-outline-secondary">Imprimir Catalogo Excel</a>
     </p>
     <table class="table" width: 100%;>
         <thead class="table-dark" width: 100%;>
@@ -72,7 +72,7 @@
             <td>
                 @Html.DisplayFor(modelItem => item.Bandera)
             </td>
-       <td style="margin-bottom: 15px;">
+       <td>
                     <a asp-action="Edit" asp-route-id="@item.Idpeso" class="btn btn-outline-primary">Editar</a> |
                     <a asp-action="Details" asp-route-id="@item.Idpeso" class="btn btn-outline-secondary">Detalles</a> |
                         <a asp-action="Delete" asp-route-id="@item.Idpeso" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>

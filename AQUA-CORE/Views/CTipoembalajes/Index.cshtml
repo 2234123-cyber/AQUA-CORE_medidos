@@ -1,0 +1,125 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+
+@model IEnumerable<AQUA_CORE.Models.CTipoembalaje>
+
+@{
+        ViewBag.Title = "Index";
+        Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Tipo de embalaje</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-outline-secondary">Agregar un Tipo de embalaje</a>
+</p>
+<table class="table" width: 100%;>
+    <thead class="table-dark" width: 100%;>
+        <tr>
+                <th scope="col" style="margin-bottom: 15px;">
+                    Clave De Asignacion
+            </th>
+                <th scope="col" style="margin-bottom: 15px;">
+                    @Html.DisplayNameFor(model => model.Descripcion)
+            </th>
+                <th scope="col" style="margin-bottom: 15px;">
+                    Fecha de inicio de la vigencia
+            </th>
+                <th scope="col" style="margin-bottom: 15px;">
+                    Fecha de finalizacion de la vigencia
+                </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ClaveDeAsignacion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Descripcion)
+            </td>
+            <td>
+                        @Html.DisplayFor(modelItem => item.Fivigencia, "{0:dd/MM/yyyy}")
+            </td>
+            <td>
+                        @Html.DisplayFor(modelItem => item.Ffvigencia, "{0:dd/MM/yyyy}")
+            </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Idtembalaje"
+                           class="btn btn-outline-primary">Editar</a> |
+                        <a asp-action="Details" asp-route-id="@item.Idtembalaje"
+                           class="btn btn-outline-secondary">Detalles</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Idtembalaje"
+                           class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                    </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+
+    <script>
+        // Espera a que el documento esté listo
+        $(document).ready(function () {
+            // Selecciona el botón por su identificador
+            $('#btnCrearNuevo').click(function () {
+                // Redirige a la acción de creación
+                window.location.href = '@Url.Action("Create", "CTipoembalajes")';
+            });
+        });
+    </script>
+
+
+
+    <div>
+        <nav id="pagination" aria-label="Page navigation example">
+            @if (ViewBag.TotalPages > 1)
+            {
+                <ul class="pagination justify-content-center">
+                    @if (ViewBag.CurrentPage > 1)
+                    {
+                        @* <li class="page-item disabled"><a class="page-link" aria-disabled="true" href="#" data-page="1">&laquo;
+                Primera</a></li> *@
+
+                        <li class="page-item">
+
+                            <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage - 1)"
+                               class="btn btn-outline-primary">
+                                Regresar
+                            </a>
+
+                        </li>
+                    }
+                    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                    {
+                        <li class="page-item @(ViewBag.CurrentPage == i ? " active"
+                : "" )">
+                            <a class="page-link" href="#" data-page="@i">@i</a>
+                        </li>
+                    }
+                    @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                    {
+                        <li class="page-item">
+                            <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
+                        </li>
+                    }
+                </ul>
+            }
+        </nav>
+    </div>
+
+    <script>
+        // Manejar clics en los enlaces de paginación
+        document.getElementById("pagination").addEventListener("click", function (e) {
+            if (e.target.tagName === "A") {
+                e.preventDefault();
+                var page = parseInt(e.target.getAttribute("data-page"));
+                window.location.href = "@Url.Action("Index")" + "?page=" + page;
+            }
+        });
+    </script>

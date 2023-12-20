@@ -1,0 +1,55 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+
+@model AQUA_CORE.Models.CTipoestacion
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Agregar</h1>
+
+<h4>Tipo de estacion</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                    <label asp-for="ClaveEstacion" class="control-label">Clave de la estacion</label>
+                <input asp-for="ClaveEstacion" class="form-control" />
+                <span asp-validation-for="ClaveEstacion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                    <label asp-for="DescripcionEstacion" class="control-label">Descripcion de la estacion</label>
+                <input asp-for="DescripcionEstacion" class="form-control" />
+                <span asp-validation-for="DescripcionEstacion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                    <label asp-for="ClaveTransporte" class="control-label"> Clave del transporte</label>
+                <input asp-for="ClaveTransporte" class="form-control" />
+                <span asp-validation-for="ClaveTransporte" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Fivigencia" class="control-label">Fecha de inicio de la vigencia</label>
+                    <input asp-for="Fivigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Ingresar la fecha de inicio de la vigencia" />
+                <span asp-validation-for="Fivigencia" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Ffvigencia" class="control-label">Fecha de la finelizacion de la vigencia</label>
+                    <input asp-for="Ffvigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Ingresar la fecha de finalizacion de la vigencia" />
+                <span asp-validation-for="Ffvigencia" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Agregar" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

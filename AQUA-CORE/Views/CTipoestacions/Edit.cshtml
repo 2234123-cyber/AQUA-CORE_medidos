@@ -1,0 +1,60 @@
+﻿@model AQUA_CORE.Models.CTipoestacion
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Editar</h1>
+
+<h4>Tipo de estacion</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Idtestacion" />
+            <div class="form-group">
+                <label asp-for="ClaveEstacion" class="control-label">Clave de estacion</label>
+                <input asp-for="ClaveEstacion" class="form-control" />
+
+                <p class="help-block">Editar la clave de la estacion</p>
+
+                <span asp-validation-for="ClaveEstacion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DescripcionEstacion" class="control-label">Descripcion de estacion</label>
+                <input asp-for="DescripcionEstacion" class="form-control" />
+
+                <p class="help-block">Editar la descripcion</p>
+
+                <span asp-validation-for="DescripcionEstacion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClaveTransporte" class="control-label"> Clave de transporte</label>
+                <input asp-for="ClaveTransporte" class="form-control" />
+
+                <p class="help-block">Editar la clave del transporte</p>
+
+                <span asp-validation-for="ClaveTransporte" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Fivigencia" class="control-label">Fecha de inicio de la vigencia</label>
+                <input asp-for="Fivigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" />
+                <span asp-validation-for="Fivigencia" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Ffvigencia" class="control-label">Fecha de finalizacion de la vigencia</label>
+                <input asp-for="Ffvigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" />
+                <span asp-validation-for="Ffvigencia" class="text-danger"></span>
+            </div>
+            <div class="form-group" style="margin-bottom: 15px;">
+                <input type="submit" value="Guardar" class="btn btn-primary" /> |
+                <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

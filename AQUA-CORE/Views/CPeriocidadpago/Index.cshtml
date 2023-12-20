@@ -9,8 +9,8 @@
 <h1>Periocidad de Pagos</h1>
 
 <p>
-        <a asp-action="Create" class="btn btn-outline-primary">Agregar Periocidad </a>
-        <a asp-action="Pdf" class="btn btn-outline-primary">Imprimir Catalogo</a>
+        <a asp-action="Create" class="btn btn-outline-secondary">Agregar Periocidad </a>
+        <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo</a>
     </p>
 <table class="table" width: 100%;>
     <thead class="table-dark" width: 100%;>
@@ -33,7 +33,7 @@
             <td>
                 @Html.DisplayFor(modelItem => item.Descripcion)
             </td>
-                    <td style="margin-bottom: 15px;">
+                    <td>
                         <a asp-action="Edit" asp-route-id="@item.IdperiocidadPago" class="btn btn-outline-primary">Editar</a> |
                         <a asp-action="Details" asp-route-id="@item.IdperiocidadPago" class="btn btn-outline-secondary">Detalles</a> |
                         <a asp-action="Delete" asp-route-id="@item.IdperiocidadPago" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>

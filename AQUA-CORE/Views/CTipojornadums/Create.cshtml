@@ -1,0 +1,40 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+
+@model AQUA_CORE.Models.CTipojornadum
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Agregar</h1>
+
+<h4>Tipo de jornada</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                    <label asp-for="ClaveTipoComprobante" class="control-label">Clave de tipo de comprobante</label>
+                    <input asp-for="ClaveTipoComprobante" class="form-control" placeholder="Ingresa la clave de tipo de comprobate" />
+                <span asp-validation-for="ClaveTipoComprobante" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Descripcion" class="control-label"></label>
+                    <input asp-for="Descripcion" class="form-control" placeholder="Ingresa la descripcion" />
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Agregar" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

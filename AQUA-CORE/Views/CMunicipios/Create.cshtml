@@ -1,0 +1,44 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model AQUA_CORE.Models.CMunicipio
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+    <h1>Agregar</h1>
+
+<h4>Municipio</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="CMunicipio1" class="control-label">Clave del Municipio</label>
+                    <input asp-for="CMunicipio1" class="form-control" placeholder="Ingresa la clave del Municipio" />
+                <span asp-validation-for="CMunicipio1" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CEstado" class="control-label">Clave del Estado</label>
+                    <input asp-for="CEstado" class="form-control" placeholder="Ingresa la clave del Estado" />
+                <span asp-validation-for="CEstado" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Descripcion" class="control-label"></label>
+                    <input asp-for="Descripcion" class="form-control" placeholder="Descripcion" />
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Agregar" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

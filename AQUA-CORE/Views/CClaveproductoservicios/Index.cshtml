@@ -8,7 +8,7 @@
 <h1>Clave productos servicios</h1>
 
 <p>
-        <a asp-action="Create" class="btn btn-outline-primary">Agregar clave producto servicio </a>
+        <a asp-action="Create" class="btn btn-outline-primary">Agregar clave de producto de servicio </a>
 </p>
     <table class="table" width: 100%;>
         <thead class="table-dark" width: 100%;>
@@ -31,7 +31,7 @@
             <td>
                 @Html.DisplayFor(modelItem => item.Descripcion)
             </td>
-                    <td style="margin-bottom: 15px;">
+                    <td >
                         <a asp-action="Edit" asp-route-id="@item.IdprodServ" class="btn btn-outline-primary">Editar</a> |
                         <a asp-action="Details" asp-route-id="@item.IdprodServ" class="btn btn-outline-secondary">Detalles</a> |
                         <a asp-action="Delete" asp-route-id="@item.IdprodServ" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
