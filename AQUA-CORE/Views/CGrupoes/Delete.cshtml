@@ -1,0 +1,47 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.Models.CGrupo
+
+    @{
+        ViewData["Title"] = "Delete";
+    }
+
+    <h1>Eliminar</h1>
+
+    <h3>¿Estás seguro que deseas eliminar este registro?</h3>
+    <div>
+        <h4>Grupo</h4>
+        <hr />
+        <dl class="row" style="margin-bottom: 15px;">
+
+            <dt class="col-sm-2">
+                Descripción
+            </dt>
+            <dd class="col-sm-10">
+                @{
+                    if (Model.Descripcion != null)
+                    {
+                        @Html.DisplayFor(model => model.Descripcion)
+                    }
+                    else
+                    {
+                        <text>No hay Descripción definida</text>
+                    }
+                }
+            </dd>
+            
+            <dt class="col-sm-2">
+                Clave del Grupo
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.ClaveGrupo)
+            </dd>
+
+        </dl>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Idgrupo" />
+            <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+        </form>
+    </div>
+</div>

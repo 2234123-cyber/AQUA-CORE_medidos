@@ -30,7 +30,7 @@ namespace AQUA_CORE.Controllers
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CDiametros.OrderBy(e => e.Iddiam).Count(); // Total number of elements
+            int count = _context.CEstaciones.OrderBy(e => e.Idestacion).Count(); // Total number of elements
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;

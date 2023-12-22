@@ -17,42 +17,96 @@
                 Clave de la Estación
             </dt>
             <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.Clave)
+                @{
+                    if (Model.Clave != null)
+                    {
+                        @Html.DisplayFor(model => model.Clave)
+                    }
+                    else
+                    {
+                        <text>No hay Clave definida</text>
+                    }
+                }
             </dd>
 
             <dt class="col-sm-2">
                 Clave Id de la Estación
             </dt>
             <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.ClaveId)
+                @{
+                    if (Model.ClaveId != null)
+                    {
+                        @Html.DisplayFor(model => model.ClaveId)
+                    }
+                    else
+                    {
+                        <text>No hay Clave Id definida</text>
+                    }
+                }
             </dd>
 
             <dt class="col-sm-2">
                 Descripción
             </dt>
             <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.Descripcion)
+                @{
+                    if (Model.Descripcion != null)
+                    {
+                        @Html.DisplayFor(model => model.Descripcion)
+                    }
+                    else
+                    {
+                        <text>No hay Descripción definida</text>
+                    }
+                }
             </dd>
 
             <dt class="col-sm-2">
                 Nacionalidad
             </dt>
             <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.Nacionalidad)
+                @{
+                    if (Model.Nacionalidad != null)
+                    {
+                        @Html.DisplayFor(model => model.Nacionalidad)
+                    }
+                    else
+                    {
+                        <text>No hay Nacionalidad definida</text>
+                    }
+                }
             </dd>
 
             <dt class="col-sm-2">
                 Designador
             </dt>
             <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.Designador)
+                @{
+                    if (Model.Designador != null)
+                    {
+                        @Html.DisplayFor(model => model.Designador)
+                    }
+                    else
+                    {
+                        <text>No hay Designador definido</text>
+                    }
+                }
             </dd>
 
             <dt class="col-sm-2">
                 Linea
             </dt>
             <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.Linea)
+                @{
+                    if (Model.Linea != null)
+                    {
+                        @Html.DisplayFor(model => model.Linea)
+                    }
+                    else
+                    {
+                        <text>No hay Linea definida</text>
+                    }
+                }
             </dd>
 
             <dt class="col-sm-2">

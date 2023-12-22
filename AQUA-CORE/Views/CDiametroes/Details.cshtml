@@ -12,7 +12,7 @@
         <h4>Diámetro</h4>
         <hr />
         <dl class="row" style="margin-bottom: 15px;">
-            
+
             <dt class="col-sm-2">
                 Clave del Diámetro
             </dt>
@@ -24,7 +24,16 @@
                 Descripción
             </dt>
             <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.Descripcion)
+                @{
+                    if (Model.Descripcion != null)
+                    {
+                        @Html.DisplayFor(model => model.Descripcion)
+                    }
+                    else
+                    {
+                        <text>No hay Descripción definida</text>
+                    }
+                }
             </dd>
 
         </dl>

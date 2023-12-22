@@ -30,11 +30,9 @@ public partial class CEstacione
     [DataType(DataType.Date)]
     [DisplayFormat(DataFormatString = "{0:YYY-MM-dd}")]
     public DateTime? Fivigencia { get; set; }
-    //public DateOnly? Fivigencia { get; set; }
 
     //[DisplayFormat(DataFormatString = "{0:dd-MM-yyyy}", ApplyFormatInEditMode = true)]
     [DataType(DataType.Date)]
     [DisplayFormat(DataFormatString = "{0:YYY-MM-dd}")]
     public DateTime? Ffvigencia { get; set; }
-    //public DateOnly? Ffvigencia { get; set; }
 }

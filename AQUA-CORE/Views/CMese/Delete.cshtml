@@ -1,0 +1,31 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.Models.CMese
+
+    @{
+        ViewData["Title"] = "Delete";
+    }
+
+    <h1>Eliminar</h1>
+
+    <h3>¿Estás seguro que deseas eliminar este registro?</h3>
+    <div>
+        <h4>Mes</h4>
+        <hr />
+        <dl class="row" style="margin-bottom: 15px;">
+
+            <dt class="col-sm-2">
+                Mes
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Mes)
+            </dd>
+
+        </dl>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Idmes" />
+            <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+        </form>
+    </div>
+</div>

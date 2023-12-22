@@ -1,0 +1,64 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.Models.CMonedum
+
+    @{
+        ViewData["Title"] = "Edit";
+    }
+
+    <h1>Editar</h1>
+
+    <h4>Moneda</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+
+            <form asp-action="Edit">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <input type="hidden" asp-for="Idmoneda" />
+
+                <div class="form-group">
+                    <label asp-for="ClaveMoneda" class="control-label">Clave de Moneda</label>
+                    <input asp-for="ClaveMoneda" class="form-control" placeholder="Ingresa la Clave de Moneda" />
+                    <p class="help-block">Editar la clave de Moneda</p>
+                    <span asp-validation-for="ClaveMoneda" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Descripcion" class="control-label">Descripción</label>
+                    <input asp-for="Descripcion" class="form-control" placeholder="Ingresa una Descripción" />
+                    <p class="help-block">Editar la Descripción</p>
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="NoDecimales" class="control-label">Numero de Decimales</label>
+                    <input asp-for="NoDecimales" class="form-control" placeholder="Ingresa el Numero de Decimales" min="0" pattern="\d+" title="Solo se permiten números enteros positivos" />
+                    <p class="help-block">Editar el Numero de Decimales</p>
+                    <span asp-validation-for="NoDecimales" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Variacion" class="control-label">Variación</label>
+                    <input asp-for="Variacion" class="form-control" placeholder="Ingresa la Variación" min="0" pattern="\d+" title="Solo se permiten números enteros positivos" />
+                    <p class="help-block">Editar la Variación</p>
+                    <span asp-validation-for="Variacion" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="Guardar" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+</div>
