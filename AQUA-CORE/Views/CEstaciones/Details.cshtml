@@ -116,8 +116,9 @@
                 @{
                     if (Model.Fivigencia.HasValue)
                     {
-                        DateTime fecha = new DateTime(Model.Fivigencia.Value.Year, Model.Fivigencia.Value.Month, Model.Fivigencia.Value.Day);
-                        @fecha.ToString("dd-MM-yyyy")
+                        // DateTime fecha = new DateTime(Model.Fivigencia.Value.Year, Model.Fivigencia.Value.Month, Model.Fivigencia.Value.Day); ya no es necesario
+                        //@fecha.ToString("dd-MM-yyyy")
+                        @Model.Fivigencia.Value.ToString("dd-MM-yyyy")
                     }
                     else
                     {
@@ -133,8 +134,9 @@
                 @{
                     if (Model.Ffvigencia.HasValue)
                     {
-                        DateTime fecha = new DateTime(Model.Ffvigencia.Value.Year, Model.Ffvigencia.Value.Month, Model.Ffvigencia.Value.Day);
-                        @fecha.ToString("dd-MM-yyyy")
+                        // DateTime fecha = new DateTime(Model.Ffvigencia.Value.Year, Model.Ffvigencia.Value.Month, Model.Ffvigencia.Value.Day); ya no es necesario
+                        //@fecha.ToString("dd-MM-yyyy")
+                        @Model.Ffvigencia.Value.ToString("dd-MM-yyyy")
                     }
                     else
                     {

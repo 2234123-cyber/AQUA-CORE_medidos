@@ -1,0 +1,248 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.Models.CMaterialpeligroso
+
+    @{
+        ViewData["Title"] = "Delete";
+    }
+
+    <h1>Eliminar</h1>
+
+    <h3>¿Estás seguro que deseas eliminar este registro?</h3>
+    <div>
+        <h4>Material Peligroso</h4>
+        <hr />
+        <dl class="row" style="margin-bottom: 15px;">
+
+            <dt class="col-sm-2">
+                Clave del Material Peligroso
+            </dt>
+            <dd class="col-sm-10">
+                @{
+                    if (Model.ClaveMatP != null)
+                    {
+                        @Html.DisplayFor(model => model.ClaveMatP)
+                    }
+                    else
+                    {
+                        <text>No hay Clave del Material Peligroso definida</text>
+                    }
+                }
+            </dd>
+
+            <dt class="col-sm-2">
+                Descripción
+            </dt>
+            <dd class="col-sm-10">
+                @{
+                    if (Model.Descripcion != null)
+                    {
+                        @Html.DisplayFor(model => model.Descripcion)
+                    }
+                    else
+                    {
+                        <text>No hay Descripción definida</text>
+                    }
+                }
+            </dd>
+
+            <dt class="col-sm-2">
+                Clase div
+            </dt>
+            <dd class="col-sm-10">
+                @{
+                    if (Model.Clasediv != null)
+                    {
+                        @Html.DisplayFor(model => model.Clasediv)
+                    }
+                    else
+                    {
+                        <text>No hay Clase div definida</text>
+                    }
+                }
+            </dd>
+
+            <dt class="col-sm-2">
+                Peligro Sec
+            </dt>
+            <dd class="col-sm-10">
+                @{
+                    if (Model.PeligSec != null)
+                    {
+                        @Html.DisplayFor(model => model.PeligSec)
+                    }
+                    else
+                    {
+                        <text>No hay Peligro Sec definido</text>
+                    }
+                }
+            </dd>
+
+            <dt class="col-sm-2">
+                Grupo Emb Env
+            </dt>
+            <dd class="col-sm-10">
+                @{
+                    if (Model.GrupoEmbEnv != null)
+                    {
+                        @Html.DisplayFor(model => model.GrupoEmbEnv)
+                    }
+                    else
+                    {
+                        <text>No hay Grupo Emb Env definido</text>
+                    }
+                }
+            </dd>
+
+            <dt class="col-sm-2">
+                Disp Esp
+            </dt>
+            <dd class="col-sm-10">
+                @{
+                    if (Model.DispEsp != null)
+                    {
+                        @Html.DisplayFor(model => model.DispEsp)
+                    }
+                    else
+                    {
+                        <text>No hay Disp Esp definido</text>
+                    }
+                }
+            </dd>
+
+            <dt class="col-sm-2">
+                Cant Lim
+            </dt>
+            <dd class="col-sm-10">
+                @{
+                    if (Model.CantLim != null)
+                    {
+                        @Html.DisplayFor(model => model.CantLim)
+                    }
+                    else
+                    {
+                        <text>No hay Cant Lim definida</text>
+                    }
+                }
+            </dd>
+
+            <dt class="col-sm-2">
+                Cant Exp
+            </dt>
+            <dd class="col-sm-10">
+                @{
+                    if (Model.CantExp != null)
+                    {
+                        @Html.DisplayFor(model => model.CantExp)
+                    }
+                    else
+                    {
+                        <text>No hay Cant Exp definida</text>
+                    }
+                }
+            </dd>
+
+            <dt class="col-sm-2">
+                Embalaje
+            </dt>
+            <dd class="col-sm-10">
+                @{
+                    if (Model.Embalaje != null)
+                    {
+                        @Html.DisplayFor(model => model.Embalaje)
+                    }
+                    else
+                    {
+                        <text>No hay Embalaje definido</text>
+                    }
+                }
+            </dd>
+
+            <dt class="col-sm-2">
+                Rig
+            </dt>
+            <dd class="col-sm-10">
+                @{
+                    if (Model.Rig != null)
+                    {
+                        @Html.DisplayFor(model => model.Rig)
+                    }
+                    else
+                    {
+                        <text>No hay Rig definido</text>
+                    }
+                }
+            </dd>
+
+            <dt class="col-sm-2">
+                Cisterna
+            </dt>
+            <dd class="col-sm-10">
+                @{
+                    if (Model.Cisternas != null)
+                    {
+                        @Html.DisplayFor(model => model.Cisternas)
+                    }
+                    else
+                    {
+                        <text>No hay Cisterna definida</text>
+                    }
+                }
+            </dd>
+
+            <dt class="col-sm-2">
+                Contenedor
+            </dt>
+            <dd class="col-sm-10">
+                @{
+                    if (Model.Contenedores != null)
+                    {
+                        @Html.DisplayFor(model => model.Contenedores)
+                    }
+                    else
+                    {
+                        <text>No hay Contenedor definido</text>
+                    }
+                }
+            </dd>
+
+            <dt class="col-sm-2">
+                Fecha Inicial
+            </dt>
+            <dd class="col-sm-10">
+                @{
+                    if (Model.FechaIn.HasValue)
+                    {
+                        @Model.FechaIn.Value.ToString("dd-MM-yyyy")
+                    }
+                    else
+                    {
+                        <text>No hay Fecha Inicial definida</text>
+                    }
+                }
+            </dd>
+
+            <dt class="col-sm-2">
+                Fecha Final
+            </dt>
+            <dd class="col-sm-10">
+                @{
+                    if (Model.FechaFin.HasValue)
+                    {
+                        @Model.FechaFin.Value.ToString("dd-MM-yyyy")
+                    }
+                    else
+                    {
+                        <text>No hay Fecha Final definida</text>
+                    }
+                }
+            </dd>
+
+        </dl>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="IdmatP" />
+            <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+        </form>
+    </div>
+</div>

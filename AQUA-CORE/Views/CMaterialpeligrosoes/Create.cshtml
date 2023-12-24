@@ -1,0 +1,118 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.Models.CMaterialpeligroso
+
+    @{
+        ViewData["Title"] = "Create";
+    }
+
+    <h1>Agregar</h1>
+
+    <h4>Material Peligroso</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+
+            <form asp-action="Create">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="ClaveMatP" class="control-label">Clave del Material Peligroso</label>
+                    <input asp-for="ClaveMatP" class="form-control" placeholder="Ingresa la Clave del Material Peligroso" />
+                    <span asp-validation-for="ClaveMatP" class="text-danger"></span>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Descripcion" class="control-label">Descripción</label>
+                    <input asp-for="Descripcion" class="form-control" placeholder="Ingresa una Descripción" />
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Clasediv" class="control-label">Clase div</label>
+                    <input asp-for="Clasediv" class="form-control" placeholder="Ingresa una Clase div" />
+                    <span asp-validation-for="Clasediv" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="PeligSec" class="control-label">Peligro Sec</label>
+                    <input asp-for="PeligSec" class="form-control" placeholder="Ingresa un Peligro Sec" />
+                    <span asp-validation-for="PeligSec" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="GrupoEmbEnv" class="control-label">Grupo Emb Env</label>
+                    <input asp-for="GrupoEmbEnv" class="form-control" placeholder="Ingresa un Grupo Emb Env" />
+                    <span asp-validation-for="GrupoEmbEnv" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="DispEsp" class="control-label">Disp Esp</label>
+                    <input asp-for="DispEsp" class="form-control" placeholder="Ingresa un Disp Esp" />
+                    <span asp-validation-for="DispEsp" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="CantLim" class="control-label">Cant Lim</label>
+                    <input asp-for="CantLim" class="form-control" placeholder="Ingresa una Cant Lim" />
+                    <span asp-validation-for="CantLim" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="CantExp" class="control-label">Cant Exp</label>
+                    <input asp-for="CantExp" class="form-control" placeholder="Ingresa una Cant Exp" />
+                    <span asp-validation-for="CantExp" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Embalaje" class="control-label">Embalaje</label>
+                    <input asp-for="Embalaje" class="form-control" placeholder="Ingresa un Embalaje" />
+                    <span asp-validation-for="Embalaje" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Rig" class="control-label">Rig</label>
+                    <input asp-for="Rig" class="form-control" placeholder="Ingresa un Rig" />
+                    <span asp-validation-for="Rig" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Cisternas" class="control-label">Cisterna</label>
+                    <input asp-for="Cisternas" class="form-control" placeholder="Ingresa una Cisterna" />
+                    <span asp-validation-for="Cisternas" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Contenedores" class="control-label">Contenedor</label>
+                    <input asp-for="Contenedores" class="form-control" placeholder="Ingresa un Contenedor" />
+                    <span asp-validation-for="Contenedores" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="FechaIn" class="control-label">Fecha Inicial</label>
+                    <input asp-for="FechaIn" class="form-control" />
+                    <span asp-validation-for="FechaIn" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="FechaFin" class="control-label">Fecha Final</label>
+                    <input asp-for="FechaFin" class="form-control" />
+                    <span asp-validation-for="FechaFin" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Agregar" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+</div>
