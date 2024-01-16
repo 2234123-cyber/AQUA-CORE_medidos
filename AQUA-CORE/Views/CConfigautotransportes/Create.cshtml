@@ -14,7 +14,7 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="ClaveNom" class="control-label">Clave nombre</label>
-                <input asp-for="ClaveNom" class="form-control" placeholder="Ingresa la descripción" />
+                <input asp-for="ClaveNom" class="form-control" placeholder="Ingresa la clave" />
                 @* <p class="help-block">Ingrese una descripción.</p> *@
                 <span asp-validation-for="ClaveNom" class="text-danger"></span>
             </div>
@@ -26,24 +26,24 @@
             </div>
             <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="NoEjes" class="control-label">Número de ejes</label>
-                <input asp-for="NoEjes" class="form-control" placeholder="Ingresa la descripción" />
+                <input asp-for="NoEjes" class="form-control" placeholder="Ingresar el número de ejes" />
                 @* <p class="help-block">Ingrese una descripción.</p> *@
                 <span asp-validation-for="NoEjes" class="text-danger"></span>
             </div>
             <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="NoLlantas" class="control-label">Número de llantas</label>
-                <input asp-for="NoLlantas" class="form-control" placeholder="Ingresa la descripción" />
+                <input asp-for="NoLlantas" class="form-control" placeholder="Ingresar el número de llantas" />
                 <span asp-validation-for="NoLlantas" class="text-danger"></span>
             </div>
             <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="FechaIn" class="control-label">Fecha inicial</label>
-                <input asp-for="FechaIn" class="form-control" placeholder="Ingresa la descripción" />
+                <input asp-for="FechaIn" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Ingresar la fecha iniciañ" />
                 @* <p class="help-block">Ingrese una descripción.</p> *@
                 <span asp-validation-for="FechaIn" class="text-danger"></span>
             </div>
             <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="FechaFin" class="control-label">Fecha final</label>
-                <input asp-for="FechaFin" class="form-control" placeholder="Ingresa la descripción" />
+                <input asp-for="FechaFin" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Ingresar la fecha final" />
                 @* <p class="help-block">Ingrese una descripción.</p> *@
                 <span asp-validation-for="FechaFin" class="text-danger"></span>
             </div>
