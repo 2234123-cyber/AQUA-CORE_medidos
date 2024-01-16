@@ -6,7 +6,7 @@
     ViewData["Title"] = "Create";
 }
 
-<h1>Crear</h1>
+<h1>Agregar</h1>
 
 <h4>Marcas de medidores</h4>
 <hr />
@@ -16,17 +16,20 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="IdMarca" class="control-label">Id Marca</label>
-                <input asp-for="IdMarca" class="form-control" />
+                <input asp-for="IdMarca" class="form-control" placeholder="Ingresa la descripción"/>
+                    @* <p class="help-block">Ingrese una descripción.</p> *@
                 <span asp-validation-for="IdMarca" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Descripcion" class="control-label">Descripción</label>
-                <input asp-for="Descripcion" class="form-control" />
+                    <input asp-for="Descripcion" class="form-control" placeholder="Ingresa la descripción" />
+                    @* <p class="help-block">Ingrese una descripción.</p> *@
                 <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Digitos" class="control-label">Dígitos</label>
-                <input asp-for="Digitos" class="form-control" />
+                    <input asp-for="Digitos" class="form-control" placeholder="Ingresa la descripción" />
+                    @* <p class="help-block">Ingrese una descripción.</p> *@
                 <span asp-validation-for="Digitos" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
