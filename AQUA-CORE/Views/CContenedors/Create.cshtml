@@ -6,7 +6,7 @@
     ViewData["Title"] = "Create";
 }
 
-<h1>Crear</h1>
+<h1>Agregar</h1>
 
 <h4>Contenedor</h4>
 <hr />
@@ -16,28 +16,33 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="CColonia" class="control-label">Colonia</label>
-                <input asp-for="CColonia" class="form-control" />
+                    <input asp-for="CColonia" class="form-control" placeholder="Ingresar colonia" />
+                    @* <p class="help-block">Ingrese una descripción.</p> *@
                 <span asp-validation-for="CColonia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="CCodigoPostal" class="control-label">Código postal</label>
-                <input asp-for="CCodigoPostal" class="form-control" />
+                    <input asp-for="CCodigoPostal" class="form-control" placeholder="Ingresar el código postal" />
+                    @* <p class="help-block">Ingrese una descripción.</p> *@
                 <span asp-validation-for="CCodigoPostal" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="NomAsentamiento" class="control-label">Nombre del asentamiento</label>
-                <input asp-for="NomAsentamiento" class="form-control" />
-                <span asp-validation-for="NomAsentamiento" class="text-danger"></span>
+                    <input asp-for="NomAsentamiento" class="form-control" placeholder="Ingresar el nombre del asentamiento " />
+                    @* <p class="help-block">Ingrese una descripción.</p> *@
+                    <span asp-validation-for="NomAsentamiento" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Fivigencia" class="control-label"></label>
-                <input asp-for="Fivigencia" class="form-control" />
-                <span asp-validation-for="Fivigencia" class="text-danger"></span>
+                <label asp-for="Fivigencia" class="control-label">Fecha inicial de vigencia</label>
+                    <input asp-for="Fivigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Ingresar la fecha inicial de vigencia" />
+                    @* <p class="help-block">Ingrese una descripción.</p> *@
+                    <span asp-validation-for="Fivigencia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Ffvigencia" class="control-label"></label>
-                <input asp-for="Ffvigencia" class="form-control" />
-                <span asp-validation-for="Ffvigencia" class="text-danger"></span>
+                <label asp-for="Ffvigencia" class="control-label">Fecha final de vigencia</label>
+                    <input asp-for="Ffvigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Ingresar la fecha final de vigencia" />
+                    @* <p class="help-block">Ingrese una descripción.</p> *@
+                    <span asp-validation-for="Ffvigencia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <input type="submit" value="Agregar" class="btn btn-primary" />

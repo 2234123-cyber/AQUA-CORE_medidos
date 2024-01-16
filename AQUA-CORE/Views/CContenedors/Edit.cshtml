@@ -18,26 +18,31 @@
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="CColonia" class="control-label">Colonia</label>
                 <input asp-for="CColonia" class="form-control" />
+                    <p class="help-block" style="color: #555; font-style: italic;">Editar colonia.</p>
                 <span asp-validation-for="CColonia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="CCodigoPostal" class="control-label">Código postal</label>
                 <input asp-for="CCodigoPostal" class="form-control" />
+                    <p class="help-block" style="color: #555; font-style: italic;">Editar el código postal.</p>
                 <span asp-validation-for="CCodigoPostal" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="NomAsentamiento" class="control-label">Nombre del asentamiento</label>
                 <input asp-for="NomAsentamiento" class="form-control" />
+                    <p class="help-block" style="color: #555; font-style: italic;">Editar el nombre del asentamiento.</p>
                 <span asp-validation-for="NomAsentamiento" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Fivigencia" class="control-label"></label>
-                <input asp-for="Fivigencia" class="form-control" />
+                <label asp-for="Fivigencia" class="control-label">Fecha inicial de vigencia</label>
+                    <input asp-for="Fivigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" />
+                    <p class="help-block" style="color: #555; font-style: italic;">Editar la fecha inicial de la vigencia.</p>
                 <span asp-validation-for="Fivigencia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Ffvigencia" class="control-label"></label>
-                <input asp-for="Ffvigencia" class="form-control" />
+                <label asp-for="Ffvigencia" class="control-label">Fecha final de vigencia</label>
+                    <input asp-for="Ffvigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" />
+                    <p class="help-block" style="color: #555; font-style: italic;">Editar la fecha final de la vigencia.</p>
                 <span asp-validation-for="Ffvigencia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
