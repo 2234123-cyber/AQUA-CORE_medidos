@@ -6,7 +6,7 @@
     ViewData["Title"] = "Create";
 }
 
-<h1>Crear</h1>
+<h1>Agregar</h1>
 
 <h4>Derechos de paso</h4>
 <hr />
@@ -15,43 +15,43 @@
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="ClavePaso" class="control-label">Clave paso</label>
-                <input asp-for="ClavePaso" class="form-control" />
+                <label asp-for="ClavePaso" class="control-label">Clave de paso</label>
+                    <input asp-for="ClavePaso" class="form-control" placeholder="Ingresar la clave de paso" />
                 <span asp-validation-for="ClavePaso" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="DerechoPaso" class="control-label">Derecho paso</label>
-                <input asp-for="DerechoPaso" class="form-control" />
+                <label asp-for="DerechoPaso" class="control-label">Derecho de paso</label>
+                    <input asp-for="DerechoPaso" class="form-control" placeholder="Ingresar el derecho de paso" />
                 <span asp-validation-for="DerechoPaso" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Entre" class="control-label"></label>
-                <input asp-for="Entre" class="form-control" />
+                <label asp-for="Entre" class="control-label">Entre</label>
+                    <input asp-for="Entre" class="form-control" placeholder="Ingresar un entre" />
                 <span asp-validation-for="Entre" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Hasta" class="control-label"></label>
-                <input asp-for="Hasta" class="form-control" />
+                <label asp-for="Hasta" class="control-label">Hasta</label>
+                    <input asp-for="Hasta" class="form-control" placeholder="Ingresar un hasta" />
                 <span asp-validation-for="Hasta" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="OtorgaRecibe" class="control-label">Otorga recibe</label>
-                <input asp-for="OtorgaRecibe" class="form-control" />
+                    <input asp-for="OtorgaRecibe" class="form-control" placeholder="Ingresar el otorga recibe" />
                 <span asp-validation-for="OtorgaRecibe" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Concesionario" class="control-label"></label>
-                <input asp-for="Concesionario" class="form-control" />
+                <label asp-for="Concesionario" class="control-label">Concesionario</label>
+                    <input asp-for="Concesionario" class="form-control" placeholder="Ingresar el concesionario" />
                 <span asp-validation-for="Concesionario" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Fivigencia" class="control-label">Final vigencia</label>
-                <input asp-for="Fivigencia" class="form-control" />
+                <label asp-for="Fivigencia" class="control-label">Fecha inicial de vigencia</label>
+                    <input asp-for="Fivigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Ingresar la fecha inicial de vigencia" />
                 <span asp-validation-for="Fivigencia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Ffvigencia" class="control-label"></label>
-                <input asp-for="Ffvigencia" class="form-control" />
+                <label asp-for="Ffvigencia" class="control-label">Fecha final de vigencia</label>
+                    <input asp-for="Ffvigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Ingresar la fecha final de vigencia" />
                 <span asp-validation-for="Ffvigencia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
