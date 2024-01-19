@@ -15,7 +15,7 @@ public partial class CConfigautotransporte
 
     public string? NoLlantas { get; set; }
 
-    public DateOnly? FechaIn { get; set; }
+    public DateTime FechaIn { get; set; }
 
-    public DateOnly? FechaFin { get; set; }
+    public DateTime FechaFin { get; set; }
 }
