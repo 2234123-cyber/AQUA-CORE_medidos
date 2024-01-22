@@ -13,7 +13,7 @@ public partial class CContenedor
 
     public string? NomAsentamiento { get; set; }
 
-    public DateOnly? Fivigencia { get; set; }
+    public DateTime? Fivigencia { get; set; }
 
-    public DateOnly? Ffvigencia { get; set; }
+    public DateTime? Ffvigencia { get; set; }
 }
