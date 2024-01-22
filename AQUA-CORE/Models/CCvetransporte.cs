@@ -19,5 +19,5 @@ public partial class CCvetransporte
 
     public int Revision { get; set; }
 
-    public DateOnly? Fpublicacion { get; set; }
+    public DateTime? Fpublicacion { get; set; }
 }
