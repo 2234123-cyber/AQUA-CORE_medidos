@@ -7,13 +7,13 @@ public partial class CConfigautotransporte
 {
     public int IdconfAutoT { get; set; }
 
-    public string? ClaveNom { get; set; }
+    public string ClaveNom { get; set; } = null!;
 
-    public string? Descripcion { get; set; }
+    public string Descripcion { get; set; } = null!;
 
-    public string? NoEjes { get; set; }
+    public string NoEjes { get; set; } = null!;
 
-    public string? NoLlantas { get; set; }
+    public string NoLlantas { get; set; } = null!;
 
     public DateTime FechaIn { get; set; }
 
