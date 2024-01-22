@@ -68,6 +68,7 @@ namespace AQUA_CORE.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Create(CDiametro cDiametro)
         {
+            //comentario GitHub
             if (ModelState.IsValid)
             {
                 try
