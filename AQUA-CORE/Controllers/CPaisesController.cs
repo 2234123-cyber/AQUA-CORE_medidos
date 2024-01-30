@@ -32,7 +32,7 @@ namespace AQUA_CORE.Controllers
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
             int count = _context.CPaises.OrderBy(e => e.Idpais).Count(); // Total number of elements
 
-
+            
 
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
@@ -131,6 +131,8 @@ namespace AQUA_CORE.Controllers
             }
             return View(cPaise);
         }
+
+        //PruebaCarlos
 
         // GET: CPaises/Delete/5
         public async Task<IActionResult> Delete(int? id)
