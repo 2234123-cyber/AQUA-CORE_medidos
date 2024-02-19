@@ -7,105 +7,101 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using AQUA_CORE.Models;
 
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.CatalogTax
 {
-    public class CTipopercepcionsController : Controller
+    public class CTiporelacionsController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
+        private List<CTiporelacion> listOfRel = new();
 
-        public CTipopercepcionsController(DbA8c8a1Aquan6Context context)
+        public CTiporelacionsController(DbA8c8a1Aquan6Context context)
         {
             _context = context;
         }
 
-        // GET: CTipopercepcions
-        List<CTipopercepcion> listOfPer;
-        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        // GET: CTiporelacions
+        public ActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listOfPer = _context.CTipopercepcions.ToList();
+            listOfRel = _context.CTiporelacions.ToList();
 
             //Paginación
             //var usuarios1 = _context.TaxRegimes.ToList();
-            var per = listOfPer.Skip((page - 1) * pageSize).Take(pageSize);
-
+            var rel = listOfRel.Skip((page - 1) * pageSize).Take(pageSize);
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CTipopercepcions.OrderBy(e => e.Id).Count(); // Total number of elements
-
-
-
+            int count = _context.CTiporelacions.OrderBy(e => e.IdtipoRelacion).Count(); // Total number of elements
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
-            return View(per);
+            return View(rel);
             //Paginación
         }
 
-        // GET: CTipopercepcions/Details/5
+        // GET: CTiporelacions/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null || _context.CTipopercepcions == null)
+            if (id == null || _context.CTiporelacions == null)
             {
                 return NotFound();
             }
 
-            var cTipopercepcion = await _context.CTipopercepcions
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (cTipopercepcion == null)
+            var cTiporelacion = await _context.CTiporelacions
+                .FirstOrDefaultAsync(m => m.IdtipoRelacion == id);
+            if (cTiporelacion == null)
             {
                 return NotFound();
             }
 
-            return View(cTipopercepcion);
+            return View(cTiporelacion);
         }
 
-        // GET: CTipopercepcions/Create
+        // GET: CTiporelacions/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: CTipopercepcions/Create
+        // POST: CTiporelacions/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("CTipoPercepcion1,Descripcion,Id")] CTipopercepcion cTipopercepcion)
+        public async Task<IActionResult> Create([Bind("IdtipoRelacion,ClaveTipoRelacion,Descripcion")] CTiporelacion cTiporelacion)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(cTipopercepcion);
+                _context.Add(cTiporelacion);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTipopercepcion);
+            return View(cTiporelacion);
         }
 
-        // GET: CTipopercepcions/Edit/5
+        // GET: CTiporelacions/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null || _context.CTipopercepcions == null)
+            if (id == null || _context.CTiporelacions == null)
             {
                 return NotFound();
             }
 
-            var cTipopercepcion = await _context.CTipopercepcions.FindAsync(id);
-            if (cTipopercepcion == null)
+            var cTiporelacion = await _context.CTiporelacions.FindAsync(id);
+            if (cTiporelacion == null)
             {
                 return NotFound();
             }
-            return View(cTipopercepcion);
+            return View(cTiporelacion);
         }
 
-        // POST: CTipopercepcions/Edit/5
+        // POST: CTiporelacions/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("CTipoPercepcion1,Descripcion,Id")] CTipopercepcion cTipopercepcion)
+        public async Task<IActionResult> Edit(int id, [Bind("IdtipoRelacion,ClaveTipoRelacion,Descripcion")] CTiporelacion cTiporelacion)
         {
-            if (id != cTipopercepcion.Id)
+            if (id != cTiporelacion.IdtipoRelacion)
             {
                 return NotFound();
             }
@@ -114,12 +110,12 @@ namespace AQUA_CORE.Controllers
             {
                 try
                 {
-                    _context.Update(cTipopercepcion);
+                    _context.Update(cTiporelacion);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CTipopercepcionExists(cTipopercepcion.Id))
+                    if (!CTiporelacionExists(cTiporelacion.IdtipoRelacion))
                     {
                         return NotFound();
                     }
@@ -130,49 +126,49 @@ namespace AQUA_CORE.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTipopercepcion);
+            return View(cTiporelacion);
         }
 
-        // GET: CTipopercepcions/Delete/5
+        // GET: CTiporelacions/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null || _context.CTipopercepcions == null)
+            if (id == null || _context.CTiporelacions == null)
             {
                 return NotFound();
             }
 
-            var cTipopercepcion = await _context.CTipopercepcions
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (cTipopercepcion == null)
+            var cTiporelacion = await _context.CTiporelacions
+                .FirstOrDefaultAsync(m => m.IdtipoRelacion == id);
+            if (cTiporelacion == null)
             {
                 return NotFound();
             }
 
-            return View(cTipopercepcion);
+            return View(cTiporelacion);
         }
 
-        // POST: CTipopercepcions/Delete/5
+        // POST: CTiporelacions/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            if (_context.CTipopercepcions == null)
+            if (_context.CTiporelacions == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTipopercepcions'  is null.");
+                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTiporelacions'  is null.");
             }
-            var cTipopercepcion = await _context.CTipopercepcions.FindAsync(id);
-            if (cTipopercepcion != null)
+            var cTiporelacion = await _context.CTiporelacions.FindAsync(id);
+            if (cTiporelacion != null)
             {
-                _context.CTipopercepcions.Remove(cTipopercepcion);
+                _context.CTiporelacions.Remove(cTiporelacion);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool CTipopercepcionExists(int id)
+        private bool CTiporelacionExists(int id)
         {
-          return (_context.CTipopercepcions?.Any(e => e.Id == id)).GetValueOrDefault();
+            return (_context.CTiporelacions?.Any(e => e.IdtipoRelacion == id)).GetValueOrDefault();
         }
     }
 }

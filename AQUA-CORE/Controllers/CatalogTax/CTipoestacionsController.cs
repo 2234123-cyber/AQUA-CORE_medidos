@@ -6,21 +6,20 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using System.Drawing;
 
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.CatalogTax
 {
-    public class CTipocomprobantesController : Controller
+    public class CTipoestacionsController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
 
-        public CTipocomprobantesController(DbA8c8a1Aquan6Context context)
+        public CTipoestacionsController(DbA8c8a1Aquan6Context context)
         {
             _context = context;
         }
-
-        List<CTipocomprobante> listaDeProductos;
+        List<CTipoestacion> listaDeProductos;
         public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listaDeProductos = _context.CTipocomprobantes.ToList();
+            listaDeProductos = _context.CTipoestacions.ToList();
 
             //Paginación
             //var usuarios1 = _context.TaxRegimes.ToList();
@@ -29,7 +28,7 @@ namespace AQUA_CORE.Controllers
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CTipocomprobantes.OrderBy(e => e.IdtipoComprobante).Count(); // Total number of elements
+            int count = _context.CTipoestacions.OrderBy(e => e.Idtestacion).Count(); // Total number of elements
 
 
 
@@ -40,70 +39,70 @@ namespace AQUA_CORE.Controllers
             //Paginación
         }
 
-        // GET: CTipocomprobantes/Details/5
+        // GET: CTipoestacions/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null || _context.CTipocomprobantes == null)
+            if (id == null || _context.CTipoestacions == null)
             {
                 return NotFound();
             }
 
-            var cTipocomprobante = await _context.CTipocomprobantes
-                .FirstOrDefaultAsync(m => m.IdtipoComprobante == id);
-            if (cTipocomprobante == null)
+            var cTipoestacion = await _context.CTipoestacions
+                .FirstOrDefaultAsync(m => m.Idtestacion == id);
+            if (cTipoestacion == null)
             {
                 return NotFound();
             }
 
-            return View(cTipocomprobante);
+            return View(cTipoestacion);
         }
 
-        // GET: CTipocomprobantes/Create
+        // GET: CTipoestacions/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: CTipocomprobantes/Create
+        // POST: CTipoestacions/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IdtipoComprobante,ClaveTipoComprobante,Descripcion,ValorMaximo")] CTipocomprobante cTipocomprobante)
+        public async Task<IActionResult> Create([Bind("Idtestacion,ClaveEstacion,DescripcionEstacion,ClaveTransporte,Fivigencia,Ffvigencia")] CTipoestacion cTipoestacion)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(cTipocomprobante);
+                _context.Add(cTipoestacion);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTipocomprobante);
+            return View(cTipoestacion);
         }
 
-        // GET: CTipocomprobantes/Edit/5
+        // GET: CTipoestacions/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null || _context.CTipocomprobantes == null)
+            if (id == null || _context.CTipoestacions == null)
             {
                 return NotFound();
             }
 
-            var cTipocomprobante = await _context.CTipocomprobantes.FindAsync(id);
-            if (cTipocomprobante == null)
+            var cTipoestacion = await _context.CTipoestacions.FindAsync(id);
+            if (cTipoestacion == null)
             {
                 return NotFound();
             }
-            return View(cTipocomprobante);
+            return View(cTipoestacion);
         }
 
-        // POST: CTipocomprobantes/Edit/5
+        // POST: CTipoestacions/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IdtipoComprobante,ClaveTipoComprobante,Descripcion,ValorMaximo")] CTipocomprobante cTipocomprobante)
+        public async Task<IActionResult> Edit(int id, [Bind("Idtestacion,ClaveEstacion,DescripcionEstacion,ClaveTransporte,Fivigencia,Ffvigencia")] CTipoestacion cTipoestacion)
         {
-            if (id != cTipocomprobante.IdtipoComprobante)
+            if (id != cTipoestacion.Idtestacion)
             {
                 return NotFound();
             }
@@ -112,12 +111,12 @@ namespace AQUA_CORE.Controllers
             {
                 try
                 {
-                    _context.Update(cTipocomprobante);
+                    _context.Update(cTipoestacion);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CTipocomprobanteExists(cTipocomprobante.IdtipoComprobante))
+                    if (!CTipoestacionExists(cTipoestacion.Idtestacion))
                     {
                         return NotFound();
                     }
@@ -128,49 +127,49 @@ namespace AQUA_CORE.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTipocomprobante);
+            return View(cTipoestacion);
         }
 
-        // GET: CTipocomprobantes/Delete/5
+        // GET: CTipoestacions/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null || _context.CTipocomprobantes == null)
+            if (id == null || _context.CTipoestacions == null)
             {
                 return NotFound();
             }
 
-            var cTipocomprobante = await _context.CTipocomprobantes
-                .FirstOrDefaultAsync(m => m.IdtipoComprobante == id);
-            if (cTipocomprobante == null)
+            var cTipoestacion = await _context.CTipoestacions
+                .FirstOrDefaultAsync(m => m.Idtestacion == id);
+            if (cTipoestacion == null)
             {
                 return NotFound();
             }
 
-            return View(cTipocomprobante);
+            return View(cTipoestacion);
         }
 
-        // POST: CTipocomprobantes/Delete/5
+        // POST: CTipoestacions/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            if (_context.CTipocomprobantes == null)
+            if (_context.CTipoestacions == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTipocomprobantes'  is null.");
+                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTipoestacions'  is null.");
             }
-            var cTipocomprobante = await _context.CTipocomprobantes.FindAsync(id);
-            if (cTipocomprobante != null)
+            var cTipoestacion = await _context.CTipoestacions.FindAsync(id);
+            if (cTipoestacion != null)
             {
-                _context.CTipocomprobantes.Remove(cTipocomprobante);
+                _context.CTipoestacions.Remove(cTipoestacion);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool CTipocomprobanteExists(int id)
+        private bool CTipoestacionExists(int id)
         {
-          return (_context.CTipocomprobantes?.Any(e => e.IdtipoComprobante == id)).GetValueOrDefault();
+            return (_context.CTipoestacions?.Any(e => e.Idtestacion == id)).GetValueOrDefault();
         }
     }
 }

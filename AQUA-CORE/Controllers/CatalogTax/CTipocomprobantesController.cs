@@ -6,22 +6,21 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using System.Drawing;
 
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.CatalogTax
 {
-    public class CPaisesController : Controller
+    public class CTipocomprobantesController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
 
-        public CPaisesController(DbA8c8a1Aquan6Context context)
+        public CTipocomprobantesController(DbA8c8a1Aquan6Context context)
         {
             _context = context;
         }
 
-        // GET: CPaises
-        List<CPaise> listaDeProductos;
+        List<CTipocomprobante> listaDeProductos;
         public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listaDeProductos = _context.CPaises.ToList();
+            listaDeProductos = _context.CTipocomprobantes.ToList();
 
             //Paginación
             //var usuarios1 = _context.TaxRegimes.ToList();
@@ -30,9 +29,9 @@ namespace AQUA_CORE.Controllers
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CPaises.OrderBy(e => e.Idpais).Count(); // Total number of elements
+            int count = _context.CTipocomprobantes.OrderBy(e => e.IdtipoComprobante).Count(); // Total number of elements
 
-            
+
 
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
@@ -41,70 +40,70 @@ namespace AQUA_CORE.Controllers
             //Paginación
         }
 
-        // GET: CPaises/Details/5
+        // GET: CTipocomprobantes/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null || _context.CPaises == null)
+            if (id == null || _context.CTipocomprobantes == null)
             {
                 return NotFound();
             }
 
-            var cPaise = await _context.CPaises
-                .FirstOrDefaultAsync(m => m.Idpais == id);
-            if (cPaise == null)
+            var cTipocomprobante = await _context.CTipocomprobantes
+                .FirstOrDefaultAsync(m => m.IdtipoComprobante == id);
+            if (cTipocomprobante == null)
             {
                 return NotFound();
             }
 
-            return View(cPaise);
+            return View(cTipocomprobante);
         }
 
-        // GET: CPaises/Create
+        // GET: CTipocomprobantes/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: CPaises/Create
+        // POST: CTipocomprobantes/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Idpais,Codigo,Pais")] CPaise cPaise)
+        public async Task<IActionResult> Create([Bind("IdtipoComprobante,ClaveTipoComprobante,Descripcion,ValorMaximo")] CTipocomprobante cTipocomprobante)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(cPaise);
+                _context.Add(cTipocomprobante);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(cPaise);
+            return View(cTipocomprobante);
         }
 
-        // GET: CPaises/Edit/5
+        // GET: CTipocomprobantes/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null || _context.CPaises == null)
+            if (id == null || _context.CTipocomprobantes == null)
             {
                 return NotFound();
             }
 
-            var cPaise = await _context.CPaises.FindAsync(id);
-            if (cPaise == null)
+            var cTipocomprobante = await _context.CTipocomprobantes.FindAsync(id);
+            if (cTipocomprobante == null)
             {
                 return NotFound();
             }
-            return View(cPaise);
+            return View(cTipocomprobante);
         }
 
-        // POST: CPaises/Edit/5
+        // POST: CTipocomprobantes/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Idpais,Codigo,Pais")] CPaise cPaise)
+        public async Task<IActionResult> Edit(int id, [Bind("IdtipoComprobante,ClaveTipoComprobante,Descripcion,ValorMaximo")] CTipocomprobante cTipocomprobante)
         {
-            if (id != cPaise.Idpais)
+            if (id != cTipocomprobante.IdtipoComprobante)
             {
                 return NotFound();
             }
@@ -113,12 +112,12 @@ namespace AQUA_CORE.Controllers
             {
                 try
                 {
-                    _context.Update(cPaise);
+                    _context.Update(cTipocomprobante);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CPaiseExists(cPaise.Idpais))
+                    if (!CTipocomprobanteExists(cTipocomprobante.IdtipoComprobante))
                     {
                         return NotFound();
                     }
@@ -129,51 +128,49 @@ namespace AQUA_CORE.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(cPaise);
+            return View(cTipocomprobante);
         }
 
-        //PruebaCarlos
-
-        // GET: CPaises/Delete/5
+        // GET: CTipocomprobantes/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null || _context.CPaises == null)
+            if (id == null || _context.CTipocomprobantes == null)
             {
                 return NotFound();
             }
 
-            var cPaise = await _context.CPaises
-                .FirstOrDefaultAsync(m => m.Idpais == id);
-            if (cPaise == null)
+            var cTipocomprobante = await _context.CTipocomprobantes
+                .FirstOrDefaultAsync(m => m.IdtipoComprobante == id);
+            if (cTipocomprobante == null)
             {
                 return NotFound();
             }
 
-            return View(cPaise);
+            return View(cTipocomprobante);
         }
 
-        // POST: CPaises/Delete/5
+        // POST: CTipocomprobantes/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            if (_context.CPaises == null)
+            if (_context.CTipocomprobantes == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CPaises'  is null.");
+                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTipocomprobantes'  is null.");
             }
-            var cPaise = await _context.CPaises.FindAsync(id);
-            if (cPaise != null)
+            var cTipocomprobante = await _context.CTipocomprobantes.FindAsync(id);
+            if (cTipocomprobante != null)
             {
-                _context.CPaises.Remove(cPaise);
+                _context.CTipocomprobantes.Remove(cTipocomprobante);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool CPaiseExists(int id)
+        private bool CTipocomprobanteExists(int id)
         {
-          return (_context.CPaises?.Any(e => e.Idpais == id)).GetValueOrDefault();
+            return (_context.CTipocomprobantes?.Any(e => e.IdtipoComprobante == id)).GetValueOrDefault();
         }
     }
 }

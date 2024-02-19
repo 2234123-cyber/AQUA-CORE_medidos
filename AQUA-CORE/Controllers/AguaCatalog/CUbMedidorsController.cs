@@ -7,101 +7,101 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using AQUA_CORE.Models;
 
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.AguaCatalaog
 {
-    public class CTiporelacionsController : Controller
+    public class CUbMedidorsController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
-        private List<CTiporelacion> listOfRel = new();
+        private List<CUbMedidor> listOfUb = new();
 
-        public CTiporelacionsController(DbA8c8a1Aquan6Context context)
+        public CUbMedidorsController(DbA8c8a1Aquan6Context context)
         {
             _context = context;
         }
 
-        // GET: CTiporelacions
+        // GET: CUbMedidors
         public ActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listOfRel = _context.CTiporelacions.ToList();
+            listOfUb = _context.CUbMedidors.ToList();
 
             //Paginación
             //var usuarios1 = _context.TaxRegimes.ToList();
-            var rel = listOfRel.Skip((page - 1) * pageSize).Take(pageSize);
+            var Ub = listOfUb.Skip((page - 1) * pageSize).Take(pageSize);
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CTiporelacions.OrderBy(e => e.IdtipoRelacion).Count(); // Total number of elements
+            int count = _context.CUbMedidors.OrderBy(e => e.IdUbmedidor).Count(); // Total number of elements
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
-            return View(rel);
+            return View(Ub);
             //Paginación
         }
 
-        // GET: CTiporelacions/Details/5
+        // GET: CUbMedidors/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null || _context.CTiporelacions == null)
+            if (id == null || _context.CUbMedidors == null)
             {
                 return NotFound();
             }
 
-            var cTiporelacion = await _context.CTiporelacions
-                .FirstOrDefaultAsync(m => m.IdtipoRelacion == id);
-            if (cTiporelacion == null)
+            var cUbMedidor = await _context.CUbMedidors
+                .FirstOrDefaultAsync(m => m.IdUbmedidor == id);
+            if (cUbMedidor == null)
             {
                 return NotFound();
             }
 
-            return View(cTiporelacion);
+            return View(cUbMedidor);
         }
 
-        // GET: CTiporelacions/Create
+        // GET: CUbMedidors/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: CTiporelacions/Create
+        // POST: CUbMedidors/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IdtipoRelacion,ClaveTipoRelacion,Descripcion")] CTiporelacion cTiporelacion)
+        public async Task<IActionResult> Create([Bind("IdUbmedidor,Descripcion")] CUbMedidor cUbMedidor)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(cTiporelacion);
+                _context.Add(cUbMedidor);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTiporelacion);
+            return View(cUbMedidor);
         }
 
-        // GET: CTiporelacions/Edit/5
+        // GET: CUbMedidors/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null || _context.CTiporelacions == null)
+            if (id == null || _context.CUbMedidors == null)
             {
                 return NotFound();
             }
 
-            var cTiporelacion = await _context.CTiporelacions.FindAsync(id);
-            if (cTiporelacion == null)
+            var cUbMedidor = await _context.CUbMedidors.FindAsync(id);
+            if (cUbMedidor == null)
             {
                 return NotFound();
             }
-            return View(cTiporelacion);
+            return View(cUbMedidor);
         }
 
-        // POST: CTiporelacions/Edit/5
+        // POST: CUbMedidors/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IdtipoRelacion,ClaveTipoRelacion,Descripcion")] CTiporelacion cTiporelacion)
+        public async Task<IActionResult> Edit(int id, [Bind("IdUbmedidor,Descripcion")] CUbMedidor cUbMedidor)
         {
-            if (id != cTiporelacion.IdtipoRelacion)
+            if (id != cUbMedidor.IdUbmedidor)
             {
                 return NotFound();
             }
@@ -110,12 +110,12 @@ namespace AQUA_CORE.Controllers
             {
                 try
                 {
-                    _context.Update(cTiporelacion);
+                    _context.Update(cUbMedidor);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CTiporelacionExists(cTiporelacion.IdtipoRelacion))
+                    if (!CUbMedidorExists(cUbMedidor.IdUbmedidor))
                     {
                         return NotFound();
                     }
@@ -126,49 +126,49 @@ namespace AQUA_CORE.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTiporelacion);
+            return View(cUbMedidor);
         }
 
-        // GET: CTiporelacions/Delete/5
+        // GET: CUbMedidors/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null || _context.CTiporelacions == null)
+            if (id == null || _context.CUbMedidors == null)
             {
                 return NotFound();
             }
 
-            var cTiporelacion = await _context.CTiporelacions
-                .FirstOrDefaultAsync(m => m.IdtipoRelacion == id);
-            if (cTiporelacion == null)
+            var cUbMedidor = await _context.CUbMedidors
+                .FirstOrDefaultAsync(m => m.IdUbmedidor == id);
+            if (cUbMedidor == null)
             {
                 return NotFound();
             }
 
-            return View(cTiporelacion);
+            return View(cUbMedidor);
         }
 
-        // POST: CTiporelacions/Delete/5
+        // POST: CUbMedidors/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            if (_context.CTiporelacions == null)
+            if (_context.CUbMedidors == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTiporelacions'  is null.");
+                return Problem("Entity set 'DbA8c8a1Aquan6Context.CUbMedidors'  is null.");
             }
-            var cTiporelacion = await _context.CTiporelacions.FindAsync(id);
-            if (cTiporelacion != null)
+            var cUbMedidor = await _context.CUbMedidors.FindAsync(id);
+            if (cUbMedidor != null)
             {
-                _context.CTiporelacions.Remove(cTiporelacion);
+                _context.CUbMedidors.Remove(cUbMedidor);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool CTiporelacionExists(int id)
+        private bool CUbMedidorExists(int id)
         {
-          return (_context.CTiporelacions?.Any(e => e.IdtipoRelacion == id)).GetValueOrDefault();
+            return (_context.CUbMedidors?.Any(e => e.IdUbmedidor == id)).GetValueOrDefault();
         }
     }
 }

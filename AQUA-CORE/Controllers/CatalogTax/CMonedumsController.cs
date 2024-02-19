@@ -7,71 +7,72 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using AQUA_CORE.Models;
 
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.CatalogTax
 {
-    public class CImpuestoesController : Controller
+    public class CMonedumsController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
-        private List<CImpuesto> listaDeImpuestos = new(); // Inicializamos la lista
+        private List<CMonedum> listaDeMonedum = new(); // Inicializamos la lista
 
-        public CImpuestoesController(DbA8c8a1Aquan6Context context)
+        public CMonedumsController(DbA8c8a1Aquan6Context context)
         {
             _context = context;
         }
 
-        // GET: CImpuestoes
+        // GET: CMonedums
         public ActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listaDeImpuestos = _context.CImpuestos.ToList();
+            listaDeMonedum = _context.CMoneda.ToList();
 
             //Paginación
             //var usuarios1 = _context.TaxRegimes.ToList();
-            var diametros = listaDeImpuestos.Skip((page - 1) * pageSize).Take(pageSize);
+            var monedums = listaDeMonedum.Skip((page - 1) * pageSize).Take(pageSize);
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CImpuestos.OrderBy(e => e.Idimpuesto).Count(); // Total number of elements
+            int count = _context.CMoneda.OrderBy(e => e.Idmoneda).Count(); // Total number of elements
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
-            return View(diametros);
+            return View(monedums);
             //Paginación
         }
 
-        // GET: CImpuestoes/Details/5
+        // GET: CMonedums/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null || _context.CImpuestos == null)
+            if (id == null || _context.CMoneda == null)
             {
                 return NotFound();
             }
 
-            var cImpuesto = await _context.CImpuestos.FirstOrDefaultAsync(m => m.Idimpuesto == id);
-            if (cImpuesto == null)
+            var cMonedum = await _context.CMoneda
+                .FirstOrDefaultAsync(m => m.Idmoneda == id);
+            if (cMonedum == null)
             {
                 return NotFound();
             }
 
-            return View(cImpuesto);
+            return View(cMonedum);
         }
 
-        // GET: CImpuestoes/Create
-        public IActionResult Create()
+        // GET: CMonedums/Create
+        public ActionResult Create()
         {
-            var viewModelImpuestos = new CImpuesto(); // Crea una instancia del modelo de vista
-            return View(viewModelImpuestos); // Pasa el modelo de vista a la vista
+            var viewModelMonedum = new CMonedum(); // Crea una instancia del modelo de vista
+            return View(viewModelMonedum); // Pasa el modelo de vista a la vista
         }
 
-        // POST: CImpuestoes/Create
+        // POST: CMonedums/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(CImpuesto cImpuesto)
+        public ActionResult Create(CMonedum cMonedum)
         {
             if (ModelState.IsValid)
             {
                 try
                 {
-                    _context.CImpuestos.Add(cImpuesto);
+                    _context.CMoneda.Add(cMonedum);
                     _context.SaveChanges();
                     return RedirectToAction("Index");
                 }
@@ -80,22 +81,22 @@ namespace AQUA_CORE.Controllers
                     ModelState.AddModelError("", "Error al intentar guardar los datos: " + ex.Message);
                 }
             }
-            return View(cImpuesto);
+            return View(cMonedum);
         }
 
-        // GET: CImpuestoes/Edit/5
+        // GET: CMonedums/Edit/5
         public ActionResult Edit(int? id)
         {
-            var cImpuesto = _context.CImpuestos.Find(id);
-            return View(cImpuesto);
+            var viewModel = _context.CMoneda.Find(id); // Crea una instancia del modelo de vista
+            return View(viewModel);
         }
 
-        // POST: CImpuestoes/Edit/5
+        // POST: CMonedums/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, CImpuesto cImpuesto)
+        public ActionResult Edit(int id, CMonedum cMonedum)
         {
-            if (id != cImpuesto.Idimpuesto)
+            if (id != cMonedum.Idmoneda)
             {
                 return NotFound();
             }
@@ -104,50 +105,50 @@ namespace AQUA_CORE.Controllers
             {
                 try
                 {
-                    _context.Update(cImpuesto);
+                    _context.Update(cMonedum);
                     _context.SaveChanges();
 
-                    return RedirectToAction("Details", new { id = cImpuesto.Idimpuesto });
+                    return RedirectToAction("Details", new { id = cMonedum.Idmoneda });
                 }
                 catch (Exception ex)
                 {
                     ModelState.AddModelError("", "Error al intentar guardar los datos: " + ex.Message);
                 }
             }
-            return View(cImpuesto);
+            return View(cMonedum);
         }
 
-        // GET: CImpuestoes/Delete/5
+        // GET: CMonedums/Delete/5
         public ActionResult Delete(int? id)
         {
-            if (id == null || _context.CImpuestos == null)
+            if (id == null || _context.CMoneda == null)
             {
                 return NotFound();
             }
 
-            var cImpuesto = _context.CImpuestos.FirstOrDefault(m => m.Idimpuesto == id);
-            if (cImpuesto == null)
+            var cMonedum = _context.CMoneda.FirstOrDefault(m => m.Idmoneda == id);
+            if (cMonedum == null)
             {
                 return NotFound();
             }
 
-            return View(cImpuesto);
+            return View(cMonedum);
         }
 
-        // POST: CImpuestoes/Delete/5
+        // POST: CMonedums/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Delete(int id)
         {
             try
             {
-                var cImpuesto = _context.CImpuestos.Find(id);
-                if (cImpuesto == null)
+                var cMonedum = _context.CMoneda.Find(id);
+                if (cMonedum == null)
                 {
                     return NotFound();
                 }
 
-                _context.CImpuestos.Remove(cImpuesto);
+                _context.CMoneda.Remove(cMonedum);
                 _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }

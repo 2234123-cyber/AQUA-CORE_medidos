@@ -6,22 +6,22 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using System.Drawing;
 
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.CatalogTax
 {
-    public class CMunicipiosController : Controller
+    public class CRiesgopuestoesController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
 
-        public CMunicipiosController(DbA8c8a1Aquan6Context context)
+        public CRiesgopuestoesController(DbA8c8a1Aquan6Context context)
         {
             _context = context;
         }
 
         // GET: TaxRegimeController
-        List<CMunicipio> listaDeProductos;
+        List<CRiesgopuesto> listaDeProductos;
         public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listaDeProductos = _context.CMunicipios.ToList();
+            listaDeProductos = _context.CRiesgopuestos.ToList();
 
             //Paginación
             //var usuarios1 = _context.TaxRegimes.ToList();
@@ -30,7 +30,7 @@ namespace AQUA_CORE.Controllers
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CMunicipios.OrderBy(e => e.Idmunicipio).Count(); // Total number of elements
+            int count = _context.CRiesgopuestos.OrderBy(e => e.Id).Count(); // Total number of elements
 
 
 
@@ -40,75 +40,71 @@ namespace AQUA_CORE.Controllers
             return View(usuarios);
             //Paginación
         }
-        // GET: TaxRegimeController/Details/5
 
-
-
-
-        // GET: CMunicipios/Details/5
+        // GET: CRiesgopuestoes/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null || _context.CMunicipios == null)
+            if (id == null || _context.CRiesgopuestos == null)
             {
                 return NotFound();
             }
 
-            var cMunicipio = await _context.CMunicipios
-                .FirstOrDefaultAsync(m => m.Idmunicipio == id);
-            if (cMunicipio == null)
+            var cRiesgopuesto = await _context.CRiesgopuestos
+                .FirstOrDefaultAsync(m => m.Id == id);
+            if (cRiesgopuesto == null)
             {
                 return NotFound();
             }
 
-            return View(cMunicipio);
+            return View(cRiesgopuesto);
         }
 
-        // GET: CMunicipios/Create
+        // GET: CRiesgopuestoes/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: CMunicipios/Create
+        // POST: CRiesgopuestoes/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Idmunicipio,CMunicipio1,CEstado,Descripcion")] CMunicipio cMunicipio)
+        public async Task<IActionResult> Create([Bind("CRiesgoPuesto1,Descripcion,Id")] CRiesgopuesto cRiesgopuesto)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(cMunicipio);
+                _context.Add(cRiesgopuesto);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(cMunicipio);
+            return View(cRiesgopuesto);
         }
 
-        // GET: CMunicipios/Edit/5
+        // GET: CRiesgopuestoes/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null || _context.CMunicipios == null)
+            if (id == null || _context.CRiesgopuestos == null)
             {
                 return NotFound();
             }
 
-            var cMunicipio = await _context.CMunicipios.FindAsync(id);
-            if (cMunicipio == null)
+            var cRiesgopuesto = await _context.CRiesgopuestos.FindAsync(id);
+            if (cRiesgopuesto == null)
             {
                 return NotFound();
             }
-            return View(cMunicipio);
+            return View(cRiesgopuesto);
         }
 
-        // POST: CMunicipios/Edit/5
+        // POST: CRiesgopuestoes/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Idmunicipio,CMunicipio1,CEstado,Descripcion")] CMunicipio cMunicipio)
+        public async Task<IActionResult> Edit(int id, [Bind("CRiesgoPuesto1,Descripcion,Id")] CRiesgopuesto cRiesgopuesto)
         {
-            if (id != cMunicipio.Idmunicipio)
+            if (id != cRiesgopuesto.Id)
             {
                 return NotFound();
             }
@@ -117,12 +113,12 @@ namespace AQUA_CORE.Controllers
             {
                 try
                 {
-                    _context.Update(cMunicipio);
+                    _context.Update(cRiesgopuesto);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CMunicipioExists(cMunicipio.Idmunicipio))
+                    if (!CRiesgopuestoExists(cRiesgopuesto.Id))
                     {
                         return NotFound();
                     }
@@ -133,49 +129,49 @@ namespace AQUA_CORE.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(cMunicipio);
+            return View(cRiesgopuesto);
         }
 
-        // GET: CMunicipios/Delete/5
+        // GET: CRiesgopuestoes/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null || _context.CMunicipios == null)
+            if (id == null || _context.CRiesgopuestos == null)
             {
                 return NotFound();
             }
 
-            var cMunicipio = await _context.CMunicipios
-                .FirstOrDefaultAsync(m => m.Idmunicipio == id);
-            if (cMunicipio == null)
+            var cRiesgopuesto = await _context.CRiesgopuestos
+                .FirstOrDefaultAsync(m => m.Id == id);
+            if (cRiesgopuesto == null)
             {
                 return NotFound();
             }
 
-            return View(cMunicipio);
+            return View(cRiesgopuesto);
         }
 
-        // POST: CMunicipios/Delete/5
+        // POST: CRiesgopuestoes/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            if (_context.CMunicipios == null)
+            if (_context.CRiesgopuestos == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CMunicipios'  is null.");
+                return Problem("Entity set 'DbA8c8a1Aquan6Context.CRiesgopuestos'  is null.");
             }
-            var cMunicipio = await _context.CMunicipios.FindAsync(id);
-            if (cMunicipio != null)
+            var cRiesgopuesto = await _context.CRiesgopuestos.FindAsync(id);
+            if (cRiesgopuesto != null)
             {
-                _context.CMunicipios.Remove(cMunicipio);
+                _context.CRiesgopuestos.Remove(cRiesgopuesto);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool CMunicipioExists(int id)
+        private bool CRiesgopuestoExists(int id)
         {
-          return (_context.CMunicipios?.Any(e => e.Idmunicipio == id)).GetValueOrDefault();
+            return (_context.CRiesgopuestos?.Any(e => e.Id == id)).GetValueOrDefault();
         }
     }
 }

@@ -1,110 +1,111 @@
-﻿using AQUA_CORE.Models;
-
-using Microsoft.AspNetCore.Http;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using System.Drawing;
+using AQUA_CORE.Models;
 
-
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.CatalogTax
 {
-    public class CTipoembalajesController : Controller
+    public class CTiporegimenController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
 
-        public CTipoembalajesController(DbA8c8a1Aquan6Context context)
+        public CTiporegimenController(DbA8c8a1Aquan6Context context)
         {
             _context = context;
         }
 
-        List<CTipoembalaje> listaDeProductos;
+        // GET: CTiporegimen
+        List<CTiporegiman> listOfTReg;
         public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listaDeProductos = _context.CTipoembalajes.ToList();
+            listOfTReg = _context.CTiporegimen.ToList();
 
             //Paginación
             //var usuarios1 = _context.TaxRegimes.ToList();
-            var usuarios = listaDeProductos.Skip((page - 1) * pageSize).Take(pageSize);
+            var treg = listOfTReg.Skip((page - 1) * pageSize).Take(pageSize);
 
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CTipoembalajes.OrderBy(e => e.Idtembalaje).Count(); // Total number of elements
+            int count = _context.CTiporegimen.OrderBy(e => e.IdtipoRegimen).Count(); // Total number of elements
 
 
 
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
-            return View(usuarios);
+            return View(treg);
             //Paginación
         }
 
-        // GET: CTipoembalajes/Details/5
+        // GET: CTiporegimen/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null || _context.CTipoembalajes == null)
+            if (id == null || _context.CTiporegimen == null)
             {
                 return NotFound();
             }
 
-            var cTipoembalaje = await _context.CTipoembalajes
-                .FirstOrDefaultAsync(m => m.Idtembalaje == id);
-            if (cTipoembalaje == null)
+            var cTiporegiman = await _context.CTiporegimen
+                .FirstOrDefaultAsync(m => m.IdtipoRegimen == id);
+            if (cTiporegiman == null)
             {
                 return NotFound();
             }
 
-            return View(cTipoembalaje);
+            return View(cTiporegiman);
         }
 
-        // GET: CTipoembalajes/Create
+        // GET: CTiporegimen/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: CTipoembalajes/Create
+        // POST: CTiporegimen/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Idtembalaje,ClaveDeAsignacion,Descripcion,Fivigencia,Ffvigencia")] CTipoembalaje cTipoembalaje)
+        public async Task<IActionResult> Create([Bind("IdtipoRegimen,ClaveTipoComprobante,Descripcion")] CTiporegiman cTiporegiman)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(cTipoembalaje);
+                _context.Add(cTiporegiman);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTipoembalaje);
+            return View(cTiporegiman);
         }
 
-        // GET: CTipoembalajes/Edit/5
+        // GET: CTiporegimen/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null || _context.CTipoembalajes == null)
+            if (id == null || _context.CTiporegimen == null)
             {
                 return NotFound();
             }
 
-            var cTipoembalaje = await _context.CTipoembalajes.FindAsync(id);
-            if (cTipoembalaje == null)
+            var cTiporegiman = await _context.CTiporegimen.FindAsync(id);
+            if (cTiporegiman == null)
             {
                 return NotFound();
             }
-            return View(cTipoembalaje);
+            return View(cTiporegiman);
         }
 
-        // POST: CTipoembalajes/Edit/5
+        // POST: CTiporegimen/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Idtembalaje,ClaveDeAsignacion,Descripcion,Fivigencia,Ffvigencia")] CTipoembalaje cTipoembalaje)
+        public async Task<IActionResult> Edit(int id, [Bind("IdtipoRegimen,ClaveTipoComprobante,Descripcion")] CTiporegiman cTiporegiman)
         {
-            if (id != cTipoembalaje.Idtembalaje)
+            if (id != cTiporegiman.IdtipoRegimen)
             {
                 return NotFound();
             }
@@ -113,12 +114,12 @@ namespace AQUA_CORE.Controllers
             {
                 try
                 {
-                    _context.Update(cTipoembalaje);
+                    _context.Update(cTiporegiman);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CTipoembalajeExists(cTipoembalaje.Idtembalaje))
+                    if (!CTiporegimanExists(cTiporegiman.IdtipoRegimen))
                     {
                         return NotFound();
                     }
@@ -129,49 +130,49 @@ namespace AQUA_CORE.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTipoembalaje);
+            return View(cTiporegiman);
         }
 
-        // GET: CTipoembalajes/Delete/5
+        // GET: CTiporegimen/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null || _context.CTipoembalajes == null)
+            if (id == null || _context.CTiporegimen == null)
             {
                 return NotFound();
             }
 
-            var cTipoembalaje = await _context.CTipoembalajes
-                .FirstOrDefaultAsync(m => m.Idtembalaje == id);
-            if (cTipoembalaje == null)
+            var cTiporegiman = await _context.CTiporegimen
+                .FirstOrDefaultAsync(m => m.IdtipoRegimen == id);
+            if (cTiporegiman == null)
             {
                 return NotFound();
             }
 
-            return View(cTipoembalaje);
+            return View(cTiporegiman);
         }
 
-        // POST: CTipoembalajes/Delete/5
+        // POST: CTiporegimen/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            if (_context.CTipoembalajes == null)
+            if (_context.CTiporegimen == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTipoembalajes'  is null.");
+                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTiporegimen'  is null.");
             }
-            var cTipoembalaje = await _context.CTipoembalajes.FindAsync(id);
-            if (cTipoembalaje != null)
+            var cTiporegiman = await _context.CTiporegimen.FindAsync(id);
+            if (cTiporegiman != null)
             {
-                _context.CTipoembalajes.Remove(cTipoembalaje);
+                _context.CTiporegimen.Remove(cTiporegiman);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool CTipoembalajeExists(int id)
+        private bool CTiporegimanExists(int id)
         {
-          return (_context.CTipoembalajes?.Any(e => e.Idtembalaje == id)).GetValueOrDefault();
+            return (_context.CTiporegimen?.Any(e => e.IdtipoRegimen == id)).GetValueOrDefault();
         }
     }
 }

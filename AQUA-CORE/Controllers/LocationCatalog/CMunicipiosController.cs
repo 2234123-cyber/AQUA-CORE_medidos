@@ -1,111 +1,114 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using AQUA_CORE.Models;
+
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using AQUA_CORE.Models;
+using System.Drawing;
 
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.LocationCatalog
 {
-    public class CTiporegimenController : Controller
+    public class CMunicipiosController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
 
-        public CTiporegimenController(DbA8c8a1Aquan6Context context)
+        public CMunicipiosController(DbA8c8a1Aquan6Context context)
         {
             _context = context;
         }
 
-        // GET: CTiporegimen
-        List<CTiporegiman> listOfTReg;
+        // GET: TaxRegimeController
+        List<CMunicipio> listaDeProductos;
         public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listOfTReg = _context.CTiporegimen.ToList();
+            listaDeProductos = _context.CMunicipios.ToList();
 
             //Paginación
             //var usuarios1 = _context.TaxRegimes.ToList();
-            var treg = listOfTReg.Skip((page - 1) * pageSize).Take(pageSize);
+            var usuarios = listaDeProductos.Skip((page - 1) * pageSize).Take(pageSize);
 
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CTiporegimen.OrderBy(e => e.IdtipoRegimen).Count(); // Total number of elements
+            int count = _context.CMunicipios.OrderBy(e => e.Idmunicipio).Count(); // Total number of elements
 
 
 
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
-            return View(treg);
+            return View(usuarios);
             //Paginación
         }
+        // GET: TaxRegimeController/Details/5
 
-        // GET: CTiporegimen/Details/5
+
+
+
+        // GET: CMunicipios/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null || _context.CTiporegimen == null)
+            if (id == null || _context.CMunicipios == null)
             {
                 return NotFound();
             }
 
-            var cTiporegiman = await _context.CTiporegimen
-                .FirstOrDefaultAsync(m => m.IdtipoRegimen == id);
-            if (cTiporegiman == null)
+            var cMunicipio = await _context.CMunicipios
+                .FirstOrDefaultAsync(m => m.Idmunicipio == id);
+            if (cMunicipio == null)
             {
                 return NotFound();
             }
 
-            return View(cTiporegiman);
+            return View(cMunicipio);
         }
 
-        // GET: CTiporegimen/Create
+        // GET: CMunicipios/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: CTiporegimen/Create
+        // POST: CMunicipios/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IdtipoRegimen,ClaveTipoComprobante,Descripcion")] CTiporegiman cTiporegiman)
+        public async Task<IActionResult> Create([Bind("Idmunicipio,CMunicipio1,CEstado,Descripcion")] CMunicipio cMunicipio)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(cTiporegiman);
+                _context.Add(cMunicipio);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTiporegiman);
+            return View(cMunicipio);
         }
 
-        // GET: CTiporegimen/Edit/5
+        // GET: CMunicipios/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null || _context.CTiporegimen == null)
+            if (id == null || _context.CMunicipios == null)
             {
                 return NotFound();
             }
 
-            var cTiporegiman = await _context.CTiporegimen.FindAsync(id);
-            if (cTiporegiman == null)
+            var cMunicipio = await _context.CMunicipios.FindAsync(id);
+            if (cMunicipio == null)
             {
                 return NotFound();
             }
-            return View(cTiporegiman);
+            return View(cMunicipio);
         }
 
-        // POST: CTiporegimen/Edit/5
+        // POST: CMunicipios/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IdtipoRegimen,ClaveTipoComprobante,Descripcion")] CTiporegiman cTiporegiman)
+        public async Task<IActionResult> Edit(int id, [Bind("Idmunicipio,CMunicipio1,CEstado,Descripcion")] CMunicipio cMunicipio)
         {
-            if (id != cTiporegiman.IdtipoRegimen)
+            if (id != cMunicipio.Idmunicipio)
             {
                 return NotFound();
             }
@@ -114,12 +117,12 @@ namespace AQUA_CORE.Controllers
             {
                 try
                 {
-                    _context.Update(cTiporegiman);
+                    _context.Update(cMunicipio);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CTiporegimanExists(cTiporegiman.IdtipoRegimen))
+                    if (!CMunicipioExists(cMunicipio.Idmunicipio))
                     {
                         return NotFound();
                     }
@@ -130,49 +133,49 @@ namespace AQUA_CORE.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTiporegiman);
+            return View(cMunicipio);
         }
 
-        // GET: CTiporegimen/Delete/5
+        // GET: CMunicipios/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null || _context.CTiporegimen == null)
+            if (id == null || _context.CMunicipios == null)
             {
                 return NotFound();
             }
 
-            var cTiporegiman = await _context.CTiporegimen
-                .FirstOrDefaultAsync(m => m.IdtipoRegimen == id);
-            if (cTiporegiman == null)
+            var cMunicipio = await _context.CMunicipios
+                .FirstOrDefaultAsync(m => m.Idmunicipio == id);
+            if (cMunicipio == null)
             {
                 return NotFound();
             }
 
-            return View(cTiporegiman);
+            return View(cMunicipio);
         }
 
-        // POST: CTiporegimen/Delete/5
+        // POST: CMunicipios/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            if (_context.CTiporegimen == null)
+            if (_context.CMunicipios == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTiporegimen'  is null.");
+                return Problem("Entity set 'DbA8c8a1Aquan6Context.CMunicipios'  is null.");
             }
-            var cTiporegiman = await _context.CTiporegimen.FindAsync(id);
-            if (cTiporegiman != null)
+            var cMunicipio = await _context.CMunicipios.FindAsync(id);
+            if (cMunicipio != null)
             {
-                _context.CTiporegimen.Remove(cTiporegiman);
+                _context.CMunicipios.Remove(cMunicipio);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool CTiporegimanExists(int id)
+        private bool CMunicipioExists(int id)
         {
-          return (_context.CTiporegimen?.Any(e => e.IdtipoRegimen == id)).GetValueOrDefault();
+            return (_context.CMunicipios?.Any(e => e.Idmunicipio == id)).GetValueOrDefault();
         }
     }
 }

@@ -6,20 +6,22 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using System.Drawing;
 
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.CatalogTax
 {
-    public class CTipocarroesController : Controller
+    public class CTipoetiquetumsController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
 
-        public CTipocarroesController(DbA8c8a1Aquan6Context context)
+        public CTipoetiquetumsController(DbA8c8a1Aquan6Context context)
         {
             _context = context;
         }
-        List<CTipocarro> listaDeProductos;
+
+        // GET: TaxRegimeController
+        List<CTipoetiquetum> listaDeProductos;
         public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listaDeProductos = _context.CTipocarros.ToList();
+            listaDeProductos = _context.CTipoetiqueta.ToList();
 
             //Paginación
             //var usuarios1 = _context.TaxRegimes.ToList();
@@ -28,7 +30,7 @@ namespace AQUA_CORE.Controllers
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CTipocarros.OrderBy(e => e.IdtipoCarro).Count(); // Total number of elements
+            int count = _context.CTipoetiqueta.OrderBy(e => e.IdtipoEtiqueta).Count(); // Total number of elements
 
 
 
@@ -39,70 +41,70 @@ namespace AQUA_CORE.Controllers
             //Paginación
         }
 
-        // GET: CTipocarroes/Details/5
+        // GET: CTipoetiquetums/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null || _context.CTipocarros == null)
+            if (id == null || _context.CTipoetiqueta == null)
             {
                 return NotFound();
             }
 
-            var cTipocarro = await _context.CTipocarros
-                .FirstOrDefaultAsync(m => m.IdtipoCarro == id);
-            if (cTipocarro == null)
+            var cTipoetiquetum = await _context.CTipoetiqueta
+                .FirstOrDefaultAsync(m => m.IdtipoEtiqueta == id);
+            if (cTipoetiquetum == null)
             {
                 return NotFound();
             }
 
-            return View(cTipocarro);
+            return View(cTipoetiquetum);
         }
 
-        // GET: CTipocarroes/Create
+        // GET: CTipoetiquetums/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: CTipocarroes/Create
+        // POST: CTipoetiquetums/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IdtipoCarro,Clave,TipoCarro,Descripcion,Fivigencia,Ffvigencia")] CTipocarro cTipocarro)
+        public async Task<IActionResult> Create([Bind("IdtipoEtiqueta,Descripcion")] CTipoetiquetum cTipoetiquetum)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(cTipocarro);
+                _context.Add(cTipoetiquetum);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTipocarro);
+            return View(cTipoetiquetum);
         }
 
-        // GET: CTipocarroes/Edit/5
+        // GET: CTipoetiquetums/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null || _context.CTipocarros == null)
+            if (id == null || _context.CTipoetiqueta == null)
             {
                 return NotFound();
             }
 
-            var cTipocarro = await _context.CTipocarros.FindAsync(id);
-            if (cTipocarro == null)
+            var cTipoetiquetum = await _context.CTipoetiqueta.FindAsync(id);
+            if (cTipoetiquetum == null)
             {
                 return NotFound();
             }
-            return View(cTipocarro);
+            return View(cTipoetiquetum);
         }
 
-        // POST: CTipocarroes/Edit/5
+        // POST: CTipoetiquetums/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IdtipoCarro,Clave,TipoCarro,Descripcion,Fivigencia,Ffvigencia")] CTipocarro cTipocarro)
+        public async Task<IActionResult> Edit(int id, [Bind("IdtipoEtiqueta,Descripcion")] CTipoetiquetum cTipoetiquetum)
         {
-            if (id != cTipocarro.IdtipoCarro)
+            if (id != cTipoetiquetum.IdtipoEtiqueta)
             {
                 return NotFound();
             }
@@ -111,12 +113,12 @@ namespace AQUA_CORE.Controllers
             {
                 try
                 {
-                    _context.Update(cTipocarro);
+                    _context.Update(cTipoetiquetum);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CTipocarroExists(cTipocarro.IdtipoCarro))
+                    if (!CTipoetiquetumExists(cTipoetiquetum.IdtipoEtiqueta))
                     {
                         return NotFound();
                     }
@@ -127,49 +129,49 @@ namespace AQUA_CORE.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTipocarro);
+            return View(cTipoetiquetum);
         }
 
-        // GET: CTipocarroes/Delete/5
+        // GET: CTipoetiquetums/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null || _context.CTipocarros == null)
+            if (id == null || _context.CTipoetiqueta == null)
             {
                 return NotFound();
             }
 
-            var cTipocarro = await _context.CTipocarros
-                .FirstOrDefaultAsync(m => m.IdtipoCarro == id);
-            if (cTipocarro == null)
+            var cTipoetiquetum = await _context.CTipoetiqueta
+                .FirstOrDefaultAsync(m => m.IdtipoEtiqueta == id);
+            if (cTipoetiquetum == null)
             {
                 return NotFound();
             }
 
-            return View(cTipocarro);
+            return View(cTipoetiquetum);
         }
 
-        // POST: CTipocarroes/Delete/5
+        // POST: CTipoetiquetums/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            if (_context.CTipocarros == null)
+            if (_context.CTipoetiqueta == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTipocarros'  is null.");
+                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTipoetiqueta'  is null.");
             }
-            var cTipocarro = await _context.CTipocarros.FindAsync(id);
-            if (cTipocarro != null)
+            var cTipoetiquetum = await _context.CTipoetiqueta.FindAsync(id);
+            if (cTipoetiquetum != null)
             {
-                _context.CTipocarros.Remove(cTipocarro);
+                _context.CTipoetiqueta.Remove(cTipoetiquetum);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool CTipocarroExists(int id)
+        private bool CTipoetiquetumExists(int id)
         {
-          return (_context.CTipocarros?.Any(e => e.IdtipoCarro == id)).GetValueOrDefault();
+            return (_context.CTipoetiqueta?.Any(e => e.IdtipoEtiqueta == id)).GetValueOrDefault();
         }
     }
 }

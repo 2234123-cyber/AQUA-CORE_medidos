@@ -1,111 +1,108 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using AQUA_CORE.Models;
+
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using AQUA_CORE.Models;
+using System.Drawing;
 
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.CatalogTax
 {
-    public class CTipopermisoesController : Controller
+    public class CTipocarroesController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
 
-        public CTipopermisoesController(DbA8c8a1Aquan6Context context)
+        public CTipocarroesController(DbA8c8a1Aquan6Context context)
         {
             _context = context;
         }
-
-        // GET: CTipopermisoes
-        List<CTipopermiso> listOfPerm;
+        List<CTipocarro> listaDeProductos;
         public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listOfPerm = _context.CTipopermisos.ToList();
+            listaDeProductos = _context.CTipocarros.ToList();
 
             //Paginación
             //var usuarios1 = _context.TaxRegimes.ToList();
-            var perm = listOfPerm.Skip((page - 1) * pageSize).Take(pageSize);
+            var usuarios = listaDeProductos.Skip((page - 1) * pageSize).Take(pageSize);
 
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CTipopermisos.OrderBy(e => e.IdtipoPermiso).Count(); // Total number of elements
+            int count = _context.CTipocarros.OrderBy(e => e.IdtipoCarro).Count(); // Total number of elements
 
 
 
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
-            return View(perm);
+            return View(usuarios);
             //Paginación
         }
 
-        // GET: CTipopermisoes/Details/5
+        // GET: CTipocarroes/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null || _context.CTipopermisos == null)
+            if (id == null || _context.CTipocarros == null)
             {
                 return NotFound();
             }
 
-            var cTipopermiso = await _context.CTipopermisos
-                .FirstOrDefaultAsync(m => m.IdtipoPermiso == id);
-            if (cTipopermiso == null)
+            var cTipocarro = await _context.CTipocarros
+                .FirstOrDefaultAsync(m => m.IdtipoCarro == id);
+            if (cTipocarro == null)
             {
                 return NotFound();
             }
 
-            return View(cTipopermiso);
+            return View(cTipocarro);
         }
 
-        // GET: CTipopermisoes/Create
+        // GET: CTipocarroes/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: CTipopermisoes/Create
+        // POST: CTipocarroes/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IdtipoPermiso,Clave,Descripcion,ClaveT,Fivigencia,Ffvigencia")] CTipopermiso cTipopermiso)
+        public async Task<IActionResult> Create([Bind("IdtipoCarro,Clave,TipoCarro,Descripcion,Fivigencia,Ffvigencia")] CTipocarro cTipocarro)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(cTipopermiso);
+                _context.Add(cTipocarro);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTipopermiso);
+            return View(cTipocarro);
         }
 
-        // GET: CTipopermisoes/Edit/5
+        // GET: CTipocarroes/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null || _context.CTipopermisos == null)
+            if (id == null || _context.CTipocarros == null)
             {
                 return NotFound();
             }
 
-            var cTipopermiso = await _context.CTipopermisos.FindAsync(id);
-            if (cTipopermiso == null)
+            var cTipocarro = await _context.CTipocarros.FindAsync(id);
+            if (cTipocarro == null)
             {
                 return NotFound();
             }
-            return View(cTipopermiso);
+            return View(cTipocarro);
         }
 
-        // POST: CTipopermisoes/Edit/5
+        // POST: CTipocarroes/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IdtipoPermiso,Clave,Descripcion,ClaveT,Fivigencia,Ffvigencia")] CTipopermiso cTipopermiso)
+        public async Task<IActionResult> Edit(int id, [Bind("IdtipoCarro,Clave,TipoCarro,Descripcion,Fivigencia,Ffvigencia")] CTipocarro cTipocarro)
         {
-            if (id != cTipopermiso.IdtipoPermiso)
+            if (id != cTipocarro.IdtipoCarro)
             {
                 return NotFound();
             }
@@ -114,12 +111,12 @@ namespace AQUA_CORE.Controllers
             {
                 try
                 {
-                    _context.Update(cTipopermiso);
+                    _context.Update(cTipocarro);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CTipopermisoExists(cTipopermiso.IdtipoPermiso))
+                    if (!CTipocarroExists(cTipocarro.IdtipoCarro))
                     {
                         return NotFound();
                     }
@@ -130,49 +127,49 @@ namespace AQUA_CORE.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTipopermiso);
+            return View(cTipocarro);
         }
 
-        // GET: CTipopermisoes/Delete/5
+        // GET: CTipocarroes/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null || _context.CTipopermisos == null)
+            if (id == null || _context.CTipocarros == null)
             {
                 return NotFound();
             }
 
-            var cTipopermiso = await _context.CTipopermisos
-                .FirstOrDefaultAsync(m => m.IdtipoPermiso == id);
-            if (cTipopermiso == null)
+            var cTipocarro = await _context.CTipocarros
+                .FirstOrDefaultAsync(m => m.IdtipoCarro == id);
+            if (cTipocarro == null)
             {
                 return NotFound();
             }
 
-            return View(cTipopermiso);
+            return View(cTipocarro);
         }
 
-        // POST: CTipopermisoes/Delete/5
+        // POST: CTipocarroes/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            if (_context.CTipopermisos == null)
+            if (_context.CTipocarros == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTipopermisos'  is null.");
+                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTipocarros'  is null.");
             }
-            var cTipopermiso = await _context.CTipopermisos.FindAsync(id);
-            if (cTipopermiso != null)
+            var cTipocarro = await _context.CTipocarros.FindAsync(id);
+            if (cTipocarro != null)
             {
-                _context.CTipopermisos.Remove(cTipopermiso);
+                _context.CTipocarros.Remove(cTipocarro);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool CTipopermisoExists(int id)
+        private bool CTipocarroExists(int id)
         {
-          return (_context.CTipopermisos?.Any(e => e.IdtipoPermiso == id)).GetValueOrDefault();
+            return (_context.CTipocarros?.Any(e => e.IdtipoCarro == id)).GetValueOrDefault();
         }
     }
 }

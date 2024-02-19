@@ -7,72 +7,73 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using AQUA_CORE.Models;
 
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.AguaCatalaog
 {
-    public class CMonedumsController : Controller
+    public class CDiametroesController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
-        private List<CMonedum> listaDeMonedum = new(); // Inicializamos la lista
+        private List<CDiametro> listaDeDiametros = new(); // Inicializamos la lista
 
-        public CMonedumsController(DbA8c8a1Aquan6Context context)
+        public CDiametroesController(DbA8c8a1Aquan6Context context)
         {
             _context = context;
         }
 
-        // GET: CMonedums
+        // GET: CDiametroes
         public ActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listaDeMonedum = _context.CMoneda.ToList();
+            listaDeDiametros = _context.CDiametros.ToList();
 
             //Paginación
             //var usuarios1 = _context.TaxRegimes.ToList();
-            var monedums = listaDeMonedum.Skip((page - 1) * pageSize).Take(pageSize);
+            var diametros = listaDeDiametros.Skip((page - 1) * pageSize).Take(pageSize);
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CMoneda.OrderBy(e => e.Idmoneda).Count(); // Total number of elements
+            int count = _context.CDiametros.OrderBy(e => e.Iddiam).Count(); // Total number of elements
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
-            return View(monedums);
+            return View(diametros);
             //Paginación
         }
 
-        // GET: CMonedums/Details/5
+        // GET: CDiametroes/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null || _context.CMoneda == null)
+            if (id == null || _context.CDiametros == null)
             {
                 return NotFound();
             }
 
-            var cMonedum = await _context.CMoneda
-                .FirstOrDefaultAsync(m => m.Idmoneda == id);
-            if (cMonedum == null)
+            var cDiametro = await _context.CDiametros
+                .FirstOrDefaultAsync(m => m.Iddiam == id);
+            if (cDiametro == null)
             {
                 return NotFound();
             }
 
-            return View(cMonedum);
+            return View(cDiametro);
         }
 
-        // GET: CMonedums/Create
+        // GET: CDiametroes/Create
         public ActionResult Create()
         {
-            var viewModelMonedum = new CMonedum(); // Crea una instancia del modelo de vista
-            return View(viewModelMonedum); // Pasa el modelo de vista a la vista
+            var viewModelDiametro = new CDiametro(); // Crea una instancia del modelo de vista
+            return View(viewModelDiametro); // Pasa el modelo de vista a la vista
         }
 
-        // POST: CMonedums/Create
+        // POST: CDiametroes/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(CMonedum cMonedum)
+        public ActionResult Create(CDiametro cDiametro)
         {
+            //comentario GitHub
             if (ModelState.IsValid)
             {
                 try
                 {
-                    _context.CMoneda.Add(cMonedum);
+                    _context.CDiametros.Add(cDiametro);
                     _context.SaveChanges();
                     return RedirectToAction("Index");
                 }
@@ -81,22 +82,22 @@ namespace AQUA_CORE.Controllers
                     ModelState.AddModelError("", "Error al intentar guardar los datos: " + ex.Message);
                 }
             }
-            return View(cMonedum);
+            return View(cDiametro);
         }
 
-        // GET: CMonedums/Edit/5
-        public ActionResult Edit(int? id)
+        // GET: CDiametroes/Edit/5
+        public ActionResult Edit(int id)
         {
-            var viewModel = _context.CMoneda.Find(id); // Crea una instancia del modelo de vista
+            var viewModel = _context.CDiametros.Find(id); // Crea una instancia del modelo de vista
             return View(viewModel);
         }
 
-        // POST: CMonedums/Edit/5
+        // POST: CDiametroes/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, CMonedum cMonedum)
+        public ActionResult Edit(int id, CDiametro cDiametro)
         {
-            if (id != cMonedum.Idmoneda)
+            if (id != cDiametro.Iddiam)
             {
                 return NotFound();
             }
@@ -105,50 +106,50 @@ namespace AQUA_CORE.Controllers
             {
                 try
                 {
-                    _context.Update(cMonedum);
+                    _context.Update(cDiametro);
                     _context.SaveChanges();
 
-                    return RedirectToAction("Details", new { id = cMonedum.Idmoneda });
+                    return RedirectToAction("Details", new { id = cDiametro.Iddiam });
                 }
                 catch (Exception ex)
                 {
                     ModelState.AddModelError("", "Error al intentar guardar los datos: " + ex.Message);
                 }
             }
-            return View(cMonedum);
+            return View(cDiametro);
         }
 
-        // GET: CMonedums/Delete/5
+        // GET: CDiametroes/Delete/5
         public ActionResult Delete(int? id)
         {
-            if (id == null || _context.CMoneda == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            var cMonedum = _context.CMoneda.FirstOrDefault(m => m.Idmoneda == id);
-            if (cMonedum == null)
+            var cDiametro = _context.CDiametros.FirstOrDefault(m => m.Iddiam == id);
+            if (cDiametro == null)
             {
                 return NotFound();
             }
 
-            return View(cMonedum);
+            return View(cDiametro);
         }
 
-        // POST: CMonedums/Delete/5
+        // POST: CDiametroes/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id)
+        public ActionResult Delete(int id, IFormCollection collection)
         {
             try
             {
-                var cMonedum = _context.CMoneda.Find(id);
-                if (cMonedum == null)
+                var cDiametro = _context.CDiametros.Find(id);
+                if (cDiametro == null)
                 {
                     return NotFound();
                 }
 
-                _context.CMoneda.Remove(cMonedum);
+                _context.CDiametros.Remove(cDiametro);
                 _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }

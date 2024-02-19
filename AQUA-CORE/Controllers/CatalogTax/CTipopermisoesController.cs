@@ -1,110 +1,111 @@
-﻿using AQUA_CORE.Models;
-
-using Microsoft.AspNetCore.Http;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using System.Drawing;
+using AQUA_CORE.Models;
 
-
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.CatalogTax
 {
-    public class CTipoivasController : Controller
+    public class CTipopermisoesController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
 
-        public CTipoivasController(DbA8c8a1Aquan6Context context)
+        public CTipopermisoesController(DbA8c8a1Aquan6Context context)
         {
             _context = context;
         }
 
-        List<CTipoiva> listaDeProductos;
+        // GET: CTipopermisoes
+        List<CTipopermiso> listOfPerm;
         public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listaDeProductos = _context.CTipoivas.ToList();
+            listOfPerm = _context.CTipopermisos.ToList();
 
             //Paginación
             //var usuarios1 = _context.TaxRegimes.ToList();
-            var usuarios = listaDeProductos.Skip((page - 1) * pageSize).Take(pageSize);
+            var perm = listOfPerm.Skip((page - 1) * pageSize).Take(pageSize);
 
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CTipoivas.OrderBy(e => e.IdtipoIva).Count(); // Total number of elements
+            int count = _context.CTipopermisos.OrderBy(e => e.IdtipoPermiso).Count(); // Total number of elements
 
 
 
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
-            return View(usuarios);
+            return View(perm);
             //Paginación
         }
 
-        // GET: CTipoivas/Details/5
+        // GET: CTipopermisoes/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null || _context.CTipoivas == null)
+            if (id == null || _context.CTipopermisos == null)
             {
                 return NotFound();
             }
 
-            var cTipoiva = await _context.CTipoivas
-                .FirstOrDefaultAsync(m => m.IdtipoIva == id);
-            if (cTipoiva == null)
+            var cTipopermiso = await _context.CTipopermisos
+                .FirstOrDefaultAsync(m => m.IdtipoPermiso == id);
+            if (cTipopermiso == null)
             {
                 return NotFound();
             }
 
-            return View(cTipoiva);
+            return View(cTipopermiso);
         }
 
-        // GET: CTipoivas/Create
+        // GET: CTipopermisoes/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: CTipoivas/Create
+        // POST: CTipopermisoes/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IdtipoIva,Tasa,Descripcion")] CTipoiva cTipoiva)
+        public async Task<IActionResult> Create([Bind("IdtipoPermiso,Clave,Descripcion,ClaveT,Fivigencia,Ffvigencia")] CTipopermiso cTipopermiso)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(cTipoiva);
+                _context.Add(cTipopermiso);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTipoiva);
+            return View(cTipopermiso);
         }
 
-        // GET: CTipoivas/Edit/5
+        // GET: CTipopermisoes/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null || _context.CTipoivas == null)
+            if (id == null || _context.CTipopermisos == null)
             {
                 return NotFound();
             }
 
-            var cTipoiva = await _context.CTipoivas.FindAsync(id);
-            if (cTipoiva == null)
+            var cTipopermiso = await _context.CTipopermisos.FindAsync(id);
+            if (cTipopermiso == null)
             {
                 return NotFound();
             }
-            return View(cTipoiva);
+            return View(cTipopermiso);
         }
 
-        // POST: CTipoivas/Edit/5
+        // POST: CTipopermisoes/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IdtipoIva,Tasa,Descripcion")] CTipoiva cTipoiva)
+        public async Task<IActionResult> Edit(int id, [Bind("IdtipoPermiso,Clave,Descripcion,ClaveT,Fivigencia,Ffvigencia")] CTipopermiso cTipopermiso)
         {
-            if (id != cTipoiva.IdtipoIva)
+            if (id != cTipopermiso.IdtipoPermiso)
             {
                 return NotFound();
             }
@@ -113,12 +114,12 @@ namespace AQUA_CORE.Controllers
             {
                 try
                 {
-                    _context.Update(cTipoiva);
+                    _context.Update(cTipopermiso);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CTipoivaExists(cTipoiva.IdtipoIva))
+                    if (!CTipopermisoExists(cTipopermiso.IdtipoPermiso))
                     {
                         return NotFound();
                     }
@@ -129,49 +130,49 @@ namespace AQUA_CORE.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTipoiva);
+            return View(cTipopermiso);
         }
 
-        // GET: CTipoivas/Delete/5
+        // GET: CTipopermisoes/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null || _context.CTipoivas == null)
+            if (id == null || _context.CTipopermisos == null)
             {
                 return NotFound();
             }
 
-            var cTipoiva = await _context.CTipoivas
-                .FirstOrDefaultAsync(m => m.IdtipoIva == id);
-            if (cTipoiva == null)
+            var cTipopermiso = await _context.CTipopermisos
+                .FirstOrDefaultAsync(m => m.IdtipoPermiso == id);
+            if (cTipopermiso == null)
             {
                 return NotFound();
             }
 
-            return View(cTipoiva);
+            return View(cTipopermiso);
         }
 
-        // POST: CTipoivas/Delete/5
+        // POST: CTipopermisoes/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            if (_context.CTipoivas == null)
+            if (_context.CTipopermisos == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTipoivas'  is null.");
+                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTipopermisos'  is null.");
             }
-            var cTipoiva = await _context.CTipoivas.FindAsync(id);
-            if (cTipoiva != null)
+            var cTipopermiso = await _context.CTipopermisos.FindAsync(id);
+            if (cTipopermiso != null)
             {
-                _context.CTipoivas.Remove(cTipoiva);
+                _context.CTipopermisos.Remove(cTipopermiso);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool CTipoivaExists(int id)
+        private bool CTipopermisoExists(int id)
         {
-          return (_context.CTipoivas?.Any(e => e.IdtipoIva == id)).GetValueOrDefault();
+            return (_context.CTipopermisos?.Any(e => e.IdtipoPermiso == id)).GetValueOrDefault();
         }
     }
 }

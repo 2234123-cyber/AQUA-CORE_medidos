@@ -7,21 +7,21 @@ using Microsoft.EntityFrameworkCore;
 using System.Drawing;
 
 
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.CatalogTax
 {
-    public class CNumautorizacionnavieroesController : Controller
+    public class CTipoivasController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
 
-        public CNumautorizacionnavieroesController(DbA8c8a1Aquan6Context context)
+        public CTipoivasController(DbA8c8a1Aquan6Context context)
         {
             _context = context;
         }
 
-        List<CNumautorizacionnaviero> listaDeProductos;
+        List<CTipoiva> listaDeProductos;
         public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listaDeProductos = _context.CNumautorizacionnavieros.ToList();
+            listaDeProductos = _context.CTipoivas.ToList();
 
             //Paginación
             //var usuarios1 = _context.TaxRegimes.ToList();
@@ -30,7 +30,7 @@ namespace AQUA_CORE.Controllers
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CNumautorizacionnavieros.OrderBy(e => e.Idanaviero).Count(); // Total number of elements
+            int count = _context.CTipoivas.OrderBy(e => e.IdtipoIva).Count(); // Total number of elements
 
 
 
@@ -41,70 +41,70 @@ namespace AQUA_CORE.Controllers
             //Paginación
         }
 
-        // GET: CNumautorizacionnavieroes/Details/5
+        // GET: CTipoivas/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null || _context.CNumautorizacionnavieros == null)
+            if (id == null || _context.CTipoivas == null)
             {
                 return NotFound();
             }
 
-            var cNumautorizacionnaviero = await _context.CNumautorizacionnavieros
-                .FirstOrDefaultAsync(m => m.Idanaviero == id);
-            if (cNumautorizacionnaviero == null)
+            var cTipoiva = await _context.CTipoivas
+                .FirstOrDefaultAsync(m => m.IdtipoIva == id);
+            if (cTipoiva == null)
             {
                 return NotFound();
             }
 
-            return View(cNumautorizacionnaviero);
+            return View(cTipoiva);
         }
 
-        // GET: CNumautorizacionnavieroes/Create
+        // GET: CTipoivas/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: CNumautorizacionnavieroes/Create
+        // POST: CTipoivas/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Idanaviero,NumAutorizado,Fivigencia,Ffvigencia")] CNumautorizacionnaviero cNumautorizacionnaviero)
+        public async Task<IActionResult> Create([Bind("IdtipoIva,Tasa,Descripcion")] CTipoiva cTipoiva)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(cNumautorizacionnaviero);
+                _context.Add(cTipoiva);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(cNumautorizacionnaviero);
+            return View(cTipoiva);
         }
 
-        // GET: CNumautorizacionnavieroes/Edit/5
+        // GET: CTipoivas/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null || _context.CNumautorizacionnavieros == null)
+            if (id == null || _context.CTipoivas == null)
             {
                 return NotFound();
             }
 
-            var cNumautorizacionnaviero = await _context.CNumautorizacionnavieros.FindAsync(id);
-            if (cNumautorizacionnaviero == null)
+            var cTipoiva = await _context.CTipoivas.FindAsync(id);
+            if (cTipoiva == null)
             {
                 return NotFound();
             }
-            return View(cNumautorizacionnaviero);
+            return View(cTipoiva);
         }
 
-        // POST: CNumautorizacionnavieroes/Edit/5
+        // POST: CTipoivas/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Idanaviero,NumAutorizado,Fivigencia,Ffvigencia")] CNumautorizacionnaviero cNumautorizacionnaviero)
+        public async Task<IActionResult> Edit(int id, [Bind("IdtipoIva,Tasa,Descripcion")] CTipoiva cTipoiva)
         {
-            if (id != cNumautorizacionnaviero.Idanaviero)
+            if (id != cTipoiva.IdtipoIva)
             {
                 return NotFound();
             }
@@ -113,12 +113,12 @@ namespace AQUA_CORE.Controllers
             {
                 try
                 {
-                    _context.Update(cNumautorizacionnaviero);
+                    _context.Update(cTipoiva);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CNumautorizacionnavieroExists(cNumautorizacionnaviero.Idanaviero))
+                    if (!CTipoivaExists(cTipoiva.IdtipoIva))
                     {
                         return NotFound();
                     }
@@ -129,49 +129,49 @@ namespace AQUA_CORE.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(cNumautorizacionnaviero);
+            return View(cTipoiva);
         }
 
-        // GET: CNumautorizacionnavieroes/Delete/5
+        // GET: CTipoivas/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null || _context.CNumautorizacionnavieros == null)
+            if (id == null || _context.CTipoivas == null)
             {
                 return NotFound();
             }
 
-            var cNumautorizacionnaviero = await _context.CNumautorizacionnavieros
-                .FirstOrDefaultAsync(m => m.Idanaviero == id);
-            if (cNumautorizacionnaviero == null)
+            var cTipoiva = await _context.CTipoivas
+                .FirstOrDefaultAsync(m => m.IdtipoIva == id);
+            if (cTipoiva == null)
             {
                 return NotFound();
             }
 
-            return View(cNumautorizacionnaviero);
+            return View(cTipoiva);
         }
 
-        // POST: CNumautorizacionnavieroes/Delete/5
+        // POST: CTipoivas/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            if (_context.CNumautorizacionnavieros == null)
+            if (_context.CTipoivas == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CNumautorizacionnavieros'  is null.");
+                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTipoivas'  is null.");
             }
-            var cNumautorizacionnaviero = await _context.CNumautorizacionnavieros.FindAsync(id);
-            if (cNumautorizacionnaviero != null)
+            var cTipoiva = await _context.CTipoivas.FindAsync(id);
+            if (cTipoiva != null)
             {
-                _context.CNumautorizacionnavieros.Remove(cNumautorizacionnaviero);
+                _context.CTipoivas.Remove(cTipoiva);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool CNumautorizacionnavieroExists(int id)
+        private bool CTipoivaExists(int id)
         {
-          return (_context.CNumautorizacionnavieros?.Any(e => e.Idanaviero == id)).GetValueOrDefault();
+            return (_context.CTipoivas?.Any(e => e.IdtipoIva == id)).GetValueOrDefault();
         }
     }
 }

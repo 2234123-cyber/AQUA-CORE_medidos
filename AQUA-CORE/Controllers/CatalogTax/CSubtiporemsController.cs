@@ -6,22 +6,21 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using System.Drawing;
 
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.CatalogTax
 {
-    public class CRiesgopuestoesController : Controller
+    public class CSubtiporemsController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
 
-        public CRiesgopuestoesController(DbA8c8a1Aquan6Context context)
+        public CSubtiporemsController(DbA8c8a1Aquan6Context context)
         {
             _context = context;
         }
 
-        // GET: TaxRegimeController
-        List<CRiesgopuesto> listaDeProductos;
+        List<CSubtiporem> listaDeProductos;
         public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listaDeProductos = _context.CRiesgopuestos.ToList();
+            listaDeProductos = _context.CSubtiporems.ToList();
 
             //Paginación
             //var usuarios1 = _context.TaxRegimes.ToList();
@@ -30,7 +29,7 @@ namespace AQUA_CORE.Controllers
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CRiesgopuestos.OrderBy(e => e.Id).Count(); // Total number of elements
+            int count = _context.CSubtiporems.OrderBy(e => e.Idtremolque).Count(); // Total number of elements
 
 
 
@@ -41,70 +40,70 @@ namespace AQUA_CORE.Controllers
             //Paginación
         }
 
-        // GET: CRiesgopuestoes/Details/5
+        // GET: CSubtiporems/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null || _context.CRiesgopuestos == null)
+            if (id == null || _context.CSubtiporems == null)
             {
                 return NotFound();
             }
 
-            var cRiesgopuesto = await _context.CRiesgopuestos
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (cRiesgopuesto == null)
+            var cSubtiporem = await _context.CSubtiporems
+                .FirstOrDefaultAsync(m => m.Idtremolque == id);
+            if (cSubtiporem == null)
             {
                 return NotFound();
             }
 
-            return View(cRiesgopuesto);
+            return View(cSubtiporem);
         }
 
-        // GET: CRiesgopuestoes/Create
+        // GET: CSubtiporems/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: CRiesgopuestoes/Create
+        // POST: CSubtiporems/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("CRiesgoPuesto1,Descripcion,Id")] CRiesgopuesto cRiesgopuesto)
+        public async Task<IActionResult> Create([Bind("Idtremolque,ClaveTipoRemolque,RemoSemi,Fivigencia,Ffvigencia")] CSubtiporem cSubtiporem)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(cRiesgopuesto);
+                _context.Add(cSubtiporem);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(cRiesgopuesto);
+            return View(cSubtiporem);
         }
 
-        // GET: CRiesgopuestoes/Edit/5
+        // GET: CSubtiporems/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null || _context.CRiesgopuestos == null)
+            if (id == null || _context.CSubtiporems == null)
             {
                 return NotFound();
             }
 
-            var cRiesgopuesto = await _context.CRiesgopuestos.FindAsync(id);
-            if (cRiesgopuesto == null)
+            var cSubtiporem = await _context.CSubtiporems.FindAsync(id);
+            if (cSubtiporem == null)
             {
                 return NotFound();
             }
-            return View(cRiesgopuesto);
+            return View(cSubtiporem);
         }
 
-        // POST: CRiesgopuestoes/Edit/5
+        // POST: CSubtiporems/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("CRiesgoPuesto1,Descripcion,Id")] CRiesgopuesto cRiesgopuesto)
+        public async Task<IActionResult> Edit(int id, [Bind("Idtremolque,ClaveTipoRemolque,RemoSemi,Fivigencia,Ffvigencia")] CSubtiporem cSubtiporem)
         {
-            if (id != cRiesgopuesto.Id)
+            if (id != cSubtiporem.Idtremolque)
             {
                 return NotFound();
             }
@@ -113,12 +112,12 @@ namespace AQUA_CORE.Controllers
             {
                 try
                 {
-                    _context.Update(cRiesgopuesto);
+                    _context.Update(cSubtiporem);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CRiesgopuestoExists(cRiesgopuesto.Id))
+                    if (!CSubtiporemExists(cSubtiporem.Idtremolque))
                     {
                         return NotFound();
                     }
@@ -129,49 +128,49 @@ namespace AQUA_CORE.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(cRiesgopuesto);
+            return View(cSubtiporem);
         }
 
-        // GET: CRiesgopuestoes/Delete/5
+        // GET: CSubtiporems/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null || _context.CRiesgopuestos == null)
+            if (id == null || _context.CSubtiporems == null)
             {
                 return NotFound();
             }
 
-            var cRiesgopuesto = await _context.CRiesgopuestos
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (cRiesgopuesto == null)
+            var cSubtiporem = await _context.CSubtiporems
+                .FirstOrDefaultAsync(m => m.Idtremolque == id);
+            if (cSubtiporem == null)
             {
                 return NotFound();
             }
 
-            return View(cRiesgopuesto);
+            return View(cSubtiporem);
         }
 
-        // POST: CRiesgopuestoes/Delete/5
+        // POST: CSubtiporems/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            if (_context.CRiesgopuestos == null)
+            if (_context.CSubtiporems == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CRiesgopuestos'  is null.");
+                return Problem("Entity set 'DbA8c8a1Aquan6Context.CSubtiporems'  is null.");
             }
-            var cRiesgopuesto = await _context.CRiesgopuestos.FindAsync(id);
-            if (cRiesgopuesto != null)
+            var cSubtiporem = await _context.CSubtiporems.FindAsync(id);
+            if (cSubtiporem != null)
             {
-                _context.CRiesgopuestos.Remove(cRiesgopuesto);
+                _context.CSubtiporems.Remove(cSubtiporem);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool CRiesgopuestoExists(int id)
+        private bool CSubtiporemExists(int id)
         {
-          return (_context.CRiesgopuestos?.Any(e => e.Id == id)).GetValueOrDefault();
+            return (_context.CSubtiporems?.Any(e => e.Idtremolque == id)).GetValueOrDefault();
         }
     }
 }

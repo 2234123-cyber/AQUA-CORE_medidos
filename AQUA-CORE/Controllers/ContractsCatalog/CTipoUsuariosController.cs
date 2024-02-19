@@ -6,21 +6,21 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using System.Drawing;
 
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.ContractsCatalog
 {
-    public class CTipocadenapagoesController : Controller
+    public class CTipoUsuariosController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
 
-        public CTipocadenapagoesController(DbA8c8a1Aquan6Context context)
+        public CTipoUsuariosController(DbA8c8a1Aquan6Context context)
         {
             _context = context;
         }
 
-        List<CTipocadenapago> listaDeProductos;
+        List<CTipoUsuario> listaDeProductos;
         public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listaDeProductos = _context.CTipocadenapagos.ToList();
+            listaDeProductos = _context.CTipoUsuarios.ToList();
 
             //Paginación
             //var usuarios1 = _context.TaxRegimes.ToList();
@@ -29,7 +29,7 @@ namespace AQUA_CORE.Controllers
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CTipocadenapagos.OrderBy(e => e.IdtipoCadenaPago).Count(); // Total number of elements
+            int count = _context.CTipoUsuarios.OrderBy(e => e.Id).Count(); // Total number of elements
 
 
 
@@ -40,70 +40,70 @@ namespace AQUA_CORE.Controllers
             //Paginación
         }
 
-        // GET: CTipocadenapagoes/Details/5
+        // GET: CTipoUsuarios/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null || _context.CTipocadenapagos == null)
+            if (id == null || _context.CTipoUsuarios == null)
             {
                 return NotFound();
             }
 
-            var cTipocadenapago = await _context.CTipocadenapagos
-                .FirstOrDefaultAsync(m => m.IdtipoCadenaPago == id);
-            if (cTipocadenapago == null)
+            var cTipoUsuario = await _context.CTipoUsuarios
+                .FirstOrDefaultAsync(m => m.Id == id);
+            if (cTipoUsuario == null)
             {
                 return NotFound();
             }
 
-            return View(cTipocadenapago);
+            return View(cTipoUsuario);
         }
 
-        // GET: CTipocadenapagoes/Create
+        // GET: CTipoUsuarios/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: CTipocadenapagoes/Create
+        // POST: CTipoUsuarios/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IdtipoCadenaPago,Clave,Descripcion")] CTipocadenapago cTipocadenapago)
+        public async Task<IActionResult> Create([Bind("Id,Descripcion")] CTipoUsuario cTipoUsuario)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(cTipocadenapago);
+                _context.Add(cTipoUsuario);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTipocadenapago);
+            return View(cTipoUsuario);
         }
 
-        // GET: CTipocadenapagoes/Edit/5
+        // GET: CTipoUsuarios/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null || _context.CTipocadenapagos == null)
+            if (id == null || _context.CTipoUsuarios == null)
             {
                 return NotFound();
             }
 
-            var cTipocadenapago = await _context.CTipocadenapagos.FindAsync(id);
-            if (cTipocadenapago == null)
+            var cTipoUsuario = await _context.CTipoUsuarios.FindAsync(id);
+            if (cTipoUsuario == null)
             {
                 return NotFound();
             }
-            return View(cTipocadenapago);
+            return View(cTipoUsuario);
         }
 
-        // POST: CTipocadenapagoes/Edit/5
+        // POST: CTipoUsuarios/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IdtipoCadenaPago,Clave,Descripcion")] CTipocadenapago cTipocadenapago)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Descripcion")] CTipoUsuario cTipoUsuario)
         {
-            if (id != cTipocadenapago.IdtipoCadenaPago)
+            if (id != cTipoUsuario.Id)
             {
                 return NotFound();
             }
@@ -112,12 +112,12 @@ namespace AQUA_CORE.Controllers
             {
                 try
                 {
-                    _context.Update(cTipocadenapago);
+                    _context.Update(cTipoUsuario);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CTipocadenapagoExists(cTipocadenapago.IdtipoCadenaPago))
+                    if (!CTipoUsuarioExists(cTipoUsuario.Id))
                     {
                         return NotFound();
                     }
@@ -128,49 +128,49 @@ namespace AQUA_CORE.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTipocadenapago);
+            return View(cTipoUsuario);
         }
 
-        // GET: CTipocadenapagoes/Delete/5
+        // GET: CTipoUsuarios/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null || _context.CTipocadenapagos == null)
+            if (id == null || _context.CTipoUsuarios == null)
             {
                 return NotFound();
             }
 
-            var cTipocadenapago = await _context.CTipocadenapagos
-                .FirstOrDefaultAsync(m => m.IdtipoCadenaPago == id);
-            if (cTipocadenapago == null)
+            var cTipoUsuario = await _context.CTipoUsuarios
+                .FirstOrDefaultAsync(m => m.Id == id);
+            if (cTipoUsuario == null)
             {
                 return NotFound();
             }
 
-            return View(cTipocadenapago);
+            return View(cTipoUsuario);
         }
 
-        // POST: CTipocadenapagoes/Delete/5
+        // POST: CTipoUsuarios/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            if (_context.CTipocadenapagos == null)
+            if (_context.CTipoUsuarios == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTipocadenapagos'  is null.");
+                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTipoUsuarios'  is null.");
             }
-            var cTipocadenapago = await _context.CTipocadenapagos.FindAsync(id);
-            if (cTipocadenapago != null)
+            var cTipoUsuario = await _context.CTipoUsuarios.FindAsync(id);
+            if (cTipoUsuario != null)
             {
-                _context.CTipocadenapagos.Remove(cTipocadenapago);
+                _context.CTipoUsuarios.Remove(cTipoUsuario);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool CTipocadenapagoExists(int id)
+        private bool CTipoUsuarioExists(int id)
         {
-          return (_context.CTipocadenapagos?.Any(e => e.IdtipoCadenaPago == id)).GetValueOrDefault();
+            return (_context.CTipoUsuarios?.Any(e => e.Id == id)).GetValueOrDefault();
         }
     }
 }

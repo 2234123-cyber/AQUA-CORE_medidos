@@ -7,73 +7,72 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using AQUA_CORE.Models;
 
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.CatalogTax
 {
-    public class CDiametroesController : Controller
+    public class CGrupoesController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
-        private List<CDiametro> listaDeDiametros = new(); // Inicializamos la lista
+        private List<CGrupo> listaDeCGrupo = new(); // Inicializamos la lista
 
-        public CDiametroesController(DbA8c8a1Aquan6Context context)
+        public CGrupoesController(DbA8c8a1Aquan6Context context)
         {
             _context = context;
         }
 
-        // GET: CDiametroes
+        // GET: CGrupoes
         public ActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listaDeDiametros = _context.CDiametros.ToList();
+            listaDeCGrupo = _context.CGrupos.ToList();
 
             //Paginación
             //var usuarios1 = _context.TaxRegimes.ToList();
-            var diametros = listaDeDiametros.Skip((page - 1) * pageSize).Take(pageSize);
+            var grupos = listaDeCGrupo.Skip((page - 1) * pageSize).Take(pageSize);
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CDiametros.OrderBy(e => e.Iddiam).Count(); // Total number of elements
+            int count = _context.CGrupos.OrderBy(e => e.Idgrupo).Count(); // Total number of elements
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
-            return View(diametros);
+            return View(grupos);
             //Paginación
         }
 
-        // GET: CDiametroes/Details/5
+        // GET: CGrupoes/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null || _context.CDiametros == null)
+            if (id == null || _context.CGrupos == null)
             {
                 return NotFound();
             }
 
-            var cDiametro = await _context.CDiametros
-                .FirstOrDefaultAsync(m => m.Iddiam == id);
-            if (cDiametro == null)
+            var cGrupo = await _context.CGrupos
+                .FirstOrDefaultAsync(m => m.Idgrupo == id);
+            if (cGrupo == null)
             {
                 return NotFound();
             }
 
-            return View(cDiametro);
+            return View(cGrupo);
         }
 
-        // GET: CDiametroes/Create
-        public ActionResult Create()
+        // GET: CGrupoes/Create
+        public IActionResult Create()
         {
-            var viewModelDiametro = new CDiametro(); // Crea una instancia del modelo de vista
-            return View(viewModelDiametro); // Pasa el modelo de vista a la vista
+            var viewModelGrupo = new CGrupo(); // Crea una instancia del modelo de vista
+            return View(viewModelGrupo); // Pasa el modelo de vista a la vista
         }
 
-        // POST: CDiametroes/Create
+        // POST: CGrupoes/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(CDiametro cDiametro)
+        public ActionResult Create(CGrupo cGrupo)
         {
-            //comentario GitHub
             if (ModelState.IsValid)
             {
                 try
                 {
-                    _context.CDiametros.Add(cDiametro);
+                    _context.CGrupos.Add(cGrupo);
                     _context.SaveChanges();
                     return RedirectToAction("Index");
                 }
@@ -82,22 +81,22 @@ namespace AQUA_CORE.Controllers
                     ModelState.AddModelError("", "Error al intentar guardar los datos: " + ex.Message);
                 }
             }
-            return View(cDiametro);
+            return View(cGrupo);
         }
 
-        // GET: CDiametroes/Edit/5
-        public ActionResult Edit(int id)
+        // GET: CGrupoes/Edit/5
+        public ActionResult Edit(int? id)
         {
-            var viewModel = _context.CDiametros.Find(id); // Crea una instancia del modelo de vista
+            var viewModel = _context.CGrupos.Find(id); // Crea una instancia del modelo de vista
             return View(viewModel);
         }
 
-        // POST: CDiametroes/Edit/5
+        // POST: CGrupoes/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, CDiametro cDiametro)
+        public ActionResult Edit(int id, CGrupo cGrupo)
         {
-            if (id != cDiametro.Iddiam)
+            if (id != cGrupo.Idgrupo)
             {
                 return NotFound();
             }
@@ -106,50 +105,50 @@ namespace AQUA_CORE.Controllers
             {
                 try
                 {
-                    _context.Update(cDiametro);
+                    _context.Update(cGrupo);
                     _context.SaveChanges();
 
-                    return RedirectToAction("Details", new { id = cDiametro.Iddiam });
+                    return RedirectToAction("Details", new { id = cGrupo.Idgrupo });
                 }
                 catch (Exception ex)
                 {
                     ModelState.AddModelError("", "Error al intentar guardar los datos: " + ex.Message);
                 }
             }
-            return View(cDiametro);
+            return View(cGrupo);
         }
 
-        // GET: CDiametroes/Delete/5
+        // GET: CGrupoes/Delete/5
         public ActionResult Delete(int? id)
         {
-            if (id == null)
+            if (id == null || _context.CGrupos == null)
             {
                 return NotFound();
             }
 
-            var cDiametro = _context.CDiametros.FirstOrDefault(m => m.Iddiam == id);
-            if (cDiametro == null)
+            var cGrupo = _context.CGrupos.FirstOrDefault(m => m.Idgrupo == id);
+            if (cGrupo == null)
             {
                 return NotFound();
             }
 
-            return View(cDiametro);
+            return View(cGrupo);
         }
 
-        // POST: CDiametroes/Delete/5
+        // POST: CGrupoes/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
+        public ActionResult Delete(int id)
         {
             try
             {
-                var cDiametro = _context.CDiametros.Find(id);
-                if (cDiametro == null)
+                var cGrupo = _context.CGrupos.Find(id);
+                if (cGrupo == null)
                 {
                     return NotFound();
                 }
 
-                _context.CDiametros.Remove(cDiametro);
+                _context.CGrupos.Remove(cGrupo);
                 _context.SaveChanges();
                 return RedirectToAction(nameof(Index));
             }

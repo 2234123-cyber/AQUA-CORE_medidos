@@ -6,20 +6,21 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using System.Drawing;
 
-namespace AQUA_CORE.Controllers
+namespace AQUA_CORE.Controllers.CatalogTax
 {
-    public class CTipojornadumsController : Controller
+    public class COrigenrecursoesController : Controller
     {
         private readonly DbA8c8a1Aquan6Context _context;
 
-        public CTipojornadumsController(DbA8c8a1Aquan6Context context)
+        public COrigenrecursoesController(DbA8c8a1Aquan6Context context)
         {
             _context = context;
         }
-        List<CTipojornadum> listaDeProductos;
+
+        List<COrigenrecurso> listaDeProductos;
         public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listaDeProductos = _context.CTipojornada.ToList();
+            listaDeProductos = _context.COrigenrecursos.ToList();
 
             //Paginación
             //var usuarios1 = _context.TaxRegimes.ToList();
@@ -28,7 +29,7 @@ namespace AQUA_CORE.Controllers
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CTipojornada.OrderBy(e => e.IdtipoJornada).Count(); // Total number of elements
+            int count = _context.COrigenrecursos.OrderBy(e => e.COrigenRecurso1).Count(); // Total number of elements
 
 
 
@@ -39,70 +40,70 @@ namespace AQUA_CORE.Controllers
             //Paginación
         }
 
-        // GET: CTipojornadums/Details/5
+        // GET: COrigenrecursoes/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null || _context.CTipojornada == null)
+            if (id == null || _context.COrigenrecursos == null)
             {
                 return NotFound();
             }
 
-            var cTipojornadum = await _context.CTipojornada
-                .FirstOrDefaultAsync(m => m.IdtipoJornada == id);
-            if (cTipojornadum == null)
+            var cOrigenrecurso = await _context.COrigenrecursos
+                .FirstOrDefaultAsync(m => m.Int == id);
+            if (cOrigenrecurso == null)
             {
                 return NotFound();
             }
 
-            return View(cTipojornadum);
+            return View(cOrigenrecurso);
         }
 
-        // GET: CTipojornadums/Create
+        // GET: COrigenrecursoes/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: CTipojornadums/Create
+        // POST: COrigenrecursoes/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IdtipoJornada,ClaveTipoComprobante,Descripcion")] CTipojornadum cTipojornadum)
+        public async Task<IActionResult> Create([Bind("COrigenRecurso1,Descripcion,Int")] COrigenrecurso cOrigenrecurso)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(cTipojornadum);
+                _context.Add(cOrigenrecurso);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTipojornadum);
+            return View(cOrigenrecurso);
         }
 
-        // GET: CTipojornadums/Edit/5
+        // GET: COrigenrecursoes/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null || _context.CTipojornada == null)
+            if (id == null || _context.COrigenrecursos == null)
             {
                 return NotFound();
             }
 
-            var cTipojornadum = await _context.CTipojornada.FindAsync(id);
-            if (cTipojornadum == null)
+            var cOrigenrecurso = await _context.COrigenrecursos.FindAsync(id);
+            if (cOrigenrecurso == null)
             {
                 return NotFound();
             }
-            return View(cTipojornadum);
+            return View(cOrigenrecurso);
         }
 
-        // POST: CTipojornadums/Edit/5
+        // POST: COrigenrecursoes/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IdtipoJornada,ClaveTipoComprobante,Descripcion")] CTipojornadum cTipojornadum)
+        public async Task<IActionResult> Edit(int id, [Bind("COrigenRecurso1,Descripcion,Int")] COrigenrecurso cOrigenrecurso)
         {
-            if (id != cTipojornadum.IdtipoJornada)
+            if (id != cOrigenrecurso.Int)
             {
                 return NotFound();
             }
@@ -111,12 +112,12 @@ namespace AQUA_CORE.Controllers
             {
                 try
                 {
-                    _context.Update(cTipojornadum);
+                    _context.Update(cOrigenrecurso);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CTipojornadumExists(cTipojornadum.IdtipoJornada))
+                    if (!COrigenrecursoExists(cOrigenrecurso.Int))
                     {
                         return NotFound();
                     }
@@ -127,49 +128,49 @@ namespace AQUA_CORE.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(cTipojornadum);
+            return View(cOrigenrecurso);
         }
 
-        // GET: CTipojornadums/Delete/5
+        // GET: COrigenrecursoes/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null || _context.CTipojornada == null)
+            if (id == null || _context.COrigenrecursos == null)
             {
                 return NotFound();
             }
 
-            var cTipojornadum = await _context.CTipojornada
-                .FirstOrDefaultAsync(m => m.IdtipoJornada == id);
-            if (cTipojornadum == null)
+            var cOrigenrecurso = await _context.COrigenrecursos
+                .FirstOrDefaultAsync(m => m.Int == id);
+            if (cOrigenrecurso == null)
             {
                 return NotFound();
             }
 
-            return View(cTipojornadum);
+            return View(cOrigenrecurso);
         }
 
-        // POST: CTipojornadums/Delete/5
+        // POST: COrigenrecursoes/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            if (_context.CTipojornada == null)
+            if (_context.COrigenrecursos == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTipojornada'  is null.");
+                return Problem("Entity set 'DbA8c8a1Aquan6Context.COrigenrecursos'  is null.");
             }
-            var cTipojornadum = await _context.CTipojornada.FindAsync(id);
-            if (cTipojornadum != null)
+            var cOrigenrecurso = await _context.COrigenrecursos.FindAsync(id);
+            if (cOrigenrecurso != null)
             {
-                _context.CTipojornada.Remove(cTipojornadum);
+                _context.COrigenrecursos.Remove(cOrigenrecurso);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool CTipojornadumExists(int id)
+        private bool COrigenrecursoExists(int id)
         {
-          return (_context.CTipojornada?.Any(e => e.IdtipoJornada == id)).GetValueOrDefault();
+            return (_context.COrigenrecursos?.Any(e => e.Int == id)).GetValueOrDefault();
         }
     }
 }
