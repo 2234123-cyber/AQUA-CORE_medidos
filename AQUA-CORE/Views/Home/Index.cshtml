@@ -25,7 +25,7 @@
 </head>
 <body>
  <div class="d-flex h-100 mx-auto flex-column">
-    <header class="masthead mb-auto">
+    <header>
         <div class="inner">
             <nav class="navbar navbar-expand navbar-dark bg-dark ">
                 <div class="container-fluid">
@@ -58,16 +58,36 @@
                         </ul>
                     </div>
                 </div>
+                  
+                    <!-- Right -->
+                    <div style="color:#fd7825">
+                        <a href="" class="me-4 text-reset">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="" class="me-4 text-reset">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="" class="me-4 text-reset">
+                            <i class="fab fa-google"></i>
+                        </a>
+                        <a href="" class="me-4 text-reset">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="" class="me-4 text-reset">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="" class="me-4 text-reset">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
             </nav>
-
-          
-
         </div>
     </header>
-   <main role="main" class="inner cover">
+
+   <main role="main" class="inner cover" style="margin-bottom:320px">
       
         <div class="services pd" style="margin-top:20px">
-            <div class="container">
+            
                 <h3 class="title" style="color:#fd7825">Servicios</h3>
                 <div class="row text-center">
                     <div class="col-md-3">
@@ -100,116 +120,73 @@
                     </div>
                 </div>
             </div>
-        </div>
-        <div style="margin-bottom:30px">
-            <table style="background-color:#212529">
-                <tr style="justify-content:center;">
-                    <td style="margin-top:30px;justify-content:center; width:40% " colspan="2">
-
-                        <div style=" background-color:#212529; color:white">
-                            <h3>Ingresa Ya , y disfruta tu trabajo..</h3>
-                        </div>
-                        <div style="justify-content:center;">
-                                <a asp-controller="Catalogos" asp-action="Index" asp-route-id="" class="btn" style="background-color:#fd7825;color:white"  >Ingresar</a>
-                        </div>
-
-
-
-                    </td>
-                    <td colspan="10" style="margin-top:30px;justify-content:center; width:60% ">
-                        <img src="~/imagenes/contar.jpg" alt="" width="600" height="500" />
-                    </td>
-                </tr>
-            </table>
-        </div>
-   </main>
-   
-    <footer class="text-center text-lg-start bg-light text-muted" position: fixed;>
-        <!-- Section: Social media -->
-        <section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom">
-            <!-- Left -->
-            <div class="me-5 d-none d-lg-block">
-                <span>Visita nuestras redes sociales:</span>
-            </div>
-
-
-            <!-- Right -->
-            <div style="color:#fd7825">
-                <a href="" class="me-4 text-reset">
-                    <i class="fab fa-facebook-f"></i>
-                </a>
-                <a href="" class="me-4 text-reset">
-                    <i class="fab fa-twitter"></i>
-                </a>
-                <a href="" class="me-4 text-reset">
-                    <i class="fab fa-google"></i>
-                </a>
-                <a href="" class="me-4 text-reset">
-                    <i class="fab fa-instagram"></i>
-                </a>
-                <a href="" class="me-4 text-reset">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                <a href="" class="me-4 text-reset">
-                    <i class="fab fa-github"></i>
-                </a>
-            </div>
-            <!-- Right -->
-        </section>
-        <!-- Section: Social media -->
-        <!-- Section: Links  -->
-        <section class="">
-            <div class="container text-center text-md-start mt-5">
-                <!-- Grid row -->
-                <div class="row mt-3">
-                    <!-- Grid column -->
-                    <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
-                        <!-- Content -->
-                        <h6 class="text-uppercase fw-bold mb-4">
-                            <i class="fas fa-gem me-3"></i>VIGMA CONSULTORES
-                        </h6>
-                        <p>
-                            Empresa dedicada a proyectos Municipales de Agua Potable, Predial y Tesoreria
-                        </p>
-                    </div>
-                    <!-- Grid column -->
-                    <!-- Grid column -->
-                    <!-- Grid column -->
-                    <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
-                        <!-- Links -->
-                        <h6 class="text-uppercase fw-bold mb-4">Contacto</h6>
-                        <p><i class="fas fa-home me-3"></i> Pedro Garcia Rangel,184, colonia Lazaro Cardenas,Santiago Tulantepec</p>
-                        <p>
-                            <i class="fas fa-envelope me-3"></i>
-                            info@example.com
-                        </p>
-                        <p><i class="fas fa-phone me-3"></i> + 52 775 </p>
-                        <p><i class="fas fa-print me-3"></i> + 52 775</p>
-                    </div>
-                    <!-- Grid column -->
+            <div style="margin-bottom:30px">
+            <img src="~/imagenes/manos.jpg" alt="paisaje" id="paisaje" style="position:absolute; width:73%; height:50%; object-fit:cover">
+            <div>
+                <p  id="texto" style="color:white; text-decoration:none; font-family:arial; font-size:20px; position:relative; top:200px; left:250px;">
+                    ¡Empieza hoy mismo y sumergete en una nueva experiencia laboral que te encantara¡
+                </p>
+                
+                    <a asp-controller="Catalogos" asp-action="Index" asp-route-id="" class="custom-btn btn-10" style="position:relative; top:230px; left:45%;">Comienza</a>
                 </div>
-                <!-- Grid row -->
             </div>
-        </section>
-       
-        <div class="text-center p-4" style="background-color: rgba(33, 37, 41, 1);color:rgba(253, 120, 37, 1)">
-            © 2024 Copyright:
-            <a class="text-reset fw-bold" href="https:/vigmaconsultores.com/">VIGMAConsultores.com</a>
-        </div>
-        <!-- Copyright -->
-    </footer>
-  
-</div>
+       </main>
     
+        <footer class="text-center text-lg-start bg-light text-muted ;" position: fixed;>
+           
+            <section class="">
+                <div class="container text-center text-md-start mt-5">
+                    <!-- Grid row -->
+                    <div class="row mt-3">
+                        <!-- Grid column -->
+                        <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+                            <!-- Content -->
+                            <h6 class="text-uppercase fw-bold mb-4">
+                                <i class="fas fa-gem me-3"></i>VIGMA CONSULTORES
+                            </h6>
+                            <p>
+                                Empresa dedicada a proyectos Municipales de Agua Potable, Predial y Tesoreria
+                            </p>
+                        </div>
+                        <!-- Grid column -->
+                        <!-- Grid column -->
+                        <!-- Grid column -->
+                        <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+                            <!-- Links -->
+                            <h6 class="text-uppercase fw-bold mb-4">Contacto</h6>
+                            <p><i class="fas fa-home me-3"></i> Pedro Garcia Rangel,184, colonia Lazaro Cardenas,Santiago Tulantepec</p>
+                            <p>
+                                <i class="fas fa-envelope me-3"></i>
+                                info@example.com
+                            </p>
+                            <p><i class="fas fa-phone me-3"></i> + 52 775 </p>
+                            <p><i class="fas fa-print me-3"></i> + 52 775</p>
+                        </div>
+                        <!-- Grid column -->
+                    </div>
+                    <!-- Grid row -->
+                </div>
+            </section>
+
+            <div class="text-center p-4" style="background-color: rgba(33, 37, 41, 1);color:rgba(253, 120, 37, 1)">
+                © 2024 Copyright:
+                <a class="text-reset fw-bold" href="https:/vigmaconsultores.com/">VIGMAConsultores.com</a>
+            </div>
+            <!-- Copyright -->
+        </footer>
+    
+    </div>
 </body>
 
-       
-       
+
+
+
  
    
 
 
 </html>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8"
         crossorigin="anonymous"></script>
