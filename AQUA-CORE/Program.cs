@@ -1,10 +1,13 @@
 using AQUA_CORE.Models;
+using AQUA_CORE.Servicios;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddTransient<IRepositorioRegion, RepositorioRegion>();
 
 builder.Services.AddDbContext<DbA8c8a1Aquan6Context>(optionsBuilder => optionsBuilder.UseMySql(builder.Configuration.GetConnectionString("ConexionMySql"), Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.26-mysql")));
 
