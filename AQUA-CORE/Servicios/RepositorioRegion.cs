@@ -28,7 +28,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM REGION"; // Reemplaza con el nombre real de tu tabla
+                    string selectQuery = "SELECT * FROM REGION"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -38,7 +38,7 @@ namespace AQUA_CORE.Servicios
                             {
                                 Region objRegion = new Region
                                 {
-                                    // Mapea las columnas de la base de datos a las propiedades del objeto CEstadoToma
+                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
                                     idRegion = (string)reader["id_region"],
                                     NombreRegion = (string)reader["Region"],
@@ -70,9 +70,11 @@ namespace AQUA_CORE.Servicios
                 await connection.OpenAsync();
 
                 string insertQuery = "INSERT INTO REGION (id_region, Region, N_Usuarios) VALUES (@Value1, @Value2, @Value3)";
+                // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
+                    //Reemplazar con el modelo recibido de acuerdo al caso
                     insertCommand.Parameters.AddWithValue("@Value1", objRegion.idRegion);
                     insertCommand.Parameters.AddWithValue("@Value2", objRegion.NombreRegion);
                     insertCommand.Parameters.AddWithValue("@Value3", objRegion.N_Usuarios);
