@@ -49,9 +49,9 @@ namespace AQUA_CORE.Controllers
                 return View(modeloRegion);
             }
 
-            //repositorioregion.cr
+            repositorioregion.CrearAsync(modeloRegion);
 
-            return View();
+            return RedirectToAction("Index");
         }
 
     }

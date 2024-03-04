@@ -5,6 +5,6 @@
 
         public string idRegion { get; set; }
         public string NombreRegion { get; set; }
-        public int N_Usuarios { get; set; }
+        public double N_Usuarios { get; set; }
     }
 }

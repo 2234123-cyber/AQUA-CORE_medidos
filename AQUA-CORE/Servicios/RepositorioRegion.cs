@@ -42,7 +42,7 @@ namespace AQUA_CORE.Servicios
 
                                     idRegion = (string)reader["id_region"],
                                     NombreRegion = (string)reader["Region"],
-                                    N_Usuarios = (int)reader["N_Usuarios"],
+                                    N_Usuarios = (double)reader["N_Usuarios"],
                                     
 
                                 };
