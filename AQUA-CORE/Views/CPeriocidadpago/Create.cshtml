@@ -16,14 +16,16 @@
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="ClavePeriocidad" class="control-label">Clave de la periocidad</label>
+                    <label asp-for="ClavePeriocidad"s class="control-label">Clave de la periocidad</label>
                     <input asp-for="ClavePeriocidad" class="form-control" placeholder="Ingresar la clave de perocidad de pago" />
-                <span asp-validation-for="ClavePeriocidad" class="text-danger"></span>
+                    <!-- Validacion si hay un error llama al script-->
+                    <span asp-validation-for="ClavePeriocidad" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Descripcion" class="control-label">Descripcion</label>
                     <input asp-for="Descripcion" class="form-control" placeholder="Ingresar la descripcion de la perocidad de pago" />
-                <span asp-validation-for="Descripcion" class="text-danger"></span>
+                    <!-- Validacion si hay un error llama al script-->
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <input type="submit" value="Crear" class="btn btn-primary" /> |
@@ -36,5 +38,9 @@
 
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        <!-- Script para las validaciones-->
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+        <partial name="_ValidationScriptsPartial" />
+
 }

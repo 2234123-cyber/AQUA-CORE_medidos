@@ -12,6 +12,8 @@
 <h4>Sub tipo de remolque</h4>
 <hr />
 <div class="row">
+
+    <!-- Agregua todo los span para la validaçión  -->
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -58,6 +60,10 @@
 
 
 
+
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}
+    @{
+        <!-- Agregar Script de validación  -->
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+        <partial name="_ValidationScriptsPartial" />
+    }
