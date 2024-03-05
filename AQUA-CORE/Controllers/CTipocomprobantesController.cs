@@ -168,6 +168,8 @@ namespace AQUA_CORE.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        //Validación
+
         private bool CTipocomprobanteExists(int id)
         {
           return (_context.CTipocomprobantes?.Any(e => e.IdtipoComprobante == id)).GetValueOrDefault();
