@@ -41,5 +41,9 @@
                 <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
             </form>
 
+        @section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <partial name="_ValidationScriptsPartial"/>
+}
   
 </div>

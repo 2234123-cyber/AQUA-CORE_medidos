@@ -153,6 +153,7 @@ namespace AQUA_CORE.Controllers.LocationCatalog
                 _context.Add(cEstado);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
+
             }
             return View(cEstado);
         }

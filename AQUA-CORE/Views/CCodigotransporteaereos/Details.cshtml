@@ -53,3 +53,10 @@
     <a asp-action="Edit" class="btn btn-primary" asp-route-id="@Model?.IdtransAereo">Editar</a> |
     <a asp-action="Index" class="btn btn-secondary">Regresar a la lista</a>
 </div>
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+            /*se hace uso de la librería JQuery*/
+        }
+    }

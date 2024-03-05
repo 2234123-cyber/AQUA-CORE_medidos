@@ -16,6 +16,8 @@ using iText.Layout.Properties;
 using Document = iText.Layout.Document;
 using OfficeOpenXml;
 using System.Diagnostics;
+using AQUA_CORE.Servicios;
+
 
 namespace AQUA_CORE.Controllers.CatalogoCartaPorte
 {
@@ -217,8 +219,14 @@ namespace AQUA_CORE.Controllers.CatalogoCartaPorte
             if (ModelState.IsValid)
             {
                 _context.Add(cCodigotransporteaereo);
+              
                 await _context.SaveChangesAsync();
+                
                 return RedirectToAction(nameof(Index));
+                
+
+
+
             }
             return View(cCodigotransporteaereo);
         }
