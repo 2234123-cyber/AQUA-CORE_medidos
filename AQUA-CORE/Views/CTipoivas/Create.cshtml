@@ -20,7 +20,10 @@
                     <input asp-for="Tasa" class="form-control" placeholder="Ingresa la tasa del iva" />
                 <span asp-validation-for="Tasa" class="text-danger"></span>
             </div>
-            <div class="form-group">
+
+            <!-- Agregue un margen -->
+
+                <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Descripcion" class="control-label"></label>
                     <input asp-for="Descripcion" class="form-control" placeholder="Ingresa la descripcion" />
                 <span asp-validation-for="Descripcion" class="text-danger"></span>

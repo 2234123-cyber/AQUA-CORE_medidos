@@ -20,7 +20,7 @@ namespace AQUA_CORE.Controllers.CatalogTax
         }
 
         // GET: CTiporelacions
-        public ActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
             listOfRel = _context.CTiporelacions.ToList();
 

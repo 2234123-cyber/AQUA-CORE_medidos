@@ -14,21 +14,21 @@
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="ClaveTipoRelacion" class="control-label">Clave del Tipo de Relación</label>
-                    <input asp-for="ClaveTipoRelacion" class="form-control" placeholder="Ingresa la clave de Relación" />
-                    @* <p class="help-block">Ingrese una clave de Relacipon.</p> *@
-                <span asp-validation-for="ClaveTipoRelacion" class="text-danger"></span>
-            </div>
+                    <label asp-for="ClaveTipoRelacion" class="control-label">Clave</label>
+                    <input asp-for="ClaveTipoRelacion" class="form-control" placeholder="Ingresa la clave" />
+                    @* <p class="help-block">Ingrese una descripción.</p> *@
+                    <span asp-validation-for="ClaveTipoRelacion" class="text-danger"></span>
+                </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Descripcion" class="control-label">Descripción</label>
+                    <label asp-for="Descripcion" class="control-label">Descripción</label>
                     <input asp-for="Descripcion" class="form-control" placeholder="Ingresa la descripción" />
                     @* <p class="help-block">Ingrese una descripción.</p> *@
-                <span asp-validation-for="Descripcion" class="text-danger"></span>
-            </div>
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <input type="submit" value="Agregar" class="btn btn-primary" /> |
                     <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
-            </div>
+                </div>
         </form>
     </div>
 </div>

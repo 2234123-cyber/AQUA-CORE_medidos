@@ -7,7 +7,7 @@ public partial class CTiporelacion
 {
     public int IdtipoRelacion { get; set; }
 
-    public string? ClaveTipoRelacion { get; set; }
+    public string ClaveTipoRelacion { get; set; }
 
     public string Descripcion { get; set; } = null!;
 }
