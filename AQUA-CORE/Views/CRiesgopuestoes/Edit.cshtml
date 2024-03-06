@@ -40,9 +40,12 @@
         </form>
     </div>
 </div>
-
+<!-- Agrear las validaciones a los indentidicadores validaciones-->
 
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        <!-- Script para las validaciones-->
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+        <partial name="_ValidationScriptsPartial" />
 }

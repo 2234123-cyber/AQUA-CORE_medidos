@@ -154,7 +154,8 @@ namespace AQUA_CORE.Controllers.LocationCatalog
         {
             if (ModelState.IsValid)
             {
-                _contextLocalidad.Add(cLocalidad);
+                _contextLocalidad.Add(cLocalidad); 
+               
                 await _contextLocalidad.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }

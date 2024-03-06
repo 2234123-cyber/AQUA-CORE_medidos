@@ -8,11 +8,11 @@ public partial class CTipopermiso
 {
     public int IdtipoPermiso { get; set; }
 
-    public string? Clave { get; set; }
+    public string Clave { get; set; }
 
-    public string? Descripcion { get; set; }
+    public string Descripcion { get; set; }
 
-    public string? ClaveT { get; set; }
+    public string ClaveT { get; set; }
 
     public DateTime? Fivigencia { get; set; }
 

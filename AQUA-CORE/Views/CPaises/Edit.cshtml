@@ -20,7 +20,8 @@
                 <input asp-for="Codigo" class="form-control" />
 
                     <p class="help-block">Editar el codigo del pais</p>
-
+                    
+                <!-- llamar al Query si hay un espacio vacio-->
                 <span asp-validation-for="Codigo" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -28,7 +29,7 @@
                 <input asp-for="Pais" class="form-control" />
 
                     <p class="help-block">Editar el nombre del Pais</p>
-
+               <!-- llamar al Query si hay un espacio vacio-->
                 <span asp-validation-for="Pais" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
@@ -42,5 +43,8 @@
 
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        <!-- Script para las validaciones-->
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+        <partial name="_ValidationScriptsPartial" />
 }

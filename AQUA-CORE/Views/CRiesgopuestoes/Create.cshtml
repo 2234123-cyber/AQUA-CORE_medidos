@@ -19,11 +19,13 @@
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="CRiesgoPuesto1" class="control-label">Codigo de riesgo puesto</label>
                     <input asp-for="CRiesgoPuesto1" class="form-control" placeholder="Ingresa el codigo de riesgo puesto" />
+                <!-- validacion-->
                 <span asp-validation-for="CRiesgoPuesto1" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Descripcion" class="control-label">Descripcion</label>
                     <input asp-for="Descripcion" class="form-control" placeholder="Ingresa la descripcion" />
+                <!-- validacion-->
                 <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
@@ -37,5 +39,9 @@
 
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        <!-- Script para las validaciones-->
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+        <partial name="_ValidationScriptsPartial" />
+
 }

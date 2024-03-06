@@ -30,8 +30,12 @@
     </div>
 </div>
 
+<!-- Agregar las validaciones -->
 
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        <!-- JQuery para el catalogo de pago -->
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+        <partial name="_ValidationScriptsPartial" />
 }
