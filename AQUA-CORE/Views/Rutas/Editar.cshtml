@@ -1,0 +1,98 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.Models.Rutas
+
+    @{
+        ViewData["Title"] = "Editar";
+    }
+
+    <h1>Editar</h1>
+
+    <h4>Ruta</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="Editar">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Nombre" class="control-label">Nombre de la Ruta</label>
+                    <input asp-for="Nombre" class="form-control" />
+                    <p class="help-block">Editar el nombre de la ruta</p>
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="IdRegion" class="control-label">ID Región</label>
+                    <input asp-for="IdRegion" class="form-control" />
+                    <p class="help-block">Editar el ID de la región</p>
+                    <span asp-validation-for="IdRegion" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="TomaLec" class="control-label">TomaLec</label>
+                    <select asp-for="TomaLec" class="form-control">
+                        <option value="S">Sí</option>
+                        <option value="N">No</option>
+                        <option value="I">Indefinido</option>
+                    </select>
+                    <p class="help-block">Editar TomaLec</p>
+                    <span asp-validation-for="TomaLec" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Captura" class="control-label">Captura</label>
+                    <select asp-for="Captura" class="form-control">
+                        <option value="S">Sí</option>
+                        <option value="N">No</option>
+                        <option value="I">Indefinido</option>
+                    </select>
+                    <p class="help-block">Editar Captura</p>
+                    <span asp-validation-for="Captura" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Calculo" class="control-label">Cálculo</label>
+                    <select asp-for="Calculo" class="form-control">
+                        <option value="S">Sí</option>
+                        <option value="N">No</option>
+                        <option value="I">Indefinido</option>
+                    </select>
+                    <p class="help-block">Editar Cálculo</p>
+                    <span asp-validation-for="Calculo" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Aplicacion" class="control-label">Aplicación</label>
+                    <select asp-for="Aplicacion" class="form-control">
+                        <option value="S">Sí</option>
+                        <option value="N">No</option>
+                        <option value="I">Indefinido</option>
+                    </select>
+                    <p class="help-block">Editar Aplicación</p>
+                    <span asp-validation-for="Aplicacion" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Cierre" class="control-label">Cierre</label>
+                    <select asp-for="Cierre" class="form-control">
+                        <option value="S">Sí</option>
+                        <option value="N">No</option>
+                    </select>
+                    <p class="help-block">Editar Cierre</p>
+                    <span asp-validation-for="Cierre" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="NUsuarios" class="control-label">Número de Usuarios</label>
+                    <input asp-for="NUsuarios" class="form-control" />
+                    <p class="help-block">Editar el número de usuarios</p>
+                    <span asp-validation-for="NUsuarios" class="text-danger"></span>
+                </div>
+                <br />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Guardar" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+</div>
