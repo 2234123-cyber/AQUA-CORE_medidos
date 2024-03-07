@@ -24,6 +24,7 @@
                     <input asp-for="Descripcion" class="form-control" placeholder="Ingresar la descripcion del CFDI" />
                 <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
+
             <br>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <input type="submit" value="Crear" class="btn btn-primary" /> |
@@ -36,5 +37,8 @@
 
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
 }

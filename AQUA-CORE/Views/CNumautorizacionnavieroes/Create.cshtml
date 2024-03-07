@@ -16,18 +16,20 @@
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="NumAutorizado" class="control-label">Numero de Autorizado</label>
                     <input asp-for="NumAutorizado" class="form-control" placeholder="Numero de Autorizado" />
-                <span asp-validation-for="NumAutorizado" class="text-danger"></span>
+                    <span asp-validation-for="NumAutorizado" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Fivigencia" class="control-label">Fecha de inicio de vigencia</label>
                     <input asp-for="Fivigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Ingresar la fecha de inicio de la vigencia" />
-                <span asp-validation-for="Fivigencia" class="text-danger"></span>
+                    <span asp-validation-for="Fivigencia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Ffvigencia" class="control-label">Fecha de finalizacion de vigencia</label>
                     <input asp-for="Ffvigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Ingresar la fecha de finalizacion de la vigencia" />
-                <span asp-validation-for="Ffvigencia" class="text-danger"></span>
+                    <span asp-validation-for="Ffvigencia" class="text-danger"></span>
             </div>
+
+                <br>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <input type="submit" value="Agregar" class="btn btn-primary" /> |
                     <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
@@ -39,5 +41,8 @@
 
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+     }
 }

@@ -49,7 +49,14 @@
 
 
 @section Scripts {
+<<<<<<< HEAD
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
+=======
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
         @* Linea para validar los campos*@
     <partial name="_ValidationScriptsParcial" />
+>>>>>>> 83178938c60029ca4706427d4a6784a0f789252d
 }
