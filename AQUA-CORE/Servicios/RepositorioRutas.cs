@@ -138,7 +138,6 @@ namespace AQUA_CORE.Servicios
 
 
 
-
         public async Task EliminarAsync(string idRutas)
         {
             try

@@ -10,8 +10,15 @@ builder.Services.AddControllersWithViews();
 // Se copia una línea igual a está pero reemplazando el parametro de la interfaz y el nombre de la clase que contiene los métodos
 builder.Services.AddTransient<IRepositorioRegion, RepositorioRegion>();
 builder.Services.AddTransient<IRepositorioAlgoritmos, RepositorioAlgoritmo>();
+<<<<<<< HEAD
+builder.Services.AddTransient<IRepositorioSectores, RepositorioSectores>();
+=======
 builder.Services.AddTransient<IRepositorioRutas, RepositorioRutas>();
+<<<<<<< HEAD
 builder.Services.AddTransient<IRepositorioSituacion, RepositorioSituacion>();
+=======
+>>>>>>> eb858b937dceb2225e8248dabb85175dfad85fc3
+>>>>>>> d407289af72de77bfb18941440b408ed51750c7b
 
 builder.Services.AddDbContext<DbA8c8a1Aquan6Context>(optionsBuilder => optionsBuilder.UseMySql(builder.Configuration.GetConnectionString("ConexionMySql"), Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.26-mysql")));
 

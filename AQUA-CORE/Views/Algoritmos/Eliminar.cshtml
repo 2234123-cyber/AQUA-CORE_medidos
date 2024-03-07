@@ -1,0 +1,56 @@
+﻿
+<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.Models.Algoritmos
+
+    @{
+        ViewData["Title"] = "Eliminar";
+    }
+
+    <h1>Eliminar</h1>
+
+    <h3>¿Estás seguro de que deseas eliminar esta ruta?</h3>
+    <div>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.clave)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.clave)
+            </dd>
+
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Descripcion)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Descripcion)
+            </dd>
+
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Accion)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Accion)
+            </dd>
+
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.NodeMeses)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.NodeMeses)
+            </dd>
+
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.CambiarEstado)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.CambiarEstado)
+            </dd>
+        </dl>
+        <form asp-action="Eliminar" asp-route-id="@Model.clave" method="post">
+            <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+

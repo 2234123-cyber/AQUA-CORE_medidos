@@ -1,0 +1,33 @@
+﻿<div style="margin-left: 10px; margin-right: 10px;">
+
+    @model AQUA_CORE.Models.Sectores
+
+    @{
+        ViewData["Title"] = "Detalles";
+    }
+    <h1>Detalles del Sector</h1>
+
+    <div>
+        <h4>Información del Sector</h4>
+        <hr />
+        <dl class="row" style="margin-bottom: 15px;">
+            <dt class="col-sm-2">
+                Clave del Sector
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.claveSec)
+            </dd>
+            <dt class="col-sm-2">
+                Descripción
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.descripcion)
+            </dd>
+        </dl>
+    </div>
+    <br />
+    <div style="margin-bottom: 15px;">
+        <a asp-action="Editar" asp-route-claveSec="@Model.claveSec" class="btn btn-primary">Editar</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+    </div>
+</div>
