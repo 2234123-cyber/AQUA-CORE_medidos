@@ -1,0 +1,47 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.Models.Situacion
+
+    @{
+        ViewData["Title"] = "Eliminar";
+    }
+
+    <h1>Eliminar Situación</h1>
+
+    <h3>¿Estás seguro de que deseas eliminar esta situación?</h3>
+    <div>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Clave)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Clave)
+            </dd>
+
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Descripcion)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Descripcion)
+            </dd>
+
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Algoritmo)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Algoritmo)
+            </dd>
+
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Tipo)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Tipo)
+            </dd>
+        </dl>
+        <form asp-action="Eliminar" asp-route-clave="@Model.Clave" method="post">
+            <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
