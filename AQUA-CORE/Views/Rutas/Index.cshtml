@@ -1,0 +1,90 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model IEnumerable<AQUA_CORE.Models.Rutas>
+
+    @{
+        ViewData["Title"] = "Index";
+    }
+
+    <h1>Listado de Rutas</h1>
+
+    <p>
+        <a asp-action="Crear" class="btn btn-outline-primary">Crear Nuevo</a>
+    </p>
+    <table class="table" width="100%">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col">ID Ruta</th>
+                <th scope="col">Ruta</th>
+                <th scope="col">ID Región</th>
+                <th scope="col">TomaLec</th>
+                <th scope="col">Captura</th>
+                <th scope="col">Cálculo</th>
+                <th scope="col">Aplicación</th>
+                <th scope="col">Cierre</th>
+                <th scope="col">N° de Usuarios</th>
+                <th scope="col"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Id)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                    <td>@Html.DisplayFor(modelItem => item.IdRegion)</td>
+                    <td>@Html.DisplayFor(modelItem => item.TomaLec)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Captura)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Calculo)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Aplicacion)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Cierre)</td>
+                    <td>@Html.DisplayFor(modelItem => item.NUsuarios)</td>
+                    <td>
+                        <a asp-action="Editar" asp-route-id="@item.Id" class="btn btn-outline-primary">Editar</a> |
+                        <a asp-action="Detalles" asp-route-id="@item.Id" class="btn btn-outline-secondary">Detalles</a> |
+                        <a asp-action="Eliminar" asp-route-id="@item.Id" class="btn btn-outline-danger">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div>
+    
+    <nav id="pagination" aria-label="Page navigation example">
+        @if (ViewBag.TotalPages > 1)
+        {
+            <ul class="pagination justify-content-center">
+                @if (ViewBag.CurrentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage - 1)">Anterior</a>
+                    </li>
+                }
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
+                        <a class="page-link" href="#" data-page="@i">@i</a>
+                    </li>
+                }
+                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente</a>
+                    </li>
+                }
+            </ul>
+        }
+    </nav>
+</div>
+
+<script>
+    // Manejar clics en los enlaces de paginación
+    document.getElementById("pagination").addEventListener("click", function (e) {
+        if (e.target.tagName === "A") {
+            e.preventDefault();
+            var page = parseInt(e.target.getAttribute("data-page"));
+            window.location.href = "@Url.Action("Index")" + "?page=" + page;
+        }
+    });
+</script>
+
