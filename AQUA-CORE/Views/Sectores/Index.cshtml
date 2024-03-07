@@ -1,0 +1,70 @@
+﻿@model IEnumerable<AQUA_CORE.Models.Sectores>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div style="margin-left:10px;margin-right:10px">
+    <h1>Sectores</h1>
+    <p>
+        <a asp-action="Crear" class="btn btn-outline-primary">Crear Nuevo</a>
+    </p>
+    <table class="table" style="width: 100%;">
+        <thead class="table-dark">
+            <tr>
+                <th scope="col">Clave Sectores</th>
+                <th scope="col">Descripción</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.claveSec)</td>
+                    <td>@Html.DisplayFor(modelItem => item.descripcion)</td>
+                    <td>
+                        <a asp-action="Editar" asp-route-id="@item.claveSec" class="btn btn-outline-primary">Editar</a>
+                        <a asp-action="Detalles" asp-route-id="@item.claveSec" class="btn btn-outline-info">Detalles</a>
+                        <a asp-action="Eliminar" asp-route-id="@item.claveSec" class="btn btn-outline-danger">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div>
+    <nav aria-label="Page navigation example">
+        @if (ViewBag.TotalPages > 1)
+        {
+            <ul class="pagination justify-content-center">
+                @if (ViewBag.CurrentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link" asp-action="Index" asp-route-page="1">&laquo; Primera</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" asp-action="Index" asp-route-page="@((int)ViewBag.CurrentPage - 1)">Regresar</a>
+                    </li>
+                }
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@i">@i</a>
+                    </li>
+                }
+                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" asp-action="Index" asp-route-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" asp-action="Index" asp-route-page="@ViewBag.TotalPages">Última &raquo;</a>
+                    </li>
+                }
+            </ul>
+        }
+    </nav>
+</div>
+
