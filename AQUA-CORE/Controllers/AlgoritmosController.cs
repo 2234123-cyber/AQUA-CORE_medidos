@@ -9,10 +9,10 @@ namespace AQUA_CORE.Controllers
 
         private readonly IRepositorioAlgoritmos repositorioalgoritmos;
 
-        public AlgoritmosController(IRepositorioAlgoritmos repoitorioalgoritmos) 
-        { 
+        public AlgoritmosController(IRepositorioAlgoritmos repoitorioAlgoritmos)
+        {
 
-            this.repositorioalgoritmos = repoitorioalgoritmos;
+            this.repositorioalgoritmos = repoitorioAlgoritmos;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -41,6 +41,7 @@ namespace AQUA_CORE.Controllers
             return View();
         }
 
+
         [HttpPost]
         public async Task<IActionResult> Crear(Algoritmos modeloAlgoritmos)
         {
@@ -50,10 +51,79 @@ namespace AQUA_CORE.Controllers
             }
 
             //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+            /*await*/
             repositorioalgoritmos.CrearAsync(modeloAlgoritmos);
 
             return RedirectToAction("Index");
         }
 
+        public async Task<IActionResult> Editar(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var ruta = await repositorioalgoritmos.ObtenerDetalleAsync(id);
+
+            if (ruta == null)
+            {
+                return NotFound();
+            }
+
+            return View(ruta);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Editar(int id, Algoritmos modeloAlgoritmo)
+        {
+            if (id != modeloAlgoritmo.clave)
+            {
+                return NotFound();
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(modeloAlgoritmo);
+            }
+
+            await repositorioalgoritmos.ModificarAsync(modeloAlgoritmo);
+
+            return RedirectToAction("Index");
+        }
+
+        public async Task<IActionResult> Detalles(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var rutaDetalle = await repositorioalgoritmos.ObtenerDetalleAsync(id);
+
+            if (rutaDetalle == null)
+            {
+                return NotFound();
+            }
+
+            return View(rutaDetalle);
+        }
+
+        public async Task<IActionResult> Eliminar(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            await repositorioalgoritmos.EliminarAsync(id);
+
+            return RedirectToAction("Index");
+        }
+
+
     }
+
 }
+    
+
