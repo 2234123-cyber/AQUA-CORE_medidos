@@ -11,6 +11,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddTransient<IRepositorioRegion, RepositorioRegion>();
 builder.Services.AddTransient<IRepositorioAlgoritmos, RepositorioAlgoritmo>();
 builder.Services.AddTransient<IRepositorioRutas, RepositorioRutas>();
+builder.Services.AddTransient<IRepositorioFuentesAbastecimiento, RepositorioFuentesAbastecimiento>();
 
 builder.Services.AddDbContext<DbA8c8a1Aquan6Context>(optionsBuilder => optionsBuilder.UseMySql(builder.Configuration.GetConnectionString("ConexionMySql"), Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.26-mysql")));
 
