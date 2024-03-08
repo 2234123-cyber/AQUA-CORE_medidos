@@ -104,7 +104,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE rutas SET clave = @Value1, Descrip = @Value2, Accion = @Value3, nodemeses = @Value4, cambiarestadoa = @Value5 ";
+                    string updateQuery = "UPDATE algoritmos SET clave = @Value1, Descrip = @Value2, Accion = @Value3, nodemeses = @Value4, cambiarestadoa = @Value5 ";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
