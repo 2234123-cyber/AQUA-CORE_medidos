@@ -1,0 +1,54 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<div style="margin-left:10px;margin-right:10px">
+    <link rel="stylesheet" href="~/css/estilo.css">
+    @model AQUA_CORE.Models.FuentesAbastecimiento
+
+    @{
+        ViewData["Title"] = "Crear";
+    }
+
+    <h1>Crear</h1>
+
+    <h4>Nueva Fuente</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="Crear">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="id_fuente" class="control-label">ID Fuente</label>
+                    <input asp-for="id_fuente" maxlength="3" class="form-control" placeholder="Ingresar la ID de la fuente" />
+                    <span asp-validation-for="id_fuente" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="NombreFuenteAbastecimiento" class="control-label">Nombre de la Fuente</label>
+                    <input asp-for="NombreFuenteAbastecimiento" class="form-control" placeholder="Ingresar el nombre de la fuente" />
+                    <span asp-validation-for="NombreFuenteAbastecimiento" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="MetrosCubicos" class="control-label">Metros Cubicos</label>
+                    <input asp-for="MetrosCubicos" maxlength="3" class="form-control" placeholder="Ingresar los metros cubicos" />
+                    <span asp-validation-for="MetrosCubicos" class="text-danger"></span>
+                </div>
+              
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Crear" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+        }
+    }
+</div>
+
