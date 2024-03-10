@@ -2,35 +2,25 @@
 using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Mvc;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace AQUA_CORE.Controllers
 {
     public class SectoresController : Controller
     {
-        private readonly IRepositorioSectores repositorioSectores;
+        private readonly IRepositorioSectores _repositorioSectores;
 
         public SectoresController(IRepositorioSectores repositorioSectores)
         {
-            this.repositorioSectores = repositorioSectores;
+            _repositorioSectores = repositorioSectores;
         }
 
-        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        public async Task<IActionResult> Index()
         {
             try
             {
-                var listadoSectores = repositorioSectores.ObtenerListado().Result;
-
-                var elementosPag = listadoSectores.Skip((page - 1) * pageSize).Take(pageSize);
-
-                int count = listadoSectores.Count();
-
-                ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
-                ViewBag.CurrentPage = page;
-
-                return View(elementosPag);
+                var listadoSectores = await _repositorioSectores.ObtenerListado();
+                return View(listadoSectores);
             }
             catch (Exception ex)
             {
@@ -45,61 +35,26 @@ namespace AQUA_CORE.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> EliminarConfirmar(string claveSec)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Crear(Sectores sector)
         {
-            try
+            if (ModelState.IsValid)
             {
-                // Obtener los detalles del sector antes de eliminarlo
-                var sector = await repositorioSectores.ObtenerPorClaveAsync(claveSec);
-
-                if (sector == null)
-                {
-                    return NotFound();
-                }
-
-                return View(sector);
+                await _repositorioSectores.CrearAsync(sector);
+                return RedirectToAction(nameof(Index));
             }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
-                return View("Error");
-            }
+            return View(sector);
         }
-
-
-        [HttpPost]
-        public async Task<IActionResult> EliminarAsync(string claveSec)
-        {
-            try
-            {
-                var sector = await repositorioSectores.ObtenerPorClaveAsync(claveSec);
-
-                if (sector == null)
-                {
-                    return NotFound();
-                }
-
-                return View(sector);
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
-                return View("Error");
-            }
-        }
-
-
 
         public async Task<IActionResult> Detalles(string claveSec)
         {
             try
             {
-                var sector = repositorioSectores.ObtenerPorClaveAsync(claveSec).Result;
+                var sector = await _repositorioSectores.ObtenerPorClaveAsync(claveSec);
                 if (sector == null)
                 {
                     return NotFound();
                 }
-
                 return View(sector);
             }
             catch (Exception ex)
@@ -109,25 +64,98 @@ namespace AQUA_CORE.Controllers
             }
         }
 
-        // Agregar la acción Editar al controlador SectoresController
+        [HttpGet]
         public async Task<IActionResult> Editar(string claveSec)
         {
             try
             {
-                //Mostrar datos para editar
-                var sector = await repositorioSectores.ObtenerPorClaveAsync(claveSec);
-
+                var sector = await _repositorioSectores.ObtenerPorClaveAsync(claveSec);
                 if (sector == null)
                 {
-                    return NotFound(); // Devuelve una respuesta 
+                    return NotFound();
                 }
-
-                // Devuelve la vista Editar.cshtml con los datos del sector obtenidos
                 return View(sector);
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al obtener detalles del sector: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al cargar la información para edición: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Editar(Sectores sector)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    await _repositorioSectores.ActualizarAsync(sector);
+                    return RedirectToAction(nameof(Index));
+                }
+                catch (Exception ex)
+                {
+                    ViewBag.ErrorMessage = $"Error al actualizar el sector: {ex.Message}";
+                    return View("Error");
+                }
+            }
+            return View(sector);
+        }
+
+
+        public async Task<IActionResult> Eliminar(string claveSec)
+        {
+            try
+            {
+                var sector = await _repositorioSectores.ObtenerPorClaveAsync(claveSec);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+                return View(sector);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+        [HttpPost, ActionName("Eliminar")]
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+        public async Task<IActionResult> ConfirmarEliminacion(string claveSec)
+        {
+            try
+            {
+                var sector = await _repositorioSectores.ObtenerPorClaveAsync(claveSec);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+                return View(sector);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [ActionName("EliminarConfirmado")]
+        public async Task<IActionResult> EliminarConfirmado(string claveSec)
+        {
+            try
+            {
+                await _repositorioSectores.EliminarAsync(claveSec);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
                 return View("Error");
             }
         }

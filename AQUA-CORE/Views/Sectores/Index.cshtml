@@ -27,9 +27,7 @@
                     <td style="margin-bottom: 15px;">
                         <a asp-controller="Sectores" asp-action="Editar" asp-route-claveSec="@item.claveSec" class="btn btn-outline-primary">Editar</a> |
                         <a asp-action="Detalles" asp-route-claveSec="@item.claveSec" class="btn btn-outline-secondary">Detalles</a> |
-                        <a asp-controller="Sectores" asp-action="EliminarAsync" asp-route-claveSec="@item.claveSec" class="btn btn-outline-danger" style="margin-right: 30px;">Eliminar</a>
-                        
-
+                        <a asp-action="Eliminar" asp-route-claveSec="@item.claveSec" class="btn btn-outline-danger" style="margin-right: 30px;">Eliminar</a>
                     </td>
                 </tr>
             }
@@ -70,6 +68,7 @@
     </nav>
 </div>
 
+
 <script>
     // Manejar clics en los enlaces de paginación
     document.getElementById("pagination").addEventListener("click", function (e) {
@@ -80,3 +79,4 @@
         }
     });
 </script>
+

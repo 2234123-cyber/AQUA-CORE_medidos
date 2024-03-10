@@ -166,12 +166,12 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE sectores SET descripcion = @Descripcion WHERE claveSec = @ClaveSec";
+                    string updateQuery = "UPDATE sectores SET claveSec = @ClaveSec, descripcion = @Descripcion WHERE claveSec = @ClaveSec";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                        updateCommand.Parameters.AddWithValue("@Descripcion", objSectores.descripcion);
                         updateCommand.Parameters.AddWithValue("@ClaveSec", objSectores.claveSec);
+                        updateCommand.Parameters.AddWithValue("@Descripcion", objSectores.descripcion);
                         await updateCommand.ExecuteNonQueryAsync();
                     }
                 }
@@ -181,6 +181,7 @@ namespace AQUA_CORE.Servicios
                 Console.WriteLine($"Error al actualizar el sector: {ex.Message}");
             }
         }
+
 
         public async Task EditarAsync(Sectores objSectores)
         {
@@ -196,16 +197,17 @@ namespace AQUA_CORE.Servicios
                     {
                         updateCommand.Parameters.AddWithValue("@Descripcion", objSectores.descripcion);
                         updateCommand.Parameters.AddWithValue("@ClaveSec", objSectores.claveSec);
-                        updateCommand.ExecuteNonQueryAsync();
+                        await updateCommand.ExecuteNonQueryAsync(); // Esperar la operación para que se complete
                     }
                 }
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Error al editar el sector: {ex.Message}");
-                throw; 
+                throw;
             }
         }
+
 
 
     }
