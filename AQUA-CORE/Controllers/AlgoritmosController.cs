@@ -111,14 +111,58 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> Eliminar(string id)
         {
-            if (id == null)
+            try
             {
-                return NotFound();
+                var rutaDetalle = await repositorioalgoritmos.ObtenerDetalleAsync(id);
+                if (rutaDetalle == null)
+                {
+                    return NotFound();
+                }
+                return View(rutaDetalle);
             }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
+        }
 
-            await repositorioalgoritmos.EliminarAsync(id);
+        [HttpPost, ActionName("Eliminar")]
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+        public async Task<IActionResult> ConfirmarEliminacion(string idAlgoritmos)
+        {
+            try
+            {
+                var rutaDetalle = await repositorioalgoritmos.ObtenerDetalleAsync(idAlgoritmos);
+                if (rutaDetalle == null)
+                {
+                    return NotFound();
+                }
+                return View(rutaDetalle);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
+        }
 
-            return RedirectToAction("Index");
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [ActionName("EliminarConfirmado")]
+        public async Task<IActionResult> EliminarConfirmado(string id)
+        {
+            try
+            {
+                await repositorioalgoritmos.EliminarAsync(id);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+                return View("Error");
+            }
         }
 
 

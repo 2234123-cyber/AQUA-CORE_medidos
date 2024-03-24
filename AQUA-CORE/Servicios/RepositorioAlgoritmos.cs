@@ -172,7 +172,31 @@ namespace AQUA_CORE.Servicios
             return algoritmoDetalle;
         }
 
-        public async Task EliminarAsync(string idAlgoritmo)
+        //public async Task EliminarAsync(string idAlgoritmo)
+        //{
+        //    try
+        //    {
+        //        using (MySqlConnection connection = new MySqlConnection(connectionString))
+        //        {
+        //            await connection.OpenAsync();
+
+        //            string deleteQuery = "DELETE FROM algoritmos WHERE clave = @Value1";
+
+        //            using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
+        //            {
+        //                deleteCommand.Parameters.AddWithValue("@Value1", idAlgoritmo);
+
+        //                await deleteCommand.ExecuteNonQueryAsync();
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Console.WriteLine($"Error al eliminar ruta: {ex.Message}");
+        //    }
+        //}
+
+        public async Task EliminarAsync(string idAlgoritmos)
         {
             try
             {
@@ -181,18 +205,27 @@ namespace AQUA_CORE.Servicios
                     await connection.OpenAsync();
 
                     string deleteQuery = "DELETE FROM algoritmos WHERE clave = @Value1";
+                    //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
                     {
-                        deleteCommand.Parameters.AddWithValue("@Value1", idAlgoritmo);
-
+                        deleteCommand.Parameters.AddWithValue("@Value1", idAlgoritmos);
+                        //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
                         await deleteCommand.ExecuteNonQueryAsync();
                     }
                 }
             }
+            catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
+            {
+                Console.WriteLine($"El sector con la clave '{idAlgoritmos}' no existe.");
+            }
+            catch (MySqlException ex)
+            {
+                Console.WriteLine($"Error al eliminar el sector: {ex.Message}");
+            }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al eliminar ruta: {ex.Message}");
+                Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
             }
         }
 
