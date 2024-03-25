@@ -9,6 +9,8 @@
 
     <p>
         <a asp-action="Crear" class="btn btn-outline-primary">Crear Nuevo</a>
+        <a asp-action="ImprimirCatalogo" target="_blank" class="btn btn-outline-secondary">Imprimir Catálogo</a>
+        <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-secondary">Imprimir Catálogo Excel</a>
     </p>
     <table class="table" width="100%">
         <thead class="table-dark">
@@ -68,7 +70,6 @@
     </nav>
 </div>
 
-
 <script>
     // Manejar clics en los enlaces de paginación
     document.getElementById("pagination").addEventListener("click", function (e) {
@@ -79,4 +80,3 @@
         }
     });
 </script>
-
