@@ -1,5 +1,10 @@
 ﻿using AQUA_CORE.Models;
+using iText.Kernel.Geom;
+using iText.Kernel.Pdf;
 using MySqlConnector;
+
+using Document = iText.Layout.Document;
+
 
 namespace AQUA_CORE.Servicios
 {
@@ -109,7 +114,7 @@ namespace AQUA_CORE.Servicios
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                       
+
                         updateCommand.Parameters.AddWithValue("@Value1", objAlgoritmos.clave);
                         updateCommand.Parameters.AddWithValue("@Value2", objAlgoritmos.Descripcion);
                         updateCommand.Parameters.AddWithValue("@Value3", objAlgoritmos.Accion);
@@ -131,7 +136,7 @@ namespace AQUA_CORE.Servicios
         {
             Algoritmos algoritmoDetalle = null;
 
-            try 
+            try
             {
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
@@ -172,31 +177,7 @@ namespace AQUA_CORE.Servicios
             return algoritmoDetalle;
         }
 
-        //public async Task EliminarAsync(string idAlgoritmo)
-        //{
-        //    try
-        //    {
-        //        using (MySqlConnection connection = new MySqlConnection(connectionString))
-        //        {
-        //            await connection.OpenAsync();
-
-        //            string deleteQuery = "DELETE FROM algoritmos WHERE clave = @Value1";
-
-        //            using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
-        //            {
-        //                deleteCommand.Parameters.AddWithValue("@Value1", idAlgoritmo);
-
-        //                await deleteCommand.ExecuteNonQueryAsync();
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Console.WriteLine($"Error al eliminar ruta: {ex.Message}");
-        //    }
-        //}
-
-        public async Task EliminarAsync(string idAlgoritmos)
+        public async Task EliminarAsync(string clave)
         {
             try
             {
@@ -209,7 +190,7 @@ namespace AQUA_CORE.Servicios
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
                     {
-                        deleteCommand.Parameters.AddWithValue("@Value1", idAlgoritmos);
+                        deleteCommand.Parameters.AddWithValue("@Value1", clave);
                         //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
                         await deleteCommand.ExecuteNonQueryAsync();
                     }
@@ -217,7 +198,7 @@ namespace AQUA_CORE.Servicios
             }
             catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
             {
-                Console.WriteLine($"El sector con la clave '{idAlgoritmos}' no existe.");
+                Console.WriteLine($"El sector con la clave '{clave}' no existe.");
             }
             catch (MySqlException ex)
             {
@@ -229,6 +210,7 @@ namespace AQUA_CORE.Servicios
             }
         }
 
+   
     }
 
 }
