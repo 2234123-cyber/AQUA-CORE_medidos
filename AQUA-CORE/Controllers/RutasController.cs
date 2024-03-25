@@ -77,7 +77,7 @@ namespace AQUA_CORE.Controllers
             _cell = new Cell().Add(new Paragraph("IDRuta"));
 
             _table.AddHeaderCell(_cell.AddStyle(styleCell));
-            _cell = new Cell().Add(new Paragraph("Rutan"));
+            _cell = new Cell().Add(new Paragraph("Ruta"));
 
             _table.AddHeaderCell(_cell.AddStyle(styleCell));
             _cell = new Cell().Add(new Paragraph("IDRegion"));

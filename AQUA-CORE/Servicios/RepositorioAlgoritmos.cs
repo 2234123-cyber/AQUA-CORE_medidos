@@ -17,9 +17,6 @@ namespace AQUA_CORE.Servicios
         Task<Algoritmos> ObtenerDetalleAsync(string idAlgoritmos);
         Task EliminarAsync(string id);
 
-        Task<byte[]> GenerarInformePDF();
-
-
     }
 
     public class RepositorioAlgoritmo : IRepositorioAlgoritmos
@@ -180,7 +177,7 @@ namespace AQUA_CORE.Servicios
             return algoritmoDetalle;
         }
 
-        public async Task EliminarAsync(string idAlgoritmo)
+        public async Task EliminarAsync(string clave)
         {
             try
             {
@@ -189,45 +186,31 @@ namespace AQUA_CORE.Servicios
                     await connection.OpenAsync();
 
                     string deleteQuery = "DELETE FROM algoritmos WHERE clave = @Value1";
+                    //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
                     {
-                        deleteCommand.Parameters.AddWithValue("@Value1", idAlgoritmo);
-
+                        deleteCommand.Parameters.AddWithValue("@Value1", clave);
+                        //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
                         await deleteCommand.ExecuteNonQueryAsync();
                     }
                 }
             }
-            catch (Exception ex)
+            catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
             {
-                Console.WriteLine($"Error al eliminar ruta: {ex.Message}");
+                Console.WriteLine($"El sector con la clave '{clave}' no existe.");
             }
-        }
-
-
-
-        public async Task<byte[]> GenerarInformePDF()
-        {
-            try
+            catch (MySqlException ex)
             {
-                MemoryStream ms = new MemoryStream();
-                PdfWriter pw = new PdfWriter(ms);
-                PdfDocument pdfDocument = new PdfDocument(pw);
-                Document doc = new Document(pdfDocument, PageSize.LETTER);
-                doc.SetMargins(75, 35, 70, 35);
-
-                // Aquí va el contenido del informe PDF, similar al método Pdf() en el controlador CClavetipocargasController
-
-                doc.Close();
-                return ms.ToArray();
+                Console.WriteLine($"Error al eliminar el sector: {ex.Message}");
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al generar informe PDF: {ex.Message}");
-                return null;
+                Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
             }
-
         }
+
+   
     }
 
 }
