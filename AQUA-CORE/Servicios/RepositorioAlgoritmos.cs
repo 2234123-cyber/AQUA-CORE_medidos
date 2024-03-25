@@ -1,5 +1,10 @@
 ﻿using AQUA_CORE.Models;
+using iText.Kernel.Geom;
+using iText.Kernel.Pdf;
 using MySqlConnector;
+
+using Document = iText.Layout.Document;
+
 
 namespace AQUA_CORE.Servicios
 {
@@ -11,6 +16,9 @@ namespace AQUA_CORE.Servicios
         Task ModificarAsync(Algoritmos objAlgoritmos);
         Task<Algoritmos> ObtenerDetalleAsync(string idAlgoritmos);
         Task EliminarAsync(string id);
+
+        Task<byte[]> GenerarInformePDF();
+
 
     }
 
@@ -109,7 +117,7 @@ namespace AQUA_CORE.Servicios
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                       
+
                         updateCommand.Parameters.AddWithValue("@Value1", objAlgoritmos.clave);
                         updateCommand.Parameters.AddWithValue("@Value2", objAlgoritmos.Descripcion);
                         updateCommand.Parameters.AddWithValue("@Value3", objAlgoritmos.Accion);
@@ -131,7 +139,7 @@ namespace AQUA_CORE.Servicios
         {
             Algoritmos algoritmoDetalle = null;
 
-            try 
+            try
             {
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
@@ -196,6 +204,30 @@ namespace AQUA_CORE.Servicios
             }
         }
 
+
+
+        public async Task<byte[]> GenerarInformePDF()
+        {
+            try
+            {
+                MemoryStream ms = new MemoryStream();
+                PdfWriter pw = new PdfWriter(ms);
+                PdfDocument pdfDocument = new PdfDocument(pw);
+                Document doc = new Document(pdfDocument, PageSize.LETTER);
+                doc.SetMargins(75, 35, 70, 35);
+
+                // Aquí va el contenido del informe PDF, similar al método Pdf() en el controlador CClavetipocargasController
+
+                doc.Close();
+                return ms.ToArray();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al generar informe PDF: {ex.Message}");
+                return null;
+            }
+
+        }
     }
 
 }

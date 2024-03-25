@@ -8,6 +8,8 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioAlgoritmos repositorioalgoritmos;
+        private const string MIMETYPE_PDF = "application/pdf";
+
 
         public AlgoritmosController(IRepositorioAlgoritmos repoitorioAlgoritmos)
         {
@@ -119,6 +121,31 @@ namespace AQUA_CORE.Controllers
             await repositorioalgoritmos.EliminarAsync(id);
 
             return RedirectToAction("Index");
+        }
+
+
+
+
+        public async Task<IActionResult> GenerarInformePDF()
+        {
+            try
+            {
+                var pdfBytes = await repositorioalgoritmos.GenerarInformePDF();
+                if (pdfBytes != null)
+                {
+                    return File(pdfBytes, MIMETYPE_PDF, "Informe_Algoritmos.pdf");
+                }
+                else
+                {
+                    // Manejar caso en el que no se pudo generar el PDF
+                    return NotFound();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al generar informe PDF: {ex.Message}");
+                return Problem("Error al generar informe PDF");
+            }
         }
 
 

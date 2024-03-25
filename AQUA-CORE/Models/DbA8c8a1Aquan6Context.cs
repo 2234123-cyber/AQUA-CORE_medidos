@@ -21,6 +21,8 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
     public virtual DbSet<Acusecancelacionp> Acusecancelacionps { get; set; }
 
+    public virtual DbSet<Algoritmos> Algoritmos {  get; set; }
+
     public virtual DbSet<Articulo> Articulos { get; set; }
 
     public virtual DbSet<Bancousuario> Bancousuarios { get; set; }
