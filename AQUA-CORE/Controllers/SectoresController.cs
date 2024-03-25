@@ -2,7 +2,14 @@
 using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Mvc;
 using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Threading.Tasks;
+using iText.Kernel.Pdf;
+using iText.Layout;
+using iText.Layout.Element;
+using iText.Layout.Properties;
+using OfficeOpenXml;
 
 namespace AQUA_CORE.Controllers
 {
@@ -160,5 +167,110 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+        public async Task<IActionResult> ImprimirCatalogo()
+        {
+            try
+            {
+                var listadoSectores = await _repositorioSectores.ObtenerListado();
+
+                using (MemoryStream memoryStream = new MemoryStream())
+                {
+                    // Inicializa el documento PDF
+                    var pdfWriter = new PdfWriter(memoryStream);
+                    var pdfDocument = new PdfDocument(pdfWriter);
+                    var document = new Document(pdfDocument);
+
+                    // Agrega el encabezado
+                    document.Add(new Paragraph("COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO")
+                        .SetTextAlignment(TextAlignment.CENTER)
+                        .SetFontSize(12));
+
+                    // Agrega la fecha
+                    Paragraph fecha = new Paragraph(DateTime.Now.ToString("dd/MM/yyyy"))
+                        .SetTextAlignment(TextAlignment.RIGHT)
+                        .SetFontSize(10);
+                    document.Add(fecha);
+
+                    // Agrega un título
+                    document.Add(new Paragraph("Catálogo de Sectores")
+                        .SetTextAlignment(TextAlignment.CENTER)
+                        .SetFontSize(14)
+                        .SetMarginTop(20));
+
+                    // Crea una tabla para los datos de los sectores
+                    var tabla = new Table(3).UseAllAvailableWidth();
+
+                    // Agrega las cabeceras de la tabla
+                    tabla.AddHeaderCell("#");
+                    tabla.AddHeaderCell("Clave Sector");
+                    tabla.AddHeaderCell("Descripción");
+
+                    // Rellena la tabla con los datos
+                    int contador = 1;
+                    foreach (var sector in listadoSectores)
+                    {
+                        tabla.AddCell(contador.ToString());
+                        tabla.AddCell(sector.claveSec);
+                        tabla.AddCell(sector.descripcion);
+                        contador++;
+                    }
+
+                    document.Add(tabla);
+                    document.Close();
+
+                    byte[] bytes = memoryStream.ToArray();
+                    memoryStream.Close();
+
+                    // Devuelve el documento PDF
+                    return File(bytes, "application/pdf");
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al imprimir el catálogo de sectores: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var listadoSectores = await _repositorioSectores.ObtenerListado();
+
+                // Crear un nuevo paquete Excel
+                using (var package = new ExcelPackage())
+                {
+                    // Crear una nueva hoja de trabajo
+                    var worksheet = package.Workbook.Worksheets.Add("CatalogoSectores");
+
+                    // Establecer los encabezados de las columnas
+                    worksheet.Cells[1, 1].Value = "Clave Sector";
+                    worksheet.Cells[1, 2].Value = "Descripción";
+
+                    // Rellenar la hoja de trabajo con los datos de los sectores
+                    int row = 2;
+                    foreach (var sector in listadoSectores)
+                    {
+                        worksheet.Cells[row, 1].Value = sector.claveSec;
+                        worksheet.Cells[row, 2].Value = sector.descripcion;
+                        row++;
+                    }
+
+                    // Guardar el paquete Excel en un flujo de memoria
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    // Devolver el archivo Excel como resultado de la acción
+                    return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_sectores.xlsx");
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al imprimir el catálogo de sectores en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
     }
 }
