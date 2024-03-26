@@ -10,6 +10,7 @@ using iText.Layout;
 using iText.Layout.Element;
 using iText.Layout.Properties;
 using OfficeOpenXml;
+using iText.Kernel.Colors;
 
 namespace AQUA_CORE.Controllers
 {
@@ -198,20 +199,24 @@ namespace AQUA_CORE.Controllers
                         .SetMarginTop(20));
 
                     // Crea una tabla para los datos de los sectores
-                    var tabla = new Table(3).UseAllAvailableWidth();
+                    var tabla = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2, 3 })).UseAllAvailableWidth();
+
+                    // Establece estilos para las celdas de la tabla
+                    Style headerCellStyle = new Style().SetBackgroundColor(ColorConstants.LIGHT_GRAY).SetTextAlignment(TextAlignment.CENTER);
+                    Style dataCellStyle = new Style().SetTextAlignment(TextAlignment.CENTER);
 
                     // Agrega las cabeceras de la tabla
-                    tabla.AddHeaderCell("#");
-                    tabla.AddHeaderCell("Clave Sector");
-                    tabla.AddHeaderCell("Descripción");
+                    tabla.AddHeaderCell(new Cell().Add(new Paragraph("#")).AddStyle(headerCellStyle));
+                    tabla.AddHeaderCell(new Cell().Add(new Paragraph("Clave Sector")).AddStyle(headerCellStyle));
+                    tabla.AddHeaderCell(new Cell().Add(new Paragraph("Descripción")).AddStyle(headerCellStyle));
 
                     // Rellena la tabla con los datos
                     int contador = 1;
                     foreach (var sector in listadoSectores)
                     {
-                        tabla.AddCell(contador.ToString());
-                        tabla.AddCell(sector.claveSec);
-                        tabla.AddCell(sector.descripcion);
+                        tabla.AddCell(new Cell().Add(new Paragraph(contador.ToString())).AddStyle(dataCellStyle));
+                        tabla.AddCell(new Cell().Add(new Paragraph(sector.claveSec)).AddStyle(dataCellStyle));
+                        tabla.AddCell(new Cell().Add(new Paragraph(sector.descripcion)).AddStyle(dataCellStyle));
                         contador++;
                     }
 
@@ -231,6 +236,7 @@ namespace AQUA_CORE.Controllers
                 return View("Error");
             }
         }
+
 
         public async Task<IActionResult> ImprimirCatalogoExcel()
         {
