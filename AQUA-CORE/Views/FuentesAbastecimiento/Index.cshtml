@@ -9,6 +9,8 @@
 
     <p>
         <a asp-action="Crear" class="btn btn-outline-primary">Crear Nuevo</a>
+        <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo</a>
+
     </p>
     <table class="table" width="100%">
         <thead class="table-dark">
@@ -29,6 +31,7 @@
                     <td>@Html.DisplayFor(modelItem => item.MetrosCubicos)</td>
                    
                     <td>
+
                         <a asp-action="Editar" asp-route-id="@item.id_fuente" class="btn btn-outline-primary">Editar</a> |
                         <a asp-action="Detalles" asp-route-id="@item.id_fuente" class="btn btn-outline-secondary">Detalles</a> |
                         <a asp-action="Eliminar" asp-route-id="@item.id_fuente" class="btn btn-outline-danger">Eliminar</a>
