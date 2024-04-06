@@ -43,7 +43,7 @@ namespace AQUA_CORE.Controllers
             //Variable string igualado con DateTime para obtener la fecha
             string date1 = DateTime.UtcNow.ToString("dd-MM-yyyy");
 
-            // Se obtiene la lista completa de rutas
+            // Se obtiene la lista completa de fuentes
             var listadoRutas = await repositorioFuentesAbastecimiento.ObtenerListado();
 
             // Se crea un MemoryStream para almacenar el PDF generado
