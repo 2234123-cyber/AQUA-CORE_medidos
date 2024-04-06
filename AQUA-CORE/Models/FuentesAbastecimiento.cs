@@ -11,11 +11,6 @@ namespace AQUA_CORE.Models
         public string NombreFuenteAbastecimiento { get; set; }
 
         [Required(ErrorMessage = "El campo clave región es requerido")]
-        public string MetrosCubicos { get; set; }
-
-       
+        public int MetrosCubicos { get; set; } // Cambiado a int
     }
 }
-
-
-
