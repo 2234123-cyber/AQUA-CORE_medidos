@@ -43,10 +43,11 @@ namespace AQUA_CORE.Servicios
                             {
                                 FuentesAbastecimiento objFuentesAbastecimiento = new FuentesAbastecimiento
                                 {
-                                    id_fuente = (string)reader["id_ruta"],
+                                    id_fuente = (string)reader["id_fuente"],
                                     NombreFuenteAbastecimiento = (string)reader["NombreFuenteAbastecimiento"],
-                                    MetrosCubicos = (string)reader["MetrosCubicos"],
-                                   
+                                    MetrosCubicos = Convert.ToInt32(reader["MetrosCubicos"]), // Cambiado a int
+
+
                                 };
 
                                 listado.Add(objFuentesAbastecimiento);
@@ -61,6 +62,8 @@ namespace AQUA_CORE.Servicios
             }
 
             return listado;
+
+            //create
         }
         public async Task CrearAsync(FuentesAbastecimiento objFuentesAbastecimiento)
         {
@@ -70,7 +73,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = "INSERT INTO FuentesAbastecimiento (id_fuente, NombreFuenteAbastecimiento, MetrosCubicos) " +
+                    string insertQuery = "INSERT INTO fuentesabastecimiento (id_fuente, NombreFuenteAbastecimiento, MetrosCubicos) " +
                                          "VALUES (@id_fuente, @NombreFuenteAbastecimiento, @MetrosCubicos)";
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -97,16 +100,14 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE fuentesabastecimiento SET FuentesAbastecimmiento = @Nombre, id_region = @IdRegion, TomaLec = @TomaLec, " +
-                                         "Captura = @Captura, Calculo = @Calculo, Aplicacion = @Aplicacion, " +
-                                         "Cierre = @Cierre, N_Usuarios = @NUsuarios WHERE id_ruta = @Id";
+                    // Corrección: Actualiza solo los campos que existen en la tabla FuentesAbastecimiento
+                    string updateQuery = "UPDATE fuentesabastecimiento SET NombreFuenteAbastecimiento = @NombreFuenteAbastecimiento, MetrosCubicos = @MetrosCubicos WHERE id_fuente = @id_fuente";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
                         updateCommand.Parameters.AddWithValue("@id_fuente", objFuentesAbastecimiento.id_fuente);
                         updateCommand.Parameters.AddWithValue("@NombreFuenteAbastecimiento", objFuentesAbastecimiento.NombreFuenteAbastecimiento);
-                        updateCommand.Parameters.AddWithValue("@MetrosCubicos", objFuentesAbastecimiento.MetrosCubicos.ToString());
-                       
+                        updateCommand.Parameters.AddWithValue("@MetrosCubicos", objFuentesAbastecimiento.MetrosCubicos); // No es necesario convertir a string aquí
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
@@ -117,7 +118,6 @@ namespace AQUA_CORE.Servicios
                 Console.WriteLine($"Error al actualizar fuente: {ex.Message}");
             }
         }
-
 
 
 
@@ -172,8 +172,8 @@ namespace AQUA_CORE.Servicios
                                 {
                                     id_fuente = (string)reader["id_fuente"],
                                     NombreFuenteAbastecimiento = (string)reader["NombreFuenteAbastecimiento"],
-                                    MetrosCubicos = (string)reader["MetrosCubicos"],
-                                   
+                                    MetrosCubicos = Convert.ToInt32(reader["MetrosCubicos"]), // Cambiado a int
+
                                 };
                             }
                         }

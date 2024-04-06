@@ -37,7 +37,6 @@ namespace AQUA_CORE.Controllers
 
             return View(elementosPag);
         }
-
         //PDF
         public async Task<IActionResult> Pdf()
         {
@@ -45,7 +44,7 @@ namespace AQUA_CORE.Controllers
             string date1 = DateTime.UtcNow.ToString("dd-MM-yyyy");
 
             // Se obtiene la lista completa de fuentes
-            var listadoFuentesAbastecimiento = await repositorioFuentesAbastecimiento.ObtenerListado();
+            var listadoRutas = await repositorioFuentesAbastecimiento.ObtenerListado();
 
             // Se crea un MemoryStream para almacenar el PDF generado
             MemoryStream ms = new MemoryStream();
@@ -69,7 +68,7 @@ namespace AQUA_CORE.Controllers
 
             Style styleCell = new Style().SetBackgroundColor(ColorConstants.LIGHT_GRAY).SetFontSize(9);
             //aqui se genera la tabla 
-            Table _table = new Table(10).UseAllAvailableWidth();
+            Table _table = new Table(4).UseAllAvailableWidth();
             Cell _cell = new Cell().Add(new Paragraph("#"));
             // Se añaden los encabezados de la tabla
 
@@ -77,14 +76,14 @@ namespace AQUA_CORE.Controllers
             _cell = new Cell().Add(new Paragraph("IDFuente"));
 
             _table.AddHeaderCell(_cell.AddStyle(styleCell));
-            _cell = new Cell().Add(new Paragraph("NombreFuenteAbastecimento"));
+            _cell = new Cell().Add(new Paragraph("NombreFuenteAbastecimiento"));
 
             _table.AddHeaderCell(_cell.AddStyle(styleCell));
             _cell = new Cell().Add(new Paragraph("MetrosCubicos"));
 
-       
-
-            List<FuentesAbastecimiento> model = listadoFuentesAbastecimiento.Where(fuente => !string.IsNullOrEmpty(fuente.id_fuente)).ToList();
+            _table.AddHeaderCell(_cell.AddStyle(styleCell));
+            
+            List<FuentesAbastecimiento> model = listadoRutas.Where(ruta => !string.IsNullOrEmpty(ruta.id_fuente)).ToList();
 
 
             int x = 0;
@@ -99,7 +98,7 @@ namespace AQUA_CORE.Controllers
                 _table.AddCell(_cell);
                 _cell = new Cell().Add(new Paragraph(item.MetrosCubicos.ToString()).SetFontSize(8));
                 _table.AddCell(_cell);
-                
+               
 
 
             }
@@ -116,6 +115,7 @@ namespace AQUA_CORE.Controllers
 
             return new FileStreamResult(ms, "application/pdf");
         }
+
 
 
 
