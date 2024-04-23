@@ -1,10 +1,12 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace AQUA_CORE.Models
 {
     public class Algoritmos
     {
-
+        
         public int clave { get; set; }
 
         public string Descripcion { get; set; }
