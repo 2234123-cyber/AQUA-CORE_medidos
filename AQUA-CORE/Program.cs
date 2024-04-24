@@ -17,7 +17,6 @@ builder.Services.AddTransient<IRepositorioRutas, RepositorioRutas>();
 
 builder.Services.AddTransient<IRepositorioFuentesAbastecimiento, RepositorioFuentesAbastecimiento>();
 
-
 builder.Services.AddTransient<IRepositorioSituacion, RepositorioSituacion>();
 
 
