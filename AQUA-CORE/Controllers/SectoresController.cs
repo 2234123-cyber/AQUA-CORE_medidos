@@ -11,6 +11,8 @@ using iText.Layout.Element;
 using iText.Layout.Properties;
 using OfficeOpenXml;
 using iText.Kernel.Colors;
+using iText.IO.Image;
+using iText.Kernel.Geom;
 
 namespace AQUA_CORE.Controllers
 {
@@ -93,8 +95,13 @@ namespace AQUA_CORE.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Editar(Sectores sector)
+        public async Task<IActionResult> Editar(string claveSec, Sectores sector)
         {
+            if (claveSec != sector.claveSec)
+            {
+                return NotFound();
+            }
+
             if (ModelState.IsValid)
             {
                 try
@@ -110,6 +117,7 @@ namespace AQUA_CORE.Controllers
             }
             return View(sector);
         }
+
 
 
         public async Task<IActionResult> Eliminar(string claveSec)
@@ -172,63 +180,79 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                string date1 = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
                 var listadoSectores = await _repositorioSectores.ObtenerListado();
+                byte[] logotipoBytes = await _repositorioSectores.ObtenerLogotipoEmpresaAsync();
 
-                using (MemoryStream memoryStream = new MemoryStream())
+                MemoryStream ms = new MemoryStream();
+
+                PdfWriter pw = new PdfWriter(ms);
+                PdfDocument pdfDocument = new PdfDocument(pw);
+                Document doc = new Document(pdfDocument, PageSize.LETTER);
+                doc.SetMargins(75, 35, 70, 35);
+
+                doc.Add(new Paragraph("COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO")
+                    .SetTextAlignment(TextAlignment.CENTER)
+                    .SetFontSize(11));
+                doc.Add(new Paragraph(date1)
+                    .SetTextAlignment(TextAlignment.RIGHT)
+                    .SetFontSize(9));
+
+                string nombreEmpresa = "Nombre de la empresa";
+                doc.Add(new Paragraph(nombreEmpresa)
+                    .SetTextAlignment(TextAlignment.CENTER)
+                    .SetFontSize(10)
+                    .SetBold());
+
+                if (logotipoBytes == null || logotipoBytes.Length == 0)
                 {
-                    // Inicializa el documento PDF
-                    var pdfWriter = new PdfWriter(memoryStream);
-                    var pdfDocument = new PdfDocument(pdfWriter);
-                    var document = new Document(pdfDocument);
-
-                    // Agrega el encabezado
-                    document.Add(new Paragraph("COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO")
-                        .SetTextAlignment(TextAlignment.CENTER)
-                        .SetFontSize(12));
-
-                    // Agrega la fecha
-                    Paragraph fecha = new Paragraph(DateTime.Now.ToString("dd/MM/yyyy"))
-                        .SetTextAlignment(TextAlignment.RIGHT)
-                        .SetFontSize(10);
-                    document.Add(fecha);
-
-                    // Agrega un título
-                    document.Add(new Paragraph("Catálogo de Sectores")
-                        .SetTextAlignment(TextAlignment.CENTER)
-                        .SetFontSize(14)
-                        .SetMarginTop(20));
-
-                    // Crea una tabla para los datos de los sectores
-                    var tabla = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2, 3 })).UseAllAvailableWidth();
-
-                    // Establece estilos para las celdas de la tabla
-                    Style headerCellStyle = new Style().SetBackgroundColor(ColorConstants.LIGHT_GRAY).SetTextAlignment(TextAlignment.CENTER);
-                    Style dataCellStyle = new Style().SetTextAlignment(TextAlignment.CENTER);
-
-                    // Agrega las cabeceras de la tabla
-                    tabla.AddHeaderCell(new Cell().Add(new Paragraph("#")).AddStyle(headerCellStyle));
-                    tabla.AddHeaderCell(new Cell().Add(new Paragraph("Clave Sector")).AddStyle(headerCellStyle));
-                    tabla.AddHeaderCell(new Cell().Add(new Paragraph("Descripción")).AddStyle(headerCellStyle));
-
-                    // Rellena la tabla con los datos
-                    int contador = 1;
-                    foreach (var sector in listadoSectores)
-                    {
-                        tabla.AddCell(new Cell().Add(new Paragraph(contador.ToString())).AddStyle(dataCellStyle));
-                        tabla.AddCell(new Cell().Add(new Paragraph(sector.claveSec)).AddStyle(dataCellStyle));
-                        tabla.AddCell(new Cell().Add(new Paragraph(sector.descripcion)).AddStyle(dataCellStyle));
-                        contador++;
-                    }
-
-                    document.Add(tabla);
-                    document.Close();
-
-                    byte[] bytes = memoryStream.ToArray();
-                    memoryStream.Close();
-
-                    // Devuelve el documento PDF
-                    return File(bytes, "application/pdf");
+                    return BadRequest("No se pudo cargar el logotipo de la empresa.");
                 }
+
+                ImageData logotipoData = ImageDataFactory.Create(logotipoBytes);
+                Image logo = new Image(logotipoData).ScaleToFit(70, 70);
+                doc.Add(logo);
+               // doc.Add(new Paragraph("\n"));
+
+                doc.Add(new Paragraph("Catálogo de Sectores")
+                    .SetFontSize(14)
+                    .SetTextAlignment(TextAlignment.CENTER)
+                    .SetMarginTop(20));
+
+                Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2, 3 })).UseAllAvailableWidth();
+
+                Cell headerCell1 = new Cell().Add(new Paragraph("#")).SetTextAlignment(TextAlignment.CENTER).SetFontSize(9);
+                Cell headerCell2 = new Cell().Add(new Paragraph("Clave Sector")).SetTextAlignment(TextAlignment.CENTER).SetFontSize(9);
+                Cell headerCell3 = new Cell().Add(new Paragraph("Descripción")).SetTextAlignment(TextAlignment.CENTER).SetFontSize(9);
+                headerCell1.SetBackgroundColor(new DeviceRgb(169, 169, 169)); // Gris fuerte
+                headerCell2.SetBackgroundColor(new DeviceRgb(169, 169, 169)); // Gris fuerte
+                headerCell3.SetBackgroundColor(new DeviceRgb(169, 169, 169)); // Gris fuerte
+                table.AddHeaderCell(headerCell1);
+                table.AddHeaderCell(headerCell2);
+                table.AddHeaderCell(headerCell3);
+
+                int contador = 1;
+                foreach (var sector in listadoSectores)
+                {
+                    Cell cell1 = new Cell().Add(new Paragraph(contador.ToString())).SetTextAlignment(TextAlignment.CENTER).SetFontSize(8);
+                    Cell cell2 = new Cell().Add(new Paragraph(sector.claveSec)).SetTextAlignment(TextAlignment.CENTER).SetFontSize(8);
+                    Cell cell3 = new Cell().Add(new Paragraph(sector.descripcion)).SetTextAlignment(TextAlignment.CENTER).SetFontSize(8);
+                    table.AddCell(cell1);
+                    table.AddCell(cell2);
+                    table.AddCell(cell3);
+                    contador++;
+                }
+
+                doc.Add(table);
+                doc.Close();
+
+                byte[] bytesStream = ms.ToArray();
+                ms = new MemoryStream();
+                ms.Write(bytesStream, 0, bytesStream.Length);
+                ms.Position = 0;
+
+                return new FileStreamResult(ms, "application/pdf");
             }
             catch (Exception ex)
             {

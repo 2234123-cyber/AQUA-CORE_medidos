@@ -14,7 +14,8 @@ namespace AQUA_CORE.Servicios
         Task EliminarAsync(string claveSec);
         Task<Sectores> ObtenerPorClaveAsync(string claveSec);
         Task ActualizarAsync(Sectores objSectores);
-        Task EditarAsync(Sectores objSectores);
+        Task<byte[]> ObtenerLogotipoEmpresaAsync();
+
     }
 
     public class RepositorioSectores : IRepositorioSectores
@@ -183,31 +184,37 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task EditarAsync(Sectores objSectores)
+        public async Task<byte[]> ObtenerLogotipoEmpresaAsync()
         {
+            byte[] logotipo = null;
+
             try
             {
                 using (MySqlConnection connection = new MySqlConnection(_connectionString))
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE sectores SET descripcion = @Descripcion WHERE claveSec = @ClaveSec";
+                    string selectQuery = "SELECT Logo_Empresa FROM empresa";
 
-                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        updateCommand.Parameters.AddWithValue("@Descripcion", objSectores.descripcion);
-                        updateCommand.Parameters.AddWithValue("@ClaveSec", objSectores.claveSec);
-                        await updateCommand.ExecuteNonQueryAsync(); // Esperar la operación para que se complete
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                logotipo = (byte[])reader["Logo_Empresa"];
+                            }
+                        }
                     }
                 }
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al editar el sector: {ex.Message}");
-                throw;
+                Console.WriteLine($"Error al obtener el logotipo de la empresa: {ex.Message}");
             }
-        }
 
+            return logotipo;
+        }
 
 
     }
