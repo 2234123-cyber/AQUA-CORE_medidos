@@ -12,19 +12,22 @@ using Document = iText.Layout.Document;
 
 
 using System.Collections.Generic;
-
+using iText.IO.Image;
 
 namespace AQUA_CORE.Controllers
 {
     public class RutasController : Controller
     {
         private readonly IRepositorioRutas repositorioRutas;
+      
 
         public RutasController(IRepositorioRutas repositorioRutas)
         {
 
             this.repositorioRutas = repositorioRutas;
+        
         }
+        
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
@@ -47,8 +50,17 @@ namespace AQUA_CORE.Controllers
             // Se obtiene la lista completa de rutas
             var listadoRutas = await repositorioRutas.ObtenerListado();
 
+            // Obtener los bytes del logo
+
+            // Obtener el logotipo de la empresa
+            byte[] logotipoBytes = await repositorioRutas.ObtenerLogotipoEmpresaAsync();
+
+
+
             // Se crea un MemoryStream para almacenar el PDF generado
             MemoryStream ms = new MemoryStream();
+
+
 
             // Se crea un escritor PDF y un documento PDF utilizando iTextSharp
 
@@ -57,11 +69,32 @@ namespace AQUA_CORE.Controllers
             Document doc = new Document(pdfDocument, PageSize.LETTER);
             doc.SetMargins(75, 35, 70, 35);
 
-
+            
             doc.Add(new Paragraph("COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO").SetTextAlignment(TextAlignment.CENTER).SetFontSize(11));
             doc.Add(new Paragraph(date1).SetTextAlignment(TextAlignment.RIGHT).SetFontSize(9));
 
+            // Obtener el nombre de la empresa desde la base de datos
+            string nombreEmpresa = await repositorioRutas.ObtenerNombreEmpresaAsync();
 
+
+
+            // Agregar el nombre de la empresa al documento PDF
+            doc.Add(new Paragraph(nombreEmpresa).SetTextAlignment(TextAlignment.CENTER).SetFontSize(10).SetBold());
+
+
+            if (logotipoBytes == null || logotipoBytes.Length == 0)
+            {
+                // Manejar el caso en que el logotipo no se cargue correctamente
+                return BadRequest("No se pudo cargar el logotipo de la empresa.");
+            }
+
+            // Convertir el logotipo a ImageData para usarlo en el PDF
+            ImageData logotipoData = ImageDataFactory.Create(logotipoBytes);
+
+            // Crear el documento PDF y agregar el logotipo
+            Image logo = new Image(logotipoData).ScaleToFit(50, 50); // Ajusta el tamaño según sea necesario
+            doc.Add(logo);
+            doc.Add(new Paragraph("\n"));
             Table table1 = new Table(1).UseAllAvailableWidth();
             Cell cell1 = new Cell().Add(new Paragraph("Reporte de Rutas").SetFontSize(9).SetTextAlignment(TextAlignment.CENTER).SetBorder(Border.NO_BORDER));
             table1.AddCell(cell1);
@@ -148,7 +181,7 @@ namespace AQUA_CORE.Controllers
 
 
 
-
+        //
         public IActionResult Crear()
         {
             return View();
