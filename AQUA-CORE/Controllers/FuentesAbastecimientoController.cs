@@ -9,7 +9,8 @@ using iText.Layout.Properties;
 using iText.Layout.Element;
 using Microsoft.AspNetCore.Mvc;
 using Document = iText.Layout.Document;
-
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
 using iText.IO.Image;
 
 
@@ -97,7 +98,7 @@ namespace AQUA_CORE.Controllers
 
 
             Table table1 = new Table(1).UseAllAvailableWidth();
-            Cell cell1 = new Cell().Add(new Paragraph("REPORTE DE FUENTES DE ABASTECIMIENTOS").SetFontSize(9).SetTextAlignment(TextAlignment.CENTER).SetBorder(Border.NO_BORDER).SetBold());
+            Cell cell1 = new Cell().Add(new Paragraph("REPORTE DE FUENTES DE ABASTECIMIENTOS").SetFontSize(9).SetTextAlignment(TextAlignment.CENTER).SetBorder(iText.Layout.Borders.Border.NO_BORDER).SetBold());
 
             table1.AddCell(cell1);
             doc.Add(table1);
@@ -155,6 +156,86 @@ namespace AQUA_CORE.Controllers
         }
 
 
+        //EXCEL
+
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var listadoRutas = await repositorioFuentesAbastecimiento.ObtenerListado();
+                string date1 = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
+                using (var package = new ExcelPackage())
+                {
+                    var worksheet = package.Workbook.Worksheets.Add("CatalogoFuentes");
+
+                    // Establecer el título
+                    worksheet.Cells["A1:I1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "LISTADO DE FUENTES DE ABASTECIMIENTO";
+                    worksheet.Cells["A1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1"].Style.Font.Size = 14;
+                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Establecer la fecha
+                    worksheet.Cells["A2:I2"].Merge = true;
+                    worksheet.Cells["A2"].Value = date1;
+                    worksheet.Cells["A2"].Style.Font.Bold = true;
+                    worksheet.Cells["A2"].Style.Font.Size = 10;
+                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Establecer el nombre de la organización
+                    worksheet.Cells["A3:I3"].Merge = true;
+                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.Font.Size = 10;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Encabezados de columnas
+                    worksheet.Cells[5, 1].Value = "ID Fuente";
+                    worksheet.Cells[5, 2].Value = "Nombre";
+                    worksheet.Cells[5, 3].Value = "Metros Cubicos";
+                   
+
+                    // Establecer estilo para el encabezado
+                    using (var range = worksheet.Cells["A5:C5"])
+                    {
+                        range.Style.Font.Bold = true;
+                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    }
+
+                    // Rellenar la hoja de trabajo con los datos de las rutas
+                    int row = 6;
+                    foreach (var ruta in listadoRutas)
+                    {
+                        worksheet.Cells[row, 1].Value = ruta.id_fuente;
+                        worksheet.Cells[row, 2].Value = ruta.NombreFuenteAbastecimiento;
+                        worksheet.Cells[row, 3].Value = ruta.MetrosCubicos;
+                        
+                        row++;
+                    }
+
+                    // Ajustar el tamaño de las columnas
+                    worksheet.Cells.AutoFitColumns();
+
+                    // Guardar el paquete Excel en un flujo de memoria
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    // Devolver el archivo Excel como resultado de la acción
+                    return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_rutas.xlsx");
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al imprimir el catálogo de fuentes de abastecimiento en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
 
 
 

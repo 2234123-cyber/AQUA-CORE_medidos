@@ -13,6 +13,7 @@ using OfficeOpenXml;
 using iText.Kernel.Colors;
 using iText.IO.Image;
 using iText.Kernel.Geom;
+using OfficeOpenXml.Style;
 
 namespace AQUA_CORE.Controllers
 {
@@ -267,6 +268,7 @@ namespace AQUA_CORE.Controllers
             try
             {
                 var listadoSectores = await _repositorioSectores.ObtenerListado();
+                string date1 = DateTime.UtcNow.ToString("dd-MM-yyyy");
 
                 // Crear un nuevo paquete Excel
                 using (var package = new ExcelPackage())
@@ -274,18 +276,56 @@ namespace AQUA_CORE.Controllers
                     // Crear una nueva hoja de trabajo
                     var worksheet = package.Workbook.Worksheets.Add("CatalogoSectores");
 
-                    // Establecer los encabezados de las columnas
-                    worksheet.Cells[1, 1].Value = "Clave Sector";
-                    worksheet.Cells[1, 2].Value = "Descripción";
+                    // Establecer el título
+                    worksheet.Cells["C1:E1"].Merge = true;
+                    worksheet.Cells["C1"].Value = "Listado de Sectores";
+                    worksheet.Cells["C1"].Style.Font.Bold = true;
+                    worksheet.Cells["C1"].Style.Font.Size = 14;
+                    worksheet.Cells["C1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Row(1).Height = 20;
+
+                    // Establecer la fecha
+                    worksheet.Cells["C2:E2"].Merge = true;
+                    worksheet.Cells["C2"].Value = date1;
+                    worksheet.Cells["C2"].Style.Font.Bold = true;
+                    worksheet.Cells["C2"].Style.Font.Size = 10;
+                    worksheet.Cells["C2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Row(2).Height = 15;
+
+                    // Establecer el nombre de la organización
+                    worksheet.Cells["A3:F3"].Merge = true;
+                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.Font.Size = 10;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Row(3).Height = 15;
+
+                    // Encabezados de columnas
+                    worksheet.Cells[5, 1].Value = "Clave Sector";
+                    worksheet.Cells[5, 2].Value = "Descripción";
+                    worksheet.Row(5).Height = 20;
+
+                    // Establecer estilo para el encabezado
+                    using (var range = worksheet.Cells["A5:B5"])
+                    {
+                        range.Style.Font.Bold = true;
+                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    }
 
                     // Rellenar la hoja de trabajo con los datos de los sectores
-                    int row = 2;
+                    int row = 6;
                     foreach (var sector in listadoSectores)
                     {
                         worksheet.Cells[row, 1].Value = sector.claveSec;
                         worksheet.Cells[row, 2].Value = sector.descripcion;
+                        worksheet.Row(row).Height = 15;
                         row++;
                     }
+
+                    // Ajustar el tamaño de las columnas
+                    worksheet.Cells[worksheet.Dimension.Address].AutoFitColumns();
 
                     // Guardar el paquete Excel en un flujo de memoria
                     var stream = new MemoryStream();
