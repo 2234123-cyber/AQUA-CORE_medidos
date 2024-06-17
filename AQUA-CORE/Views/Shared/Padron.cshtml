@@ -1,0 +1,184 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <title>AQUA CORE </title>
+ 
+    
+    <link rel="stylesheet" href="~/Estilos/plugins/fontawesome-free/css/all.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/Plugins/fontawesome-free/css/fontawesome.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/Bootstrap/bootstrap.css" asp-append-version="true" />
+
+    <link rel="stylesheet" href="~/Estilos/plugins/overlayScrollbars/css/OverlayScrollbars.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/plugins/daterangepicker/daterangepicker.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/plugins/summernote/summernote-bs4.min.css" asp-append-version="true" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
+    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" asp-append-version="true" />
+</head>
+<body>
+
+    <div class="wrapper">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark justify-content-center">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-controller="Catalogos" asp-action="Calles">
+                    <img src="~/imagenes/Fulllogo_dark.jpg" alt="Logo" width="110" height="80">
+                </a>
+            </div>
+        </nav>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark justify-content-center">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" asp-controller="Catalogos" asp-action="Calles" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Solicitudes
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Lista de solicitudes</a></li>
+                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Crear una solicitud</a></li>
+
+                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Resumen de solicitudes</a></li>
+                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Excel de solicitudes</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" asp-controller="Catalogos" asp-action="Calles" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Padron de usuarios
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" asp-controller="Padron" asp-action="Listado">Lista de contratos</a></li>
+
+                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Resumen de contratos</a></li>
+                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Bitacora de Movientos</a></li>
+                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Composicion de padron</a></li>
+                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Reporte de bajas</a></li>
+                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Reporte de Cambio de nombres</a></li>
+                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Listado de altos consumidores</a></li>
+                               
+                            </ul>
+                        </li>
+                       
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+
+        @* Content Wrapper. Contains page content*@
+        <div class="content-wrapper">
+            @RenderBody()
+
+            <div class="row">
+                <div class="col-lg-12">
+                </div>
+                <!-- /.col-lg-12 -->
+            </div>
+
+
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div id="morris-area-chart"></div>
+                    <div id="morris-bar-chart"></div>
+                    <div id="morris-donut-chart"></div>
+                    <!-- .panel-heading -->
+                </div>
+                <!-- /.col-lg-8 -->
+            </div>
+            <!-- /.row 3 -->
+            @* <div class="text-center">
+            <img src="~/imagenes/aguilan.png" width="120" height="60" />
+            </div> *@
+
+        </div>
+
+
+        <footer class="text-center text-lg-start bg-light text-muted" position: fixed;>
+            <!-- Section: Social media -->
+            <section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom">
+                <!-- Left -->
+                <div class="me-5 d-none d-lg-block">
+                    <span>Visita nuestras redes sociales:</span>
+                </div>
+
+
+                <!-- Right -->
+                <div>
+                    <a href="" class="me-4 text-reset">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="" class="me-4 text-reset">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="" class="me-4 text-reset">
+                        <i class="fab fa-google"></i>
+                    </a>
+                    <a href="" class="me-4 text-reset">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="" class="me-4 text-reset">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="" class="me-4 text-reset">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+                <!-- Right -->
+            </section>
+            <!-- Section: Social media -->
+            <!-- Copyright -->
+            <div class="text-center p-4" style="background-color: rgba(33, 37, 41, 1);color:rgba(253,125,39,1)">
+                © 2024 Copyright:
+                <a class="text-reset fw-bold" href="https:/vigmaconsultores.com/">vigmaconsultores.com</a>
+            </div>
+            <!-- Copyright -->
+        </footer>
+
+        <!-- Control Sidebar -->
+        <aside class="control-sidebar control-sidebar-dark">
+            <!-- Control sidebar content goes here -->
+        </aside>
+        <!-- /.control-sidebar -->
+    </div>
+    <!-- /#page-wrapper contenido -->
+    <!-- /#wrapper 1-->
+    @await RenderSectionAsync("Scripts", required: false)
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8"
+            crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="~/Estilos/plugins/jquery/jquery.js" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/plugins/jquery-ui/jquery-ui.min.js" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/plugins/chart.js/Chart.min.js" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/plugins/sparklines/sparkline.js" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/plugins/jquery-knob/jquery.knob.min.js" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/plugins/moment/moment.min.js" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/plugins/daterangepicker/daterangepicker.js" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/plugins/summernote/summernote-bs4.min.js" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/Menu/js/adminlte.js" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/Menu/js/demo.js" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/Menu/js/pages/dashboard.js" asp-append-version="true" />
+    
+
+    <script>
+        function Vermodal(valor) {
+
+
+            $('#btn_modal').modal("show");
+
+
+        }
+    </script>
+</body>
+</html>
+
+
