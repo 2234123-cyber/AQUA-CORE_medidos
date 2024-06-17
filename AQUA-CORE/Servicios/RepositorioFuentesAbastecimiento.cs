@@ -1,5 +1,13 @@
 ﻿using AQUA_CORE.Models;
 using MySqlConnector;
+using System;
+using System.Threading.Tasks;
+using System.Collections.Generic;
+using iText.Kernel.Pdf;
+using iText.Layout;
+using iText.Layout.Element;
+
+
 
 namespace AQUA_CORE.Servicios
 {
@@ -10,6 +18,9 @@ namespace AQUA_CORE.Servicios
         Task ModificarAsync(FuentesAbastecimiento objFuentesAbastecimiento);
         Task<FuentesAbastecimiento> ObtenerDetalleAsync(string idFuentesAbastecimiento);
         Task EliminarAsync(string id);
+        Task<byte[]> ObtenerLogotipoEmpresaAsync();
+        Task<string> ObtenerNombreEmpresaAsync();
+
 
     }
 
@@ -45,7 +56,8 @@ namespace AQUA_CORE.Servicios
                                 {
                                     id_fuente = (string)reader["id_fuente"],
                                     NombreFuenteAbastecimiento = (string)reader["NombreFuenteAbastecimiento"],
-                                    MetrosCubicos = Convert.ToInt32(reader["MetrosCubicos"]), // Cambiado a int
+                                    MetrosCubicos = Convert.ToInt32(reader["MetrosCubicos"]),
+                                   
 
 
                                 };
@@ -172,7 +184,7 @@ namespace AQUA_CORE.Servicios
                                 {
                                     id_fuente = (string)reader["id_fuente"],
                                     NombreFuenteAbastecimiento = (string)reader["NombreFuenteAbastecimiento"],
-                                    MetrosCubicos = Convert.ToInt32(reader["MetrosCubicos"]), // Cambiado a int
+                                    MetrosCubicos = Convert.ToInt32(reader["MetrosCubicos"]), 
 
                                 };
                             }
@@ -189,8 +201,93 @@ namespace AQUA_CORE.Servicios
         }
 
 
+        public async Task<byte[]> ObtenerLogotipoEmpresaAsync()
+        {
+            byte[] logotipo = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT Logo_Empresa FROM empresa";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                logotipo = (byte[])reader["Logo_Empresa"];
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el logotipo de la empresa: {ex.Message}");
+            }
+
+            return logotipo;
+        }
+
+
+        // Agregar una nueva función en el servicio para obtener el nombre de la empresa
+        public async Task<string> ObtenerNombreEmpresaAsync()
+        {
+            string nombreEmpresa = null;
+
+            try
+            {
+                Console.WriteLine("Intentando obtener el nombre de la empresa...");
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    Console.WriteLine("Conexión abierta.");
+
+                    string selectQuery = "SELECT Nombre_Empresa FROM empresa";
+                    Console.WriteLine("Query SQL: " + selectQuery);
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                nombreEmpresa = reader.GetString("Nombre_Empresa");
+                                Console.WriteLine("Nombre de empresa obtenido: " + nombreEmpresa);
+                            }
+                            else
+                            {
+                                Console.WriteLine("No se encontraron filas en el resultado.");
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el nombre de la empresa: {ex.Message}");
+            }
+
+            return nombreEmpresa;
+        }
+
+
+
 
     }
 }
+
+
+
+
+
+
+
+
 
 

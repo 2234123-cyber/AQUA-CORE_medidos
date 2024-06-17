@@ -1,5 +1,6 @@
 ﻿using AQUA_CORE.Models;
 using AQUA_CORE.Servicios;
+using iText.IO.Image;
 using iText.Kernel.Colors;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
@@ -7,8 +8,17 @@ using iText.Layout.Element;
 using iText.Layout.Properties;
 using iText.Layout;
 using Microsoft.AspNetCore.Mvc;
+using System;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
 using Document = iText.Layout.Document;
-using iText.Layout.Borders;
+using Table = iText.Layout.Element.Table;
+using Cell = iText.Layout.Element.Cell;
+using Border = iText.Layout.Borders.Border;
+using Microsoft.EntityFrameworkCore;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
 
 
 namespace AQUA_CORE.Controllers
@@ -127,22 +137,49 @@ namespace AQUA_CORE.Controllers
             //Variable string igualado con DateTime para obtener la fecha
             string date1 = DateTime.UtcNow.ToString("dd-MM-yyyy");
 
-            // Se obtiene la lista completa de rutas
-            var listadoAlgoritmos  = await repositorioalgoritmos.ObtenerListado();
+            
+
+
+            // Obtener el logotipo de la empresa
+            byte[] logotipoBytes = await repositorioalgoritmos.ObtenerLogotipoEmpresaAsync();
 
             // Se crea un MemoryStream para almacenar el PDF generado
             MemoryStream ms = new MemoryStream();
 
             // Se crea un escritor PDF y un documento PDF utilizando iTextSharp
-
             PdfWriter pw = new PdfWriter(ms);
             PdfDocument pdfDocument = new PdfDocument(pw);
             Document doc = new Document(pdfDocument, PageSize.LETTER);
             doc.SetMargins(75, 35, 70, 35);
 
+            doc.Add(new Paragraph(date1).SetTextAlignment(TextAlignment.RIGHT).SetFontSize(9));
+
+            // Se obtiene la lista completa de rutas
+            var listadoAlgoritmos = await repositorioalgoritmos.ObtenerListado();
 
             doc.Add(new Paragraph("COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO").SetTextAlignment(TextAlignment.CENTER).SetFontSize(11));
-            doc.Add(new Paragraph(date1).SetTextAlignment(TextAlignment.RIGHT).SetFontSize(9));
+            string nombreEmpresa = await repositorioalgoritmos.ObtenerNombreEmpresaAsync();
+
+
+            // Agregar el nombre de la empresa al documento PDF
+            doc.Add(new Paragraph(nombreEmpresa).SetTextAlignment(TextAlignment.CENTER).SetFontSize(10).SetBold());
+
+
+
+            if (logotipoBytes == null || logotipoBytes.Length == 0)
+            {
+                // Manejar el caso en que el logotipo no se cargue correctamente
+                return BadRequest("No se pudo cargar el logotipo de la empresa.");
+            }
+
+            // Convertir el logotipo a ImageData para usarlo en el PDF
+            ImageData logotipoData = ImageDataFactory.Create(logotipoBytes);
+
+            // Crear el documento PDF y agregar el logotipo
+            Image logo = new Image(logotipoData).ScaleToFit(50, 50); // Ajusta el tamaño según sea necesario
+            doc.Add(logo);
+            doc.Add(new Paragraph("\n"));
+
 
 
             Table table1 = new Table(1).UseAllAvailableWidth();
@@ -150,59 +187,37 @@ namespace AQUA_CORE.Controllers
             table1.AddCell(cell1);
             doc.Add(table1);
 
-            Style styleCell = new Style().SetBackgroundColor(ColorConstants.LIGHT_GRAY).SetFontSize(9);
-            //aqui se genera la tabla 
+            // Establecer formato de encabezados de la tabla
+            Style styleCell = new Style().SetBackgroundColor(ColorConstants.LIGHT_GRAY).SetFontSize(9).SetBold();
+
+            // Agregar bordes a la tabla
             Table _table = new Table(6).UseAllAvailableWidth();
-            Cell _cell = new Cell().Add(new Paragraph("#"));
-            // Se añaden los encabezados de la tabla
+            _table.SetBorder(Border.NO_BORDER);
 
-            _table.AddHeaderCell(_cell.AddStyle(styleCell));
-            _cell = new Cell().Add(new Paragraph("Clave"));
+            // Agregar encabezados de la tabla
+            _table.AddHeaderCell(new Cell().Add(new Paragraph("#").SetFontSize(9).SetBold()).AddStyle(styleCell));
+            _table.AddHeaderCell(new Cell().Add(new Paragraph("Clave").SetFontSize(9).SetBold()).AddStyle(styleCell));
+            _table.AddHeaderCell(new Cell().Add(new Paragraph("Descripcion").SetFontSize(9).SetBold()).AddStyle(styleCell));
+            _table.AddHeaderCell(new Cell().Add(new Paragraph("Accion").SetFontSize(9).SetBold()).AddStyle(styleCell));
+            _table.AddHeaderCell(new Cell().Add(new Paragraph("Numero de Meses").SetFontSize(9).SetBold()).AddStyle(styleCell));
+            _table.AddHeaderCell(new Cell().Add(new Paragraph("Cambiar Estado").SetFontSize(9).SetBold()).AddStyle(styleCell));
 
-            _table.AddHeaderCell(_cell.AddStyle(styleCell));
-            _cell = new Cell().Add(new Paragraph("Descripcion"));
-
-            _table.AddHeaderCell(_cell.AddStyle(styleCell));
-            _cell = new Cell().Add(new Paragraph("Accion"));
-
-            _table.AddHeaderCell(_cell.AddStyle(styleCell));
-            _cell = new Cell().Add(new Paragraph("Numero de Meses"));
-
-            _table.AddHeaderCell(_cell.AddStyle(styleCell));
-
-            _cell = new Cell().Add(new Paragraph("Cambiar Estado"));
-
-            _table.AddHeaderCell(_cell.AddStyle(styleCell));
-
-
-
-            List<Algoritmos> model = listadoAlgoritmos.Where(algoritmo => algoritmo.clave != 0).ToList();
-
-
+            // Ajustar tamaño de letra y agregar contenido a la tabla
             int x = 0;
-            foreach (var item in model)
+            foreach (var item in listadoAlgoritmos)
             {
                 x++;
-                _cell = new Cell().Add(new Paragraph(x.ToString()).SetFontSize(8));
-                _table.AddCell(_cell);
-                _cell = new Cell().Add(new Paragraph(item.clave.ToString()).SetFontSize(8));
-                _table.AddCell(_cell);
-                _cell = new Cell().Add(new Paragraph(item.Descripcion.ToString()).SetFontSize(8));
-                _table.AddCell(_cell);
-                _cell = new Cell().Add(new Paragraph(item.Accion.ToString()).SetFontSize(8));
-                _table.AddCell(_cell);
-                _cell = new Cell().Add(new Paragraph(item.NodeMeses.ToString()).SetFontSize(8));
-                _table.AddCell(_cell);
-                _cell = new Cell().Add(new Paragraph(item.CambiarEstado.ToString()).SetFontSize(8));
-                _table.AddCell(_cell);
-
-
+                _table.AddCell(new Cell().Add(new Paragraph(x.ToString()).SetFontSize(8)));
+                _table.AddCell(new Cell().Add(new Paragraph(item.clave.ToString()).SetFontSize(8)));
+                _table.AddCell(new Cell().Add(new Paragraph(item.Descripcion.ToString()).SetFontSize(8)));
+                _table.AddCell(new Cell().Add(new Paragraph(item.Accion.ToString()).SetFontSize(8)));
+                _table.AddCell(new Cell().Add(new Paragraph(item.NodeMeses.ToString()).SetFontSize(8)));
+                _table.AddCell(new Cell().Add(new Paragraph(item.CambiarEstado.ToString()).SetFontSize(8)));
             }
 
             doc.Add(_table);
 
             doc.Close();
-
 
             byte[] bytesStream = ms.ToArray();
             ms = new MemoryStream();
@@ -212,6 +227,86 @@ namespace AQUA_CORE.Controllers
             return new FileStreamResult(ms, "application/pdf");
         }
 
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var listadoAlgoritmos = await repositorioalgoritmos.ObtenerListado();
+                string date1 = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
+                using (var package = new ExcelPackage())
+                {
+                    var worksheet = package.Workbook.Worksheets.Add("CatalogoAlgoritmos");
+
+                    // Establecer el título
+                    worksheet.Cells["A1:E1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "Listado de Algoritmos";
+                    worksheet.Cells["A1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1"].Style.Font.Size = 14;
+                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Establecer la fecha
+                    worksheet.Cells["A2:E2"].Merge = true;
+                    worksheet.Cells["A2"].Value = date1;
+                    worksheet.Cells["A2"].Style.Font.Bold = true;
+                    worksheet.Cells["A2"].Style.Font.Size = 10;
+                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Establecer el nombre de la organización
+                    worksheet.Cells["A3:E3"].Merge = true;
+                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.Font.Size = 10;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Encabezados de columnas
+                    worksheet.Cells[5, 1].Value = "Clave";
+                    worksheet.Cells[5, 2].Value = "Descripción";
+                    worksheet.Cells[5, 3].Value = "Acción";
+                    worksheet.Cells[5, 4].Value = "Número de Meses";
+                    worksheet.Cells[5, 5].Value = "Cambiar Estado";
+
+                    // Establecer estilo para el encabezado
+                    using (var range = worksheet.Cells["A5:E5"])
+                    {
+                        range.Style.Font.Bold = true;
+                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    }
+
+                    // Rellenar la hoja de trabajo con los datos de los algoritmos
+                    int row = 6;
+                    foreach (var algoritmo in listadoAlgoritmos)
+                    {
+                        worksheet.Cells[row, 1].Value = algoritmo.clave;
+                        worksheet.Cells[row, 2].Value = algoritmo.Descripcion;
+                        worksheet.Cells[row, 3].Value = algoritmo.Accion;
+                        worksheet.Cells[row, 4].Value = algoritmo.NodeMeses;
+                        worksheet.Cells[row, 5].Value = algoritmo.CambiarEstado;
+                        row++;
+                    }
+
+                    // Ajustar el tamaño de las columnas
+                    worksheet.Cells.AutoFitColumns();
+
+                    // Guardar el paquete Excel en un flujo de memoria
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    // Devolver el archivo Excel como resultado de la acción
+                    return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_algoritmos.xlsx");
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al imprimir el catálogo de algoritmos en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
 
 
 
@@ -263,7 +358,6 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
-                await repositorioalgoritmos.EliminarAsync(id);
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
@@ -279,4 +373,5 @@ namespace AQUA_CORE.Controllers
 
 }
     
+
 

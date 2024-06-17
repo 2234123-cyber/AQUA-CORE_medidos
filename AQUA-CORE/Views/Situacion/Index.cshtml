@@ -10,7 +10,9 @@
     <p>
         <a asp-action="Crear" class="btn btn-outline-primary">Crear Nueva Situación</a>
         <a asp-action="Pdf" target="_blank" class="btn btn-outline-secondary">Imprimir Catálogo</a>
-       //<a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-secondary">Imprimir Catálogo Excel</a>
+        <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-secondary">Imprimir Catálogo Excel</a>
+
+      
     </p>
     <table class="table">
         <thead class="thead-dark">
@@ -33,7 +35,7 @@
                     <td>
                         <a asp-action="Editar" asp-route-clave="@situacion.Clave" class="btn btn-outline-primary">Editar</a>
                         <a asp-action="Detalles" asp-route-clave="@situacion.Clave" class="btn btn-outline-secondary">Detalles</a>
-                        <a asp-action="ConfirmarEliminar" asp-route-clave="@situacion.Clave" class="btn btn-outline-danger">Eliminar</a>
+                        <a asp-action="Eliminar" asp-route-clave="@situacion.Clave" class="btn btn-outline-danger" style="margin-right: 30px;">Eliminar</a>
                     </td>
                 </tr>
             }

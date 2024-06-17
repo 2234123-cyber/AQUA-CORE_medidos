@@ -4,13 +4,15 @@ namespace AQUA_CORE.Models
 {
     public class FuentesAbastecimiento
     {
-        [Required(ErrorMessage = "El campo clave ruta es requerido")]
+        [Required(ErrorMessage = "El campo clave fuente es requerido")]
         public string id_fuente { get; set; }
 
-        [Required(ErrorMessage = "El campo {0} es requerido")]
+        [Required(ErrorMessage = "El campo NombreFuente es requerido")]
         public string NombreFuenteAbastecimiento { get; set; }
 
-        [Required(ErrorMessage = "El campo clave región es requerido")]
-        public int MetrosCubicos { get; set; } // Cambiado a int
+        [Required(ErrorMessage = "El campo Metros Cubicos es requerido")]
+        public int MetrosCubicos { get; set; }
+        
     }
 }
+
