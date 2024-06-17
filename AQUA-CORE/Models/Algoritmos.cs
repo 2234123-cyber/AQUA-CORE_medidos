@@ -6,7 +6,7 @@ namespace AQUA_CORE.Models
 {
     public class Algoritmos
     {
-        
+        [Key]
         public int clave { get; set; }
 
         public string Descripcion { get; set; }
