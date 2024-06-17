@@ -5,7 +5,7 @@
         ViewData["Title"] = "Index";
         Layout = "~/Views/shared/Catalogos.cshtml";
     }
-
+    <div class="table-vigma-container">
 <h1>Calles</h1>
 
 <p>
@@ -13,17 +13,17 @@
         <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo PDF</a>
         <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo Excel</a>
 </p>
-<table class="table" width: 100%;>
-    <thead class ="table-dark" width: 100%;>
+        <table class="table-vigma">
+    <thead >
         <tr >
 
-                <th scope ="col" style="margin-bottom: 15px;">
+                <th >
                 Id Calle
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th >
                 Nombre de la Calle
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th>
                 Número de Usuarios
             </th>
             <th></th>
@@ -42,14 +42,15 @@
                 @Html.DisplayFor(modelItem => item.NUsuarios)
             </td>
                     <td>
-                    <a asp-action="Editcalle" asp-route-id="@item.Id" class="btn btn-outline-primary">Editar</a> |
-                    <a asp-action="Detailscalle" asp-route-id="@item.Id" class="btn btn-outline-secondary">Detalles</a> |
-                        <a asp-action="Deletecalle" asp-route-id="@item.Id" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                    <a asp-action="Editcalle" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Editar</a> |
+                            <a asp-action="Detailscalle" asp-route-id="@item.Id" class="btn btn-outline-secondary btn-sm">Detalles</a> |
+                            <a asp-action="Deletecalle" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm" margin-right: 30px;>Eliminar</a>
             </td>
         </tr>
 }
     </tbody>
 </table>
+</div>
 </div>
 
 <div>
