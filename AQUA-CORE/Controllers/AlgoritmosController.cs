@@ -19,7 +19,7 @@ using Border = iText.Layout.Borders.Border;
 using Microsoft.EntityFrameworkCore;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
-
+using Image = iText.Layout.Element.Image;
 
 namespace AQUA_CORE.Controllers
 {

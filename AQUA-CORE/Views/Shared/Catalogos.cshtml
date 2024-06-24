@@ -42,11 +42,11 @@
                                 Padron de Usuarios
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Estados</a></li>
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Municipio</a></li>
+                                <li><a class="dropdown-item" asp-controller="CEstado" asp-action="Index">Estados</a></li>
+                                <li><a class="dropdown-item" asp-controller="CMunicipios" asp-action="Index">Municipio</a></li>
 
                                 <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Comunidades</a></li>
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Colonias</a></li>
+                                <li><a class="dropdown-item" asp-controller="CColoniums" asp-action="Index">Colonias</a></li>
                                 <li><a class="dropdown-item" asp-controller="Ccalle" asp-action="Index">Calles</a></li>
                             </ul>
                         </li>
@@ -55,13 +55,13 @@
                                 Lecturas
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Brigadas</a></li>
+                                <li><a class="dropdown-item" asp-controller="CBrigadums" asp-action="Index">Brigadas</a></li>
 
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Lecturistas</a></li>
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Situaciones</a></li>
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Algoritmos</a></li>
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Marcas Medidor</a></li>
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Diametro de tomas</a></li>
+                                <li><a class="dropdown-item" asp-controller="CLecturistas" asp-action="Index">Lecturistas</a></li>
+                                <li><a class="dropdown-item" asp-controller="Situacion" asp-action="Index">Situaciones</a></li>
+                                <li><a class="dropdown-item" asp-controller="Algoritmos" asp-action="Index">Algoritmos</a></li>
+                                <li><a class="dropdown-item" asp-controller="CMarcasMedidor" asp-action="Index">Marcas Medidor</a></li>
+                                <li><a class="dropdown-item" asp-controller="CDiametroes" asp-action="Index">Diametro de tomas</a></li>
                                 <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Ubicacion de medidor</a></li>
                                 <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Ubicacion de medidor</a></li>
                             </ul>
@@ -71,12 +71,12 @@
                                 Contratos
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Tipos de contrato</a></li>
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Estados del predio</a></li>
+                                <li><a class="dropdown-item" asp-controller="CTipoContratoes" asp-action="Index">Tipos de contrato</a></li>
+                                <li><a class="dropdown-item" asp-controller="CEstadopredios" asp-action="Index">Estados del predio</a></li>
 
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Giros</a></li>
+                                <li><a class="dropdown-item" asp-controller="CGiro" asp-action="Index">Giros</a></li>
                           
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Tipos de usuario</a></li>
+                                <li><a class="dropdown-item" asp-controller="CTipoUsuarios" asp-action="Index">Tipos de usuario</a></li>
                                 
                             </ul>
                         </li>
@@ -85,7 +85,7 @@
                                 Centro de informacion de servicios
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Fuentes</a></li>
+                                <li><a class="dropdown-item" asp-controller="CFuentes" asp-action="Index">Fuentes</a></li>
                                 <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Departamentos</a></li>
                                 <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Clasificacion de problemas</a></li>
 
@@ -113,7 +113,7 @@
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                                 <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Tarifas </a></li>
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Servicios y Conceptos</a></li>
+                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Servicios y Concep</a></li>
                                 <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Rubros</a></li>
 
                             </ul>
@@ -123,14 +123,14 @@
                                 SAT
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Tipos de IVA</a></li>
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Uso del cfdi</a></li>
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Forma de pago</a></li>
+                                <li><a class="dropdown-item" asp-controller="CTipoivas" asp-action="Index">Tipos de IVA</a></li>
+                                <li><a class="dropdown-item" asp-controller="CUsocfdis" asp-action="Index">Uso del cfdi</a></li>
+                                <li><a class="dropdown-item" asp-controller="CFormapagoes" asp-action="Index">Forma de pago</a></li>
                                 <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Metodos de pago</a></li>
                                 <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Condiciones de pago </a></li>
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Metodos de pago</a></li>
+                               
 
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Regimen</a></li>
+                                <li><a class="dropdown-item" asp-controller="CTipoRegimen" asp-action="Index">Regimen Físcal</a></li>
 
                             </ul>
                         </li>

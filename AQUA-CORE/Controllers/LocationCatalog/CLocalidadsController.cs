@@ -14,6 +14,7 @@ using iText.Layout.Element;
 using iText.Layout.Properties;
 using iText.Layout;
 using iText.Commons.Actions.Contexts;
+using System.IO;
 
 namespace AQUA_CORE.Controllers.LocationCatalog
 {

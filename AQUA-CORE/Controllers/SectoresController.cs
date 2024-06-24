@@ -14,6 +14,7 @@ using iText.Kernel.Colors;
 using iText.IO.Image;
 using iText.Kernel.Geom;
 using OfficeOpenXml.Style;
+using Image = iText.Layout.Element.Image;
 
 namespace AQUA_CORE.Controllers
 {

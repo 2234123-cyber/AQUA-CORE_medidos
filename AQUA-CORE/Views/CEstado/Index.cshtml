@@ -1,98 +1,111 @@
-﻿
-<div style="margin-left:10px;margin-right:10px">
-@model IEnumerable<AQUA_CORE.Models.CEstado>
+﻿<div style="margin-left:10px;margin-right:10px">
 
-@{
-    ViewData["Title"] = "Index";
-}
+    @model IEnumerable<AQUA_CORE.Models.CEstado>
 
-<h1>Estados</h1>
-
-<p>
-        <a asp-action="Create" class="btn btn-outline-secondary">Agregar nuevo estado</a>
-        <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo</a>
-</p>
-
-
-<table class="table" width: 100%;>
-<thead class="table-dark" width: 100%;>
-        <tr>
-                <th scope="col" style="margin-bottom: 15px;">
-                    Estado
-            </th>
-                <th scope="col" style="margin-bottom: 15px;">
-                    ID del Pais
-            </th>
-                <th scope="col" style="margin-bottom: 15px;">
-                    Clave del Estado
-                </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Estado)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Idpais)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.CEstado1)
-            </td>
-                    <td >
-                    <a asp-action="Edit" asp-route-id="@item.Idestado" class="btn btn-outline-primary">Editar</a> |
-                    <a asp-action="Details" asp-route-id="@item.Idestado" class="btn btn-outline-secondary">Detalles</a> |
-                    <a asp-action="Delete" asp-route-id="@item.Idestado" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
-                    </td>
-        </tr>
-}
-    </tbody>
-</table>
-</div>
-
-<div>
-    <nav id="pagination" aria-label="Page navigation example">
-        @if (ViewBag.TotalPages > 1)
-        {
-            <ul class="pagination justify-content-center">
-                @if (ViewBag.CurrentPage > 1)
-                {
-                    @* <li class="page-item disabled"><a class="page-link" aria-disabled="true" href="#" data-page="1">&laquo;
-            Primera</a></li> *@
-
-                    <li class="page-item">
-
-                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage - 1)"
-                           class="btn btn-outline-primary">
-                            Regresar
-                        </a>
-
-                    </li>
-                }
-                @for (int i = 1; i <= ViewBag.TotalPages; i++)
-                {
-                    <li class="page-item @(ViewBag.CurrentPage == i ? " active"
-                : "" )">
-                        <a class="page-link" href="#" data-page="@i">@i</a>
-                    </li>
-                }
-                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
-                {
-                    <li class="page-item">
-                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
-                    </li>
-                    <li class="page-item">
-                        <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
-                    </li>
-                }
-            </ul>
+        @{
+            ViewData["Title"] = "Index";
+            Layout = "~/Views/shared/Catalogos.cshtml";
         }
-    </nav>
+
+        <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+      
+
+        <div style="margin-left:10px;margin-right:10px;margin-top:10px">
+
+            <div class="card">
+                <div class="card-header">Estados de la Republica</div>
+                <div class="card-body">
+
+                    <p>
+                        <a asp-action="Create" class="btn btn-info">Agregar nuevo estado</a>
+                        <a asp-action="Pdf" class="btn btn-info">Imprimir Listado</a>
+                        <a asp-action="Excel" class="btn btn-info">Excel</a>
+                    </p>
+
+                    <div class="vigma-container">
+                        <table class="table-vigma">
+                            <tr>
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    Estado
+                                </th>
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    ID del Pais
+                                </th>
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    Clave del Estado
+                                </th>
+                                <th></th>
+                            </tr>
+
+
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Estado)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Idpais)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.CEstado1)
+                                    </td>
+                                    <td>
+                                        <a asp-action="Edit" asp-route-id="@item.Idestado" class="btn btn-outline-primary btn-sm">Editar</a> |
+                                        <a asp-action="Details" asp-route-id="@item.Idestado" class="btn btn-outline-secondary btn-sm">Detalles</a> |
+                                        <a asp-action="Delete" asp-route-id="@item.Idestado" class="btn btn-outline-danger btn-sm" margin-right: 30px;>Eliminar</a>
+                                    </td>
+                                </tr>
+                            }
+
+                        </table>
+
+                        <nav id="pagination" aria-label="Page navigation example" style="margin-top">
+
+                            <ul class="pagination justify-content-center">
+                                @if (ViewBag.CurrentPage > 1)
+                                {
+                                    @* <li class="page-item disabled"><a class="page-link" aria-disabled="true" href="#" data-page="1">&laquo;
+                                        Primera</a></li> *@
+
+                                    <li class="page-item">
+
+                                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage - 1)"
+                                           class="btn btn-outline-primary">
+                                            Regresar
+                                        </a>
+
+                                    </li>
+                                }
+                                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                                {
+                                    <li class="page-item @(ViewBag.CurrentPage == i ? " active"
+                        : "" )">
+                                        <a class="page-link" href="#" data-page="@i">@i</a>
+                                    </li>
+                                }
+                                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                                {
+                                    <li class="page-item">
+                                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
+                                    </li>
+                                }
+                            </ul>
+
+                        </nav>
+                    </div>
+
+
+
+
+                </div>
+            </div>
 </div>
 
-<script>
+            <script>
     // Manejar clics en los enlaces de paginación
     document.getElementById("pagination").addEventListener("click", function (e) {
         if (e.target.tagName === "A") {
@@ -101,4 +114,4 @@
             window.location.href = "@Url.Action("Index")" + "?page=" + page;
         }
     });
-</script>
+            </script>
