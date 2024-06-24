@@ -15,6 +15,8 @@ using System.Collections.Generic;
 using iText.IO.Image;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
+using System.IO;
+using Image = iText.Layout.Element.Image;
 
 namespace AQUA_CORE.Controllers
 {

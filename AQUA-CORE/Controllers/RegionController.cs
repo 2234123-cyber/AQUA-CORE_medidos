@@ -1,6 +1,7 @@
 ﻿using AQUA_CORE.Models;
 using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Mvc;
+using Region = AQUA_CORE.Models.Region;
 
 namespace AQUA_CORE.Controllers
 {

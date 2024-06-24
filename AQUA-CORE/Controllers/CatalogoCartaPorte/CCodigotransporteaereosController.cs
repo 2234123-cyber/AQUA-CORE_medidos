@@ -17,7 +17,7 @@ using Document = iText.Layout.Document;
 using OfficeOpenXml;
 using System.Diagnostics;
 using AQUA_CORE.Servicios;
-
+using System.IO;
 
 namespace AQUA_CORE.Controllers.CatalogoCartaPorte
 {

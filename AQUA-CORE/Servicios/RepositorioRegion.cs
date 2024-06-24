@@ -1,5 +1,6 @@
 ﻿using AQUA_CORE.Models;
 using MySqlConnector;
+using Region = AQUA_CORE.Models.Region;
 
 namespace AQUA_CORE.Servicios
 {

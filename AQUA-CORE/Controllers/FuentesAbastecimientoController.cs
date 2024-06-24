@@ -17,7 +17,8 @@ using iText.IO.Image;
 
 
 using System.Collections.Generic;
-
+using System.IO;
+using Image = iText.Layout.Element.Image;
 
 namespace AQUA_CORE.Controllers
 {
