@@ -5,17 +5,21 @@
 
 @{
     ViewData["Title"] = "Index";
+        Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
 
-    <h1>Clave unidad de peso</h1>
-
+    @* <h1>Clave unidad de peso</h1> *@
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Clave unidad de peso</div>
+        <div class="card-body">
     <p>
         <a asp-action="Create" class="btn btn-outline-secondary">Agregar</a>
         <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo</a>
         <a asp-action="DescargarExcel" class="btn btn-outline-secondary">Imprimir Catalogo Excel</a>
     </p>
-    <table class="table" width: 100%;>
+            <div class="vigma-container">
+                <table class="table-vigma" width: 100%;>
         <thead class="table-dark" width: 100%;>
         <tr>
                 <th scope="col" style="margin-bottom: 15px;">
@@ -81,6 +85,9 @@
 }
     </tbody>
 </table>
+</div>
+        </div>
+    </div>
 </div>
 
 <div>

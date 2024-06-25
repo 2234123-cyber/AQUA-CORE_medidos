@@ -4,9 +4,12 @@
 
 @{
     ViewData["Title"] = "Details";
+        Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
-<h1>Detalles</h1>
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Detalles</div>
+        <div class="card-body">
 
 <div>
         <h4>Código de transporte</h4>
@@ -60,3 +63,5 @@
         <a asp-action="Edit" asp-route-id="@Model?.Idcve" class="btn btn-outline-primary">Editar</a> |
         <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
 </div>
+        </div>
+    </div>

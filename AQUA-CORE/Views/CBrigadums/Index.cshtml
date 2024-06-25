@@ -4,16 +4,20 @@
 
 @{
     ViewData["Title"] = "Index";
+        Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
-<h1>Brigadas</h1>
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Brigadas</div>
+        <div class="card-body">
 
 <p>
         <a asp-action="Create" class="btn btn-outline-secondary">Agregar Brigada</a>
     </p>
+            <div class="vigma-container">
 
 
-<table class="table" width: 100%;>
+                <table class="table-vigma" width: 100%;>
     <thead class="table-dark" width: 100%;>
         <tr>
                 <th scope="col" style="margin-bottom: 15px;">
@@ -45,12 +49,15 @@
                     <td style="margin-bottom: 15px;">
                         <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary">Editar</a> |
                     <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-secondary">Detalles</a> |
-                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger" margin-right: 30px;>Eliminar>Eliminar</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                 </td>
             </tr>
         }
     </tbody>
 </table>
+            </div>
+        </div>
+    </div>
 </div>
 <script>
     // Espera a que el documento esté listo

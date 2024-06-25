@@ -4,13 +4,19 @@
 
 @{
     ViewData["Title"] = "Edit";
+        Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Editar</h1>
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Editar</div>
+        <div class="card-body">
 
-<h4>Tipo de iva</h4>
-<hr />
+@* <h1>Editar</h1>
+<h4>Tipo de iva</h4> *@
+
 <div class="row">
+                <h4> Tipo de iva </h4>
+                <hr />
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -37,7 +43,8 @@
     </div>
 </div>
 
-
+        </div>
+    </div>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}

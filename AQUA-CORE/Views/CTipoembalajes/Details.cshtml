@@ -8,7 +8,10 @@
         Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Detalles</h1>
+
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Detalles</div>
+        <div class="card-body">
 
 <div>
     <h4>Tipo de embalaje</h4>
@@ -39,6 +42,8 @@
                 @Html.DisplayFor(model => model.Ffvigencia, "{0:dd/MM/yyyy}")
         </dd>
     </dl>
+            </div>
+        </div>
 </div>
     <div style="margin-bottom: 15px;">
         <a asp-action="Edit" asp-route-id="@Model?.Idtembalaje" class="btn btn-primary">Editar</a> |

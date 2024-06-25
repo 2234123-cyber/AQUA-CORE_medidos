@@ -4,15 +4,20 @@
 
 @{
     ViewData["Title"] = "Index";
+        Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Formas de Pago</h1>
+@* <h1>Formas de Pago</h1> *@
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Formas de Pago</div>
+        <div class="card-body">
 
 <p>
         <a asp-action="Create" class="btn btn-outline-secondary">Agregar forma de pago </a>
         <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo</a>
     </p>
-<table class="table" width: 100%;>
+            <div class="vigma-container">
+                <table class="table-vigma" width: 100%;>
     <thead class="table-dark" width: 100%;>
 
         <tr>
@@ -43,6 +48,9 @@
 }
     </tbody>
 </table>
+</div>
+        </div>
+    </div>
 </div>
     <div>
         <nav id="pagination" aria-label="Page navigation example">

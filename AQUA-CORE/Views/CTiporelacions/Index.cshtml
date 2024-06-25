@@ -2,14 +2,18 @@
 
 @{
     ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Tipo de Relación</h1>
+<div class="card" style="margin-top:10px">
+        <div class="card-header">Tipo de Relación</div>
+        <div class="card-body">
 
 <p>
      <a asp-action="Create" class="btn btn-outline-secondary">Agregar un Tipo de Relación</a>
 </p>
-<table class="table" width: 100%;>
+<div class="vigma-container">
+                <table class="table-vigma" width: 100%;>
     <thead class="table-dark" width: 100%;>
         <tr>
             <th scope="col" style="margin-bottom: 15px;">
@@ -39,7 +43,9 @@
 }
     </tbody>
 </table>
-
+</div>
+</div>
+</div>
    <div>
         <nav id="pagination" aria-label="Page navigation example">
             @if (ViewBag.TotalPages > 1)

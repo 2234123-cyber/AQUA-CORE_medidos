@@ -4,9 +4,12 @@
 
     @{
         ViewData["Title"] = "Eliminar";
+        Layout = "~/Views/Shared/_Layout.cshtml";
     }
-
-    <h1>Eliminar</h1>
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Eliminar</div>
+        <div class="card-body">
+    
 
     <h3>¿Estás seguro de que deseas eliminar esta ruta?</h3>
     <div>
@@ -51,6 +54,8 @@
             <input type="submit" value="Eliminar" class="btn btn-danger" /> |
             <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
         </form>
+    </div>
+</div>
     </div>
 </div>
 

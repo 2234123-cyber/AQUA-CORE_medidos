@@ -4,15 +4,20 @@
 
 @{
     ViewData["Title"] = "Index";
+        Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Localidades</h1>
+@* <h1>Localidades</h1> *@
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Localidades</div>
+        <div class="card-body">
 
 <p>
     <a asp-action="Create" class="btn btn-outline-primary">Agregar</a>
     <a asp-action="Pdf" class="btn btn-outline-primary">Imprimir Catalogo</a>
 </p>
-    <table class=" table" width: 100%;>
+            <div class="vigma-container">
+                <table class="table-vigma" width: 100%;>
         <thead class="table-dark" width: 100%;>
             <tr>
                 <th scope="col" style="margin-bottom: 15px;">
@@ -49,6 +54,9 @@
 }
     </tbody>
 </table>
+</div>
+</div>
+    </div>
 </div>
 <div>
     <nav id="pagination" aria-label="Page navigation example">

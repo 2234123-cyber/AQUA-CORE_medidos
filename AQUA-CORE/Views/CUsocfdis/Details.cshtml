@@ -4,9 +4,13 @@
 
 @{
     ViewData["Title"] = "Details";
+        Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Detalles</h1>
+
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Detalles</div>
+        <div class="card-body">
 
 <div>
     <h4>CFDI</h4>
@@ -25,6 +29,8 @@
             @Html.DisplayFor(model => model.Descripcion)
         </dd>
     </dl>
+            </div>
+        </div>
 </div>
 <br>
     <div style="margin-bottom: 15px;">

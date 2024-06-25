@@ -4,8 +4,12 @@
 
     @{
         ViewData["Title"] = "Detalles";
+        Layout = "~/Views/Shared/_Layout.cshtml";
     }
-    <h1>Detalles del Sector</h1>
+
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Detalles del Sector</div>
+        <div class="card-body">
 
     <div>
         <h4>Información del Sector</h4>
@@ -29,5 +33,7 @@
     <div style="margin-bottom: 15px;">
         <a asp-action="Editar" asp-route-claveSec="@Model.claveSec" class="btn btn-primary">Editar</a>
         <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+    </div>
+        </div>
     </div>
 </div>

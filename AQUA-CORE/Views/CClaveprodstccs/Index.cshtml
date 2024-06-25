@@ -3,14 +3,18 @@
 
 @{
     ViewData["Title"] = "Index";
+        Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
-<h1>Clave productos</h1>
 
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Clave productos</div>
+        <div class="card-body">
 <p>
     <a asp-action="Create" class="btn btn-outline-primary">Agregar</a>
 </p>
-<table class="table" width: 100%;>
+            <div class="vigma-container">
+<table class="table-vigma" width: 100%;>
     <thead class="table-dark" width: 100%;>
         <tr>
                 <th scope="col" style="margin-bottom: 15px;">
@@ -52,6 +56,9 @@
 }
     </tbody>
 </table>
+</div
+        </div>
+    </div>
 
 </div>
 

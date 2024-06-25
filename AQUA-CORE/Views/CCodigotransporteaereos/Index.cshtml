@@ -3,16 +3,21 @@
 
 @{
     ViewData["Title"] = "Index";
+        Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
-<h1>Códigos transporte aéreos</h1>
+@* <h1>Códigos transporte aéreos</h1> *@
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Códigos transporte aéreos</div>
+        <div class="card-body">
 
 <p>
     <a asp-action="Create" class="btn btn-outline-primary">Agregar</a>
     <a asp-action="Pdf" class="btn btn-outline-primary">Imprimir catálogo</a>
         <a asp-action="DescargarExcel" class="btn btn-outline-primary">Imprimir catálogo excel</a>
 </p>
-<table class="table" width: 100%;>
+            <div class="vigma-container">
+                <table class="table-vigma" width: 100%;>
     <thead class="table-dark" width: 100%;>
         <tr>
             <th scope="col" style="margin-bottom: 15px;">
@@ -66,6 +71,9 @@
 }
     </tbody>
 </table>
+        </div>
+        </div>
+    </div>
 </div>
     <div>
         <nav id="pagination" aria-label="Page navigation example">

@@ -3,9 +3,13 @@
 
     @{
         ViewData["Title"] = "Editar";
+        Layout = "~/Views/Shared/_Layout.cshtml";
     }
 
-    <h1>Editar Situación</h1>
+
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Editar Situación</div>
+        <div class="card-body">
 
     <h4>Situación</h4>
     <hr />
@@ -46,4 +50,6 @@
             await Html.RenderPartialAsync("_ValidationScriptsPartial");
         }
     }
+        </div>
+    </div>
 </div>

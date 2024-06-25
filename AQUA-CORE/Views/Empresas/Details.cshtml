@@ -3,9 +3,13 @@
 
 @{
     ViewData["Title"] = "Details";
+        Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Detalles</h1>
+
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Detalles</div>
+        <div class="card-body">
 
 <div>
     <h4>Empresa</h4>
@@ -92,6 +96,8 @@
             @Html.DisplayFor(model => model.Folio_OrdTrabajo)
         </dd>
     </dl>
+            </div>
+        </div>
 </div>
 <div>
     <a asp-action="Edit" asp-route-id="@Model?.Cod_Empresa">Edit</a> |

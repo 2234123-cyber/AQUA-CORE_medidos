@@ -6,14 +6,17 @@
         Layout = "~/Views/shared/Catalogos.cshtml";
     }
     <div class="table-vigma-container">
-<h1>Calles</h1>
-
+@* <h1>Calles</h1> *@
+        <div class="card" style="margin-top:10px">
+            <div class="card-header">Calles</div>
+            <div class="card-body">
 <p>
         <a asp-action="Createcalle" class="btn btn-outline-secondary">Agregar una Calle</a>
         <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo PDF</a>
         <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo Excel</a>
 </p>
-        <table class="table-vigma">
+                <div class="vigma-container">
+                    <table class="table-vigma">
     <thead >
         <tr >
 
@@ -50,6 +53,9 @@
 }
     </tbody>
 </table>
+</div>
+            </div>
+        </div>
 </div>
 </div>
 

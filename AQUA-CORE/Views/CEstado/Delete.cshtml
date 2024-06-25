@@ -4,9 +4,13 @@
 
 @{
     ViewData["Title"] = "Delete";
+        Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
-    <h1>Eliminar</h1>
+
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Editar</div>
+        <div class="card-body">
 
 <h3>¿Estas seguro deseás eliminar este registro?</h3>
 <div>
@@ -45,5 +49,6 @@
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
     <partial name="_ValidationScriptsPartial"/>
 }
-  
+            </div>
+        </div>
 </div>

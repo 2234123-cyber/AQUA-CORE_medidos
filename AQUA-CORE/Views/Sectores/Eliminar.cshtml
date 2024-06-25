@@ -2,10 +2,14 @@
 
 @{
     ViewData["Title"] = "Eliminar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
 <div style="margin-left:10px;margin-right:10px">
-    <h1>Eliminar</h1>
+   
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Eliminar</div>
+        <div class="card-body">
     <h3>¿Estás seguro de que deseas eliminar este registro?</h3>
     <div>
         <h4>Sector</h4>
@@ -30,5 +34,7 @@
             <button type="submit" class="btn btn-danger">Eliminar</button>
         </form>
         <a asp-action="Index" class="btn btn-outline-secondary" style="margin-left: 10px;">Regresar a la lista</a>
+    </div>
+        </div>
     </div>
 </div>

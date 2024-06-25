@@ -3,16 +3,20 @@
 
     @{
         ViewData["Title"] = "Index";
+        Layout = "~/Views/Shared/_Layout.cshtml";
     }
 
-    <h1>Listado de Rutas</h1>
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Listado de Rutas</div>
+        <div class="card-body">
 
     <p>
         <a asp-action="Crear" class="btn btn-outline-primary">Crear Nuevo</a>
         <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo</a>
         <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-secondary">Imprimir Catálogo Excel</a>
     </p>
-    <table class="table" width="100%">
+            <div class="vigma-container">
+                <table class="table-vigma" width="100%">
         <thead class="table-dark">
             <tr>
                 <th scope="col">ID Ruta</th>
@@ -49,6 +53,9 @@
             }
         </tbody>
     </table>
+    </div>
+    </div>
+    </div>
 </div>
 <div>
    

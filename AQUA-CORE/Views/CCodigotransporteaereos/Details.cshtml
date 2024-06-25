@@ -3,10 +3,12 @@
 
 @{
     ViewData["Title"] = "Details";
+        Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
-<h1>Detalles</h1>
-
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Detalles</div>
+        <div class="card-body">
 <div>
     <h4>Código de transporte aéreo</h4>
     <hr />
@@ -48,11 +50,14 @@
             @Html.DisplayFor(model => model.Ffvigencia)
         </dd>
     </dl>
+
 </div>
     <div style="margin-bottom: 15px;">
     <a asp-action="Edit" class="btn btn-primary" asp-route-id="@Model?.IdtransAereo">Editar</a> |
     <a asp-action="Index" class="btn btn-secondary">Regresar a la lista</a>
 </div>
+        </div>
+    </div>
     @section Scripts {
         @{
             await Html.RenderPartialAsync("_ValidationScriptsPartial");

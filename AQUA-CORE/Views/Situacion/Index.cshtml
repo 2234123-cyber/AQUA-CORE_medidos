@@ -3,9 +3,13 @@
 
     @{
         ViewData["Title"] = "Listado de Situaciones";
+        Layout = "~/Views/Shared/_Layout.cshtml";
     }
 
-    <h1>@ViewData["Title"]</h1>
+    @* <h1>@ViewData["Title"]</h1> *@
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">@ViewData["Title"]</div>
+        <div class="card-body">
 
     <p>
         <a asp-action="Crear" class="btn btn-outline-primary">Crear Nueva Situación</a>
@@ -14,7 +18,8 @@
 
       
     </p>
-    <table class="table">
+    <div class="vigma-container">
+        <table class="table-vigma">
         <thead class="thead-dark">
             <tr>
                 <th>Clave</th>
@@ -41,6 +46,9 @@
             }
         </tbody>
     </table>
+            </div>
+        </div>
+    </div>
 </div>
 
 <div>
