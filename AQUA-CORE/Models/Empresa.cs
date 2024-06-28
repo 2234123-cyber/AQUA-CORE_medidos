@@ -37,7 +37,7 @@ namespace AQUA_CORE.Models
 
         [NotMapped]
         public IFormFile File { get; set; }
-        
+
         //public virtual TActIMAGE? IdImagen { get; set; }
     }
 }
