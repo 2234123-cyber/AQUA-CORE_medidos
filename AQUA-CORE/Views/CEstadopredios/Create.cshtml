@@ -4,11 +4,11 @@
 
 @{
     ViewData["Title"] = "Create";
-        Layout = "~/Views/Shared/_Layout.cshtml";
+        Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
 
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Agregar</div>
         <div class="card-body">
 <h4>Estado de predio</h4>
@@ -33,6 +33,9 @@
         </div>
 </div>
 
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+        }
+    }

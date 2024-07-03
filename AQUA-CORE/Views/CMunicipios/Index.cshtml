@@ -8,24 +8,25 @@
         ViewBag.Title = "Index";
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
-
-<div class="card" style="margin-top:10px">
+    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
+<div class="card-mt" >
         <div class="card-header">Municipios</div>
         <div class="card-body">
 <p>
-        <a asp-action="Create" class="btn btn-outline-secondary">Agregar un Municipio</a>
+        <a asp-action="Create" class="btn btn-outline-primary">Agregar un Municipio</a>
     </p>
     <div class="vigma-container">
     <table class="table-vigma" width: 100%;>
         <thead  width: 100%;>
         <tr>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Clave Municipio
                 </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Clave Estado
                 </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Descripcion
                 </th>
             <th></th>
@@ -59,6 +60,8 @@
     </div>
     </div>
     </div>
+    </div>
+</div>
 
     <script>
         // Espera a que el documento esté listo

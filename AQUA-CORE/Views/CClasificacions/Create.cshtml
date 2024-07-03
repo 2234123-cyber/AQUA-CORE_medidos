@@ -7,7 +7,7 @@
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
-    <h1>Agregar</h1><div class="card" style="margin-top:10px">
+        <div class="card-mt" >
         <div class="card-header">Agregar</div>
         <div class="card-body">
 
@@ -34,6 +34,9 @@
 </div>
 
 
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+        }
+    }

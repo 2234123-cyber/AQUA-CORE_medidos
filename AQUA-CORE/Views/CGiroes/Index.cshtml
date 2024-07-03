@@ -4,31 +4,32 @@
 
 @{
     ViewData["Title"] = "Index";
-        Layout = "~/Views/Shared/_Layout.cshtml";
+        Layout = "~/Views/shared/Catalogos.cshtml";
 }
-
+    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
 @* <h1>Giro</h1> *@
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Giro</div>
         <div class="card-body">
 
 <p>
-        <a asp-action="Createcalle" class="btn btn-outline-secondary">Agregar Giro</a>
+        <a asp-action="Createcalle" class="btn btn-outline-primary">Agregar Giro</a>
     </p>
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
     <thead class="table-dark" width: 100%;>
         <tr>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     <span>Codigo de Giro</span>
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     <span>Descripción</span>
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     <span>Numero de Usuarios</span>
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     <span>Promedio Anual</span>
             </th>
             <th></th>
@@ -49,7 +50,7 @@
             <td>
                 @Html.DisplayFor(modelItem => item.ProAnual)
             </td>
-                    <td style="margin-bottom: 15px;">
+                    <td class="th-mb">
                         <a asp-action="Edit" asp-route-id="@item.IdcodGir" class="btn btn-outline-primary">Editar</a> |
                         <a asp-action="Details" asp-route-id="@item.IdcodGir" class="btn btn-outline-secondary">Detalles</a> |
                         <a asp-action="Delete" asp-route-id="@item.IdcodGir" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
@@ -62,6 +63,8 @@
         </div>
     </div>
 </div>
+</div>
+
     <div>
         <nav id="pagination" aria-label="Page navigation example">
             @if (ViewBag.TotalPages > 1)

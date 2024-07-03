@@ -8,42 +8,44 @@
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
+    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
 
     @* <h1>Clave unidad de peso</h1> *@
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt">
         <div class="card-header">Clave unidad de peso</div>
         <div class="card-body">
     <p>
         <a asp-action="Create" class="btn btn-outline-secondary">Agregar</a>
-        <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo</a>
-        <a asp-action="DescargarExcel" class="btn btn-outline-secondary">Imprimir Catalogo Excel</a>
+        <a asp-action="Pdf" class="btn btn-outline-warning">Imprimir Catalogo</a>
+        <a asp-action="DescargarExcel" class="btn btn-outline-success">Imprimir Catalogo Excel</a>
     </p>
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
         <thead class="table-dark" width: 100%;>
         <tr>
-                <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                     Clave Unidad
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                     Nombre
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                     Descripcion
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                     Nota
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                     Fecha de inicio de vigencia
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                     Fecha de finalizacion de la vigencia
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                     Simbolo
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                     Bandera
             </th>
             <th></th>
@@ -76,11 +78,11 @@
             <td>
                 @Html.DisplayFor(modelItem => item.Bandera)
             </td>
-       <td>
+            <td>
                     <a asp-action="Edit" asp-route-id="@item.Idpeso" class="btn btn-outline-primary">Editar</a> |
                     <a asp-action="Details" asp-route-id="@item.Idpeso" class="btn btn-outline-secondary">Detalles</a> |
-                        <a asp-action="Delete" asp-route-id="@item.Idpeso" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
-                    </td>
+                    <a asp-action="Delete" asp-route-id="@item.Idpeso" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+            </td>
         </tr>
 }
     </tbody>
@@ -88,6 +90,7 @@
 </div>
         </div>
     </div>
+</div>
 </div>
 
 <div>

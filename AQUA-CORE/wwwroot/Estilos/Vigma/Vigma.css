@@ -210,7 +210,7 @@ html {
       -ms-text-size-adjust: 100%;
 }
 body {
-  margin: 0;
+    margin: 0;
 }
 
 
@@ -1358,3 +1358,28 @@ fieldset[disabled] .navbar-Vigma-inverse .btn-link:focus {
     .table_body::-webkit-scrollbar-thumb {
         border-radius: 1rem;
     }
+
+
+    /*Styles.css para cards*/
+
+.card-mt {
+    margin-top: 10px;
+   
+}
+
+.card-header {
+    font-size: 1.5em;
+    font-weight: bold;
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.card-body {
+    padding: 15px;
+}
+
+/* styles.css de descripción columnas*/
+th-mb {
+   margin-bottom: 15px;
+}

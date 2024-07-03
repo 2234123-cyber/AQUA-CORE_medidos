@@ -4,11 +4,11 @@
 
 @{
     ViewData["Title"] = "Edit";
-        Layout = "~/Views/Shared/_Layout.cshtml";
+        Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
 
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Editar</div>
         <div class="card-body">
 
@@ -20,7 +20,7 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="IdformaPago" />
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="ClaveFormaPago" class="control-label">Clave de forma de pago</label>
+                    <label asp-for="ClaveFormaPago" class="control-label">Clave de Forma de Pago</label>
                 <input asp-for="ClaveFormaPago" class="form-control" />
                     <p class="help-block">Editar el ID</p>
 
@@ -41,16 +41,13 @@
     </div>
 
 </div>
-
-
+        </div>
+    </div>
+</div>
 
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
-            <partial name="_ValidationScriptsPartial" />
-
+        <partial name="_ValidationScriptsPartial" />
     }
 }
-        </div>
-    </div>
-</div>

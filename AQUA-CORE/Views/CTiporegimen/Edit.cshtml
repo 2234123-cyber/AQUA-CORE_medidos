@@ -2,11 +2,11 @@
 
 @{
     ViewData["Title"] = "Edit";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
 
-<div class="card" style="margin-top:10px">
+<div class="card-mt" >
     <div class="card-header">Editar</div>
     <div class="card-body">
 
@@ -19,7 +19,7 @@
 
             <input type="hidden" asp-for="IdtipoRegimen" />
             <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="ClaveTipoComprobante" class="control-label">Clave del Tipo  de Comprobante</label>
+                <label asp-for="ClaveTipoComprobante" class="control-label">Clave del Tipo de Comprobante</label>
                 <input asp-for="ClaveTipoComprobante" class="form-control" />
                 <p class="help-block">Editar la clave del Tipo  de Comprobante</p>
                 <span asp-validation-for="ClaveTipoComprobante" class="text-danger"></span>
@@ -42,5 +42,8 @@
 
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
 }

@@ -6,9 +6,10 @@
     ViewData["Title"] = "Index";
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
-
+    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
 @* <h1>Configuración de autotransporte</h1> *@
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Configuración de autotransporte</div>
         <div class="card-body">
 
@@ -19,7 +20,7 @@
                 <table class="table-vigma" width: 100%;>
         <thead class="table-dark" width: 100%;>
         <tr>
-            <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                 Clave nombre
             </th>
             <th>
@@ -72,8 +73,10 @@
 </table>
         </div>
     </div>
+        </div>
 </div>
 </div>
+
 <div>
     <nav id="pagination" aria-label="Page navigation example">
         @if (ViewBag.TotalPages > 1)

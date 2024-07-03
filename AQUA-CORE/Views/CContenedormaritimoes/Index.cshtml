@@ -6,29 +6,30 @@
     ViewData["Title"] = "Index";
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
-
+    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
 @* <h1>Contenedor marítimo</h1> *@
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Contenedor marítimo</div>
         <div class="card-body">
 
 <p>
-        <a asp-action="Create" class="btn btn-outline-secondary">Agregar contenedor marítimo</a>
+        <a asp-action="Create" class="btn btn-outline-primary">Agregar contenedor marítimo</a>
 </p>
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
         <thead class ="table-dark" width: 100%;>
         <tr>
-            <th scope ="col" style="margin-bottom: 15px;">
+            <th scope ="col" class="th-mb">
                 Clave del contenedor
             </th>
-            <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                 Descripción
             </th>
-            <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                 Fecha inicial de la vigencia
             </th>
-            <th scope ="col" style="margin-bottom: 15px;">
+            <th scope ="col" class="th-mb">
                 Fecha final de la vigencia
             </th>
             <th></th>
@@ -62,6 +63,8 @@
         </div>
             </div>
 </div>
+</div>
+
     <div>
         <nav id="pagination" aria-label="Page navigation example">
             @if (ViewBag.TotalPages > 1)

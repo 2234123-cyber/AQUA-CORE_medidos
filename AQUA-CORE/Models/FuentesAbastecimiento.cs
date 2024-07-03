@@ -7,10 +7,10 @@ namespace AQUA_CORE.Models
         [Required(ErrorMessage = "El campo clave fuente es requerido")]
         public string id_fuente { get; set; }
 
-        [Required(ErrorMessage = "El campo NombreFuente es requerido")]
+        [Required(ErrorMessage = "El campo Nombre Fuente es requerido")]
         public string NombreFuenteAbastecimiento { get; set; }
 
-        [Required(ErrorMessage = "El campo Metros Cubicos es requerido")]
+        [Required(ErrorMessage = "El campo Metros Cúbicos es requerido")]
         public int MetrosCubicos { get; set; }
         
     }

@@ -3,11 +3,11 @@
 
     @{
         ViewData["Title"] = "Create";
-        Layout = "~/Views/Shared/_Layout.cshtml";
+        Layout = "~/Views/shared/Catalogos.cshtml";
     }
 
 
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Agregar</div>
         <div class="card-body">
 
@@ -22,7 +22,7 @@
 
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="IdDiametro" class="control-label">Clave del Diámetro</label>
-                    <input asp-for="IdDiametro" class="form-control" placeholder="Ingresa la clave del Diámetro" maxlength="5" />
+                    <input asp-for="IdDiametro" class="form-control" placeholder="Ingresa la Clave del Diámetro" maxlength="5" />
                     <span asp-validation-for="IdDiametro" class="text-danger"></span>
                 </div>
 
@@ -44,9 +44,11 @@
         </div>
     </div>
 
-    @section Scripts {
-        @{
-            await Html.RenderPartialAsync("_ValidationScriptsPartial");
-        }
-    }
 </div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

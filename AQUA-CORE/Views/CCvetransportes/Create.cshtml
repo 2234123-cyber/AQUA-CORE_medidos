@@ -8,7 +8,7 @@
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Agregar</div>
         <div class="card-body">
 
@@ -20,7 +20,7 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Clave" class="control-label">Clave</label>
-                    <input asp-for="Clave" class="form-control" placeholder="Ingresa la clave" />
+                    <input asp-for="Clave" class="form-control" placeholder="Ingresa la Clave" />
                 <span asp-validation-for="Clave" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
@@ -29,13 +29,13 @@
                 <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Fivigencia" class="control-label">Fecha inicial de vigencia</label>
-                    <input asp-for="Fivigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Ingresar la fecha inicial de vigencia" />
+                <label asp-for="Fivigencia" class="control-label">Fecha Inicial de Vigencia</label>
+                    <input asp-for="Fivigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Ingresar la Fecha Inicial de Vigencia" />
                     <span asp-validation-for="Fivigencia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Ffvigencia" class="control-label">Fecha final de vigencia</label>
-                    <input asp-for="Ffvigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Ingresa la fecha final de vigencia" />
+                <label asp-for="Ffvigencia" class="control-label">Fecha Final de Vigencia</label>
+                    <input asp-for="Ffvigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Ingresa la Fecha Final de Vigencia" />
                 <span asp-validation-for="Ffvigencia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
@@ -49,7 +49,7 @@
                 <span asp-validation-for="Revision" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Fpublicacion" class="control-label">Fecha de la publicación</label>
+                <label asp-for="Fpublicacion" class="control-label">Fecha de la Publicación</label>
                     <input asp-for="Fpublicacion" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Ingresa la fecha de la publicación" />
                 <span asp-validation-for="Fpublicacion" class="text-danger"></span>
             </div>
@@ -71,6 +71,6 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
         <partial name="_ValidationScriptsPartial" />
-     }
+    }
 }
 
