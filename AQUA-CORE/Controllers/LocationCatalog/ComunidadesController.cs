@@ -22,8 +22,9 @@ using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
 
-namespace AQUA_CORE.Controllers.CatalogLocation
+namespace AQUA_CORE.Controllers.LocationCatalog
 {
+
     public class ComunidadesController : Controller
     {
 
@@ -162,7 +163,7 @@ namespace AQUA_CORE.Controllers.CatalogLocation
             doc.Add(new Paragraph("COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO").SetTextAlignment(TextAlignment.CENTER).SetFontSize(11));
             string nombreEmpresa = await repositoriocomunidades.ObtenerNombreEmpresaAsync();
 
-            
+
             // Agregar el nombre de la empresa al documento PDF
             doc.Add(new Paragraph(nombreEmpresa).SetTextAlignment(TextAlignment.CENTER).SetFontSize(10).SetBold());
 
@@ -174,7 +175,7 @@ namespace AQUA_CORE.Controllers.CatalogLocation
                 return BadRequest("No se pudo cargar el logotipo de la empresa.");
             }
 
-             //Convertir el logotipo a ImageData para usarlo en el PDF 
+            //Convertir el logotipo a ImageData para usarlo en el PDF 
             ImageData logotipoData = ImageDataFactory.Create(logotipoBytes);
 
             // Crear el documento PDF y agregar el logotipo 
@@ -367,5 +368,4 @@ namespace AQUA_CORE.Controllers.CatalogLocation
         }
 
     }
-
 }
