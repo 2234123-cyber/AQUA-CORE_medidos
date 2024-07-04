@@ -43,7 +43,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM db.a8c8a1.c_comunidades"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM db_a8c8a1_aquan6.c_comunidades"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -85,7 +85,7 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO db.a8c8a1.c_comunidades (id_comunidad, id_municipio, comunidad, Num_cuentas) VALUES (@Value1, @Value2, @Value3, @Value4)";
+                string insertQuery = "INSERT INTO db_a8c8a1_aquan6.c_comunidades (id_comunidad, id_municipio, comunidad, Num_cuentas) VALUES (@Value1, @Value2, @Value3, @Value4)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -112,7 +112,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE db.a8c8a1.c_comunidades SET id_comunidad = @Value1, id_municipio = @Value2, comunidad = @Value3, Num_cuentas = @Value4";
+                    string updateQuery = "UPDATE db_a8c8a1_aquan6.c_comunidades SET id_comunidad = @Value1, id_municipio = @Value2, comunidad = @Value3, Num_cuentas = @Value4";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -145,7 +145,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM db.a8c8a1.c_comunidades WHERE id_comunidad = @Value1";
+                    string selectQuery = "SELECT * FROM db_a8c8a1_aquan6.c_comunidades WHERE id_comunidad = @Value1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -187,7 +187,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM db.a8c8a1.c_comunidades WHERE id_comunidad = @Value1";
+                    string deleteQuery = "DELETE FROM db_a8c8a1_aquan6.c_comunidades WHERE id_comunidad = @Value1";
                     //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
