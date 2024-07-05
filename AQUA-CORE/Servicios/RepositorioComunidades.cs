@@ -98,10 +98,7 @@ namespace AQUA_CORE.Servicios
 
                     await insertCommand.ExecuteNonQueryAsync();
                 }
-
-
             }
-
         }
 
         public async Task ModificarAsync(CComunidades objComunidades)

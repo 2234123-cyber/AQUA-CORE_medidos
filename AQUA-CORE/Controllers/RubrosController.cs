@@ -29,10 +29,10 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioRubros repositoriorubros;
 
 
-        public RubrosController(IRepositorioRubros repoitorioRubros)
+        public RubrosController(IRepositorioRubros repositorioRubros)
         {
 
-            this.repositoriorubros = repoitorioRubros;
+            this.repositoriorubros = repositorioRubros;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)

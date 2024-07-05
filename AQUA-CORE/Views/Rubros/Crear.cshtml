@@ -1,0 +1,68 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    @model AQUA_CORE.Models.CRubros
+
+    @{
+        ViewData["Title"] = "Crear";
+        Layout = "~/Views/shared/Catalogos.cshtml";
+    }
+
+    <div class="card-mt">
+        <div class="card-header">Agregar</div>
+        <div class="card-body">
+
+            <hr />
+            <div class="row">
+                <div class="col-md-4">
+                    <form asp-action="Crear">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="id_Rubros" class="control-label">ID Rubro</label>
+                            <input asp-for="id_Rubros" maxlength="3" class="form-control" placeholder="Ingresar ID Rubro" />
+                            <span asp-validation-for="id_Rubros" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Descripcion" class="control-label">Descripción</label>
+                            <input asp-for="Descripcion" class="form-control" placeholder="Ingresar la Descripción" />
+                            <span asp-validation-for="Descripcion" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <div class="form-check">
+                                <input asp-for="Sistema" class="form-check-input" type="checkbox" />
+                                <label asp-for="Sistema" class="form-check-label">Sistema</label>
+                            </div>
+                            <span asp-validation-for="Sistema" class="text-danger"></span>
+                        </div>
+
+                        @* <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Sistema" class="control-label">Sistema</label>
+                            <input asp-for="Sistema" class="form-control" placeholder="Ingresar Sistema" />
+                            <span asp-validation-for="Sistema" class="text-danger"></span>
+                        </div> *@
+                        
+                        <br>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <input type="submit" value="Crear" class="btn btn-primary" /> |
+                            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+        /*se hace uso de la librería JQuery*/
+    }
+}

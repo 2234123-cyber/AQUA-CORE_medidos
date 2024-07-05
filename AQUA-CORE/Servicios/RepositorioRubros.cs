@@ -53,7 +53,7 @@ namespace AQUA_CORE.Servicios
                                 {
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
-                                    id_Rubros = (string)reader["ID Rubros"],
+                                    id_Rubros = (string)reader["id_Rubros"],
                                     Descripcion = (string)reader["Descripción"],
                                     Sistema = (bool)reader["Sistema"]                               
 
@@ -81,7 +81,7 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO db_a8c8a1_aquan6.c_rubros (ID Rubros, Descripcion, Sistema) VALUES (@Value1, @Value2, @Value3)";
+                string insertQuery = "INSERT INTO db_a8c8a1_aquan6.c_rubros (id_Rubros, Descripcion, Sistema) VALUES (@Value1, @Value2, @Value3)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -93,8 +93,6 @@ namespace AQUA_CORE.Servicios
                    
                     await insertCommand.ExecuteNonQueryAsync();
                 }
-
-
             }
 
         }
@@ -107,7 +105,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE db_a8c8a1_aquan6.c_rubros SET id_Rubros = @Value1, Descripcion = @Value2, Sistemas = @Value3";
+                    string updateQuery = "UPDATE db_a8c8a1_aquan6.c_rubros SET id_Rubros = @Value1, Descripcion = @Value2, Sistema = @Value3";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -131,7 +129,7 @@ namespace AQUA_CORE.Servicios
 
         public async Task<CRubros> ObtenerDetalleAsync(string idRubro)
         {
-            CRubros rubroDetalle = null;
+            CRubros rutaDetalle = null;
 
             try
             {
@@ -139,7 +137,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM db_a8c8a1_aquan6.c_rubros WHERE id_Rubro = @Value1";
+                    string selectQuery = "SELECT * FROM db_a8c8a1_aquan6.c_rubros WHERE id_Rubros = @Value1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -149,11 +147,11 @@ namespace AQUA_CORE.Servicios
                         {
                             if (await reader.ReadAsync())
                             {
-                                rubroDetalle = new CRubros
+                                rutaDetalle = new CRubros
 
                                 {
 
-                                    id_Rubros = (string)reader["ID Rubro"],
+                                    id_Rubros = (string)reader["id_Rubros"],
                                     Descripcion = (string)reader["Descripcion"],
                                     Sistema = (bool)reader["Sistema"]
                                  
@@ -168,7 +166,7 @@ namespace AQUA_CORE.Servicios
                 Console.WriteLine($"Error al obtener detalle de Rubros: {ex.Message}");
             }
 
-            return rubroDetalle;
+            return rutaDetalle;
         }
 
         public async Task EliminarAsync(string id_Rubro)

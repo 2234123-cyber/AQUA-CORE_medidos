@@ -21,6 +21,7 @@ builder.Services.AddTransient<IRepositorioSituacion, RepositorioSituacion>();
 builder.Services.AddTransient<IRepositorioVUsuarios, RepositorioVUsuarios>();
 
 builder.Services.AddTransient<IRepositorioComunidades, RepositorioComunidad>();
+builder.Services.AddTransient<IRepositorioRubros, RepositorioRubros>();
 
 builder.Services.AddDbContext<DbA8c8a1Aquan6Context>(optionsBuilder => optionsBuilder.UseMySql(builder.Configuration.GetConnectionString("ConexionMySql"), Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.26-mysql")));
 
