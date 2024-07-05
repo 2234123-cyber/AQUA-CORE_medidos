@@ -186,7 +186,7 @@ namespace AQUA_CORE.Controllers.LocationCatalog
 
 
             Table table1 = new Table(1).UseAllAvailableWidth();
-            Cell cell1 = new Cell().Add(new Paragraph("Reporte de Rutas").SetFontSize(9).SetTextAlignment(TextAlignment.CENTER).SetBorder(Border.NO_BORDER));
+            Cell cell1 = new Cell().Add(new Paragraph("Reporte de Comunidades").SetFontSize(9).SetTextAlignment(TextAlignment.CENTER).SetBorder(Border.NO_BORDER));
             table1.AddCell(cell1);
             doc.Add(table1);
 
@@ -325,7 +325,7 @@ namespace AQUA_CORE.Controllers.LocationCatalog
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al intentar cargar la comunidad para eliminación: {ex.Message}";
                 return View("Error");
             }
         }
@@ -346,7 +346,7 @@ namespace AQUA_CORE.Controllers.LocationCatalog
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al intentar cargar la comunidad para eliminación: {ex.Message}";
                 return View("Error");
             }
         }
@@ -362,7 +362,7 @@ namespace AQUA_CORE.Controllers.LocationCatalog
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al eliminar la comunidad: {ex.Message}";
                 return View("Error");
             }
         }
