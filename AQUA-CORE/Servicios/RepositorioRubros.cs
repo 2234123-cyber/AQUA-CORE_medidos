@@ -1,9 +1,11 @@
-﻿using AQUA_CORE.Models;
+﻿//REPOSITORIO RUBROS
+using AQUA_CORE.Models;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using MySqlConnector;
 
 using Document = iText.Layout.Document;
+
 
 namespace AQUA_CORE.Servicios
 {
@@ -13,13 +15,14 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<CRubros>> ObtenerListado();
 
         Task ModificarAsync(CRubros objRubros);
-        Task<CRubros> ObtenerDetalleAsync(string id_rubros);
+        Task<CRubros> ObtenerDetalleAsync(string idRubros);
         Task EliminarAsync(string id);
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
 
     }
+
     public class RepositorioRubros : IRepositorioRubros
     {
         private readonly string connectionString;
@@ -54,8 +57,9 @@ namespace AQUA_CORE.Servicios
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
                                     id_Rubros = (string)reader["id_Rubros"],
-                                    Descripcion = (string)reader["Descripción"],
-                                    Sistema = (bool)reader["Sistema"]                               
+                                    Descripcion = (string)reader["Descripcion"],
+                                    Sistema = (bool)reader["Sistema"]
+                                 
 
                                 };
 
@@ -81,7 +85,7 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO db_a8c8a1_aquan6.c_rubros (id_Rubros, Descripcion, Sistema) VALUES (@Value1, @Value2, @Value3)";
+                string insertQuery = "INSERT INTO db_a8c8a1_aquan6.c_rubros (id_Rubros, Descripcion, Sistema) VALUES (@Value1, @Value2, @Value3";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -90,11 +94,10 @@ namespace AQUA_CORE.Servicios
                     insertCommand.Parameters.AddWithValue("@Value1", objRubros.id_Rubros);
                     insertCommand.Parameters.AddWithValue("@Value2", objRubros.Descripcion);
                     insertCommand.Parameters.AddWithValue("@Value3", objRubros.Sistema);
-                   
+               
                     await insertCommand.ExecuteNonQueryAsync();
                 }
             }
-
         }
 
         public async Task ModificarAsync(CRubros objRubros)
@@ -114,22 +117,21 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@Value1", objRubros.id_Rubros);
                         updateCommand.Parameters.AddWithValue("@Value2", objRubros.Descripcion);
                         updateCommand.Parameters.AddWithValue("@Value3", objRubros.Sistema);
-               
-
+                      
                         await updateCommand.ExecuteNonQueryAsync();
                     }
                 }
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al actualizar Rubro: {ex.Message}");
+                Console.WriteLine($"Error al actualizar ruta: {ex.Message}");
             }
         }
 
 
-        public async Task<CRubros> ObtenerDetalleAsync(string idRubro)
+        public async Task<CRubros> ObtenerDetalleAsync(string idRubros)
         {
-            CRubros rutaDetalle = null;
+            CRubros RubroDetalle = null;
 
             try
             {
@@ -137,24 +139,26 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM db_a8c8a1_aquan6.c_rubros WHERE id_Rubros = @Value1";
+                    string selectQuery = "SELECT * FROM db_a8c8a1_aquan6.c_rubro WHERE id_Rubro = @Value1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@Value1", idRubro);
+                        selectCommand.Parameters.AddWithValue("@Value1", idRubros);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
                             if (await reader.ReadAsync())
                             {
-                                rutaDetalle = new CRubros
+                                RubroDetalle = new CRubros
 
                                 {
 
                                     id_Rubros = (string)reader["id_Rubros"],
                                     Descripcion = (string)reader["Descripcion"],
                                     Sistema = (bool)reader["Sistema"]
-                                 
+                                  
+
+
                                 };
                             }
                         }
@@ -163,13 +167,13 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al obtener detalle de Rubros: {ex.Message}");
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
             }
 
-            return rutaDetalle;
+            return RubroDetalle;
         }
 
-        public async Task EliminarAsync(string id_Rubro)
+        public async Task EliminarAsync(string idRubros)
         {
             try
             {
@@ -182,7 +186,7 @@ namespace AQUA_CORE.Servicios
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
                     {
-                        deleteCommand.Parameters.AddWithValue("@Value1", id_Rubro);
+                        deleteCommand.Parameters.AddWithValue("@Value1", idRubros);
                         //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
                         await deleteCommand.ExecuteNonQueryAsync();
                     }
@@ -190,17 +194,21 @@ namespace AQUA_CORE.Servicios
             }
             catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
             {
-                Console.WriteLine($"El Rubro con el ID '{id_Rubro}' no existe.");
+                Console.WriteLine($"El sector con la clave '{idRubros}' no existe.");
             }
             catch (MySqlException ex)
             {
-                Console.WriteLine($"Error al eliminar el Rubro: {ex.Message}");
+                Console.WriteLine($"Error al eliminar el sector: {ex.Message}");
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error inesperado al eliminar el Rubro: {ex.Message}");
+                Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
             }
         }
+
+
+
+
 
 
         public async Task<byte[]> ObtenerLogotipoEmpresaAsync()
@@ -277,6 +285,8 @@ namespace AQUA_CORE.Servicios
 
             return nombreEmpresa;
         }
+
+
     }
 
 }
