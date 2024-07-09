@@ -155,7 +155,7 @@ namespace AQUA_CORE.Controllers
             doc.Add(new Paragraph(date1).SetTextAlignment(TextAlignment.RIGHT).SetFontSize(9));
 
             // Se obtiene la lista completa de rutas
-            var listadoAlgoritmos = await repositoriorubros.ObtenerListado();
+            var listadoRubros = await repositoriorubros.ObtenerListado();
 
             doc.Add(new Paragraph("COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO").SetTextAlignment(TextAlignment.CENTER).SetFontSize(11));
             string nombreEmpresa = await repositoriorubros.ObtenerNombreEmpresaAsync();
@@ -203,7 +203,7 @@ namespace AQUA_CORE.Controllers
 
             // Ajustar tamaño de letra y agregar contenido a la tabla
             int x = 0;
-            foreach (var item in listadoAlgoritmos)
+            foreach (var item in listadoRubros)
             {
                 x++;
                 _table.AddCell(new Cell().Add(new Paragraph(x.ToString()).SetFontSize(8)));
