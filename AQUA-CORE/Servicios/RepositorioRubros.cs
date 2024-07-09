@@ -80,27 +80,33 @@ namespace AQUA_CORE.Servicios
 
         public async Task CrearAsync(CRubros objRubros)
         {
-            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            try
             {
-                await connection.OpenAsync();
-
-                string insertQuery = "INSERT INTO db_a8c8a1_aquan6.c_rubros (id_Rubros, Descripcion, Sistema) VALUES (@Value1, @Value2, @Value3)";
-                // Agregar @values según sea el caso
-
-                using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
-                    //Reemplazar con el modelo recibido de acuerdo al caso
-                    insertCommand.Parameters.AddWithValue("@Value1", objRubros.id_Rubros);
-                    insertCommand.Parameters.AddWithValue("@Value2", objRubros.Descripcion);
-                    insertCommand.Parameters.AddWithValue("@Value3", objRubros.Sistema);
-                  
-                    await insertCommand.ExecuteNonQueryAsync();
+                    await connection.OpenAsync();
+
+                    string insertQuery = "INSERT INTO db_a8c8a1_aquan6.c_rubros (id_Rubros, Descripcion, Sistema) VALUES (@Value1, @Value2, @Value3)";
+                    // Agregar @values según sea el caso
+
+                    using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                    {
+                        // Reemplazar con el modelo recibido de acuerdo al caso
+                        insertCommand.Parameters.AddWithValue("@Value1", objRubros.id_Rubros);
+                        insertCommand.Parameters.AddWithValue("@Value2", objRubros.Descripcion);
+                        insertCommand.Parameters.AddWithValue("@Value3", objRubros.Sistema);
+
+                        await insertCommand.ExecuteNonQueryAsync();
+                    }
                 }
-
-
             }
-
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al crear Rubro: {ex.Message}");
+                throw;
+            }
         }
+
 
         public async Task ModificarAsync(CRubros objRubros)
         {

@@ -29,10 +29,10 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioRubros repositoriorubros;
 
 
-        public RubrosController(IRepositorioRubros repositorioRubros)
+        public RubrosController(IRepositorioRubros repositoriorubros)
         {
 
-            this.repositoriorubros = repositorioRubros;
+            this.repositoriorubros = repositoriorubros;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -72,7 +72,7 @@ namespace AQUA_CORE.Controllers
 
             //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
             /*await*/
-            repositoriorubros.CrearAsync(modeloRubros);
+            await repositoriorubros.CrearAsync(modeloRubros);
 
             return RedirectToAction("Index");
         }
