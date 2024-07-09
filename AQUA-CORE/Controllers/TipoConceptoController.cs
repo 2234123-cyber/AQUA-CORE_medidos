@@ -29,10 +29,10 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioTipoConcepto repositoriotipoconcepto;
 
 
-        public TipoConceptoController(IRepositorioTipoConcepto repoitorioTipoConcepto)
+        public TipoConceptoController(IRepositorioTipoConcepto repositoriotipoconcepto)
         {
 
-            this.repositoriotipoconcepto = repoitorioTipoConcepto;
+            this.repositoriotipoconcepto = repositoriotipoconcepto;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -70,12 +70,12 @@ namespace AQUA_CORE.Controllers
                 return View(modeloTipoConcepto);
             }
 
-            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
-            /*await*/
-            repositoriotipoconcepto.CrearAsync(modeloTipoConcepto);
+            // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+            await repositoriotipoconcepto.CrearAsync(modeloTipoConcepto);
 
             return RedirectToAction("Index");
         }
+
 
         public async Task<IActionResult> Editar(string id)
         {
@@ -207,7 +207,7 @@ namespace AQUA_CORE.Controllers
                 x++;
                 _table.AddCell(new Cell().Add(new Paragraph(x.ToString()).SetFontSize(8)));
                 _table.AddCell(new Cell().Add(new Paragraph(item.idc_tipoconcepto.ToString()).SetFontSize(8)));
-                _table.AddCell(new Cell().Add(new Paragraph(item.descripcion.ToString()).SetFontSize(8)));
+                _table.AddCell(new Cell().Add(new Paragraph(item.descripicion.ToString()).SetFontSize(8)));
               
             }
 
@@ -276,7 +276,7 @@ namespace AQUA_CORE.Controllers
                     foreach (var algoritmo in listadoAlgoritmos)
                     {
                         worksheet.Cells[row, 1].Value = algoritmo.idc_tipoconcepto;
-                        worksheet.Cells[row, 2].Value = algoritmo.descripcion;
+                        worksheet.Cells[row, 2].Value = algoritmo.descripicion;
                      
                         row++;
                     }

@@ -8,7 +8,7 @@ namespace AQUA_CORE.Models
     {
         [Key]
         public string id_comunidad { get; set; }
-
+        [Key]
         public int id_municipio { get; set; }
 
         public string comunidad { get; set; }

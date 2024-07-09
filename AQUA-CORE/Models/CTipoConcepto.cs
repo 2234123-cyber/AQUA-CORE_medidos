@@ -9,7 +9,7 @@ namespace AQUA_CORE.Models
         [Key]
         public string idc_tipoconcepto { get; set; }
        
-        public string descripcion { get; set; }
+        public string descripicion { get; set; }
 
         
     }

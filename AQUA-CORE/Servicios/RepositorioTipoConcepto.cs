@@ -56,7 +56,7 @@ namespace AQUA_CORE.Servicios
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
                                     idc_tipoconcepto = (string)reader["idc_tipoconcepto"],
-                                    descripcion = (string)reader["descripcion"]
+                                    descripicion = (string)reader["descripicion"]
                                   
                                 };
 
@@ -78,23 +78,30 @@ namespace AQUA_CORE.Servicios
 
         public async Task CrearAsync(CTipoConcepto objTipoConcepto)
         {
-            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            try
             {
-                await connection.OpenAsync();
-
-                string insertQuery = "INSERT INTO db_a8c8a1_aquan6.c_tipoconcepto (idc_tipoconcepto, descripcion) VALUES (@Value1, @Value2)";
-                // Agregar @values según sea el caso
-
-                using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
-                    //Reemplazar con el modelo recibido de acuerdo al caso
-                    insertCommand.Parameters.AddWithValue("@Value1", objTipoConcepto.idc_tipoconcepto);
-                    insertCommand.Parameters.AddWithValue("@Value2", objTipoConcepto.descripcion);
-                   
-                    await insertCommand.ExecuteNonQueryAsync();
+                    await connection.OpenAsync();
+
+                    string insertQuery = "INSERT INTO db_a8c8a1_aquan6.c_tipoconcepto (idc_tipoconcepto, descripicion) VALUES (@Value1, @Value2)";
+
+                    using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                    {
+                        insertCommand.Parameters.AddWithValue("@Value1", objTipoConcepto.idc_tipoconcepto);
+                        insertCommand.Parameters.AddWithValue("@Value2", objTipoConcepto.descripicion);
+
+                        await insertCommand.ExecuteNonQueryAsync();
+                    }
                 }
             }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al crear TipoConcepto: {ex.Message}");
+                throw;
+            }
         }
+
 
         public async Task ModificarAsync(CTipoConcepto objTipoConcepto)
         {
@@ -104,14 +111,14 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE db_a8c8a1_aquan6.c_tipoconcepto SET idc_tipoconcepto = @Value1, descripcion = @Value2";
+                    string updateQuery = "UPDATE db_a8c8a1_aquan6.c_tipoconcepto SET idc_tipoconcepto = @Value1, descripicion = @Value2";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
 
                         updateCommand.Parameters.AddWithValue("@Value1", objTipoConcepto.idc_tipoconcepto);
-                        updateCommand.Parameters.AddWithValue("@Value2", objTipoConcepto.descripcion);
+                        updateCommand.Parameters.AddWithValue("@Value2", objTipoConcepto.descripicion);
                        
                         await updateCommand.ExecuteNonQueryAsync();
                     }
@@ -149,7 +156,7 @@ namespace AQUA_CORE.Servicios
                                 {
 
                                     idc_tipoconcepto = (string)reader["idc_tipoconcepto"],
-                                    descripcion = (string)reader["descripcion"],
+                                    descripicion = (string)reader["descripicion"],
                                   
 
                                 };
