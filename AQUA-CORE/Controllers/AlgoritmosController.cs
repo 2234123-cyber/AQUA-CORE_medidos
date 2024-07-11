@@ -27,12 +27,13 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioAlgoritmos repositorioalgoritmos;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
-
-        public AlgoritmosController(IRepositorioAlgoritmos repoitorioAlgoritmos)
+        public AlgoritmosController(IRepositorioAlgoritmos repositorioAlgoritmos, IRespositorioDatosEmpresa repositorioEmpresa)
         {
 
-            this.repositorioalgoritmos = repoitorioAlgoritmos;
+            this.repositorioalgoritmos = repositorioAlgoritmos;
+            this._datosEmpresaService = repositorioEmpresa;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -141,7 +142,11 @@ namespace AQUA_CORE.Controllers
 
 
             // Obtener el logotipo de la empresa
-            byte[] logotipoBytes = await repositorioalgoritmos.ObtenerLogotipoEmpresaAsync();
+            //byte[] logotipoBytes = await repositorioalgoritmos.ObtenerLogotipoEmpresaAsync();
+
+
+
+            var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync();
 
             // Se crea un MemoryStream para almacenar el PDF generado
             MemoryStream ms = new MemoryStream();
@@ -158,22 +163,22 @@ namespace AQUA_CORE.Controllers
             var listadoAlgoritmos = await repositorioalgoritmos.ObtenerListado();
 
             doc.Add(new Paragraph("COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO").SetTextAlignment(TextAlignment.CENTER).SetFontSize(11));
-            string nombreEmpresa = await repositorioalgoritmos.ObtenerNombreEmpresaAsync();
+            //string nombreEmpresa = await repositorioalgoritmos.ObtenerNombreEmpresaAsync();
 
 
             // Agregar el nombre de la empresa al documento PDF
-            doc.Add(new Paragraph(nombreEmpresa).SetTextAlignment(TextAlignment.CENTER).SetFontSize(10).SetBold());
+            doc.Add(new Paragraph(datosEmpresa.Nombre_Empresa).SetTextAlignment(TextAlignment.CENTER).SetFontSize(10).SetBold());
 
 
 
-            if (logotipoBytes == null || logotipoBytes.Length == 0)
+            if (datosEmpresa.Logo_Empresa == null || datosEmpresa.Logo_Empresa.Length == 0)
             {
                 // Manejar el caso en que el logotipo no se cargue correctamente
                 return BadRequest("No se pudo cargar el logotipo de la empresa.");
             }
 
             // Convertir el logotipo a ImageData para usarlo en el PDF
-            ImageData logotipoData = ImageDataFactory.Create(logotipoBytes);
+            ImageData logotipoData = ImageDataFactory.Create(datosEmpresa.Logo_Empresa);
 
             // Crear el documento PDF y agregar el logotipo
             Image logo = new Image(logotipoData).ScaleToFit(50, 50); // Ajusta el tamaño según sea necesario
