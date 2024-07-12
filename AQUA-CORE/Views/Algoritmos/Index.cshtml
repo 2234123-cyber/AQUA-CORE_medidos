@@ -11,68 +11,69 @@
         <div class="card-header">Algoritmos</div>
         <div class="card-body">
 
-    <p>
-        <a asp-action="Crear" class="btn btn-outline-primary">Crear Nuevo</a>
-        <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo</a>
-        <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-secondary">Imprimir Catálogo Excel</a>
+            <p>
+                <a asp-action="Crear" class="btn btn-outline-primary">Crear Nuevo</a>
+                <a asp-action="GenerarReportePDFAlgoritmos" class="btn btn-outline-secondary">Imprimir Catalogo</a>
+                @*<button onclick="generarReporteAlgoritmos()" class="btn btn-outline-secondary">Imprimir Catalogo</button>*@
+                <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-secondary">Imprimir Catálogo Excel</a>
 
-    </p>
+            </p>
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
-        <thead class="table-dark" width: 100%;>
-            <tr>
-                <th scope="col" style="margin-bottom: 15px;">
-                    Clave
-                </th>
-                <th scope="col" style="margin-bottom: 15px;">
-                    Descripcion
-                </th>
+                    <thead class="table-dark" width: 100%;>
+                        <tr>
+                            <th scope="col" style="margin-bottom: 15px;">
+                                Clave
+                            </th>
+                            <th scope="col" style="margin-bottom: 15px;">
+                                Descripcion
+                            </th>
 
-                </th>
-                <th scope="col" style="margin-bottom: 15px;">
-                    Accion
-                </th>
-                <th scope="col" style="margin-bottom: 15px;">
-                    Numero de meses
-                </th>
-                <th scope="col" style="margin-bottom: 15px;">
-                    Cambiar Estado
-                </th>
+                            </th>
+                            <th scope="col" style="margin-bottom: 15px;">
+                                Accion
+                            </th>
+                            <th scope="col" style="margin-bottom: 15px;">
+                                Numero de meses
+                            </th>
+                            <th scope="col" style="margin-bottom: 15px;">
+                                Cambiar Estado
+                            </th>
 
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.clave)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Descripcion)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Accion)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.NodeMeses)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.CambiarEstado)
-                    </td>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.clave)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Descripcion)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Accion)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.NodeMeses)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CambiarEstado)
+                                </td>
 
-                    <td style="margin-bottom: 15px;">
-                        <a asp-action="Editar" asp-route-id="@item.clave" class="btn btn-outline-primary">Editar</a> |
-                        <a asp-action="Detalles" asp-route-id="@item.clave" class="btn btn-outline-secondary">Detalles</a> |
-                        <a asp-action="Eliminar" asp-route-id="@item.clave" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-    </div>
-    </div>
+                                <td style="margin-bottom: 15px;">
+                                    <a asp-action="Editar" asp-route-id="@item.clave" class="btn btn-outline-primary">Editar</a> |
+                                    <a asp-action="Detalles" asp-route-id="@item.clave" class="btn btn-outline-secondary">Detalles</a> |
+                                    <a asp-action="Eliminar" asp-route-id="@item.clave" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 </div>
 <div>
@@ -124,4 +125,29 @@
             window.location.href = "@Url.Action("Index")" + "?page=" + page;
         }
     });
+</script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+    function generarReporteAlgoritmos() {
+        // Serializar el modelo a JSON
+        var model = @Html.Raw(Json.Serialize(Model));
+
+        $.ajax({
+            url: '@Url.Action("GenerarReporteAlgortimos", "Reporte")',
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({ model: model }),
+            success: function (response) {
+                var blob = new Blob([response], { type: 'application/pdf' });
+                var link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = 'ReporteAlgoritmos.pdf';
+                link.click();
+            },
+            error: function (xhr, status, error) {
+                console.error(error);
+            }
+        });
+    }
 </script>
