@@ -105,6 +105,31 @@ namespace AQUA_CORE.Migrations
                     b.ToTable("acusecancelacionp", (string)null);
                 });
 
+            modelBuilder.Entity("AQUA_CORE.Models.Algoritmos", b =>
+                {
+                    b.Property<int>("clave")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Accion")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("CambiarEstado")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("NodeMeses")
+                        .HasColumnType("int");
+
+                    b.HasKey("clave");
+
+                    b.ToTable("Algoritmos");
+                });
+
             modelBuilder.Entity("AQUA_CORE.Models.Articulo", b =>
                 {
                     b.Property<int>("Id")
@@ -315,12 +340,12 @@ namespace AQUA_CORE.Migrations
 
                     MySqlPropertyBuilderExtensions.HasCharSet(b.Property<string>("Descripcion"), "utf8mb4");
 
-                    b.Property<DateOnly?>("Ffvigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime>("Ffvigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FFVigencia");
 
-                    b.Property<DateOnly?>("Fivigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime>("Fivigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FIVigencia");
 
                     b.HasKey("IdclaveStcc")
@@ -381,12 +406,12 @@ namespace AQUA_CORE.Migrations
 
                     MySqlPropertyBuilderExtensions.HasCharSet(b.Property<string>("Descripcion"), "utf8mb4");
 
-                    b.Property<DateOnly?>("Ffvigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime>("Ffvigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FFVigencia");
 
-                    b.Property<DateOnly?>("Fivigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime>("Fivigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FIVigencia");
 
                     b.HasKey("IdtipoCarga")
@@ -454,12 +479,12 @@ namespace AQUA_CORE.Migrations
 
                     MySqlPropertyBuilderExtensions.HasCharSet(b.Property<string>("Descripcion"), "utf8mb4");
 
-                    b.Property<DateOnly?>("Ffvigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime>("Ffvigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FFVigencia");
 
-                    b.Property<DateOnly?>("Fivigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime>("Fivigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FIVigencia");
 
                     b.Property<string>("Nombre")
@@ -521,12 +546,12 @@ namespace AQUA_CORE.Migrations
 
                     MySqlPropertyBuilderExtensions.HasCharSet(b.Property<string>("Designador"), "utf8mb4");
 
-                    b.Property<DateOnly?>("Ffvigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime>("Ffvigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FFVigencia");
 
-                    b.Property<DateOnly?>("Fivigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime>("Fivigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FIVigencia");
 
                     b.Property<string>("Nacionalidad")
@@ -576,6 +601,65 @@ namespace AQUA_CORE.Migrations
                     b.ToTable("c_colonia", (string)null);
                 });
 
+            modelBuilder.Entity("AQUA_CORE.Models.CConceptos", b =>
+                {
+                    b.Property<string>("Id_Concepto")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<byte>("AplicaIVA")
+                        .HasColumnType("tinyint unsigned");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<double>("Monto_Inicial")
+                        .HasColumnType("double");
+
+                    b.Property<string>("RubroId")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<byte>("Sistema")
+                        .HasColumnType("tinyint unsigned");
+
+                    b.Property<int>("Tipo")
+                        .HasColumnType("int");
+
+                    b.Property<string>("clavesat")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("cta_cont")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("idc_tipoconcepto")
+                        .IsRequired()
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<byte>("obsoleto")
+                        .HasColumnType("tinyint unsigned");
+
+                    b.Property<double>("porcentaje")
+                        .HasColumnType("double");
+
+                    b.Property<string>("unidadsat")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<double>("vsm")
+                        .HasColumnType("double");
+
+                    b.HasKey("Id_Concepto");
+
+                    b.HasIndex("RubroId");
+
+                    b.HasIndex("idc_tipoconcepto");
+
+                    b.ToTable("CConceptos");
+                });
+
             modelBuilder.Entity("AQUA_CORE.Models.CConfigautotransporte", b =>
                 {
                     b.Property<int>("IdconfAutoT")
@@ -584,6 +668,7 @@ namespace AQUA_CORE.Migrations
                         .HasColumnName("IDConfAutoT");
 
                     b.Property<string>("ClaveNom")
+                        .IsRequired()
                         .HasMaxLength(15)
                         .HasColumnType("varchar(15)")
                         .UseCollation("utf8mb4_0900_ai_ci");
@@ -591,21 +676,23 @@ namespace AQUA_CORE.Migrations
                     MySqlPropertyBuilderExtensions.HasCharSet(b.Property<string>("ClaveNom"), "utf8mb4");
 
                     b.Property<string>("Descripcion")
+                        .IsRequired()
                         .HasMaxLength(250)
                         .HasColumnType("varchar(250)")
                         .UseCollation("utf8mb4_0900_ai_ci");
 
                     MySqlPropertyBuilderExtensions.HasCharSet(b.Property<string>("Descripcion"), "utf8mb4");
 
-                    b.Property<DateOnly?>("FechaFin")
-                        .HasColumnType("date")
+                    b.Property<DateTime>("FechaFin")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("Fecha_Fin");
 
-                    b.Property<DateOnly?>("FechaIn")
-                        .HasColumnType("date")
+                    b.Property<DateTime>("FechaIn")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("Fecha_In");
 
                     b.Property<string>("NoEjes")
+                        .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("varchar(10)")
                         .UseCollation("utf8mb4_0900_ai_ci");
@@ -613,6 +700,7 @@ namespace AQUA_CORE.Migrations
                     MySqlPropertyBuilderExtensions.HasCharSet(b.Property<string>("NoEjes"), "utf8mb4");
 
                     b.Property<string>("NoLlantas")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)")
                         .UseCollation("utf8mb4_0900_ai_ci");
@@ -646,12 +734,12 @@ namespace AQUA_CORE.Migrations
 
                     MySqlPropertyBuilderExtensions.HasCharSet(b.Property<string>("Descripcion"), "utf8mb4");
 
-                    b.Property<DateOnly?>("Ffvigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime?>("Ffvigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FFVigencia");
 
-                    b.Property<DateOnly?>("Fivigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime?>("Fivigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FIVigencia");
 
                     b.HasKey("Idcmaritima")
@@ -680,12 +768,12 @@ namespace AQUA_CORE.Migrations
 
                     MySqlPropertyBuilderExtensions.HasCharSet(b.Property<string>("CColonia"), "utf8mb4");
 
-                    b.Property<DateOnly?>("Ffvigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime?>("Ffvigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FFVigencia");
 
-                    b.Property<DateOnly?>("Fivigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime?>("Fivigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FIVigencia");
 
                     b.Property<string>("NomAsentamiento")
@@ -724,12 +812,12 @@ namespace AQUA_CORE.Migrations
 
                     MySqlPropertyBuilderExtensions.HasCharSet(b.Property<string>("Descripcion"), "utf8mb4");
 
-                    b.Property<DateOnly?>("Ffvigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime?>("Ffvigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FFVigencia");
 
-                    b.Property<DateOnly?>("Fivigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime?>("Fivigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FIVigencia");
 
                     b.HasKey("Idcmaritimo")
@@ -760,16 +848,16 @@ namespace AQUA_CORE.Migrations
 
                     MySqlPropertyBuilderExtensions.HasCharSet(b.Property<string>("Descripcion"), "utf8mb4");
 
-                    b.Property<DateOnly?>("Ffvigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime?>("Ffvigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FFVigencia");
 
-                    b.Property<DateOnly?>("Fivigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime?>("Fivigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FIVigencia");
 
-                    b.Property<DateOnly?>("Fpublicacion")
-                        .HasColumnType("date");
+                    b.Property<DateTime?>("Fpublicacion")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<int>("Revision")
                         .HasColumnType("int");
@@ -918,12 +1006,12 @@ namespace AQUA_CORE.Migrations
 
                     MySqlPropertyBuilderExtensions.HasCharSet(b.Property<string>("Designador"), "utf8mb4");
 
-                    b.Property<DateOnly?>("Ffvigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime?>("Ffvigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FFVigencia");
 
-                    b.Property<DateOnly?>("Fivigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime?>("Fivigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FIVigencia");
 
                     b.Property<string>("Linea")
@@ -1177,6 +1265,7 @@ namespace AQUA_CORE.Migrations
                         .UseCollation("utf8_general_ci");
 
                     b.Property<string>("CLocalidad1")
+                        .IsRequired()
                         .HasMaxLength(15)
                         .HasColumnType("varchar(15)")
                         .HasColumnName("C_Localidad")
@@ -1288,12 +1377,12 @@ namespace AQUA_CORE.Migrations
 
                     MySqlPropertyBuilderExtensions.HasCharSet(b.Property<string>("Embalaje"), "utf8mb4");
 
-                    b.Property<DateOnly?>("FechaFin")
-                        .HasColumnType("date")
+                    b.Property<DateTime?>("FechaFin")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("Fecha_Fin");
 
-                    b.Property<DateOnly?>("FechaIn")
-                        .HasColumnType("date")
+                    b.Property<DateTime?>("FechaIn")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("Fecha_In");
 
                     b.Property<string>("GrupoEmbEnv")
@@ -1440,15 +1529,16 @@ namespace AQUA_CORE.Migrations
                         .HasColumnType("int")
                         .HasColumnName("IDANaviero");
 
-                    b.Property<DateOnly?>("Ffvigencia")
+                    b.Property<DateOnly>("Ffvigencia")
                         .HasColumnType("date")
                         .HasColumnName("FFVigencia");
 
-                    b.Property<DateOnly?>("Fivigencia")
+                    b.Property<DateOnly>("Fivigencia")
                         .HasColumnType("date")
                         .HasColumnName("FIVigencia");
 
                     b.Property<string>("NumAutorizado")
+                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
@@ -1588,6 +1678,23 @@ namespace AQUA_CORE.Migrations
                     b.ToTable("c_riesgopuesto", (string)null);
                 });
 
+            modelBuilder.Entity("AQUA_CORE.Models.CRubros", b =>
+                {
+                    b.Property<string>("id_Rubros")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("Sistema")
+                        .HasColumnType("tinyint(1)");
+
+                    b.HasKey("id_Rubros");
+
+                    b.ToTable("CRubros");
+                });
+
             modelBuilder.Entity("AQUA_CORE.Models.CSubtiporem", b =>
                 {
                     b.Property<int>("Idtremolque")
@@ -1623,6 +1730,20 @@ namespace AQUA_CORE.Migrations
                         .HasName("PRIMARY");
 
                     b.ToTable("c_subtiporem", (string)null);
+                });
+
+            modelBuilder.Entity("AQUA_CORE.Models.CTipoConcepto", b =>
+                {
+                    b.Property<string>("idc_tipoconcepto")
+                        .HasColumnType("varchar(255)");
+
+                    b.Property<string>("descripicion")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("idc_tipoconcepto");
+
+                    b.ToTable("CTipoConcepto");
                 });
 
             modelBuilder.Entity("AQUA_CORE.Models.CTipoUsuario", b =>
@@ -1986,6 +2107,7 @@ namespace AQUA_CORE.Migrations
                         .HasColumnName("c_TipoPercepcion");
 
                     b.Property<string>("Descripcion")
+                        .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
@@ -2003,23 +2125,26 @@ namespace AQUA_CORE.Migrations
                         .HasColumnName("IDTipoPermiso");
 
                     b.Property<string>("Clave")
+                        .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("varchar(20)");
 
                     b.Property<string>("ClaveT")
+                        .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("varchar(10)");
 
                     b.Property<string>("Descripcion")
+                        .IsRequired()
                         .HasMaxLength(250)
                         .HasColumnType("varchar(250)");
 
-                    b.Property<DateOnly?>("Ffvigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime?>("Ffvigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FFVigencia");
 
-                    b.Property<DateOnly?>("Fivigencia")
-                        .HasColumnType("date")
+                    b.Property<DateTime?>("Fivigencia")
+                        .HasColumnType("datetime(6)")
                         .HasColumnName("FIVigencia");
 
                     b.HasKey("IdtipoPermiso")
@@ -2060,6 +2185,7 @@ namespace AQUA_CORE.Migrations
                         .HasColumnName("IDTipoRelacion");
 
                     b.Property<string>("ClaveTipoRelacion")
+                        .IsRequired()
                         .HasMaxLength(3)
                         .HasColumnType("varchar(3)");
 
@@ -2635,6 +2761,63 @@ namespace AQUA_CORE.Migrations
                         .HasName("PRIMARY");
 
                     b.ToTable("datosfiscales", (string)null);
+                });
+
+            modelBuilder.Entity("AQUA_CORE.Models.Empresa", b =>
+                {
+                    b.Property<int>("Cod_Empresa")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("Cod_Postal_Empresa")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Colonia_Empresa")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Domicilio_Empresa")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Email_Empresa")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int?>("Folio_OrdTrabajo")
+                        .HasColumnType("int");
+
+                    b.Property<byte[]>("Logo_Empresa")
+                        .HasColumnType("longblob");
+
+                    b.Property<string>("Nom_Admin_Empresa")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Nombre_Empresa")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Poblacion_Empresa")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Provincia_Empresa")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("RFC_Empresa")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Siglas_Empresa")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Cod_Empresa");
+
+                    b.ToTable("Empresa");
                 });
 
             modelBuilder.Entity("AQUA_CORE.Models.Estadosusuario", b =>
@@ -4236,6 +4419,25 @@ namespace AQUA_CORE.Migrations
                     b.ToTable("via", (string)null);
                 });
 
+            modelBuilder.Entity("AQUA_CORE.Models.CConceptos", b =>
+                {
+                    b.HasOne("AQUA_CORE.Models.CRubros", "Rubro")
+                        .WithMany("Conceptos")
+                        .HasForeignKey("RubroId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AQUA_CORE.Models.CTipoConcepto", "Tipo_Concepto")
+                        .WithMany("Conceptos")
+                        .HasForeignKey("idc_tipoconcepto")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Rubro");
+
+                    b.Navigation("Tipo_Concepto");
+                });
+
             modelBuilder.Entity("AQUA_CORE.Models.Usuariossistema", b =>
                 {
                     b.HasOne("AQUA_CORE.Models.Estadosusuario", "EstadoUsuario")
@@ -4253,6 +4455,16 @@ namespace AQUA_CORE.Migrations
                     b.Navigation("EstadoUsuario");
 
                     b.Navigation("Rol");
+                });
+
+            modelBuilder.Entity("AQUA_CORE.Models.CRubros", b =>
+                {
+                    b.Navigation("Conceptos");
+                });
+
+            modelBuilder.Entity("AQUA_CORE.Models.CTipoConcepto", b =>
+                {
+                    b.Navigation("Conceptos");
                 });
 
             modelBuilder.Entity("AQUA_CORE.Models.Estadosusuario", b =>

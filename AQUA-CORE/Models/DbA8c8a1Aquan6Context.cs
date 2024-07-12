@@ -201,11 +201,29 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
     public virtual DbSet<Empresa> Empresa { get; set; }
 
+    public virtual DbSet<CConceptos> CConceptos { get; set; }
+    public virtual DbSet<CRubros> CRubros { get; set; }
+    public virtual DbSet<CTipoConcepto> CTipoConcepto { get; set; }
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         //#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
         //        => optionsBuilder.UseMySql("server=mysql8002.site4now.net;port=3306;database=db_a8c8a1_aquan6;uid=a8c8a1_aquan6;password=Villar01", Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.29-mysql"));
+        if (!optionsBuilder.IsConfigured)
+        {
+            // Configurar la cadena de conexión aquí si no lo has hecho
+            optionsBuilder.UseMySql("cadena_de_conexion_a_tu_base_de_datos_mysql",
+                ServerVersion.AutoDetect("cadena_de_conexion_a_tu_base_de_datos_mysql"))
+                .UseLoggerFactory(MyLoggerFactory) // Habilitar el registro de consultas SQL
+                .EnableSensitiveDataLogging(); // Habilitar el registro de datos sensibles (opcional)
+        }
     }
+
+
+    public static readonly ILoggerFactory MyLoggerFactory = LoggerFactory.Create(builder =>
+    {
+        builder.AddConsole();
+    });
 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -2443,8 +2461,47 @@ public partial class DbA8c8a1Aquan6Context : DbContext
                 .HasMaxLength(100)
                 .UseCollation("utf8_general_ci");
         });
-
         OnModelCreatingPartial(modelBuilder);
+
+
+
+
+        modelBuilder.Entity<CConceptos>(entity =>
+        {
+            // Especificar la tabla para CConceptos
+            entity.ToTable("conceptoscxc");
+
+            // Configurar la relación con CRubros
+            entity.HasOne(e => e.Rubro)
+                .WithMany(r => r.Conceptos)
+                .HasForeignKey(e => e.RubroId)
+                .IsRequired();
+
+            // Configurar la relación con CTipoConcepto
+            entity.HasOne(e => e.Tipo_Concepto)
+                .WithMany(tc => tc.Conceptos)
+                .HasForeignKey(e => e.idc_tipoconcepto)
+                .IsRequired();
+        });
+
+        // Especificar la tabla para CRubros
+        modelBuilder.Entity<CRubros>(entity =>
+        {
+            entity.ToTable("c_rubros");
+        });
+
+        // Especificar la tabla para CTipoConcepto
+        modelBuilder.Entity<CTipoConcepto>(entity =>
+        {
+            entity.ToTable("c_tipoconcepto");
+        });
+
+        // Configuraciones adicionales...
+        modelBuilder
+            .UseCollation("utf8_unicode_ci")
+            .HasCharSet("utf8mb3");
+
+
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);

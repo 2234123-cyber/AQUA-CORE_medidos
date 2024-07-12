@@ -1,0 +1,130 @@
+﻿
+<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    @model AQUA_CORE.Models.CConceptos
+
+    @{
+        ViewData["Title"] = "Crear";
+        Layout = "~/Views/Shared/Catalogos.cshtml";
+    }
+
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Crear</div>
+        <div class="card-body">
+
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="Crear">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Id_Concepto" class="control-label">ID Concepto</label>
+                            <input asp-for="Id_Concepto" maxlength="3" class="form-control" placeholder="Ingresar ID Concepto" />
+                            <span asp-validation-for="Id_Concepto" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Descripcion" class="control-label"></label>
+                    <input asp-for="Descripcion" class="form-control" placeholder="Ingresar la descripción" />
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Tipo" class="control-label">Tipo</label>
+                            <input asp-for="Tipo" class="form-control" placeholder="Ingresar Tipo" />
+                            <span asp-validation-for="Tipo" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Monto_Inicial" class="control-label">Monto_Inicial</label>
+                            <input asp-for="Monto_Inicial" class="form-control" placeholder="Ingresar el Monto Inicial" />
+                            <span asp-validation-for="Monto_Inicial" class="text-danger"></span>
+                </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Rubro" class="control-label">Rubro</label>
+                            <select asp-for="Rubro" asp-items="@(new SelectList(ViewBag.Rubros, "id_Rubros", "Descripcion","Sistema"))" class="form-control">
+                                <option value="">Seleccione un Rubro</option>
+                            </select>
+                            <span asp-validation-for="Rubro" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Sistema" class="control-label">Sistema</label>
+                            <input asp-for="Sistema" class="form-control" placeholder="Ingresar el Sistema" />
+                            <span asp-validation-for="Sistema" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Tipo_Concepto" class="control-label">Tipo Concepto</label>
+                            <select asp-for="Tipo_Concepto" asp-items="@(new SelectList(ViewBag.TipoConcepto, "idc_tipoconcepto", "descripicion"))" class="form-control">
+                                <option value="">Seleccione un Tipo de Concepto</option>
+                            </select>
+                            <span asp-validation-for="Tipo_Concepto" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="AplicaIVA" class="control-label">Aplica IVA</label>
+                            <input asp-for="AplicaIVA" class="form-control" placeholder="Ingresar el Aplica IVA" />
+                            <span asp-validation-for="AplicaIVA" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="cta_cont" class="control-label">cta_cont</label>
+                            <input asp-for="cta_cont" class="form-control" placeholder="Ingresar cta_cont" />
+                            <span asp-validation-for="cta_cont" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="vsm" class="control-label">vsm</label>
+                            <input asp-for="vsm" class="form-control" placeholder="Ingresar vsm" />
+                            <span asp-validation-for="vsm" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="obsoleto" class="control-label">obsoleto</label>
+                            <input asp-for="obsoleto" class="form-control" placeholder="Ingresar obsoleto" />
+                            <span asp-validation-for="obsoleto" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="unidadsat" class="control-label">unidadsat</label>
+                            <input asp-for="unidadsat" class="form-control" placeholder="Ingresar unidadsat" />
+                            <span asp-validation-for="unidadsat" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="clavesat" class="control-label">clavesat</label>
+                            <input asp-for="clavesat" class="form-control" placeholder="Ingresar clavesat" />
+                            <span asp-validation-for="clavesat" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="porcentaje" class="control-label">porcentaje</label>
+                            <input asp-for="porcentaje" class="form-control" placeholder="Ingresar porcentaje" />
+                            <span asp-validation-for="porcentaje" class="text-danger"></span>
+                        </div>
+
+
+
+                <br>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Crear" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+        </div>
+    </div>
+
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+             <partial name="_ValidationScriptsPartial" />
+             /*se hace uso de la librería JQuery*/
+        }
+    }
