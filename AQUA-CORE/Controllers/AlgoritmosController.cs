@@ -208,7 +208,7 @@ namespace AQUA_CORE.Controllers
                 return NotFound("No se pudo generar el reporte PDF.");
             }
 
-            // Retornar el PDF como un archivo descargable
+            // Retornar el PDF
             return File(pdfBytes, "application/pdf", "ReporteAlgoritmos.pdf");
         }
 
