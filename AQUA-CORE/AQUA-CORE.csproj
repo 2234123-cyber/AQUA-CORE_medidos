@@ -10,10 +10,15 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="wwwroot\Estilos\Vigma\NewFolder\**" />
     <Compile Remove="wwwroot\NewFolder\**" />
+    <Content Remove="wwwroot\Estilos\Vigma\NewFolder\**" />
     <Content Remove="wwwroot\NewFolder\**" />
+    <EmbeddedResource Remove="wwwroot\Estilos\Vigma\NewFolder\**" />
     <EmbeddedResource Remove="wwwroot\NewFolder\**" />
+    <None Remove="wwwroot\Estilos\Vigma\NewFolder\**" />
     <None Remove="wwwroot\NewFolder\**" />
+    <TypeScriptCompile Remove="wwwroot\Estilos\Vigma\NewFolder\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -44,10 +49,6 @@
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="6.0.16" />
     <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="7.0.0" />
     <PackageReference Include="Rotativa.AspNetCore" Version="1.2.0" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="wwwroot\Estilos\Vigma\NewFolder\" />
   </ItemGroup>
 
 </Project>
