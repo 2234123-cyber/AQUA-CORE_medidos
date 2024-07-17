@@ -7,7 +7,7 @@
     ViewData["Title"] = "Edit";
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt">
         <div class="card-header">Editar</div>
         <div class="card-body">
 
@@ -19,7 +19,7 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Idbanco" />
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="ClaveBanco" class="control-label"></label>
+                    <label asp-for="ClaveBanco" class="control-label">Clave del Banco</label>
                 <input asp-for="ClaveBanco" class="form-control" />
 
                     <p class="help-block">Editar la clave del banco</p>
@@ -27,7 +27,7 @@
                 <span asp-validation-for="ClaveBanco" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Nombre" class="control-label"></label>
+                    <label asp-for="Nombre" class="control-label">Nombre</label>
                 <input asp-for="Nombre" class="form-control" />
 
                     <p class="help-block">Editar el nombre del banco</p>
@@ -35,7 +35,7 @@
                 <span asp-validation-for="Nombre" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="RazonSocial" class="control-label"></label>
+                    <label asp-for="RazonSocial" class="control-label">Razón Social</label>
                 <input asp-for="RazonSocial" class="form-control" />
 
                     <p class="help-block">Editar la razon social del banco</p>
@@ -43,7 +43,7 @@
                 <span asp-validation-for="RazonSocial" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Rfc" class="control-label"></label>
+                    <label asp-for="Rfc" class="control-label"> RFC</label>
                 <input asp-for="Rfc" class="form-control" />
 
                     <p class="help-block">Editar el RFC del banco</p>
@@ -64,4 +64,4 @@
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
         <partial name="_ValidationScriptsPartial" />
     }
-}
+

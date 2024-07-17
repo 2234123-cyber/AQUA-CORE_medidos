@@ -5,7 +5,7 @@
     Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
-<div class="card" style="margin-top:10px">
+<div class="card-mt" >
     <div class="card-header">Eliminar</div>
     <div class="card-body">
 <h3>¿Estás seguro que deseas eliminar este registro?</h3>
@@ -67,3 +67,10 @@
 </div>
     </div>
 </div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

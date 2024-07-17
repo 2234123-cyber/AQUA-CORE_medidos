@@ -3,11 +3,11 @@
 
     @{
         ViewData["Title"] = "Create";
-        Layout = "~/Views/Shared/_Layout.cshtml";
+        Layout = "~/Views/shared/Catalogos.cshtml";
     }
 
 
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Agregar</div>
         <div class="card-body">
 
@@ -27,7 +27,7 @@
                 </div>
 
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="ClaveId" class="control-label">Clave Id de la Estación</label>
+                    <label asp-for="ClaveId" class="control-label">Clave ID de la Estación</label>
                     <input asp-for="ClaveId" class="form-control" placeholder="Ingresa la Clave Id de la Estación" maxlength="20" />
                     <span asp-validation-for="ClaveId" class="text-danger"></span>
                 </div>
@@ -79,9 +79,15 @@
 
     </div>
 
-    @section Scripts {
-    }
+  
         </div>
     </div>
 
 </div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

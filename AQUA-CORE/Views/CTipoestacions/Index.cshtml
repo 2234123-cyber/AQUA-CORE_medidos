@@ -5,33 +5,35 @@
 
     @{
         ViewBag.Title = "Index";
-        Layout = "~/Views/Shared/_Layout.cshtml";
+        Layout = "~/Views/shared/Catalogos.cshtml";
     }
+    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
 
-    <div class="card" style="margin-top:10px">
+    <div class="table-vigma-container">
+    <div class="card-mt" >
         <div class="card-header">Tipo de estaciones</div>
         <div class="card-body">
 
 <p>
-        <a asp-action="Create" class="btn btn-outline-secondary">Agregar un tipo de estacion </a>
+        <a asp-action="Create" class="btn btn-outline-primary">Agregar un tipo de estacion </a>
     </p>
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
         <thead class="table-dark" width: 100%;>
         <tr>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Clave de la Estacion
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Descripcion de la Estacion
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Clave de Transporte
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Fecha de inicio de la vigencia
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Fecha de finalizacion de la vigencia
             </th>
             <th></th>
@@ -70,6 +72,8 @@
             </div>
         </div>
         </div>
+    </div>
+</div>
 
     <script>
         // Espera a que el documento esté listo

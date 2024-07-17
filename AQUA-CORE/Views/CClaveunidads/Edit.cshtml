@@ -8,7 +8,7 @@
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Editar</div>
         <div class="card-body">
 
@@ -20,18 +20,18 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="IdclaveUnidad" />
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="ClaveUnidad" class="control-label">Clave de unidad</label>
+                    <label asp-for="ClaveUnidad" class="control-label">Clave de Unidad</label>
                 <input asp-for="ClaveUnidad" class="form-control" />
 
-                    <p class="help-block">Editar la clave de la unidad</p>
+                    <p class="help-block">Editar la Clave de la Unidad</p>
 
                 <span asp-validation-for="ClaveUnidad" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Nombre" class="control-label"></label>
+                    <label asp-for="Nombre" class="control-label">Nombre</label>
                 <input asp-for="Nombre" class="form-control" />
 
-                    <p class="help-block">Editar el nombre de la unidad</p>
+                    <p class="help-block">Editar el Nombre de la Unidad</p>
 
                 <span asp-validation-for="Nombre" class="text-danger"></span>
             </div>
@@ -47,6 +47,9 @@
 
 
 
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+        }
+    }

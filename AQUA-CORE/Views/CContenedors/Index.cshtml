@@ -6,32 +6,33 @@
     ViewData["Title"] = "Index";
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
-
+    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
 @* <h1>Contenedores</h1> *@
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Contenedores</div>
         <div class="card-body">
 
 <p>
-        <a asp-action="Create" class="btn btn-outline-secondary">Agregar un nuevo contenedor</a>
+        <a asp-action="Create" class="btn btn-outline-primary">Agregar un nuevo contenedor</a>
  </p>
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
         <thead class="table-dark" width: 100%;>
         <tr>
-            <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                 Colonia
             </th>
-            <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                 Código postal
             </th>
-            <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                 Nombre de asentamiento
             </th>
-            <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                 Fecha inicial de vigencia
             </th>
-            <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                 Fecha final de vigencia
             </th>
             <th></th>
@@ -55,18 +56,21 @@
             <td>
                 @Html.DisplayFor(modelItem => item.Ffvigencia)
             </td>
-                    <td style="margin-bottom: 15px;">
+            
+            <td class="th-mb">
                         <a asp-action="Edit" asp-route-id="@item.Idcontenedor" class="btn btn-outline-primary">Editar</a> |
                         <a asp-action="Details" asp-route-id="@item.Idcontenedor" class="btn btn-outline-secondary">Detalles</a> |
-                            <a asp-action="Delete" asp-route-id="@item.Idcontenedor" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                        <a asp-action="Delete" asp-route-id="@item.Idcontenedor" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
             </td>
         </tr>
 }
     </tbody>
 </table>
-</div>
-</div>
-</div>
+    </div>
+        </div>
+    </div>
+    
+    </div>
 </div>
 
     <div>

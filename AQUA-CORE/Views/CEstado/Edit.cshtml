@@ -11,7 +11,7 @@
 }
 
 
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Editar</div>
         <div class="card-body">
 
@@ -34,7 +34,7 @@
                     <label asp-for="Idpais" class="control-label">ID Pais</label>
                 <input asp-for="Idpais" class="form-control" />
 
-                    <p class="help-block">Editar el id del pais</p>
+                    <p class="help-block">Editar el ID del País</p>
 
                 <span asp-validation-for="Idpais" class="text-danger"></span>
             </div>
@@ -55,11 +55,12 @@
             </div>
         </div>
 </div>
-
-
-
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-        <partial name="_ValidationScriptsPartial" />
-}
 </div>
+
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+        }
+    }

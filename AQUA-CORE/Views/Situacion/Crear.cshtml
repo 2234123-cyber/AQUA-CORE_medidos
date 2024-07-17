@@ -4,15 +4,15 @@
 
     @{
         ViewData["Title"] = "Crear";
-        Layout = "~/Views/Shared/_Layout.cshtml";
+        Layout = "~/Views/shared/Catalogos.cshtml";
     }
 
 
-    <div class="card" style="margin-top:10px">
-        <div class="card-header">Agregar Situación</div>
+    <div class="card-mt" >
+        <div class="card-header">Agregar</div>
         <div class="card-body">
 
-    <h4>Nueva Situación</h4>
+    <h4>Situación</h4>
     <hr />
     <div class="row">
         <div class="col-md-4">
@@ -52,12 +52,12 @@
 
     </div>
 
-    @section Scripts {
-        @{
-            await Html.RenderPartialAsync("_ValidationScriptsPartial");
-            <partial name="_ValidationScriptsPartial" />
-        }
-    }
         </div>
     </div>
 </div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

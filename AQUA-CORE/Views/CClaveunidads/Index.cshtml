@@ -6,9 +6,9 @@
     ViewData["Title"] = "Index";
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
-
-@* <h1>Clave de unidad</h1> *@
-    <div class="card" style="margin-top:10px">
+    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
+    <div class="card-mt" >
         <div class="card-header">Clave de unidad</div>
         <div class="card-body">
 
@@ -19,10 +19,10 @@
                 <table class="table-vigma" width: 100%;>
         <thead class="table-dark" width: 100%;>
         <tr>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Clave de unidad
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Nombre
             </th>
             <th></th>
@@ -50,6 +50,8 @@
 </div>
     </div>
 </div>
+</div>
+
 <div>
     <nav id="pagination" aria-label="Page navigation example">
         @if (ViewBag.TotalPages > 1)

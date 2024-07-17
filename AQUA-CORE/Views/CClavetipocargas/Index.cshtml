@@ -6,31 +6,32 @@
     ViewData["Title"] = "Index";
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
-
+    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
 @* <h1>Clave de tipo de carga</h1> *@
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Clave de tipo de carga</div>
         <div class="card-body">
 
 <p>
         <a asp-action="Create" class="btn btn-outline-secondary">Agregar tipo de carga</a>
-        <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo</a>
+        <a asp-action="Pdf" class="btn btn-outline-warning">Imprimir Catalogo</a>
 
 </p>
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
     <thead class="table-dark" width: 100%;>
         <tr>
-                <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                     Clave
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                     Descripcion
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                     Fecha de inicio de la vigencia
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                     Fecha de finalizacion de la vigencia
             </th>
             <th></th>
@@ -62,6 +63,7 @@
 </table>
 </div>
     </div>
+</div>
 </div>
 </div>
 

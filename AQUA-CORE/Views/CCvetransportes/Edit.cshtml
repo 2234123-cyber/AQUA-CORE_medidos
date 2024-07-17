@@ -7,7 +7,7 @@
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Editar</div>
         <div class="card-body">
 <h4>Código de transporte</h4>
@@ -70,10 +70,9 @@
 </div>
 
 
-@section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
             <partial name="_ValidationScriptsPartial" />
-
+        }
     }
-}

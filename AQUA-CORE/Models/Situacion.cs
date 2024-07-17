@@ -19,6 +19,7 @@ namespace AQUA_CORE.Models
         public TipoEnum Tipo { get; set; }
     }
 
+
     public enum TipoEnum
     {
         Medición,

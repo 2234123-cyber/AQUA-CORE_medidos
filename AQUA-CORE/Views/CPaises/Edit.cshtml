@@ -4,11 +4,11 @@
 
 @{
     ViewData["Title"] = "Edit";
-        Layout = "~/Views/Shared/_Layout.cshtml";
+        Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
 
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Editar</div>
         <div class="card-body">
 <h4>Paises</h4>
@@ -19,7 +19,7 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Idpais" />
             <div class="form-group">
-                <label asp-for="Codigo" class="control-label">Codigo</label>
+                <label asp-for="Codigo" class="control-label">Código</label>
                 <input asp-for="Codigo" class="form-control" />
 
                     <p class="help-block">Editar el codigo del pais</p>
@@ -46,9 +46,9 @@
 
 
 
-@section Scripts {
-    @{
-        <!-- Script para las validaciones-->
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-        <partial name="_ValidationScriptsPartial" />
-}
+        @section Scripts {
+            @{
+                await Html.RenderPartialAsync("_ValidationScriptsPartial");
+                <partial name="_ValidationScriptsPartial" />
+            }
+        }

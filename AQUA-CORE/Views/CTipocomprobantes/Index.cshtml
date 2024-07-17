@@ -5,27 +5,29 @@
 
 @{
         ViewBag.Title = "Index";
-        Layout = "~/Views/Shared/_Layout.cshtml";
-}
+        Layout = "~/Views/shared/Catalogos.cshtml";
+    }
 
-    <div class="card" style="margin-top:10px">
+    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
+    <div class="card-mt" >
         <div class="card-header">Tipo de comprobante</div>
         <div class="card-body">
 
 <p>
-        <a asp-action="Create" class="btn btn-outline-secondary">Agregar un tipo de comprobante</a>
+        <a asp-action="Create" class="btn btn-outline-primary">Agregar un tipo de comprobante</a>
     </p>
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
         <thead class="table-dark" width: 100%;>
         <tr>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Clave de Tipo de Comprobante
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     @Html.DisplayNameFor(model => model.Descripcion)
             </th>
-                    <th scope="col" style="margin-bottom: 15px;">
+                    <th scope="col" class="th-mb">
                 Valor maximo
             </th>
             <th></th>
@@ -58,6 +60,8 @@
             </div>
         </div>
     </div>
+    </div>
+</div>
 
     <script>
         // Espera a que el documento esté listo

@@ -26,6 +26,7 @@
     <Compile Remove="Views\CComunidades.cs" />
     <Compile Remove="Views\NewFolder1\Class.cs" />
     <Compile Remove="Views\NewFolder1\Index.cs" />
+
   </ItemGroup>
 
   <ItemGroup>
@@ -59,9 +60,9 @@
     <PackageReference Include="Rotativa.AspNetCore" Version="1.2.0" />
   </ItemGroup>
 
+
   <ItemGroup>
     <Folder Include="Views\NewFolder1\" />
     <Folder Include="wwwroot\Estilos\Vigma\NewFolder\" />
   </ItemGroup>
 
-</Project>

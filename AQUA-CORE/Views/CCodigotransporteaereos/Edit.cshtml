@@ -8,7 +8,7 @@
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Editar</div>
         <div class="card-body">
 <h4>Código de transporte aéreo</h4>
@@ -19,15 +19,15 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="IdtransAereo" />
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Clave" class="control-label"></label>
+                <label asp-for="Clave" class="control-label">Clave</label>
                 <input asp-for="Clave" class="form-control" />
 
-                    <p class="help-block">Editar la clave del transporte aero</p>
+                    <p class="help-block">Editar la Clave del Transporte Aéro</p>
 
                 <span asp-validation-for="Clave" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Nacionalidad" class="control-label"></label>
+                <label asp-for="Nacionalidad" class="control-label">Nacionalidad</label>
                 <input asp-for="Nacionalidad" class="form-control" />
 
                     <p class="help-block">Editar la nacionalidad</p>
@@ -38,12 +38,12 @@
                 <label asp-for="Aerolinea" class="control-label">Aerolínea</label>
                 <input asp-for="Aerolinea" class="form-control" />
 
-                    <p class="help-block">Editar la aerolinea</p>
+                    <p class="help-block">Editar la aerolínea</p>
 
                 <span asp-validation-for="Aerolinea" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Designador" class="control-label"></label>
+                <label asp-for="Designador" class="control-label">Designador</label>
                 <input asp-for="Designador" class="form-control" />
 
                     <p class="help-block">Editar el Designador</p>
@@ -51,18 +51,18 @@
                 <span asp-validation-for="Designador" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Fivigencia" class="control-label">Fecha de inicio de la vigencia</label>
+                <label asp-for="Fivigencia" class="control-label">Fecha de Inicio de la Vigencia</label>
                 <input asp-for="Fivigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" />
 
-                    <p class="help-block">Editar la fecha de inicio de la vigencia</p>
+                    <p class="help-block">Editar la Fecha de Inicio de la Vigencia</p>
 
                 <span asp-validation-for="Fivigencia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Ffvigencia" class="control-label">Fecha de finalización de la vigencia</label>
+                <label asp-for="Ffvigencia" class="control-label">Fecha de Finalización de la Vigencia</label>
                 <input asp-for="Ffvigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" />
 
-                    <p class="help-block">Editar la fecha de finalizacion de la vigencia</p>
+                    <p class="help-block">Editar la Fecha de Finalización de la Vigencia</p>
 
                 <span asp-validation-for="Ffvigencia" class="text-danger"></span>
             </div>
@@ -77,7 +77,9 @@
         </div>
 </div>
 
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-        <partial name="_ValidationScriptsPartial" />
-}
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+        }
+    }
