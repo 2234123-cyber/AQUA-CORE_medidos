@@ -65,14 +65,25 @@ namespace AQUA_CORE.Controllers
         [HttpPost]
         public async Task<IActionResult> Crear(CTipoConcepto modeloTipoConcepto)
         {
-            if (!ModelState.IsValid)
-            {
-                return View(modeloTipoConcepto);
-            }
+            //if (!ModelState.IsValid)
+            //{
+            //    return View(modeloTipoConcepto);
+            //}
 
             // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
-            await repositoriotipoconcepto.CrearAsync(modeloTipoConcepto);
-
+            //await repositoriotipoconcepto.CrearAsync(modeloTipoConcepto);
+            try
+            {
+                // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+                await repositoriotipoconcepto.CrearAsync(modeloTipoConcepto);
+                Console.WriteLine("Datos insertados correctamente");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, "Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente.");
+                return View(modeloTipoConcepto);
+            }
             return RedirectToAction("Index");
         }
 
@@ -102,12 +113,24 @@ namespace AQUA_CORE.Controllers
                 return NotFound();
             }
 
-            if (!ModelState.IsValid)
+            //if (!ModelState.IsValid)
+            //{
+            //    return View(modeloTipoConcepto);
+            //}
+
+            //await repositoriotipoconcepto.ModificarAsync(modeloTipoConcepto);
+
+            try
             {
+                await repositoriotipoconcepto.ModificarAsync(modeloTipoConcepto);
+                Console.WriteLine("Datos modificados correctamente");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al modificar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Error al modificar el tipo de concepto: {ex.Message}");
                 return View(modeloTipoConcepto);
             }
-
-            await repositoriotipoconcepto.ModificarAsync(modeloTipoConcepto);
 
             return RedirectToAction("Index");
         }
@@ -295,13 +318,68 @@ namespace AQUA_CORE.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al imprimir el catálogo de algoritmos en Excel: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al imprimir el catálogo de Tipo Concepto en Excel: {ex.Message}";
                 return View("Error");
             }
         }
 
 
 
+
+        //public async Task<IActionResult> Eliminar(string id)
+        //{
+        //    try
+        //    {
+        //        var sector = await repositoriotipoconcepto.ObtenerDetalleAsync(id);
+        //        if (sector == null)
+        //        {
+        //            return NotFound();
+        //        }
+        //        return View(sector);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+        //        return View("Error");
+        //    }
+        //}
+
+        //[HttpPost, ActionName("Eliminar")]
+        //[ValidateAntiForgeryToken]
+        //[HttpPost]
+        //public async Task<IActionResult> ConfirmarEliminacion(string id)
+        //{
+        //    try
+        //    {
+        //        var sector = await repositoriotipoconcepto.ObtenerDetalleAsync(id);
+        //        if (sector == null)
+        //        {
+        //            return NotFound();
+        //        }
+        //        return View(sector);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+        //        return View("Error");
+        //    }
+        //}
+
+        //[HttpPost]
+        //[ValidateAntiForgeryToken]
+        //[ActionName("EliminarConfirmado")]
+        //public async Task<IActionResult> EliminarConfirmado(string id)
+        //{
+        //    try
+        //    {
+        //        return RedirectToAction(nameof(Index));
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+        //        return View("Error");
+        //    }
+        //}
 
 
         public async Task<IActionResult> Eliminar(string id)
@@ -322,10 +400,10 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+
         [HttpPost, ActionName("Eliminar")]
         [ValidateAntiForgeryToken]
-        [HttpPost]
-        public async Task<IActionResult> ConfirmarEliminacion(string id)
+        public async Task<IActionResult> EliminarConfirmado(string id)
         {
             try
             {
@@ -334,22 +412,8 @@ namespace AQUA_CORE.Controllers
                 {
                     return NotFound();
                 }
-                return View(sector);
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
-                return View("Error");
-            }
-        }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [ActionName("EliminarConfirmado")]
-        public async Task<IActionResult> EliminarConfirmado(string id)
-        {
-            try
-            {
+                await repositoriotipoconcepto.EliminarAsync(id);
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
@@ -358,6 +422,8 @@ namespace AQUA_CORE.Controllers
                 return View("Error");
             }
         }
+
+
     }
 }
 

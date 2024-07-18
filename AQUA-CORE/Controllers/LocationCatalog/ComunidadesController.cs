@@ -104,12 +104,17 @@ namespace AQUA_CORE.Controllers.LocationCatalog
                 return NotFound();
             }
 
-            if (!ModelState.IsValid)
+            try
             {
+                await repositoriocomunidades.ModificarAsync(modeloComunidades);
+                //Console.WriteLine("Datos modificados correctamente");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al modificar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Error al modificar el tipo de concepto: {ex.Message}");
                 return View(modeloComunidades);
             }
-
-            await repositoriocomunidades.ModificarAsync(modeloComunidades);
 
             return RedirectToAction("Index");
         }
@@ -312,6 +317,7 @@ namespace AQUA_CORE.Controllers.LocationCatalog
         }
 
 
+
         public async Task<IActionResult> Eliminar(string id)
         {
             try
@@ -325,15 +331,15 @@ namespace AQUA_CORE.Controllers.LocationCatalog
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al intentar cargar la comunidad para eliminación: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
                 return View("Error");
             }
         }
 
+
         [HttpPost, ActionName("Eliminar")]
         [ValidateAntiForgeryToken]
-        [HttpPost]
-        public async Task<IActionResult> ConfirmarEliminacion(string id)
+        public async Task<IActionResult> EliminarConfirmado(string id)
         {
             try
             {
@@ -342,27 +348,13 @@ namespace AQUA_CORE.Controllers.LocationCatalog
                 {
                     return NotFound();
                 }
-                return View(sector);
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al intentar cargar la comunidad para eliminación: {ex.Message}";
-                return View("Error");
-            }
-        }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [ActionName("EliminarConfirmado")]
-        public async Task<IActionResult> EliminarConfirmado(string id)
-        {
-            try
-            {
+                await repositoriocomunidades.EliminarAsync(id);
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al eliminar la comunidad: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
                 return View("Error");
             }
         }

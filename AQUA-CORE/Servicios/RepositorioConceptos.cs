@@ -60,9 +60,9 @@ namespace AQUA_CORE.Servicios
                                     Descripcion = (string)reader["Descripcion"],
                                     Tipo = (TipoConcepto)Enum.Parse(typeof(TipoConcepto), reader["Tipo"].ToString()),
                                     Monto_Inicial = (double)reader["Monto_Inicial"],
-                                    RubroId = (string)reader["RubroId"],
+                                    Rubro = (string)reader["Rubro"],
                                     Sistema = (byte)reader["Sistema"],
-                                    idc_tipoconcepto = (string)reader["idc_tipoconcepto"],
+                                    Tipo_Concepto = (string)reader["Tipo_Concepto"],
                                     AplicaIVA = (byte)reader["AplicaIVA"],
                                     cta_cont = (string)reader["cta_cont"],
                                     vsm = (double)reader["vsm"],
@@ -91,37 +91,44 @@ namespace AQUA_CORE.Servicios
 
         public async Task CrearAsync(CConceptos objConceptos)
         {
-            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            try
             {
-                await connection.OpenAsync();
-
-                string insertQuery = "INSERT INTO conceptoscxc (Id_Concepto, Descripcion, Tipo, Monto_Inicial, RubroId,Sistema,Tipo_Concepto,AplicaIVA,cta_cont,vsm,obsoleto,unidadsat,clavesat,porcentaje) VALUES (@Value1, @Value2, @Value3, @Value4, @Value5, @Value6, @Value7, @Value8, @Value9, @Value10, @Value11, @Value12, @Value13, @Value14)";
-                // Agregar @values según sea el caso
-
-                using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
-                    //Reemplazar con el modelo recibido de acuerdo al caso
-                    insertCommand.Parameters.AddWithValue("@Value1", objConceptos.Id_Concepto);
-                    insertCommand.Parameters.AddWithValue("@Value2", objConceptos.Descripcion);
-                    insertCommand.Parameters.AddWithValue("@Value3", objConceptos.Tipo);
-                    insertCommand.Parameters.AddWithValue("@Value4", objConceptos.Monto_Inicial);
-                    insertCommand.Parameters.AddWithValue("@Value5", objConceptos.RubroId);
-                    insertCommand.Parameters.AddWithValue("@Value5", objConceptos.Sistema);
-                    insertCommand.Parameters.AddWithValue("@Value5", objConceptos.Tipo_Concepto);
-                    insertCommand.Parameters.AddWithValue("@Value5", objConceptos.AplicaIVA);
-                    insertCommand.Parameters.AddWithValue("@Value5", objConceptos.cta_cont);
-                    insertCommand.Parameters.AddWithValue("@Value5", objConceptos.vsm);
-                    insertCommand.Parameters.AddWithValue("@Value5", objConceptos.obsoleto);
-                    insertCommand.Parameters.AddWithValue("@Value5", objConceptos.unidadsat);
-                    insertCommand.Parameters.AddWithValue("@Value5", objConceptos.clavesat);
-                    insertCommand.Parameters.AddWithValue("@Value5", objConceptos.porcentaje);
-                    await insertCommand.ExecuteNonQueryAsync();
+                    await connection.OpenAsync();
+
+                    string insertQuery = "INSERT INTO conceptoscxc (Id_Concepto, Descripcion, Tipo, Monto_Inicial, Rubro,Sistema,Tipo_Concepto,AplicaIVA,cta_cont,vsm,obsoleto,unidadsat,clavesat,porcentaje) VALUES (@Value1, @Value2, @Value3, @Value4, @Value5, @Value6, @Value7, @Value8, @Value9, @Value10, @Value11, @Value12, @Value13, @Value14)";
+                    // Agregar @values según sea el caso
+
+                    using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                    {
+                        //Reemplazar con el modelo recibido de acuerdo al caso
+                        insertCommand.Parameters.AddWithValue("@Value1", objConceptos.Id_Concepto);
+                        insertCommand.Parameters.AddWithValue("@Value2", objConceptos.Descripcion);
+                        insertCommand.Parameters.AddWithValue("@Value3", objConceptos.Tipo);
+                        insertCommand.Parameters.AddWithValue("@Value4", objConceptos.Monto_Inicial);
+                        insertCommand.Parameters.AddWithValue("@Value5", objConceptos.Rubro);
+                        insertCommand.Parameters.AddWithValue("@Value6", objConceptos.Sistema);
+                        insertCommand.Parameters.AddWithValue("@Value7", objConceptos.Tipo_Concepto);
+                        insertCommand.Parameters.AddWithValue("@Value8", objConceptos.AplicaIVA);
+                        insertCommand.Parameters.AddWithValue("@Value9", objConceptos.cta_cont);
+                        insertCommand.Parameters.AddWithValue("@Value10", objConceptos.vsm);
+                        insertCommand.Parameters.AddWithValue("@Value11", objConceptos.obsoleto);
+                        insertCommand.Parameters.AddWithValue("@Value12", objConceptos.unidadsat);
+                        insertCommand.Parameters.AddWithValue("@Value13", objConceptos.clavesat);
+                        insertCommand.Parameters.AddWithValue("@Value14", objConceptos.porcentaje);
+                        await insertCommand.ExecuteNonQueryAsync();
+                    }
                 }
-
-
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al crear Concepto: {ex.Message}");
+                throw;
             }
 
         }
+
 
         public async Task ModificarAsync(CConceptos objConceptos)
         {
@@ -131,7 +138,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE conceptoscxc SET Id_Concepto = @Value1, Descripcion = @Value2, Tipo = @Value3, Monto_Inicial = @Value4, RubroId = @Value5,Sistema = @Value6,Tipo_Concepto = @Value7,AplicaIVA = @Value8,cta_cont = @Value9,vsm = @Value10,obsoleto = @Value11,unidadsat = @Value12,clavesat = @Value13,porcentaje = @Value14";
+                    string updateQuery = "UPDATE conceptoscxc SET Descripcion = @Value2, Tipo = @Value3, Monto_Inicial = @Value4, Rubro = @Value5,Sistema = @Value6,Tipo_Concepto = @Value7,AplicaIVA = @Value8,cta_cont = @Value9,vsm = @Value10,obsoleto = @Value11,unidadsat = @Value12,clavesat = @Value13,porcentaje = @Value14 WHERE Id_Concepto = @Value1,";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -141,16 +148,16 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@Value2", objConceptos.Descripcion);
                         updateCommand.Parameters.AddWithValue("@Value3", objConceptos.Tipo);
                         updateCommand.Parameters.AddWithValue("@Value4", objConceptos.Monto_Inicial);
-                        updateCommand.Parameters.AddWithValue("@Value5", objConceptos.RubroId);
-                        updateCommand.Parameters.AddWithValue("@Value5", objConceptos.Sistema);
-                        updateCommand.Parameters.AddWithValue("@Value5", objConceptos.Tipo_Concepto);
-                        updateCommand.Parameters.AddWithValue("@Value5", objConceptos.AplicaIVA);
-                        updateCommand.Parameters.AddWithValue("@Value5", objConceptos.cta_cont);
-                        updateCommand.Parameters.AddWithValue("@Value5", objConceptos.vsm);
-                        updateCommand.Parameters.AddWithValue("@Value5", objConceptos.obsoleto);
-                        updateCommand.Parameters.AddWithValue("@Value5", objConceptos.unidadsat);
-                        updateCommand.Parameters.AddWithValue("@Value5", objConceptos.clavesat);
-                        updateCommand.Parameters.AddWithValue("@Value5", objConceptos.porcentaje);
+                        updateCommand.Parameters.AddWithValue("@Value5", objConceptos.Rubro);
+                        updateCommand.Parameters.AddWithValue("@Value6", objConceptos.Sistema);
+                        updateCommand.Parameters.AddWithValue("@Value7", objConceptos.Tipo_Concepto);
+                        updateCommand.Parameters.AddWithValue("@Value8", objConceptos.AplicaIVA);
+                        updateCommand.Parameters.AddWithValue("@Value9", objConceptos.cta_cont);
+                        updateCommand.Parameters.AddWithValue("@Value10", objConceptos.vsm);
+                        updateCommand.Parameters.AddWithValue("@Value11", objConceptos.obsoleto);
+                        updateCommand.Parameters.AddWithValue("@Value12", objConceptos.unidadsat);
+                        updateCommand.Parameters.AddWithValue("@Value13", objConceptos.clavesat);
+                        updateCommand.Parameters.AddWithValue("@Value14", objConceptos.porcentaje);
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
@@ -191,9 +198,9 @@ namespace AQUA_CORE.Servicios
                                     Descripcion = (string)reader["Descripcion"],
                                     Tipo = (TipoConcepto)Enum.Parse(typeof(TipoConcepto), reader["Tipo"].ToString()),
                                     Monto_Inicial = (double)reader["Monto_Inicial"],
-                                    RubroId = (string)reader["RubroId"],
+                                    Rubro = (string)reader["Rubro"],
                                     Sistema = (byte)reader["Sistema"],
-                                    idc_tipoconcepto = (string)reader["idc_tipoconcepto"],
+                                    Tipo_Concepto = (string)reader["Tipo_Concepto"],
                                     AplicaIVA = (byte)reader["AplicaIVA"],
                                     cta_cont = (string)reader["cta_cont"],
                                     vsm = (double)reader["vsm"],

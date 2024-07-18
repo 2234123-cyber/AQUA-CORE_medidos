@@ -102,13 +102,17 @@ namespace AQUA_CORE.Controllers
                 return NotFound();
             }
 
-            if (!ModelState.IsValid)
+            try
             {
+                await repositoriorubros.ModificarAsync(modeloRubros);
+                Console.WriteLine("Datos modificados correctamente");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al modificar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Error al modificar el tipo de concepto: {ex.Message}");
                 return View(modeloRubros);
             }
-
-            await repositoriorubros.ModificarAsync(modeloRubros);
-
             return RedirectToAction("Index");
         }
 
@@ -299,6 +303,7 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+
         public async Task<IActionResult> Eliminar(string id)
         {
             try
@@ -312,15 +317,15 @@ namespace AQUA_CORE.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al intentar cargar el Rubro para eliminación: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
                 return View("Error");
             }
         }
 
+
         [HttpPost, ActionName("Eliminar")]
         [ValidateAntiForgeryToken]
-        [HttpPost]
-        public async Task<IActionResult> ConfirmarEliminacion(string id)
+        public async Task<IActionResult> EliminarConfirmado(string id)
         {
             try
             {
@@ -329,27 +334,13 @@ namespace AQUA_CORE.Controllers
                 {
                     return NotFound();
                 }
-                return View(sector);
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al intentar cargar el Rubro para eliminación: {ex.Message}";
-                return View("Error");
-            }
-        }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [ActionName("EliminarConfirmado")]
-        public async Task<IActionResult> EliminarConfirmado(string id)
-        {
-            try
-            {
+                await repositoriorubros.EliminarAsync(id);
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al eliminar el Rubro: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
                 return View("Error");
             }
         }

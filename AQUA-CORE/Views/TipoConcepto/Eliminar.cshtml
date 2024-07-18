@@ -3,8 +3,8 @@
     @model AQUA_CORE.Models.CTipoConcepto
 
     @{
-        ViewData["Title"] = "Eliminar";
-        Layout = "~/Views/Shared/_Layout.cshtml";
+        ViewData["Title"] = "Eliminar Tipo Concepto";
+        Layout = "~/Views/Shared/Catalogos.cshtml";
     }
     <div class="card" style="margin-top:10px">
         <div class="card-header">Eliminar</div>
@@ -32,10 +32,16 @@
            
            
         </dl>
-        <form asp-action="EliminarConfirmado" asp-route-id="@Model.idc_tipoconcepto" method="post">
+        @* <form asp-action="Eliminar" asp-route-id="@Model.idc_tipoconcepto" method="post">
             <input type="submit" value="Eliminar" class="btn btn-danger" /> |
             <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
-        </form>
+        </form> *@
+
+                <form asp-action="Eliminar">
+                    <input type="hidden" asp-for="idc_tipoconcepto" />
+                    <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+                    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                </form>
     </div>
 </div>
     </div>

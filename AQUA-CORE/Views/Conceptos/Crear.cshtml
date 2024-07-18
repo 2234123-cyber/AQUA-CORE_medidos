@@ -10,9 +10,17 @@
         Layout = "~/Views/Shared/Catalogos.cshtml";
     }
 
+
     <div class="card" style="margin-top:10px">
         <div class="card-header">Crear</div>
         <div class="card-body">
+
+            @if (ViewBag.ErrorMessage != null)
+            {
+                <div class="alert alert-danger">
+                    @ViewBag.ErrorMessage
+                </div>
+            }
 
     <hr />
     <div class="row">
@@ -24,16 +32,24 @@
                             <input asp-for="Id_Concepto" maxlength="3" class="form-control" placeholder="Ingresar ID Concepto" />
                             <span asp-validation-for="Id_Concepto" class="text-danger"></span>
                 </div>
+
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Descripcion" class="control-label"></label>
                     <input asp-for="Descripcion" class="form-control" placeholder="Ingresar la descripción" />
                     <span asp-validation-for="Descripcion" class="text-danger"></span>
                 </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Tipo" class="control-label">Tipo</label>
-                            <input asp-for="Tipo" class="form-control" placeholder="Ingresar Tipo" />
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Tipo" class="control-label"></label>
+                            <select asp-for="Tipo" class="form-control">
+                                <option value="">Seleccione un Tipo</option>
+                                <option value="0">Abono</option>
+                                <option value="1">Cargo</option>
+                            </select>
                             <span asp-validation-for="Tipo" class="text-danger"></span>
-                </div>
+                        </div>
+
+
                 <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="Monto_Inicial" class="control-label">Monto_Inicial</label>
                             <input asp-for="Monto_Inicial" class="form-control" placeholder="Ingresar el Monto Inicial" />
@@ -70,14 +86,14 @@
                         </div>
 
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="cta_cont" class="control-label">cta_cont</label>
+                            <label asp-for="cta_cont" class="control-label">Cuenta Contable</label>
                             <input asp-for="cta_cont" class="form-control" placeholder="Ingresar cta_cont" />
                             <span asp-validation-for="cta_cont" class="text-danger"></span>
                         </div>
 
 
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="vsm" class="control-label">vsm</label>
+                            <label asp-for="vsm" class="control-label">UMA</label>
                             <input asp-for="vsm" class="form-control" placeholder="Ingresar vsm" />
                             <span asp-validation-for="vsm" class="text-danger"></span>
                         </div>
@@ -109,6 +125,7 @@
 
 
                 <br>
+
                 <div class="form-group" style="margin-bottom: 15px;">
                     <input type="submit" value="Crear" class="btn btn-primary" /> |
                     <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>

@@ -116,7 +116,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE db_a8c8a1_aquan6.c_rubros SET id_Rubro = @Value1, Descripcion = @Value2, Sistema = @Value3";
+                    string updateQuery = "UPDATE db_a8c8a1_aquan6.c_rubros SET Descripcion = @Value2, Sistema = @Value3 WHERE id_Rubro = @Value1";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))

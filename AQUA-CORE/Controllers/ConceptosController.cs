@@ -40,6 +40,8 @@ namespace AQUA_CORE.Controllers
         {
             //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
             var listadoRegion = await repositorioconceptos.ObtenerListado();
+            var conceptos = await _context.CConceptos.ToListAsync();
+            return View(conceptos);
 
             var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
 
@@ -61,24 +63,39 @@ namespace AQUA_CORE.Controllers
             ViewBag.Rubros = await _context.CRubros.ToListAsync();
             ViewBag.TipoConcepto = await _context.CTipoConcepto.ToListAsync();
             return View();
-           
         }
 
-
+         
         [HttpPost]
-        public async Task<IActionResult> Crear(CConceptos modeloConceptos)
-        {
-            if (!ModelState.IsValid)
+         public async Task<IActionResult> Crear(CConceptos modeloConceptos)
+         {
+             if (!ModelState.IsValid)
+             {
+                 ViewBag.Rubros = await _context.CRubros.ToListAsync();
+                 ViewBag.TipoConcepto = await _context.CTipoConcepto.ToListAsync();
+                 return View(modeloConceptos);
+             }
+
+          
+            try
             {
+                // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+                _context.Add(modeloConceptos);
+                await _context.SaveChangesAsync();
+                Console.WriteLine("Datos insertados correctamente");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                var innerExceptionMessage = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente: {innerExceptionMessage}");
                 ViewBag.Rubros = await _context.CRubros.ToListAsync();
                 ViewBag.TipoConcepto = await _context.CTipoConcepto.ToListAsync();
                 return View(modeloConceptos);
             }
-
-            _context.Add(modeloConceptos);
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
-        }
+         }
+
 
         public async Task<IActionResult> Editar(string id)
         {
@@ -105,12 +122,17 @@ namespace AQUA_CORE.Controllers
                 return NotFound();
             }
 
-            if (!ModelState.IsValid)
+            try
             {
+                await repositorioconceptos.ModificarAsync(modeloConcepto);
+                Console.WriteLine("Datos modificados correctamente");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al modificar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Error al modificar el tipo de concepto: {ex.Message}");
                 return View(modeloConcepto);
             }
-
-            await repositorioconceptos.ModificarAsync(modeloConcepto);
 
             return RedirectToAction("Index");
         }
@@ -365,10 +387,10 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+
         [HttpPost, ActionName("Eliminar")]
         [ValidateAntiForgeryToken]
-        [HttpPost]
-        public async Task<IActionResult> ConfirmarEliminacion(string id)
+        public async Task<IActionResult> EliminarConfirmado(string id)
         {
             try
             {
@@ -377,22 +399,8 @@ namespace AQUA_CORE.Controllers
                 {
                     return NotFound();
                 }
-                return View(sector);
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
-                return View("Error");
-            }
-        }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [ActionName("EliminarConfirmado")]
-        public async Task<IActionResult> EliminarConfirmado(string id)
-        {
-            try
-            {
+                await repositorioconceptos.EliminarAsync(id);
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)

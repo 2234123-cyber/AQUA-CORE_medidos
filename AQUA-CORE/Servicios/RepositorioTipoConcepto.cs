@@ -111,7 +111,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE db_a8c8a1_aquan6.c_tipoconcepto SET idc_tipoconcepto = @Value1, descripicion = @Value2";
+                    string updateQuery = "UPDATE db_a8c8a1_aquan6.c_tipoconcepto SET descripicion = @Value2 WHERE idc_tipoconcepto = @Value1";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -126,7 +126,8 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al actualizar ruta: {ex.Message}");
+                Console.WriteLine($"Error al modificar Tipo Concepto: {ex.Message}");
+                throw;
             }
         }
 
@@ -156,9 +157,8 @@ namespace AQUA_CORE.Servicios
                                 {
 
                                     idc_tipoconcepto = (string)reader["idc_tipoconcepto"],
-                                    descripicion = (string)reader["descripicion"],
+                                    descripicion = (string)reader["descripicion"]
                                   
-
                                 };
                             }
                         }
@@ -167,7 +167,8 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+                Console.WriteLine($"Error al obtener detalles de Tipo Concepto: {ex.Message}");
+                throw;
             }
 
             return TipoConceptoDetalle;
@@ -203,12 +204,10 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex)
             {
                 Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
+                throw;
             }
+
         }
-
-
-
-
 
 
         public async Task<byte[]> ObtenerLogotipoEmpresaAsync()

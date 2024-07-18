@@ -36,9 +36,10 @@
                     </dd>
 
                 </dl>
-                <form asp-action="EliminarConfirmado" asp-route-id="@Model.id_Rubros" method="post">
+                <form asp-action="Eliminar">
+                    <input type="hidden" asp-for="id_Rubros" />
                     <input type="submit" value="Eliminar" class="btn btn-danger" /> |
-                    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
                 </form>
             </div>
         </div>

@@ -18,17 +18,17 @@ namespace AQUA_CORE.Models
         public double Monto_Inicial { get; set; }
       
         
-        public string RubroId { get; set; } // Foreign Key
+        public string Rubro { get; set; } // Foreign Key
      
         // Navegación
-        public CRubros Rubro { get; set; }
+        public CRubros RubroId { get; set; }
 
         public byte Sistema { get; set; }
        
-        public string idc_tipoconcepto { get; set; } // Foreign Key
+        public string Tipo_Concepto { get; set; } // Foreign Key
 
         //Navegación
-        public CTipoConcepto Tipo_Concepto { get; set; }
+        public CTipoConcepto idc_tipoconcepto { get; set; }
 
         public byte AplicaIVA { get; set; }
 

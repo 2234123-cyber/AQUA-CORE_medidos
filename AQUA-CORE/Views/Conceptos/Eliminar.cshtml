@@ -1,25 +1,25 @@
 ﻿
 <div style="margin-left:10px;margin-right:10px">
-    @model AQUA_CORE.Models.Algoritmos
+    @model AQUA_CORE.Models.CConceptos
 
     @{
         ViewData["Title"] = "Eliminar";
-        Layout = "~/Views/Shared/_Layout.cshtml";
+        Layout = "~/Views/Shared/Catalogos.cshtml";
     }
     <div class="card" style="margin-top:10px">
         <div class="card-header">Eliminar</div>
         <div class="card-body">
     
 
-    <h3>¿Estás seguro de que deseas eliminar esta ruta?</h3>
+    <h3>¿Estás seguro de que deseas eliminar este concepto?</h3>
     <div>
         <hr />
         <dl class="row">
             <dt class="col-sm-2">
-                @Html.DisplayNameFor(model => model.clave)
+                        @Html.DisplayNameFor(model => model.Id_Concepto)
             </dt>
             <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.clave)
+                        @Html.DisplayFor(model => model.Id_Concepto)
             </dd>
 
             <dt class="col-sm-2">
@@ -30,30 +30,104 @@
             </dd>
 
             <dt class="col-sm-2">
-                @Html.DisplayNameFor(model => model.Accion)
+                        @Html.DisplayNameFor(model => model.Tipo)
             </dt>
             <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.Accion)
+                        @Html.DisplayFor(model => model.Tipo)
             </dd>
 
             <dt class="col-sm-2">
-                @Html.DisplayNameFor(model => model.NodeMeses)
+                        @Html.DisplayNameFor(model => model.Monto_Inicial)
             </dt>
             <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.NodeMeses)
+                        @Html.DisplayFor(model => model.Monto_Inicial)
             </dd>
 
             <dt class="col-sm-2">
-                @Html.DisplayNameFor(model => model.CambiarEstado)
+                        @Html.DisplayNameFor(model => model.Rubro)
             </dt>
             <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.CambiarEstado)
+                        @Html.DisplayFor(model => model.Rubro)
             </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Sistema)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Sistema)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Tipo_Concepto)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Tipo_Concepto)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.AplicaIVA)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.AplicaIVA)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.cta_cont)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.cta_cont)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.vsm)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.vsm)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.obsoleto)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.obsoleto)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.unidadsat)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.unidadsat)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.unidadsat)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.unidadsat)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.clavesat)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.clavesat)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.porcentaje)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.porcentaje)
+                    </dd>
         </dl>
-        <form asp-action="EliminarConfirmado" asp-route-id="@Model.clave" method="post">
-            <input type="submit" value="Eliminar" class="btn btn-danger" /> |
-            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
-        </form>
+                <form asp-action="Eliminar">
+                    <input type="hidden" asp-for="idc_tipoconcepto" />
+                    <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+                    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                </form>
     </div>
 </div>
     </div>

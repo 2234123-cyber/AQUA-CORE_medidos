@@ -1,53 +1,118 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
 
-    @model AQUA_CORE.Models.Algoritmos
+    @model AQUA_CORE.Models.CConceptos
 
     @{
         ViewData["Title"] = "Editar";
-        Layout = "~/Views/Shared/_Layout.cshtml";
+        Layout = "~/Views/Shared/Catalogos.cshtml";
     }
 
     <div class="card" style="margin-top:10px">
         <div class="card-header">Eliminar</div>
         <div class="card-body">
 
-    <h4>Ruta</h4>
+    <h4>Conceptos</h4>
     <hr />
     <div class="row">
         <div class="col-md-4">
             <form asp-action="Editar">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                <input type="hidden" asp-for="clave" />
+                        <input type="hidden" asp-for="Id_Concepto" />
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="clave" class="control-label">Clave</label>
-                    <input asp-for="clave" class="form-control" />
-                    <p class="help-block">Editar la clave</p>
-                    <span asp-validation-for="clave" class="text-danger"></span>
+                            <label asp-for="Id_Concepto" class="control-label">ID Concepto</label>
+                            <input asp-for="Id_Concepto" class="form-control" />
+                            <p class="help-block">Editar ID Concepto</p>
+                            <span asp-validation-for="Id_Concepto" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Descripcion" class="control-label">Descripcion</label>
+                    <label asp-for="Descripcion" class="control-label">Descripción</label>
                     <input asp-for="Descripcion" class="form-control" />
-                    <p class="help-block">Editar la Descripcion</p>
+                    <p class="help-block">Editar la Descripción</p>
                     <span asp-validation-for="Descripcion" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Accion" class="control-label">Accion</label>
-                    <input asp-for="Accion" class="form-control" />
-                    <p class="help-block">Editar la Accion</p>
-                    <span asp-validation-for="Accion" class="text-danger"></span>
+                            <label asp-for="Tipo" class="control-label">Tipo</label>
+                            <input asp-for="Tipo" class="form-control" />
+                            <p class="help-block">Editar Tipo</p>
+                            <span asp-validation-for="Tipo" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="NodeMeses" class="control-label">Numero de Meses</label>
-                    <input asp-for="NodeMeses" class="form-control" />
-                    <p class="help-block">Editar el numero de meses</p>
-                    <span asp-validation-for="NodeMeses" class="text-danger"></span>
+                            <label asp-for="Monto_Inicial" class="control-label">Monto Inicial</label>
+                            <input asp-for="Monto_Inicial" class="form-control" />
+                            <p class="help-block">Editar el Monto Inicial</p>
+                            <span asp-validation-for="Monto_Inicial" class="text-danger"></span>
                 </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="CambiarEstado" class="control-label">Cambiar Estado</label>
-                    <input asp-for="CambiarEstado" class="form-control" />
-                    <p class="help-block">Editar el cambio de estado</p>
-                    <span asp-validation-for="CambiarEstado" class="text-danger"></span>
-                </div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Rubro" class="control-label">Rubro</label>
+                            <select asp-for="Rubro" asp-items="@(new SelectList(ViewBag.Rubros, "id_Rubros", "Descripcion","Sistema"))" class="form-control">
+                                <option value="">Seleccione un Rubro</option>
+                            </select>
+                            <span asp-validation-for="Rubro" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Sistema" class="control-label">Sistema</label>
+                            <input asp-for="Sistema" class="form-control" />
+                            <p class="help-block">Editar el Sistema</p>
+                            <span asp-validation-for="Sistema" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Tipo_Concepto" class="control-label">Tipo Concepto</label>
+                            <select asp-for="Tipo_Concepto" asp-items="@(new SelectList(ViewBag.TipoConcepto, "idc_tipoconcepto", "descripicion"))" class="form-control">
+                                <option value="">Seleccione un Tipo de Concepto</option>
+                            </select>
+                            <span asp-validation-for="Tipo_Concepto" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="AplicaIVA" class="control-label">Aplica IVA</label>
+                            <input asp-for="AplicaIVA" class="form-control" />
+                            <p class="help-block">Editar Aplica IVA</p>
+                            <span asp-validation-for="AplicaIVA" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="cta_cont" class="control-label">Cuenta Contable</label>
+                            <input asp-for="cta_cont" class="form-control" />
+                            <p class="help-block">Editar cta_cont</p>
+                            <span asp-validation-for="cta_cont" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="vsm" class="control-label">UMA</label>
+                            <input asp-for="vsm" class="form-control" />
+                            <p class="help-block">Editar vsm</p>
+                            <span asp-validation-for="vsm" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="obsoleto" class="control-label">obsoleto</label>
+                            <input asp-for="obsoleto" class="form-control" />
+                            <p class="help-block">Editar obsoleto</p>
+                            <span asp-validation-for="obsoleto" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="unidadsat" class="control-label">unidadsat</label>
+                            <input asp-for="unidadsat" class="form-control" />
+                            <p class="help-block">Editar unidadsat</p>
+                            <span asp-validation-for="unidadsat" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="clavesat" class="control-label">clavesat</label>
+                            <input asp-for="clavesat" class="form-control" />
+                            <p class="help-block">Editar clavesat</p>
+                            <span asp-validation-for="clavesat" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="porcentaje" class="control-label">porcentaje</label>
+                            <input asp-for="porcentaje" class="form-control" />
+                            <p class="help-block">Editar porcentaje</p>
+                            <span asp-validation-for="porcentaje" class="text-danger"></span>
+                        </div>
                 <br />
                 <div class="form-group" style="margin-bottom: 15px;">
                     <input type="submit" value="Guardar" class="btn btn-primary" /> |
