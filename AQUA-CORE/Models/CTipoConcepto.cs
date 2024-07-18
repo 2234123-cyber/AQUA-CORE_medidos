@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AQUA_CORE.Models
 {
-    [Table("c_tipoconcepto")]
+    //[Table("c_tipoconcepto")]
     public class CTipoConcepto
     {
         [Key]
@@ -14,7 +14,7 @@ namespace AQUA_CORE.Models
         public string descripicion { get; set; }
 
         // Navegación inversa a CConceptos
-        public ICollection<CConceptos> Conceptos { get; set; }
+        //public ICollection<CConceptos> Conceptos { get; set; }
 
     }
 }

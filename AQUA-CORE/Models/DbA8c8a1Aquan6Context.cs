@@ -2466,40 +2466,6 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
 
 
-        modelBuilder.Entity<CConceptos>(entity =>
-        {
-            // Especificar la tabla para CConceptos
-            entity.ToTable("conceptoscxc");
-
-            // Configurar la relación con CRubros
-            entity.HasOne(e => e.Rubro)
-                .WithMany(r => r.Conceptos)
-                .HasForeignKey(e => e.RubroId)
-                .IsRequired();
-
-            // Configurar la relación con CTipoConcepto
-            entity.HasOne(e => e.Tipo_Concepto)
-                .WithMany(tc => tc.Conceptos)
-                .HasForeignKey(e => e.idc_tipoconcepto)
-                .IsRequired();
-        });
-
-        // Especificar la tabla para CRubros
-        modelBuilder.Entity<CRubros>(entity =>
-        {
-            entity.ToTable("c_rubros");
-        });
-
-        // Especificar la tabla para CTipoConcepto
-        modelBuilder.Entity<CTipoConcepto>(entity =>
-        {
-            entity.ToTable("c_tipoconcepto");
-        });
-
-        // Configuraciones adicionales...
-        modelBuilder
-            .UseCollation("utf8_unicode_ci")
-            .HasCharSet("utf8mb3");
 
 
     }

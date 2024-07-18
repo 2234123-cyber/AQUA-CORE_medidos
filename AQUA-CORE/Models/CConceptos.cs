@@ -16,19 +16,20 @@ namespace AQUA_CORE.Models
         public TipoConcepto Tipo { get; set; }
 
         public double Monto_Inicial { get; set; }
-      
-        
-        public string Rubro { get; set; } // Foreign Key
-     
-        // Navegación
-        public CRubros RubroId { get; set; }
+
+
+        public string Rubro { get; set; }
+        //public CRubros Rubro { get; set; } //Navegacion
+
 
         public byte Sistema { get; set; }
-       
-        public string Tipo_Concepto { get; set; } // Foreign Key
 
-        //Navegación
-        public CTipoConcepto idc_tipoconcepto { get; set; }
+
+
+        // Clave foránea a CTipoConcepto
+        public string Tipo_Concepto { get; set; }
+        //public CTipoConcepto Tipo_Concepto { get; set; } //Navegacion
+
 
         public byte AplicaIVA { get; set; }
 

@@ -59,18 +59,18 @@ namespace AQUA_CORE.Servicios
                                     Id_Concepto = (string)reader["Id_Concepto"],
                                     Descripcion = (string)reader["Descripcion"],
                                     Tipo = (TipoConcepto)Enum.Parse(typeof(TipoConcepto), reader["Tipo"].ToString()),
-                                    Monto_Inicial = (double)reader["Monto_Inicial"],
+                                    Monto_Inicial = Convert.ToDouble(reader["Monto_Inicial"]),
                                     Rubro = (string)reader["Rubro"],
-                                    Sistema = (byte)reader["Sistema"],
+                                    Sistema = Convert.ToByte(reader["Sistema"]),
                                     Tipo_Concepto = (string)reader["Tipo_Concepto"],
-                                    AplicaIVA = (byte)reader["AplicaIVA"],
+                                    AplicaIVA = Convert.ToByte(reader["AplicaIVA"]),
                                     cta_cont = (string)reader["cta_cont"],
-                                    vsm = (double)reader["vsm"],
-                                    obsoleto = (byte)reader["obsoleto"],
+                                    vsm = Convert.ToDouble(reader["vsm"]),
+                                    obsoleto = Convert.ToByte(reader["obsoleto"]),
                                     unidadsat = (string)reader["unidadsat"],
                                     clavesat = (string)reader["clavesat"],
-                                    porcentaje = (double)reader["porcentaje"]
-                                   
+                                    porcentaje = Convert.ToDouble(reader["porcentaje"])
+
                                 };
 
                                 listado.Add(objConceptos);
@@ -105,7 +105,7 @@ namespace AQUA_CORE.Servicios
                         //Reemplazar con el modelo recibido de acuerdo al caso
                         insertCommand.Parameters.AddWithValue("@Value1", objConceptos.Id_Concepto);
                         insertCommand.Parameters.AddWithValue("@Value2", objConceptos.Descripcion);
-                        insertCommand.Parameters.AddWithValue("@Value3", objConceptos.Tipo);
+                        insertCommand.Parameters.AddWithValue("@Value3", objConceptos.Tipo.ToString());
                         insertCommand.Parameters.AddWithValue("@Value4", objConceptos.Monto_Inicial);
                         insertCommand.Parameters.AddWithValue("@Value5", objConceptos.Rubro);
                         insertCommand.Parameters.AddWithValue("@Value6", objConceptos.Sistema);
