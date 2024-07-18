@@ -1,13 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+
 
 namespace AQUA_CORE.Models;
 
 public partial class CPaise
 {
+    [Required(ErrorMessage = "El campo ID País es requerido")]
     public int Idpais { get; set; }
 
+    [Required(ErrorMessage = "El campo Código es requerido")]
     public string Codigo { get; set; } = null!;
 
+    [Required(ErrorMessage = "El campo País es requerido")]
     public string Pais { get; set; } = null!;
 }

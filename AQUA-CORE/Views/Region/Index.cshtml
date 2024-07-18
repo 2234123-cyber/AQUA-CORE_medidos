@@ -4,10 +4,11 @@
 
     @{
         ViewData["Title"] = "Index";
-        Layout = "~/Views/Shared/_Layout.cshtml";
+        Layout = "~/Views/shared/Catalogos.cshtml";
     }
-
-    <div class="card" style="margin-top:10px">
+    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
+    <div class="card-mt" >
         <div class="card-header">Regiones</div>
         <div class="card-body">
 
@@ -59,7 +60,9 @@
             </div>
         </div>
     </div>
+    </div>
 </div>
+
 <div>
     <nav id="pagination" aria-label="Page navigation example">
         @if (ViewBag.TotalPages > 1)

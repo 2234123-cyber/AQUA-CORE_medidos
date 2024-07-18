@@ -9,7 +9,7 @@
 
 }
 
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt">
         <div class="card-header">Editar</div>
         <div class="card-body">
 
@@ -21,7 +21,7 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Id" />
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="IdCalle" class="control-label">Id Calle</label>
+                <label asp-for="IdCalle" class="control-label">ID de la Calle</label>
                 <input asp-for="IdCalle" maxlength="5" class="form-control" />
                     <p class="help-block">Editar el ID</p>
                 <span asp-validation-for="IdCalle" class="text-danger"></span>
@@ -48,10 +48,12 @@
             </div>
         </div>
 </div>
-       
 
 
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}
 
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+        }
+    }

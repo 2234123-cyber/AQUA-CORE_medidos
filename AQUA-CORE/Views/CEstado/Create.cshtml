@@ -10,7 +10,7 @@
 }
 
 
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt">
         <div class="card-header">Editar</div>
         <div class="card-body">
 
@@ -21,18 +21,18 @@
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Estado" class="control-label"></label>
-                    <input asp-for="Estado" class="form-control" placeholder="Ingresar el nombre del estado" />
+                    <label asp-for="Estado" class="control-label">Estado</label>
+                    <input asp-for="Estado" class="form-control" placeholder="Ingresar el Nombre del Estado" />
                 <span asp-validation-for="Estado" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Idpais" class="control-label">Id Pais</label>
-                    <input asp-for="Idpais" class="form-control" placeholder="Ingresar el id del pais" />
+                    <label asp-for="Idpais" class="control-label">ID Pais</label>
+                    <input asp-for="Idpais" class="form-control" placeholder="Ingresar el ID del País" />
                 <span asp-validation-for="Idpais" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="CEstado1" class="control-label">Clave estado</label>
-                    <input asp-for="CEstado1" class="form-control" placeholder="Ingresar la calve del estado" />
+                    <label asp-for="CEstado1" class="control-label">Clave Estado</label>
+                    <input asp-for="CEstado1" class="form-control" placeholder="Ingresar la Calve del Estado" />
                 <span asp-validation-for="CEstado1" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
@@ -44,11 +44,13 @@
             </div>
         </div>
 </div>
-
-
-
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-    <partial name="_ValidationScriptsPartial"/>
-}
 </div>
+
+
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+        }
+    }

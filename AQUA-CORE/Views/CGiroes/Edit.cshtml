@@ -3,11 +3,11 @@
 
 @{
     ViewData["Title"] = "Edit";
-        Layout = "~/Views/Shared/_Layout.cshtml";
+        Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
 
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Editar</div>
         <div class="card-body">
 
@@ -19,28 +19,28 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="IdcodGir" />
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Codgir" class="control-label"></label>
+                    <label asp-for="Codgir" class="control-label">Código de Giro</label>
                 <input asp-for="Codgir" maxlength="3" class="form-control" />
                     <p class="help-block">Editar el codigo de giro</p>
 
                 <span asp-validation-for="Codgir" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Descripcion" class="control-label"></label>
+                    <label asp-for="Descripcion" class="control-label">Descripción del Giro</label>
                 <input asp-for="Descripcion" maxlength="80" class="form-control" />
                     <p class="help-block">Editar la descripcion del giro</p>
 
                 <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="NUsuarios" class="control-label"></label>
+                    <label asp-for="NUsuarios" class="control-label">Número de Usuarios</label>
                 <input asp-for="NUsuarios" maxlength="19.2" class="form-control" />
                     <p class="help-block">Editar el numero de usuario</p>
 
                 <span asp-validation-for="NUsuarios" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="ProAnual" class="control-label"></label>
+                    <label asp-for="ProAnual" class="control-label">Promedio Anual</label>
                 <input asp-for="ProAnual" maxlength="19.2" class="form-control" />
                     <p class="help-block">Editar el promedio anual</p>
 
@@ -59,10 +59,9 @@
 
 
 
-@section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
             <partial name="_ValidationScriptsPartial" />
-
+        }
     }
-}

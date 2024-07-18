@@ -7,10 +7,10 @@
 
     @{
         ViewData["Title"] = "Crear";
-        Layout = "~/Views/Shared/_Layout.cshtml";
+        Layout = "~/Views/shared/Catalogos.cshtml";
     }
-
-    <div class="card" style="margin-top:10px">
+    
+    <div class="card-mt">
         <div class="card-header">Crear</div>
         <div class="card-body">
 
@@ -25,22 +25,22 @@
                     <span asp-validation-for="clave" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Descripcion" class="control-label"></label>
+                    <label asp-for="Descripcion" class="control-label">Descripción</label>
                     <input asp-for="Descripcion" class="form-control" placeholder="Ingresar la descripción" />
                     <span asp-validation-for="Descripcion" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Accion" class="control-label"></label>
+                    <label asp-for="Accion" class="control-label">Acción</label>
                     <input asp-for="Accion" class="form-control" placeholder="Ingresar la Acción" />
                     <span asp-validation-for="Accion" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="NodeMeses" class="control-label"></label>
+                    <label asp-for="NodeMeses" class="control-label">Número de Meses</label>
                     <input asp-for="NodeMeses" class="form-control" placeholder="Ingresar el número de meses" />
                     <span asp-validation-for="NodeMeses" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="CambiarEstado" class="control-label"></label>
+                    <label asp-for="CambiarEstado" class="control-label">Cambiar de Estado</label>
                     <input asp-for="CambiarEstado" class="form-control" placeholder="Ingresar el Cambio de Estado" />
                     <span asp-validation-for="CambiarEstado" class="text-danger"></span>
                 </div>
@@ -56,6 +56,7 @@
     </div>
         </div>
     </div>
+</div>
 
 
     @section Scripts {

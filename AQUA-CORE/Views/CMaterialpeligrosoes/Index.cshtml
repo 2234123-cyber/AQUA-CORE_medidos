@@ -3,60 +3,61 @@
 
     @{
         ViewData["Title"] = "Index";
-        Layout = "~/Views/Shared/_Layout.cshtml";
+        Layout = "~/Views/shared/Catalogos.cshtml";
     }
-
-    <div class="card" style="margin-top:10px">
+    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
+    <div class="card-mt" >
         <div class="card-header">Material Peligroso</div>
         <div class="card-body">
 
     <p>
-        <a asp-action="Create" class="btn btn-outline-secondary">Agregar un Material Peligroso</a>
+        <a asp-action="Create" class="btn btn-outline-primary">Agregar un Material Peligroso</a>
     </p>
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
         <thead class="table-dark" width: 100%;>
             <tr>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Clave del Material Peligroso
                 </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Descripción
                 </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Clase div
                 </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Peligro Sec
                 </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Grupo Emb Env
                 </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Disp Esp
                 </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Cant Lim
                 </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Cant Exp
                 </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Embalaje
                 </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Rig
                 </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Cisternas
                 </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Contenedores
                 </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Fecha Inicial
                 </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Fecha Final
                 </th>
                 <th></th>
@@ -120,6 +121,8 @@
             </div>
         </div>
     </div>
+    </div>
+</div>
 
     <script>
         // Espera a que el documento esté listo

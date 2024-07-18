@@ -2,11 +2,11 @@
 
 @{
     ViewData["Title"] = "Edit";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
 
-<div class="card" style="margin-top:10px">
+<div class="card-mt" >
     <div class="card-header">Editar</div>
     <div class="card-body">
 
@@ -18,7 +18,7 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Idtestacion" />
             <div class="form-group">
-                <label asp-for="ClaveEstacion" class="control-label">Clave de estacion</label>
+                <label asp-for="ClaveEstacion" class="control-label">Clave de estación</label>
                 <input asp-for="ClaveEstacion" class="form-control" />
 
                 <p class="help-block">Editar la clave de la estacion</p>
@@ -26,7 +26,7 @@
                 <span asp-validation-for="ClaveEstacion" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="DescripcionEstacion" class="control-label">Descripcion de estacion</label>
+                <label asp-for="DescripcionEstacion" class="control-label">Descripción de Estación</label>
                 <input asp-for="DescripcionEstacion" class="form-control" />
 
                 <p class="help-block">Editar la descripcion</p>
@@ -34,7 +34,7 @@
                 <span asp-validation-for="DescripcionEstacion" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="ClaveTransporte" class="control-label"> Clave de transporte</label>
+                <label asp-for="ClaveTransporte" class="control-label"> Clave de Transporte</label>
                 <input asp-for="ClaveTransporte" class="form-control" />
 
                 <p class="help-block">Editar la clave del transporte</p>
@@ -42,12 +42,12 @@
                 <span asp-validation-for="ClaveTransporte" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Fivigencia" class="control-label">Fecha de inicio de la vigencia</label>
+                <label asp-for="Fivigencia" class="control-label">Fecha de Inicio de la Vigencia</label>
                 <input asp-for="Fivigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" />
                 <span asp-validation-for="Fivigencia" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Ffvigencia" class="control-label">Fecha de finalizacion de la vigencia</label>
+                <label asp-for="Ffvigencia" class="control-label">Fecha de Finalización de la Vigencia</label>
                 <input asp-for="Ffvigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" />
                 <span asp-validation-for="Ffvigencia" class="text-danger"></span>
             </div>
@@ -62,5 +62,8 @@
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
 }

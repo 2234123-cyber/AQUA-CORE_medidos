@@ -8,7 +8,7 @@
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Agregar</div>
         <div class="card-body">
 <h4>Clave unidad</h4>
@@ -19,12 +19,12 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="ClaveUnidad" class="control-label">Clave Unidad</label>
-                    <input asp-for="ClaveUnidad" class="form-control" placeholder="Ingresar la clave de la unidad" />
+                    <input asp-for="ClaveUnidad" class="form-control" placeholder="Ingresar la Clave de la Unidad" />
                 <span asp-validation-for="ClaveUnidad" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Nombre" class="control-label">Nombre</label>
-                    <input asp-for="Nombre" class="form-control" placeholder="Ingresar el nombre de la unidad" />
+                    <input asp-for="Nombre" class="form-control" placeholder="Ingresar el Nombre de la Unidad" />
                 <span asp-validation-for="Nombre" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
@@ -39,6 +39,9 @@
 
 
 
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+        }
+    }

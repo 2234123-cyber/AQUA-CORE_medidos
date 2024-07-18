@@ -5,37 +5,38 @@
     ViewData["Title"] = "Index";
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
-
+    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
 @* <h1>Códigos transporte aéreos</h1> *@
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt">
         <div class="card-header">Códigos transporte aéreos</div>
         <div class="card-body">
 
 <p>
     <a asp-action="Create" class="btn btn-outline-primary">Agregar</a>
-    <a asp-action="Pdf" class="btn btn-outline-primary">Imprimir catálogo</a>
-        <a asp-action="DescargarExcel" class="btn btn-outline-primary">Imprimir catálogo excel</a>
+    <a asp-action="Pdf" class="btn btn-outline-warning">Imprimir catálogo</a>
+    <a asp-action="DescargarExcel" class="btn btn-outline-success">Imprimir catálogo excel</a>
 </p>
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
     <thead class="table-dark" width: 100%;>
         <tr>
-            <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                 Clave
             </th>
-            <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                Nacionalidad
             </th>
-            <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                 Aerolínea
             </th>
-            <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                 Designador
             </th>
-            <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                 Fecha de inicio de la vigencia
             </th>
-            <th scope="col" style="margin-bottom: 15px;">
+            <th scope="col" class="th-mb">
                 Fecha de finalización de la vigencia
             </th>
             <th></th>
@@ -75,6 +76,8 @@
         </div>
     </div>
 </div>
+</div>
+
     <div>
         <nav id="pagination" aria-label="Page navigation example">
             @if (ViewBag.TotalPages > 1)

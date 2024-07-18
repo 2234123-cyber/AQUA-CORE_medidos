@@ -7,7 +7,7 @@
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Agregar</div>
         <div class="card-body">
 
@@ -19,17 +19,17 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="CColonia" class="control-label">Colonia</label>
-                    <input asp-for="CColonia" class="form-control" placeholder="Ingresar el codigo de la colonia" />
+                    <input asp-for="CColonia" class="form-control" placeholder="Ingresar el Código de la Colonia" />
                 <span asp-validation-for="CColonia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="CCodigoPostal" class="control-label">Codigo Postal</label>
-                    <input asp-for="CCodigoPostal" class="form-control" placeholder="Ingresar el codigo postal de la colonia" />
+                    <label asp-for="CCodigoPostal" class="control-label">Código Postal</label>
+                    <input asp-for="CCodigoPostal" class="form-control" placeholder="Ingresar el Código Postal de la Colonia" />
                 <span asp-validation-for="CCodigoPostal" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="NomAsentamiento" class="control-label">Nombre de la Colonia</label>
-                    <input asp-for="NomAsentamiento" class="form-control" placeholder="Ingresar el nombre del asentamiento de la colonia" />
+                    <label asp-for="NomAsentamiento" class="control-label">Nombre del Asentamiento</label>
+                    <input asp-for="NomAsentamiento" class="form-control" placeholder="Ingresar el Nombre del Asentamiento de la Colonia" />
                 <span asp-validation-for="NomAsentamiento" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
@@ -44,6 +44,9 @@
 
 
 
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+        }
+    }

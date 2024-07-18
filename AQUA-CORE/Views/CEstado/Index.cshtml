@@ -8,7 +8,7 @@
         }
 
         <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
-      
+    <div class="table-vigma-container">
 
         <div style="margin-left:10px;margin-right:10px;margin-top:10px">
 
@@ -17,21 +17,21 @@
                 <div class="card-body">
 
                     <p>
-                        <a asp-action="Create" class="btn btn-info">Agregar nuevo estado</a>
-                        <a asp-action="Pdf" class="btn btn-info">Imprimir Listado</a>
-                        <a asp-action="Excel" class="btn btn-info">Excel</a>
+                        <a asp-action="Create" class="btn btn-outline-primary">Agregar nuevo estado</a>
+                        <a asp-action="Pdf" class="btn btn-outline-warning">Imprimir Listado</a>
+                        <a asp-action="Excel" class="btn btn-outline-success">Excel</a>
                     </p>
 
                     <div class="vigma-container">
                         <table class="table-vigma">
                             <tr>
-                                <th scope="col" style="margin-bottom: 15px;">
+                                <th scope="col" class="th-mb">
                                     Estado
                                 </th>
-                                <th scope="col" style="margin-bottom: 15px;">
+                                <th scope="col" class="th-mb">
                                     ID del Pais
                                 </th>
-                                <th scope="col" style="margin-bottom: 15px;">
+                                <th scope="col" class="th-mb">
                                     Clave del Estado
                                 </th>
                                 <th></th>
@@ -59,7 +59,19 @@
                             }
 
                         </table>
+                    </div>
 
+
+
+
+                </div>
+            </div>
+        </div>
+    
+</div>
+
+
+<div>
                         <nav id="pagination" aria-label="Page navigation example" style="margin-top">
 
                             <ul class="pagination justify-content-center">
@@ -96,15 +108,7 @@
                             </ul>
 
                         </nav>
-                    </div>
-
-
-
-
-                </div>
-            </div>
-</div>
-
+    </div>
             <script>
     // Manejar clics en los enlaces de paginación
     document.getElementById("pagination").addEventListener("click", function (e) {

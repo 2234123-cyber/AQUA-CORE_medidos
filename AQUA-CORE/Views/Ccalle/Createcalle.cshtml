@@ -7,7 +7,7 @@
     ViewData["Title"] = "Createcalle";
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Agregar</div>
         <div class="card-body">
 
@@ -19,7 +19,7 @@
         <form asp-action="Createcalle">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="IdCalle" class="control-label">Id Calle</label>
+                <label asp-for="IdCalle" class="control-label">ID de la Calle</label>
                     <input asp-for="IdCalle" maxlength="5" class="form-control" placeholder="Ingresar el ID de la calle"/>
                 <span asp-validation-for="IdCalle" class="text-danger"></span>
             </div>
@@ -46,6 +46,9 @@
 
 
 
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+        }
+    }

@@ -5,11 +5,11 @@
 
     @{
         ViewData["Title"] = "Crear";
-        Layout = "~/Views/Shared/_Layout.cshtml";
+        Layout = "~/Views/shared/Catalogos.cshtml";
     }
 
 
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Agregar</div>
         <div class="card-body">
 
@@ -21,17 +21,17 @@
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="id_fuente" class="control-label">ID Fuente</label>
-                    <input asp-for="id_fuente" maxlength="3" class="form-control" placeholder="Ingresar la ID de la fuente" />
+                    <input asp-for="id_fuente" maxlength="3" class="form-control" placeholder="Ingresar la ID de la Fuente" />
                     <span asp-validation-for="id_fuente" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="NombreFuenteAbastecimiento" class="control-label">Nombre de la Fuente</label>
-                    <input asp-for="NombreFuenteAbastecimiento" class="form-control" placeholder="Ingresar el nombre de la fuente" />
+                    <input asp-for="NombreFuenteAbastecimiento" class="form-control" placeholder="Ingresar el Nombre de la Fuente" />
                     <span asp-validation-for="NombreFuenteAbastecimiento" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="MetrosCubicos" class="control-label">Metros Cubicos</label>
-                    <input asp-for="MetrosCubicos" maxlength="3" class="form-control" placeholder="Ingresar los metros cubicos" />
+                    <label asp-for="MetrosCubicos" class="control-label">Metros Cúbicos</label>
+                    <input asp-for="MetrosCubicos" maxlength="3" class="form-control" placeholder="Ingresar los Metros cúbicos" />
                     <span asp-validation-for="MetrosCubicos" class="text-danger"></span>
                 </div>
               
@@ -44,13 +44,14 @@
         </div>
     </div>
 
-    @section Scripts {
-        @{
-            await Html.RenderPartialAsync("_ValidationScriptsPartial");
-            <partial name="_ValidationScriptsPartial" />
-        }
-    }
         </div>
     </div>
 </div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
+}
 

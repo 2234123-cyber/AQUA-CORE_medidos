@@ -6,6 +6,7 @@ namespace AQUA_CORE.Models;
 
 public partial class CBrigadum
 {
+    [Required(ErrorMessage = "El campo ID es requerido")]
     public int Id { get; set; }
 
     [Required(ErrorMessage = "El campo Nombre es obligatorio.")]

@@ -7,7 +7,7 @@
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Editar</div>
         <div class="card-body">
 
@@ -20,30 +20,30 @@
             <input type="hidden" asp-for="Idcontenedor" />
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="CColonia" class="control-label">Colonia</label>
-                <input asp-for="CColonia" class="form-control" placeholder="Editar colonia" />
+                <input asp-for="CColonia" class="form-control" placeholder="Editar Colonia" />
                     <p class="help-block" style="color: #555; font-style: italic;">Editar colonia.</p>
                 <span asp-validation-for="CColonia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="CCodigoPostal" class="control-label">Código postal</label>
+                <label asp-for="CCodigoPostal" class="control-label">Código Postal</label>
                     <input asp-for="CCodigoPostal" class="form-control" placeholder="Editar el código postal" />
                     <p class="help-block" style="color: #555; font-style: italic;">Editar el código postal.</p>
                 <span asp-validation-for="CCodigoPostal" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="NomAsentamiento" class="control-label">Nombre del asentamiento</label>
+                <label asp-for="NomAsentamiento" class="control-label">Nombre del Asentamiento</label>
                     <input asp-for="NomAsentamiento" class="form-control" placeholder="Editar el nombre del asentamiento" />
                     <p class="help-block" style="color: #555; font-style: italic;">Editar el nombre del asentamiento.</p>
                 <span asp-validation-for="NomAsentamiento" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Fivigencia" class="control-label">Fecha inicial de vigencia</label>
+                <label asp-for="Fivigencia" class="control-label">Fecha Inicial de Vigencia</label>
                     <input asp-for="Fivigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Editar la fecha inicial de vigencia" />
                     <p class="help-block" style="color: #555; font-style: italic;">Editar la fecha inicial de la vigencia.</p>
                 <span asp-validation-for="Fivigencia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Ffvigencia" class="control-label">Fecha final de vigencia</label>
+                <label asp-for="Ffvigencia" class="control-label">Fecha Final de Vigencia</label>
                     <input asp-for="Ffvigencia" class="form-control" type="date" asp-format="{0:dd-MM-yyyy}" placeholder="Editar la fecah final de vigencia" />
                     <p class="help-block" style="color: #555; font-style: italic;">Editar la fecha final de la vigencia.</p>
                 <span asp-validation-for="Ffvigencia" class="text-danger"></span>
@@ -59,6 +59,10 @@
 </div>
 
 
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+        }
+    }

@@ -4,22 +4,23 @@
 
 @{
     ViewData["Title"] = "Index";
-        Layout = "~/Views/Shared/_Layout.cshtml";
-}
-
+        Layout = "~/Views/shared/Catalogos.cshtml";
+    }
+    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
 @* <h1>Estados de predio</h1> *@
-    <div class="card" style="margin-top:10px">
+    <div class="card-mt" >
         <div class="card-header">Estados de predio</div>
         <div class="card-body">
 
 <p>
-        <a asp-action="Create" class="btn btn-outline-secondary">Agregar un estado predio</a>
+        <a asp-action="Create" class="btn btn-outline-primary">Agregar un estado predio</a>
 </p>
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
         <thead class="table-dark" width: 100%;>
         <tr>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Descripción
                 </th>
             <th></th>
@@ -44,6 +45,8 @@
         </div>
     </div>
 </div>
+</div>
+
     <div>
         <nav id="pagination" aria-label="Page navigation example">
             @if (ViewBag.TotalPages > 1)

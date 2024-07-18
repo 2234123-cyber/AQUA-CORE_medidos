@@ -6,13 +6,14 @@
     ViewData["Title"] = "Index";
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
-
-    <div class="card" style="margin-top:10px">
+    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
+    <div class="card-mt" >
         <div class="card-header">Brigadas</div>
         <div class="card-body">
 
 <p>
-        <a asp-action="Create" class="btn btn-outline-secondary">Agregar Brigada</a>
+        <a asp-action="Create" class="btn btn-outline-primary">Agregar Brigada</a>
     </p>
             <div class="vigma-container">
 
@@ -20,13 +21,13 @@
                 <table class="table-vigma" width: 100%;>
     <thead class="table-dark" width: 100%;>
         <tr>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Id
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Nombre
             </th>
-                <th scope="col" style="margin-bottom: 15px;">
+                <th scope="col" class="th-mb">
                     Telefono
             </th>
             <th></th>
@@ -46,7 +47,7 @@
                 <td>
                     @Html.DisplayFor(modelItem => item.Telefono)
                 </td>
-                    <td style="margin-bottom: 15px;">
+                    <td class="th-mb">
                         <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary">Editar</a> |
                     <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-secondary">Detalles</a> |
                         <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
@@ -57,6 +58,7 @@
 </table>
             </div>
         </div>
+    </div>
     </div>
 </div>
 <script>
