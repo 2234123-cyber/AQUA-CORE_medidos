@@ -1,5 +1,4 @@
-
-	 <Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
@@ -65,4 +64,4 @@
     <Folder Include="Views\NewFolder1\" />
     <Folder Include="wwwroot\Estilos\Vigma\NewFolder\" />
   </ItemGroup>
-
+</Project>
