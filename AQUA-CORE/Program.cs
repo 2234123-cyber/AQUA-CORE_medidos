@@ -7,6 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddTransient<IPdfServicioCatalogo, PdfServicioCatalogos>();
+
 // Se copia una línea igual a está pero reemplazando el parametro de la interfaz y el nombre de la clase que contiene los métodos
 builder.Services.AddTransient<IRepositorioRegion, RepositorioRegion>();
 builder.Services.AddTransient<IRepositorioAlgoritmos, RepositorioAlgoritmo>();
@@ -19,6 +21,7 @@ builder.Services.AddTransient<IRepositorioFuentesAbastecimiento, RepositorioFuen
 
 builder.Services.AddTransient<IRepositorioSituacion, RepositorioSituacion>();
 builder.Services.AddTransient<IRepositorioVUsuarios, RepositorioVUsuarios>();
+builder.Services.AddSingleton<IRespositorioDatosEmpresa, RepositorioDatosEmpresa>();
 
 builder.Services.AddTransient<IRepositorioComunidades, RepositorioComunidad>();
 builder.Services.AddTransient<IRepositorioRubros, RepositorioRubro>();

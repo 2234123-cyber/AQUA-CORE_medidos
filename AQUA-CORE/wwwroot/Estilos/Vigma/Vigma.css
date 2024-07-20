@@ -1372,6 +1372,53 @@ fieldset[disabled] .navbar-Vigma-inverse .btn-link:focus {
         border-radius: 1rem;
     }
 
+.table-vigma-empresa {
+    position: relative;
+    line-height: 1.5;
+    overflow-x: auto;
+    overflow-y: auto;
+    max-width: 100%;
+    border-collapse: collapse;
+    font-size: 1em;
+    border-radius: 10px;
+    margin: 20px auto;
+    border: 1px solid #ccc;
+    width: 80%;
+}
+
+    .table-vigma-empresa td, .table-vigma-empresa th {
+        padding: 10px;
+        border: 1px solid #ccc;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+    }
+
+    .table-vigma-empresa tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .table-vigma-empresa tr:nth-child(odd) {
+        background-color: #fff;
+    }
+
+    .table-vigma-empresa td:first-child {
+        font-weight: bold;
+    }
+
+    .table-vigma-empresa img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+
+@media screen and (max-width: 600px) {
+    .table-vigma-empresa {
+        width: 100%;
+    }
+}
+
 
     /*Styles.css para cards*/
 

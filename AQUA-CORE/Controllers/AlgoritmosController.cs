@@ -27,12 +27,15 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioAlgoritmos repositorioalgoritmos;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-
-        public AlgoritmosController(IRepositorioAlgoritmos repoitorioAlgoritmos)
+        public AlgoritmosController(IRepositorioAlgoritmos repositorioAlgoritmos, IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCatalogo pdfService)
         {
 
-            this.repositorioalgoritmos = repoitorioAlgoritmos;
+            this.repositorioalgoritmos = repositorioAlgoritmos;
+            this._datosEmpresaService = repositorioEmpresa;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -132,16 +135,98 @@ namespace AQUA_CORE.Controllers
 
 
 
+
+        public async Task<IActionResult> Eliminar(string id)
+        {
+            try
+            {
+                var sector = await repositorioalgoritmos.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+                return View(sector);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+        [HttpPost, ActionName("Eliminar")]
+        [ValidateAntiForgeryToken]
+        [HttpPost]
+        public async Task<IActionResult> ConfirmarEliminacion(string id)
+        {
+            try
+            {
+                var sector = await repositorioalgoritmos.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+                return View(sector);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [ActionName("EliminarConfirmado")]
+        public async Task<IActionResult> EliminarConfirmado(string id)
+        {
+            try
+            {
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+
+
+        public async Task<IActionResult> GenerarReportePDFAlgoritmos()
+        {
+            // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
+            IEnumerable<Algoritmos> enumerableAlgoritmos = await repositorioalgoritmos.ObtenerListado();
+            List<Algoritmos> listadoAlgoritmos = enumerableAlgoritmos.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoAlgoritmos);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteAlgoritmos.pdf");
+        }
+
+
         public async Task<IActionResult> Pdf()
         {
             //Variable string igualado con DateTime para obtener la fecha
             string date1 = DateTime.UtcNow.ToString("dd-MM-yyyy");
 
-            
+
 
 
             // Obtener el logotipo de la empresa
-            byte[] logotipoBytes = await repositorioalgoritmos.ObtenerLogotipoEmpresaAsync();
+            //byte[] logotipoBytes = await repositorioalgoritmos.ObtenerLogotipoEmpresaAsync();
+
+
+
+            var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync();
 
             // Se crea un MemoryStream para almacenar el PDF generado
             MemoryStream ms = new MemoryStream();
@@ -158,22 +243,22 @@ namespace AQUA_CORE.Controllers
             var listadoAlgoritmos = await repositorioalgoritmos.ObtenerListado();
 
             doc.Add(new Paragraph("COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO").SetTextAlignment(TextAlignment.CENTER).SetFontSize(11));
-            string nombreEmpresa = await repositorioalgoritmos.ObtenerNombreEmpresaAsync();
+            //string nombreEmpresa = await repositorioalgoritmos.ObtenerNombreEmpresaAsync();
 
 
             // Agregar el nombre de la empresa al documento PDF
-            doc.Add(new Paragraph(nombreEmpresa).SetTextAlignment(TextAlignment.CENTER).SetFontSize(10).SetBold());
+            doc.Add(new Paragraph(datosEmpresa.Nombre_Empresa).SetTextAlignment(TextAlignment.CENTER).SetFontSize(10).SetBold());
 
 
 
-            if (logotipoBytes == null || logotipoBytes.Length == 0)
+            if (datosEmpresa.Logo_Empresa == null || datosEmpresa.Logo_Empresa.Length == 0)
             {
                 // Manejar el caso en que el logotipo no se cargue correctamente
                 return BadRequest("No se pudo cargar el logotipo de la empresa.");
             }
 
             // Convertir el logotipo a ImageData para usarlo en el PDF
-            ImageData logotipoData = ImageDataFactory.Create(logotipoBytes);
+            ImageData logotipoData = ImageDataFactory.Create(datosEmpresa.Logo_Empresa);
 
             // Crear el documento PDF y agregar el logotipo
             Image logo = new Image(logotipoData).ScaleToFit(50, 50); // Ajusta el tamaño según sea necesario
@@ -307,66 +392,6 @@ namespace AQUA_CORE.Controllers
                 return View("Error");
             }
         }
-
-
-
-
-
-        public async Task<IActionResult> Eliminar(string id)
-        {
-            try
-            {
-                var sector = await repositorioalgoritmos.ObtenerDetalleAsync(id);
-                if (sector == null)
-                {
-                    return NotFound();
-                }
-                return View(sector);
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
-                return View("Error");
-            }
-        }
-
-        [HttpPost, ActionName("Eliminar")]
-        [ValidateAntiForgeryToken]
-        [HttpPost]
-        public async Task<IActionResult> ConfirmarEliminacion(string id)
-        {
-            try
-            {
-                var sector = await repositorioalgoritmos.ObtenerDetalleAsync(id);
-                if (sector == null)
-                {
-                    return NotFound();
-                }
-                return View(sector);
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
-                return View("Error");
-            }
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [ActionName("EliminarConfirmado")]
-        public async Task<IActionResult> EliminarConfirmado(string id)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
-                return View("Error");
-            }
-        }
-
 
 
     }

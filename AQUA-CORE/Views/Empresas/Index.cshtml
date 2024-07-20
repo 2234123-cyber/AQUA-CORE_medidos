@@ -3,132 +3,96 @@
 
 @{
     ViewData["Title"] = "Index";
-        Layout = "~/Views/shared/Catalogos.cshtml";
+        Layout = "~/Views/Shared/_Layout.cshtml";
+        <link rel="stylesheet" href="~/Estilos/Vigma/Vigma.css" />
 }
     <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
 
     <div class="table-vigma-container">
 
-    <div class="card-mt" >
-        <div class="card-header">Lista de la Empresa</div>
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Datos de la empresa</div>
         <div class="card-body">
-
-<p>
-    <a asp-action="Create" class="btn btn-outline-primary">Agregar Nuevo</a>
-</p>
             <div class="vigma-container">
-                <table class="table-vigma" width: 100%;>
-    <thead class="table-dark" width: 100%;>
-        <tr>
-            <th>
-                Nombre de la Empresa
-            </th>
-            <th>
-                Nombre del Administrador de la Empresa
-            </th>
-            <th>
-                Domicilio de la Empresa
-            </th>
-            <th>
-                Colonia de la Empresa
-            </th>
-            <th>
-                Poblacion de la Empresa
-            </th>
-            <th>
-                Provincia de la Empresa
-            </th>
-            <th>
-                Codigo Postal de laEmpresa
-            </th>
-            <th>
-                Email de la Empresa
-            </th>
-            <th>
-                RFC de la Empresa
-            </th>
-            <th>
-                Siglas de la Empresa
-            </th>
-            <th>
-                Logo de la Empresa
-            </th>
-            <th>
-               Folio Ord de Trabajo
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Nombre_Empresa)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Nom_Admin_Empresa)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Domicilio_Empresa)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Colonia_Empresa)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Poblacion_Empresa)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Provincia_Empresa)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Cod_Postal_Empresa)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Email_Empresa)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.RFC_Empresa)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Siglas_Empresa)
-            </td>
-            <td>
-                @if(item.Logo_Empresa != null && item.Logo_Empresa.Length > 0)
-                    {
-      
-                        <img src="data:image;base64,@Convert.ToBase64String(item.Logo_Empresa)" alt="Logo" width="100" height="100" />
-                }else{
-                    <p>Imagen no Encontrada</p>
-                }
-
-                   
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Folio_OrdTrabajo)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Cod_Empresa" class="btn btn-outline-primary">Editar</a> |
-                    <a asp-action="Details" asp-route-id="@item.Cod_Empresa" class="btn btn-outline-secondary">Detalles</a> |
-                    <a asp-action="Delete" asp-route-id="@item.Cod_Empresa" class="btn btn-outline-danger">Eliminar</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+                <table class="table-vigma-empresa">
+                    <thead class="table-dark">
+                        <!-- Si deseas encabezados, descomenta esta sección -->
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>Nombre de la Empresa</td>
+                                <td>@Html.DisplayFor(modelItem => item.Nombre_Empresa)</td>
+                            </tr>
+                            <tr>
+                                <td>Nombre del Administrador de la Empresa</td>
+                                <td>@Html.DisplayFor(modelItem => item.Nom_Admin_Empresa)</td>
+                            </tr>
+                            <tr>
+                                <td>Domicilio de la Empresa</td>
+                                <td>@Html.DisplayFor(modelItem => item.Domicilio_Empresa)</td>
+                            </tr>
+                            <tr>
+                                <td>Colonia de la Empresa</td>
+                                <td>@Html.DisplayFor(modelItem => item.Colonia_Empresa)</td>
+                            </tr>
+                            <tr>
+                                <td>Población de la Empresa</td>
+                                <td>@Html.DisplayFor(modelItem => item.Poblacion_Empresa)</td>
+                            </tr>
+                            <tr>
+                                <td>Provincia de la Empresa</td>
+                                <td>@Html.DisplayFor(modelItem => item.Provincia_Empresa)</td>
+                            </tr>
+                            <tr>
+                                <td>Código Postal de la Empresa</td>
+                                <td>@Html.DisplayFor(modelItem => item.Cod_Postal_Empresa)</td>
+                            </tr>
+                            <tr>
+                                <td>Email de la Empresa</td>
+                                <td>@Html.DisplayFor(modelItem => item.Email_Empresa)</td>
+                            </tr>
+                            <tr>
+                                <td>RFC de la Empresa</td>
+                                <td>@Html.DisplayFor(modelItem => item.RFC_Empresa)</td>
+                            </tr>
+                            <tr>
+                                <td>Siglas de la Empresa</td>
+                                <td>@Html.DisplayFor(modelItem => item.Siglas_Empresa)</td>
+                            </tr>
+                            <tr>
+                                <td>Logo de la Empresa</td>
+                                <td>
+                                    @if (item.Logo_Empresa != null && item.Logo_Empresa.Length > 0)
+                                    {
+                                        <img src="data:image;base64,@Convert.ToBase64String(item.Logo_Empresa)" alt="Logo" />
+                                    }
+                                    else
+                                    {
+                                        <p>Imagen no Encontrada</p>
+                                    }
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Folio Ord de Trabajo</td>
+                                <td>@Html.DisplayFor(modelItem => item.Folio_OrdTrabajo)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
-    </div>
-</div>
-<div>
+
+
+@*<div>
     <nav id="pagination" aria-label="Page navigation example">
         @if (ViewBag.TotalPages > 1)
         {
             <ul class="pagination justify-content-center">
                 @if (ViewBag.CurrentPage > 1)
                 {
-                    @* <li class="page-item disabled"><a class="page-link" aria-disabled="true" href="#" data-page="1">&laquo;
-            Primera</a></li> *@
 
                     <li class="page-item">
 
@@ -158,9 +122,9 @@
             </ul>
         }
     </nav>
-</div>
+</div>*@
 
-<script>
+@*<script>
     // Manejar clics en los enlaces de paginación
     document.getElementById("pagination").addEventListener("click", function (e) {
         if (e.target.tagName === "A") {
@@ -170,5 +134,5 @@
         }
     });
 </script>
-
+*@
 
