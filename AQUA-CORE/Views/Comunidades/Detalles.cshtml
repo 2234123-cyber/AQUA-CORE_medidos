@@ -14,30 +14,22 @@
         <h4>Comunidad</h4>
         <hr />
         <dl class="row" style="margin-bottom: 15px;">
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.comunidad)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.comunidad)
+                    </dd>
+            
             <dt class="col-sm-2">
-                ID Comunidad
+               Municipio
             </dt>
             <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.id_comunidad)
+               @ViewBag.Municipio
             </dd>
-            <dt class="col-sm-2">
-                @Html.DisplayNameFor(model => model.id_municipio)
-            </dt>
-            <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.id_municipio)
-            </dd>
-            <dt class="col-sm-2">
-                @Html.DisplayNameFor(model => model.comunidad)
-            </dt>
-            <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.comunidad)
-            </dd>
-            <dt class="col-sm-2">
-                        @Html.DisplayNameFor(model => model.Num_cuentas)
-            </dt>
-            <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.Num_cuentas)
-            </dd>
+            
+          
             
         </dl>
     </div>

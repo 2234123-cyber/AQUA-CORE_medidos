@@ -5,6 +5,7 @@
     @{
         ViewData["Title"] = "Editar";
         Layout = "~/Views/shared/Catalogos.cshtml";
+
     }
 
     <div class="card-mt">
@@ -30,12 +31,15 @@
                             <p class="help-block">Editar la Descripcion</p>
                             <span asp-validation-for="Descripcion" class="text-danger"></span>
                         </div>
+
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Sistema" class="control-label">Sistema</label>
-                            <input asp-for="Sistema" class="form-control" />
-                            <p class="help-block">Editar Sistema</p>
+                            <div class="form-check">
+                                <input asp-for="Sistema" class="form-check-input" type="checkbox" />
+                                <label asp-for="Sistema" class="form-check-label">Sistema</label>
+                            </div>
                             <span asp-validation-for="Sistema" class="text-danger"></span>
                         </div>
+
                         
                         <br />
                         <div class="form-group" style="margin-bottom: 15px;">

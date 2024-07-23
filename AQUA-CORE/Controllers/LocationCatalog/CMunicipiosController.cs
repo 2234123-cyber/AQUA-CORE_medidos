@@ -30,7 +30,7 @@ namespace AQUA_CORE.Controllers.LocationCatalog
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CMunicipios.OrderBy(e => e.Idmunicipio).Count(); // Total number of elements
+            int count = _context.CMunicipios.OrderBy(e => e.IDMunicipio).Count(); // Total number of elements
 
 
 
@@ -54,7 +54,7 @@ namespace AQUA_CORE.Controllers.LocationCatalog
             }
 
             var cMunicipio = await _context.CMunicipios
-                .FirstOrDefaultAsync(m => m.Idmunicipio == id);
+                .FirstOrDefaultAsync(m => m.IDMunicipio == id);
             if (cMunicipio == null)
             {
                 return NotFound();
@@ -74,7 +74,7 @@ namespace AQUA_CORE.Controllers.LocationCatalog
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Idmunicipio,CMunicipio1,CEstado,Descripcion")] CMunicipio cMunicipio)
+        public async Task<IActionResult> Create([Bind("IDMunicipio,CMunicipio1,CEstado,Descripcion")] CMunicipio cMunicipio)
         {
             if (ModelState.IsValid)
             {
@@ -106,9 +106,9 @@ namespace AQUA_CORE.Controllers.LocationCatalog
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Idmunicipio,CMunicipio1,CEstado,Descripcion")] CMunicipio cMunicipio)
+        public async Task<IActionResult> Edit(int id, [Bind("IDMunicipio,CMunicipio1,CEstado,Descripcion")] CMunicipio cMunicipio)
         {
-            if (id != cMunicipio.Idmunicipio)
+            if (id != cMunicipio.IDMunicipio)
             {
                 return NotFound();
             }
@@ -122,7 +122,7 @@ namespace AQUA_CORE.Controllers.LocationCatalog
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CMunicipioExists(cMunicipio.Idmunicipio))
+                    if (!CMunicipioExists(cMunicipio.IDMunicipio))
                     {
                         return NotFound();
                     }
@@ -145,7 +145,7 @@ namespace AQUA_CORE.Controllers.LocationCatalog
             }
 
             var cMunicipio = await _context.CMunicipios
-                .FirstOrDefaultAsync(m => m.Idmunicipio == id);
+                .FirstOrDefaultAsync(m => m.IDMunicipio == id);
             if (cMunicipio == null)
             {
                 return NotFound();
@@ -175,7 +175,7 @@ namespace AQUA_CORE.Controllers.LocationCatalog
 
         private bool CMunicipioExists(int id)
         {
-            return (_context.CMunicipios?.Any(e => e.Idmunicipio == id)).GetValueOrDefault();
+            return (_context.CMunicipios?.Any(e => e.IDMunicipio == id)).GetValueOrDefault();
         }
     }
 }

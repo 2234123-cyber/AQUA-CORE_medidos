@@ -15,20 +15,7 @@
     <div>
         <hr />
         <dl class="row">
-            <dt class="col-sm-2">
-                        @Html.DisplayNameFor(model => model.id_comunidad)
-            </dt>
-            <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.id_comunidad)
-            </dd>
-
-            <dt class="col-sm-2">
-                        @Html.DisplayNameFor(model => model.id_municipio)
-            </dt>
-            <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.id_municipio)
-            </dd>
-
+         
             <dt class="col-sm-2">
                         @Html.DisplayNameFor(model => model.comunidad)
             </dt>
@@ -37,11 +24,14 @@
             </dd>
 
             <dt class="col-sm-2">
-                        @Html.DisplayNameFor(model => model.Num_cuentas)
+                Municipio
             </dt>
+
             <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.Num_cuentas)
+                @ViewBag.Municipio
             </dd>
+                 
+          
 
            
         </dl>

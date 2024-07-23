@@ -24,6 +24,11 @@ builder.Services.AddTransient<IRepositorioComunidades, RepositorioComunidad>();
 builder.Services.AddTransient<IRepositorioRubros, RepositorioRubro>();
 builder.Services.AddTransient<IRepositorioTipoConcepto, RepositorioTipoConcepto>();
 builder.Services.AddTransient<IRepositorioConceptos, RepositorioConcepto>();
+builder.Services.AddTransient<IRepositorioUbicacionMedidor, RepositorioUbicacionMedidor>();
+builder.Services.AddTransient<IRepositorioRoles, RepositorioRoles>();
+builder.Services.AddTransient<IRepositorioDepartamentos, RepositorioDepartamentos>();
+builder.Services.AddTransient<IRepositorioMunicipio, RepositorioMunicipio>();
+
 
 builder.Services.AddDbContext<DbA8c8a1Aquan6Context>(optionsBuilder => optionsBuilder.UseMySql(builder.Configuration.GetConnectionString("ConexionMySql"), Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.26-mysql")));
 

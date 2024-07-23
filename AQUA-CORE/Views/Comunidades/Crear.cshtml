@@ -19,26 +19,35 @@
         <div class="col-md-4">
             <form asp-action="Crear">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="id_comunidad" class="control-label">ID Comunidad</label>
-                    <input asp-for="id_comunidad" maxlength="3" class="form-control" placeholder="Ingresar ID Comunidad" />
-                    <span asp-validation-for="id_comunidad" class="text-danger"></span>
-                </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="id_municipio" class="control-label">ID Municipio</label>
-                    <input asp-for="id_municipio" class="form-control" placeholder="Ingresar ID Municipio" />
-                    <span asp-validation-for="id_municipio" class="text-danger"></span>
-                </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="comunidad" class="control-label">Comunidad</label>
-                    <input asp-for="comunidad" class="form-control" placeholder="Ingresar la Comunidad" />
-                    <span asp-validation-for="comunidad" class="text-danger"></span>
-                </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Num_cuentas" class="control-label">Número de Cuentas</label>
-                    <input asp-for="Num_cuentas" class="form-control" placeholder="Ingresar el número de cuentas" />
-                    <span asp-validation-for="Num_cuentas" class="text-danger"></span>
-                </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="comunidad" class="control-label">Comunidad</label>
+                            <input asp-for="comunidad" class="form-control" placeholder="Ingresar la Comunidad" />
+                            <span asp-validation-for="comunidad" class="text-danger"></span>
+                        </div>
+
+
+                        @{
+
+                            List<CMunicipio> lista = ViewBag.Municipios as List<AQUA_CORE.Models.CMunicipio>; ;
+                        }
+                        <div class="form-group">
+                            <label asp-for="id_municipio" class="control-label"></label>
+                            <select id="id_municipio" name="id_municipio" class="form-control">
+                                @foreach (CMunicipio item in lista)
+                                {
+                                    <option value="@item.IDMunicipio">@item.Descripcion</option>
+                                }
+                                <!-- Agrega más opciones según sea necesario -->
+                            </select>
+
+
+
+                            <span asp-validation-for="id_municipio" class="text-danger"></span>
+
+                        </div>
+               
+
               
 
                 <br>
@@ -52,7 +61,7 @@
     </div>
         </div>
     </div>
-
+ </div>
 
     @section Scripts {
         @{

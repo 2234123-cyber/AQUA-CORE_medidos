@@ -7,7 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AQUA_CORE.Models
 {
-    //[Table("c_rubros")]
+
     public class CRubros
     {
         [Key]
@@ -17,8 +17,6 @@ namespace AQUA_CORE.Models
 
         public bool Sistema { get; set; }
 
-        // Navegación inversa a CConceptos
-        //public ICollection<CConceptos> Conceptos { get; set; }
 
 
     }

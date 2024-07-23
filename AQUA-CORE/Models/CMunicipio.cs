@@ -8,13 +8,13 @@ namespace AQUA_CORE.Models;
 public partial class CMunicipio
 {
     [Required(ErrorMessage = "El campo ID es requerido")]
-    public int Idmunicipio { get; set; }
+    public int IDMunicipio { get; set; }
 
     [Required(ErrorMessage = "El campo Clave del Municipio es requerido")]
-    public string CMunicipio1 { get; set; } = null!;
+    public string C_Municipio { get; set; } = null!;
 
     [Required(ErrorMessage = "El campo Clave del Estado es requerido")]
-    public string? CEstado { get; set; }
+    public string? C_Estado { get; set; }
 
     [Required(ErrorMessage = "El campo Descripción es requerido")]
     public string? Descripcion { get; set; }

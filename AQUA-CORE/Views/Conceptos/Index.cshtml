@@ -1,6 +1,6 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
 
-    @model IEnumerable<AQUA_CORE.Models.CConceptos>
+    @model IEnumerable<AQUA_CORE.Models.vista_conceptos>
 
     @{
         ViewData["Title"] = "Index";
@@ -21,17 +21,15 @@
                 <table class="table-vigma" width: 100%;>
         <thead class="table-dark" width: 100%;>
             <tr>
-                <th scope="col" style="margin-bottom: 15px;">
+
+                @* <th scope="col" style="margin-bottom: 15px;">
                     ID Concepto
-                </th>
+                </th> *@
 
                 <th scope="col" style="margin-bottom: 15px;">
                     Descripcion
                 </th>         
-                
-                <th scope="col" style="margin-bottom: 15px;">
-                    Tipo
-                </th>
+                          
 
                 <th scope="col" style="margin-bottom: 15px;">
                     Monto Inicial
@@ -46,7 +44,7 @@
                                 Tipo Concepto
                             </th>
                             <th scope="col" style="margin-bottom: 15px;">
-                                Aplica IVA
+                                Aplica IVA 
                             </th>                         
                             <th scope="col" style="margin-bottom: 15px;">
                                 Cuenta Contable 
@@ -76,26 +74,26 @@
             @foreach (var item in Model)
             {
                 <tr>
-                    <td>
+                   @*  <td>
                                     @Html.DisplayFor(modelItem => item.Id_Concepto)
-                    </td>
+                    </td> *@
+
                     <td>
-                        @Html.DisplayFor(modelItem => item.Descripcion)
+                                    @Html.DisplayFor(modelItem => item.Descripcion_concepto)
                     </td>
-                    <td>
-                                    @Html.DisplayFor(modelItem => item.Tipo)
-                    </td>
+                
+
                     <td>
                                     @Html.DisplayFor(modelItem => item.Monto_Inicial)
                     </td>
                     <td>
-                                    @Html.DisplayFor(modelItem => item.Rubro)
+                                    @Html.DisplayFor(modelItem => item.Descripcion_rubro)
                     </td>
                                 <td>
                                     @Html.DisplayFor(modelItem => item.Sistema)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.Tipo_Concepto)
+                                    @Html.DisplayFor(modelItem => item.descripicion_TC)
                                 </td>
                                 <td>
                                     @Html.DisplayFor(modelItem => item.AplicaIVA)

@@ -46,6 +46,7 @@ namespace AQUA_CORE.Controllers
             var listadoConceptos = await _repositorioConceptos.ObtenerListadoV();
             
 
+
             var ElementosPag = listadoConceptos.Skip((page - 1) * pageSize).Take(pageSize);
 
 
@@ -59,13 +60,16 @@ namespace AQUA_CORE.Controllers
 
             return View(ElementosPag);
 
+
         }
 
         public async Task<IActionResult> Crear()
         {
-            //ViewBag.Rubros = await _context.CRubros.ToListAsync();
-            ViewBag.Rubros = await _repositorioRubros.ObtenerListado();
-            ViewBag.TipoConcepto = await _repositorioTipoConcepto.ObtenerListado();
+       
+            IEnumerable<CRubros> listado = await _repositorioRubros.ObtenerListado();
+            ViewBag.Rubros = listado;
+            IEnumerable<CTipoConcepto> listadoTC = await _repositorioTipoConcepto.ObtenerListado();
+            ViewBag.TipoConcepto = listadoTC;
             return View();
         }
 
@@ -73,25 +77,24 @@ namespace AQUA_CORE.Controllers
         public async Task<IActionResult> Crear(CConceptos modeloConceptos)
         {
             // Obtener los datos necesarios para la vista en caso de error
-            ViewBag.Rubros = await _repositorioRubros.ObtenerListado();
-            ViewBag.TipoConcepto = await _repositorioTipoConcepto.ObtenerListado();
-
-            if (!ModelState.IsValid)
-            {
-                return View(modeloConceptos);
-            }
-
             try
             {
-                // Guarda los datos usando el repositorio
+                // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
                 await _repositorioConceptos.CrearAsync(modeloConceptos);
-                return RedirectToAction("Index");
+                Console.WriteLine("Datos insertados correctamente");
             }
             catch (Exception ex)
             {
-                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente: {ex.Message}");
+
+                ViewBag.Rubros = await _repositorioRubros.ObtenerListado();
+                ViewBag.TipoConcepto = await _repositorioTipoConcepto.ObtenerListado();
+
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
                 return View(modeloConceptos);
             }
+
+            return RedirectToAction("Index");
         }
 
 
@@ -105,6 +108,10 @@ namespace AQUA_CORE.Controllers
             }
 
             var ruta = await _repositorioConceptos.ObtenerDetalleAsync(id);
+            IEnumerable<CRubros> listado = await _repositorioRubros.ObtenerListado();
+            IEnumerable<CTipoConcepto> listado1 = await _repositorioTipoConcepto.ObtenerListado();
+            ViewBag.Rubros = listado;
+            ViewBag.TipoConcepto = listado1;
 
             if (ruta == null)
             {
@@ -115,27 +122,23 @@ namespace AQUA_CORE.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Editar(string id, CConceptos modeloConcepto)
+        public async Task<IActionResult> Editar(int id, CConceptos modeloComunidades)
         {
-            if (id != modeloConcepto.Id_Concepto)
+            if (id != modeloComunidades.Id_Concepto)
             {
                 return NotFound();
             }
 
-            try
+            if (!ModelState.IsValid)
             {
-                await _repositorioConceptos.ModificarAsync(modeloConcepto);
-                Console.WriteLine("Datos modificados correctamente");
+                return View(modeloComunidades);
             }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error al modificar datos: {ex.Message}");
-                ModelState.AddModelError(string.Empty, $"Error al modificar el tipo de concepto: {ex.Message}");
-                return View(modeloConcepto);
-            }
+
+            await _repositorioConceptos.ModificarAsync(modeloComunidades);
 
             return RedirectToAction("Index");
         }
+
 
         public async Task<IActionResult> Detalles(string id)
         {
@@ -211,7 +214,6 @@ namespace AQUA_CORE.Controllers
                     {
                         worksheet.Cells[row, 1].Value = concepto.Id_Concepto;
                         worksheet.Cells[row, 2].Value = concepto.Descripcion;
-                        worksheet.Cells[row, 3].Value = concepto.Tipo;
                         worksheet.Cells[row, 4].Value = concepto.Monto_Inicial;
                         worksheet.Cells[row, 5].Value = concepto.Rubro;
                         worksheet.Cells[row, 5].Value = concepto.Sistema;
@@ -251,6 +253,11 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> Eliminar(string id)
         {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
             try
             {
                 var sector = await _repositorioConceptos.ObtenerDetalleAsync(id);
@@ -258,6 +265,12 @@ namespace AQUA_CORE.Controllers
                 {
                     return NotFound();
                 }
+
+                var rubro = await _repositorioRubros.ObtenerDetalleAsync(sector.Rubro);
+                ViewBag.Rubros = rubro.Descripcion;
+
+                var TC = await _repositorioTipoConcepto.ObtenerDetalleAsync(sector.Tipo_Concepto);
+                ViewBag.TipoConcepto = TC.descripicion;
                 return View(sector);
             }
             catch (Exception ex)
@@ -270,8 +283,13 @@ namespace AQUA_CORE.Controllers
 
         [HttpPost, ActionName("Eliminar")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> EliminarConfirmado(string id)
+        public async Task<IActionResult> ConfirmarEliminacion(string id)
         {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
             try
             {
                 var sector = await _repositorioConceptos.ObtenerDetalleAsync(id);
@@ -289,7 +307,6 @@ namespace AQUA_CORE.Controllers
                 return View("Error");
             }
         }
-
 
 
     }

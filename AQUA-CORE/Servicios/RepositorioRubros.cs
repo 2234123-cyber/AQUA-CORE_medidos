@@ -40,7 +40,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM db_a8c8a1_aquan6.c_rubros"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM  c_rubros"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -84,7 +84,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = "INSERT INTO db_a8c8a1_aquan6.c_rubros (id_Rubros, Descripcion, Sistema) VALUES (@Value1, @Value2, @Value3)";
+                    string insertQuery = "INSERT INTO  c_rubros (id_Rubros, Descripcion, Sistema) VALUES (@Value1, @Value2, @Value3)";
                     // Agregar @values según sea el caso
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -114,7 +114,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE db_a8c8a1_aquan6.c_rubros SET Descripcion = @Value2, Sistema = @Value3 WHERE id_Rubro = @Value1";
+                    string updateQuery = "UPDATE  c_rubros SET Descripcion = @Value2, Sistema = @Value3 WHERE id_Rubro = @Value1";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -146,7 +146,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM db_a8c8a1_aquan6.c_rubros WHERE id_Rubros = @Value1";
+                    string selectQuery = "SELECT * FROM  c_rubros WHERE id_Rubros = @Value1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -161,8 +161,8 @@ namespace AQUA_CORE.Servicios
                                 {
 
                                     id_Rubros = (string)reader["id_Rubros"],
-                                    Descripcion = (string)reader["Descrip"],
-                                    Sistema = reader["Sistema"] != DBNull.Value && (bool)reader["Sistema"]
+                                    Descripcion = (string)reader["Descripcion"],
+                                    Sistema = reader.GetBoolean(reader.GetOrdinal("Sistema"))
 
 
 
@@ -188,7 +188,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM db_a8c8a1_aquan6.c_rubros WHERE id_Rubros = @Value1";
+                    string deleteQuery = "DELETE FROM  c_rubros WHERE id_Rubros = @Value1";
                     //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))

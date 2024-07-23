@@ -127,7 +127,7 @@ namespace AQUA_CORE.Migrations
 
                     b.HasKey("clave");
 
-                    b.ToTable("Algoritmos");
+                    b.ToTable("Algoritmos", (string)null);
                 });
 
             modelBuilder.Entity("AQUA_CORE.Models.Articulo", b =>
@@ -657,7 +657,7 @@ namespace AQUA_CORE.Migrations
 
                     b.HasIndex("idc_tipoconcepto");
 
-                    b.ToTable("CConceptos");
+                    b.ToTable("CConceptos", (string)null);
                 });
 
             modelBuilder.Entity("AQUA_CORE.Models.CConfigautotransporte", b =>
@@ -1692,7 +1692,7 @@ namespace AQUA_CORE.Migrations
 
                     b.HasKey("id_Rubros");
 
-                    b.ToTable("CRubros");
+                    b.ToTable("CRubros", (string)null);
                 });
 
             modelBuilder.Entity("AQUA_CORE.Models.CSubtiporem", b =>
@@ -1743,7 +1743,7 @@ namespace AQUA_CORE.Migrations
 
                     b.HasKey("idc_tipoconcepto");
 
-                    b.ToTable("CTipoConcepto");
+                    b.ToTable("CTipoConcepto", (string)null);
                 });
 
             modelBuilder.Entity("AQUA_CORE.Models.CTipoUsuario", b =>
@@ -2817,7 +2817,7 @@ namespace AQUA_CORE.Migrations
 
                     b.HasKey("Cod_Empresa");
 
-                    b.ToTable("Empresa");
+                    b.ToTable("Empresa", (string)null);
                 });
 
             modelBuilder.Entity("AQUA_CORE.Models.Estadosusuario", b =>

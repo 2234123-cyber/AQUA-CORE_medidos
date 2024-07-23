@@ -27,27 +27,18 @@
         <div class="col-md-4">
             <form asp-action="Crear">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                <div class="form-group" style="margin-bottom: 15px;">
+
+                @* <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="Id_Concepto" class="control-label">ID Concepto</label>
                             <input asp-for="Id_Concepto" maxlength="3" class="form-control" placeholder="Ingresar ID Concepto" />
                             <span asp-validation-for="Id_Concepto" class="text-danger"></span>
-                </div>
+                </div> *@
 
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Descripcion" class="control-label"></label>
                     <input asp-for="Descripcion" class="form-control" placeholder="Ingresar la descripción" />
                     <span asp-validation-for="Descripcion" class="text-danger"></span>
                 </div>
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Tipo" class="control-label"></label>
-                            <select asp-for="Tipo" class="form-control">
-                                <option value="">Seleccione un Tipo</option>
-                                <option value="0">Abono</option>
-                                <option value="1">Cargo</option>
-                            </select>
-                            <span asp-validation-for="Tipo" class="text-danger"></span>
-                        </div>
 
 
                 <div class="form-group" style="margin-bottom: 15px;">
@@ -56,34 +47,76 @@
                             <span asp-validation-for="Monto_Inicial" class="text-danger"></span>
                 </div>
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Rubro" class="control-label">Rubro</label>
-                            <select asp-for="Rubro" asp-items="@(new SelectList(ViewBag.Rubros, "id_Rubros", "Descripcion","Sistema"))" class="form-control">
-                                <option value="">Seleccione un Rubro</option>
+
+                        @{
+
+                            List<CRubros> lista = ViewBag.Rubros as List<AQUA_CORE.Models.CRubros>; ;
+                        }
+                        <div class="form-group">
+                            <label asp-for="Rubro" class="control-label"></label>
+                            <select id="Rubro" name="Rubro" class="form-control">
+                                @foreach (CRubros item in lista)
+                                {
+                                    <option value="@item.id_Rubros">@item.Descripcion</option>
+                                }
+                                <!-- Agrega más opciones según sea necesario -->
                             </select>
+
+
+
                             <span asp-validation-for="Rubro" class="text-danger"></span>
+
                         </div>
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Sistema" class="control-label">Sistema</label>
-                            <input asp-for="Sistema" class="form-control" placeholder="Ingresar el Sistema" />
+
+                        <div class="form-group">
+                            <label> Sistema </label>
+                            <div>
+                                <label>
+                                    <input type="radio" asp-for="Sistema" value="1" /> Sí
+                                </label>
+                                <label>
+                                    <input type="radio" asp-for="Sistema" value="0" /> No
+                                </label>
+                            </div>
                             <span asp-validation-for="Sistema" class="text-danger"></span>
                         </div>
 
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Tipo_Concepto" class="control-label">Tipo Concepto</label>
-                            <select asp-for="Tipo_Concepto" asp-items="@(new SelectList(ViewBag.TipoConcepto, "idc_tipoconcepto", "descripicion"))" class="form-control">
-                                <option value="">Seleccione un Tipo de Concepto</option>
+                        @{
+
+                            List<CTipoConcepto> lista1 = ViewBag.TipoConcepto as List<AQUA_CORE.Models.CTipoConcepto>; ;
+                        }
+                        <div class="form-group">
+                            <label asp-for="Tipo_Concepto" class="control-label"></label>
+                            <select id="Tipo_Concepto" name="Tipo_Concepto" class="form-control">
+                                @foreach (CTipoConcepto item in lista1)
+                                {
+                                    <option value="@item.idc_tipoconcepto">@item.descripicion</option>
+                                }
+                                <!-- Agrega más opciones según sea necesario -->
                             </select>
+
+
+
                             <span asp-validation-for="Tipo_Concepto" class="text-danger"></span>
+
                         </div>
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="AplicaIVA" class="control-label">Aplica IVA</label>
-                            <input asp-for="AplicaIVA" class="form-control" placeholder="Ingresar el Aplica IVA" />
+
+                        <div class="form-group">
+                            <label>Aplica IVA</label>
+                            <div>
+                                <label>
+                                    <input type="radio" asp-for="AplicaIVA" value="1" /> Sí
+                                </label>
+                                <label>
+                                    <input type="radio" asp-for="AplicaIVA" value="0" /> No
+                                </label>
+                            </div>
                             <span asp-validation-for="AplicaIVA" class="text-danger"></span>
                         </div>
+
 
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="cta_cont" class="control-label">Cuenta Contable</label>
@@ -98,11 +131,19 @@
                             <span asp-validation-for="vsm" class="text-danger"></span>
                         </div>
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="obsoleto" class="control-label">obsoleto</label>
-                            <input asp-for="obsoleto" class="form-control" placeholder="Ingresar obsoleto" />
+                        <div class="form-group">
+                            <label>Obsoleto</label>
+                            <div>
+                                <label>
+                                    <input type="radio" asp-for="obsoleto" value="1" /> Sí
+                                </label>
+                                <label>
+                                    <input type="radio" asp-for="obsoleto" value="0" /> No
+                                </label>
+                            </div>
                             <span asp-validation-for="obsoleto" class="text-danger"></span>
                         </div>
+
 
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="unidadsat" class="control-label">unidadsat</label>
@@ -136,7 +177,7 @@
     </div>
         </div>
     </div>
-
+</div>
 
     @section Scripts {
         @{

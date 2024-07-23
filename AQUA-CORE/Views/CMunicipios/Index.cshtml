@@ -36,21 +36,21 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(modelItem => item.CMunicipio1)
+                @Html.DisplayFor(modelItem => item.C_Municipio)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.CEstado)
+                @Html.DisplayFor(modelItem => item.C_Estado)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Descripcion)
             </td>
 
                     <td>
-                        <a asp-action="Edit" asp-route-id="@item.Idmunicipio"
+                        <a asp-action="Edit" asp-route-id="@item.IDMunicipio"
                            class="btn btn-outline-primary">Editar</a> |
-                        <a asp-action="Details" asp-route-id="@item.Idmunicipio"
+                                        <a asp-action="Details" asp-route-id="@item.IDMunicipio"
                            class="btn btn-outline-secondary">Detalles</a> |
-                        <a asp-action="Delete" asp-route-id="@item.Idmunicipio"
+                                        <a asp-action="Delete" asp-route-id="@item.IDMunicipio"
                            class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                     </td>
         </tr>

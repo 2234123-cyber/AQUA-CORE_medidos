@@ -13,10 +13,11 @@ namespace AQUA_CORE.Servicios
     {
         Task CrearAsync(CComunidades objComunidades);
         Task<IEnumerable<CComunidades>> ObtenerListado();
+        Task<IEnumerable<VComunidades>> ObtenerListadoV();
 
         Task ModificarAsync(CComunidades objComunidades);
         Task<CComunidades> ObtenerDetalleAsync(string idComunidades);
-        Task EliminarAsync(string id);
+        Task EliminarAsync(string idComunidades);
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -43,7 +44,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM db_a8c8a1_aquan6.c_comunidades"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM  c_comunidades"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -56,10 +57,56 @@ namespace AQUA_CORE.Servicios
                                 {
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
-                                    id_comunidad = (string)reader["id_comunidad"],
+                                    id_comunidad = (int)reader["id_comunidad"],
                                     id_municipio = (int)reader["id_municipio"],
                                     comunidad = (string)reader["comunidad"],
-                                    Num_cuentas = (int)reader["Num_cuentas"]
+
+                                };
+
+                                listado.Add(objComunidades);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        public async Task<IEnumerable<VComunidades>> ObtenerListadoV()
+        {
+            List<VComunidades> listado = new List<VComunidades>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT *  FROM vcomunidades"; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                VComunidades objComunidades = new VComunidades
+
+                                {
+                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+                                    id_comunidad = (int)reader["id_comunidad"],
+
+                                    Comunidad = (string)reader["Comunidad"],
+
+                                    Municipio = (string)reader["Municipio"]
 
                                 };
 
@@ -85,16 +132,14 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO db_a8c8a1_aquan6.c_comunidades (id_comunidad, id_municipio, comunidad, Num_cuentas) VALUES (@Value1, @Value2, @Value3, @Value4)";
+                string insertQuery = "INSERT INTO  c_comunidades (id_municipio, comunidad) VALUES (@Value2, @Value3)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
                     //Reemplazar con el modelo recibido de acuerdo al caso
-                    insertCommand.Parameters.AddWithValue("@Value1", objComunidades.id_comunidad);
                     insertCommand.Parameters.AddWithValue("@Value2", objComunidades.id_municipio);
                     insertCommand.Parameters.AddWithValue("@Value3", objComunidades.comunidad);
-                    insertCommand.Parameters.AddWithValue("@Value4", objComunidades.Num_cuentas);
 
                     await insertCommand.ExecuteNonQueryAsync();
                 }
@@ -109,7 +154,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE db_a8c8a1_aquan6.c_comunidades SET id_municipio = @Value2, comunidad = @Value3, Num_cuentas = @Value4 WHERE id_comunidad = @Value1";
+                    string updateQuery = "UPDATE  c_comunidades SET id_municipio = @Value2, comunidad = @Value3 WHERE id_comunidad = @Value1";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -118,7 +163,6 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@Value1", objComunidades.id_comunidad);
                         updateCommand.Parameters.AddWithValue("@Value2", objComunidades.id_municipio);
                         updateCommand.Parameters.AddWithValue("@Value3", objComunidades.comunidad);
-                        updateCommand.Parameters.AddWithValue("@Value4", objComunidades.Num_cuentas);
 
 
                         await updateCommand.ExecuteNonQueryAsync();
@@ -132,7 +176,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<CComunidades> ObtenerDetalleAsync(string idComunidad)
+        public async Task<CComunidades> ObtenerDetalleAsync(string idComunidades)
         {
             CComunidades comunidadDetalle = null;
 
@@ -142,11 +186,11 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM db_a8c8a1_aquan6.c_comunidades WHERE id_comunidad = @Value1";
+                    string selectQuery = "SELECT * FROM  c_comunidades WHERE id_comunidad = @Value1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@Value1", idComunidad);
+                        selectCommand.Parameters.AddWithValue("@Value1", idComunidades);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
@@ -156,10 +200,9 @@ namespace AQUA_CORE.Servicios
 
                                 {
 
-                                    id_comunidad = (string)reader["id_comunidad"],
+                                    id_comunidad = (int)reader["id_comunidad"],
                                     id_municipio = (int)reader["id_municipio"],
-                                    comunidad = (string)reader["comunidad"],
-                                    Num_cuentas = (int)reader["Num_cuentas"]
+                                    comunidad = (string)reader["comunidad"]
 
 
                                 };
@@ -176,7 +219,7 @@ namespace AQUA_CORE.Servicios
             return comunidadDetalle;
         }
 
-        public async Task EliminarAsync(string id_comunidad)
+        public async Task EliminarAsync(string idComunidades)
         {
             try
             {
@@ -184,12 +227,12 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM db_a8c8a1_aquan6.c_comunidades WHERE id_comunidad = @Value1";
+                    string deleteQuery = "DELETE FROM  c_comunidades WHERE id_comunidad = @Value1";
                     //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
                     {
-                        deleteCommand.Parameters.AddWithValue("@Value1", id_comunidad);
+                        deleteCommand.Parameters.AddWithValue("@Value1", idComunidades);
                         //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
                         await deleteCommand.ExecuteNonQueryAsync();
                     }
@@ -197,7 +240,7 @@ namespace AQUA_CORE.Servicios
             }
             catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
             {
-                Console.WriteLine($"El sector con la clave '{id_comunidad}' no existe.");
+                Console.WriteLine($"El sector con la clave '{idComunidades}' no existe.");
             }
             catch (MySqlException ex)
             {

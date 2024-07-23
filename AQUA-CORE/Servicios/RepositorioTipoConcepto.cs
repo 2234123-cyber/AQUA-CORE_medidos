@@ -42,7 +42,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM db_a8c8a1_aquan6.c_tipoconcepto"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM  c_tipoconcepto"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -84,7 +84,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = "INSERT INTO db_a8c8a1_aquan6.c_tipoconcepto (idc_tipoconcepto, descripicion) VALUES (@Value1, @Value2)";
+                    string insertQuery = "INSERT INTO  c_tipoconcepto (idc_tipoconcepto, descripicion) VALUES (@Value1, @Value2)";
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
@@ -111,7 +111,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE db_a8c8a1_aquan6.c_tipoconcepto SET descripicion = @Value2 WHERE idc_tipoconcepto = @Value1";
+                    string updateQuery = "UPDATE  c_tipoconcepto SET descripicion = @Value2 WHERE idc_tipoconcepto = @Value1";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -142,7 +142,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM db_a8c8a1_aquan6.c_tipoconcepto WHERE idc_tipoconcepto = @Value1";
+                    string selectQuery = "SELECT * FROM  c_tipoconcepto WHERE idc_tipoconcepto = @Value1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -182,7 +182,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM db_a8c8a1_aquan6.c_tipoconcepto WHERE idc_tipoconcepto = @Value1";
+                    string deleteQuery = "DELETE FROM  c_tipoconcepto WHERE idc_tipoconcepto = @Value1";
                     //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))

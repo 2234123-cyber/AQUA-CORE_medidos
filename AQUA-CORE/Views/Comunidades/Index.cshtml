@@ -1,6 +1,6 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
 
-    @model IEnumerable<AQUA_CORE.Models.CComunidades>
+    @model IEnumerable<AQUA_CORE.Models.VComunidades>
 
     @{
         ViewData["Title"] = "Index";
@@ -21,19 +21,16 @@
                 <table class="table-vigma" width: 100%;>
         <thead class="table-dark" width: 100%;>
             <tr>
-                <th scope="col" style="margin-bottom: 15px;">
-                                ID comunidad
-                </th>
-                <th scope="col" style="margin-bottom: 15px;">
-                                ID municipio
-                </th>
+               
+               
                 </th>
                 <th scope="col" style="margin-bottom: 15px;">
                                 Comunidad
                 </th>
-                <th scope="col" style="margin-bottom: 15px;">
-                                Número de Cuentas
-                </th>
+                            <th scope="col" style="margin-bottom: 15px;">
+                                Municipio
+                            </th>
+               
                
 
                 <th></th>
@@ -43,18 +40,14 @@
             @foreach (var item in Model)
             {
                 <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Comunidad)
+                                </td>
                     <td>
-                                    @Html.DisplayFor(modelItem => item.id_comunidad)
+                                    @Html.DisplayFor(modelItem => item.Municipio)
                     </td>
-                    <td>
-                                    @Html.DisplayFor(modelItem => item.id_municipio)
-                    </td>
-                    <td>
-                                    @Html.DisplayFor(modelItem => item.comunidad)
-                    </td>
-                    <td>
-                                    @Html.DisplayFor(modelItem => item.Num_cuentas)
-                    </td>
+
+                   
                   
 
                     <td style="margin-bottom: 15px;">

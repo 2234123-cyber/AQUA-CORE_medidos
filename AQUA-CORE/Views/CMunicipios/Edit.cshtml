@@ -19,22 +19,22 @@
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Idmunicipio" />
+            <input type="hidden" asp-for="IDMunicipio" />
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="CMunicipio1" class="control-label">Clave Municipio</label>
-                <input asp-for="CMunicipio1" class="form-control" />
+                    <label asp-for="C_Municipio" class="control-label">Clave Municipio</label>
+                            <input asp-for="C_Municipio" class="form-control" />
 
                     <p class="help-block">Editar la clave del Municipio</p>
 
-                <span asp-validation-for="CMunicipio1" class="text-danger"></span>
+                            <span asp-validation-for="C_Municipio" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="CEstado" class="control-label">Clave Estado</label>
-                <input asp-for="CEstado" class="form-control" />
+                    <label asp-for="C_Estado" class="control-label">Clave Estado</label>
+                <input asp-for="C_Estado" class="form-control" />
 
                     <p class="help-block">Editar la clave del Estado</p>
 
-                <span asp-validation-for="CEstado" class="text-danger"></span>
+                <span asp-validation-for="C_Estado" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Descripcion" class="control-label">Descripción</label>
@@ -51,7 +51,9 @@
     </div>
             </div>
         </div>
+    </div>
 </div>
+
 
 
 

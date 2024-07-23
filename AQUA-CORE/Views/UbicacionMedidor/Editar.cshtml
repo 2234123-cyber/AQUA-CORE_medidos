@@ -1,0 +1,52 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+    @model AQUA_CORE.Models.CUbicacionMedidor
+
+    @{
+        ViewData["Title"] = "Editar";
+        Layout = "~/Views/shared/Catalogos.cshtml";
+    }
+
+    <div class="card-mt">
+        <div class="card-header">Eliminar</div>
+        <div class="card-body">
+
+    <h4>Ruta</h4>
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="Editar">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="id_ubiMedidor" />
+                <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="id_ubiMedidor" class="control-label">ID de Ubicación de Medidor</label>
+                            <input asp-for="id_ubiMedidor" class="form-control" />
+                            <p class="help-block">Editar ID de Ubicación de Medidor</p>
+                            <span asp-validation-for="id_ubiMedidor" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Descripcion" class="control-label">Descripción</label>
+                    <input asp-for="Descripcion" class="form-control" />
+                    <p class="help-block">Editar la Descripcion</p>
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+                
+                <br />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Guardar" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+            </form>
+        </div>
+    </div>
+        </div>
+        </div>
+</div>
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+            /*se hace uso de la librería JQuery*/
+        }
+    }
+

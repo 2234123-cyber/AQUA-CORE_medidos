@@ -1001,15 +1001,15 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CMunicipio>(entity =>
         {
-            entity.HasKey(e => e.Idmunicipio).HasName("PRIMARY");
+            entity.HasKey(e => e.IDMunicipio).HasName("PRIMARY");
 
             entity.ToTable("c_municipio");
 
-            entity.Property(e => e.Idmunicipio).HasColumnName("IDMunicipio");
-            entity.Property(e => e.CEstado)
+            entity.Property(e => e.IDMunicipio).HasColumnName("IDMunicipio");
+            entity.Property(e => e.C_Estado)
                 .HasMaxLength(15)
                 .HasColumnName("C_Estado");
-            entity.Property(e => e.CMunicipio1)
+            entity.Property(e => e.C_Municipio)
                 .HasMaxLength(10)
                 .HasColumnName("C_Municipio");
             entity.Property(e => e.Descripcion).HasMaxLength(100);
