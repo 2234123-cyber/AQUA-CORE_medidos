@@ -1,255 +1,282 @@
 ﻿using AQUA_CORE.Models;
+using AQUA_CORE.Servicios;
+using iText.IO.Image;
 using iText.Kernel.Colors;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
-using iText.Layout;
-using iText.Layout.Borders;
 using iText.Layout.Element;
 using iText.Layout.Properties;
-using Microsoft.AspNetCore.Http;
+using iText.Layout;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Rotativa.AspNetCore;
+using System;
 using System.IO;
-using System.Reflection.Metadata;
+using System.Linq;
+using System.Threading.Tasks;
 using Document = iText.Layout.Document;
+using Table = iText.Layout.Element.Table;
+using Cell = iText.Layout.Element.Cell;
+using Border = iText.Layout.Borders.Border;
+using Microsoft.EntityFrameworkCore;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
+using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace AQUA_CORE.Controllers.LocationCatalog
+namespace AQUA_CORE.Controllers
 {
     public class CEstadoController : Controller
     {
-        private readonly DbA8c8a1Aquan6Context _context;
 
-        public CEstadoController(DbA8c8a1Aquan6Context context)
+        private readonly IRepositorioEstados repositorioestados;
+
+
+
+        public CEstadoController(IRepositorioEstados repositorioEstados)
         {
-            _context = context;
+
+            this.repositorioestados = repositorioEstados;
+
+
         }
 
-        // GET: CEstado
-        List<CEstado> listEst;
-        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listEst = _context.CEstados.ToList();
+            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
+            var listadoRegion = await repositorioestados.ObtenerListado();
 
-            //Paginación
-            //var usuarios1 = _context.TaxRegimes.ToList();
-            var est = listEst.Skip((page - 1) * pageSize).Take(pageSize);
+            var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
 
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CEstados.OrderBy(e => e.Idestado).Count(); // Total number of elements
-
-
+            int count = listadoRegion.OrderBy(e => e.IDEstado).Count(); // Total number of elements
 
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
-            return View(est);
-            //Paginación
+
+            return View(ElementosPag);
+
         }
 
-        public ActionResult Pdf()
+        public async Task<IActionResult> Create()
         {
-            //Variable string igualada a DateTime para obtener la fecha
-            string date1 = DateTime.UtcNow.ToString("MM-dd-yyyy");
 
-            MemoryStream ms = new MemoryStream();
-
-            PdfWriter pw = new PdfWriter(ms);
-            PdfDocument pdfDocument = new PdfDocument(pw);
-            Document doc = new Document(pdfDocument, PageSize.LETTER);
-            doc.SetMargins(75, 35, 70, 35);
-
-
-            doc.Add(new Paragraph("COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO").SetTextAlignment(TextAlignment.CENTER).SetFontSize(11));
-            doc.Add(new Paragraph(date1).SetTextAlignment(TextAlignment.RIGHT).SetFontSize(9));
-
-
-            Table table1 = new Table(1).UseAllAvailableWidth();
-            Cell cell1 = new Cell().Add(new Paragraph("Reporte de Estados").SetFontSize(9).SetTextAlignment(TextAlignment.CENTER).SetBorder(Border.NO_BORDER));
-
-            table1.AddCell(cell1);
-
-            doc.Add(table1);
-
-            //Style es dato el cual contiene las configuraciones de las celdas para utilizarlas en diferentes partes del documento
-            Style styleCell = new Style().SetBackgroundColor(ColorConstants.LIGHT_GRAY).SetFontSize(9);
-
-            //aqui se genera la tabla 
-            Table _table = new Table(4).UseAllAvailableWidth();
-            Cell _cell = new Cell().Add(new Paragraph("#"));
-            _table.AddHeaderCell(_cell.AddStyle(styleCell));
-            _cell = new Cell().Add(new Paragraph("Estado"));
-            _table.AddHeaderCell(_cell.AddStyle(styleCell));
-            _cell = new Cell().Add(new Paragraph("ID Pais"));
-            _table.AddHeaderCell(_cell.AddStyle(styleCell));
-            _cell = new Cell().Add(new Paragraph(" Estado"));
-            _table.AddHeaderCell(_cell.AddStyle(styleCell));
-
-
-            //lista que Obtiene los datos de la base de datos de acuerdo al id para colocarlos en lista
-            List<CEstado> model = _context.CEstados.Where(t => t.Idestado > 0).ToList();
-
-            //se extraen los datos a la variable modelo anteriormente mostrada con los item
-            int x = 0;
-            foreach (var item in model)
-            {
-                x++;
-                _cell = new Cell().Add(new Paragraph(x.ToString()).SetFontSize(8));
-                _table.AddCell(_cell);
-                _cell = new Cell().Add(new Paragraph(item.Estado.ToString()).SetFontSize(8));
-                _table.AddCell(_cell);
-                _cell = new Cell().Add(new Paragraph(item.Idpais.ToString()).SetFontSize(8));
-                _table.AddCell(_cell);
-                _cell = new Cell().Add(new Paragraph(item.CEstado1.ToString()).SetFontSize(8));
-                _table.AddCell(_cell);
-            }
-
-            doc.Add(_table);
-
-            doc.Close();
-
-
-            byte[] bytesStream = ms.ToArray();
-            ms = new MemoryStream();
-            ms.Write(bytesStream, 0, bytesStream.Length);
-            ms.Position = 0;
-
-            return new FileStreamResult(ms, "application/pdf");
-        }
-        // GET: CEstado/Details/5
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null || _context.CEstados == null)
-            {
-                return NotFound();
-            }
-
-            var cEstado = await _context.CEstados
-                .FirstOrDefaultAsync(m => m.Idestado == id);
-            if (cEstado == null)
-            {
-                return NotFound();
-            }
-
-            return View(cEstado);
-        }
-
-        // GET: CEstado/Create
-        public IActionResult Create()
-        {
             return View();
         }
 
-        // POST: CEstado/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Idestado,Estado,Idpais,CEstado1")] CEstado cEstado)
+        public async Task<IActionResult> Create(CEstado modeloEstados)
         {
-            if (ModelState.IsValid)
-            {
-                _context.Add(cEstado);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
 
+            try
+            {
+                // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+                await repositorioestados.CrearAsync(modeloEstados);
+                Console.WriteLine("Datos insertados correctamente");
             }
-            return View(cEstado);
+            catch (Exception ex)
+            {
+
+
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
+                return View(modeloEstados);
+            }
+            return RedirectToAction("Index");
         }
 
-        // GET: CEstado/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+        public async Task<IActionResult> Edit(string id)
         {
-            if (id == null || _context.CEstados == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            var cEstado = await _context.CEstados.FindAsync(id);
-            if (cEstado == null)
+            var ruta = await repositorioestados.ObtenerDetalleAsync(id);
+
+            if (ruta == null)
             {
                 return NotFound();
             }
-            return View(cEstado);
+
+            return View(ruta);
         }
 
-        // POST: CEstado/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Idestado,Estado,Idpais,CEstado1")] CEstado cEstado)
+        public async Task<IActionResult> Edit(int id, CEstado modeloEstados)
         {
-            if (id != cEstado.Idestado)
+            if (id != modeloEstados.IDEstado)
             {
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                try
-                {
-                    _context.Update(cEstado);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!CEstadoExists(cEstado.Idestado))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
+                return View(modeloEstados);
             }
-            return View(cEstado);
+
+            await repositorioestados.ModificarAsync(modeloEstados);
+
+            return RedirectToAction("Index");
         }
 
-        // GET: CEstado/Delete/5
-        public async Task<IActionResult> Delete(int? id)
+        public async Task<IActionResult> Details(string id)
         {
-            if (id == null || _context.CEstados == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            var cEstado = await _context.CEstados
-                .FirstOrDefaultAsync(m => m.Idestado == id);
-            if (cEstado == null)
+            var rutaDetalle = await repositorioestados.ObtenerDetalleAsync(id);
+
+            if (rutaDetalle == null)
             {
                 return NotFound();
             }
 
-            return View(cEstado);
+            return View(rutaDetalle);
         }
 
-        // POST: CEstado/Delete/5
+
+
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var listadoAlgoritmos = await repositorioestados.ObtenerListado();
+                string date1 = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
+                using (var package = new ExcelPackage())
+                {
+                    var worksheet = package.Workbook.Worksheets.Add("CatalogoAlgoritmos");
+
+                    // Establecer el título
+                    worksheet.Cells["A1:E1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "Listado de Algoritmos";
+                    worksheet.Cells["A1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1"].Style.Font.Size = 14;
+                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Establecer la fecha
+                    worksheet.Cells["A2:E2"].Merge = true;
+                    worksheet.Cells["A2"].Value = date1;
+                    worksheet.Cells["A2"].Style.Font.Bold = true;
+                    worksheet.Cells["A2"].Style.Font.Size = 10;
+                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Establecer el nombre de la organización
+                    worksheet.Cells["A3:E3"].Merge = true;
+                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.Font.Size = 10;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Encabezados de columnas
+                    worksheet.Cells[5, 1].Value = "Clave";
+                    worksheet.Cells[5, 2].Value = "Descripción";
+                    worksheet.Cells[5, 3].Value = "Acción";
+                    worksheet.Cells[5, 4].Value = "Número de Meses";
+                    worksheet.Cells[5, 5].Value = "Cambiar Estado";
+
+                    // Establecer estilo para el encabezado
+                    using (var range = worksheet.Cells["A5:E5"])
+                    {
+                        range.Style.Font.Bold = true;
+                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    }
+
+                    // Rellenar la hoja de trabajo con los datos de los algoritmos
+                    int row = 6;
+                    foreach (var algoritmo in listadoAlgoritmos)
+                    {
+                        //worksheet.Cells[row, 1].Value = algoritmo.id_comunidad;
+                        //worksheet.Cells[row, 2].Value = algoritmo.id_municipio;
+                        //worksheet.Cells[row, 3].Value = algoritmo.comunidad;
+
+                        row++;
+                    }
+
+                    // Ajustar el tamaño de las columnas
+                    worksheet.Cells.AutoFitColumns();
+
+                    // Guardar el paquete Excel en un flujo de memoria
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    // Devolver el archivo Excel como resultado de la acción
+                    return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_algoritmos.xlsx");
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al imprimir el catálogo de algoritmos en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+
+        public async Task<IActionResult> Delete(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var sector = await repositorioestados.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+                return View(sector);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public async Task<IActionResult> ConfirmarEliminacion(string id)
         {
-            if (_context.CEstados == null)
+            if (id == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CEstados'  is null.");
+                return NotFound();
             }
-            var cEstado = await _context.CEstados.FindAsync(id);
-            if (cEstado != null)
+
+            try
             {
-                _context.CEstados.Remove(cEstado);
+                var sector = await repositorioestados.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+                await repositorioestados.EliminarAsync(id);
+                return RedirectToAction(nameof(Index));
             }
-            
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+                return View("Error");
+            }
         }
 
-        private bool CEstadoExists(int id)
-        {
-          return (_context.CEstados?.Any(e => e.Idestado == id)).GetValueOrDefault();
-        }
+
     }
 }
+
+

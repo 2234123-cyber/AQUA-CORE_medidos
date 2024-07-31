@@ -7,7 +7,7 @@ namespace AQUA_CORE.Models;
 public partial class CTipoiva
 {
     [Required(ErrorMessage = "El campo ID es requerido")]
-    public int IdtipoIva { get; set; }
+    public int IDTipoIva { get; set; }
 
     [Required(ErrorMessage = "El campo Tasa es requerido")]
     public decimal Tasa { get; set; }

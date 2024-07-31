@@ -16,7 +16,7 @@ namespace AQUA_CORE.Servicios
 
 
         Task ModificarAsync(CConceptos objConceptos);
-        Task<CConceptos> ObtenerDetalleAsync(string idConceptos);
+        Task<CConceptos> ObtenerDetalleAsync(string id);
         Task EliminarAsync(string id);
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
@@ -62,12 +62,12 @@ namespace AQUA_CORE.Servicios
                                     Descripcion = (string)reader["Descripcion"],                        
                                     Monto_Inicial = Convert.ToDouble(reader["Monto_Inicial"]),
                                     Rubro = (string)reader["Rubro"],
-                                    Sistema = Convert.ToByte(reader["Sistema"]),
+                                    Sistema = reader.GetBoolean(reader.GetOrdinal("Sistema")),
                                     Tipo_Concepto = (string)reader["Tipo_Concepto"],
-                                    AplicaIVA = Convert.ToByte(reader["AplicaIVA"]),
+                                    AplicaIVA = reader.GetBoolean(reader.GetOrdinal("AplicaIVA")),
                                     cta_cont = (string)reader["cta_cont"],
                                     vsm = Convert.ToDouble(reader["vsm"]),
-                                    obsoleto = Convert.ToByte(reader["obsoleto"]),
+                                    obsoleto = reader.GetBoolean(reader.GetOrdinal("obsoleto")),
                                     unidadsat = (string)reader["unidadsat"],
                                     clavesat = (string)reader["clavesat"],
                                     porcentaje = Convert.ToDouble(reader["porcentaje"])
@@ -116,12 +116,12 @@ namespace AQUA_CORE.Servicios
                                     Descripcion_concepto = reader["Descripcion_concepto"] as string,
                                     Monto_Inicial = Convert.ToDouble(reader["Monto_Inicial"]),
                                     Descripcion_rubro = reader["Descripcion_rubro"] as string,
-                                    Sistema = Convert.ToByte(reader["Sistema"]),
+                                    Sistema = reader.GetBoolean(reader.GetOrdinal("Sistema")),
                                     descripicion_TC = reader["descripicion_TC"] as string,
-                                    AplicaIVA = Convert.ToByte(reader["AplicaIVA"]),
+                                    AplicaIVA = reader.GetBoolean(reader.GetOrdinal("AplicaIVA")),
                                     cta_cont = reader["cta_cont"] as string,
                                     vsm = Convert.ToDouble(reader["vsm"]),
-                                    obsoleto = Convert.ToByte(reader["obsoleto"]),
+                                    obsoleto = reader.GetBoolean(reader.GetOrdinal("obsoleto")),
                                     unidadsat = reader["unidadsat"] as string,
                                     clavesat = reader["clavesat"] as string,
                                     porcentaje = Convert.ToDouble(reader["porcentaje"])
@@ -195,7 +195,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE conceptoscxc SET Descripcion = @Value2, Monto_Inicial = @Value3, Rubro = @Value4, Sistema = @Value5,Tipo_Concepto = @Value6,AplicaIVA = @Value7,cta_cont = @Value8,vsm = @Value9,obsoleto = @Value10,unidadsat = @Value11,clavesat = @Value12,porcentaje = @Value13 WHERE Id_Concepto = @Value1,";
+                    string updateQuery = "UPDATE conceptoscxc SET Descripcion = @Value2, Monto_Inicial = @Value3, Rubro = @Value4, Sistema = @Value5,Tipo_Concepto = @Value6,AplicaIVA = @Value7,cta_cont = @Value8,vsm = @Value9,obsoleto = @Value10,unidadsat = @Value11,clavesat = @Value12,porcentaje = @Value13 WHERE Id_Concepto = @Value1";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -226,7 +226,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<CConceptos> ObtenerDetalleAsync(string idConcepto)
+        public async Task<CConceptos> ObtenerDetalleAsync(string id)
         {
             CConceptos conceptoDetalle = null;
 
@@ -240,7 +240,7 @@ namespace AQUA_CORE.Servicios
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@Value1", idConcepto);
+                        selectCommand.Parameters.AddWithValue("@Value1", id);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
@@ -251,16 +251,15 @@ namespace AQUA_CORE.Servicios
                                 {
 
                                     Id_Concepto = (int)reader["Id_Concepto"],
-
                                     Descripcion = (string)reader["Descripcion"],
                                     Monto_Inicial = (double)reader["Monto_Inicial"],
                                     Rubro = (string)reader["Rubro"],
-                                    Sistema = (byte)reader["Sistema"],
+                                    Sistema = reader.GetBoolean(reader.GetOrdinal("Sistema")),
                                     Tipo_Concepto = (string)reader["Tipo_Concepto"],
-                                    AplicaIVA = (byte)reader["AplicaIVA"],
+                                    AplicaIVA = reader.GetBoolean(reader.GetOrdinal("AplicaIVA")),
                                     cta_cont = (string)reader["cta_cont"],
                                     vsm = (double)reader["vsm"],
-                                    obsoleto = (byte)reader["obsoleto"],
+                                    obsoleto = reader.GetBoolean(reader.GetOrdinal("obsoleto")),
                                     unidadsat = (string)reader["unidadsat"],
                                     clavesat = (string)reader["clavesat"],
                                     porcentaje = (double)reader["porcentaje"]

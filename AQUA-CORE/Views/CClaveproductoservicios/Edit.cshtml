@@ -7,16 +7,15 @@
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
     <div class="card-mt" >
-        <div class="card-header">Editar</div>
+        <div class="card-header">Editar la Clave de Producto Servico</div>
         <div class="card-body">
 
-<h4>Clave producto servicio</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="IdprodServ" />
+                        <input type="hidden" asp-for="IDProdServ" />
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="ClaveProdServ" class="control-label">Clave de Producto de Servicio</label>
                 <input asp-for="ClaveProdServ" class="form-control" />

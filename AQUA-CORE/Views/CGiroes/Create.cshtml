@@ -9,20 +9,18 @@
 
 
     <div class="card-mt" >
-        <div class="card-header">Agregar</div>
+        <div class="card-header">Agregar Giro</div>
         <div class="card-body">
 
-
-<h4>Giro</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Codgir" class="control-label">Código de Giro</label>
-                    <input asp-for="Codgir" maxlength="3" class="form-control" placeholder="Ingresar el código del giro" />
-                <span asp-validation-for="Codgir" class="text-danger"></span>
+                    <label asp-for="codgir" class="control-label">Código de Giro</label>
+                    <input asp-for="codgir" maxlength="3" class="form-control" placeholder="Ingresar el código del giro" />
+                <span asp-validation-for="codgir" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Descripcion" class="control-label">Descripción</label>
@@ -31,14 +29,14 @@
                 <span asp-validation-for="Descripcion" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="NUsuarios" class="control-label">Número de Usuarios</label>
-                    <input asp-for="NUsuarios" maxlength="19.2" class="form-control" placeholder="Ingresar el numero de usuario" />
-                <span asp-validation-for="NUsuarios" class="text-danger"></span>
+                    <label asp-for="N_Usuarios" class="control-label">Número de Usuarios</label>
+                    <input asp-for="N_Usuarios" maxlength="19.2" class="form-control" placeholder="Ingresar el numero de usuario" />
+                <span asp-validation-for="N_Usuarios" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="ProAnual" class="control-label">Promedio Anual</label>
-                    <input asp-for="ProAnual" maxlength="19.2" class="form-control" placeholder="Ingresar el promedio anual" />
-                <span asp-validation-for="ProAnual" class="text-danger"></span>
+                    <label asp-for="pro_anual" class="control-label">Promedio Anual</label>
+                    <input asp-for="pro_anual" maxlength="19.2" class="form-control" placeholder="Ingresar el promedio anual" />
+                <span asp-validation-for="pro_anual" class="text-danger"></span>
             </div>
             <br>
                 <div class="form-group" style="margin-bottom: 15px;">
@@ -54,14 +52,7 @@
 
 
 @section Scripts {
-<<<<<<< HEAD
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-        <partial name="_ValidationScriptsPartial" />
-    }
-=======
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-        @* Linea para validar los campos*@
-    <partial name="_ValidationScriptsParcial" />
->>>>>>> 83178938c60029ca4706427d4a6784a0f789252d
+    <!-- Línea para validar los campos -->
+    <partial name="_ValidationScriptsPartial" />
 }

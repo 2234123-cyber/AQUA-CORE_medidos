@@ -7,12 +7,12 @@ namespace AQUA_CORE.Models
 {
     public class Acceso
     {
-            public int Id { get; set; }
+        public int Id { get; set; }
 
-    public string? Username { get; set; }
+        public string? Username { get; set; }
 
-    public string? Opcionmenu { get; set; }
+        public string? Opcionmenu { get; set; }
 
-    public ulong? Acceso1 { get; set; }
+        public ulong? Acceso1 { get; set; }
     }
 }

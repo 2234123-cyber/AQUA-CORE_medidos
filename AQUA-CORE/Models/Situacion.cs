@@ -2,14 +2,14 @@
 
 namespace AQUA_CORE.Models
 {
-    public class Situacion
+    public class CSituacion
     {
         [Required(ErrorMessage = "El campo clave de situación es requerido")]
-        public string Clave { get; set; } = null!;
+        public int Clave { get; set; } 
 
 
         [Required(ErrorMessage = "El campo {0} es requerido")]
-        public string Descripcion { get; set; } = null!;
+        public string Situacion { get; set; } = null!;
 
 
         [Required(ErrorMessage = "El campo algoritmo es requerido")]

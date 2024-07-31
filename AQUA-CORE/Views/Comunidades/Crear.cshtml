@@ -11,7 +11,7 @@
     }
 
     <div class="card" style="margin-top:10px">
-        <div class="card-header">Crear</div>
+        <div class="card-header">Crear Comunidad</div>
         <div class="card-body">
 
     <hr />
@@ -32,7 +32,7 @@
                             List<CMunicipio> lista = ViewBag.Municipios as List<AQUA_CORE.Models.CMunicipio>; ;
                         }
                         <div class="form-group">
-                            <label asp-for="id_municipio" class="control-label"></label>
+                            <label asp-for="id_municipio" class="control-label">Municipio</label>
                             <select id="id_municipio" name="id_municipio" class="form-control">
                                 @foreach (CMunicipio item in lista)
                                 {

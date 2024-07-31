@@ -9,25 +9,45 @@
 
   
     <div class="card-mt" >
-        <div class="card-header">Agregar</div>
+        <div class="card-header">Crear Municipio</div>
         <div class="card-body">
 
-<h4>Municipio</h4>
+
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
             <div class="form-group">
                 <label asp-for="C_Municipio" class="control-label">Clave del Municipio</label>
                             <input asp-for="C_Municipio" class="form-control" placeholder="Ingresa la clave del Municipio" />
                             <span asp-validation-for="C_Municipio" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="C_Estado" class="control-label">Clave del Estado</label>
-                    <input asp-for="C_Estado" class="form-control" placeholder="Ingresa la clave del Estado" />
-                    <span asp-validation-for="C_Estado" class="text-danger"></span>
-            </div>
+
+                        @{
+
+                            List<CEstado> lista = ViewBag.Estados as List<AQUA_CORE.Models.CEstado>; ;
+                        }
+                        <div class="form-group">
+                            <label asp-for="C_Estado" class="control-label">Clave de Estado</label>
+                            <select id="C_Estado" name="C_Estado" class="form-control">
+                                @foreach (CEstado item in lista)
+                                {
+                                    <option value="@item.IDEstado">@item.Estado</option>
+                                }
+                                <!-- Agrega más opciones según sea necesario -->
+                            </select>
+
+
+
+                            <span asp-validation-for="C_Estado" class="text-danger"></span>
+
+                        </div>
+
+
+
+                        
             <div class="form-group">
                 <label asp-for="Descripcion" class="control-label">Descripción</label>
                     <input asp-for="Descripcion" class="form-control" placeholder="Descripción" />

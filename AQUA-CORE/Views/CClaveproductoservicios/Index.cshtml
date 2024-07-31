@@ -8,13 +8,13 @@
 
     <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
     <div class="table-vigma-container">
-@* <h1>Clave productos servicios</h1> *@
+
     <div class="card-mt">
         <div class="card-header">Clave productos servicios</div>
         <div class="card-body">
 
 <p>
-        <a asp-action="Create" class="btn btn-outline-primary">Agregar clave de producto de servicio </a>
+        <a asp-action="Create" class="btn btn-outline-primary">Agregar Clave de Producto de Servicio </a>
 </p>
             <div class="vigma-container">
 
@@ -41,9 +41,9 @@
                 @Html.DisplayFor(modelItem => item.Descripcion)
             </td>
                     <td >
-                        <a asp-action="Edit" asp-route-id="@item.IdprodServ" class="btn btn-outline-primary">Editar</a> |
-                        <a asp-action="Details" asp-route-id="@item.IdprodServ" class="btn btn-outline-secondary">Detalles</a> |
-                        <a asp-action="Delete" asp-route-id="@item.IdprodServ" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                                        <a asp-action="Edit" asp-route-id="@item.IDProdServ" class="btn btn-outline-primary">Editar</a> |
+                                        <a asp-action="Details" asp-route-id="@item.IDProdServ" class="btn btn-outline-secondary">Detalles</a> |
+                                        <a asp-action="Delete" asp-route-id="@item.IDProdServ" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                     </td>
         </tr>
 }

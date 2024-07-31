@@ -8,7 +8,7 @@ namespace AQUA_CORE.Models;
 public partial class CTipocontrato
 {
     [Required(ErrorMessage = "El campo ID Tipo de Contrato es requerido")]
-    public int IdtipoContrato { get; set; }
+    public int IDTipoContrato { get; set; }
 
     [Required(ErrorMessage = "El campo Clave Tipo de Contrato es requerido")]
     public int? ClaveTipoContrato { get; set; }

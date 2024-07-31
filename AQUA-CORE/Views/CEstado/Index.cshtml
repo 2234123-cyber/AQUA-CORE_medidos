@@ -17,7 +17,7 @@
                 <div class="card-body">
 
                     <p>
-                        <a asp-action="Create" class="btn btn-outline-primary">Agregar nuevo estado</a>
+                        <a asp-action="Create" class="btn btn-outline-primary">Agregar Estado</a>
                         <a asp-action="Pdf" class="btn btn-outline-warning">Imprimir Listado</a>
                         <a asp-action="Excel" class="btn btn-outline-success">Excel</a>
                     </p>
@@ -26,13 +26,13 @@
                         <table class="table-vigma">
                             <tr>
                                 <th scope="col" class="th-mb">
+                                    Clave del Estado
+                                </th>
+                                <th scope="col" class="th-mb">
                                     Estado
                                 </th>
                                 <th scope="col" class="th-mb">
                                     ID del Pais
-                                </th>
-                                <th scope="col" class="th-mb">
-                                    Clave del Estado
                                 </th>
                                 <th></th>
                             </tr>
@@ -42,18 +42,18 @@
                             {
                                 <tr>
                                     <td>
+                                        @Html.DisplayFor(modelItem => item.c_estado)
+                                    </td>
+                                    <td>
                                         @Html.DisplayFor(modelItem => item.Estado)
                                     </td>
                                     <td>
-                                        @Html.DisplayFor(modelItem => item.Idpais)
+                                        @Html.DisplayFor(modelItem => item.IDPais)
                                     </td>
                                     <td>
-                                        @Html.DisplayFor(modelItem => item.CEstado1)
-                                    </td>
-                                    <td>
-                                        <a asp-action="Edit" asp-route-id="@item.Idestado" class="btn btn-outline-primary btn-sm">Editar</a> |
-                                        <a asp-action="Details" asp-route-id="@item.Idestado" class="btn btn-outline-secondary btn-sm">Detalles</a> |
-                                        <a asp-action="Delete" asp-route-id="@item.Idestado" class="btn btn-outline-danger btn-sm" margin-right: 30px;>Eliminar</a>
+                                        <a asp-action="Edit" asp-route-id="@item.IDEstado" class="btn btn-outline-primary btn-sm">Editar</a> |
+                                        <a asp-action="Details" asp-route-id="@item.IDEstado" class="btn btn-outline-secondary btn-sm">Detalles</a> |
+                                        <a asp-action="Delete" asp-route-id="@item.IDEstado" class="btn btn-outline-danger btn-sm" margin-right: 30px;>Eliminar</a>
                                     </td>
                                 </tr>
                             }

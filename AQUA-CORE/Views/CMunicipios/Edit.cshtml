@@ -1,65 +1,80 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
 
+    @model AQUA_CORE.Models.CMunicipio
 
-@model AQUA_CORE.Models.CMunicipio
+    @{
+        ViewData["Title"] = "Editar";
+        Layout = "~/Views/Shared/Catalogos.cshtml";
+    }
 
-@{
-    ViewData["Title"] = "Edit";
-        Layout = "~/Views/shared/Catalogos.cshtml";
-}
-
-
-    <div class="card-mt" >
-        <div class="card-header">Editar</div>
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">Editar Comunidad</div>
         <div class="card-body">
 
-<h4>Municipios</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="IDMunicipio" />
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="C_Municipio" class="control-label">Clave Municipio</label>
+
+            <hr />
+            <div class="row">
+                <div class="col-md-4">
+                    <form asp-action="">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="IDMunicipio" />
+                        @*  <input name="id_comunidad" id="id_comunidad" value="@Model.id_comunidad" type="hidden" /> *@
+                      
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="C_Municipio" class="control-label">Clave de Municipio</label>
                             <input asp-for="C_Municipio" class="form-control" />
-
-                    <p class="help-block">Editar la clave del Municipio</p>
-
+                            <p class="help-block">Editar la Clave de Municipio</p>
                             <span asp-validation-for="C_Municipio" class="text-danger"></span>
-            </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="C_Estado" class="control-label">Clave Estado</label>
-                <input asp-for="C_Estado" class="form-control" />
+                        </div>
 
-                    <p class="help-block">Editar la clave del Estado</p>
 
-                <span asp-validation-for="C_Estado" class="text-danger"></span>
-            </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Descripcion" class="control-label">Descripción</label>
-                <input asp-for="Descripcion" class="form-control" />
 
-                    <p class="help-block">Editar la Descripcion</p>
+                        @{
 
-                <span asp-validation-for="Descripcion" class="text-danger"></span>
-                    <div class="form-group" style="margin-bottom: 15px;">
-                        <input type="submit" value="Guardar" class="btn btn-primary" /> |
-                        <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
-                    </div>
-        </form>
-    </div>
+                            List<CEstado> lista1 = ViewBag.Estados as List<AQUA_CORE.Models.CEstado>; ;
+                        }
+                        <div class="form-group">
+                            <label asp-for="C_Estado" class="control-label">Clave del Estado</label>
+                            <select id="C_Estado" name="C_Estado" class="form-control">
+                                @foreach (CEstado item in lista1)
+                                {
+                                    if (Model.C_Estado == item.c_estado)
+                                    {
+                                        <option value="@item.c_estado" selected="selected">@item.Estado</option>
+
+                                    }
+                                    else
+                                    {
+                                        <option value="@item.c_estado">@item.Estado</option>
+
+                                    }
+                                }
+                                <!-- Agrega más opciones según sea necesario -->
+                            </select>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Descripcion" class="control-label">Descripción</label>
+                            <input asp-for="Descripcion" class="form-control" />
+                            <p class="help-block">Editar la Descripción</p>
+                            <span asp-validation-for="Descripcion" class="text-danger"></span>
+                        </div>
+
+                        <br />
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <input type="submit" value="Guardar" class="btn btn-primary" /> |
+                            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
-</div>
-
-
-
 
     @section Scripts {
         @{
             await Html.RenderPartialAsync("_ValidationScriptsPartial");
-            <partial name="_ValidationScriptsPartial" />
         }
     }
+</div>

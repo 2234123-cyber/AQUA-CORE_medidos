@@ -11,11 +11,11 @@
 
     <div class="table-vigma-container">
     <div class="card-mt">
-        <div class="card-header">Algoritmos</div>
+        <div class="card-header">Algoritmo</div>
         <div class="card-body">
 
             <p>
-                <a asp-action="Crear" class="btn btn-outline-primary">Crear Nuevo</a>
+                <a asp-action="Crear" class="btn btn-outline-primary">Crear Nuevo Algoritmo</a>
                 <a asp-action="GenerarReportePDFAlgoritmos" class="btn btn-outline-secondary">Imprimir Catalogo</a>
                 @*<button onclick="generarReporteAlgoritmos()" class="btn btn-outline-secondary">Imprimir Catalogo</button>*@
                 <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-secondary">Imprimir Catálogo Excel</a>
@@ -25,9 +25,7 @@
                 <table class="table-vigma" width: 100%;>
                     <thead class="table-dark" width: 100%;>
                         <tr>
-                            <th scope="col" style="margin-bottom: 15px;">
-                                Clave
-                            </th>
+                            
                             <th scope="col" style="margin-bottom: 15px;">
                                 Descripción
                             </th>
@@ -50,20 +48,18 @@
                         @foreach (var item in Model)
                         {
                             <tr>
+                              
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.clave)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.Descripcion)
+                                    @Html.DisplayFor(modelItem => item.Descrip)
                                 </td>
                                 <td>
                                     @Html.DisplayFor(modelItem => item.Accion)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.NodeMeses)
+                                    @Html.DisplayFor(modelItem => item.nodemeses)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.CambiarEstado)
+                                    @Html.DisplayFor(modelItem => item.cambiarestadoa)
                                 <td style="margin-bottom: 15px;">
                                     <a asp-action="Editar" asp-route-id="@item.clave" class="btn btn-outline-primary">Editar</a> |
                                     <a asp-action="Detalles" asp-route-id="@item.clave" class="btn btn-outline-secondary">Detalles</a> |

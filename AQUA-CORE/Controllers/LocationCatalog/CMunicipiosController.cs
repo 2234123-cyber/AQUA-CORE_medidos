@@ -1,181 +1,210 @@
 ﻿using AQUA_CORE.Models;
-
-using Microsoft.AspNetCore.Http;
+using AQUA_CORE.Servicios;
+using iText.IO.Image;
+using iText.Kernel.Colors;
+using iText.Kernel.Geom;
+using iText.Kernel.Pdf;
+using iText.Layout.Element;
+using iText.Layout.Properties;
+using iText.Layout;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
+using System;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using Document = iText.Layout.Document;
+using Table = iText.Layout.Element.Table;
+using Cell = iText.Layout.Element.Cell;
+using Border = iText.Layout.Borders.Border;
 using Microsoft.EntityFrameworkCore;
-using System.Drawing;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
+using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace AQUA_CORE.Controllers.LocationCatalog
 {
     public class CMunicipiosController : Controller
     {
-        private readonly DbA8c8a1Aquan6Context _context;
+        private readonly IRepositorioMunicipio _repositoriomunicipio;
+        private readonly IRepositorioEstados _repositorioestados;
 
-        public CMunicipiosController(DbA8c8a1Aquan6Context context)
+        public CMunicipiosController(IRepositorioMunicipio RepositorioMunicipio, IRepositorioEstados repositorioEstados)
         {
-            _context = context;
+            this._repositoriomunicipio = RepositorioMunicipio;
+            this._repositorioestados = repositorioEstados;
         }
 
-        // GET: TaxRegimeController
-        List<CMunicipio> listaDeProductos;
-        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
-        {
-            listaDeProductos = _context.CMunicipios.ToList();
 
-            //Paginación
-            //var usuarios1 = _context.TaxRegimes.ToList();
-            var usuarios = listaDeProductos.Skip((page - 1) * pageSize).Take(pageSize);
+        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        {
+            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
+            var listadoRegion = await _repositoriomunicipio.ObtenerListadoV();
+
+            var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
 
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CMunicipios.OrderBy(e => e.IDMunicipio).Count(); // Total number of elements
-
-
+            int count = listadoRegion.OrderBy(e => e.IDMunicipio).Count(); // Total number of elements
 
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
-            return View(usuarios);
-            //Paginación
-        }
-        // GET: TaxRegimeController/Details/5
 
+            return View(ElementosPag);
 
-
-
-        // GET: CMunicipios/Details/5
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null || _context.CMunicipios == null)
-            {
-                return NotFound();
-            }
-
-            var cMunicipio = await _context.CMunicipios
-                .FirstOrDefaultAsync(m => m.IDMunicipio == id);
-            if (cMunicipio == null)
-            {
-                return NotFound();
-            }
-
-            return View(cMunicipio);
         }
 
-        // GET: CMunicipios/Create
-        public IActionResult Create()
+
+
+
+        public async Task<IActionResult> Create()
         {
+            IEnumerable<CEstado> listado = await _repositorioestados.ObtenerListado();
+            ViewBag.Estados = listado;
             return View();
         }
 
-        // POST: CMunicipios/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IDMunicipio,CMunicipio1,CEstado,Descripcion")] CMunicipio cMunicipio)
+        public async Task<IActionResult> Create(CMunicipio modeloMunicipio)
         {
-            if (ModelState.IsValid)
+
+            try
             {
-                _context.Add(cMunicipio);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+                await _repositoriomunicipio.CrearAsync(modeloMunicipio);
+                Console.WriteLine("Datos insertados correctamente");
             }
-            return View(cMunicipio);
+            catch (Exception ex)
+            {
+
+                ViewBag.Estados = await _repositorioestados.ObtenerListado();
+
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
+                return View(modeloMunicipio);
+            }
+            return RedirectToAction("Index");
         }
 
-        // GET: CMunicipios/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+
+        public async Task<IActionResult> Edit(int id)
         {
-            if (id == null || _context.CMunicipios == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            var cMunicipio = await _context.CMunicipios.FindAsync(id);
-            if (cMunicipio == null)
+            var ruta = await _repositoriomunicipio.ObtenerDetalleAsync(id);
+            IEnumerable<CEstado> listado = await _repositorioestados.ObtenerListado();
+            ViewBag.Estados = listado;
+
+            if (ruta == null)
             {
                 return NotFound();
             }
-            return View(cMunicipio);
+
+            return View(ruta);
         }
 
-        // POST: CMunicipios/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IDMunicipio,CMunicipio1,CEstado,Descripcion")] CMunicipio cMunicipio)
+        public async Task<IActionResult> Edit(int id, CMunicipio modeloEstados)
         {
-            if (id != cMunicipio.IDMunicipio)
+            if (id != modeloEstados.IDMunicipio)
             {
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                try
-                {
-                    _context.Update(cMunicipio);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!CMunicipioExists(cMunicipio.IDMunicipio))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
+                return View(modeloEstados);
             }
-            return View(cMunicipio);
+
+            await _repositoriomunicipio.ModificarAsync(modeloEstados);
+
+            return RedirectToAction("Index");
         }
+
+
+
+        public async Task<IActionResult> Details(int id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var rutaDetalle = await _repositoriomunicipio.ObtenerDetalleAsync(id);
+            var estados = await _repositorioestados.ObtenerDetalleAsync(rutaDetalle.C_Estado);
+            ViewBag.Estados = estados.Estado;
+
+            if (rutaDetalle == null)
+            {
+                return NotFound();
+            }
+
+            return View(rutaDetalle);
+        }
+
+
 
         // GET: CMunicipios/Delete/5
-        public async Task<IActionResult> Delete(int? id)
+        public async Task<IActionResult> Delete(int id)
         {
-            if (id == null || _context.CMunicipios == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            var cMunicipio = await _context.CMunicipios
-                .FirstOrDefaultAsync(m => m.IDMunicipio == id);
-            if (cMunicipio == null)
+            try
             {
-                return NotFound();
-            }
+                var sector = await _repositoriomunicipio.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
 
-            return View(cMunicipio);
+                var estados = await _repositorioestados.ObtenerDetalleAsync(sector.C_Estado);
+                ViewBag.Estados = estados.Estado;
+
+                return View(sector);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
         }
 
-        // POST: CMunicipios/Delete/5
+
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public async Task<IActionResult> ConfirmarEliminacion(int id)
         {
-            if (_context.CMunicipios == null)
+            if (id == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CMunicipios'  is null.");
-            }
-            var cMunicipio = await _context.CMunicipios.FindAsync(id);
-            if (cMunicipio != null)
-            {
-                _context.CMunicipios.Remove(cMunicipio);
+                return NotFound();
             }
 
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            try
+            {
+                var sector = await _repositoriomunicipio.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+                await _repositoriomunicipio.EliminarAsync(id);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+                return View("Error");
+            }
         }
 
-        private bool CMunicipioExists(int id)
-        {
-            return (_context.CMunicipios?.Any(e => e.IDMunicipio == id)).GetValueOrDefault();
-        }
     }
 }

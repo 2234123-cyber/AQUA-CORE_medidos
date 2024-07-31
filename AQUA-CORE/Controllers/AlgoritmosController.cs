@@ -138,6 +138,11 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> Eliminar(string id)
         {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
             try
             {
                 var sector = await repositorioalgoritmos.ObtenerDetalleAsync(id);
@@ -145,6 +150,7 @@ namespace AQUA_CORE.Controllers
                 {
                     return NotFound();
                 }
+
                 return View(sector);
             }
             catch (Exception ex)
@@ -153,12 +159,17 @@ namespace AQUA_CORE.Controllers
                 return View("Error");
             }
         }
+
 
         [HttpPost, ActionName("Eliminar")]
         [ValidateAntiForgeryToken]
-        [HttpPost]
         public async Task<IActionResult> ConfirmarEliminacion(string id)
         {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
             try
             {
                 var sector = await repositorioalgoritmos.ObtenerDetalleAsync(id);
@@ -166,22 +177,8 @@ namespace AQUA_CORE.Controllers
                 {
                     return NotFound();
                 }
-                return View(sector);
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
-                return View("Error");
-            }
-        }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [ActionName("EliminarConfirmado")]
-        public async Task<IActionResult> EliminarConfirmado(string id)
-        {
-            try
-            {
+                await repositorioalgoritmos.EliminarAsync(id);
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
@@ -190,7 +187,6 @@ namespace AQUA_CORE.Controllers
                 return View("Error");
             }
         }
-
 
 
 
@@ -294,10 +290,10 @@ namespace AQUA_CORE.Controllers
                 x++;
                 _table.AddCell(new Cell().Add(new Paragraph(x.ToString()).SetFontSize(8)));
                 _table.AddCell(new Cell().Add(new Paragraph(item.clave.ToString()).SetFontSize(8)));
-                _table.AddCell(new Cell().Add(new Paragraph(item.Descripcion.ToString()).SetFontSize(8)));
+                _table.AddCell(new Cell().Add(new Paragraph(item.Descrip.ToString()).SetFontSize(8)));
                 _table.AddCell(new Cell().Add(new Paragraph(item.Accion.ToString()).SetFontSize(8)));
-                _table.AddCell(new Cell().Add(new Paragraph(item.NodeMeses.ToString()).SetFontSize(8)));
-                _table.AddCell(new Cell().Add(new Paragraph(item.CambiarEstado.ToString()).SetFontSize(8)));
+                _table.AddCell(new Cell().Add(new Paragraph(item.nodemeses.ToString()).SetFontSize(8)));
+                _table.AddCell(new Cell().Add(new Paragraph(item.cambiarestadoa.ToString()).SetFontSize(8)));
             }
 
             doc.Add(_table);
@@ -367,10 +363,10 @@ namespace AQUA_CORE.Controllers
                     foreach (var algoritmo in listadoAlgoritmos)
                     {
                         worksheet.Cells[row, 1].Value = algoritmo.clave;
-                        worksheet.Cells[row, 2].Value = algoritmo.Descripcion;
+                        worksheet.Cells[row, 2].Value = algoritmo.Descrip;
                         worksheet.Cells[row, 3].Value = algoritmo.Accion;
-                        worksheet.Cells[row, 4].Value = algoritmo.NodeMeses;
-                        worksheet.Cells[row, 5].Value = algoritmo.CambiarEstado;
+                        worksheet.Cells[row, 4].Value = algoritmo.nodemeses;
+                        worksheet.Cells[row, 5].Value = algoritmo.cambiarestadoa;
                         row++;
                     }
 

@@ -138,13 +138,13 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO c_departamentos (idDepartamento, NombreDepartamento, Responsable, Clave_Departamento, Activo, Rol_ID) VALUES (@Value1, @Value2, @Value3, @Value4, @Value5, @Value6)";
+                string insertQuery = "INSERT INTO c_departamentos (NombreDepartamento, Responsable, Clave_Departamento, Activo, Rol_ID) VALUES (@Value2, @Value3, @Value4, @Value5, @Value6)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
                     //Reemplazar con el modelo recibido de acuerdo al caso
-                    insertCommand.Parameters.AddWithValue("@Value1", objDepartamentos.idDepartamento);
+                   
                     insertCommand.Parameters.AddWithValue("@Value2", objDepartamentos.NombreDepartamento);
                     insertCommand.Parameters.AddWithValue("@Value3", objDepartamentos.Responsable);
                     insertCommand.Parameters.AddWithValue("@Value4", objDepartamentos.Clave_Departamento);
@@ -166,7 +166,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE  c_departamentos SET NombreDepartamento = @Value2, Responsable = @Value3, Clave_Departamento = @Value4, Activo = @Value5, Rol_ID = @Value6 WHERE idDepartamento = @Value1,";
+                    string updateQuery = "UPDATE c_departamentos SET NombreDepartamento = @Value2, Responsable = @Value3, Clave_Departamento = @Value4, Activo = @Value5, Rol_ID = @Value6 WHERE idDepartamento = @Value1";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))

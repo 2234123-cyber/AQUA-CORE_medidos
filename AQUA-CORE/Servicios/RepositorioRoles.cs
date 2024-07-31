@@ -15,7 +15,7 @@ namespace AQUA_CORE.Servicios
 
         Task ModificarAsync(CRoles objRoles);
         Task<CRoles> ObtenerDetalleAsync(int idRoles);
-        Task EliminarAsync(string idRoles);
+        Task EliminarAsync(int idRoles);
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -177,7 +177,7 @@ namespace AQUA_CORE.Servicios
             return rolesDetalle;
         }
 
-        public async Task EliminarAsync(string idRoles)
+        public async Task EliminarAsync(int idRoles)
         {
             try
             {

@@ -22,9 +22,7 @@
     <thead >
         <tr >
 
-                <th >
-                Id Calle
-            </th>
+              
                 <th >
                 Nombre de la Calle
             </th>
@@ -37,19 +35,17 @@
     <tbody>
 @foreach (var item in Model) {
         <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.IdCalle)
-            </td>
+           
             <td>
                 @Html.DisplayFor(modelItem => item.Nombre)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.NUsuarios)
+                @Html.DisplayFor(modelItem => item.n_usuarios)
             </td>
                     <td>
-                    <a asp-action="Editcalle" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Editar</a> |
-                            <a asp-action="Detailscalle" asp-route-id="@item.Id" class="btn btn-outline-secondary btn-sm">Detalles</a> |
-                            <a asp-action="Deletecalle" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm" margin-right: 30px;>Eliminar</a>
+                    <a asp-action="Editcalle" asp-route-id="@item.id" class="btn btn-outline-primary btn-sm">Editar</a> |
+                            <a asp-action="Detailscalle" asp-route-id="@item.id" class="btn btn-outline-secondary btn-sm">Detalles</a> |
+                            <a asp-action="Deletecalle" asp-route-id="@item.id" class="btn btn-outline-danger btn-sm" margin-right: 30px;>Eliminar</a>
             </td>
         </tr>
 }

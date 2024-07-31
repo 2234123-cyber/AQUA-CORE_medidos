@@ -12,7 +12,7 @@
 
 
     <div class="card" style="margin-top:10px">
-        <div class="card-header">Crear</div>
+        <div class="card-header">Crear Nuevo Concepto</div>
         <div class="card-body">
 
             @if (ViewBag.ErrorMessage != null)
@@ -69,15 +69,10 @@
                         </div>
 
 
-                        <div class="form-group">
-                            <label> Sistema </label>
-                            <div>
-                                <label>
-                                    <input type="radio" asp-for="Sistema" value="1" /> Sí
-                                </label>
-                                <label>
-                                    <input type="radio" asp-for="Sistema" value="0" /> No
-                                </label>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <div class="form-check">
+                                <input asp-for="Sistema" class="form-check-input" type="checkbox" />
+                                <label asp-for="Sistema" class="form-check-label">Sistema</label>
                             </div>
                             <span asp-validation-for="Sistema" class="text-danger"></span>
                         </div>
@@ -104,15 +99,10 @@
                         </div>
 
 
-                        <div class="form-group">
-                            <label>Aplica IVA</label>
-                            <div>
-                                <label>
-                                    <input type="radio" asp-for="AplicaIVA" value="1" /> Sí
-                                </label>
-                                <label>
-                                    <input type="radio" asp-for="AplicaIVA" value="0" /> No
-                                </label>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <div class="form-check">
+                                <input asp-for="AplicaIVA" class="form-check-input" type="checkbox" />
+                                <label asp-for="AplicaIVA" class="form-check-label">AplicaIVA</label>
                             </div>
                             <span asp-validation-for="AplicaIVA" class="text-danger"></span>
                         </div>
@@ -131,30 +121,55 @@
                             <span asp-validation-for="vsm" class="text-danger"></span>
                         </div>
 
-                        <div class="form-group">
-                            <label>Obsoleto</label>
-                            <div>
-                                <label>
-                                    <input type="radio" asp-for="obsoleto" value="1" /> Sí
-                                </label>
-                                <label>
-                                    <input type="radio" asp-for="obsoleto" value="0" /> No
-                                </label>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <div class="form-check">
+                                <input asp-for="obsoleto" class="form-check-input" type="checkbox" />
+                                <label asp-for="obsoleto" class="form-check-label">obsoleto</label>
                             </div>
                             <span asp-validation-for="obsoleto" class="text-danger"></span>
                         </div>
 
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="unidadsat" class="control-label">unidadsat</label>
-                            <input asp-for="unidadsat" class="form-control" placeholder="Ingresar unidadsat" />
+                        @{
+
+                            List<CClaveunidad> lista3 = ViewBag.Claveunidad as List<AQUA_CORE.Models.CClaveunidad>; ;
+                        }
+                        <div class="form-group">
+                            <label asp-for="unidadsat" class="control-label">Unidad Sat</label>
+                            <select id="unidadsat" name="unidadsat" class="form-control">
+                                @foreach (CClaveunidad item in lista3)
+                                {
+                                    <option value="@item.IDClaveUnidad">@item.Nombre</option>
+                                }
+                                <!-- Agrega más opciones según sea necesario -->
+                            </select>
+
+
+
                             <span asp-validation-for="unidadsat" class="text-danger"></span>
+
                         </div>
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="clavesat" class="control-label">clavesat</label>
-                            <input asp-for="clavesat" class="form-control" placeholder="Ingresar clavesat" />
+
+
+                        @{
+
+                            List<CClaveproductoservicio> lista4 = ViewBag.Claveproducto as List<AQUA_CORE.Models.CClaveproductoservicio>; ;
+                        }
+                        <div class="form-group">
+                            <label asp-for="clavesat" class="control-label">Clave Sat</label>
+                            <select id="clavesat" name="clavesat" class="form-control">
+                                @foreach (CClaveproductoservicio item in lista4)
+                                {
+                                    <option value="@item.IDProdServ">@item.Descripcion</option>
+                                }
+                                <!-- Agrega más opciones según sea necesario -->
+                            </select>
+
+
+
                             <span asp-validation-for="clavesat" class="text-danger"></span>
+
                         </div>
 
                         <div class="form-group" style="margin-bottom: 15px;">

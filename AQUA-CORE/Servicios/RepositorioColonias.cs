@@ -1,0 +1,299 @@
+﻿//REPOSITORIO Colonias
+using AQUA_CORE.Models;
+using iText.Kernel.Geom;
+using iText.Kernel.Pdf;
+using MySqlConnector;
+
+using Document = iText.Layout.Document;
+
+
+namespace AQUA_CORE.Servicios
+{
+    public interface IRepositorioColonias
+    {
+        Task CrearAsync(CColonias objColonias);
+        Task<IEnumerable<CColonias>> ObtenerListado();
+
+        Task ModificarAsync(CColonias objColonias);
+        Task<CColonias> ObtenerDetalleAsync(int idColonias);
+        Task EliminarAsync(int idColonias);
+
+        Task<byte[]> ObtenerLogotipoEmpresaAsync();
+        Task<string> ObtenerNombreEmpresaAsync();
+
+    }
+
+    public class RepositorioColonias : IRepositorioColonias
+    {
+        private readonly string connectionString;
+
+        public RepositorioColonias(IConfiguration configuration)
+        {
+            connectionString = configuration.GetConnectionString("ConexionMySql");
+        }
+
+        public async Task<IEnumerable<CColonias>> ObtenerListado()
+        {
+            List<CColonias> listado = new List<CColonias>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM c_colonia"; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                CColonias objColonias = new CColonias
+
+                                {
+                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                    IDColonia = (int)reader["IDColonia"],
+                                    C_Colonia = (string)reader["C_Colonia"],
+                                    C_CodigoPostal = (string)reader["C_CodigoPostal"],
+                                    NomAsentamiento = (string)reader["NomAsentamiento"]
+
+                                };
+
+                                listado.Add(objColonias);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+       
+
+        public async Task CrearAsync(CColonias objColonias)
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                string insertQuery = "INSERT INTO c_colonia (C_Colonia, C_CodigoPostal,NomAsentamiento ) VALUES (@Value2, @Value3,@Value4)";
+                // Agregar @values según sea el caso
+
+                using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                {
+                    //Reemplazar con el modelo recibido de acuerdo al caso
+                    //insertCommand.Parameters.AddWithValue("@Value1", objColonias.IDColonia);
+                    insertCommand.Parameters.AddWithValue("@Value2", objColonias.C_Colonia);
+                    insertCommand.Parameters.AddWithValue("@Value3", objColonias.C_CodigoPostal);
+                    insertCommand.Parameters.AddWithValue("@Value4", objColonias.NomAsentamiento);
+
+                    await insertCommand.ExecuteNonQueryAsync();
+                }
+            }
+        }
+
+        public async Task ModificarAsync(CColonias objColonias)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = "UPDATE  c_colonia SET C_Colonia = @Value2, C_CodigoPostal = @Value3, NomAsentamiento = @Value4 WHERE IDColonia = @Value1";
+
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+
+                        updateCommand.Parameters.AddWithValue("@Value1", objColonias.IDColonia);
+                        updateCommand.Parameters.AddWithValue("@Value2", objColonias.C_Colonia);
+                        updateCommand.Parameters.AddWithValue("@Value3", objColonias.C_CodigoPostal);
+                        updateCommand.Parameters.AddWithValue("@Value4", objColonias.NomAsentamiento);
+
+
+
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al actualizar ruta: {ex.Message}");
+            }
+        }
+
+
+        public async Task<CColonias> ObtenerDetalleAsync(int idColonias)
+        {
+            CColonias comunidadDetalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM c_colonia WHERE IDColonia = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", idColonias);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                comunidadDetalle = new CColonias
+
+                                {
+
+                                    IDColonia = (int)reader["IDColonia"],
+                                    C_Colonia = (string)reader["C_Colonia"],
+                                    C_CodigoPostal = (string)reader["C_CodigoPostal"],
+                                    NomAsentamiento = (string)reader["NomAsentamiento"]
+
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return comunidadDetalle;
+        }
+
+
+        public async Task EliminarAsync(int idColonias)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string deleteQuery = "DELETE FROM c_colonia WHERE IDColonia = @Value1";
+                    //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
+
+                    using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
+                    {
+                        deleteCommand.Parameters.AddWithValue("@Value1", idColonias);
+                        //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
+                        await deleteCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
+            {
+                Console.WriteLine($"El sector con la clave '{idColonias}' no existe.");
+            }
+            catch (MySqlException ex)
+            {
+                Console.WriteLine($"Error al eliminar el sector: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
+            }
+        }
+
+
+
+
+
+
+        public async Task<byte[]> ObtenerLogotipoEmpresaAsync()
+        {
+            byte[] logotipo = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT Logo_Empresa FROM empresa";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                logotipo = (byte[])reader["Logo_Empresa"];
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el logotipo de la empresa: {ex.Message}");
+            }
+
+            return logotipo;
+        }
+
+
+        // Agregar una nueva función en el servicio para obtener el nombre de la empresa
+        public async Task<string> ObtenerNombreEmpresaAsync()
+        {
+            string nombreEmpresa = null;
+
+            try
+            {
+                Console.WriteLine("Intentando obtener el nombre de la empresa...");
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    Console.WriteLine("Conexión abierta.");
+
+                    string selectQuery = "SELECT Nombre_Empresa FROM empresa ";
+                    Console.WriteLine("Query SQL: " + selectQuery);
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                nombreEmpresa = reader.GetString("Nombre_Empresa");
+                                Console.WriteLine("Nombre de empresa obtenido: " + nombreEmpresa);
+                            }
+                            else
+                            {
+                                Console.WriteLine("No se encontraron filas en el resultado.");
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el nombre de la empresa: {ex.Message}");
+            }
+
+            return nombreEmpresa;
+        }
+
+
+    }
+
+}

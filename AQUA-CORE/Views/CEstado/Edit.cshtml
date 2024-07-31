@@ -12,40 +12,45 @@
 
 
     <div class="card-mt" >
-        <div class="card-header">Editar</div>
+        <div class="card-header">Editar Estado</div>
         <div class="card-body">
 
-<h4>CEstado</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Idestado" />
-                <div class="form-group" style="margin-bottom: 15px;">
+            <input type="hidden" asp-for="IDEstado" />
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="c_estado" class="control-label">Clave Estado</label>
+                            <input asp-for="c_estado" class="form-control" />
+
+                            <p class="help-block">Editar la clave del estado</p>
+
+                            <span asp-validation-for="c_estado" class="text-danger"></span>
+                        </div>
+                
+            <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Estado" class="control-label">Estado</label>
                 <input asp-for="Estado" class="form-control" />
 
-                    <p class="help-block">Editar el estado</p>
+                    <p class="help-block">Editar el Estado</p>
 
                 <span asp-validation-for="Estado" class="text-danger"></span>
             </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Idpais" class="control-label">ID Pais</label>
-                <input asp-for="Idpais" class="form-control" />
+
+            <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="IDPais" class="control-label">ID Pais</label>
+                <input asp-for="IDPais" class="form-control" />
 
                     <p class="help-block">Editar el ID del País</p>
 
-                <span asp-validation-for="Idpais" class="text-danger"></span>
+                <span asp-validation-for="IDPais" class="text-danger"></span>
             </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="CEstado1" class="control-label">Clave Estado</label>
-                <input asp-for="CEstado1" class="form-control" />
+                
+           
 
-                    <p class="help-block">Editar la clave del estado</p>
-
-                <span asp-validation-for="CEstado1" class="text-danger"></span>
-            </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <input type="submit" value="Guardar cambios" class="btn btn-primary" />
                     <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>

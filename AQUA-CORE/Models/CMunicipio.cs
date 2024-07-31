@@ -14,8 +14,24 @@ public partial class CMunicipio
     public string C_Municipio { get; set; } = null!;
 
     [Required(ErrorMessage = "El campo Clave del Estado es requerido")]
-    public string? C_Estado { get; set; }
+    public string C_Estado { get; set; }
 
     [Required(ErrorMessage = "El campo Descripción es requerido")]
-    public string? Descripcion { get; set; }
+    public string Descripcion { get; set; }
+}
+
+
+public partial class vista_municipio
+{
+    [Required(ErrorMessage = "El campo ID es requerido")]
+    public int IDMunicipio { get; set; }
+
+    [Required(ErrorMessage = "El campo Clave del Municipio es requerido")]
+    public string C_Municipio { get; set; } = null!;
+
+    [Required(ErrorMessage = "El campo Clave del Estado es requerido")]
+    public string Estado { get; set; }
+
+    [Required(ErrorMessage = "El campo Descripción es requerido")]
+    public string Descripcion { get; set; }
 }

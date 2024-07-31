@@ -15,7 +15,7 @@
         <div class="card-body">
 
     <p>
-        <a asp-action="Crear" class="btn btn-outline-primary">Crear Nuevo</a>
+        <a asp-action="Crear" class="btn btn-outline-primary">Crear Nueva Ubicación de Medidor</a>
         <a asp-action="Pdf" class="btn btn-outline-warning">Imprimir Catálogo</a>
         <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
 
@@ -24,9 +24,7 @@
                 <table class="table-vigma" width: 100%;>
         <thead class="table-dark" width: 100%;>
             <tr>
-                <th scope="col" class="th-mb">
-                    ID Medidor
-                </th>
+               
                 <th scope="col" class="th-mb">
                     Descripción
                 </th>
@@ -39,9 +37,7 @@
             @foreach (var item in Model)
             {
                 <tr>
-                    <td>
-                                        @Html.DisplayFor(modelItem => item.id_ubiMedidor)
-                    </td>
+                  
                     <td>
                         @Html.DisplayFor(modelItem => item.Descripcion)
                     </td>
@@ -49,7 +45,7 @@
 
                     <td class="th-mb">
                                         <a asp-action="Editar" asp-route-id="@item.id_ubiMedidor" class="btn btn-outline-primary">Editar</a> |
-                                        <a asp-action="Detalles" asp-route-id="@item.id_ubiMedidor" class="btn btn-outline-secondary">Detalles</a> |
+                                        
                                         <a asp-action="Eliminar" asp-route-id="@item.id_ubiMedidor" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                     </td>
                 </tr>

@@ -189,9 +189,9 @@ namespace AQUA_CORE.Servicios
             foreach (var algoritmo in algoritmosList)
             {
                 table.AddCell(new Cell().Add(new Paragraph(algoritmo.clave.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(algoritmo.Descripcion).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(algoritmo.Descrip).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(algoritmo.Accion).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER)); 
-                table.AddCell(new Cell().Add(new Paragraph(algoritmo.NodeMeses.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(algoritmo.nodemeses.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
             }
 
 
@@ -207,7 +207,7 @@ namespace AQUA_CORE.Servicios
         {
 
             document.Add(new Paragraph($"Clave: {objAlgoritmo.clave}"));
-            document.Add(new Paragraph($"Dirección: {objAlgoritmo.Descripcion}"));
+            document.Add(new Paragraph($"Dirección: {objAlgoritmo.Descrip}"));
 
         }
 

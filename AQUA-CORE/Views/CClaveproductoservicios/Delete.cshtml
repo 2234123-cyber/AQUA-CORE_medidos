@@ -8,12 +8,11 @@
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
     <div class="card-mt" >
-        <div class="card-header">Eliminar</div>
+        <div class="card-header">¿Estás seguro que deseas eliminar esta Clave producto servicio?</div>
         <div class="card-body">
 
-    <h3>¿Estás seguro que deseas eliminar este registro?</h3>
     <div>
-    <h4>Clave producto servicio</h4>
+ 
     <hr />
         <dl class="row" style="margin-bottom: 15px;">
             <dt class="col-sm-2">
@@ -29,14 +28,15 @@
             @Html.DisplayFor(model => model.Descripcion)
         </dd>
     </dl>
-    
- 
 
-            <form asp-action="Delete">
-                <input type="hidden" asp-for="IdprodServ" />
-                <input type="submit" value="Eliminar" class="btn btn-danger" /> |
-                <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
-            </form>
+
+
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="IDProdServ" />
+                    <input type="submit" value="Eliminar" class="btn btn-danger" />
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </form>
+
             </div>
         </div>
         </div>

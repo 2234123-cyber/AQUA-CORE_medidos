@@ -7,14 +7,12 @@ namespace AQUA_CORE.Models;
 
 public partial class CMarcasmedidor
 {
+    [Key]
     [Required(ErrorMessage = "El campo ID de la Marca del Medidor es requerido")]
     public int IdMarcaMedidor { get; set; }
 
-    [Required(ErrorMessage = "El campo ID de la Marca es requerido")]
-    public string IdMarca { get; set; } = null!;
-
     [Required(ErrorMessage = "El campo Descripción es requerido")]
-    public string? Descripcion { get; set; }
+    public string? descripcion { get; set; }
 
     [Required(ErrorMessage = "El campo Digítos es requerido")]
     public int Digitos { get; set; }

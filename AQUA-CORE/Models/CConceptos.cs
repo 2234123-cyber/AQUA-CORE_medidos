@@ -9,41 +9,36 @@ namespace AQUA_CORE.Models
     {
         [Key]
         public int Id_Concepto { get; set; }
-        
+
         public string Descripcion { get; set; }
 
         public double Monto_Inicial { get; set; }
 
-
         public string Rubro { get; set; }
-        //public CRubros Rubro { get; set; } //Navegacion
 
+        public bool Sistema { get; set; }  
 
-        public byte Sistema { get; set; }
-
-
-
-        // Clave foránea a CTipoConcepto
         public string Tipo_Concepto { get; set; }
-        //public CTipoConcepto Tipo_Concepto { get; set; } //Navegacion
 
+        public bool AplicaIVA { get; set; }
 
-        public byte AplicaIVA { get; set; }
-
+        [Display(Name = "Cuenta Contable")]
         public string cta_cont { get; set; }
 
         public double vsm { get; set; }
 
-        public byte obsoleto { get; set; }
-        
+        public bool obsoleto { get; set; }
+
+        [Display(Name = "Unidad SAT")]
         public string unidadsat { get; set; }
-        
+
+        [Display(Name = "Clave SAT")]
+
         public string clavesat { get; set; }
 
         public double porcentaje { get; set; }
-
-
     }
+
 
 
     public class vista_conceptos
@@ -55,33 +50,25 @@ namespace AQUA_CORE.Models
 
         public double Monto_Inicial { get; set; }
 
+        public string Descripcion_rubro { get; set; }    
 
-        public string Descripcion_rubro { get; set; }
-     
-
-        public byte Sistema { get; set; }
-
-
+        public bool Sistema { get; set; }
 
         public string descripicion_TC { get; set; }
      
-
-
-        public byte AplicaIVA { get; set; }
+        public bool AplicaIVA { get; set; }
 
         public string cta_cont { get; set; }
 
         public double vsm { get; set; }
 
-        public byte obsoleto { get; set; }
+        public bool obsoleto { get; set; }
 
         public string unidadsat { get; set; }
 
         public string clavesat { get; set; }
 
         public double porcentaje { get; set; }
-
-      
-
     }
+
 }

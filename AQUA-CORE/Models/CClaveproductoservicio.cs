@@ -5,7 +5,7 @@ namespace AQUA_CORE.Models;
 
 public partial class CClaveproductoservicio
 {
-    public int IdprodServ { get; set; }
+    public int IDProdServ { get; set; }
 
     public string ClaveProdServ { get; set; } = null!;
 

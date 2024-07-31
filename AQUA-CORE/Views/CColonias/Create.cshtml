@@ -1,6 +1,6 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
     <link rel="stylesheet" href="~/css/estilo.css">
-@model AQUA_CORE.Models.CColonium
+@model AQUA_CORE.Models.CColonias
 
 @{
     ViewData["Title"] = "Create";
@@ -18,14 +18,14 @@
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="CColonia" class="control-label">Colonia</label>
-                    <input asp-for="CColonia" class="form-control" placeholder="Ingresar el Código de la Colonia" />
-                <span asp-validation-for="CColonia" class="text-danger"></span>
+                    <label asp-for="C_Colonia" class="control-label">Colonia</label>
+                    <input asp-for="C_Colonia" class="form-control" placeholder="Ingresar Colonia" />
+                <span asp-validation-for="C_Colonia" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="CCodigoPostal" class="control-label">Código Postal</label>
-                    <input asp-for="CCodigoPostal" class="form-control" placeholder="Ingresar el Código Postal de la Colonia" />
-                <span asp-validation-for="CCodigoPostal" class="text-danger"></span>
+                    <label asp-for="C_CodigoPostal" class="control-label">Código Postal</label>
+                    <input asp-for="C_CodigoPostal" class="form-control" placeholder="Ingresar el Código Postal de la Colonia" />
+                <span asp-validation-for="C_CodigoPostal" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="NomAsentamiento" class="control-label">Nombre del Asentamiento</label>

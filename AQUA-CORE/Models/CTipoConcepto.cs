@@ -10,7 +10,8 @@ namespace AQUA_CORE.Models
     {
         [Key]
         public string idc_tipoconcepto { get; set; }
-       
+
+        [Display(Name = "Descripción")]
         public string descripicion { get; set; }
 
         // Navegación inversa a CConceptos

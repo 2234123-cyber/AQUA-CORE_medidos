@@ -9,16 +9,14 @@
 
 
     <div class="card-mt" >
-        <div class="card-header">Editar</div>
+        <div class="card-header">Editar Forma de Pago</div>
         <div class="card-body">
-
-<h4>Forma de pago</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="IdformaPago" />
+            <input type="hidden" asp-for="IDFormaPago" />
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="ClaveFormaPago" class="control-label">Clave de Forma de Pago</label>
                 <input asp-for="ClaveFormaPago" class="form-control" />

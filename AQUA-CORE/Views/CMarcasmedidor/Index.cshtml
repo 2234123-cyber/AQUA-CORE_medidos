@@ -19,9 +19,7 @@
                 <table class="table-vigma" width: 100%;>
         <thead class="table-dark" width: 100%;>
         <tr>
-                <th scope="col" class="th-mb">
-               Id Marca
-            </th>
+              
                 <th scope="col" class="th-mb">
                Descripción
             </th>
@@ -34,11 +32,9 @@
     <tbody>
 @foreach (var item in Model) {
         <tr>
+            
             <td>
-                @Html.DisplayFor(modelItem => item.IdMarca)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Descripcion)
+                @Html.DisplayFor(modelItem => item.descripcion)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Digitos)

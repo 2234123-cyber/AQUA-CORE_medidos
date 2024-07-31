@@ -1,5 +1,5 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
-@model IEnumerable<AQUA_CORE.Models.CColonium>
+@model IEnumerable<AQUA_CORE.Models.CColonias>
 
 @{
     ViewData["Title"] = "Index";
@@ -8,7 +8,6 @@
 }
     <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
     <div class="table-vigma-container">
-@* <h1>Colonias</h1> *@
     <div class="card-mt" >
         <div class="card-header">Colonias</div>
         <div class="card-body">
@@ -29,7 +28,7 @@
             </th>
 
                 <th scope="col" class="th-mb">
-                    Nombre de la Colonia
+                    Nombre del Asentamiento
             </th>
             <th></th>
         </tr>
@@ -37,18 +36,18 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(modelItem => item.CColonia)
+                @Html.DisplayFor(modelItem => item.C_Colonia)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.CCodigoPostal)
+                @Html.DisplayFor(modelItem => item.C_CodigoPostal)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.NomAsentamiento)
             </td>
                     <td class="th-mb">
-                        <a asp-action="Edit" asp-route-id="@item.Idcolonia" class="btn btn-outline-primary">Editar</a> |
-                    <a asp-action="Details" asp-route-id="@item.Idcolonia" class="btn btn-outline-secondary">Detalles</a> |
-                        <a asp-action="Delete" asp-route-id="@item.Idcolonia" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                        <a asp-action="Edit" asp-route-id="@item.IDColonia" class="btn btn-outline-primary">Editar</a> |
+                    <a asp-action="Details" asp-route-id="@item.IDColonia" class="btn btn-outline-secondary">Detalles</a> |
+                        <a asp-action="Delete" asp-route-id="@item.IDColonia" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
             </td>
         </tr>
 }

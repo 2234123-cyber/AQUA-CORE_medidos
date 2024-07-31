@@ -10,22 +10,17 @@
 }
 
     <div class="card-mt">
-        <div class="card-header">Editar</div>
+        <div class="card-header">Editar Calle</div>
         <div class="card-body">
 
-<h4>Calle</h4>
+
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Editcalle">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Id" />
-                <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="IdCalle" class="control-label">ID de la Calle</label>
-                <input asp-for="IdCalle" maxlength="5" class="form-control" />
-                    <p class="help-block">Editar el ID</p>
-                <span asp-validation-for="IdCalle" class="text-danger"></span>
-            </div>
+            <input type="hidden" asp-for="id" />
+              
                 <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="Nombre" class="control-label">Nombre de la Calle</label>
                 <input asp-for="Nombre" class="form-control" />
@@ -33,10 +28,10 @@
                 <span asp-validation-for="Nombre" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="NUsuarios" class="control-label">Número de Usuarios</label>
-                <input asp-for="NUsuarios" class="form-control" />
+                <label asp-for="n_usuarios" class="control-label">Número de Usuarios</label>
+                <input asp-for="n_usuarios" class="form-control" />
                     <p class="help-block">Editar el numero de usuario</p>
-                <span asp-validation-for="NUsuarios" class="text-danger"></span>
+                <span asp-validation-for="n_usuarios" class="text-danger"></span>
             </div>
             <br>
                 <div class="form-group" style="margin-bottom: 15px;">

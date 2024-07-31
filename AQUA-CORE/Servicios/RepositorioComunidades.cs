@@ -16,8 +16,8 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<VComunidades>> ObtenerListadoV();
 
         Task ModificarAsync(CComunidades objComunidades);
-        Task<CComunidades> ObtenerDetalleAsync(string idComunidades);
-        Task EliminarAsync(string idComunidades);
+        Task<CComunidades> ObtenerDetalleAsync(int idComunidades);
+        Task EliminarAsync(int idComunidades);
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -165,6 +165,7 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@Value3", objComunidades.comunidad);
 
 
+
                         await updateCommand.ExecuteNonQueryAsync();
                     }
                 }
@@ -176,7 +177,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<CComunidades> ObtenerDetalleAsync(string idComunidades)
+        public async Task<CComunidades> ObtenerDetalleAsync(int idComunidades)
         {
             CComunidades comunidadDetalle = null;
 
@@ -219,7 +220,8 @@ namespace AQUA_CORE.Servicios
             return comunidadDetalle;
         }
 
-        public async Task EliminarAsync(string idComunidades)
+
+        public async Task EliminarAsync(int idComunidades)
         {
             try
             {

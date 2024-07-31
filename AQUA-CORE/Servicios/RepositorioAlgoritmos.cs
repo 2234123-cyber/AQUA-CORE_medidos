@@ -56,10 +56,10 @@ namespace AQUA_CORE.Servicios
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
                                     clave = (int)reader["clave"],
-                                    Descripcion = (string)reader["Descrip"],
+                                    Descrip = (string)reader["Descrip"],
                                     Accion = (string)reader["Accion"],
-                                    NodeMeses = (int)reader["nodemeses"],
-                                    CambiarEstado = (int)reader["cambiarestadoa"],
+                                    nodemeses = (int)reader["nodemeses"],
+                                    cambiarestadoa = (int)reader["cambiarestadoa"]
 
                                 };
 
@@ -85,17 +85,17 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO algoritmos (clave, Descrip, Accion, nodemeses, cambiarestadoa) VALUES (@Value1, @Value2, @Value3, @Value4, @Value5)";
+                string insertQuery = "INSERT INTO algoritmos ( Descrip, Accion, nodemeses, cambiarestadoa) VALUES ( @Value2, @Value3, @Value4, @Value5)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
                     //Reemplazar con el modelo recibido de acuerdo al caso
-                    insertCommand.Parameters.AddWithValue("@Value1", objAlgoritmos.clave);
-                    insertCommand.Parameters.AddWithValue("@Value2", objAlgoritmos.Descripcion);
+                   
+                    insertCommand.Parameters.AddWithValue("@Value2", objAlgoritmos.Descrip);
                     insertCommand.Parameters.AddWithValue("@Value3", objAlgoritmos.Accion);
-                    insertCommand.Parameters.AddWithValue("@Value4", objAlgoritmos.NodeMeses);
-                    insertCommand.Parameters.AddWithValue("@Value5", objAlgoritmos.CambiarEstado);
+                    insertCommand.Parameters.AddWithValue("@Value4", objAlgoritmos.nodemeses);
+                    insertCommand.Parameters.AddWithValue("@Value5", objAlgoritmos.cambiarestadoa);
                     await insertCommand.ExecuteNonQueryAsync();
                 }
 
@@ -112,17 +112,17 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE algoritmos SET clave = @Value1, Descrip = @Value2, Accion = @Value3, nodemeses = @Value4, cambiarestadoa = @Value5 ";
+                    string updateQuery = "UPDATE algoritmos SET Descrip = @Value2, Accion = @Value3, nodemeses = @Value4, cambiarestadoa = @Value5 WHERE clave = @Value1 ";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
 
                         updateCommand.Parameters.AddWithValue("@Value1", objAlgoritmos.clave);
-                        updateCommand.Parameters.AddWithValue("@Value2", objAlgoritmos.Descripcion);
+                        updateCommand.Parameters.AddWithValue("@Value2", objAlgoritmos.Descrip);
                         updateCommand.Parameters.AddWithValue("@Value3", objAlgoritmos.Accion);
-                        updateCommand.Parameters.AddWithValue("@Value4", objAlgoritmos.NodeMeses);
-                        updateCommand.Parameters.AddWithValue("@Value5", objAlgoritmos.CambiarEstado);
+                        updateCommand.Parameters.AddWithValue("@Value4", objAlgoritmos.nodemeses);
+                        updateCommand.Parameters.AddWithValue("@Value5", objAlgoritmos.cambiarestadoa);
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
@@ -158,14 +158,11 @@ namespace AQUA_CORE.Servicios
                                 algoritmoDetalle = new Algoritmos
 
                                 {
-
                                     clave = (int)reader["clave"],
-                                    Descripcion = (string)reader["Descrip"],
+                                    Descrip = (string)reader["Descrip"],
                                     Accion = (string)reader["Accion"],
-                                    NodeMeses = (int)reader["nodemeses"],
-                                    CambiarEstado = (int)reader["cambiarestadoa"],
-
-
+                                    nodemeses = (int)reader["nodemeses"],
+                                    cambiarestadoa = (int)reader["cambiarestadoa"]
                                 };
                             }
                         }

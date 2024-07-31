@@ -3,112 +3,120 @@
 
     @{
         ViewData["Title"] = "Detalles";
-        Layout = "~/Views/Shared/Catalogos.cshtml";
+        Layout = "~/Views/shared/Catalogos.cshtml";
     }
 
-    <div class="card" style="margin-top:10px">
-        <div class="card-header">Detalles</div>
+    <div class="card-mt">
+        <div class="card-header">Detalles de Conceptos</div>
         <div class="card-body">
 
-    <div>
-        <h4>Concepto</h4>
-        <hr />
-        <dl class="row" style="margin-bottom: 15px;">
-           @*  <dt class="col-sm-2">
-                ID Concepto
-            </dt>
-            <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.Id_Concepto)
-            </dd> *@
-            <dt class="col-sm-2">
-                @Html.DisplayNameFor(model => model.Descripcion)
-            </dt>
-            <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.Descripcion)
-            </dd>
-          
-            <dt class="col-sm-2">
-                        @Html.DisplayNameFor(model => model.Monto_Inicial)
-            </dt>
-            <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.Monto_Inicial)
-            </dd>
-            <dt class="col-sm-2">
-                        @Html.DisplayNameFor(model => model.Rubro)
-            </dt>
-            <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.Rubro)
-            </dd>
+            <div>
+         
+                <hr />
+                <dl class="row" style="margin-bottom: 15px;">
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Descripcion)
+                    </dt>
                     <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.Sistema)
+                        @Html.DisplayFor(model => model.Descripcion)
                     </dd>
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Monto_Inicial)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Monto_Inicial)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        Rubro
+                    </dt>
+
+                    <dd class="col-sm-10">
+                        @ViewBag.Rubros
+                    </dd>
+
                     <dt class="col-sm-2">
                         @Html.DisplayNameFor(model => model.Sistema)
                     </dt>
                     <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.Tipo_Concepto)
+                        @Html.DisplayFor(model => model.Sistema)
                     </dd>
+                  
+
                     <dt class="col-sm-2">
-                        @Html.DisplayNameFor(model => model.Tipo_Concepto)
+                        Tipo Concepto
                     </dt>
 
                     <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.AplicaIVA)
+                        @ViewBag.TipoConcepto
                     </dd>
+
                     <dt class="col-sm-2">
                         @Html.DisplayNameFor(model => model.AplicaIVA)
                     </dt>
-
                     <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.cta_cont)
+                        @Html.DisplayFor(model => model.AplicaIVA)
                     </dd>
+
                     <dt class="col-sm-2">
                         @Html.DisplayNameFor(model => model.cta_cont)
                     </dt>
-
                     <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.vsm)
+                        @Html.DisplayFor(model => model.cta_cont)
                     </dd>
+
                     <dt class="col-sm-2">
                         @Html.DisplayNameFor(model => model.vsm)
                     </dt>
-
                     <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.obsoleto)
+                        @Html.DisplayFor(model => model.vsm)
                     </dd>
+
                     <dt class="col-sm-2">
                         @Html.DisplayNameFor(model => model.obsoleto)
                     </dt>
-
-
                     <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.unidadsat)
+                        @Html.DisplayFor(model => model.obsoleto)
                     </dd>
+
                     <dt class="col-sm-2">
-                        @Html.DisplayNameFor(model => model.unidadsat)
+                        Unidad SAT
                     </dt>
 
                     <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.clavesat)
+                        @ViewBag.Claveunidad
                     </dd>
+
                     <dt class="col-sm-2">
-                        @Html.DisplayNameFor(model => model.clavesat)
+                        Clave SAT
                     </dt>
 
                     <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.porcentaje)
+                        @ViewBag.Claveproducto
                     </dd>
+
                     <dt class="col-sm-2">
                         @Html.DisplayNameFor(model => model.porcentaje)
                     </dt>
-        </dl>
-    </div>
-    <br>
-    <div style="margin-bottom: 15px;">
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.porcentaje)
+                    </dd>
+                </dl>
+            </div>
+            <br>
+            <div style="margin-bottom: 15px;">
                 <a asp-action="Editar" class="btn btn-primary" asp-route-id="@Model?.Id_Concepto">Editar</a>
-        <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
-    </div>
-</div>
+                <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+            </div>
+        </div>
 
-
+        @section Scripts {
+            @{
+                await Html.RenderPartialAsync("_ValidationScriptsPartial");
+                <partial name="_ValidationScriptsPartial" />
+                /*se hace uso de la librería JQuery*/
+            }
+        }
 

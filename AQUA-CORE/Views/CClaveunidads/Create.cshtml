@@ -9,9 +9,8 @@
 }
 
     <div class="card-mt" >
-        <div class="card-header">Agregar</div>
+        <div class="card-header">Agregar Nueva Clave de Unidad</div>
         <div class="card-body">
-<h4>Clave unidad</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
@@ -27,6 +26,13 @@
                     <input asp-for="Nombre" class="form-control" placeholder="Ingresar el Nombre de la Unidad" />
                 <span asp-validation-for="Nombre" class="text-danger"></span>
             </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Tipo" class="control-label">Tipo</label>
+                            <input asp-for="Tipo" class="form-control" placeholder="Ingresar el Tipo de la Unidad" />
+                            <span asp-validation-for="Tipo" class="text-danger"></span>
+                        </div>
+
                 <div class="form-group" style="margin-bottom: 15px;">
                     <input type="submit" value="Agregar" class="btn btn-primary" /> |
                     <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>

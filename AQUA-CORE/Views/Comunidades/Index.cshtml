@@ -12,7 +12,7 @@
         <div class="card-body">
 
     <p>
-        <a asp-action="Crear" class="btn btn-outline-primary">Crear Nuevo</a>
+        <a asp-action="Crear" class="btn btn-outline-primary">Agregar una Comunidad</a>
         <a asp-action="Pdf" class="btn btn-outline-secondary">Imprimir Catalogo</a>
         <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-secondary">Imprimir Catálogo Excel</a>
 
@@ -40,11 +40,12 @@
             @foreach (var item in Model)
             {
                 <tr>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.Comunidad)
-                                </td>
                     <td>
-                                    @Html.DisplayFor(modelItem => item.Municipio)
+                        @Html.DisplayFor(modelItem => item.Comunidad)
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Municipio)
                     </td>
 
                    

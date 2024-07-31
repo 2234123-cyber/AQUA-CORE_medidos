@@ -1,235 +1,282 @@
 ﻿using AQUA_CORE.Models;
-using iText.Commons.Actions.Contexts;
+using AQUA_CORE.Servicios;
+using iText.IO.Image;
 using iText.Kernel.Colors;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
-using iText.Layout;
-using iText.Layout.Borders;
 using iText.Layout.Element;
 using iText.Layout.Properties;
-using Microsoft.AspNetCore.Http;
+using iText.Layout;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Rotativa.AspNetCore;
+using System;
 using System.IO;
-using System.Reflection.Metadata;
+using System.Linq;
+using System.Threading.Tasks;
 using Document = iText.Layout.Document;
+using Table = iText.Layout.Element.Table;
+using Cell = iText.Layout.Element.Cell;
+using Border = iText.Layout.Borders.Border;
+using Microsoft.EntityFrameworkCore;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
+using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
-
-namespace AQUA_CORE.Controllers.CatalogLocation
+namespace AQUA_CORE.Controllers
 {
-    public class CcalleController : Controller
+    public class CCalleController : Controller
     {
 
-        private readonly DbA8c8a1Aquan6Context _dbCcalle;
-
-
-        public CcalleController(DbA8c8a1Aquan6Context context)
+        private readonly IRepositorioCalle repositoriocalle;
+        
+        public CCalleController(IRepositorioCalle repositorioCalle)
         {
-            _dbCcalle = context;
+
+            this.repositoriocalle = repositorioCalle;
+            
+
         }
 
-
-
-        // GET: CcalleController
-        List<CCalle> listWalk;
-        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listWalk = _dbCcalle.CCalles.ToList();
+            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
+            var listadoRegion = await repositoriocalle.ObtenerListado();
 
-            //Paginación
-            //var usuarios1 = _context.TaxRegimes.ToList();
-            var Walk = listWalk.Skip((page - 1) * pageSize).Take(pageSize);
+            var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
 
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _dbCcalle.CCalles.OrderBy(e => e.IdCalle).Count(); // Total number of elements
-
-
+            int count = listadoRegion.OrderBy(e => e.id).Count(); // Total number of elements
 
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
-            return View(Walk);
-            //Paginación
+
+            return View(ElementosPag);
+
+        }
+
+        public async Task<IActionResult> Createcalle()
+        {
+            return View();
         }
 
 
-        public ActionResult Pdf()
+        [HttpPost]
+        public async Task<IActionResult> Createcalle(CCalle modeloCalle)
         {
-            //Variable string igualado con DateTime para obtener la fecha
-            string date1 = DateTime.UtcNow.ToString("MM-dd-yyyy");
+          
+
+            try
+            {
+                // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+                await repositoriocalle.CrearAsync(modeloCalle);
+                Console.WriteLine("Datos insertados correctamente");
+            }
+            catch (Exception ex)
+            {
+
+
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
+                return View(modeloCalle);
+            }
+            return RedirectToAction("Index");
+        }
+
+        public async Task<IActionResult> Editcalle(int id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var ruta = await repositoriocalle.ObtenerDetalleAsync(id);
             
-            MemoryStream ms = new MemoryStream();
 
-            PdfWriter pw = new PdfWriter(ms);
-            PdfDocument pdfDocument = new PdfDocument(pw);
-            Document doc = new Document(pdfDocument,PageSize.LETTER);
-            doc.SetMargins(75, 35, 70, 35);
-
-
-            doc.Add(new Paragraph("COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO").SetTextAlignment(TextAlignment.CENTER).SetFontSize(11));
-            doc.Add(new Paragraph(date1).SetTextAlignment(TextAlignment.RIGHT).SetFontSize(9));
-
-
-            Table table1 = new Table(1).UseAllAvailableWidth();
-            Cell cell1 = new Cell().Add(new Paragraph("Reporte de Calles").SetFontSize(9).SetTextAlignment(TextAlignment.CENTER).SetBorder(Border.NO_BORDER));
-
-            table1.AddCell(cell1); 
-
-            doc.Add(table1);
-
-            //Style es dato el cual contiene las configuraciones de las celdas para utilizarlas en diferentes partes del documento
-            Style styleCell = new Style().SetBackgroundColor(ColorConstants.LIGHT_GRAY).SetFontSize(9);
-
-            //aqui se genera la tabla 
-            Table _table = new Table(4).UseAllAvailableWidth();
-            Cell _cell = new Cell().Add(new Paragraph("#"));
-            _table.AddHeaderCell(_cell.AddStyle(styleCell));
-            _cell = new Cell().Add(new Paragraph("Id Calle"));
-            _table.AddHeaderCell(_cell.AddStyle(styleCell));
-            _cell = new Cell().Add(new Paragraph("Nombre"));
-            _table.AddHeaderCell(_cell.AddStyle(styleCell));
-            _cell = new Cell().Add(new Paragraph("Numero de Usuarios"));
-            _table.AddHeaderCell(_cell.AddStyle(styleCell));
-
-
-            //lista que Obtiene los datos de la base de datos de acuerdo al id para colocarlos en lista
-            List <CCalle> model = _dbCcalle.CCalles.Where(t => t.Id > 0).ToList();
-
-            //se extraen los datos a la variable modelo anteriormente mostrada con los item
-            int x = 0;
-            foreach (var item in model)
-            {
-                x++;
-                _cell = new Cell().Add(new Paragraph(x.ToString()).SetFontSize(8));
-                _table.AddCell(_cell);
-                _cell = new Cell().Add(new Paragraph(item.IdCalle).SetFontSize(8));
-                _table.AddCell(_cell);
-                _cell = new Cell().Add(new Paragraph(item.Nombre).SetFontSize(8));
-                _table.AddCell(_cell);
-                _cell = new Cell().Add(new Paragraph(item.NUsuarios.ToString()).SetFontSize(8));
-                _table.AddCell(_cell);
-            }
-
-            doc.Add(_table);
-
-            doc.Close();
-
-            
-            byte[] bytesStream = ms.ToArray();
-            ms = new MemoryStream();
-            ms.Write(bytesStream, 0,bytesStream.Length);
-            ms.Position = 0;
-
-            return new FileStreamResult(ms, "application/pdf");
-        }
-
-
-        // GET: CcalleController/Details/5
-        public async Task<IActionResult> Detailscalle(int? Id)
-        { 
-
-            // var rolesUsuario = _context.Roles.ToList();
-            // var NombUsuario = _context.Estadosusuarios.ToList();
-            if (Id == 0 || _dbCcalle.CCalles == null)
+            if (ruta == null)
             {
                 return NotFound();
             }
 
-            var calle1 = await _dbCcalle.CCalles.FirstOrDefaultAsync(m => m.Id == Id);
-            if (calle1 == null)
-            {
-                return NotFound();
-            }
-            return View(calle1);
+            return View(ruta);
         }
 
-
-
-        // GET: CcalleController/Create
-        public ActionResult Createcalle()
-        {
-            var viewModelCcalle = new CCalle(); // Crea una instancia del modelo de vista
-            return View(viewModelCcalle); // Pasa el modelo de vista a la vista
-
-        }
-
-        // POST: CcalleController/Create
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Createcalle(CCalle nuevaCalle)
+        public async Task<IActionResult> Editcalle(int id, CCalle modeloCalle)
         {
-
-
-            _dbCcalle.CCalles.Add(nuevaCalle);
-            _dbCcalle.SaveChanges();
-
-            return RedirectToAction("Index");
-
-        }
-
-        // GET: CcalleController/Edit/5
-        public ActionResult Editcalle(int Id)
-        {
-            if (Id == null || Id == 0)
-            {
-                return NotFound();
-            }
-            var calle2 = _dbCcalle.CCalles.Find(Id);
-            if (calle2 == null)
+            if (id != modeloCalle.id)
             {
                 return NotFound();
             }
 
-            return View(calle2);
+            if (!ModelState.IsValid)
+            {
+                return View(modeloCalle);
+            }
 
+            await repositoriocalle.ModificarAsync(modeloCalle);
 
-
-        }
-
-        // POST: CcalleController/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Editcalle(CCalle editarCalle)
-        {
-            _dbCcalle.CCalles.Update(editarCalle);
-            _dbCcalle.SaveChanges();
             return RedirectToAction("Index");
         }
 
-        // GET: CcalleController/Delete/5
-        public ActionResult Deletecalle(int Id)
+        public async Task<IActionResult> Detailscalle(int id)
         {
-            if (Id == null || _dbCcalle.CCalles == null)
-            {
-                return NotFound();
-            }
-            var calle3 = _dbCcalle.CCalles.Find(Id);
-            if (calle3 == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            return View(calle3);
+            var rutaDetalle = await repositoriocalle.ObtenerDetalleAsync(id);
+           
+            if (rutaDetalle == null)
+            {
+                return NotFound();
+            }
+
+            return View(rutaDetalle);
         }
 
-        // POST: CcalleController/Delete/5
-        [HttpPost]
+
+
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var listadoAlgoritmos = await repositoriocalle.ObtenerListado();
+                string date1 = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
+                using (var package = new ExcelPackage())
+                {
+                    var worksheet = package.Workbook.Worksheets.Add("CatalogoAlgoritmos");
+
+                    // Establecer el título
+                    worksheet.Cells["A1:E1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "Listado de Algoritmos";
+                    worksheet.Cells["A1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1"].Style.Font.Size = 14;
+                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Establecer la fecha
+                    worksheet.Cells["A2:E2"].Merge = true;
+                    worksheet.Cells["A2"].Value = date1;
+                    worksheet.Cells["A2"].Style.Font.Bold = true;
+                    worksheet.Cells["A2"].Style.Font.Size = 10;
+                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Establecer el nombre de la organización
+                    worksheet.Cells["A3:E3"].Merge = true;
+                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.Font.Size = 10;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Encabezados de columnas
+                    worksheet.Cells[5, 1].Value = "Clave";
+                    worksheet.Cells[5, 2].Value = "Descripción";
+                    worksheet.Cells[5, 3].Value = "Acción";
+                    worksheet.Cells[5, 4].Value = "Número de Meses";
+                    worksheet.Cells[5, 5].Value = "Cambiar Estado";
+
+                    // Establecer estilo para el encabezado
+                    using (var range = worksheet.Cells["A5:E5"])
+                    {
+                        range.Style.Font.Bold = true;
+                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    }
+
+                    // Rellenar la hoja de trabajo con los datos de los algoritmos
+                    int row = 6;
+                    foreach (var algoritmo in listadoAlgoritmos)
+                    {
+                        worksheet.Cells[row, 1].Value = algoritmo.id;
+                        worksheet.Cells[row, 2].Value = algoritmo.Nombre;
+                        worksheet.Cells[row, 3].Value = algoritmo.n_usuarios;
+
+                        row++;
+                    }
+
+                    // Ajustar el tamaño de las columnas
+                    worksheet.Cells.AutoFitColumns();
+
+                    // Guardar el paquete Excel en un flujo de memoria
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    // Devolver el archivo Excel como resultado de la acción
+                    return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_algoritmos.xlsx");
+                }
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al imprimir el catálogo de algoritmos en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+
+        public async Task<IActionResult> Deletecalle(int id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var sector = await repositoriocalle.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+              
+
+                return View(sector);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+        [HttpPost, ActionName("Deletecalle")]
         [ValidateAntiForgeryToken]
-        public ActionResult Deletecalle(CCalle eliminarCalle)
+        public async Task<IActionResult> ConfirmarEliminacion(int id)
         {
-            if (eliminarCalle == null)
+            if (id == null)
             {
                 return NotFound();
             }
-            _dbCcalle.CCalles.Remove(eliminarCalle);
-            _dbCcalle.SaveChanges();
-            return RedirectToAction("Index");
+
+            try
+            {
+                var sector = await repositoriocalle.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+                await repositoriocalle.EliminarAsync(id);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+                return View("Error");
+            }
         }
+
+
     }
-
-   
- 
 }
+
+

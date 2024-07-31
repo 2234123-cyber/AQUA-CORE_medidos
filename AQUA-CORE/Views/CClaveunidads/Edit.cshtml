@@ -9,16 +9,15 @@
 }
 
     <div class="card-mt" >
-        <div class="card-header">Editar</div>
+        <div class="card-header">Editar Clave Unidad</div>
         <div class="card-body">
 
-<h4>Clave unidad</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="IdclaveUnidad" />
+                        <input type="hidden" asp-for="IDClaveUnidad" />
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="ClaveUnidad" class="control-label">Clave de Unidad</label>
                 <input asp-for="ClaveUnidad" class="form-control" />
@@ -35,6 +34,16 @@
 
                 <span asp-validation-for="Nombre" class="text-danger"></span>
             </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Tipo" class="control-label">Tipo</label>
+                            <input asp-for="Tipo" class="form-control" />
+
+                            <p class="help-block">Editar el Tipo de la Unidad</p>
+
+                            <span asp-validation-for="Tipo" class="text-danger"></span>
+                        </div>
+
                 <div class="form-group" style="margin-bottom: 15px;">
                     <input type="submit" value="Guardar cambios" class="btn btn-primary" />
                     <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>

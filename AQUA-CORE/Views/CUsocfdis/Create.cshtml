@@ -9,19 +9,18 @@
 
 
     <div class="card-mt" >
-        <div class="card-header">Agregar</div>
+        <div class="card-header">Agregar Nuevo Uso de CFDI</div>
         <div class="card-body">
 
-<h4>Uso de CFDI</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="ClaveCfdi" class="control-label">Clave CFDI</label>
-                    <input asp-for="ClaveCfdi" maxlength="3" class="form-control" placeholder="Ingresar la Clave de CFDI" />
-                <span asp-validation-for="ClaveCfdi" class="text-danger"></span>
+                    <label asp-for="ClaveCFDI" class="control-label">Clave CFDI</label>
+                    <input asp-for="ClaveCFDI" maxlength="3" class="form-control" placeholder="Ingresar la Clave de CFDI" />
+                <span asp-validation-for="ClaveCFDI" class="text-danger"></span>
             </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Descripcion" class="control-label">Descripción</label>

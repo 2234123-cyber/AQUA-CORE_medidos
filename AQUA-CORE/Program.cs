@@ -31,6 +31,24 @@ builder.Services.AddTransient<IRepositorioUbicacionMedidor, RepositorioUbicacion
 builder.Services.AddTransient<IRepositorioRoles, RepositorioRoles>();
 builder.Services.AddTransient<IRepositorioDepartamentos, RepositorioDepartamentos>();
 builder.Services.AddTransient<IRepositorioMunicipio, RepositorioMunicipio>();
+builder.Services.AddTransient<IRepositorioEstados, RepositorioEstados>();
+builder.Services.AddTransient<IRepositorioClaveproducto, RepositorioClaveproducto>();
+builder.Services.AddTransient<IRepositorioClaveunidad, RepositorioClaveunidad>();
+builder.Services.AddTransient<IRepositorioColonias, RepositorioColonias>();
+builder.Services.AddTransient<IRepositorioCalle, RepositorioCalle>();
+builder.Services.AddTransient<IRepositorioMarcaMedidor, RepositorioMarcaMedidor>();
+builder.Services.AddTransient<IRepositorioDiametro, RepositorioDiametro>();
+builder.Services.AddTransient<IRepositorioSituacion, RepositorioSituacion>();
+builder.Services.AddTransient<IRepositorioTipoContrato, RepositorioTipoContrato>();
+builder.Services.AddTransient<IRepositorioEstadopredio, RepositorioEstadopredio>();
+builder.Services.AddTransient<IRepositorioGiro, RepositorioGiro>();
+builder.Services.AddTransient<IRepositorioTipoIvas, RepositorioTipoIvas>();
+builder.Services.AddTransient<IRepositorioUsoCFDI, RepositorioUsoCFDI>();
+builder.Services.AddTransient<IRepositorioFormaPago, RepositorioFormaPago>();
+builder.Services.AddTransient<IRepositorioMetodoPago, RepositorioMetodoPago>();
+builder.Services.AddTransient<IRepositorioTipoRegimen, RepositorioTipoRegimen>();
+builder.Services.AddTransient<IRepositorioCondicionesPago, RepositorioCondicionesPago>();
+
 
 
 builder.Services.AddDbContext<DbA8c8a1Aquan6Context>(optionsBuilder => optionsBuilder.UseMySql(builder.Configuration.GetConnectionString("ConexionMySql"), Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.26-mysql")));

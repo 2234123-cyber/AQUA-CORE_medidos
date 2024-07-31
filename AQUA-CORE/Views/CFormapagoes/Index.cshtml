@@ -14,7 +14,7 @@
         <div class="card-body">
 
 <p>
-        <a asp-action="Create" class="btn btn-outline-primary">Agregar forma de pago </a>
+        <a asp-action="Create" class="btn btn-outline-primary">Agregar Forma de Pago </a>
         <a asp-action="Pdf" class="btn btn-outline-warning">Imprimir Catalogo</a>
     </p>
             <div class="vigma-container">
@@ -41,9 +41,9 @@
                 @Html.DisplayFor(modelItem => item.Descripcion)
             </td>
                     <td >
-                    <a asp-action="Edit" asp-route-id="@item.IdformaPago" class="btn btn-outline-primary">Editar</a> |
-                    <a asp-action="Details" asp-route-id="@item.IdformaPago" class="btn btn-outline-secondary">Detalles</a> |
-                        <a asp-action="Delete" asp-route-id="@item.IdformaPago" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                    <a asp-action="Edit" asp-route-id="@item.IDFormaPago" class="btn btn-outline-primary">Editar</a> |
+                    <a asp-action="Details" asp-route-id="@item.IDFormaPago" class="btn btn-outline-secondary">Detalles</a> |
+                        <a asp-action="Delete" asp-route-id="@item.IDFormaPago" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                     </td>
         </tr>
 }

@@ -11,7 +11,7 @@
     }
     
     <div class="card-mt">
-        <div class="card-header">Crear</div>
+        <div class="card-header">Crear Nueva Ruta</div>
         <div class="card-body">
 
     <hr />
@@ -19,15 +19,11 @@
         <div class="col-md-4">
             <form asp-action="Crear">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+              
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="clave" class="control-label">Clave</label>
-                    <input asp-for="clave" maxlength="3" class="form-control" placeholder="Ingresar la clave" />
-                    <span asp-validation-for="clave" class="text-danger"></span>
-                </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Descripcion" class="control-label">Descripción</label>
-                    <input asp-for="Descripcion" class="form-control" placeholder="Ingresar la descripción" />
-                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                    <label asp-for="Descrip" class="control-label">Descripción</label>
+                    <input asp-for="Descrip" class="form-control" placeholder="Ingresar la descripción" />
+                    <span asp-validation-for="Descrip" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Accion" class="control-label">Acción</label>
@@ -35,14 +31,14 @@
                     <span asp-validation-for="Accion" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="NodeMeses" class="control-label">Número de Meses</label>
-                    <input asp-for="NodeMeses" class="form-control" placeholder="Ingresar el número de meses" />
-                    <span asp-validation-for="NodeMeses" class="text-danger"></span>
+                    <label asp-for="nodemeses" class="control-label">Número de Meses</label>
+                    <input asp-for="nodemeses" class="form-control" placeholder="Ingresar el número de meses" />
+                    <span asp-validation-for="nodemeses" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="CambiarEstado" class="control-label">Cambiar de Estado</label>
-                    <input asp-for="CambiarEstado" class="form-control" placeholder="Ingresar el Cambio de Estado" />
-                    <span asp-validation-for="CambiarEstado" class="text-danger"></span>
+                    <label asp-for="cambiarestadoa" class="control-label">Cambiar de Estado</label>
+                    <input asp-for="cambiarestadoa" class="form-control" placeholder="Ingresar el Cambio de Estado" />
+                    <span asp-validation-for="cambiarestadoa" class="text-danger"></span>
                 </div>
 
                 <br>

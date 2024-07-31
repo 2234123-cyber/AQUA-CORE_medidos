@@ -3,11 +3,11 @@
 
 @model AQUA_CORE.Models.CTipocontrato
 
-@{
-    ViewData["Title"] = "Edit";
-        Layout = "~/Views/shared/Catalogos.cshtml";
-}
 
+    @{
+        ViewData["Title"] = "Edit";
+        Layout = "~/Views/shared/Catalogos.cshtml";
+    }
 
     <div class="card-mt" >
         <div class="card-header">Editar</div>
@@ -19,7 +19,8 @@
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="IdtipoContrato" />
+            <input type="hidden" asp-for="IDTipoContrato" />
+
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="ClaveTipoContrato" class="control-label"> Clave de Tipo de Contrato</label>
                 <input asp-for="ClaveTipoContrato" class="form-control" />
@@ -54,9 +55,4 @@
     }
 
 
-    @section Scripts {
-        @{
-            await Html.RenderPartialAsync("_ValidationScriptsPartial");
-            <partial name="_ValidationScriptsPartial" />
-        }
-    }
+  

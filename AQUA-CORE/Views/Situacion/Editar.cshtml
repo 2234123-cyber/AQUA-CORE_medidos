@@ -1,5 +1,5 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
-    @model AQUA_CORE.Models.Situacion
+    @model AQUA_CORE.Models.CSituacion
 
     @{
         ViewData["Title"] = "Editar";
@@ -8,34 +8,41 @@
 
 
     <div class="card-mt" >
-        <div class="card-header">Editar </div>
+        <div class="card-header">Editar Situación </div>
         <div class="card-body">
 
-    <h4>Situación</h4>
+
     <hr />
     <div class="row">
         <div class="col-md-4">
             <form asp-action="Editar">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <input type="hidden" asp-for="Clave" />
+
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Descripcion" class="control-label">Descripción</label>
-                    <input asp-for="Descripcion" class="form-control" />
+                    <label asp-for="Situacion" class="control-label">Situación</label>
+                    <input asp-for="Situacion" class="form-control" />
                     <p class="help-block">Editar la descripción de la situación</p>
-                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                    <span asp-validation-for="Situacion" class="text-danger"></span>
                 </div>
+
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Algoritmo" class="control-label">Algoritmo</label>
                     <input asp-for="Algoritmo" class="form-control" />
                     <p class="help-block">Editar el algoritmo</p>
                     <span asp-validation-for="Algoritmo" class="text-danger"></span>
                 </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Tipo" class="control-label">Tipo</label>
-                    <input asp-for="Tipo" class="form-control" />
-                    <p class="help-block">Editar el tipo de situación</p>
-                    <span asp-validation-for="Tipo" class="text-danger"></span>
-                </div>
+
+                      
+
+<div class="form-group" style="margin-bottom: 15px;">
+    <label asp-for="Tipo" class="control-label">Tipo</label>
+                            <select asp-for="Tipo" class="form-control" asp-items="Html.GetEnumSelectList<AQUA_CORE.Models.TipoEnum>()">
+    </select>
+    <span asp-validation-for="Tipo" class="text-danger"></span>
+</div>
+
+
                 <br />
                 <div class="form-group" style="margin-bottom: 15px;">
                     <input type="submit" value="Guardar" class="btn btn-primary" /> |

@@ -5,7 +5,7 @@ namespace AQUA_CORE.Models;
 
 public partial class CMetodopago
 {
-    public int IdmetodoPago { get; set; }
+    public int IDMetodoPago { get; set; }
 
     public string ClaveMetodoPago { get; set; } = null!;
 

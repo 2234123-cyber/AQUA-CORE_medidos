@@ -8,11 +8,10 @@
 }
 
     <div class="card-mt" >
-        <div class="card-header">Eliminar</div>
+        <div class="card-header">¿Estás seguro que deseas eliminar esta Clave Unidad?</div>
         <div class="card-body">
-    <h3>¿Estás seguro que deseas eliminar este registro?</h3>
+    
     <div>
-    <h4>Clave unidad</h4>
     <hr />
         <dl class="row" style="margin-bottom: 15px;">
             <dt class="col-sm-2">
@@ -27,12 +26,19 @@
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Nombre)
         </dd>
+
+                    <dt class="col-sm-2">
+                        Tipo
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Tipo)
+                    </dd>
     </dl>
 
      
 
             <form asp-action="Delete">
-                <input type="hidden" asp-for="IdclaveUnidad" />
+                    <input type="hidden" asp-for="IDClaveUnidad" />
                 <input type="submit" value="Eliminar" class="btn btn-danger" /> |
                 <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
             </form>

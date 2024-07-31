@@ -7,14 +7,14 @@ namespace AQUA_CORE.Models;
 public partial class CEstado
 {
     [Required(ErrorMessage = "El campo ID Estado es requerido")]
-    public int Idestado { get; set; }
+    public int IDEstado { get; set; }
 
     [Required(ErrorMessage = "El campo Estado es requerido")]
-    public string Estado { get; set; } = null!;
+    public string c_estado { get; set; } = null!;
 
     [Required(ErrorMessage = "El campo ID País es requerido")]
-    public int Idpais { get; set; }
+    public string Estado { get; set; }
 
     [Required(ErrorMessage = "El campo Clave Estado es requerido")]
-    public string CEstado1 { get; set; } = null!;
+    public int IDPais { get; set; } 
 }

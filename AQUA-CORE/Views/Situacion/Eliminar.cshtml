@@ -1,4 +1,4 @@
-﻿    @model AQUA_CORE.Models.Situacion
+﻿    @model AQUA_CORE.Models.CSituacion
 
     @{
         ViewData["Title"] = "Eliminar";
@@ -9,26 +9,21 @@
 
 
     <div class="card-mt" >
-        <div class="card-header">Eliminar</div>
+        <div class="card-header">¿Estás seguro de que deseas eliminar esta situación?</div>
         <div class="card-body">
 
-    <h3>¿Estás seguro de que deseas eliminar esta situación?</h3>
+    
     <div>
-        <h4>Situacion</h4>
+        
         <hr />
         <dl class="row">
-            <dt class="col-sm-2">
-                @Html.DisplayNameFor(model => model.Clave)
-            </dt>
-            <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.Clave)
-            </dd>
+         
 
             <dt class="col-sm-2">
-                @Html.DisplayNameFor(model => model.Descripcion)
+                @Html.DisplayNameFor(model => model.Situacion)
             </dt>
             <dd class="col-sm-10">
-                @Html.DisplayFor(model => model.Descripcion)
+                @Html.DisplayFor(model => model.Situacion)
             </dd>
 
             <dt class="col-sm-2">

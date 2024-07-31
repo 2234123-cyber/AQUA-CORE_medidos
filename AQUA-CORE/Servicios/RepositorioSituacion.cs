@@ -1,18 +1,26 @@
-﻿using AQUA_CORE.Models;
+﻿//REPOSITORIO COMUNIDAD
+using AQUA_CORE.Models;
+using iText.Kernel.Geom;
+using iText.Kernel.Pdf;
 using MySqlConnector;
+
+using Document = iText.Layout.Document;
 
 
 namespace AQUA_CORE.Servicios
 {
     public interface IRepositorioSituacion
     {
-        Task CrearAsync(Situacion objSituacion);
-        Task<IEnumerable<Situacion>> ObtenerListado();
-        Task ModificarAsync(Situacion objSituacion);
-        Task<Situacion> ObtenerDetalleAsync(string ClaveSituacion);
-        Task EliminarAsync(string Clave);
+        Task CrearAsync(CSituacion objSituacion);
+        Task<IEnumerable<CSituacion>> ObtenerListado();
+
+        Task ModificarAsync(CSituacion objSituacion);
+        Task<CSituacion> ObtenerDetalleAsync(int idSituacion);
+        Task EliminarAsync(int idSituacion);
+
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
+
     }
 
     public class RepositorioSituacion : IRepositorioSituacion
@@ -24,17 +32,18 @@ namespace AQUA_CORE.Servicios
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
 
-        public async Task<IEnumerable<Situacion>> ObtenerListado()
+        public async Task<IEnumerable<CSituacion>> ObtenerListado()
         {
-            List<Situacion> listado = new List<Situacion>();
+            List<CSituacion> listado = new List<CSituacion>();
 
             try
             {
+
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM situacion";
+                    string selectQuery = "SELECT * FROM  situacion"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -42,13 +51,16 @@ namespace AQUA_CORE.Servicios
                         {
                             while (await reader.ReadAsync())
                             {
-                                Situacion objSituacion = new Situacion
+                                CSituacion objSituacion = new CSituacion
+
                                 {
-                                    Clave = (string)reader["Clave"],
-                                    Descripcion = (string)reader["Situacion"],
+                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                    Clave = (int)reader["Clave"],
+                                    Situacion = (string)reader["Situacion"],
                                     Algoritmo = (int)reader["Algoritmo"],
-                                    //Algoritmo = Convert.ToInt32(reader["Algoritmo"]),
-                                    Tipo = (TipoEnum)Enum.Parse(typeof(TipoEnum), (string)reader["Tipo"])
+                                    Tipo = Enum.Parse<TipoEnum>(reader["Tipo"].ToString())
+
                                 };
 
                                 listado.Add(objSituacion);
@@ -56,43 +68,41 @@ namespace AQUA_CORE.Servicios
                         }
                     }
                 }
+
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al obtener listado de situaciones: {ex.Message}");
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
             }
 
             return listado;
         }
 
-        public async Task CrearAsync(Situacion objSituacion)
+     
+
+        public async Task CrearAsync(CSituacion objComunidades)
         {
-            try
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
-                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                await connection.OpenAsync();
+
+                string insertQuery = "INSERT INTO situacion (Situacion, Algoritmo,Tipo) VALUES (@Value2, @Value3,@Value4 )";
+                // Agregar @values según sea el caso
+
+                using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
-                    await connection.OpenAsync();
+                    //Reemplazar con el modelo recibido de acuerdo al caso
+                    insertCommand.Parameters.AddWithValue("@Value2", objComunidades.Situacion);
+                    insertCommand.Parameters.AddWithValue("@Value3", objComunidades.Algoritmo);
+                    insertCommand.Parameters.AddWithValue("@Value4", objComunidades.Tipo);
 
-                    string insertQuery = "INSERT INTO situacion (Clave, Situacion, Algoritmo, Tipo) VALUES (@Clave, @Descripcion, @Algoritmo, @Tipo)";
-
-                    using (var insertCommand = new MySqlCommand(insertQuery, connection))
-                    {
-                        insertCommand.Parameters.AddWithValue("@Clave", objSituacion.Clave);
-                        insertCommand.Parameters.AddWithValue("@Descripcion", objSituacion.Descripcion);
-                        insertCommand.Parameters.AddWithValue("@Algoritmo", objSituacion.Algoritmo);
-                        insertCommand.Parameters.AddWithValue("@Tipo", objSituacion.Tipo.ToString());
-
-                        await insertCommand.ExecuteNonQueryAsync();
-                    }
+                    await insertCommand.ExecuteNonQueryAsync();
                 }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error al crear la situación: {ex.Message}");
             }
         }
 
-        public async Task ModificarAsync(Situacion objSituacion)
+        public async Task ModificarAsync(CSituacion objComunidades)
         {
             try
             {
@@ -100,14 +110,18 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE situacion SET Clave = @Clave, Descripcion = @Situacion, Algoritmo = @Algoritmo, Tipo= @Tipo";
+                    string updateQuery = "UPDATE  situacion SET Situacion = @Value2, Algoritmo = @Value3, Tipo = @Value4 WHERE Clave = @Value1";
+
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                        updateCommand.Parameters.AddWithValue("@Clave", objSituacion.Clave);
-                        updateCommand.Parameters.AddWithValue("@Situacion", objSituacion.Descripcion);
-                        updateCommand.Parameters.AddWithValue("@Algoritmo", objSituacion.Algoritmo);
-                        updateCommand.Parameters.AddWithValue("@Tipo", objSituacion.Tipo.ToString());
+
+                        updateCommand.Parameters.AddWithValue("@Value1", objComunidades.Clave);
+                        updateCommand.Parameters.AddWithValue("@Value2", objComunidades.Situacion);
+                        updateCommand.Parameters.AddWithValue("@Value3", objComunidades.Algoritmo);
+                        updateCommand.Parameters.AddWithValue("@Value4", objComunidades.Tipo);
+
+
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
@@ -115,13 +129,14 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al actualizar la situación: {ex.Message}");
+                Console.WriteLine($"Error al actualizar ruta: {ex.Message}");
             }
         }
 
-        public async Task<Situacion> ObtenerDetalleAsync(string Clave)
+
+        public async Task<CSituacion> ObtenerDetalleAsync(int idSituacion)
         {
-            Situacion situacionDetalle = null;
+            CSituacion situacionDetalle = null;
 
             try
             {
@@ -129,22 +144,23 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM situacion WHERE Clave = @Clave";
+                    string selectQuery = "SELECT * FROM situacion WHERE Clave = @Value1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@Clave", Clave);
+                        selectCommand.Parameters.AddWithValue("@Value1", idSituacion);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
                             if (await reader.ReadAsync())
                             {
-                                situacionDetalle = new Situacion
-                                {
-                                    Clave = (string)reader["Clave"],
-                                    Descripcion = (string)reader["Situacion"],
+                                situacionDetalle = new CSituacion
+
+                                {                           
+                                    Clave = (int)reader["Clave"],
+                                    Situacion = (string)reader["Situacion"],
                                     Algoritmo = (int)reader["Algoritmo"],
-                                    Tipo = (TipoEnum)Enum.Parse(typeof(TipoEnum), (string)reader["Tipo"])
+                                    Tipo = Enum.Parse<TipoEnum>(reader["Tipo"].ToString())
                                 };
                             }
                         }
@@ -153,14 +169,14 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al obtener detalle de la situación: {ex.Message}");
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
             }
 
             return situacionDetalle;
         }
 
 
-        public async Task EliminarAsync(string Clave)
+        public async Task EliminarAsync(int idSituacion)
         {
             try
             {
@@ -168,21 +184,35 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM situacion WHERE Clave = @Clave";
+                    string deleteQuery = "DELETE FROM  situacion WHERE Clave = @Value1";
+                    //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
                     {
-                        deleteCommand.Parameters.AddWithValue("@Clave", Clave);
-
+                        deleteCommand.Parameters.AddWithValue("@Value1", idSituacion);
+                        //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
                         await deleteCommand.ExecuteNonQueryAsync();
                     }
                 }
             }
+            catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
+            {
+                Console.WriteLine($"El sector con la clave '{idSituacion}' no existe.");
+            }
+            catch (MySqlException ex)
+            {
+                Console.WriteLine($"Error al eliminar el sector: {ex.Message}");
+            }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al eliminar situación: {ex.Message}");
+                Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
             }
         }
+
+
+
+
+
 
         public async Task<byte[]> ObtenerLogotipoEmpresaAsync()
         {
@@ -231,7 +261,7 @@ namespace AQUA_CORE.Servicios
                     await connection.OpenAsync();
                     Console.WriteLine("Conexión abierta.");
 
-                    string selectQuery = "SELECT Nombre_Empresa FROM empresa";
+                    string selectQuery = "SELECT Nombre_Empresa FROM empresa ";
                     Console.WriteLine("Query SQL: " + selectQuery);
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
@@ -258,8 +288,8 @@ namespace AQUA_CORE.Servicios
 
             return nombreEmpresa;
         }
+
+
     }
+
 }
-
-
-

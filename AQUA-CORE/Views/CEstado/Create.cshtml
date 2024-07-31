@@ -11,35 +11,40 @@
 
 
     <div class="card-mt">
-        <div class="card-header">Editar</div>
+        <div class="card-header">Crear Estado</div>
         <div class="card-body">
-
-<h4>Estado</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Create">
+
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                <div class="form-group" style="margin-bottom: 15px;">
+
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="c_estado" class="control-label">Clave Estado</label>
+                <input asp-for="c_estado" class="form-control" placeholder="Ingresar la Calve del Estado" />
+                <span asp-validation-for="c_estado" class="text-danger"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Estado" class="control-label">Estado</label>
                     <input asp-for="Estado" class="form-control" placeholder="Ingresar el Nombre del Estado" />
                 <span asp-validation-for="Estado" class="text-danger"></span>
             </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Idpais" class="control-label">ID Pais</label>
-                    <input asp-for="Idpais" class="form-control" placeholder="Ingresar el ID del País" />
-                <span asp-validation-for="Idpais" class="text-danger"></span>
+
+            <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="IDPais" class="control-label">ID Pais</label>
+                    <input asp-for="IDPais" class="form-control" placeholder="Ingresar el ID del País" />
+                    <span asp-validation-for="IDPais" class="text-danger"></span>
             </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="CEstado1" class="control-label">Clave Estado</label>
-                    <input asp-for="CEstado1" class="form-control" placeholder="Ingresar la Calve del Estado" />
-                <span asp-validation-for="CEstado1" class="text-danger"></span>
-            </div>
+               
+
                 <div class="form-group" style="margin-bottom: 15px;">
                     <input type="submit" value="Agregar" class="btn btn-primary" /> |
                     <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
                 </div>
         </form>
+   
     </div>
             </div>
         </div>

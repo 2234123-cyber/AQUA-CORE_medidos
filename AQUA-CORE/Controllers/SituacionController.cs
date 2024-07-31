@@ -1,258 +1,286 @@
 ﻿using AQUA_CORE.Models;
 using AQUA_CORE.Servicios;
-using iText.Kernel.Pdf;
-using iText.Layout;
-using iText.Layout.Borders;
+using iText.IO.Image;
 using iText.Kernel.Colors;
 using iText.Kernel.Geom;
-using iText.Layout.Properties;
+using iText.Kernel.Pdf;
 using iText.Layout.Element;
+using iText.Layout.Properties;
+using iText.Layout;
 using Microsoft.AspNetCore.Mvc;
-using Document = iText.Layout.Document;
-using iText.IO.Image;
-using OfficeOpenXml;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Document = iText.Layout.Document;
+using Table = iText.Layout.Element.Table;
+using Cell = iText.Layout.Element.Cell;
+using Border = iText.Layout.Borders.Border;
+using Microsoft.EntityFrameworkCore;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace AQUA_CORE.Controllers
 {
     public class SituacionController : Controller
     {
-        private readonly IRepositorioSituacion repositorioSituacion;
 
-        public SituacionController(IRepositorioSituacion repositorioSituaciones)
+        private readonly IRepositorioSituacion _repositoriosituacion;
+       
+
+
+        public SituacionController(IRepositorioSituacion repositorioComunidades)
         {
-            this.repositorioSituacion = repositorioSituaciones;
+
+            this._repositoriosituacion = repositorioComunidades;        
+
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            var listadoSituacion = await repositorioSituacion.ObtenerListado();
-            var elementosPag = listadoSituacion.Skip((page - 1) * pageSize).Take(pageSize);
+            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
+            var listadoRegion = await _repositoriosituacion.ObtenerListado();
 
-            int count = listadoSituacion.OrderBy(e => e.Clave).Count();
+            var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = listadoRegion.OrderBy(e => e.Clave).Count(); // Total number of elements
+
+
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
 
-            return View(elementosPag);
+            return View(ElementosPag);
+
         }
 
-        // Generación de PDF
-        public async Task<IActionResult> Pdf()
+        public async Task<IActionResult> Crear()
         {
-            string date1 = DateTime.UtcNow.ToString("dd-MM-yyyy");
-            var listadoSituacion = await repositorioSituacion.ObtenerListado();
-            byte[] logotipoBytes = await repositorioSituacion.ObtenerLogotipoEmpresaAsync();
-
-            MemoryStream ms = new MemoryStream();
-            PdfWriter pw = new PdfWriter(ms);
-            PdfDocument pdfDocument = new PdfDocument(pw);
-            Document doc = new Document(pdfDocument, PageSize.LETTER);
-            doc.SetMargins(75, 35, 70, 35);
-
-            doc.Add(new Paragraph("COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO").SetTextAlignment(TextAlignment.CENTER).SetFontSize(11));
-            doc.Add(new Paragraph(date1).SetTextAlignment(TextAlignment.RIGHT).SetFontSize(9));
-
-            string nombreEmpresa = await repositorioSituacion.ObtenerNombreEmpresaAsync();
-            doc.Add(new Paragraph(nombreEmpresa).SetTextAlignment(TextAlignment.CENTER).SetFontSize(10).SetBold());
-
-            if (logotipoBytes == null || logotipoBytes.Length == 0)
-            {
-                return BadRequest("No se pudo cargar el logotipo de la empresa.");
-            }
-
-            ImageData logotipoData = ImageDataFactory.Create(logotipoBytes);
-            Image logo = new Image(logotipoData).ScaleToFit(50, 50);
-            doc.Add(logo);
-            doc.Add(new Paragraph("\n"));
-
-            Table table1 = new Table(1).UseAllAvailableWidth();
-            Cell cell1 = new Cell().Add(new Paragraph("Reporte de Situacion").SetFontSize(9).SetTextAlignment(TextAlignment.CENTER).SetBorder(Border.NO_BORDER));
-            table1.AddCell(cell1);
-            doc.Add(table1);
-
-            Style styleCell = new Style().SetBackgroundColor(ColorConstants.LIGHT_GRAY).SetFontSize(9);
-            Table _table = new Table(5).UseAllAvailableWidth();
-
-            _table.AddHeaderCell(new Cell().Add(new Paragraph("#")).AddStyle(styleCell));
-            _table.AddHeaderCell(new Cell().Add(new Paragraph("Clave")).AddStyle(styleCell));
-            _table.AddHeaderCell(new Cell().Add(new Paragraph("Descripción")).AddStyle(styleCell));
-            _table.AddHeaderCell(new Cell().Add(new Paragraph("Algoritmo")).AddStyle(styleCell));
-            _table.AddHeaderCell(new Cell().Add(new Paragraph("Tipo")).AddStyle(styleCell));
-
-            List<Situacion> model = listadoSituacion.Where(situacion => !string.IsNullOrEmpty(situacion.Clave)).ToList();
-            int x = 0;
-            foreach (var item in model)
-            {
-                x++;
-                _table.AddCell(new Cell().Add(new Paragraph(x.ToString()).SetFontSize(8)));
-                _table.AddCell(new Cell().Add(new Paragraph(item.Clave.ToString()).SetFontSize(8)));
-                _table.AddCell(new Cell().Add(new Paragraph(item.Descripcion.ToString()).SetFontSize(8)));
-                _table.AddCell(new Cell().Add(new Paragraph(item.Algoritmo.ToString()).SetFontSize(8)));
-                _table.AddCell(new Cell().Add(new Paragraph(item.Tipo.ToString()).SetFontSize(8)));
-            }
-
-            doc.Add(_table);
-            doc.Close();
-
-            byte[] bytesStream = ms.ToArray();
-            ms = new MemoryStream();
-            ms.Write(bytesStream, 0, bytesStream.Length);
-            ms.Position = 0;
-
-            return new FileStreamResult(ms, "application/pdf");
+        
+            return View();
         }
 
-        // Generación de Excel
+
+        [HttpPost]
+        public async Task<IActionResult> Crear(CSituacion modeloSituacion)
+        {
+        
+            try
+            {
+                // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+                await _repositoriosituacion.CrearAsync(modeloSituacion);
+                Console.WriteLine("Datos insertados correctamente");
+            }
+            catch (Exception ex)
+            {
+
+            
+
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
+                return View(modeloSituacion);
+            }
+            return RedirectToAction("Index");
+        }
+
+        public async Task<IActionResult> Editar(int id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var ruta = await _repositoriosituacion.ObtenerDetalleAsync(id);
+        
+
+            if (ruta == null)
+            {
+                return NotFound();
+            }
+
+            return View(ruta);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Editar(int id, CSituacion modeloSituacion)
+        {
+            if (id != modeloSituacion.Clave)
+            {
+                return NotFound();
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(modeloSituacion);
+            }
+
+            await _repositoriosituacion.ModificarAsync(modeloSituacion);
+
+            return RedirectToAction("Index");
+        }
+
+        public async Task<IActionResult> Detalles(int id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var rutaDetalle = await _repositoriosituacion.ObtenerDetalleAsync(id);
+         
+
+            if (rutaDetalle == null)
+            {
+                return NotFound();
+            }
+
+            return View(rutaDetalle);
+        }
+
+
+
+
+
         public async Task<IActionResult> ImprimirCatalogoExcel()
         {
             try
             {
-                var listadoSituacion = await repositorioSituacion.ObtenerListado();
+                var listadoAlgoritmos = await _repositoriosituacion.ObtenerListado();
                 string date1 = DateTime.UtcNow.ToString("dd-MM-yyyy");
 
                 using (var package = new ExcelPackage())
                 {
-                    var worksheet = package.Workbook.Worksheets.Add("CatalogoSituacion");
+                    var worksheet = package.Workbook.Worksheets.Add("CatalogoAlgoritmos");
 
                     // Establecer el título
-                    worksheet.Cells["C1:E1"].Merge = true;
-                    worksheet.Cells["C1"].Value = "Listado de Situacion";
-                    worksheet.Cells["C1"].Style.Font.Bold = true;
-                    worksheet.Cells["C1"].Style.Font.Size = 14;
-                    worksheet.Cells["C1"].Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A1:E1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "Listado de Algoritmos";
+                    worksheet.Cells["A1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1"].Style.Font.Size = 14;
+                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Establecer la fecha
+                    worksheet.Cells["A2:E2"].Merge = true;
+                    worksheet.Cells["A2"].Value = date1;
+                    worksheet.Cells["A2"].Style.Font.Bold = true;
+                    worksheet.Cells["A2"].Style.Font.Size = 10;
+                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Establecer el nombre de la organización
+                    worksheet.Cells["A3:E3"].Merge = true;
+                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.Font.Size = 10;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
 
                     // Encabezados de columnas
-                    worksheet.Cells["A2"].Value = "#";
-                    worksheet.Cells["B2"].Value = "Clave";
-                    worksheet.Cells["C2"].Value = "Descripción";
-                    worksheet.Cells["D2"].Value = "Algoritmo";
-                    worksheet.Cells["E2"].Value = "Tipo";
+                    worksheet.Cells[5, 1].Value = "Clave";
+                    worksheet.Cells[5, 2].Value = "Descripción";
+                    worksheet.Cells[5, 3].Value = "Acción";
+                    worksheet.Cells[5, 4].Value = "Número de Meses";
+                    worksheet.Cells[5, 5].Value = "Cambiar Estado";
 
-                    // Aplicar estilos a los encabezados
-                    using (var range = worksheet.Cells["A2:E2"])
+                    // Establecer estilo para el encabezado
+                    using (var range = worksheet.Cells["A5:E5"])
                     {
                         range.Style.Font.Bold = true;
-                        range.Style.Fill.PatternType = OfficeOpenXml.Style.ExcelFillStyle.Solid;
+                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
                         range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
-                        range.Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Center;
+                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
                     }
 
-                    // Agregar datos
-                    int row = 3;
-                    int contador = 1;
-                    foreach (var situacion in listadoSituacion)
+                    // Rellenar la hoja de trabajo con los datos de los algoritmos
+                    int row = 6;
+                    foreach (var algoritmo in listadoAlgoritmos)
                     {
-                        worksheet.Cells[row, 1].Value = contador;
-                        worksheet.Cells[row, 2].Value = situacion.Clave;
-                        worksheet.Cells[row, 3].Value = situacion.Descripcion;
-                        worksheet.Cells[row, 4].Value = situacion.Algoritmo;
-                        worksheet.Cells[row, 5].Value = situacion.Tipo;
+                        worksheet.Cells[row, 1].Value = algoritmo.Algoritmo;
+                        worksheet.Cells[row, 2].Value = algoritmo.Situacion;
+                        worksheet.Cells[row, 3].Value = algoritmo.Tipo;
+
                         row++;
-                        contador++;
                     }
 
-                    // Ajustar ancho de columnas
-                    worksheet.Column(1).Width = 5;
-                    worksheet.Column(2).Width = 15;
-                    worksheet.Column(3).Width = 50;
-                    worksheet.Column(4).Width = 20;
-                    worksheet.Column(5).Width = 20;
+                    // Ajustar el tamaño de las columnas
+                    worksheet.Cells.AutoFitColumns();
 
-                    var result = new FileStreamResult(new MemoryStream(package.GetAsByteArray()), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
-                    {
-                        FileDownloadName = $"CatalogoSituacion_{date1}.xlsx"
-                    };
+                    // Guardar el paquete Excel en un flujo de memoria
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
 
-                    return result;
+                    // Devolver el archivo Excel como resultado de la acción
+                    return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_algoritmos.xlsx");
                 }
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al imprimir el catálogo de situación en Excel: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al imprimir el catálogo de algoritmos en Excel: {ex.Message}";
                 return View("Error");
             }
         }
 
-        public IActionResult Crear()
-        {
-            return View();
-        }
 
-        [HttpPost]
-        public async Task<IActionResult> Crear(Situacion modeloSituacion)
-        {
-            if (!ModelState.IsValid)
-            {
-                return View(modeloSituacion);
-            }
 
-            repositorioSituacion.CrearAsync(modeloSituacion);
-            return RedirectToAction("Index");
-        }
-
-        public async Task<IActionResult> Editar(string Clave)
+        public async Task<IActionResult> Eliminar(int id)
         {
-            if (Clave == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            var situacion = await repositorioSituacion.ObtenerDetalleAsync(Clave);
-            if (situacion == null)
+            try
             {
-                return NotFound();
-            }
+                var sector = await _repositoriosituacion.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
 
-            return View(situacion);
+             
+
+                return View(sector);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
         }
 
-        [HttpPost]
-        public async Task<IActionResult> Editar(string Clave, Situacion modeloSituacion)
+
+        [HttpPost, ActionName("Eliminar")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ConfirmarEliminacion(int id)
         {
-            if (Clave != modeloSituacion.Clave)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            if (!ModelState.IsValid)
+            try
             {
-                return View(modeloSituacion);
-            }
+                var sector = await _repositoriosituacion.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
 
-            await repositorioSituacion.ModificarAsync(modeloSituacion);
-            return RedirectToAction("Index");
+                await _repositoriosituacion.EliminarAsync(id);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+                return View("Error");
+            }
         }
 
-        public async Task<IActionResult> Detalles(string Clave)
-        {
-            if (Clave == null)
-            {
-                return NotFound();
-            }
 
-            var situacionDetalle = await repositorioSituacion.ObtenerDetalleAsync(Clave);
-            if (situacionDetalle == null)
-            {
-                return NotFound();
-            }
-
-            return View(situacionDetalle);
-        }
-
-        public async Task<IActionResult> Eliminar(string Clave)
-        {
-            if (Clave == null)
-            {
-                return NotFound();
-            }
-
-            await repositorioSituacion.EliminarAsync(Clave);
-            return RedirectToAction("Index");
-        }
     }
 }
+
+

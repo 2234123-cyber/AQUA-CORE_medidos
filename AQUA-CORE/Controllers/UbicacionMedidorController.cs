@@ -206,9 +206,6 @@ namespace AQUA_CORE.Controllers.ReadingsCatalog
         }
 
 
-
-
-
         public async Task<IActionResult> Eliminar(string id)
         {
             try
@@ -227,10 +224,10 @@ namespace AQUA_CORE.Controllers.ReadingsCatalog
             }
         }
 
+
         [HttpPost, ActionName("Eliminar")]
         [ValidateAntiForgeryToken]
-        [HttpPost]
-        public async Task<IActionResult> ConfirmarEliminacion(string id)
+        public async Task<IActionResult> EliminarConfirmado(string id)
         {
             try
             {
@@ -239,22 +236,8 @@ namespace AQUA_CORE.Controllers.ReadingsCatalog
                 {
                     return NotFound();
                 }
-                return View(sector);
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
-                return View("Error");
-            }
-        }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [ActionName("EliminarConfirmado")]
-        public async Task<IActionResult> EliminarConfirmado(string id)
-        {
-            try
-            {
+                await _repositorioUbicacionMedidor.EliminarAsync(id);
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)

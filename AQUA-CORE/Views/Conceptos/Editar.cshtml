@@ -8,10 +8,9 @@
     }
 
     <div class="card" style="margin-top:10px">
-        <div class="card-header">Eliminar</div>
+        <div class="card-header">Editar Concepto</div>
         <div class="card-body">
 
-    <h4>Conceptos</h4>
     <hr />
     <div class="row">
         <div class="col-md-4">
@@ -43,7 +42,7 @@
 
                         @{
 
-                            List<CRubros> lista = ViewBag.Rubro as List<AQUA_CORE.Models.CRubros>; ;
+                            List<CRubros> lista = ViewBag.Rubros as List<AQUA_CORE.Models.CRubros>; ;
                         }
                         <div class="form-group">
                             <label asp-for="Rubro" class="control-label">Rubro</label>
@@ -65,12 +64,13 @@
                             </select>
 
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Sistema" class="control-label">Sistema</label>
-                            <input asp-for="Sistema" class="form-control" />
-                            <p class="help-block">Editar el Sistema</p>
-                            <span asp-validation-for="Sistema" class="text-danger"></span>
-                        </div>
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <div class="form-check">
+                                    <input asp-for="Sistema" class="form-check-input" type="checkbox" />
+                                    <label asp-for="Sistema" class="form-check-label">Sistema</label>
+                                </div>
+                                <span asp-validation-for="Sistema" class="text-danger"></span>
+                            </div>
 
 
                             @{
@@ -97,12 +97,14 @@
                                 </select>
 
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="AplicaIVA" class="control-label">Aplica IVA</label>
-                            <input asp-for="AplicaIVA" class="form-control" />
-                            <p class="help-block">Editar Aplica IVA</p>
-                            <span asp-validation-for="AplicaIVA" class="text-danger"></span>
-                        </div>
+                                <div class="form-group" style="margin-bottom: 15px;">
+                                    <div class="form-check">
+                                        <input asp-for="AplicaIVA" class="form-check-input" type="checkbox" />
+                                        <label asp-for="AplicaIVA" class="form-check-label">AplicaIVA</label>
+                                    </div>
+                                    <span asp-validation-for="AplicaIVA" class="text-danger"></span>
+                                </div>
+
 
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="cta_cont" class="control-label">Cuenta Contable</label>
@@ -118,26 +120,63 @@
                             <span asp-validation-for="vsm" class="text-danger"></span>
                         </div>
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="obsoleto" class="control-label">obsoleto</label>
-                            <input asp-for="obsoleto" class="form-control" />
-                            <p class="help-block">Editar obsoleto</p>
-                            <span asp-validation-for="obsoleto" class="text-danger"></span>
-                        </div>
+                                <div class="form-group" style="margin-bottom: 15px;">
+                                    <div class="form-check">
+                                        <input asp-for="obsoleto" class="form-check-input" type="checkbox" />
+                                        <label asp-for="obsoleto" class="form-check-label">obsoleto</label>
+                                    </div>
+                                    <span asp-validation-for="obsoleto" class="text-danger"></span>
+                                </div>
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="unidadsat" class="control-label">unidadsat</label>
-                            <input asp-for="unidadsat" class="form-control" />
-                            <p class="help-block">Editar unidadsat</p>
-                            <span asp-validation-for="unidadsat" class="text-danger"></span>
-                        </div>
+                                @{
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="clavesat" class="control-label">clavesat</label>
-                            <input asp-for="clavesat" class="form-control" />
-                            <p class="help-block">Editar clavesat</p>
-                            <span asp-validation-for="clavesat" class="text-danger"></span>
-                        </div>
+                                    List<CClaveunidad> lista3 = ViewBag.Claveunidad as List<AQUA_CORE.Models.CClaveunidad>; ;
+                                }
+                                <div class="form-group">
+                                    <label asp-for="unidadsat" class="control-label">Unidad SAT</label>
+                                    <select id="unidadsat" name="unidadsat" class="form-control">
+                                        @foreach (CClaveunidad item in lista3)
+                                        {
+                                            string idClaveUnidadString = item.IDClaveUnidad.ToString();
+                                            if (Model.unidadsat == idClaveUnidadString)
+                                            {
+                                                <option value="@item.IDClaveUnidad" selected="selected">@item.Nombre</option>
+
+                                            }
+                                            else
+                                            {
+                                                <option value="@item.IDClaveUnidad">@item.Nombre</option>
+
+                                            }
+                                        }
+                                        <!-- Agrega más opciones según sea necesario -->
+                                    </select>
+
+
+
+                                    @{
+
+                                        List<CClaveproductoservicio> lista4 = ViewBag.Claveproducto as List<AQUA_CORE.Models.CClaveproductoservicio>; ;
+                                    }
+                                    <div class="form-group">
+                                        <label asp-for="clavesat" class="control-label">Clave SAT</label>
+                                        <select id="clavesat" name="clavesat" class="form-control">
+                                            @foreach (CClaveproductoservicio item in lista4)
+                                            {
+                                                string idClaveUnidadString = item.IDProdServ.ToString();
+                                                if (Model.clavesat == idClaveUnidadString)
+                                                {
+                                                    <option value="@item.IDProdServ" selected="selected">@item.Descripcion</option>
+
+                                                }
+                                                else
+                                                {
+                                                    <option value="@item.IDProdServ">@item.Descripcion</option>
+
+                                                }
+                                            }
+                                            <!-- Agrega más opciones según sea necesario -->
+                                        </select>
 
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="porcentaje" class="control-label">porcentaje</label>

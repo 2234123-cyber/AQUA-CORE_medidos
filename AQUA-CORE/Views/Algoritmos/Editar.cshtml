@@ -8,27 +8,21 @@
     }
 
     <div class="card-mt">
-        <div class="card-header">Eliminar</div>
+        <div class="card-header">Editar Ruta</div>
         <div class="card-body">
 
-    <h4>Ruta</h4>
     <hr />
     <div class="row">
         <div class="col-md-4">
             <form asp-action="Editar">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <input type="hidden" asp-for="clave" />
+               
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="clave" class="control-label">Clave</label>
-                    <input asp-for="clave" class="form-control" />
-                    <p class="help-block">Editar la clave</p>
-                    <span asp-validation-for="clave" class="text-danger"></span>
-                </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Descripcion" class="control-label">Descripción</label>
-                    <input asp-for="Descripcion" class="form-control" />
+                    <label asp-for="Descrip" class="control-label">Descripción</label>
+                    <input asp-for="Descrip" class="form-control" />
                     <p class="help-block">Editar la Descripcion</p>
-                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                    <span asp-validation-for="Descrip" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Accion" class="control-label">Acción</label>
@@ -37,16 +31,16 @@
                     <span asp-validation-for="Accion" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="NodeMeses" class="control-label">Número de Meses</label>
-                    <input asp-for="NodeMeses" class="form-control" />
+                    <label asp-for="nodemeses" class="control-label">Número de Meses</label>
+                    <input asp-for="nodemeses" class="form-control" />
                     <p class="help-block">Editar el numero de meses</p>
-                    <span asp-validation-for="NodeMeses" class="text-danger"></span>
+                    <span asp-validation-for="nodemeses" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="CambiarEstado" class="control-label">Cambiar Estado</label>
-                    <input asp-for="CambiarEstado" class="form-control" />
+                    <label asp-for="cambiarestadoa" class="control-label">Cambiar Estado</label>
+                    <input asp-for="cambiarestadoa" class="form-control" />
                     <p class="help-block">Editar el cambio de estado</p>
-                    <span asp-validation-for="CambiarEstado" class="text-danger"></span>
+                    <span asp-validation-for="cambiarestadoa" class="text-danger"></span>
                 </div>
                 <br />
                 <div class="form-group" style="margin-bottom: 15px;">

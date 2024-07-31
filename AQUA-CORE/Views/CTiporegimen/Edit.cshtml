@@ -7,17 +7,16 @@
 
 
 <div class="card-mt" >
-    <div class="card-header">Editar</div>
+    <div class="card-header">Editar Tipo de Regimen</div>
     <div class="card-body">
 
-<h4>Tipo de regimen</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-            <input type="hidden" asp-for="IdtipoRegimen" />
+            <input type="hidden" asp-for="IDTipoRegimen" />
             <div class="form-group" style="margin-bottom: 15px;">
                 <label asp-for="ClaveTipoComprobante" class="control-label">Clave del Tipo de Comprobante</label>
                 <input asp-for="ClaveTipoComprobante" class="form-control" />

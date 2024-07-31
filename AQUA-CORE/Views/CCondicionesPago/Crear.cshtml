@@ -1,0 +1,59 @@
+﻿
+<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    @model AQUA_CORE.Models.CCondicionesPago
+
+    @{
+        ViewData["Title"] = "Crear";
+        Layout = "~/Views/shared/Catalogos.cshtml";
+    }
+    
+    <div class="card-mt">
+        <div class="card-header">Crear Nueva Ruta</div>
+        <div class="card-body">
+
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="Crear">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+              
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="ClaveCondicionesPago" class="control-label">Clave de Condiciones de Pago</label>
+                    <input asp-for="ClaveCondicionesPago" class="form-control" placeholder="Ingresar la Clave de Condión de Pago" />
+                    <span asp-validation-for="ClaveCondicionesPago" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Descripcion" class="control-label">Descripción</label>
+                            <input asp-for="Descripcion" class="form-control" placeholder="Ingresar la Descripción" />
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Dias_Credito" class="control-label">Días de Crédito</label>
+                    <input asp-for="Dias_Credito" class="form-control" placeholder="Ingresar Dias de Crédito" />
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+               
+                <br>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Crear" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+             <partial name="_ValidationScriptsPartial" />
+             /*se hace uso de la librería JQuery*/
+        }
+    }

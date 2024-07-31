@@ -47,7 +47,7 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
     public virtual DbSet<CCodigotransporteaereo> CCodigotransporteaereos { get; set; }
 
-    public virtual DbSet<CColonium> CColonia { get; set; }
+    public virtual DbSet<CColonias> CColonia { get; set; }
 
     public virtual DbSet<CConfigautotransporte> CConfigautotransportes { get; set; }
 
@@ -360,15 +360,13 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CCalle>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PRIMARY");
+            entity.HasKey(e => e.id).HasName("PRIMARY");
 
             entity.ToTable("c_calles");
 
-            entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.IdCalle)
-                .HasMaxLength(5)
-                .HasColumnName("ID_CALLE");
-            entity.Property(e => e.NUsuarios).HasColumnName("n_usuarios");
+            entity.Property(e => e.id).HasColumnName("id");
+            
+            entity.Property(e => e.n_usuarios).HasColumnName("n_usuarios");
             entity.Property(e => e.Nombre)
                 .HasMaxLength(100)
                 .UseCollation("utf8_general_ci");
@@ -407,11 +405,11 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CClaveproductoservicio>(entity =>
         {
-            entity.HasKey(e => e.IdprodServ).HasName("PRIMARY");
+            entity.HasKey(e => e.IDProdServ).HasName("PRIMARY");
 
             entity.ToTable("c_claveproductoservicio");
 
-            entity.Property(e => e.IdprodServ).HasColumnName("IDProdServ");
+            entity.Property(e => e.IDProdServ).HasColumnName("IDProdServ");
             entity.Property(e => e.ClaveProdServ)
                 .HasMaxLength(10)
                 .UseCollation("utf8mb4_0900_ai_ci")
@@ -443,11 +441,11 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CClaveunidad>(entity =>
         {
-            entity.HasKey(e => e.IdclaveUnidad).HasName("PRIMARY");
+            entity.HasKey(e => e.IDClaveUnidad).HasName("PRIMARY");
 
             entity.ToTable("c_claveunidad");
 
-            entity.Property(e => e.IdclaveUnidad).HasColumnName("IDClaveUnidad");
+            entity.Property(e => e.IDClaveUnidad).HasColumnName("IDClaveUnidad");
             entity.Property(e => e.ClaveUnidad)
                 .HasMaxLength(5)
                 .UseCollation("utf8mb4_0900_ai_ci")
@@ -520,18 +518,18 @@ public partial class DbA8c8a1Aquan6Context : DbContext
                 .HasCharSet("utf8mb4");
         });
 
-        modelBuilder.Entity<CColonium>(entity =>
+        modelBuilder.Entity<CColonias>(entity =>
         {
-            entity.HasKey(e => e.Idcolonia).HasName("PRIMARY");
+            entity.HasKey(e => e.IDColonia).HasName("PRIMARY");
 
             entity.ToTable("c_colonia");
 
-            entity.Property(e => e.Idcolonia).HasColumnName("IDColonia");
-            entity.Property(e => e.CCodigoPostal)
+            entity.Property(e => e.IDColonia).HasColumnName("IDColonia");
+            entity.Property(e => e.C_CodigoPostal)
                 .HasMaxLength(50)
                 .HasColumnName("C_CodigoPostal")
                 .UseCollation("utf8_general_ci");
-            entity.Property(e => e.CColonia)
+            entity.Property(e => e.C_Colonia)
                 .HasMaxLength(50)
                 .HasColumnName("C_Colonia")
                 .UseCollation("utf8_general_ci");
@@ -684,21 +682,21 @@ public partial class DbA8c8a1Aquan6Context : DbContext
                 .HasCharSet("utf8mb4");
         });
 
-        modelBuilder.Entity<CDiametro>(entity =>
-        {
-            entity.HasKey(e => e.Iddiam).HasName("PRIMARY");
+        //modelBuilder.Entity<CDiametro>(entity =>
+        //{
+        //    entity.HasKey(e => e.Iddiam).HasName("PRIMARY");
 
-            entity.ToTable("c_diametros");
+        //    entity.ToTable("c_diametros");
 
-            entity.Property(e => e.Iddiam).HasColumnName("IDDiam");
-            entity.Property(e => e.Descripcion)
-                .HasMaxLength(50)
-                .UseCollation("utf8_general_ci");
-            entity.Property(e => e.IdDiametro)
-                .HasMaxLength(5)
-                .HasColumnName("Id_Diametro")
-                .UseCollation("utf8_general_ci");
-        });
+        //    entity.Property(e => e.Iddiam).HasColumnName("IDDiam");
+        //    entity.Property(e => e.Descripcion)
+        //        .HasMaxLength(50)
+        //        .UseCollation("utf8_general_ci");
+        //    entity.Property(e => e.IdDiametro)
+        //        .HasMaxLength(5)
+        //        .HasColumnName("Id_Diametro")
+        //        .UseCollation("utf8_general_ci");
+        //});
 
         modelBuilder.Entity<CEstacione>(entity =>
         {
@@ -738,26 +736,26 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CEstado>(entity =>
         {
-            entity.HasKey(e => e.Idestado).HasName("PRIMARY");
+            entity.HasKey(e => e.IDEstado).HasName("PRIMARY");
 
             entity.ToTable("c_estados");
 
-            entity.Property(e => e.Idestado).HasColumnName("IDEstado");
-            entity.Property(e => e.CEstado1)
+            entity.Property(e => e.IDEstado).HasColumnName("IDEstado");
+            entity.Property(e => e.c_estado)
                 .HasMaxLength(3)
                 .HasColumnName("c_estado")
                 .UseCollation("utf8_general_ci");
             entity.Property(e => e.Estado).HasMaxLength(50);
-            entity.Property(e => e.Idpais).HasColumnName("IDPais");
+            entity.Property(e => e.IDPais).HasColumnName("IDPais");
         });
 
         modelBuilder.Entity<CEstadopredio>(entity =>
         {
-            entity.HasKey(e => e.IdEstadoPredio).HasName("PRIMARY");
+            entity.HasKey(e => e.idEstado_Predio).HasName("PRIMARY");
 
             entity.ToTable("c_estadopredio");
 
-            entity.Property(e => e.IdEstadoPredio).HasColumnName("idEstado_Predio");
+            entity.Property(e => e.idEstado_Predio).HasColumnName("idEstado_Predio");
             entity.Property(e => e.Descripcion)
                 .HasMaxLength(50)
                 .UseCollation("utf8_general_ci");
@@ -765,11 +763,11 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CFormapago>(entity =>
         {
-            entity.HasKey(e => e.IdformaPago).HasName("PRIMARY");
+            entity.HasKey(e => e.IDFormaPago).HasName("PRIMARY");
 
             entity.ToTable("c_formapago");
 
-            entity.Property(e => e.IdformaPago).HasColumnName("IDFormaPago");
+            entity.Property(e => e.IDFormaPago).HasColumnName("IDFormaPago");
             entity.Property(e => e.ClaveFormaPago).HasMaxLength(5);
             entity.Property(e => e.Descripcion).HasMaxLength(100);
         });
@@ -789,19 +787,19 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CGiro>(entity =>
         {
-            entity.HasKey(e => e.IdcodGir).HasName("PRIMARY");
+            entity.HasKey(e => e.IDCodGir).HasName("PRIMARY");
 
             entity.ToTable("c_giro");
 
-            entity.Property(e => e.IdcodGir).HasColumnName("IDCodGir");
-            entity.Property(e => e.Codgir)
+            entity.Property(e => e.IDCodGir).HasColumnName("IDCodGir");
+            entity.Property(e => e.codgir)
                 .HasMaxLength(3)
                 .HasColumnName("codgir");
             entity.Property(e => e.Descripcion).HasMaxLength(80);
-            entity.Property(e => e.NUsuarios)
+            entity.Property(e => e.N_Usuarios)
                 .HasPrecision(19, 2)
                 .HasColumnName("N_Usuarios");
-            entity.Property(e => e.ProAnual)
+            entity.Property(e => e.pro_anual)
                 .HasPrecision(19, 2)
                 .HasColumnName("pro_anual");
         });
@@ -880,20 +878,20 @@ public partial class DbA8c8a1Aquan6Context : DbContext
                 .UseCollation("utf8_general_ci");
         });
 
-        modelBuilder.Entity<CMarcasmedidor>(entity =>
-        {
-            entity.HasKey(e => e.IdMarcaMedidor).HasName("PRIMARY");
+        //modelBuilder.Entity<CMarcasmedidor>(entity =>
+        //{
+        //    entity.HasKey(e => e.IdMarcaMedidor).HasName("PRIMARY");
 
-            entity.ToTable("c_marcasmedidor");
+        //    entity.ToTable("c_marcasmedidor");
 
-            entity.Property(e => e.IdMarcaMedidor).HasColumnName("idMarcaMedidor");
-            entity.Property(e => e.Descripcion)
-                .HasMaxLength(50)
-                .HasColumnName("descripcion");
-            entity.Property(e => e.IdMarca)
-                .HasMaxLength(3)
-                .HasColumnName("id_marca");
-        });
+        //    entity.Property(e => e.IdMarcaMedidor).HasColumnName("idMarcaMedidor");
+        //    entity.Property(e => e.Descripcion)
+        //        .HasMaxLength(50)
+        //        .HasColumnName("descripcion");
+        //    entity.Property(e => e.IdMarca)
+        //        .HasMaxLength(3)
+        //        .HasColumnName("id_marca");
+        //});
 
         modelBuilder.Entity<CMaterialpeligroso>(entity =>
         {
@@ -967,11 +965,11 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CMetodopago>(entity =>
         {
-            entity.HasKey(e => e.IdmetodoPago).HasName("PRIMARY");
+            entity.HasKey(e => e.IDMetodoPago).HasName("PRIMARY");
 
             entity.ToTable("c_metodopago");
 
-            entity.Property(e => e.IdmetodoPago).HasColumnName("IDMetodoPago");
+            entity.Property(e => e.IDMetodoPago).HasColumnName("IDMetodoPago");
             entity.Property(e => e.ClaveMetodoPago)
                 .HasMaxLength(3)
                 .IsFixedLength();
@@ -1179,11 +1177,11 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CTipocontrato>(entity =>
         {
-            entity.HasKey(e => e.IdtipoContrato).HasName("PRIMARY");
+            entity.HasKey(e => e.IDTipoContrato).HasName("PRIMARY");
 
             entity.ToTable("c_tipocontrato");
 
-            entity.Property(e => e.IdtipoContrato).HasColumnName("IDTipoContrato");
+            entity.Property(e => e.IDTipoContrato).HasColumnName("IDTipoContrato");
             entity.Property(e => e.Descripcion)
                 .HasMaxLength(100)
                 .UseCollation("utf8mb4_0900_ai_ci")
@@ -1266,11 +1264,11 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CTipoiva>(entity =>
         {
-            entity.HasKey(e => e.IdtipoIva).HasName("PRIMARY");
+            entity.HasKey(e => e.IDTipoIva).HasName("PRIMARY");
 
             entity.ToTable("c_tipoiva");
 
-            entity.Property(e => e.IdtipoIva).HasColumnName("IDTipoIVA");
+            entity.Property(e => e.IDTipoIva).HasColumnName("IDTipoIVA");
             entity.Property(e => e.Descripcion)
                 .HasMaxLength(30)
                 .UseCollation("utf8mb4_0900_ai_ci")
@@ -1334,11 +1332,11 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CTiporegiman>(entity =>
         {
-            entity.HasKey(e => e.IdtipoRegimen).HasName("PRIMARY");
+            entity.HasKey(e => e.IDTipoRegimen).HasName("PRIMARY");
 
             entity.ToTable("c_tiporegimen");
 
-            entity.Property(e => e.IdtipoRegimen).HasColumnName("IDTipoRegimen");
+            entity.Property(e => e.IDTipoRegimen).HasColumnName("IDTipoRegimen");
             entity.Property(e => e.Descripcion)
                 .HasMaxLength(100)
                 .UseCollation("utf8mb4_0900_ai_ci")
@@ -1374,12 +1372,12 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CUsocfdi>(entity =>
         {
-            entity.HasKey(e => e.IdusoCfdi).HasName("PRIMARY");
+            entity.HasKey(e => e.IDUsoCFDI).HasName("PRIMARY");
 
             entity.ToTable("c_usocfdi");
 
-            entity.Property(e => e.IdusoCfdi).HasColumnName("IDUsoCFDI");
-            entity.Property(e => e.ClaveCfdi)
+            entity.Property(e => e.IDUsoCFDI).HasColumnName("IDUsoCFDI");
+            entity.Property(e => e.ClaveCFDI)
                 .HasMaxLength(3)
                 .IsFixedLength()
                 .HasColumnName("ClaveCFDI")

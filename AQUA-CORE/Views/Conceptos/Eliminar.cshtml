@@ -7,11 +7,9 @@
         Layout = "~/Views/Shared/Catalogos.cshtml";
     }
     <div class="card" style="margin-top:10px">
-        <div class="card-header">Eliminar</div>
+        <div class="card-header">¿Estás seguro de que deseas eliminar este concepto?</div>
         <div class="card-body">
     
-
-    <h3>¿Estás seguro de que deseas eliminar este concepto?</h3>
     <div>
         <hr />
         <dl class="row">
@@ -91,26 +89,19 @@
                     </dd>
 
                     <dt class="col-sm-2">
-                        @Html.DisplayNameFor(model => model.unidadsat)
+                        Unidad Sat
                     </dt>
+
                     <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.unidadsat)
+                        @ViewBag.Claveunidad
                     </dd>
 
-
                     <dt class="col-sm-2">
-                        @Html.DisplayNameFor(model => model.unidadsat)
+                        Clave Producto SAT
                     </dt>
-                    <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.unidadsat)
-                    </dd>
 
-
-                    <dt class="col-sm-2">
-                        @Html.DisplayNameFor(model => model.clavesat)
-                    </dt>
                     <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.clavesat)
+                        @ViewBag.Claveproducto
                     </dd>
 
 

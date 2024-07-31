@@ -15,6 +15,8 @@ namespace AQUA_CORE.Models
         [Required(ErrorMessage = "El campo Responsable es requerido")]
         public string Responsable { get; set; }
 
+        [Display(Name = "Clave Departamento")]
+
         [Required(ErrorMessage = "El campo Clave Departamento es requerido")]
         public string Clave_Departamento { get; set; }
 

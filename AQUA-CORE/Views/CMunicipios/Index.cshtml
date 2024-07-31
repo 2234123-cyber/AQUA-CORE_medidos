@@ -2,7 +2,7 @@
 
 
 
-@model IEnumerable<AQUA_CORE.Models.CMunicipio>
+@model IEnumerable<AQUA_CORE.Models.vista_municipio>
 
 @{
         ViewBag.Title = "Index";
@@ -39,7 +39,7 @@
                 @Html.DisplayFor(modelItem => item.C_Municipio)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.C_Estado)
+                @Html.DisplayFor(modelItem => item.Estado)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Descripcion)

@@ -9,17 +9,17 @@
 
 
     <div class="card-mt" >
-        <div class="card-header">Detalles</div>
+        <div class="card-header">Detalles Giro</div>
         <div class="card-body">
 <div>
-    <h4>Giro</h4>
+    
     <hr />
         <dl class="row" style="margin-bottom: 15px;">
             <dt class="col-sm-2">
             <span>Codigo de Giro</span>
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Codgir)
+            @Html.DisplayFor(model => model.codgir)
         </dd>
         <dt class = "col-sm-2">
             <span>Descripción</span>
@@ -31,20 +31,20 @@
             <span>Numero de Usuarios</span>
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.NUsuarios)
+            @Html.DisplayFor(model => model.N_Usuarios)
         </dd>
         <dt class = "col-sm-2">
             <span>Promedio Anual</span>
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ProAnual)
+            @Html.DisplayFor(model => model.pro_anual)
         </dd>
     </dl>
             </div>
         </div>
 </div>
     <div style="margin-bottom: 15px;">
-        <a asp-action="Edit" class="btn btn-primary" asp-route-id="@Model?.IdcodGir">Editar</a> |
+        <a asp-action="Edit" class="btn btn-primary" asp-route-id="@Model?.IDCodGir">Editar</a> |
         <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
     </div>
     @section Scripts {
