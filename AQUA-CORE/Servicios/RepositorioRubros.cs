@@ -53,7 +53,7 @@ namespace AQUA_CORE.Servicios
                                 {
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
-                                    id_Rubros = (string)reader["id_Rubros"],
+                                    id_Rubros = (int)reader["id_Rubros"],
                                     Descripcion = (string)reader["Descripcion"],
                                     Sistema = reader.GetBoolean(reader.GetOrdinal("Sistema"))
 
@@ -160,7 +160,7 @@ namespace AQUA_CORE.Servicios
 
                                 {
 
-                                    id_Rubros = (string)reader["id_Rubros"],
+                                    id_Rubros = (int)reader["id_Rubros"],
                                     Descripcion = (string)reader["Descripcion"],
                                     Sistema = reader.GetBoolean(reader.GetOrdinal("Sistema"))
 

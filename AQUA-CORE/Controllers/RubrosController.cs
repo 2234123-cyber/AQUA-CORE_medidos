@@ -98,7 +98,7 @@ namespace AQUA_CORE.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Editar(string id, CRubros modeloRubros)
+        public async Task<IActionResult> Editar(int id, CRubros modeloRubros)
         {
             if (id != modeloRubros.id_Rubros)
             {
