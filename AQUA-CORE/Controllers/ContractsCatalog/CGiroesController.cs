@@ -72,12 +72,12 @@ namespace AQUA_CORE.Controllers
             ValidateUpperCase(modeloGiro);
 
             // Verificar si el campo codgir ya existe en la base de datos
-            var existeGiro = await _repositoriogiro.ObtenerCodigoAsync(modeloGiro.codgir);
+            var existeGiro = await _repositoriogiro.VerificarExistenciaAsync(modeloGiro.codgir);
 
             if (existeGiro != null)
             {
                 // Si el código ya existe, agregar un error al ModelState y regresa a la vista con el modelo actual
-                ModelState.AddModelError("codgir", "El código ya existe. Por favor, ingrese un código único.");
+                ModelState.AddModelError("codgir", "Ya existe un giro con este código. Por favor, ingrese un código diferente.");
                 return View(modeloGiro);
             }
 

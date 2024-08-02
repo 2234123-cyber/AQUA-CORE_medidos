@@ -13,7 +13,7 @@ namespace AQUA_CORE.Servicios
     {
         Task CrearAsync(CGiro objGiro);
         Task<IEnumerable<CGiro>> ObtenerListado();
-        Task<CGiro> ObtenerCodigoAsync(string codgir);
+        Task<CGiro> VerificarExistenciaAsync(string codgir);
         Task ModificarAsync(CGiro objGiro);
         Task<CGiro> ObtenerDetalleAsync(int idGiro);
         Task EliminarAsync(int idGiro);
@@ -103,7 +103,7 @@ namespace AQUA_CORE.Servicios
             }
         }
 
-        public async Task<CGiro> ObtenerCodigoAsync(string codgir)
+        public async Task<CGiro> VerificarExistenciaAsync(string codgir)
         {
             try
             {
