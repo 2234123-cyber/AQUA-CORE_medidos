@@ -21,6 +21,8 @@ using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Reflection;
+using System.Text.RegularExpressions;
 
 namespace AQUA_CORE.Controllers
 {
@@ -59,6 +61,7 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> Create()
         {
+           
             return View();
         }
 
@@ -66,9 +69,26 @@ namespace AQUA_CORE.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(CGiro modeloGiro)
         {
+            ValidateUpperCase(modeloGiro);
+
+            // Verificar si el campo codgir ya existe en la base de datos
+            var existeGiro = await _repositoriogiro.ObtenerCodigoAsync(modeloGiro.codgir);
+
+            if (existeGiro != null)
+            {
+                // Si el código ya existe, agregar un error al ModelState y regresa a la vista con el modelo actual
+                ModelState.AddModelError("codgir", "El código ya existe. Por favor, ingrese un código único.");
+                return View(modeloGiro);
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(modeloGiro);
+            }
 
             try
             {
+
                 // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
                 await _repositoriogiro.CrearAsync(modeloGiro);
                 Console.WriteLine("Datos insertados correctamente");
@@ -81,6 +101,28 @@ namespace AQUA_CORE.Controllers
                 return View(modeloGiro);
             }
             return RedirectToAction("Index");
+        }
+
+
+        private void ValidateUpperCase(CGiro modeloGiro)
+        {
+            // Obtener todas las propiedades públicas del modelo
+            var properties = typeof(CGiro).GetProperties(BindingFlags.Public | BindingFlags.Instance);
+
+            foreach (var property in properties)
+            {
+                // Validar solo propiedades de tipo string
+                if (property.PropertyType == typeof(string))
+                {
+                    string value = property.GetValue(modeloGiro) as string;
+
+                    if (!string.IsNullOrEmpty(value) && !Regex.IsMatch(value, @"^[A-Z]+$"))
+                    {
+                        ModelState.AddModelError(property.Name, $"El campo {property.Name} debe contener solo letras mayúsculas.");
+                    }
+                }
+            }
+
         }
 
         public async Task<IActionResult> Edit(int id)

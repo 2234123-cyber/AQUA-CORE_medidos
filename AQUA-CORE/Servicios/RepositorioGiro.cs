@@ -13,7 +13,7 @@ namespace AQUA_CORE.Servicios
     {
         Task CrearAsync(CGiro objGiro);
         Task<IEnumerable<CGiro>> ObtenerListado();
-       
+        Task<CGiro> ObtenerCodigoAsync(string codgir);
         Task ModificarAsync(CGiro objGiro);
         Task<CGiro> ObtenerDetalleAsync(int idGiro);
         Task EliminarAsync(int idGiro);
@@ -80,14 +80,14 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
-    
+
         public async Task CrearAsync(CGiro objGiro)
         {
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO  c_giro (codgir, Descripcion,N_Usuarios,pro_anual) VALUES (@Value2, @Value3, @Value4, @Value5)";
+                string insertQuery = "INSERT INTO c_giro (codgir, Descripcion,N_Usuarios,pro_anual) VALUES (@Value2, @Value3, @Value4, @Value5)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -102,6 +102,47 @@ namespace AQUA_CORE.Servicios
                 }
             }
         }
+
+        public async Task<CGiro> ObtenerCodigoAsync(string codgir)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM c_giro WHERE codgir = @Value1 LIMIT 1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", codgir);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                return new CGiro
+                                {
+                                    IDCodGir = (int)reader["IDCodGir"],
+                                    codgir = (string)reader["codgir"],
+                                    Descripcion = (string)reader["Descripcion"],
+                                    N_Usuarios = (decimal)reader["N_Usuarios"],
+                                    pro_anual = (decimal)reader["pro_anual"]
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de giro: {ex.Message}");
+            }
+
+            return null;
+        }
+
+
 
         public async Task ModificarAsync(CGiro objGiro)
         {

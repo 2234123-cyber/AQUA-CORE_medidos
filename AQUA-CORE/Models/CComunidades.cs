@@ -9,8 +9,10 @@ namespace AQUA_CORE.Models
         [Key]
         public int id_comunidad { get; set; }
         [Key]
+        [Required(ErrorMessage = "El campo ID Municipio es requerido")]
         public int id_municipio { get; set; }
 
+        [Required(ErrorMessage = "El campo Comunidad es requerido")]
         [Display(Name ="Comunidad")]
         public string comunidad { get; set; }
 

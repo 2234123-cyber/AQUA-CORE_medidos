@@ -84,13 +84,13 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = "INSERT INTO  c_rubros (id_Rubros, Descripcion, Sistema) VALUES (@Value1, @Value2, @Value3)";
+                    string insertQuery = "INSERT INTO  c_rubros (Descripcion, Sistema) VALUES (@Value2, @Value3)";
                     // Agregar @values según sea el caso
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
                         // Reemplazar con el modelo recibido de acuerdo al caso
-                        insertCommand.Parameters.AddWithValue("@Value1", objRubros.id_Rubros);
+                       
                         insertCommand.Parameters.AddWithValue("@Value2", objRubros.Descripcion);
                         insertCommand.Parameters.AddWithValue("@Value3", objRubros.Sistema);
 

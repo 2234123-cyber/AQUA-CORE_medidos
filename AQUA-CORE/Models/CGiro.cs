@@ -10,6 +10,8 @@ public partial class CGiro
     [Required(ErrorMessage = "El campo Clave Región es requerido")]
     public int IDCodGir { get; set; }
 
+   
+
     [Required(ErrorMessage = "El campo Código de Giro es requerido")]
     public string codgir { get; set; } = null!;
 

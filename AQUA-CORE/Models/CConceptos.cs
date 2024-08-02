@@ -9,33 +9,50 @@ namespace AQUA_CORE.Models
     {
         [Key]
         public int Id_Concepto { get; set; }
-
+        [Required(ErrorMessage = "El campo Descripción es requerido")]
         public string Descripcion { get; set; }
 
+        [Required(ErrorMessage = "El campo Monto Inicial es requerido")]
+
+        [Display(Name = "Monto Inicial")]
         public double Monto_Inicial { get; set; }
 
+        [Required(ErrorMessage = "El campo Rubro es requerido")]
         public string Rubro { get; set; }
 
-        public bool Sistema { get; set; }  
+        [Required(ErrorMessage = "El campo Sistema es requerido")]
+        public bool Sistema { get; set; }
 
+
+        [Required(ErrorMessage = "El campo Tipo de Concepto es requerido")]
+        [Display(Name = "Tipo de Concepto")]
         public string Tipo_Concepto { get; set; }
 
+
+        [Required(ErrorMessage = "El campo Aplica IVA es requerido")]
+        [Display(Name = "Aplica IVA")]
         public bool AplicaIVA { get; set; }
 
+
+        [Required(ErrorMessage = "El campo Cuenta Contable es requerido")]
         [Display(Name = "Cuenta Contable")]
         public string cta_cont { get; set; }
 
+        [Required(ErrorMessage = "El campo VSM es requerido")]
         public double vsm { get; set; }
 
+        [Required(ErrorMessage = "El campo Obsoleto es requerido")]
         public bool obsoleto { get; set; }
 
+        [Required(ErrorMessage = "El campo Unidad SAT es requerido")]
         [Display(Name = "Unidad SAT")]
         public string unidadsat { get; set; }
 
+        [Required(ErrorMessage = "El campo Clave SAT es requerido")]
         [Display(Name = "Clave SAT")]
-
         public string clavesat { get; set; }
 
+        [Required(ErrorMessage = "El campo Porcentaje es requerido")]
         public double porcentaje { get; set; }
     }
 

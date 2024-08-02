@@ -27,7 +27,7 @@
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Descripcion" class="control-label">Descripción</label>
                     <input asp-for="Descripcion" class="form-control" />
-                    <p class="help-block">Editar la Descripción</p>
+                    <p class="help-block"> Editar la Descripción</p>
                     <span asp-validation-for="Descripcion" class="text-danger"></span>
                 </div>
                 
@@ -78,7 +78,7 @@
                                 List<CTipoConcepto> lista1 = ViewBag.TipoConcepto as List<AQUA_CORE.Models.CTipoConcepto>; ;
                             }
                             <div class="form-group">
-                                <label asp-for="Tipo_Concepto" class="control-label">Tipo_Concepto</label>
+                                <label asp-for="Tipo_Concepto" class="control-label">Tipo Concepto</label>
                                 <select id="Tipo_Concepto" name="Tipo_Concepto" class="form-control">
                                     @foreach (CTipoConcepto item in lista1)
                                     {
@@ -109,7 +109,7 @@
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="cta_cont" class="control-label">Cuenta Contable</label>
                             <input asp-for="cta_cont" class="form-control" />
-                            <p class="help-block">Editar cta_cont</p>
+                            <p class="help-block">Editar Cuenta Contable</p>
                             <span asp-validation-for="cta_cont" class="text-danger"></span>
                         </div>
 
