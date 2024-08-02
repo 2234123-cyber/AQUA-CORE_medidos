@@ -58,7 +58,7 @@ namespace AQUA_CORE.Servicios
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
                                     IDTipoContrato = (int)reader["IDTipoContrato"],
-                                    ClaveTipoContrato = (int)reader["ClaveTipoContrato"],
+                                    ClaveTipoContrato = (string)reader["ClaveTipoContrato"],
                                     Descripcion = (string)reader["Descripcion"]
 
                                 };
@@ -157,7 +157,7 @@ namespace AQUA_CORE.Servicios
                                 {
 
                                     IDTipoContrato = (int)reader["IDTipoContrato"],
-                                    ClaveTipoContrato = (int)reader["ClaveTipoContrato"],
+                                    ClaveTipoContrato = (string)reader["ClaveTipoContrato"],
                                     Descripcion = (string)reader["Descripcion"]
 
 

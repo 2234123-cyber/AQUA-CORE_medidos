@@ -11,7 +11,7 @@ public partial class CTipocontrato
     public int IDTipoContrato { get; set; }
 
     [Required(ErrorMessage = "El campo Clave Tipo de Contrato es requerido")]
-    public int? ClaveTipoContrato { get; set; }
+    public string ClaveTipoContrato { get; set; }
 
     [Required(ErrorMessage = "El campo Descripción es requerido")]
     public string Descripcion { get; set; } = null!;

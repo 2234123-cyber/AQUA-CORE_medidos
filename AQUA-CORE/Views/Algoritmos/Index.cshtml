@@ -16,9 +16,8 @@
 
             <p>
                 <a asp-action="Crear" class="btn btn-outline-primary">Crear Nuevo Algoritmo</a>
-                <a asp-action="GenerarReportePDFAlgoritmos" class="btn btn-outline-secondary">Imprimir Catalogo</a>
-                @*<button onclick="generarReporteAlgoritmos()" class="btn btn-outline-secondary">Imprimir Catalogo</button>*@
-                <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-secondary">Imprimir Catálogo Excel</a>
+                    <a asp-action="Pdf" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
+                    <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
 
             </p>
             <div class="vigma-container">
@@ -38,10 +37,7 @@
                             <th scope="col" style="margin-bottom: 15px;">
                                 Estado
                             </th>
-                </th>
-                </th>
-
-                            <th></th>
+ 
                         </tr>
                     </thead>
                     <tbody>

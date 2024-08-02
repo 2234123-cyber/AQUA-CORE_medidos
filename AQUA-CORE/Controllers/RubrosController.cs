@@ -65,15 +65,18 @@ namespace AQUA_CORE.Controllers
         [HttpPost]
         public async Task<IActionResult> Crear(CRubros modeloRubros)
         {
-            if (!ModelState.IsValid)
+            try
             {
+                // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+                await repositoriorubros.CrearAsync(modeloRubros);
+                Console.WriteLine("Datos insertados correctamente");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, "Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente.");
                 return View(modeloRubros);
             }
-
-            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
-            /*await*/
-            await repositoriorubros.CrearAsync(modeloRubros);
-
             return RedirectToAction("Index");
         }
 

@@ -65,13 +65,7 @@ namespace AQUA_CORE.Controllers
         [HttpPost]
         public async Task<IActionResult> Crear(CTipoConcepto modeloTipoConcepto)
         {
-            //if (!ModelState.IsValid)
-            //{
-            //    return View(modeloTipoConcepto);
-            //}
-
-            // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
-            //await repositoriotipoconcepto.CrearAsync(modeloTipoConcepto);
+           
             try
             {
                 // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
