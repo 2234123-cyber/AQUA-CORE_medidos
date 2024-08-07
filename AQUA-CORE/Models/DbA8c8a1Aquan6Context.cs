@@ -1067,11 +1067,11 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CRegimenfiscal>(entity =>
         {
-            entity.HasKey(e => e.IdregimenFiscal).HasName("PRIMARY");
+            entity.HasKey(e => e.IDRegimenFiscal).HasName("PRIMARY");
 
             entity.ToTable("c_regimenfiscal");
 
-            entity.Property(e => e.IdregimenFiscal).HasColumnName("IDRegimenFiscal");
+            entity.Property(e => e.IDRegimenFiscal).HasColumnName("IDRegimenFiscal");
             entity.Property(e => e.AplicaFisica)
                 .HasMaxLength(2)
                 .IsFixedLength()
