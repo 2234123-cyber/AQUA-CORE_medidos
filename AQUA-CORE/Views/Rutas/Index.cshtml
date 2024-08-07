@@ -1,5 +1,5 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
-    @model IEnumerable<AQUA_CORE.Models.Rutas>
+    @model IEnumerable<AQUA_CORE.Models.vrutas>
 
     @{
         ViewData["Title"] = "Index";
@@ -20,15 +20,15 @@
                 <table class="table-vigma" width="100%">
         <thead class="table-dark">
             <tr>
-                <th scope="col">ID Ruta</th>
+                
                 <th scope="col">Ruta</th>
                 <th scope="col">ID Región</th>
-                <th scope="col">TomaLec</th>
+                <th scope="col">Toma Lectura</th>
                 <th scope="col">Captura</th>
                 <th scope="col">Cálculo</th>
                 <th scope="col">Aplicación</th>
                 <th scope="col">Cierre</th>
-                <th scope="col">N° de Usuarios</th>
+                
                 <th scope="col"></th>
             </tr>
         </thead>
@@ -36,19 +36,19 @@
             @foreach (var item in Model)
             {
                 <tr>
-                    <td>@Html.DisplayFor(modelItem => item.Id)</td>
-                    <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
-                    <td>@Html.DisplayFor(modelItem => item.IdRegion)</td>
+                    
+                    <td>@Html.DisplayFor(modelItem => item.Ruta)</td>
+                    <td>@Html.DisplayFor(modelItem => item.REGION)</td>
                     <td>@Html.DisplayFor(modelItem => item.TomaLec)</td>
                     <td>@Html.DisplayFor(modelItem => item.Captura)</td>
                     <td>@Html.DisplayFor(modelItem => item.Calculo)</td>
                     <td>@Html.DisplayFor(modelItem => item.Aplicacion)</td>
                     <td>@Html.DisplayFor(modelItem => item.Cierre)</td>
-                    <td>@Html.DisplayFor(modelItem => item.NUsuarios)</td>
+                   
                     <td>
-                        <a asp-action="Editar" asp-route-id="@item.Id" class="btn btn-outline-primary">Editar</a> |
-                        <a asp-action="Detalles" asp-route-id="@item.Id" class="btn btn-outline-secondary">Detalles</a> |
-                        <a asp-action="Eliminar" asp-route-id="@item.Id" class="btn btn-outline-danger" style="margin-right: 30px;">Eliminar</a>
+                        <a asp-action="Editar" asp-route-id="@item.id_ruta" class="btn btn-outline-primary">Editar</a> |
+                        <a asp-action="Detalles" asp-route-id="@item.id_ruta" class="btn btn-outline-secondary">Detalles</a> |
+                        <a asp-action="Eliminar" asp-route-id="@item.id_ruta" class="btn btn-outline-danger" style="margin-right: 30px;">Eliminar</a>
                     </td>
                 </tr>
             }

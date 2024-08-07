@@ -1,14 +1,27 @@
 ﻿using AQUA_CORE.Models;
+using iText.Kernel.Geom;
+using iText.Kernel.Pdf;
 using MySqlConnector;
-using Region = AQUA_CORE.Models.Region;
+
+using Document = iText.Layout.Document;
+
 
 namespace AQUA_CORE.Servicios
 {
     public interface IRepositorioRegion
     {
-        Task CrearAsync(Region objRegion);
-        Task<IEnumerable<Region>> ObtenerListado();
+        Task CrearAsync(Regiones objRegion);
+        Task<IEnumerable<Regiones>> ObtenerListado();
+
+        Task ModificarAsync(Regiones objRegion);
+        Task<Regiones> ObtenerDetalleAsync(int idRegion);
+        Task EliminarAsync(int idRegion);
+
+        Task<byte[]> ObtenerLogotipoEmpresaAsync();
+        Task<string> ObtenerNombreEmpresaAsync();
+
     }
+
     public class RepositorioRegion : IRepositorioRegion
     {
         private readonly string connectionString;
@@ -18,9 +31,9 @@ namespace AQUA_CORE.Servicios
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
 
-        public async Task<IEnumerable<Region>> ObtenerListado()
+        public async Task<IEnumerable<Regiones>> ObtenerListado()
         {
-            List<Region> listado = new List<Region>();
+            List<Regiones> listado = new List<Regiones>();
 
             try
             {
@@ -29,7 +42,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM REGION"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM region"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -37,14 +50,14 @@ namespace AQUA_CORE.Servicios
                         {
                             while (await reader.ReadAsync())
                             {
-                                Region objRegion = new Region
+                                Regiones objRegion = new Regiones
+
                                 {
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
-                                    idRegion = (string)reader["id_region"],
-                                    NombreRegion = (string)reader["Region"],
-                                    N_Usuarios = (double)reader["N_Usuarios"],
-                                    
+                                    idregion = (int)reader["idregion"],
+                                    clave_region = (string)reader["clave_region"],
+                                    Region = (string)reader["Region"],
 
                                 };
 
@@ -64,27 +77,213 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
-        public async Task CrearAsync(Region objRegion)
+      
+
+        public async Task CrearAsync(Regiones objRegion)
         {
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO REGION (id_region, Region, N_Usuarios) VALUES (@Value1, @Value2, @Value3)";
+                string insertQuery = "INSERT INTO region (clave_region, Region) VALUES (@Value2, @Value3)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
                     //Reemplazar con el modelo recibido de acuerdo al caso
-                    insertCommand.Parameters.AddWithValue("@Value1", objRegion.idRegion);
-                    insertCommand.Parameters.AddWithValue("@Value2", objRegion.NombreRegion);
-                    insertCommand.Parameters.AddWithValue("@Value3", objRegion.N_Usuarios);
+                    insertCommand.Parameters.AddWithValue("@Value2", objRegion.clave_region);
+                    insertCommand.Parameters.AddWithValue("@Value3", objRegion.Region);
+                
                     await insertCommand.ExecuteNonQueryAsync();
                 }
             }
         }
 
+        public async Task ModificarAsync(Regiones objRegion)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = "UPDATE region SET clave_region = @Value2, Region = @Value3 WHERE idregion = @Value1";
+
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+
+                        updateCommand.Parameters.AddWithValue("@Value1", objRegion.idregion);
+                        updateCommand.Parameters.AddWithValue("@Value2", objRegion.clave_region);
+                        updateCommand.Parameters.AddWithValue("@Value3", objRegion.Region);
+
+
+
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al actualizar ruta: {ex.Message}");
+            }
+        }
+
+
+        public async Task<Regiones> ObtenerDetalleAsync(int idRegion)
+        {
+            Regiones regionDetalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM region WHERE idregion = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", idRegion);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                regionDetalle = new Regiones
+
+                                {
+                                    idregion = (int)reader["idregion"],
+                                    clave_region = (string)reader["clave_region"],
+                                    Region = (string)reader["Region"]
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return regionDetalle;
+        }
+
+
+        public async Task EliminarAsync(int idregion)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string deleteQuery = "DELETE FROM  region WHERE idregion = @Value1";
+                    //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
+
+                    using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
+                    {
+                        deleteCommand.Parameters.AddWithValue("@Value1", idregion);
+                        //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
+                        await deleteCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
+            {
+                Console.WriteLine($"El sector con la clave '{idregion}' no existe.");
+            }
+            catch (MySqlException ex)
+            {
+                Console.WriteLine($"Error al eliminar el sector: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
+            }
+        }
+
+
+
+
+        public async Task<byte[]> ObtenerLogotipoEmpresaAsync()
+        {
+            byte[] logotipo = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT Logo_Empresa FROM empresa";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                logotipo = (byte[])reader["Logo_Empresa"];
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el logotipo de la empresa: {ex.Message}");
+            }
+
+            return logotipo;
+        }
+
+
+        // Agregar una nueva función en el servicio para obtener el nombre de la empresa
+        public async Task<string> ObtenerNombreEmpresaAsync()
+        {
+            string nombreEmpresa = null;
+
+            try
+            {
+                Console.WriteLine("Intentando obtener el nombre de la empresa...");
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    Console.WriteLine("Conexión abierta.");
+
+                    string selectQuery = "SELECT Nombre_Empresa FROM empresa ";
+                    Console.WriteLine("Query SQL: " + selectQuery);
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                nombreEmpresa = reader.GetString("Nombre_Empresa");
+                                Console.WriteLine("Nombre de empresa obtenido: " + nombreEmpresa);
+                            }
+                            else
+                            {
+                                Console.WriteLine("No se encontraron filas en el resultado.");
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el nombre de la empresa: {ex.Message}");
+            }
+
+            return nombreEmpresa;
+        }
 
 
     }
+
 }

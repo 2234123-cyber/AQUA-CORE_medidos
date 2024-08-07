@@ -5,13 +5,13 @@ namespace AQUA_CORE.Models
     public class Rutas
     {
         [Required(ErrorMessage = "El campo clave ruta es requerido")]
-        public string Id { get; set; }
+        public int id_ruta { get; set; }
 
         [Required(ErrorMessage = "El campo {0} es requerido")]
-        public string Nombre { get; set; }
+        public string Ruta { get; set; }
 
         [Required(ErrorMessage = "El campo clave región es requerido")]
-        public string IdRegion { get; set; }
+        public int id_region { get; set; }
 
         [Required(ErrorMessage = "El campo TomaLec es requerido")]
         public TomaLecEnum TomaLec { get; set; }
@@ -28,35 +28,101 @@ namespace AQUA_CORE.Models
         [Required(ErrorMessage = "El campo Cierre es requerido")]
         public CierreEnum Cierre { get; set; }
 
-        [Required(ErrorMessage = "El campo número de usuarios es requerido")]
-        public double NUsuarios { get; set; }
+        
     }
 
     public enum TomaLecEnum
     {
         S,
-        N
+        N,
+        I
     }
 
     public enum CapturaEnum
     {
         S,
-        N
+        N,
+        I
     }
 
     public enum CalculoEnum
     {
         S,
-        N
+        N,
+        I
     }
 
     public enum AplicacionEnum
     {
         S,
-        N
+        N,
+        I
     }
 
     public enum CierreEnum
+    {
+        S,
+        N
+    }
+
+    public class vrutas
+    {
+        [Required(ErrorMessage = "El campo clave ruta es requerido")]
+        public int id_ruta { get; set; }
+
+        [Required(ErrorMessage = "El campo {0} es requerido")]
+        public string Ruta { get; set; }
+
+        [Required(ErrorMessage = "El campo clave región es requerido")]
+        public string REGION { get; set; }
+
+        [Required(ErrorMessage = "El campo TomaLec es requerido")]
+        public vTomaLecEnum TomaLec { get; set; }
+
+        [Required(ErrorMessage = "El campo Captura es requerido")]
+        public vCapturaEnum Captura { get; set; }
+
+        [Required(ErrorMessage = "El campo Calculo es requerido")]
+        public vCalculoEnum Calculo { get; set; }
+
+        [Required(ErrorMessage = "El campo Aplicacion es requerido")]
+        public vAplicacionEnum Aplicacion { get; set; }
+
+        [Required(ErrorMessage = "El campo Cierre es requerido")]
+        public vCierreEnum Cierre { get; set; }
+
+
+    }
+
+    public enum vTomaLecEnum
+    {
+        S,
+        N,
+        I
+    }
+
+    public enum vCapturaEnum
+    {
+        S,
+        N,
+        I
+    }
+
+    public enum vCalculoEnum
+    {
+        S,
+        N,
+        I
+    }
+
+    public enum vAplicacionEnum
+    {
+        S,
+        N,
+        I
+    }
+
+    public enum vCierreEnum
     {
         S,
         N

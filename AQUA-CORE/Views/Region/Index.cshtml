@@ -1,6 +1,6 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
 
-    @model IEnumerable<AQUA_CORE.Models.Region>
+    @model IEnumerable<AQUA_CORE.Models.Regiones>
 
     @{
         ViewData["Title"] = "Index";
@@ -29,9 +29,7 @@
                 </th>
 
                 </th>
-                <th scope="col" style="margin-bottom: 15px;">
-                    Numero de Usuarios
-                </th>
+              
 
                 <th></th>
             </tr>
@@ -41,19 +39,17 @@
             {
                 <tr>
                     <td>
-                        @Html.DisplayFor(modelItem => item.idRegion)
+                        @Html.DisplayFor(modelItem => item.clave_region)
                     </td>
                     <td>
-                        @Html.DisplayFor(modelItem => item.NombreRegion)
+                        @Html.DisplayFor(modelItem => item.Region)
                     </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.N_Usuarios)
-                    </td>
+                   
 
                     <td style="margin-bottom: 15px;">
-                        <a asp-action="Edit" asp-route-id="@item.idRegion" class="btn btn-outline-primary">Editar</a> |
-                        <a asp-action="Details" asp-route-id="@item.idRegion" class="btn btn-outline-secondary">Detalles</a> |
-                        <a asp-action="Delete" asp-route-id="@item.idRegion" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                        <a asp-action="Edit" asp-route-id="@item.idregion" class="btn btn-outline-primary">Editar</a> |
+                        <a asp-action="Details" asp-route-id="@item.idregion" class="btn btn-outline-secondary">Detalles</a> |
+                        <a asp-action="Delete" asp-route-id="@item.idregion" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                     </td>
                 </tr>
             }

@@ -7,9 +7,10 @@ namespace AQUA_CORE.Servicios
     {
         Task CrearAsync(Rutas objRutas);
         Task<IEnumerable<Rutas>> ObtenerListado();
+        Task<IEnumerable<vrutas>> ObtenerListadoV();
         Task ModificarAsync(Rutas objRutas);
-        Task<Rutas> ObtenerDetalleAsync(string idRutas);
-        Task EliminarAsync(string id);
+        Task<Rutas> ObtenerDetalleAsync(int idRutas);
+        Task EliminarAsync(int id);
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync(); // Agregar este método a la interfaz
         Task<string> ObtenerNombreEmpresaAsync();
@@ -45,15 +46,15 @@ namespace AQUA_CORE.Servicios
                             {
                                 Rutas objRutas = new Rutas
                                 {
-                                    Id = (string)reader["id_ruta"],
-                                    Nombre = (string)reader["Ruta"],
-                                    IdRegion = (string)reader["id_region"],
+                                    id_ruta = (int)reader["id_ruta"],
+                                    Ruta = (string)reader["Ruta"],
+                                    id_region = (int)reader["id_region"],
                                     TomaLec = (TomaLecEnum)Enum.Parse(typeof(TomaLecEnum), (string)reader["TomaLec"]),
                                     Captura = (CapturaEnum)Enum.Parse(typeof(CapturaEnum), (string)reader["Captura"]),
                                     Calculo = (CalculoEnum)Enum.Parse(typeof(CalculoEnum), (string)reader["Calculo"]),
                                     Aplicacion = (AplicacionEnum)Enum.Parse(typeof(AplicacionEnum), (string)reader["Aplicacion"]),
-                                    Cierre = (CierreEnum)Enum.Parse(typeof(CierreEnum), (string)reader["Cierre"]),
-                                    NUsuarios = Convert.ToDouble(reader["N_Usuarios"])
+                                    Cierre = (CierreEnum)Enum.Parse(typeof(CierreEnum), (string)reader["Cierre"])
+                                    
                                 };
 
                                 listado.Add(objRutas);
@@ -69,39 +70,84 @@ namespace AQUA_CORE.Servicios
 
             return listado;
         }
-        //create 
-        public async Task CrearAsync(Rutas objRutas)
+
+        public async Task<IEnumerable<vrutas>> ObtenerListadoV()
         {
+            List<vrutas> listado = new List<vrutas>();
+
             try
             {
+
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = "INSERT INTO rutas (id_ruta, Ruta, id_region, TomaLec, Captura, Calculo, Aplicacion, Cierre, N_Usuarios) " +
-                                         "VALUES (@Id, @Nombre, @IdRegion, @TomaLec, @Captura, @Calculo, @Aplicacion, @Cierre, @NUsuarios)";
+                    string selectQuery = "SELECT * FROM vrutas"; // Reemplaza con el nombre de tu tabla
 
-                    using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        insertCommand.Parameters.AddWithValue("@Id", objRutas.Id);
-                        insertCommand.Parameters.AddWithValue("@Nombre", objRutas.Nombre);
-                        insertCommand.Parameters.AddWithValue("@IdRegion", objRutas.IdRegion);
-                        insertCommand.Parameters.AddWithValue("@TomaLec", objRutas.TomaLec.ToString());
-                        insertCommand.Parameters.AddWithValue("@Captura", objRutas.Captura.ToString());
-                        insertCommand.Parameters.AddWithValue("@Calculo", objRutas.Calculo.ToString());
-                        insertCommand.Parameters.AddWithValue("@Aplicacion", objRutas.Aplicacion.ToString());
-                        insertCommand.Parameters.AddWithValue("@Cierre", objRutas.Cierre.ToString());
-                        insertCommand.Parameters.AddWithValue("@NUsuarios", objRutas.NUsuarios);
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                vrutas objComunidades = new vrutas
+                                {
+                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+                                    id_ruta = (int)reader["id_ruta"],
+                                    Ruta = (string)reader["Ruta"],
+                                    REGION = (string)reader["REGION"],
+                                    TomaLec = (vTomaLecEnum)Enum.Parse(typeof(vTomaLecEnum), (string)reader["TomaLec"]),
+                                    Captura = (vCapturaEnum)Enum.Parse(typeof(vCapturaEnum), (string)reader["Captura"]),
+                                    Calculo = (vCalculoEnum)Enum.Parse(typeof(vCalculoEnum), (string)reader["Calculo"]),
+                                    Aplicacion = (vAplicacionEnum)Enum.Parse(typeof(vAplicacionEnum), (string)reader["Aplicacion"]),
+                                    Cierre = (vCierreEnum)Enum.Parse(typeof(vCierreEnum), (string)reader["Cierre"])
 
-                        await insertCommand.ExecuteNonQueryAsync();
+                                };
+
+                                listado.Add(objComunidades);
+                            }
+                        }
                     }
                 }
+
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al crear ruta: {ex.Message}");
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+
+
+        public async Task CrearAsync(Rutas objRutas)
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                string insertQuery = "INSERT INTO rutas (Ruta, id_region,TomaLec,Captura,Calculo,Aplicacion,Cierre) VALUES (@Value2, @Value3,@Value4,@Value5,@Value6,@Value7,@Value8)";
+                // Agregar @values según sea el caso
+
+                using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                {
+                    //Reemplazar con el modelo recibido de acuerdo al caso
+                    
+                    insertCommand.Parameters.AddWithValue("@Value2", objRutas.Ruta);
+                    insertCommand.Parameters.AddWithValue("@Value3", objRutas.id_region);
+                    insertCommand.Parameters.AddWithValue("@Value4", objRutas.TomaLec);
+                    insertCommand.Parameters.AddWithValue("@Value5", objRutas.Captura);
+                    insertCommand.Parameters.AddWithValue("@Value6", objRutas.Calculo);
+                    insertCommand.Parameters.AddWithValue("@Value7", objRutas.Aplicacion);
+                    insertCommand.Parameters.AddWithValue("@Value8", objRutas.Cierre);
+
+                    await insertCommand.ExecuteNonQueryAsync();
+                }
             }
         }
+
         public async Task ModificarAsync(Rutas objRutas)
         {
             try
@@ -110,21 +156,22 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE rutas SET Ruta = @Nombre, id_region = @IdRegion, TomaLec = @TomaLec, " +
-                                         "Captura = @Captura, Calculo = @Calculo, Aplicacion = @Aplicacion, " +
-                                         "Cierre = @Cierre, N_Usuarios = @NUsuarios WHERE id_ruta = @Id";
+                    string updateQuery = "UPDATE rutas SET Ruta = @Value2, id_region = @Value3, TomaLec = @Value4,Captura = @Value5, Calculo = @Value6,Aplicacion = @Value7, Cierre = @Value8 WHERE id_ruta = @Value1";
+
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                        updateCommand.Parameters.AddWithValue("@Nombre", objRutas.Nombre);
-                        updateCommand.Parameters.AddWithValue("@IdRegion", objRutas.IdRegion);
-                        updateCommand.Parameters.AddWithValue("@TomaLec", objRutas.TomaLec.ToString());
-                        updateCommand.Parameters.AddWithValue("@Captura", objRutas.Captura.ToString());
-                        updateCommand.Parameters.AddWithValue("@Calculo", objRutas.Calculo.ToString());
-                        updateCommand.Parameters.AddWithValue("@Aplicacion", objRutas.Aplicacion.ToString());
-                        updateCommand.Parameters.AddWithValue("@Cierre", objRutas.Cierre.ToString());
-                        updateCommand.Parameters.AddWithValue("@NUsuarios", objRutas.NUsuarios);
-                        updateCommand.Parameters.AddWithValue("@Id", objRutas.Id);
+
+                        updateCommand.Parameters.AddWithValue("@Value1", objRutas.id_ruta);
+                        updateCommand.Parameters.AddWithValue("@Value2", objRutas.Ruta);
+                        updateCommand.Parameters.AddWithValue("@Value3", objRutas.id_region);
+                        updateCommand.Parameters.AddWithValue("@Value4", objRutas.TomaLec);
+                        updateCommand.Parameters.AddWithValue("@Value5", objRutas.Captura);
+                        updateCommand.Parameters.AddWithValue("@Value6", objRutas.Calculo);
+                        updateCommand.Parameters.AddWithValue("@Value7", objRutas.Aplicacion);
+                        updateCommand.Parameters.AddWithValue("@Value8", objRutas.Cierre);
+
+
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
@@ -139,8 +186,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-
-        public async Task EliminarAsync(string idRutas)
+        public async Task EliminarAsync(int idRutas)
         {
             try
             {
@@ -166,7 +212,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        public async Task<Rutas> ObtenerDetalleAsync(string idRutas)
+        public async Task<Rutas> ObtenerDetalleAsync(int idRutas)
         {
             Rutas rutaDetalle = null;
 
@@ -188,15 +234,15 @@ namespace AQUA_CORE.Servicios
                             {
                                 rutaDetalle = new Rutas
                                 {
-                                    Id = (string)reader["id_ruta"],
-                                    Nombre = (string)reader["Ruta"],
-                                    IdRegion = (string)reader["id_region"],
+                                    id_ruta = (int)reader["id_ruta"],
+                                    Ruta = (string)reader["Ruta"],
+                                    id_region = (int)reader["id_region"],
                                     TomaLec = (TomaLecEnum)Enum.Parse(typeof(TomaLecEnum), (string)reader["TomaLec"]),
                                     Captura = (CapturaEnum)Enum.Parse(typeof(CapturaEnum), (string)reader["Captura"]),
                                     Calculo = (CalculoEnum)Enum.Parse(typeof(CalculoEnum), (string)reader["Calculo"]),
                                     Aplicacion = (AplicacionEnum)Enum.Parse(typeof(AplicacionEnum), (string)reader["Aplicacion"]),
                                     Cierre = (CierreEnum)Enum.Parse(typeof(CierreEnum), (string)reader["Cierre"]),
-                                    NUsuarios = Convert.ToDouble(reader["N_Usuarios"])
+                                    
                                 };
                             }
                         }
