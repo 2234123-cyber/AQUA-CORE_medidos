@@ -8,7 +8,7 @@ namespace AQUA_CORE.Models;
 public partial class CRegimenfiscal
 {
     [Required(ErrorMessage = "El campo Clave Región es requerido")]
-    public int IdregimenFiscal { get; set; }
+    public int IDRegimenFiscal { get; set; }
 
     [Required(ErrorMessage = "El campo Clave de Regimen Fiscal es requerido")]
     public int ClaveRegimenFiscal { get; set; }
