@@ -228,7 +228,7 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<Empresa>().HasKey(e => e.Cod_Empresa);
+        modelBuilder.Entity<Empresa>().HasKey(e => e.CodEmpresa);
         
         modelBuilder
             .UseCollation("utf8_unicode_ci")

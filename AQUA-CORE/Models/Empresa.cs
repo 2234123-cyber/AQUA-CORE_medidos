@@ -4,56 +4,108 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
-
+using System.ComponentModel;
 
 namespace AQUA_CORE.Models
 {
-    public class Empresa
-    {
-        [Required(ErrorMessage = "El campo Código de la Empresa es requerido")]
-        public int Cod_Empresa { get; set; }
 
-        [Required(ErrorMessage = "El campo Nombre de la Empresa es requerido")]
-        public string Nombre_Empresa { get; set; } = null!;
+      
+        [Table("empresa")]
+        public class Empresa
+        {
+            [Key]
+            [Column("Cod_Empresa")]
+            public int CodEmpresa { get; set; }
 
-        [Required(ErrorMessage = "El campo Nombre del Administrador de la Empresa es requerido")]
-        public string Nom_Admin_Empresa { get; set; } = null!;
+            [DisplayName("Nombre de la Entidad")]
+            [Required(ErrorMessage = "El campo Nombre deorganismo y/o comision requerido")]
+            [StringLength(100)]
+            public string NombreEmpresa { get; set; }
 
-        [Required(ErrorMessage = "El campo Domicilio de la Empresa es requerido")]
-        public string Domicilio_Empresa { get; set; } = null!;
+            [DisplayName("Director General ")]
+            [Required(ErrorMessage = "El campo Nombre del director del organismo y/o comision es requerido")]
+            [StringLength(100)]
+            public string NomAdminEmpresa { get; set; }
 
-        [Required(ErrorMessage = "El campo Colonia de la Empresa es requerido")]
-        public string Colonia_Empresa { get; set; } = null!;
+            [DisplayName("Domicilio ")]
+            [Required(ErrorMessage = "El campo Domicilio del organismo y/o comision es requerido")]
+            [StringLength(100)]
+            public string DomicilioEmpresa { get; set; }
 
-        [Required(ErrorMessage = "El campo Población de la Empresa es requerido")]
-        public string Poblacion_Empresa { get; set; } = null!;
+            [DisplayName("Colonia")]
+            [StringLength(50)]
+            public string ColoniaEmpresa { get; set; }
 
-        [Required(ErrorMessage = "El campo Provincia de la Empresa es requerido")]
-        public string Provincia_Empresa { get; set; } = null!;
+            [DisplayName("Poblacion ")]
+            [StringLength(50)]
+            public string PoblacionEmpresa { get; set; }
 
-        [Required(ErrorMessage = "El campo Código Postal de la Empresa es requerido")]
-        public string Cod_Postal_Empresa { get; set; } = null!;
+            [DisplayName("Estado")]
+            [StringLength(50)]
+            public string ProvinciaEmpresa { get; set; }
 
-        [Required(ErrorMessage = "El campo Email de la Empresa es requerido")]
-        public string Email_Empresa { get; set; } = null!;
+            [DisplayName("CP")]
+            [StringLength(15)]
+            public string CodPostalEmpresa { get; set; }
 
-        [Required(ErrorMessage = "El campo RFC de la Empresa es requerido")]
-        public string RFC_Empresa { get; set; } = null!;
+            [DisplayName("Email de la entidad")]
+            [StringLength(50)]
+            public string EmailEmpresa { get; set; }
 
-        [Required(ErrorMessage = "El campo Siglas de la Empresa es requerido")]
-        public string Siglas_Empresa { get; set; } = null!;
+            [DisplayName("RFC")]
+            [Required(ErrorMessage = "El campo RFC del organismo y/o comision es requerido")]
+            [StringLength(20)]
+            public string RFCEmpresa { get; set; }
 
-        [Required(ErrorMessage = "El campo Logo de la Empresa es requerido")]
-        public byte[]? Logo_Empresa { get; set; }
+            [DisplayName("Siglas")]
+            [StringLength(15)]
+            [Required]
+            public string SiglasEmpresa { get; set; }
 
-        [Required(ErrorMessage = "El campo Folio de Orden de Trabajo es requerido")]
-        public int? Folio_OrdTrabajo { get; set; } = null;
+            [DisplayName("Logo")]
+            public byte[] LogoEmpresa { get; set; }
 
-        //public byte[] fimagen { get; set; }
+            [DisplayName("Folio Orden de trabajo")]
+            [Required]
+            public int FolioOrdTrabajo { get; set; }
 
-        [NotMapped]
-        public IFormFile File { get; set; }
+            [DisplayName("Manejo de calle en Listado SI")]
+            public bool? ManejaComboCalle { get; set; }
 
-        //public virtual TActIMAGE? IdImagen { get; set; }
+            [Column("Activa")]
+            public bool? Activa { get; set; }
+
+            [DisplayName("Nombre de la persona que recibe el dinero en caja")]
+            [StringLength(250)]
+            public string NombreRecibeDinero { get; set; }
+
+            [DisplayName("Nombre de la persona que firma el contrato")]
+            [StringLength(250)]
+            public string NombreFirmaContrato { get; set; }
+
+            [DisplayName("Nombre de Director comercial")]
+            [StringLength(250)]
+            public string NombreDirectorComercial { get; set; }
+
+            [DisplayName("Numero de cajas")]
+            public int? NumeroDeCajas { get; set; }
+
+            [DisplayName("Serie Factura")]
+            [StringLength(4)]
+            public string SerieFactura { get; set; }
+
+            [DisplayName("Folio Factura")]
+            public int? FolioFactura { get; set; }
+
+            [DisplayName("Folio de contrato")]
+            public int? FolioContrato { get; set; }
+
+            [DisplayName("Maneja numero de contrato por comunidad")]
+            public bool? ContrComu { get; set; }
+        }
     }
-}
+
+
+
+
+     

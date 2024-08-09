@@ -222,7 +222,7 @@ namespace AQUA_CORE.Controllers
 
 
 
-            var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync();
+            var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
 
             // Se crea un MemoryStream para almacenar el PDF generado
             MemoryStream ms = new MemoryStream();
@@ -243,18 +243,18 @@ namespace AQUA_CORE.Controllers
 
 
             // Agregar el nombre de la empresa al documento PDF
-            doc.Add(new Paragraph(datosEmpresa.Nombre_Empresa).SetTextAlignment(TextAlignment.CENTER).SetFontSize(10).SetBold());
+            doc.Add(new Paragraph(datosEmpresa.NombreEmpresa).SetTextAlignment(TextAlignment.CENTER).SetFontSize(10).SetBold());
 
 
 
-            if (datosEmpresa.Logo_Empresa == null || datosEmpresa.Logo_Empresa.Length == 0)
+            if (datosEmpresa.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
             {
                 // Manejar el caso en que el logotipo no se cargue correctamente
                 return BadRequest("No se pudo cargar el logotipo de la empresa.");
             }
 
             // Convertir el logotipo a ImageData para usarlo en el PDF
-            ImageData logotipoData = ImageDataFactory.Create(datosEmpresa.Logo_Empresa);
+            ImageData logotipoData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
 
             // Crear el documento PDF y agregar el logotipo
             Image logo = new Image(logotipoData).ScaleToFit(50, 50); // Ajusta el tamaño según sea necesario
