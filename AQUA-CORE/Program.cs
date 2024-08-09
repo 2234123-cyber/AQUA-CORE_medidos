@@ -48,6 +48,8 @@ builder.Services.AddTransient<IRepositorioTipoRegimen, RepositorioTipoRegimen>()
 builder.Services.AddTransient<IRepositorioCondicionesPago, RepositorioCondicionesPago>();
 builder.Services.AddTransient<IRepositorioRegimenFiscal, RepositorioRegimenFiscal>();
 builder.Services.AddTransient<IRepositorioRutas, RepositorioRutas>();
+builder.Services.AddTransient<IRepositorioEstadoToma, RepositorioEstadoToma>();
+builder.Services.AddTransient<IRepositorioOficina, RepositorioOficina>();
 
 
 

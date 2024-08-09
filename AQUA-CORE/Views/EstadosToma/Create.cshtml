@@ -1,0 +1,60 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+@model AQUA_CORE.Models.EstadosToma
+
+@{
+    ViewData["Title"] = "Create";
+        Layout = "~/Views/shared/Catalogos.cshtml";
+}
+
+
+    <div class="card-mt" >
+        <div class="card-header">Agregar Estado de Toma</div>
+        <div class="card-body">
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                <label asp-for="Descripcion" class="control-label">Descripción</label>
+                <input asp-for="Descripcion" class="form-control" placeholder="Ingresa la descripción"/>
+                @* <p class="help-block">Ingrese una descripción.</p> *@
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="C_Fondo" class="control-label">C Fondo</label>
+                            <input asp-for="C_Fondo" class="form-control" placeholder="Ingresa Fondo" />
+                            @* <p class="help-block">Ingrese una descripción.</p> *@
+                            <span asp-validation-for="C_Fondo" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Mostrar" class="control-label">Mostrar</label>
+                            <div class="form-check">
+                                <input asp-for="Mostrar" class="form-check-input" type="checkbox" />
+                                <label class="form-check-label" for="Mostrar">Mostrar</label>
+                            </div>
+                            <span asp-validation-for="Mostrar" class="text-danger"></span>
+                        </div>
+
+
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                <input type="submit" value="Agregar" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+            </div>
+        </form>
+    </div>
+            </div>
+        </div>
+</div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+        }
+    }

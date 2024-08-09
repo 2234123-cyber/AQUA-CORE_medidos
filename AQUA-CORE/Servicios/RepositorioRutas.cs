@@ -1,5 +1,7 @@
 ﻿using AQUA_CORE.Models;
 using MySqlConnector;
+using OfficeOpenXml.Style;
+using OfficeOpenXml;
 
 namespace AQUA_CORE.Servicios
 {
@@ -11,6 +13,8 @@ namespace AQUA_CORE.Servicios
         Task ModificarAsync(Rutas objRutas);
         Task<Rutas> ObtenerDetalleAsync(int idRutas);
         Task EliminarAsync(int id);
+
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vrutas> rutas);
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync(); // Agregar este método a la interfaz
         Task<string> ObtenerNombreEmpresaAsync();
@@ -121,27 +125,24 @@ namespace AQUA_CORE.Servicios
         }
 
 
-
         public async Task CrearAsync(Rutas objRutas)
         {
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO rutas (Ruta, id_region,TomaLec,Captura,Calculo,Aplicacion,Cierre) VALUES (@Value2, @Value3,@Value4,@Value5,@Value6,@Value7,@Value8)";
-                // Agregar @values según sea el caso
+                string insertQuery = "INSERT INTO rutas (Ruta, id_region, TomaLec, Captura, Calculo, Aplicacion, Cierre) VALUES (@Value2, @Value3, @Value4, @Value5, @Value6, @Value7, @Value8)";
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
-                    //Reemplazar con el modelo recibido de acuerdo al caso
-                    
+                    // Convertir enums a string
                     insertCommand.Parameters.AddWithValue("@Value2", objRutas.Ruta);
                     insertCommand.Parameters.AddWithValue("@Value3", objRutas.id_region);
-                    insertCommand.Parameters.AddWithValue("@Value4", objRutas.TomaLec);
-                    insertCommand.Parameters.AddWithValue("@Value5", objRutas.Captura);
-                    insertCommand.Parameters.AddWithValue("@Value6", objRutas.Calculo);
-                    insertCommand.Parameters.AddWithValue("@Value7", objRutas.Aplicacion);
-                    insertCommand.Parameters.AddWithValue("@Value8", objRutas.Cierre);
+                    insertCommand.Parameters.AddWithValue("@Value4", objRutas.TomaLec.ToString()); // Convertir a string asi se asegura que se inserten los datos correctamente
+                    insertCommand.Parameters.AddWithValue("@Value5", objRutas.Captura.ToString());  
+                    insertCommand.Parameters.AddWithValue("@Value6", objRutas.Calculo.ToString());  
+                    insertCommand.Parameters.AddWithValue("@Value7", objRutas.Aplicacion.ToString());
+                    insertCommand.Parameters.AddWithValue("@Value8", objRutas.Cierre.ToString()); 
 
                     await insertCommand.ExecuteNonQueryAsync();
                 }
@@ -164,12 +165,12 @@ namespace AQUA_CORE.Servicios
 
                         updateCommand.Parameters.AddWithValue("@Value1", objRutas.id_ruta);
                         updateCommand.Parameters.AddWithValue("@Value2", objRutas.Ruta);
-                        updateCommand.Parameters.AddWithValue("@Value3", objRutas.id_region);
-                        updateCommand.Parameters.AddWithValue("@Value4", objRutas.TomaLec);
-                        updateCommand.Parameters.AddWithValue("@Value5", objRutas.Captura);
-                        updateCommand.Parameters.AddWithValue("@Value6", objRutas.Calculo);
-                        updateCommand.Parameters.AddWithValue("@Value7", objRutas.Aplicacion);
-                        updateCommand.Parameters.AddWithValue("@Value8", objRutas.Cierre);
+                        updateCommand.Parameters.AddWithValue("@Value3", objRutas.id_region.ToString());
+                        updateCommand.Parameters.AddWithValue("@Value4", objRutas.TomaLec.ToString());
+                        updateCommand.Parameters.AddWithValue("@Value5", objRutas.Captura.ToString());
+                        updateCommand.Parameters.AddWithValue("@Value6", objRutas.Calculo.ToString());
+                        updateCommand.Parameters.AddWithValue("@Value7", objRutas.Aplicacion.ToString());
+                        updateCommand.Parameters.AddWithValue("@Value8", objRutas.Cierre.ToString());
 
 
 
@@ -182,9 +183,6 @@ namespace AQUA_CORE.Servicios
                 Console.WriteLine($"Error al actualizar ruta: {ex.Message}");
             }
         }
-
-
-
 
         public async Task EliminarAsync(int idRutas)
         {
@@ -209,8 +207,6 @@ namespace AQUA_CORE.Servicios
                 Console.WriteLine($"Error al eliminar ruta: {ex.Message}");
             }
         }
-
-
 
         public async Task<Rutas> ObtenerDetalleAsync(int idRutas)
         {
@@ -255,6 +251,99 @@ namespace AQUA_CORE.Servicios
             }
 
             return rutaDetalle;
+        }
+
+
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vrutas> rutas)
+        {
+            try
+            {
+                using (var package = new ExcelPackage())
+                {
+                    var worksheet = package.Workbook.Worksheets.Add("Catalogo Rutas");
+                    string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
+                    // Establecer el título
+                    worksheet.Cells["A1:H1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "Listado de Rutas";
+                    worksheet.Cells["A1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1"].Style.Font.Size = 14;
+                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A1"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A1"].Style.Border.Top.Style = ExcelBorderStyle.Thin;
+                    worksheet.Cells["A1"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer la fecha
+                    worksheet.Cells["A2:H2"].Merge = true;
+                    worksheet.Cells["A2"].Value = fechaActual;
+                    worksheet.Cells["A2"].Style.Font.Bold = true;
+                    worksheet.Cells["A2"].Style.Font.Size = 10;
+                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A2"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A2"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer el nombre de la organización
+                    worksheet.Cells["A3:H3"].Merge = true;
+                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.Font.Size = 10;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A3"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A3"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Encabezados de columnas
+                    worksheet.Cells[5, 1].Value = "ID Ruta";
+                    worksheet.Cells[5, 2].Value = "Ruta";
+                    worksheet.Cells[5, 3].Value = "Región";
+                    worksheet.Cells[5, 4].Value = "Toma de Lectura";
+                    worksheet.Cells[5, 5].Value = "Captura";
+                    worksheet.Cells[5, 6].Value = "Calculo";
+                    worksheet.Cells[5, 7].Value = "Aplicación";
+                    worksheet.Cells[5, 8].Value = "Cierre";
+
+                    // Establecer estilo para el encabezado
+                    using (var range = worksheet.Cells["A5:H5"])
+                    {
+                        range.Style.Font.Bold = true;
+                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                        range.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                        range.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                    }
+
+                    // se Rellena la hoja de trabajo con los datos de la vista de comunidades
+                    int row = 6;
+                    foreach (var ruta in rutas)
+                    {
+                        worksheet.Cells[row, 1].Value = ruta.id_ruta;
+                        worksheet.Cells[row, 2].Value = ruta.Ruta;
+                        worksheet.Cells[row, 3].Value = ruta.REGION;
+                        worksheet.Cells[row, 4].Value = ruta.TomaLec;
+                        worksheet.Cells[row, 5].Value = ruta.Captura;
+                        worksheet.Cells[row, 6].Value = ruta.Calculo;
+                        worksheet.Cells[row, 7].Value = ruta.Aplicacion;
+                        worksheet.Cells[row, 8].Value = ruta.Cierre;
+
+                        row++;
+                    }
+
+                    // Ajustar el tamaño de las columnas
+                    worksheet.Cells.AutoFitColumns();
+
+                    // Guardar el paquete Excel en un flujo de memoria
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    return stream;
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejar excepciones
+                throw new Exception("Error al generar el catálogo de comunidades en Excel", ex);
+            }
         }
 
         public async Task<byte[]> ObtenerLogotipoEmpresaAsync()
