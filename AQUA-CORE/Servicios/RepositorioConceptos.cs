@@ -2,6 +2,8 @@
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using MySqlConnector;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
 using static AQUA_CORE.Models.CConceptos;
 using Document = iText.Layout.Document;
 
@@ -18,6 +20,8 @@ namespace AQUA_CORE.Servicios
         Task ModificarAsync(CConceptos objConceptos);
         Task<CConceptos> ObtenerDetalleAsync(string id);
         Task EliminarAsync(string id);
+
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_conceptos> concepto);
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -314,7 +318,107 @@ namespace AQUA_CORE.Servicios
 
 
 
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_conceptos> conceptos)
+        {
+            try
+            {
+                using (var package = new ExcelPackage())
+                {
+                    var worksheet = package.Workbook.Worksheets.Add("Catalogo de Conceptos");
+                    string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
 
+                    // Establecer el título
+                    worksheet.Cells["A1:M1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "Listado de Conceptos";
+                    worksheet.Cells["A1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1"].Style.Font.Size = 14;
+                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A1"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A1"].Style.Border.Top.Style = ExcelBorderStyle.Thin;
+                    worksheet.Cells["A1"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer la fecha
+                    worksheet.Cells["A2:M2"].Merge = true;
+                    worksheet.Cells["A2"].Value = fechaActual;
+                    worksheet.Cells["A2"].Style.Font.Bold = true;
+                    worksheet.Cells["A2"].Style.Font.Size = 10;
+                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A2"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A2"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer el nombre de la organización
+                    worksheet.Cells["A3:M3"].Merge = true;
+                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.Font.Size = 10;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A3"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A3"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Encabezados de columnas
+                    worksheet.Cells[5, 1].Value = "ID Concepto";
+                    worksheet.Cells[5, 2].Value = "Descripción de Concepto";
+                    worksheet.Cells[5, 3].Value = "Monto Inicial";
+                    worksheet.Cells[5, 4].Value = "Descripción de Rubro";
+                    worksheet.Cells[5, 5].Value = "Sistema ";
+                    worksheet.Cells[5, 6].Value = "Descripción TC";
+                    worksheet.Cells[5, 7].Value = "Aplica IVA";
+                    worksheet.Cells[5, 8].Value = "Cuenta contable";
+                    worksheet.Cells[5, 9].Value = "VSM";
+                    worksheet.Cells[5, 10].Value = "Obsoleto";
+                    worksheet.Cells[5, 11].Value = "Unidad SAT";
+                    worksheet.Cells[5, 12].Value = "Clave SAT";
+                    worksheet.Cells[5, 13].Value = "Porcentaje";
+
+                    // Establecer estilo para el encabezado
+                    using (var range = worksheet.Cells["A5:M5"])
+                    {
+                        range.Style.Font.Bold = true;
+                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                        range.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                        range.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                    }
+
+                    // se Rellena la hoja de trabajo con los datos de la vista de comunidades
+                    int row = 6;
+                    foreach (var comunidad in conceptos)
+                    {
+                        worksheet.Cells[row, 1].Value = comunidad.Id_Concepto;
+                        worksheet.Cells[row, 2].Value = comunidad.Descripcion_concepto;
+                        worksheet.Cells[row, 3].Value = comunidad.Monto_Inicial;
+                        worksheet.Cells[row, 4].Value = comunidad.Descripcion_rubro;
+                        worksheet.Cells[row, 5].Value = comunidad.Sistema;
+                        worksheet.Cells[row, 6].Value = comunidad.descripicion_TC;
+                        worksheet.Cells[row, 7].Value = comunidad.AplicaIVA;
+                        worksheet.Cells[row, 8].Value = comunidad.cta_cont;
+                        worksheet.Cells[row, 9].Value = comunidad.vsm;
+                        worksheet.Cells[row, 10].Value = comunidad.obsoleto;
+                        worksheet.Cells[row, 11].Value = comunidad.unidadsat;
+                        worksheet.Cells[row, 12].Value = comunidad.clavesat;
+                        worksheet.Cells[row, 13].Value = comunidad.porcentaje;
+
+                        row++;
+                    }
+
+                    // Ajustar el tamaño de las columnas
+                    worksheet.Cells.AutoFitColumns();
+
+                    // Guardar el paquete Excel en un flujo de memoria
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    return stream;
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejar excepciones
+                throw new Exception("Error al generar el catálogo de comunidades en Excel", ex);
+            }
+        }
 
 
         public async Task<byte[]> ObtenerLogotipoEmpresaAsync()

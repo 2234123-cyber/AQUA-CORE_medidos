@@ -1,178 +1,215 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using AQUA_CORE.Models;
+using AQUA_CORE.Servicios;
+using iText.IO.Image;
+using iText.Kernel.Colors;
+using iText.Kernel.Geom;
+using iText.Kernel.Pdf;
+using iText.Layout.Element;
+using iText.Layout.Properties;
+using iText.Layout;
+using Microsoft.AspNetCore.Mvc;
+using System;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
+using Document = iText.Layout.Document;
+using Table = iText.Layout.Element.Table;
+using Cell = iText.Layout.Element.Cell;
+using Border = iText.Layout.Borders.Border;
 using Microsoft.EntityFrameworkCore;
-using AQUA_CORE.Models;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
+using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace AQUA_CORE.Controllers.CatalogServiceOrders
+namespace AQUA_CORE.Controllers
 {
     public class CFuentesController : Controller
     {
-        private readonly DbA8c8a1Aquan6Context _context;
+        private readonly IRepositorioFuente _repositoriofuente;
 
-        public CFuentesController(DbA8c8a1Aquan6Context context)
+        public CFuentesController(IRepositorioFuente repositorioFuente)
         {
-            _context = context;
+
+            this._repositoriofuente = repositorioFuente;
+          
         }
 
-        // GET: CFuentes
-        List<CFuente> listOfFuent;
-        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listOfFuent = _context.CFuentes.ToList();
+            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
+            var listadoRegion = await _repositoriofuente.ObtenerListado();
 
-            //Paginación
-            //var usuarios1 = _context.TaxRegimes.ToList();
-            var Fuent = listOfFuent.Skip((page - 1) * pageSize).Take(pageSize);
+            var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
 
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CFuentes.OrderBy(e => e.Id).Count(); // Total number of elements
-
-
+            int count = listadoRegion.OrderBy(e => e.id).Count(); // Total number of elements
 
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
-            return View(Fuent);
-            //Paginación
+
+            return View(ElementosPag);
+
         }
 
-        // GET: CFuentes/Details/5
-        public async Task<IActionResult> Details(int? id)
+        public async Task<IActionResult> Create()
         {
-            if (id == null || _context.CFuentes == null)
-            {
-                return NotFound();
-            }
-
-            var cFuente = await _context.CFuentes
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (cFuente == null)
-            {
-                return NotFound();
-            }
-
-            return View(cFuente);
+                    return View();
         }
 
-        // GET: CFuentes/Create
-        public IActionResult Create()
-        {
-            return View();
-        }
 
-        // POST: CFuentes/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Nombre")] CFuente cFuente)
+        public async Task<IActionResult> Create(CFuente modeloFuente)
         {
-            if (ModelState.IsValid)
+        
+            try
             {
-                _context.Add(cFuente);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+                await _repositoriofuente.CrearAsync(modeloFuente);
+                Console.WriteLine("Datos insertados correctamente");
             }
-            return View(cFuente);
+            catch (Exception ex)
+            {
+                               
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
+                return View(modeloFuente);
+            }
+            return RedirectToAction("Index");
         }
 
-        // GET: CFuentes/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+        public async Task<IActionResult> Edit(int id)
         {
-            if (id == null || _context.CFuentes == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            var cFuente = await _context.CFuentes.FindAsync(id);
-            if (cFuente == null)
+            var ruta = await _repositoriofuente.ObtenerDetalleAsync(id);
+         
+            if (ruta == null)
             {
                 return NotFound();
             }
-            return View(cFuente);
+
+            return View(ruta);
         }
 
-        // POST: CFuentes/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Nombre")] CFuente cFuente)
+        public async Task<IActionResult> Edit(int id, CFuente modelofuente)
         {
-            if (id != cFuente.Id)
+            if (id != modelofuente.id)
             {
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                try
-                {
-                    _context.Update(cFuente);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!CFuenteExists(cFuente.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
+                return View(modelofuente);
             }
-            return View(cFuente);
+
+            await _repositoriofuente.ModificarAsync(modelofuente);
+
+            return RedirectToAction("Index");
         }
 
-        // GET: CFuentes/Delete/5
-        public async Task<IActionResult> Delete(int? id)
+        public async Task<IActionResult> Details(int id)
         {
-            if (id == null || _context.CFuentes == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            var cFuente = await _context.CFuentes
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (cFuente == null)
+            var rutaDetalle = await _repositoriofuente.ObtenerDetalleAsync(id);
+      
+            if (rutaDetalle == null)
             {
                 return NotFound();
             }
 
-            return View(cFuente);
+            return View(rutaDetalle);
         }
 
-        // POST: CFuentes/Delete/5
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var fuenteVista = await _repositoriofuente.ObtenerListado();
+                var stream = await _repositoriofuente.GenerarCatalogoExcelAsync(fuenteVista);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_fuente.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Fuente en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+
+
+        public async Task<IActionResult> Delete(int id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var sector = await _repositoriofuente.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+         
+                return View(sector);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public async Task<IActionResult> ConfirmarEliminacion(int id)
         {
-            if (_context.CFuentes == null)
+            if (id == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CFuentes'  is null.");
+                return NotFound();
             }
-            var cFuente = await _context.CFuentes.FindAsync(id);
-            if (cFuente != null)
+
+            try
             {
-                _context.CFuentes.Remove(cFuente);
+                var sector = await _repositoriofuente.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+                await _repositoriofuente.EliminarAsync(id);
+                return RedirectToAction(nameof(Index));
             }
-            
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+                return View("Error");
+            }
         }
 
-        private bool CFuenteExists(int id)
-        {
-          return (_context.CFuentes?.Any(e => e.Id == id)).GetValueOrDefault();
-        }
+
     }
 }
+
+

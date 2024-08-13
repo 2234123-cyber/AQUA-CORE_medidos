@@ -149,12 +149,12 @@ namespace AQUA_CORE.Controllers
                 var comunidadesVista = await repositoriocalle.ObtenerListado();
                 var stream = await repositoriocalle.GenerarCatalogoExcelAsync(comunidadesVista);
 
-                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_comunidades.xlsx");
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_calles.xlsx");
             }
             catch (Exception ex)
             {
                 // Manejo de errores
-                ViewBag.ErrorMessage = $"Error al descargar el catálogo de comunidades en Excel: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de calles en Excel: {ex.Message}";
                 return View("Error");
             }
         }

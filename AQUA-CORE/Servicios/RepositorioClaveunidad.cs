@@ -3,7 +3,8 @@ using AQUA_CORE.Models;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using MySqlConnector;
-
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
 using Document = iText.Layout.Document;
 
 
@@ -13,11 +14,12 @@ namespace AQUA_CORE.Servicios
     {
         Task CrearAsync(CClaveunidad objClaveunidad);
         Task<IEnumerable<CClaveunidad>> ObtenerListado();
-      
-
+    
         Task ModificarAsync(CClaveunidad objClaveunidad);
         Task<CClaveunidad> ObtenerDetalleAsync(string idClaveunidad);
         Task EliminarAsync(string idClaveunidad);
+
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CClaveunidad> claveunidad);
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -212,6 +214,89 @@ namespace AQUA_CORE.Servicios
         }
 
 
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CClaveunidad> claveunidad)
+        {
+            try
+            {
+                using (var package = new ExcelPackage())
+                {
+                    var worksheet = package.Workbook.Worksheets.Add("Catalogo de Clave Unidad");
+                    string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
+                    // Establecer el título
+                    worksheet.Cells["A1:E1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "Listado de Clave Unidad";
+                    worksheet.Cells["A1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1"].Style.Font.Size = 14;
+                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A1"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A1"].Style.Border.Top.Style = ExcelBorderStyle.Thin;
+                    worksheet.Cells["A1"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer la fecha
+                    worksheet.Cells["A2:E2"].Merge = true;
+                    worksheet.Cells["A2"].Value = fechaActual;
+                    worksheet.Cells["A2"].Style.Font.Bold = true;
+                    worksheet.Cells["A2"].Style.Font.Size = 10;
+                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A2"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A2"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer el nombre de la organización
+                    worksheet.Cells["A3:E3"].Merge = true;
+                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.Font.Size = 10;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A3"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A3"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Encabezados de columnas
+                    worksheet.Cells[5, 1].Value = "ID Clave Unidad";
+                    worksheet.Cells[5, 2].Value = "Clave Unidad";
+                    worksheet.Cells[5, 3].Value = "Nombre";
+                    worksheet.Cells[5, 4].Value = "Tipo";
+
+                    // Establecer estilo para el encabezado
+                    using (var range = worksheet.Cells["A5:D5"])
+                    {
+                        range.Style.Font.Bold = true;
+                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                        range.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                        range.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                    }
+
+                    // se Rellena la hoja de trabajo con los datos de la vista de comunidades
+                    int row = 6;
+                    foreach (var unidad in claveunidad)
+                    {
+                        worksheet.Cells[row, 1].Value = unidad.IDClaveUnidad;
+                        worksheet.Cells[row, 2].Value = unidad.ClaveUnidad;
+                        worksheet.Cells[row, 3].Value = unidad.Nombre;
+                        worksheet.Cells[row, 4].Value = unidad.Tipo;
+
+                        row++;
+                    }
+
+                    // Ajustar el tamaño de las columnas
+                    worksheet.Cells.AutoFitColumns();
+
+                    // Guardar el paquete Excel en un flujo de memoria
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    return stream;
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejar excepciones
+                throw new Exception("Error al generar el catálogo de comunidades en Excel", ex);
+            }
+        }
 
 
 

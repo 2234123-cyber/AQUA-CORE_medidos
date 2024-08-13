@@ -24,6 +24,7 @@ namespace AQUA_CORE.Models
         public bool Activo { get; set; }
 
         [Required(ErrorMessage = "El campo Rol ID es requerido")]
+        [Display(Name = "Nombre Rol")]
         public int Rol_ID { get; set; }
 
     }

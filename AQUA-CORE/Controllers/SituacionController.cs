@@ -28,13 +28,12 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioSituacion _repositoriosituacion;
-       
 
-
-        public SituacionController(IRepositorioSituacion repositorioComunidades)
+        public SituacionController(IRepositorioSituacion repositorioSituacion)
         {
 
-            this._repositoriosituacion = repositorioComunidades;        
+            this._repositoriosituacion = repositorioSituacion;
+         
 
         }
 
@@ -60,7 +59,7 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> Crear()
         {
-        
+          
             return View();
         }
 
@@ -68,7 +67,8 @@ namespace AQUA_CORE.Controllers
         [HttpPost]
         public async Task<IActionResult> Crear(CSituacion modeloSituacion)
         {
-        
+
+
             try
             {
                 // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
@@ -77,9 +77,7 @@ namespace AQUA_CORE.Controllers
             }
             catch (Exception ex)
             {
-
-            
-
+             
                 Console.WriteLine($"Error al insertar datos: {ex.Message}");
                 ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
                 return View(modeloSituacion);
@@ -94,8 +92,7 @@ namespace AQUA_CORE.Controllers
                 return NotFound();
             }
 
-            var ruta = await _repositoriosituacion.ObtenerDetalleAsync(id);
-        
+            var ruta = await _repositoriosituacion.ObtenerDetalleAsync(id);      
 
             if (ruta == null)
             {
@@ -143,85 +140,23 @@ namespace AQUA_CORE.Controllers
 
 
 
-
-
         public async Task<IActionResult> ImprimirCatalogoExcel()
         {
             try
             {
-                var listadoAlgoritmos = await _repositoriosituacion.ObtenerListado();
-                string date1 = DateTime.UtcNow.ToString("dd-MM-yyyy");
+                var comunidadesVista = await _repositoriosituacion.ObtenerListado();
+                var stream = await _repositoriosituacion.GenerarCatalogoExcelAsync(comunidadesVista);
 
-                using (var package = new ExcelPackage())
-                {
-                    var worksheet = package.Workbook.Worksheets.Add("CatalogoAlgoritmos");
-
-                    // Establecer el título
-                    worksheet.Cells["A1:E1"].Merge = true;
-                    worksheet.Cells["A1"].Value = "Listado de Algoritmos";
-                    worksheet.Cells["A1"].Style.Font.Bold = true;
-                    worksheet.Cells["A1"].Style.Font.Size = 14;
-                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-
-                    // Establecer la fecha
-                    worksheet.Cells["A2:E2"].Merge = true;
-                    worksheet.Cells["A2"].Value = date1;
-                    worksheet.Cells["A2"].Style.Font.Bold = true;
-                    worksheet.Cells["A2"].Style.Font.Size = 10;
-                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-
-                    // Establecer el nombre de la organización
-                    worksheet.Cells["A3:E3"].Merge = true;
-                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
-                    worksheet.Cells["A3"].Style.Font.Bold = true;
-                    worksheet.Cells["A3"].Style.Font.Size = 10;
-                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-
-                    // Encabezados de columnas
-                    worksheet.Cells[5, 1].Value = "Clave";
-                    worksheet.Cells[5, 2].Value = "Descripción";
-                    worksheet.Cells[5, 3].Value = "Acción";
-                    worksheet.Cells[5, 4].Value = "Número de Meses";
-                    worksheet.Cells[5, 5].Value = "Cambiar Estado";
-
-                    // Establecer estilo para el encabezado
-                    using (var range = worksheet.Cells["A5:E5"])
-                    {
-                        range.Style.Font.Bold = true;
-                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
-                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
-                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-                    }
-
-                    // Rellenar la hoja de trabajo con los datos de los algoritmos
-                    int row = 6;
-                    foreach (var algoritmo in listadoAlgoritmos)
-                    {
-                        worksheet.Cells[row, 1].Value = algoritmo.Algoritmo;
-                        worksheet.Cells[row, 2].Value = algoritmo.Situacion;
-                        worksheet.Cells[row, 3].Value = algoritmo.Tipo;
-
-                        row++;
-                    }
-
-                    // Ajustar el tamaño de las columnas
-                    worksheet.Cells.AutoFitColumns();
-
-                    // Guardar el paquete Excel en un flujo de memoria
-                    var stream = new MemoryStream();
-                    package.SaveAs(stream);
-                    stream.Position = 0;
-
-                    // Devolver el archivo Excel como resultado de la acción
-                    return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_algoritmos.xlsx");
-                }
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_situacion.xlsx");
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al imprimir el catálogo de algoritmos en Excel: {ex.Message}";
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de comunidades en Excel: {ex.Message}";
                 return View("Error");
             }
         }
+
 
 
 
@@ -239,8 +174,6 @@ namespace AQUA_CORE.Controllers
                 {
                     return NotFound();
                 }
-
-             
 
                 return View(sector);
             }

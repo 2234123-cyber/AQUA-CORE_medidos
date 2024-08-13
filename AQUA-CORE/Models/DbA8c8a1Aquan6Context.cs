@@ -343,16 +343,16 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CBrigadum>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PRIMARY");
+            entity.HasKey(e => e.id).HasName("PRIMARY");
 
             entity.ToTable("c_brigada");
 
-            entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.Nombre)
+            entity.Property(e => e.id).HasColumnName("id");
+            entity.Property(e => e.NOMBRE)
                 .HasMaxLength(250)
                 .HasColumnName("NOMBRE")
                 .UseCollation("utf8_general_ci");
-            entity.Property(e => e.Telefono)
+            entity.Property(e => e.TELEFONO)
                 .HasMaxLength(12)
                 .HasColumnName("TELEFONO")
                 .UseCollation("utf8_general_ci");
@@ -774,12 +774,12 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CFuente>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PRIMARY");
+            entity.HasKey(e => e.id).HasName("PRIMARY");
 
             entity.ToTable("c_fuente");
 
-            entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.Nombre)
+            entity.Property(e => e.id).HasColumnName("id");
+            entity.Property(e => e.NOMBRE)
                 .HasMaxLength(250)
                 .HasColumnName("NOMBRE")
                 .UseCollation("utf8_general_ci");
@@ -843,16 +843,16 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CLecturista>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PRIMARY");
+            entity.HasKey(e => e.id).HasName("PRIMARY");
 
             entity.ToTable("c_lecturistas");
 
-            entity.Property(e => e.Id).HasColumnName("id");
-            entity.Property(e => e.Nombre)
+            entity.Property(e => e.id).HasColumnName("id");
+            entity.Property(e => e.NOMBRE)
                 .HasMaxLength(250)
                 .HasColumnName("NOMBRE")
                 .UseCollation("utf8_general_ci");
-            entity.Property(e => e.Telefono)
+            entity.Property(e => e.TELEFONO)
                 .HasMaxLength(12)
                 .HasColumnName("TELEFONO")
                 .UseCollation("utf8_general_ci");
@@ -1117,11 +1117,11 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CTipoUsuario>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PRIMARY");
+            entity.HasKey(e => e.id).HasName("PRIMARY");
 
             entity.ToTable("c_tipo_usuario");
 
-            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.id).HasColumnName("id");
             entity.Property(e => e.Descripcion)
                 .HasMaxLength(50)
                 .UseCollation("utf8_general_ci");

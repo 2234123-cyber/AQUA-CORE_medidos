@@ -6,8 +6,8 @@ namespace AQUA_CORE.Models;
 public partial class CFuente
 {
     [Required(ErrorMessage = "El campo ID es requerido")]
-    public int Id { get; set; }
+    public int id { get; set; }
 
     [Required(ErrorMessage = "El campo Nombre es requerido")]
-    public string? Nombre { get; set; }
+    public string? NOMBRE { get; set; }
 }

@@ -8,7 +8,7 @@ public partial class CTipoUsuario
 {
     [Required(ErrorMessage = "El campo ID es requerido")]
 
-    public int Id { get; set; }
+    public int id { get; set; }
 
     [Required(ErrorMessage = "El campo Descripción es requerido")]
     public string? Descripcion { get; set; }

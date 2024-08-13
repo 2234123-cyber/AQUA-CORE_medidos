@@ -133,9 +133,6 @@ namespace AQUA_CORE.Servicios
             }
         }
 
-
-
-
         public async Task<CEstado> ObtenerDetalleAsync(string id)
         {
             CEstado Estadodetalle = new CEstado();
@@ -233,7 +230,7 @@ namespace AQUA_CORE.Servicios
                     tituloEstilo.Border.Bottom.Style = ExcelBorderStyle.Thin;
 
                     // Título
-                    worksheet.Cells["A1:D1"].Merge = true;
+                    worksheet.Cells["A1:E1"].Merge = true;
                     worksheet.Cells["A1"].Value = "Listado de Estados";
 
                     // Fecha
@@ -244,18 +241,18 @@ namespace AQUA_CORE.Servicios
                     fechaEstilo.VerticalAlignment = ExcelVerticalAlignment.Center;
                     fechaEstilo.Border.Bottom.Style = ExcelBorderStyle.Thin;
 
-                    worksheet.Cells["A2:D2"].Merge = true;
+                    worksheet.Cells["A2:E2"].Merge = true;
                     worksheet.Cells["A2"].Value = fechaActual;
 
                     // Nombre de la Organización
-                    var orgEstilo = worksheet.Cells["A3:D3"].Style;
+                    var orgEstilo = worksheet.Cells["A3:E3"].Style;
                     orgEstilo.Font.Bold = true;
                     orgEstilo.Font.Size = 10;
                     orgEstilo.HorizontalAlignment = ExcelHorizontalAlignment.Center;
                     orgEstilo.VerticalAlignment = ExcelVerticalAlignment.Center;
                     orgEstilo.Border.Bottom.Style = ExcelBorderStyle.Thin;
 
-                    worksheet.Cells["A3:D3"].Merge = true;
+                    worksheet.Cells["A3:E3"].Merge = true;
                     worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
 
                     // Encabezados de Columnas

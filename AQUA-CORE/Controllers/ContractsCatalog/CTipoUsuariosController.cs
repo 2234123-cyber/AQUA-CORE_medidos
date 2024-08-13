@@ -1,176 +1,221 @@
 ﻿using AQUA_CORE.Models;
-
-using Microsoft.AspNetCore.Http;
+using AQUA_CORE.Servicios;
+using iText.IO.Image;
+using iText.Kernel.Colors;
+using iText.Kernel.Geom;
+using iText.Kernel.Pdf;
+using iText.Layout.Element;
+using iText.Layout.Properties;
+using iText.Layout;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
+using System;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using Document = iText.Layout.Document;
+using Table = iText.Layout.Element.Table;
+using Cell = iText.Layout.Element.Cell;
+using Border = iText.Layout.Borders.Border;
 using Microsoft.EntityFrameworkCore;
-using System.Drawing;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
+using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace AQUA_CORE.Controllers.ContractsCatalog
+namespace AQUA_CORE.Controllers
 {
     public class CTipoUsuariosController : Controller
     {
-        private readonly DbA8c8a1Aquan6Context _context;
 
-        public CTipoUsuariosController(DbA8c8a1Aquan6Context context)
+        private readonly IRepositorioTipoUsuario _repositoriotipousuario;
+ 
+        public CTipoUsuariosController(IRepositorioTipoUsuario repositorioTipoUsuario)
         {
-            _context = context;
+
+            this._repositoriotipousuario = repositorioTipoUsuario;
+            
         }
 
-        List<CTipoUsuario> listaDeProductos;
-        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listaDeProductos = _context.CTipoUsuarios.ToList();
+            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
+            var listadoRegion = await _repositoriotipousuario.ObtenerListado();
 
-            //Paginación
-            //var usuarios1 = _context.TaxRegimes.ToList();
-            var usuarios = listaDeProductos.Skip((page - 1) * pageSize).Take(pageSize);
+            var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
 
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CTipoUsuarios.OrderBy(e => e.Id).Count(); // Total number of elements
-
-
+            int count = listadoRegion.OrderBy(e => e.id).Count(); // Total number of elements
 
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
-            return View(usuarios);
-            //Paginación
+
+            return View(ElementosPag);
+
         }
 
-        // GET: CTipoUsuarios/Details/5
-        public async Task<IActionResult> Details(int? id)
+        public async Task<IActionResult> Create()
         {
-            if (id == null || _context.CTipoUsuarios == null)
-            {
-                return NotFound();
-            }
-
-            var cTipoUsuario = await _context.CTipoUsuarios
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (cTipoUsuario == null)
-            {
-                return NotFound();
-            }
-
-            return View(cTipoUsuario);
-        }
-
-        // GET: CTipoUsuarios/Create
-        public IActionResult Create()
-        {
+         
             return View();
         }
 
-        // POST: CTipoUsuarios/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Descripcion")] CTipoUsuario cTipoUsuario)
+        public async Task<IActionResult> Create(CTipoUsuario modelotipousuario)
         {
-            if (ModelState.IsValid)
+          
+            try
             {
-                _context.Add(cTipoUsuario);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+                await _repositoriotipousuario.CrearAsync(modelotipousuario);
+                Console.WriteLine("Datos insertados correctamente");
             }
-            return View(cTipoUsuario);
+            catch (Exception ex)
+            {
+
+              
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
+                return View(modelotipousuario);
+            }
+            return RedirectToAction("Index");
         }
 
-        // GET: CTipoUsuarios/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+        public async Task<IActionResult> Edit(int id)
         {
-            if (id == null || _context.CTipoUsuarios == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            var cTipoUsuario = await _context.CTipoUsuarios.FindAsync(id);
-            if (cTipoUsuario == null)
+            var ruta = await _repositoriotipousuario.ObtenerDetalleAsync(id);
+           
+
+            if (ruta == null)
             {
                 return NotFound();
             }
-            return View(cTipoUsuario);
+
+            return View(ruta);
         }
 
-        // POST: CTipoUsuarios/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Descripcion")] CTipoUsuario cTipoUsuario)
+        public async Task<IActionResult> Edit(int id, CTipoUsuario modeloTipoUsuario)
         {
-            if (id != cTipoUsuario.Id)
+            if (id != modeloTipoUsuario.id)
             {
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                try
-                {
-                    _context.Update(cTipoUsuario);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!CTipoUsuarioExists(cTipoUsuario.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
+                return View(modeloTipoUsuario);
             }
-            return View(cTipoUsuario);
+
+            await _repositoriotipousuario.ModificarAsync(modeloTipoUsuario);
+
+            return RedirectToAction("Index");
         }
 
-        // GET: CTipoUsuarios/Delete/5
-        public async Task<IActionResult> Delete(int? id)
+        public async Task<IActionResult> Details(int id)
         {
-            if (id == null || _context.CTipoUsuarios == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            var cTipoUsuario = await _context.CTipoUsuarios
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (cTipoUsuario == null)
+            var rutaDetalle = await _repositoriotipousuario.ObtenerDetalleAsync(id);
+     
+
+            if (rutaDetalle == null)
             {
                 return NotFound();
             }
 
-            return View(cTipoUsuario);
+            return View(rutaDetalle);
         }
 
-        // POST: CTipoUsuarios/Delete/5
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var tipousuarioVista = await _repositoriotipousuario.ObtenerListado();
+                var stream = await _repositoriotipousuario.GenerarCatalogoExcelAsync(tipousuarioVista);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_TipoUsuarios.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Tipo de Usuarios en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+
+
+        public async Task<IActionResult> Delete(int id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var sector = await _repositoriotipousuario.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+             
+
+                return View(sector);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public async Task<IActionResult> ConfirmarEliminacion(int id)
         {
-            if (_context.CTipoUsuarios == null)
+            if (id == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CTipoUsuarios'  is null.");
-            }
-            var cTipoUsuario = await _context.CTipoUsuarios.FindAsync(id);
-            if (cTipoUsuario != null)
-            {
-                _context.CTipoUsuarios.Remove(cTipoUsuario);
+                return NotFound();
             }
 
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            try
+            {
+                var sector = await _repositoriotipousuario.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+                await _repositoriotipousuario.EliminarAsync(id);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+                return View("Error");
+            }
         }
 
-        private bool CTipoUsuarioExists(int id)
-        {
-            return (_context.CTipoUsuarios?.Any(e => e.Id == id)).GetValueOrDefault();
-        }
+
     }
 }
+
+

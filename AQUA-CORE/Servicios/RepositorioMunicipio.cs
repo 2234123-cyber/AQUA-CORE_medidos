@@ -302,7 +302,7 @@ namespace AQUA_CORE.Servicios
                     worksheet.Cells[5, 4].Value = "Descripción";
 
                     // Establecer estilo para el encabezado
-                    using (var range = worksheet.Cells["A5:C5"])
+                    using (var range = worksheet.Cells["A5:D5"])
                     {
                         range.Style.Font.Bold = true;
                         range.Style.Fill.PatternType = ExcelFillStyle.Solid;

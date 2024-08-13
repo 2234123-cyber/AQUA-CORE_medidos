@@ -1,174 +1,213 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using AQUA_CORE.Models;
+using AQUA_CORE.Servicios;
+using iText.IO.Image;
+using iText.Kernel.Colors;
+using iText.Kernel.Geom;
+using iText.Kernel.Pdf;
+using iText.Layout.Element;
+using iText.Layout.Properties;
+using iText.Layout;
+using Microsoft.AspNetCore.Mvc;
+using System;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
+using Document = iText.Layout.Document;
+using Table = iText.Layout.Element.Table;
+using Cell = iText.Layout.Element.Cell;
+using Border = iText.Layout.Borders.Border;
 using Microsoft.EntityFrameworkCore;
-using AQUA_CORE.Models;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
+using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace AQUA_CORE.Controllers.AguaCatalaog
+namespace AQUA_CORE.Controllers
 {
     public class CUbMedidorsController : Controller
     {
-        private readonly DbA8c8a1Aquan6Context _context;
-        private List<CUbMedidor> listOfUb = new();
-
-        public CUbMedidorsController(DbA8c8a1Aquan6Context context)
+        private readonly IRepositorioUbicacionMedidor _repositorioubicacionmedidor;
+      
+        public CUbMedidorsController(IRepositorioUbicacionMedidor repositorioUbicacionMedidor)
         {
-            _context = context;
+            this._repositorioubicacionmedidor = repositorioUbicacionMedidor;
         }
 
-        // GET: CUbMedidors
-        public ActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listOfUb = _context.CUbMedidors.ToList();
+            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
+            var listadoRegion = await _repositorioubicacionmedidor.ObtenerListado();
 
-            //Paginación
-            //var usuarios1 = _context.TaxRegimes.ToList();
-            var Ub = listOfUb.Skip((page - 1) * pageSize).Take(pageSize);
+            var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
+
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CUbMedidors.OrderBy(e => e.IdUbmedidor).Count(); // Total number of elements
+            int count = listadoRegion.OrderBy(e => e.id_ubiMedidor).Count(); // Total number of elements
+
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
-            return View(Ub);
-            //Paginación
+
+            return View(ElementosPag);
+
         }
 
-        // GET: CUbMedidors/Details/5
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null || _context.CUbMedidors == null)
-            {
-                return NotFound();
-            }
-
-            var cUbMedidor = await _context.CUbMedidors
-                .FirstOrDefaultAsync(m => m.IdUbmedidor == id);
-            if (cUbMedidor == null)
-            {
-                return NotFound();
-            }
-
-            return View(cUbMedidor);
-        }
-
-        // GET: CUbMedidors/Create
-        public IActionResult Create()
+        public async Task<IActionResult> Crear()
         {
             return View();
         }
 
-        // POST: CUbMedidors/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("IdUbmedidor,Descripcion")] CUbMedidor cUbMedidor)
+        public async Task<IActionResult> Crear(CUbicacionMedidor modeloMedidor)
         {
-            if (ModelState.IsValid)
+
+            try
             {
-                _context.Add(cUbMedidor);
-                await _context.SaveChangesAsync();
+                // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+                await _repositorioubicacionmedidor.CrearAsync(modeloMedidor);
+                Console.WriteLine("Datos insertados correctamente");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
+                return View(modeloMedidor);
+            }
+            return RedirectToAction("Index");
+        }
+
+        public async Task<IActionResult> Editar(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var ruta = await _repositorioubicacionmedidor.ObtenerDetalleAsync(id);
+ 
+            if (ruta == null)
+            {
+                return NotFound();
+            }
+
+            return View(ruta);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Editar(int id, CUbicacionMedidor modeloMedidor)
+        {
+            if (id != modeloMedidor.id_ubiMedidor)
+            {
+                return NotFound();
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(modeloMedidor);
+            }
+
+            await _repositorioubicacionmedidor.ModificarAsync(modeloMedidor);
+
+            return RedirectToAction("Index");
+        }
+
+        public async Task<IActionResult> Detalles(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var rutaDetalle = await _repositorioubicacionmedidor.ObtenerDetalleAsync(id);
+           
+
+            if (rutaDetalle == null)
+            {
+                return NotFound();
+            }
+
+            return View(rutaDetalle);
+        }
+
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var MedidorVista = await _repositorioubicacionmedidor.ObtenerListado();
+                var stream = await _repositorioubicacionmedidor.GenerarCatalogoExcelAsync(MedidorVista);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_ubicacionmedidor.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Ubicación de Medidor en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+
+
+        public async Task<IActionResult> Eliminar(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var sector = await _repositorioubicacionmedidor.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+
+                return View(sector);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+        [HttpPost, ActionName("Eliminar")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ConfirmarEliminacion(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var sector = await _repositorioubicacionmedidor.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+                await _repositorioubicacionmedidor.EliminarAsync(id);
                 return RedirectToAction(nameof(Index));
             }
-            return View(cUbMedidor);
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+                return View("Error");
+            }
         }
 
-        // GET: CUbMedidors/Edit/5
-        public async Task<IActionResult> Edit(int? id)
-        {
-            if (id == null || _context.CUbMedidors == null)
-            {
-                return NotFound();
-            }
 
-            var cUbMedidor = await _context.CUbMedidors.FindAsync(id);
-            if (cUbMedidor == null)
-            {
-                return NotFound();
-            }
-            return View(cUbMedidor);
-        }
-
-        // POST: CUbMedidors/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("IdUbmedidor,Descripcion")] CUbMedidor cUbMedidor)
-        {
-            if (id != cUbMedidor.IdUbmedidor)
-            {
-                return NotFound();
-            }
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(cUbMedidor);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!CUbMedidorExists(cUbMedidor.IdUbmedidor))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            return View(cUbMedidor);
-        }
-
-        // GET: CUbMedidors/Delete/5
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id == null || _context.CUbMedidors == null)
-            {
-                return NotFound();
-            }
-
-            var cUbMedidor = await _context.CUbMedidors
-                .FirstOrDefaultAsync(m => m.IdUbmedidor == id);
-            if (cUbMedidor == null)
-            {
-                return NotFound();
-            }
-
-            return View(cUbMedidor);
-        }
-
-        // POST: CUbMedidors/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
-        {
-            if (_context.CUbMedidors == null)
-            {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CUbMedidors'  is null.");
-            }
-            var cUbMedidor = await _context.CUbMedidors.FindAsync(id);
-            if (cUbMedidor != null)
-            {
-                _context.CUbMedidors.Remove(cUbMedidor);
-            }
-
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
-
-        private bool CUbMedidorExists(int id)
-        {
-            return (_context.CUbMedidors?.Any(e => e.IdUbmedidor == id)).GetValueOrDefault();
-        }
     }
 }
+
+
