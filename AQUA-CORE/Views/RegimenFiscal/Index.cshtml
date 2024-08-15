@@ -1,5 +1,6 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
     @model IEnumerable<AQUA_CORE.Models.CRegimenfiscal>
+
     @{
         ViewBag.Title = "Index";
         Layout = "~/Views/shared/Catalogos.cshtml";
@@ -26,12 +27,14 @@
                                 <th scope="col" class="th-mb">
                                     Descripción
                                 </th>
+
                                 <th scope="col" class="th-mb">
                                     Aplicación Fiscal
                                 </th>
                                 <th scope="col" class="th-mb">
                                     Aplicación Moral
                                 </th>
+
 
                                 <th></th>
                             </tr>
@@ -48,12 +51,14 @@
                                     <td>
                                         @Html.DisplayFor(modelItem => item.Descripcion)
                                     </td>
+
                                     <td>
                                         @Html.DisplayFor(modelItem => item.AplicaFisica)
                                     </td>
                                     <td>
                                         @Html.DisplayFor(modelItem => item.AplicaMoral)
                                     </td>
+
 
 
                                     <td>

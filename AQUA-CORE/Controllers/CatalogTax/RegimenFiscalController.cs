@@ -91,7 +91,9 @@ namespace AQUA_CORE.Controllers
                 return NotFound();
             }
 
+
             var ruta = await _repositorioregimenfiscal.ObtenerDetalleAsync(id);
+
 
             if (ruta == null)
             {
@@ -128,6 +130,8 @@ namespace AQUA_CORE.Controllers
 
             var rutaDetalle = await _repositorioregimenfiscal.ObtenerDetalleAsync(id);
 
+
+
             if (rutaDetalle == null)
             {
                 return NotFound();
@@ -140,6 +144,7 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+
                 var regimenfiscalVista = await _repositorioregimenfiscal.ObtenerListado();
                 var stream = await _repositorioregimenfiscal.GenerarCatalogoExcelAsync(regimenfiscalVista);
 
@@ -149,6 +154,7 @@ namespace AQUA_CORE.Controllers
             {
                 // Manejo de errores
                 ViewBag.ErrorMessage = $"Error al descargar el catálogo Regimen Fiscal en Excel: {ex.Message}";
+
                 return View("Error");
             }
         }

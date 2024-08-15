@@ -165,8 +165,10 @@ namespace AQUA_CORE.Servicios
 
                                     IDRegimenFiscal = (int)reader["IDRegimenFiscal"],
                                     ClaveRegimenFiscal = (int)reader["ClaveRegimenFiscal"],
+
                                     Descripcion = (string)reader["Descripcion"],
                                     AplicaFisica = (string)reader["AplicaFisica"],
+
                                     AplicaMoral = (string)reader["AplicaMoral"]
 
 
@@ -217,6 +219,7 @@ namespace AQUA_CORE.Servicios
                 Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
             }
         }
+
 
 
 

@@ -27,21 +27,20 @@ namespace AQUA_CORE.Controllers
     public class CTiporegimenController : Controller
     {
 
-        private readonly IRepositorioTipoRegimen _repositoriocomunidades;
+        private readonly IRepositorioTipoRegimen _repositoriotiporegimen;
 
 
         public CTiporegimenController(IRepositorioTipoRegimen repositorioTipoRegimen)
         {
 
-            this._repositoriocomunidades = repositorioTipoRegimen;
-        
+            this._repositoriotiporegimen = repositorioTipoRegimen;
 
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
             //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
-            var listadoRegion = await _repositoriocomunidades.ObtenerListado();
+            var listadoRegion = await _repositoriotiporegimen.ObtenerListado();
 
             var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
 
@@ -73,7 +72,7 @@ namespace AQUA_CORE.Controllers
             try
             {
                 // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
-                await _repositoriocomunidades.CrearAsync(modeloTiporegimen);
+                await _repositoriotiporegimen.CrearAsync(modeloTiporegimen);
                 Console.WriteLine("Datos insertados correctamente");
             }
             catch (Exception ex)
@@ -94,7 +93,7 @@ namespace AQUA_CORE.Controllers
                 return NotFound();
             }
 
-            var ruta = await _repositoriocomunidades.ObtenerDetalleAsync(id);
+            var ruta = await _repositoriotiporegimen.ObtenerDetalleAsync(id);
         
 
             if (ruta == null)
@@ -118,7 +117,7 @@ namespace AQUA_CORE.Controllers
                 return View(modeloTiporegimen);
             }
 
-            await _repositoriocomunidades.ModificarAsync(modeloTiporegimen);
+            await _repositoriotiporegimen.ModificarAsync(modeloTiporegimen);
 
             return RedirectToAction("Index");
         }
@@ -130,7 +129,7 @@ namespace AQUA_CORE.Controllers
                 return NotFound();
             }
 
-            var rutaDetalle = await _repositoriocomunidades.ObtenerDetalleAsync(id);
+            var rutaDetalle = await _repositoriotiporegimen.ObtenerDetalleAsync(id);
           
             if (rutaDetalle == null)
             {
@@ -148,7 +147,7 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
-                var listadoAlgoritmos = await _repositoriocomunidades.ObtenerListado();
+                var listadoAlgoritmos = await _repositoriotiporegimen.ObtenerListado();
                 string date1 = DateTime.UtcNow.ToString("dd-MM-yyyy");
 
                 using (var package = new ExcelPackage())
@@ -233,7 +232,7 @@ namespace AQUA_CORE.Controllers
 
             try
             {
-                var sector = await _repositoriocomunidades.ObtenerDetalleAsync(id);
+                var sector = await _repositoriotiporegimen.ObtenerDetalleAsync(id);
                 if (sector == null)
                 {
                     return NotFound();
@@ -262,13 +261,13 @@ namespace AQUA_CORE.Controllers
 
             try
             {
-                var sector = await _repositoriocomunidades.ObtenerDetalleAsync(id);
+                var sector = await _repositoriotiporegimen.ObtenerDetalleAsync(id);
                 if (sector == null)
                 {
                     return NotFound();
                 }
 
-                await _repositoriocomunidades.EliminarAsync(id);
+                await _repositoriotiporegimen.EliminarAsync(id);
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)

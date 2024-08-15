@@ -9,7 +9,7 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddTransient<IPdfServicioCatalogo, PdfServicioCatalogos>();
 
-// Se copia una lÌnea igual a est· pero reemplazando el parametro de la interfaz y el nombre de la clase que contiene los mÈtodos
+// Se copia una l√≠nea igual a est√° pero reemplazando el parametro de la interfaz y el nombre de la clase que contiene los m√©todos
 builder.Services.AddTransient<IRepositorioRegion, RepositorioRegion>();
 builder.Services.AddTransient<IRepositorioAlgoritmos, RepositorioAlgoritmo>();
 
@@ -54,6 +54,7 @@ builder.Services.AddTransient<IRepositorioEstadoToma, RepositorioEstadoToma>();
 builder.Services.AddTransient<IRepositorioOficina, RepositorioOficina>();
 builder.Services.AddTransient<IRepositorioTipoUsuario, RepositorioTipoUsuario>();
 builder.Services.AddTransient<IRepositorioFuente, RepositorioFuente>();
+
 
 
 
