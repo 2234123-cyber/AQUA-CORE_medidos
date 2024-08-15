@@ -72,16 +72,16 @@ namespace AQUA_CORE.Servicios
 
         private async Task AgregarLogoAsync(Document document)
         {
-            var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync();
+            var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
 
-            if (datosEmpresa.Logo_Empresa == null || datosEmpresa.Logo_Empresa.Length == 0)
+            if (datosEmpresa.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
             {
                 // Si el logo no se carga correctamente
                 return;
             }
 
             // Cargar la imagen desde el repositorio centralizado de los datos de la empresa
-            ImageData imageData = ImageDataFactory.Create(datosEmpresa.Logo_Empresa);
+            ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
             Image imagen = new Image(imageData);
 
             // Ajustar la imagen
@@ -95,7 +95,7 @@ namespace AQUA_CORE.Servicios
         private async Task AddEncabezadoEmpresaContent(Document document)
         {
 
-            var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync();
+            var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
 
 
             // Definir el tamaño de la fuente
@@ -109,15 +109,15 @@ namespace AQUA_CORE.Servicios
             Table tableEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
 
             // Agregar los encabezados de está tabla en particular
-            Cell cell = new Cell().Add(new Paragraph(datosEmpresa.Nombre_Empresa).SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+            Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
             tableEncabezado.AddHeaderCell(cell);
 
 
-            Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.Domicilio_Empresa},{datosEmpresa.Colonia_Empresa},{datosEmpresa.Cod_Postal_Empresa},{datosEmpresa.Poblacion_Empresa}").SetFont(font).SetFontSize(fontSize10).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+            Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.DomicilioEmpresa},{datosEmpresa.ColoniaEmpresa},{datosEmpresa.CodPostalEmpresa},{datosEmpresa.PoblacionEmpresa}").SetFont(font).SetFontSize(fontSize10).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
             tableEncabezado.AddHeaderCell(cell2);
 
 
-            Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFC_Empresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+            Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
             tableEncabezado.AddHeaderCell(cell3);
 
 
