@@ -1,32 +1,51 @@
 ﻿using AQUA_CORE.Models;
 using AQUA_CORE.Servicios;
+using iText.IO.Image;
+using iText.Kernel.Colors;
+using iText.Kernel.Geom;
+using iText.Kernel.Pdf;
+using iText.Layout.Element;
+using iText.Layout.Properties;
+using iText.Layout;
 using Microsoft.AspNetCore.Mvc;
-using Region = AQUA_CORE.Models.Region;
+using System;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using Document = iText.Layout.Document;
+using Table = iText.Layout.Element.Table;
+using Cell = iText.Layout.Element.Cell;
+using Border = iText.Layout.Borders.Border;
+using Microsoft.EntityFrameworkCore;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
+using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace AQUA_CORE.Controllers
 {
     public class RegionController : Controller
     {
-        private readonly IRepositorioRegion repositorioregion;
+        private readonly IRepositorioRegion _repositorioregion;
 
         public RegionController(IRepositorioRegion repositorioRegion)
         {
             //connectionString = configuration.GetConnectionString("ConexionMySql");
-            this.repositorioregion = repositorioRegion;
+            this._repositorioregion = repositorioRegion;
         }
 
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
             //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
-            var listadoRegion = await repositorioregion.ObtenerListado();
+            var listadoRegion = await _repositorioregion.ObtenerListado();
 
             var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
 
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = listadoRegion.OrderBy(e => e.idRegion).Count(); // Total number of elements
+            int count = listadoRegion.OrderBy(e => e.idregion).Count(); // Total number of elements
 
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
@@ -39,23 +58,155 @@ namespace AQUA_CORE.Controllers
         public async Task<IActionResult> Crear()
         {
 
-
             return View();
         }
 
         [HttpPost]
-        public async Task<IActionResult> Crear(Region modeloRegion)
+        public async Task<IActionResult> Crear(Regiones modeloRegion)
         {
+            try
+            {
+                // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+                await _repositorioregion.CrearAsync(modeloRegion);
+                Console.WriteLine("Datos insertados correctamente");
+            }
+            catch (Exception ex)
+            {
+
+
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
+                return View(modeloRegion);
+            }
+            return RedirectToAction("Index");
+        }
+
+
+        public async Task<IActionResult> Editar(int id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var ruta = await _repositorioregion.ObtenerDetalleAsync(id);
+          
+
+            if (ruta == null)
+            {
+                return NotFound();
+            }
+
+            return View(ruta);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Editar(int id, Regiones modeloRegion)
+        {
+            if (id != modeloRegion.idregion)
+            {
+                return NotFound();
+            }
+
             if (!ModelState.IsValid)
             {
                 return View(modeloRegion);
             }
 
-            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
-            repositorioregion.CrearAsync(modeloRegion);
+            await _repositorioregion.ModificarAsync(modeloRegion);
 
             return RedirectToAction("Index");
         }
+
+        public async Task<IActionResult> Detalles(int id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var rutaDetalle = await _repositorioregion.ObtenerDetalleAsync(id);
+
+            if (rutaDetalle == null)
+            {
+                return NotFound();
+            }
+
+            return View(rutaDetalle);
+        }
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var regionVista = await _repositorioregion.ObtenerListado();
+                var stream = await _repositorioregion.GenerarCatalogoExcelAsync(regionVista);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_regiones.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de comunidades en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+
+        public async Task<IActionResult> Eliminar(int id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var sector = await _repositorioregion.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }          
+
+                return View(sector);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+        [HttpPost, ActionName("Eliminar")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ConfirmarEliminacion(int id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var sector = await _repositorioregion.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+                await _repositorioregion.EliminarAsync(id);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+                return View("Error");
+            }
+        }
+
 
     }
 }

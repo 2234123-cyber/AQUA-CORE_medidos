@@ -1,74 +1,67 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
-    @model IEnumerable<AQUA_CORE.Models.CRegimenfiscal>
-        @{
-        ViewBag.Title = "Index";
+
+@model IEnumerable<AQUA_CORE.Models.EstadosToma>
+
+@{
+    ViewData["Title"] = "Index";
         Layout = "~/Views/shared/Catalogos.cshtml";
-        }
+    }
     <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
     <div class="table-vigma-container">
-    <div class="card-mt" >
-        <div class="card-header">Regímenes</div>
-        <div class="card-body">
-        <p>
-            <a asp-action="Create" class="btn btn-outline-primary">Agregar un Regimen Fiscal</a>
 
-        </p>
+    <div class="card-mt" >
+        <div class="card-header">Estados de Toma</div>
+        <div class="card-body">
+
+<p>
+        <a asp-action="Create" class="btn btn-outline-primary">Agregar un Estado de Toma</a>
+                    <a asp-action="Pdf" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
+                    <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
-            <thead class="table-dark" width: 100%;>
+        <thead class="table-dark" width: 100%;>
+        <tr>
+                <th scope="col" class="th-mb">
+                    Descripción
+                </th>
+                                    <th scope="col" class="th-mb">
+                                        Fondo
+                                    </th>
+                                    <th scope="col" class="th-mb">
+                                        Mostrar
+                                    </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Descripcion)
+            </td>
 
-                <tr>
-                    <th scope="col" class="th-mb">
-                        Clave
-                    </th>
-                    <th scope="col" class="th-mb">
-                        Descripción
-                    </th>
+            <td>
+                @Html.DisplayFor(modelItem => item.C_Fondo)
+            </td>
 
-                    <th></th>
-                </tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Mostrar)
+            </td>
 
-            </thead>
-
-            <tbody>
-                @foreach (var item in Model)
-                {
-                <tr>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.ClaveRegimenFiscal)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Descripcion)
-                    </td>
-
-
-                    <td>
-                        <a asp-action="Edit" asp-route-id="@item.IdregimenFiscal" class="btn btn-outline-primary">Editar</a> |
-                        <a asp-action="Details" asp-route-id="@item.IdregimenFiscal" class="btn btn-outline-secondary">Detalles</a> |
-                        <a asp-action="Delete" asp-route-id="@item.IdregimenFiscal" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
-                    </td>
-                </tr>
-                }
-            </tbody>
-        </table>
-            </div>
-        </div>
-        </div>
-            </div>
+            <td style="margin-bottom: 15px;">
+                <a asp-action="Edit" asp-route-id="@item.Clave" class="btn btn-outline-primary">Editar</a> |
+                <a asp-action="Details" asp-route-id="@item.Clave" class="btn btn-outline-secondary">Detalles</a> |
+                <a asp-action="Delete" asp-route-id="@item.Clave" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
 </div>
-
-        <script>
-            // Espera a que el documento esté listo
-            $(document).ready(function () {
-                // Selecciona el botón por su identificador
-                $('#btnCrearNuevo').click(function () {
-                    // Redirige a la acción de creación
-                    window.location.href = '@Url.Action("Create", "TaxRegime")';
-                });
-            });
-        </script>
-
-
+        </div>
+    </div>
+</div>
+</div>
 
     <div>
         <nav id="pagination" aria-label="Page navigation example">

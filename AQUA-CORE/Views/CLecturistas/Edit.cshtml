@@ -18,22 +18,22 @@
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="id" />
 
             <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Nombre" class="control-label">Nombre</label>
-                <input asp-for="Nombre" class="form-control" type="text" pattern="[A-Za-záéíóúÁÉÍÓÚñÑ\s]+" maxlength="250" />
+                <label asp-for="NOMBRE" class="control-label">Nombre</label>
+                <input asp-for="NOMBRE" class="form-control" type="text" pattern="[A-Za-záéíóúÁÉÍÓÚñÑ\s]+" maxlength="250" />
                 <p class="help-block">Editar el nombre del lecturista</p>
 
-                <span asp-validation-for="Nombre" class="text-danger"></span>
+                <span asp-validation-for="NOMBRE" class="text-danger"></span>
             </div>
 
             <div class="form-group" style="margin-bottom: 15px;">
-                <label asp-for="Telefono" class="control-label">Teléfono</label>
+                <label asp-for="TELEFONO" class="control-label">Teléfono</label>
                 <!--input asp-for="Telefono" class="form-control" type="tel" pattern="^[0-9]+$"title="Ingrese solo números" maxlength="12" -->
-                    <input asp-for="Telefono" class="form-control" type="tel" pattern="^[0-9]+$"  maxlength="12" />
+                    <input asp-for="TELEFONO" class="form-control" type="tel" pattern="^[0-9]+$"  maxlength="12" />
                     <p class="help-block">Editar el telefono del lecturista</p>
-                <span asp-validation-for="Telefono" class="text-danger"></span>
+                <span asp-validation-for="TELEFONO" class="text-danger"></span>
             </div>
 
             <br>

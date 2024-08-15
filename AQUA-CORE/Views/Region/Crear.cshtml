@@ -1,6 +1,6 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
     <link rel="stylesheet" href="~/css/estilo.css">
-    @model AQUA_CORE.Models.Region
+    @model AQUA_CORE.Models.Regiones
 
     @{
         ViewData["Title"] = "Crear";
@@ -9,29 +9,24 @@
 
 
     <div class="card-mt" >
-        <div class="card-header">Agregar</div>
+        <div class="card-header">Agregar Región</div>
         <div class="card-body">
 
-    <h4>Uso de CFDI</h4>
     <hr />
     <div class="row">
         <div class="col-md-4">
             <form asp-action="Crear">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+             
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="idRegion" class="control-label">Clave Región</label>
-                    <input asp-for="idRegion" maxlength="3" class="form-control" placeholder="Ingresar la clave" />
-                    <span asp-validation-for="idRegion" class="text-danger"></span>
+                    <label asp-for="clave_region" class="control-label"> Clave de la Región</label>
+                    <input asp-for="clave_region" class="form-control" placeholder="Ingresar clave de la Región" />
+                    <span asp-validation-for="clave_region" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="NombreRegion" class="control-label"> Nombre de la Región</label>
-                    <input asp-for="NombreRegion" class="form-control" placeholder="Ingresar la descripción" />
-                    <span asp-validation-for="NombreRegion" class="text-danger"></span>
-                </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="N_Usuarios" class="control-label"> Número de usuarios</label>
-                    <input asp-for="N_Usuarios" class="form-control" placeholder="Ingresar el número de usuarios" />
-                    <span asp-validation-for="N_Usuarios" class="text-danger"></span>
+                    <label asp-for="Region" class="control-label"> Nombre de la Región</label>
+                    <input asp-for="Region" class="form-control" placeholder="Ingresar nombre de la Región" />
+                    <span asp-validation-for="Region" class="text-danger"></span>
                 </div>
 
                 <br>

@@ -148,6 +148,22 @@ namespace AQUA_CORE.Controllers.LocationCatalog
             return View(rutaDetalle);
         }
 
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var municipioVista = await _repositoriomunicipio.ObtenerListadoV();
+                var stream = await _repositoriomunicipio.GenerarCatalogoExcelAsync(municipioVista);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_municipio.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de comunidades en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
 
 
         // GET: CMunicipios/Delete/5

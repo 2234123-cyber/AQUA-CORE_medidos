@@ -2,6 +2,8 @@
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using MySqlConnector;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
 
 using Document = iText.Layout.Document;
 
@@ -17,8 +19,10 @@ namespace AQUA_CORE.Servicios
         Task<Algoritmos> ObtenerDetalleAsync(string idAlgoritmos);
         Task EliminarAsync(string id);
 
-        //Task<byte[]> ObtenerLogotipoEmpresaAsync();
-        //Task<string> ObtenerNombreEmpresaAsync();
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Algoritmos> algoritmo);
+
+        Task<byte[]> ObtenerLogotipoEmpresaAsync();
+        Task<string> ObtenerNombreEmpresaAsync();
 
     }
 
@@ -212,84 +216,166 @@ namespace AQUA_CORE.Servicios
 
 
 
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Algoritmos> algoritmo)
+        {
+            try
+            {
+                using (var package = new ExcelPackage())
+                {
+                    var worksheet = package.Workbook.Worksheets.Add("Catalogo de Algoritmo");
+                    string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
+                    // Establecer el título
+                    worksheet.Cells["A1:D1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "Listado de Algoritmos";
+                    worksheet.Cells["A1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1"].Style.Font.Size = 14;
+                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A1"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A1"].Style.Border.Top.Style = ExcelBorderStyle.Thin;
+                    worksheet.Cells["A1"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer la fecha
+                    worksheet.Cells["A2:D2"].Merge = true;
+                    worksheet.Cells["A2"].Value = fechaActual;
+                    worksheet.Cells["A2"].Style.Font.Bold = true;
+                    worksheet.Cells["A2"].Style.Font.Size = 10;
+                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A2"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A2"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer el nombre de la organización
+                    worksheet.Cells["A3:D3"].Merge = true;
+                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.Font.Size = 10;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A3"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A3"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Encabezados de columnas
+                    worksheet.Cells[5, 1].Value = "Descripción";
+                    worksheet.Cells[5, 2].Value = "Acción";
+                    worksheet.Cells[5, 3].Value = "Número de Meses";
+                    worksheet.Cells[5, 4].Value = "Cambiar de estado";
+
+                    // Establecer estilo para el encabezado
+                    using (var range = worksheet.Cells["A5:D5"])
+                    {
+                        range.Style.Font.Bold = true;
+                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                        range.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                        range.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                    }
+
+                    // se Rellena la hoja de trabajo con los datos de la vista de comunidades
+                    int row = 6;
+                    foreach (var algo in algoritmo)
+                    {
+                        worksheet.Cells[row, 1].Value = algo.Descrip;
+                        worksheet.Cells[row, 2].Value = algo.Accion;
+                        worksheet.Cells[row, 3].Value = algo.nodemeses;
+                        worksheet.Cells[row, 4].Value = algo.cambiarestadoa;
+
+                        row++;
+                    }
+
+                    // Ajustar el tamaño de las columnas
+                    worksheet.Cells.AutoFitColumns();
+
+                    // Guardar el paquete Excel en un flujo de memoria
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    return stream;
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejar excepciones
+                throw new Exception("Error al generar el catálogo de comunidades en Excel", ex);
+            }
+        }
 
 
 
-        //public async Task<byte[]> ObtenerLogotipoEmpresaAsync()
-        //{
-        //    byte[] logotipo = null;
+        public async Task<byte[]> ObtenerLogotipoEmpresaAsync()
+        {
+            byte[] logotipo = null;
 
-        //    try
-        //    {
-        //        using (MySqlConnection connection = new MySqlConnection(connectionString))
-        //        {
-        //            await connection.OpenAsync();
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
 
-        //            string selectQuery = "SELECT Logo_Empresa FROM empresa";
+                    string selectQuery = "SELECT Logo_Empresa FROM empresa";
 
-        //            using (var selectCommand = new MySqlCommand(selectQuery, connection))
-        //            {
-        //                using (var reader = await selectCommand.ExecuteReaderAsync())
-        //                {
-        //                    if (await reader.ReadAsync())
-        //                    {
-        //                        logotipo = (byte[])reader["Logo_Empresa"];
-        //                    }
-        //                }
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Console.WriteLine($"Error al obtener el logotipo de la empresa: {ex.Message}");
-        //    }
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                logotipo = (byte[])reader["Logo_Empresa"];
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el logotipo de la empresa: {ex.Message}");
+            }
 
-        //    return logotipo;
-        //}
+            return logotipo;
+        }
 
 
-        //// Agregar una nueva función en el servicio para obtener el nombre de la empresa
-        //public async Task<string> ObtenerNombreEmpresaAsync()
-        //{
-        //    string nombreEmpresa = null;
+        // Agregar una nueva función en el servicio para obtener el nombre de la empresa
+        public async Task<string> ObtenerNombreEmpresaAsync()
+        {
+            string nombreEmpresa = null;
 
-        //    try
-        //    {
-        //        Console.WriteLine("Intentando obtener el nombre de la empresa...");
+            try
+            {
+                Console.WriteLine("Intentando obtener el nombre de la empresa...");
 
-        //        using (MySqlConnection connection = new MySqlConnection(connectionString))
-        //        {
-        //            await connection.OpenAsync();
-        //            Console.WriteLine("Conexión abierta.");
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    Console.WriteLine("Conexión abierta.");
 
-        //            string selectQuery = "SELECT Nombre_Empresa FROM empresa ";
-        //            Console.WriteLine("Query SQL: " + selectQuery);
+                    string selectQuery = "SELECT Nombre_Empresa FROM empresa ";
+                    Console.WriteLine("Query SQL: " + selectQuery);
 
-        //            using (var selectCommand = new MySqlCommand(selectQuery, connection))
-        //            {
-        //                using (var reader = await selectCommand.ExecuteReaderAsync())
-        //                {
-        //                    if (await reader.ReadAsync())
-        //                    {
-        //                        nombreEmpresa = reader.GetString("Nombre_Empresa");
-        //                        Console.WriteLine("Nombre de empresa obtenido: " + nombreEmpresa);
-        //                    }
-        //                    else
-        //                    {
-        //                        Console.WriteLine("No se encontraron filas en el resultado.");
-        //                    }
-        //                }
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Console.WriteLine($"Error al obtener el nombre de la empresa: {ex.Message}");
-        //    }
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                nombreEmpresa = reader.GetString("Nombre_Empresa");
+                                Console.WriteLine("Nombre de empresa obtenido: " + nombreEmpresa);
+                            }
+                            else
+                            {
+                                Console.WriteLine("No se encontraron filas en el resultado.");
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el nombre de la empresa: {ex.Message}");
+            }
 
-        //    return nombreEmpresa;
-        //}
-
+            return nombreEmpresa;
+        }
 
 
 

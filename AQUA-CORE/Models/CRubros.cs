@@ -11,7 +11,7 @@ namespace AQUA_CORE.Models
     public class CRubros
     {
         [Key]
-        public string id_Rubros { get; set; }
+        public int id_Rubros { get; set; }
 
         public string Descripcion { get; set; }
 

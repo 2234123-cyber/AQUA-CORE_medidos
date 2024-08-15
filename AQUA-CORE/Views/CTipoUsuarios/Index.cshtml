@@ -16,6 +16,8 @@
 
     <p>
         <a asp-action="Create" class="btn btn-outline-primary">Agregar un Tipo de Usuario</a>
+                    <a asp-action="Pdf" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
+                    <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
     </p>
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
@@ -35,10 +37,10 @@
             </td>
 
                     <td>
-                        <a asp-action="Edit" asp-route-id="@item.Id"
+                        <a asp-action="Edit" asp-route-id="@item.id"
                            class="btn btn-outline-primary">Editar</a> |
                     
-                        <a asp-action="Delete" asp-route-id="@item.Id"
+                        <a asp-action="Delete" asp-route-id="@item.id"
                            class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                     </td>
         </tr>

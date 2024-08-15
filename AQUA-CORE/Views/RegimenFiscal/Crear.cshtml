@@ -1,0 +1,64 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.Models.CRegimenfiscal
+
+    @{
+        ViewData["Title"] = "Create";
+        Layout = "~/Views/shared/Catalogos.cshtml";
+    }
+
+
+    <div class="card-mt">
+        <div class="card-header">Agregar</div>
+        <div class="card-body">
+
+            <h4>Regimen fiscal</h4>
+            <hr />
+            <div class="row">
+                <div class="col-md-4">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="ClaveRegimenFiscal" class="control-label">Clave de Régimen Fiscal</label>
+                            <input asp-for="ClaveRegimenFiscal" class="form-control" placeholder="Ingresa la clave del Régimen Fiscal" />
+                            @* <p class="help-block">Ingrese una clave de Régimen Fiscal.</p> *@
+                            <span asp-validation-for="ClaveRegimenFiscal" class="text-danger"></span>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Descripcion" class="control-label">Descripción</label>
+                            <input asp-for="Descripcion" class="form-control" placeholder="Ingresa la descripción" />
+                            @* <p class="help-block">Ingrese una descripción.</p> *@
+                            <span asp-validation-for="Descripcion" class="text-danger"></span>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="AplicaFisica" class="control-label">Aplicación Fiscal</label>
+                            <input asp-for="AplicaFisica" class="form-control" placeholder="Ingresa la Aplicación Fiscal" />
+                            @* <p class="help-block">Ingrese la Aplicación Fiscal.</p> *@
+                            <span asp-validation-for="AplicaFisica" class="text-danger"></span>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="AplicaMoral" class="control-label">Aplicación Moral</label>
+                            <input asp-for="AplicaMoral" class="form-control" placeholder="Ingresa la Aplicación Moral" />
+                            @* <p class="help-block">Ingrese la Aplicación Moral</p> *@
+                            <span asp-validation-for="AplicaMoral" class="text-danger"></span>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <input type="submit" value="Agregar" class="btn btn-primary" /> |
+                            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
+}
+
+
+
+

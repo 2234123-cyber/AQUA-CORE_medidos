@@ -18,30 +18,44 @@
         <div class="col-md-4">
             <form asp-action="Crear">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+               
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Id" class="control-label">ID Ruta</label>
-                    <input asp-for="Id" maxlength="3" class="form-control" placeholder="Ingresar la ID de la ruta" />
-                    <span asp-validation-for="Id" class="text-danger"></span>
+                    <label asp-for="Ruta" class="control-label">Nombre de la Ruta</label>
+                    <input asp-for="Ruta" class="form-control" placeholder="Ingresar el nombre de la ruta" />
+                    <span asp-validation-for="Ruta" class="text-danger"></span>
                 </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Nombre" class="control-label">Nombre de la Ruta</label>
-                    <input asp-for="Nombre" class="form-control" placeholder="Ingresar el nombre de la ruta" />
-                    <span asp-validation-for="Nombre" class="text-danger"></span>
-                </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="IdRegion" class="control-label">ID Región</label>
-                    <input asp-for="IdRegion" maxlength="3" class="form-control" placeholder="Ingresar el ID de la región" />
-                    <span asp-validation-for="IdRegion" class="text-danger"></span>
-                </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="TomaLec" class="control-label">Toma de Lectura</label>
-                    <select asp-for="TomaLec" class="form-control">
-                        <option value="S">Sí</option>
-                        <option value="N">No</option>
-                        <option value="I">Indefinido</option>
-                    </select>1
-                    <span asp-validation-for="TomaLec" class="text-danger"></span>
-                </div>
+
+                        @{
+
+                            List<Regiones> lista = ViewBag.Region as List<AQUA_CORE.Models.Regiones>; ;
+                        }
+                        <div class="form-group">
+                            <label asp-for="id_region" class="control-label">Región</label>
+                            <select id="id_region" name="id_region" class="form-control">
+                                @foreach (Regiones item in lista)
+                                {
+                                    <option value="@item.idregion">@item.Region</option>
+                                }
+                                <!-- Agrega más opciones según sea necesario -->
+                            </select>
+
+                            <span asp-validation-for="id_region" class="text-danger"></span>
+
+                        </div>
+            
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="TomaLec" class="control-label">Toma de Lectura</label>
+                            <select asp-for="TomaLec" class="form-control">
+                                <option value="S">Sí</option>
+                                <option value="N">No</option>
+                                <option value="I">Indefinido</option>
+                            </select>
+                            <span asp-validation-for="TomaLec" class="text-danger"></span>
+                        </div>
+
+
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Captura" class="control-label">Captura</label>
                     <select asp-for="Captura" class="form-control">
@@ -77,11 +91,7 @@
                     </select>
                     <span asp-validation-for="Cierre" class="text-danger"></span>
                 </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="NUsuarios" class="control-label">Número de Usuarios</label>
-                    <input asp-for="NUsuarios" class="form-control" placeholder="Ingresar el número de usuarios" />
-                    <span asp-validation-for="NUsuarios" class="text-danger"></span>
-                </div>
+           
 
                 <div class="form-group" style="margin-bottom: 15px;">
                     <input type="submit" value="Crear" class="btn btn-primary" /> |

@@ -15,13 +15,15 @@
 
 <p>
     <a asp-action="Create" class="btn btn-outline-primary">Agregar fuente</a>
+                    <a asp-action="Pdf" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
+                    <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
 </p>
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
     <thead class="table-dark" width: 100%;>
         <tr>
                 <th scope="col" class="th-mb">
-                    Nombre de la fuente
+                    Nombre de la Fuente
             </th>
                 <th scope="col" class="th-mb">
 
@@ -32,13 +34,13 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(modelItem => item.Nombre)
+                @Html.DisplayFor(modelItem => item.NOMBRE)
             </td>
 
                     <td class="th-mb">
-                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary">Editar</a> |
+                        <a asp-action="Edit" asp-route-id="@item.id" class="btn btn-outline-primary">Editar</a> |
                     
-                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                        <a asp-action="Delete" asp-route-id="@item.id" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                     </td>
         </tr>
 }

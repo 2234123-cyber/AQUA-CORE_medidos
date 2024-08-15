@@ -41,27 +41,24 @@
 
 
                         @{
-
-                            List<CRubros> lista = ViewBag.Rubros as List<AQUA_CORE.Models.CRubros>; ;
+                            List<CRubros> lista = ViewBag.Rubros as List<AQUA_CORE.Models.CRubros>;
                         }
                         <div class="form-group">
                             <label asp-for="Rubro" class="control-label">Rubro</label>
                             <select id="Rubro" name="Rubro" class="form-control">
                                 @foreach (CRubros item in lista)
                                 {
-                                    if (Model.Rubro == item.id_Rubros)
+                                    if (Model.Rubro == item.id_Rubros.ToString())
                                     {
                                         <option value="@item.id_Rubros" selected="selected">@item.Descripcion</option>
-
                                     }
                                     else
                                     {
                                         <option value="@item.id_Rubros">@item.Descripcion</option>
-
                                     }
                                 }
-                                <!-- Agrega más opciones según sea necesario -->
                             </select>
+                        </div>
 
 
                             <div class="form-group" style="margin-bottom: 15px;">

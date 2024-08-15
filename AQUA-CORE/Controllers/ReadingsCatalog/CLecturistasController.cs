@@ -1,174 +1,217 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using AQUA_CORE.Models;
+using AQUA_CORE.Servicios;
+using iText.IO.Image;
+using iText.Kernel.Colors;
+using iText.Kernel.Geom;
+using iText.Kernel.Pdf;
+using iText.Layout.Element;
+using iText.Layout.Properties;
+using iText.Layout;
+using Microsoft.AspNetCore.Mvc;
+using System;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
+using Document = iText.Layout.Document;
+using Table = iText.Layout.Element.Table;
+using Cell = iText.Layout.Element.Cell;
+using Border = iText.Layout.Borders.Border;
 using Microsoft.EntityFrameworkCore;
-using AQUA_CORE.Models;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
+using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace AQUA_CORE.Controllers.CatalogReadings
+namespace AQUA_CORE.Controllers
 {
     public class CLecturistasController : Controller
     {
-        private readonly DbA8c8a1Aquan6Context _context;
+        private readonly IRepositorioLecturistas _repositoriolecturistas;
 
-        public CLecturistasController(DbA8c8a1Aquan6Context context)
+        public CLecturistasController(IRepositorioLecturistas repositorioLecturistas)
         {
-            _context = context;
+            this._repositoriolecturistas = repositorioLecturistas;       
         }
 
-        // GET: CLecturistas
-        List<CLecturista> listRead;
-        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            listRead = _context.CLecturistas.ToList();
+            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
+            var listadoRegion = await _repositoriolecturistas.ObtenerListado();
 
-            //Paginación
-            //var usuarios1 = _context.TaxRegimes.ToList();
-            var read = listRead.Skip((page - 1) * pageSize).Take(pageSize);
+            var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
 
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CLecturistas.OrderBy(e => e.Id).Count(); // Total number of elements
-
-
+            int count = listadoRegion.OrderBy(e => e.id).Count(); // Total number of elements
 
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
-            return View(read);
-            //Paginación
+
+            return View(ElementosPag);
+
         }
 
-        // GET: CLecturistas/Details/5
-        public async Task<IActionResult> Details(int? id)
+        public async Task<IActionResult> Create()
         {
-            if (id == null || _context.CLecturistas == null)
-            {
-                return NotFound();
-            }
-
-            var cLecturista = await _context.CLecturistas
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (cLecturista == null)
-            {
-                return NotFound();
-            }
-
-            return View(cLecturista);
-        }
-
-        // GET: CLecturistas/Create
-        public IActionResult Create()
-        {
+      
             return View();
         }
 
-        // POST: CLecturistas/Create
+
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Nombre,Telefono")] CLecturista cLecturista)
+        public async Task<IActionResult> Create(CLecturista modeloLecturista)
         {
-            if (ModelState.IsValid)
+
+            try
             {
-                _context.Add(cLecturista);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+                await _repositoriolecturistas.CrearAsync(modeloLecturista);
+                Console.WriteLine("Datos insertados correctamente");
             }
-            return View(cLecturista);
+            catch (Exception ex)
+            {           
+
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
+                return View(modeloLecturista);
+            }
+            return RedirectToAction("Index");
         }
 
-        // GET: CLecturistas/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+        public async Task<IActionResult> Edit(string id)
         {
-            if (id == null || _context.CLecturistas == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            var cLecturista = await _context.CLecturistas.FindAsync(id);
-            if (cLecturista == null)
+            var ruta = await _repositoriolecturistas.ObtenerDetalleAsync(id);
+
+
+            if (ruta == null)
             {
                 return NotFound();
             }
-            return View(cLecturista);
+
+            return View(ruta);
         }
 
-        // POST: CLecturistas/Edit/
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Nombre,Telefono")] CLecturista cLecturista)
+        public async Task<IActionResult> Edit(int id, CLecturista modeloLecturista)
         {
-            if (id != cLecturista.Id)
+            if (id != modeloLecturista.id)
             {
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                try
-                {
-                    _context.Update(cLecturista);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!CLecturistaExists(cLecturista.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
+                return View(modeloLecturista);
             }
-            return View(cLecturista);
+
+            await _repositoriolecturistas.ModificarAsync(modeloLecturista);
+
+            return RedirectToAction("Index");
         }
 
-        // GET: CLecturistas/Delete/5
-        public async Task<IActionResult> Delete(int? id)
+        public async Task<IActionResult> Details(string id)
         {
-            if (id == null || _context.CLecturistas == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            var cLecturista = await _context.CLecturistas
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (cLecturista == null)
+            var rutaDetalle = await _repositoriolecturistas.ObtenerDetalleAsync(id);
+      
+
+            if (rutaDetalle == null)
             {
                 return NotFound();
             }
 
-            return View(cLecturista);
+            return View(rutaDetalle);
         }
 
-        // POST: CLecturistas/Delete/5
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var comunidadesVista = await _repositoriolecturistas.ObtenerListado();
+                var stream = await _repositoriolecturistas.GenerarCatalogoExcelAsync(comunidadesVista);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_Lecturista.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Lecturista en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+
+
+        public async Task<IActionResult> Delete(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var sector = await _repositoriolecturistas.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+              
+
+                return View(sector);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public async Task<IActionResult> ConfirmarEliminacion(string id)
         {
-            if (_context.CLecturistas == null)
+            if (id == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CLecturistas'  is null.");
+                return NotFound();
             }
-            var cLecturista = await _context.CLecturistas.FindAsync(id);
-            if (cLecturista != null)
+
+            try
             {
-                _context.CLecturistas.Remove(cLecturista);
+                var sector = await _repositoriolecturistas.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+                await _repositoriolecturistas.EliminarAsync(id);
+                return RedirectToAction(nameof(Index));
             }
-            
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+                return View("Error");
+            }
         }
 
-        private bool CLecturistaExists(int id)
-        {
-          return (_context.CLecturistas?.Any(e => e.Id == id)).GetValueOrDefault();
-        }
+
     }
 }
+
+

@@ -65,13 +65,7 @@ namespace AQUA_CORE.Controllers
         [HttpPost]
         public async Task<IActionResult> Crear(CTipoConcepto modeloTipoConcepto)
         {
-            //if (!ModelState.IsValid)
-            //{
-            //    return View(modeloTipoConcepto);
-            //}
-
-            // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
-            //await repositoriotipoconcepto.CrearAsync(modeloTipoConcepto);
+           
             try
             {
                 // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
@@ -252,134 +246,19 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
-                var listadoAlgoritmos = await repositoriotipoconcepto.ObtenerListado();
-                string date1 = DateTime.UtcNow.ToString("dd-MM-yyyy");
+                var conceptoVista = await repositoriotipoconcepto.ObtenerListado();
+                var stream = await repositoriotipoconcepto.GenerarCatalogoExcelAsync(conceptoVista);
 
-                using (var package = new ExcelPackage())
-                {
-                    var worksheet = package.Workbook.Worksheets.Add("CatalogoAlgoritmos");
-
-                    // Establecer el título
-                    worksheet.Cells["A1:E1"].Merge = true;
-                    worksheet.Cells["A1"].Value = "Listado de Algoritmos";
-                    worksheet.Cells["A1"].Style.Font.Bold = true;
-                    worksheet.Cells["A1"].Style.Font.Size = 14;
-                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-
-                    // Establecer la fecha
-                    worksheet.Cells["A2:E2"].Merge = true;
-                    worksheet.Cells["A2"].Value = date1;
-                    worksheet.Cells["A2"].Style.Font.Bold = true;
-                    worksheet.Cells["A2"].Style.Font.Size = 10;
-                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-
-                    // Establecer el nombre de la organización
-                    worksheet.Cells["A3:E3"].Merge = true;
-                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
-                    worksheet.Cells["A3"].Style.Font.Bold = true;
-                    worksheet.Cells["A3"].Style.Font.Size = 10;
-                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-
-                    // Encabezados de columnas
-                    worksheet.Cells[2, 1].Value = "ID Tipo de Concepto";
-                    worksheet.Cells[2, 2].Value = "Descripción";
-            
-
-                    // Establecer estilo para el encabezado
-                    using (var range = worksheet.Cells["A2:E2"])
-                    {
-                        range.Style.Font.Bold = true;
-                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
-                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
-                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-                    }
-
-                    // Rellenar la hoja de trabajo con los datos de los algoritmos
-                    int row = 6;
-                    foreach (var algoritmo in listadoAlgoritmos)
-                    {
-                        worksheet.Cells[row, 1].Value = algoritmo.idc_tipoconcepto;
-                        worksheet.Cells[row, 2].Value = algoritmo.descripicion;
-                     
-                        row++;
-                    }
-
-                    // Ajustar el tamaño de las columnas
-                    worksheet.Cells.AutoFitColumns();
-
-                    // Guardar el paquete Excel en un flujo de memoria
-                    var stream = new MemoryStream();
-                    package.SaveAs(stream);
-                    stream.Position = 0;
-
-                    // Devolver el archivo Excel como resultado de la acción
-                    return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_algoritmos.xlsx");
-                }
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_tipoconcepto.xlsx");
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al imprimir el catálogo de Tipo Concepto en Excel: {ex.Message}";
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo Tipo de Concepto en Excel: {ex.Message}";
                 return View("Error");
             }
         }
 
-
-
-
-        //public async Task<IActionResult> Eliminar(string id)
-        //{
-        //    try
-        //    {
-        //        var sector = await repositoriotipoconcepto.ObtenerDetalleAsync(id);
-        //        if (sector == null)
-        //        {
-        //            return NotFound();
-        //        }
-        //        return View(sector);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
-        //        return View("Error");
-        //    }
-        //}
-
-        //[HttpPost, ActionName("Eliminar")]
-        //[ValidateAntiForgeryToken]
-        //[HttpPost]
-        //public async Task<IActionResult> ConfirmarEliminacion(string id)
-        //{
-        //    try
-        //    {
-        //        var sector = await repositoriotipoconcepto.ObtenerDetalleAsync(id);
-        //        if (sector == null)
-        //        {
-        //            return NotFound();
-        //        }
-        //        return View(sector);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
-        //        return View("Error");
-        //    }
-        //}
-
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //[ActionName("EliminarConfirmado")]
-        //public async Task<IActionResult> EliminarConfirmado(string id)
-        //{
-        //    try
-        //    {
-        //        return RedirectToAction(nameof(Index));
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
-        //        return View("Error");
-        //    }
-        //}
 
 
         public async Task<IActionResult> Eliminar(string id)

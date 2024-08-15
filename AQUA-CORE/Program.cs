@@ -15,8 +15,6 @@ builder.Services.AddTransient<IRepositorioAlgoritmos, RepositorioAlgoritmo>();
 
 builder.Services.AddTransient<IRepositorioSectores, RepositorioSectores>();
 
-builder.Services.AddTransient<IRepositorioRutas, RepositorioRutas>();
-
 builder.Services.AddTransient<IRepositorioFuentesAbastecimiento, RepositorioFuentesAbastecimiento>();
 
 builder.Services.AddTransient<IRepositorioSituacion, RepositorioSituacion>();
@@ -38,6 +36,8 @@ builder.Services.AddTransient<IRepositorioColonias, RepositorioColonias>();
 builder.Services.AddTransient<IRepositorioCalle, RepositorioCalle>();
 builder.Services.AddTransient<IRepositorioMarcaMedidor, RepositorioMarcaMedidor>();
 builder.Services.AddTransient<IRepositorioDiametro, RepositorioDiametro>();
+builder.Services.AddTransient<IRepositorioLecturistas, RepositorioLecturista>();
+builder.Services.AddTransient<IRepositorioBrigada, RepositorioBrigada>();
 builder.Services.AddTransient<IRepositorioSituacion, RepositorioSituacion>();
 builder.Services.AddTransient<IRepositorioTipoContrato, RepositorioTipoContrato>();
 builder.Services.AddTransient<IRepositorioEstadopredio, RepositorioEstadopredio>();
@@ -48,6 +48,12 @@ builder.Services.AddTransient<IRepositorioFormaPago, RepositorioFormaPago>();
 builder.Services.AddTransient<IRepositorioMetodoPago, RepositorioMetodoPago>();
 builder.Services.AddTransient<IRepositorioTipoRegimen, RepositorioTipoRegimen>();
 builder.Services.AddTransient<IRepositorioCondicionesPago, RepositorioCondicionesPago>();
+builder.Services.AddTransient<IRepositorioRegimenFiscal, RepositorioRegimenFiscal>();
+builder.Services.AddTransient<IRepositorioRutas, RepositorioRutas>();
+builder.Services.AddTransient<IRepositorioEstadoToma, RepositorioEstadoToma>();
+builder.Services.AddTransient<IRepositorioOficina, RepositorioOficina>();
+builder.Services.AddTransient<IRepositorioTipoUsuario, RepositorioTipoUsuario>();
+builder.Services.AddTransient<IRepositorioFuente, RepositorioFuente>();
 
 
 

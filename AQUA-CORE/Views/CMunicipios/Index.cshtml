@@ -10,16 +10,20 @@
 }
     <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
     <div class="table-vigma-container">
-<div class="card-mt" >
+        <div class="table-vigma-container">
+            <div class="card-mt">
         <div class="card-header">Municipios</div>
         <div class="card-body">
-<p>
-        <a asp-action="Create" class="btn btn-outline-primary">Agregar un Municipio</a>
-    </p>
+        <p>
+            <a asp-action="Create" class="btn btn-outline-primary">Agregar un Municipio</a>
+                        <a asp-action="Pdf" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
+                        <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
+        </p>
     <div class="vigma-container">
     <table class="table-vigma" width: 100%;>
+        
         <thead  width: 100%;>
-        <tr>
+            <tr>
                 <th scope="col" class="th-mb">
                     Clave Municipio
                 </th>
@@ -29,40 +33,43 @@
                 <th scope="col" class="th-mb">
                     Descripcion
                 </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.C_Municipio)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Estado)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Descripcion)
-            </td>
 
-                    <td>
-                        <a asp-action="Edit" asp-route-id="@item.IDMunicipio"
-                           class="btn btn-outline-primary">Editar</a> |
-                                        <a asp-action="Details" asp-route-id="@item.IDMunicipio"
-                           class="btn btn-outline-secondary">Detalles</a> |
-                                        <a asp-action="Delete" asp-route-id="@item.IDMunicipio"
-                           class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
-                    </td>
-        </tr>
-}
-    </tbody>
-</table>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model) {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.C_Municipio)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Estado)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Descripcion)
+                        </td>
+
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.IDMunicipio"
+                                class="btn btn-outline-primary">Editar</a> |
+                                            <a asp-action="Details" asp-route-id="@item.IDMunicipio"
+                                class="btn btn-outline-secondary">Detalles</a> |
+                                            <a asp-action="Delete" asp-route-id="@item.IDMunicipio"
+                                class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                        </td>
+                   </tr>
+            } 
+        </tbody>
+    </table>
+
     </div>
     </div>
     </div>
+        </div>
     </div>
 </div>
-
     <script>
         // Espera a que el documento esté listo
         $(document).ready(function () {

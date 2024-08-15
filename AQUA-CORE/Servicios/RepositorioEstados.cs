@@ -1,5 +1,10 @@
 ﻿using AQUA_CORE.Models;
 using MySql.Data.MySqlClient;
+using iText.Kernel.Geom;
+using iText.Kernel.Pdf;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
+using System.Data;
 
 namespace AQUA_CORE.Servicios
 {
@@ -12,9 +17,9 @@ namespace AQUA_CORE.Servicios
         Task ModificarAsync(CEstado objEstado);
 
         Task EliminarAsync(string id);
-
-        //Task<byte[]> ObtenerLogotipoEmpresaAsync();
-        //Task<string> ObtenerNombreEmpresaAsync();
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CEstado> estados);
+        Task<byte[]> ObtenerLogotipoEmpresaAsync();
+        Task<string> ObtenerNombreEmpresaAsync();
 
     }
 
@@ -128,9 +133,6 @@ namespace AQUA_CORE.Servicios
             }
         }
 
-
-
-
         public async Task<CEstado> ObtenerDetalleAsync(string id)
         {
             CEstado Estadodetalle = new CEstado();
@@ -209,6 +211,169 @@ namespace AQUA_CORE.Servicios
             }
         }
 
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CEstado> estados)
+        {
+            try
+            {
+                using (var package = new ExcelPackage())
+                {
+                    var worksheet = package.Workbook.Worksheets.Add("Catalogo Estados");
+                    string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
+                    // Configuración de Estilos Comunes
+                    var tituloEstilo = worksheet.Cells["A1:D1"].Style;
+                    tituloEstilo.Font.Bold = true;
+                    tituloEstilo.Font.Size = 14;
+                    tituloEstilo.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    tituloEstilo.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    tituloEstilo.Border.Top.Style = ExcelBorderStyle.Thin;
+                    tituloEstilo.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Título
+                    worksheet.Cells["A1:E1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "Listado de Estados";
+
+                    // Fecha
+                    var fechaEstilo = worksheet.Cells["A2:D2"].Style;
+                    fechaEstilo.Font.Bold = true;
+                    fechaEstilo.Font.Size = 10;
+                    fechaEstilo.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    fechaEstilo.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    fechaEstilo.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    worksheet.Cells["A2:E2"].Merge = true;
+                    worksheet.Cells["A2"].Value = fechaActual;
+
+                    // Nombre de la Organización
+                    var orgEstilo = worksheet.Cells["A3:E3"].Style;
+                    orgEstilo.Font.Bold = true;
+                    orgEstilo.Font.Size = 10;
+                    orgEstilo.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    orgEstilo.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    orgEstilo.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    worksheet.Cells["A3:E3"].Merge = true;
+                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+
+                    // Encabezados de Columnas
+                    var encabezadosEstilo = worksheet.Cells["A5:D5"].Style;
+                    encabezadosEstilo.Font.Bold = true;
+                    encabezadosEstilo.Fill.PatternType = ExcelFillStyle.Solid;
+                    encabezadosEstilo.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                    encabezadosEstilo.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    encabezadosEstilo.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    encabezadosEstilo.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    worksheet.Cells[5, 1].Value = "ID Pais";
+                    worksheet.Cells[5, 2].Value = "Clave de Estado";
+                    worksheet.Cells[5, 3].Value = "Estado";
+                    worksheet.Cells[5, 4].Value = "ID del Pais";
+
+                    // Rellenar Datos
+                    int row = 6;
+                    foreach (var estado in estados)
+                    {
+                        worksheet.Cells[row, 1].Value = estado.IDPais;
+                        worksheet.Cells[row, 2].Value = estado.c_estado;
+                        worksheet.Cells[row, 3].Value = estado.Estado;
+                        worksheet.Cells[row, 4].Value = estado.IDPais;
+                       
+                        row++;
+                    }
+
+                    // Ajustar el tamaño de las columnas
+                    worksheet.Cells[worksheet.Dimension.Address].AutoFitColumns();
+
+                    // Devolver el archivo Excel
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    return stream;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error al generar el catálogo de comunidades en Excel", ex);
+            }
+        }
+
+
+
+        public async Task<byte[]> ObtenerLogotipoEmpresaAsync()
+        {
+            byte[] logotipo = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT Logo_Empresa FROM empresa";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                logotipo = (byte[])reader["Logo_Empresa"];
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el logotipo de la empresa: {ex.Message}");
+            }
+
+            return logotipo;
+        }
+
+
+        // Agregar una nueva función en el servicio para obtener el nombre de la empresa
+        public async Task<string> ObtenerNombreEmpresaAsync()
+        {
+            string nombreEmpresa = null;
+
+            try
+            {
+                Console.WriteLine("Intentando obtener el nombre de la empresa...");
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    Console.WriteLine("Conexión abierta.");
+
+                    string selectQuery = "SELECT Nombre_Empresa FROM empresa ";
+                    Console.WriteLine("Query SQL: " + selectQuery);
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                nombreEmpresa = reader.GetString("Nombre_Empresa");
+                                Console.WriteLine("Nombre de empresa obtenido: " + nombreEmpresa);
+                            }
+                            else
+                            {
+                                Console.WriteLine("No se encontraron filas en el resultado.");
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el nombre de la empresa: {ex.Message}");
+            }
+
+            return nombreEmpresa;
+        }
 
     }
 }
