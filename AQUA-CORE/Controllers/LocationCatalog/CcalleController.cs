@@ -28,13 +28,12 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioCalle repositoriocalle;
-        
-        public CCalleController(IRepositorioCalle repositorioCalle)
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+
+        public CCalleController(IRepositorioCalle repositorioCalle, IRespositorioDatosEmpresa datosEmpresaService)
         {
-
             this.repositoriocalle = repositorioCalle;
-            
-
+            this._datosEmpresaService = datosEmpresaService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -139,15 +138,13 @@ namespace AQUA_CORE.Controllers
         }
 
 
-
-
-
         public async Task<IActionResult> ImprimirCatalogoExcel()
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var comunidadesVista = await repositoriocalle.ObtenerListado();
-                var stream = await repositoriocalle.GenerarCatalogoExcelAsync(comunidadesVista);
+                var stream = await repositoriocalle.GenerarCatalogoExcelAsync(comunidadesVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_calles.xlsx");
             }

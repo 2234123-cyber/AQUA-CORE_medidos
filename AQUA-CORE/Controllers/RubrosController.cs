@@ -27,12 +27,14 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioRubros repositoriorubros;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
 
-        public RubrosController(IRepositorioRubros repositoriorubros)
+        public RubrosController(IRepositorioRubros repositoriorubros, IRespositorioDatosEmpresa datosEmpresaService)
         {
 
             this.repositoriorubros = repositoriorubros;
+            this._datosEmpresaService = datosEmpresaService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -144,8 +146,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var rubroVista = await repositoriorubros.ObtenerListado();
-                var stream = await repositoriorubros.GenerarCatalogoExcelAsync(rubroVista);
+                var stream = await repositoriorubros.GenerarCatalogoExcelAsync(rubroVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_Rubros.xlsx");
             }

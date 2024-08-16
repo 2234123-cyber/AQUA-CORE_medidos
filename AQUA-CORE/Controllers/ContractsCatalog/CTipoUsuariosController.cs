@@ -28,12 +28,13 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioTipoUsuario _repositoriotipousuario;
- 
-        public CTipoUsuariosController(IRepositorioTipoUsuario repositorioTipoUsuario)
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+
+        public CTipoUsuariosController(IRepositorioTipoUsuario repositorioTipoUsuario, IRespositorioDatosEmpresa datosEmpresaService)
         {
 
             this._repositoriotipousuario = repositorioTipoUsuario;
-            
+            this._datosEmpresaService = datosEmpresaService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -144,15 +145,16 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var tipousuarioVista = await _repositoriotipousuario.ObtenerListado();
-                var stream = await _repositoriotipousuario.GenerarCatalogoExcelAsync(tipousuarioVista);
+                var stream = await _repositoriotipousuario.GenerarCatalogoExcelAsync(tipousuarioVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_TipoUsuarios.xlsx");
             }
             catch (Exception ex)
             {
                 // Manejo de errores
-                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Tipo de Usuarios en Excel: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Tipo de Usuario en Excel: {ex.Message}";
                 return View("Error");
             }
         }

@@ -26,16 +26,13 @@ namespace AQUA_CORE.Controllers
 {
     public class CMarcasmedidorController : Controller
     {
-
         private readonly IRepositorioMarcaMedidor _repositoriomarcamedidor;
-        
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
-
-        public CMarcasmedidorController(IRepositorioMarcaMedidor repositorioMarcaMedidor)
+        public CMarcasmedidorController(IRepositorioMarcaMedidor repositorioMarcaMedidor, IRespositorioDatosEmpresa datosEmpresaService)
         {
-
             this._repositoriomarcamedidor = repositorioMarcaMedidor;
-         
+            this._datosEmpresaService = datosEmpresaService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -147,15 +144,16 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var comunidadesVista = await _repositoriomarcamedidor.ObtenerListado();
-                var stream = await _repositoriomarcamedidor.GenerarCatalogoExcelAsync(comunidadesVista);
+                var stream = await _repositoriomarcamedidor.GenerarCatalogoExcelAsync(comunidadesVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_MarcasMedidor.xlsx");
             }
             catch (Exception ex)
             {
                 // Manejo de errores
-                ViewBag.ErrorMessage = $"Error al descargar el catálogo de comunidades en Excel: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Marcas Medidor en Excel: {ex.Message}";
                 return View("Error");
             }
         }

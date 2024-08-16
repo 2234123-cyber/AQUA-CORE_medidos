@@ -26,14 +26,13 @@ namespace AQUA_CORE.Controllers
 {
     public class CFormapagoesController : Controller
     {
-
         private readonly IRepositorioFormaPago _repositorioformapago;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
-        public CFormapagoesController(IRepositorioFormaPago repositorioFormaPago)
+        public CFormapagoesController(IRepositorioFormaPago repositorioFormaPago, IRespositorioDatosEmpresa datosEmpresaService)
         {
-
             this._repositorioformapago = repositorioFormaPago;
-         
+            this._datosEmpresaService = datosEmpresaService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -145,8 +144,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var formapagoVista = await _repositorioformapago.ObtenerListado();
-                var stream = await _repositorioformapago.GenerarCatalogoExcelAsync(formapagoVista);
+                var stream = await _repositorioformapago.GenerarCatalogoExcelAsync(formapagoVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_FormaPago.xlsx");
             }

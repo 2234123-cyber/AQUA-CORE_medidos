@@ -28,11 +28,12 @@ namespace AQUA_CORE.Controllers.LocationCatalog
     {
         private readonly IRepositorioMunicipio _repositoriomunicipio;
         private readonly IRepositorioEstados _repositorioestados;
-
-        public CMunicipiosController(IRepositorioMunicipio RepositorioMunicipio, IRepositorioEstados repositorioEstados)
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        public CMunicipiosController(IRepositorioMunicipio RepositorioMunicipio, IRepositorioEstados repositorioEstados, IRespositorioDatosEmpresa datosEmpresaService)
         {
             this._repositoriomunicipio = RepositorioMunicipio;
             this._repositorioestados = repositorioEstados;
+            this._datosEmpresaService = datosEmpresaService;
         }
 
 
@@ -89,7 +90,6 @@ namespace AQUA_CORE.Controllers.LocationCatalog
             return RedirectToAction("Index");
         }
 
-
         public async Task<IActionResult> Edit(int id)
         {
             if (id == null)
@@ -127,8 +127,6 @@ namespace AQUA_CORE.Controllers.LocationCatalog
             return RedirectToAction("Index");
         }
 
-
-
         public async Task<IActionResult> Details(int id)
         {
             if (id == null)
@@ -152,15 +150,16 @@ namespace AQUA_CORE.Controllers.LocationCatalog
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var municipioVista = await _repositoriomunicipio.ObtenerListadoV();
-                var stream = await _repositoriomunicipio.GenerarCatalogoExcelAsync(municipioVista);
+                var stream = await _repositoriomunicipio.GenerarCatalogoExcelAsync(municipioVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_municipio.xlsx");
             }
             catch (Exception ex)
             {
                 // Manejo de errores
-                ViewBag.ErrorMessage = $"Error al descargar el catálogo de comunidades en Excel: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Municipio en Excel: {ex.Message}";
                 return View("Error");
             }
         }

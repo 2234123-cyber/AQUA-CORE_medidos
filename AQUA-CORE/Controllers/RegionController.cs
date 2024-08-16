@@ -27,11 +27,13 @@ namespace AQUA_CORE.Controllers
     public class RegionController : Controller
     {
         private readonly IRepositorioRegion _repositorioregion;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
-        public RegionController(IRepositorioRegion repositorioRegion)
+        public RegionController(IRepositorioRegion repositorioRegion, IRespositorioDatosEmpresa datosEmpresaService)
         {
             //connectionString = configuration.GetConnectionString("ConexionMySql");
             this._repositorioregion = repositorioRegion;
+            this._datosEmpresaService = datosEmpresaService;
         }
 
 
@@ -140,15 +142,16 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var regionVista = await _repositorioregion.ObtenerListado();
-                var stream = await _repositorioregion.GenerarCatalogoExcelAsync(regionVista);
+                var stream = await _repositorioregion.GenerarCatalogoExcelAsync(regionVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_regiones.xlsx");
             }
             catch (Exception ex)
             {
                 // Manejo de errores
-                ViewBag.ErrorMessage = $"Error al descargar el catálogo de comunidades en Excel: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Región en Excel: {ex.Message}";
                 return View("Error");
             }
         }

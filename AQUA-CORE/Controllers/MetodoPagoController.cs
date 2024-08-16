@@ -28,11 +28,14 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioMetodoPago _repositoriometodopago;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
 
-        public MetodoPagoController(IRepositorioMetodoPago repositorioMetodoPago)
+        public MetodoPagoController(IRepositorioMetodoPago repositorioMetodoPago, IRespositorioDatosEmpresa datosEmpresaService)
         {
             this._repositoriometodopago = repositorioMetodoPago;
+            this._datosEmpresaService = datosEmpresaService;
+
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -144,8 +147,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var metodopagoVista = await _repositoriometodopago.ObtenerListado();
-                var stream = await _repositoriometodopago.GenerarCatalogoExcelAsync(metodopagoVista);
+                var stream = await _repositoriometodopago.GenerarCatalogoExcelAsync(metodopagoVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_MétodoPago.xlsx");
             }

@@ -32,17 +32,20 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioTipoConcepto _repositorioTipoConcepto;
         private readonly IRepositorioClaveunidad _repositorioClaveunidad;
         private readonly IRepositorioClaveproducto _repositorioClaveproducto;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
 
         public ConceptosController(IRepositorioConceptos repositorioconceptos, IRepositorioRubros repositorioRubros, 
-            IRepositorioTipoConcepto repositorioTipoConcepto, IRepositorioClaveunidad repositorioClaveunidad, IRepositorioClaveproducto repositorioClaveproducto)
+            IRepositorioTipoConcepto repositorioTipoConcepto, IRepositorioClaveunidad repositorioClaveunidad,
+            IRepositorioClaveproducto repositorioClaveproducto, IRespositorioDatosEmpresa datosEmpresaService)
         {
             this._repositorioConceptos = repositorioconceptos;
             this._repositorioRubros = repositorioRubros;
             this._repositorioTipoConcepto = repositorioTipoConcepto;
             this._repositorioClaveunidad = repositorioClaveunidad;
             this._repositorioClaveproducto = repositorioClaveproducto;
-            
+            this._datosEmpresaService = datosEmpresaService;
+
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -187,8 +190,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var conceptoVista = await _repositorioConceptos.ObtenerListadoV();
-                var stream = await _repositorioConceptos.GenerarCatalogoExcelAsync(conceptoVista);
+                var stream = await _repositorioConceptos.GenerarCatalogoExcelAsync(conceptoVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_conceptos.xlsx");
             }

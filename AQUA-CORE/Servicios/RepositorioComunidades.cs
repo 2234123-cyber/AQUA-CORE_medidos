@@ -20,7 +20,7 @@ namespace AQUA_CORE.Servicios
         Task<CComunidades> ObtenerDetalleAsync(int idComunidades);
         Task EliminarAsync(int idComunidades);
 
-        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VComunidades> comunidades);
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VComunidades> comunidades, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
 
@@ -258,7 +258,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VComunidades> comunidades)
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VComunidades> comunidades, string nombreEmpresa)
         {
             try
             {
@@ -287,8 +287,9 @@ namespace AQUA_CORE.Servicios
                     worksheet.Cells["A2"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
 
                     // Establecer el nombre de la organización
+                                                    
                     worksheet.Cells["A3:E3"].Merge = true;
-                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Value = nombreEmpresa; // Nombre de la empresa obtenido dinámicamente
                     worksheet.Cells["A3"].Style.Font.Bold = true;
                     worksheet.Cells["A3"].Style.Font.Size = 10;
                     worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
@@ -339,6 +340,7 @@ namespace AQUA_CORE.Servicios
                 throw new Exception("Error al generar el catálogo de comunidades en Excel", ex);
             }
         }
+
 
 
 

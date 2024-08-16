@@ -29,13 +29,14 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioTipoIvas _repositoriotipoivas;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
 
-        public CTipoivasController(IRepositorioTipoIvas repositorioTipoIva)
+        public CTipoivasController(IRepositorioTipoIvas repositorioTipoIva, IRespositorioDatosEmpresa datosEmpresaService)
         {
 
             this._repositoriotipoivas = repositorioTipoIva;
-
+            this._datosEmpresaService = datosEmpresaService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -146,8 +147,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var tipoivaVista = await _repositoriotipoivas.ObtenerListado();
-                var stream = await _repositoriotipoivas.GenerarCatalogoExcelAsync(tipoivaVista);
+                var stream = await _repositoriotipoivas.GenerarCatalogoExcelAsync(tipoivaVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_TipoIVA.xlsx");
             }

@@ -28,13 +28,13 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioColonias repositoriocolonias;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
-
-        public CColoniasController(IRepositorioColonias repositorioColonias)
+        public CColoniasController(IRepositorioColonias repositorioColonias, IRespositorioDatosEmpresa datosEmpresaService)
         {
 
             this.repositoriocolonias = repositorioColonias;
-            
+            this._datosEmpresaService = datosEmpresaService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -142,15 +142,16 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var comunidadesVista = await repositoriocolonias.ObtenerListado();
-                var stream = await repositoriocolonias.GenerarCatalogoExcelAsync(comunidadesVista);
+                var stream = await repositoriocolonias.GenerarCatalogoExcelAsync(comunidadesVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_colonias.xlsx");
             }
             catch (Exception ex)
             {
                 // Manejo de errores
-                ViewBag.ErrorMessage = $"Error al descargar el catálogo de comunidades en Excel: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Colonias en Excel: {ex.Message}";
                 return View("Error");
             }
         }

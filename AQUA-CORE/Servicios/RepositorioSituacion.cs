@@ -19,7 +19,7 @@ namespace AQUA_CORE.Servicios
         Task<CSituacion> ObtenerDetalleAsync(int idSituacion);
         Task EliminarAsync(int idSituacion);
 
-        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CSituacion> situaciones);
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CSituacion> situaciones, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
 
@@ -209,7 +209,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CSituacion> situaciones)
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CSituacion> situaciones, string nombreEmpresa)
         {
             try
             {
@@ -219,7 +219,7 @@ namespace AQUA_CORE.Servicios
                     string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
 
                     // Establecer el título
-                    worksheet.Cells["A1:C1"].Merge = true;
+                    worksheet.Cells["A1:D1"].Merge = true;
                     worksheet.Cells["A1"].Value = "Listado de Situaciones";
                     worksheet.Cells["A1"].Style.Font.Bold = true;
                     worksheet.Cells["A1"].Style.Font.Size = 14;
@@ -229,7 +229,7 @@ namespace AQUA_CORE.Servicios
                     worksheet.Cells["A1"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
 
                     // Establecer la fecha
-                    worksheet.Cells["A2:C2"].Merge = true;
+                    worksheet.Cells["A2:D2"].Merge = true;
                     worksheet.Cells["A2"].Value = fechaActual;
                     worksheet.Cells["A2"].Style.Font.Bold = true;
                     worksheet.Cells["A2"].Style.Font.Size = 10;
@@ -238,8 +238,8 @@ namespace AQUA_CORE.Servicios
                     worksheet.Cells["A2"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
 
                     // Establecer el nombre de la organización
-                    worksheet.Cells["A3:C3"].Merge = true;
-                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3:D3"].Merge = true;
+                    worksheet.Cells["A3"].Value = nombreEmpresa;
                     worksheet.Cells["A3"].Style.Font.Bold = true;
                     worksheet.Cells["A3"].Style.Font.Size = 10;
                     worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
@@ -253,7 +253,7 @@ namespace AQUA_CORE.Servicios
                     worksheet.Cells[5, 4].Value = "Tipo";
 
                     // Establecer estilo para el encabezado
-                    using (var range = worksheet.Cells["A5:C5"])
+                    using (var range = worksheet.Cells["A5:D5"])
                     {
                         range.Style.Font.Bold = true;
                         range.Style.Fill.PatternType = ExcelFillStyle.Solid;
@@ -289,7 +289,7 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex)
             {
                 // Manejar excepciones
-                throw new Exception("Error al generar el catálogo de comunidades en Excel", ex);
+                throw new Exception("Error al generar el catálogo de Situación en Excel", ex);
             }
         }
 

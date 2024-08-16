@@ -17,7 +17,7 @@ namespace AQUA_CORE.Servicios
         Task ModificarAsync(CEstado objEstado);
 
         Task EliminarAsync(string id);
-        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CEstado> estados);
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CEstado> estados, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
 
@@ -211,7 +211,7 @@ namespace AQUA_CORE.Servicios
             }
         }
 
-        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CEstado> estados)
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CEstado> estados, string nombreEmpresa)
         {
             try
             {
@@ -221,7 +221,7 @@ namespace AQUA_CORE.Servicios
                     string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
 
                     // Configuración de Estilos Comunes
-                    var tituloEstilo = worksheet.Cells["A1:D1"].Style;
+                    var tituloEstilo = worksheet.Cells["A1:E1"].Style;
                     tituloEstilo.Font.Bold = true;
                     tituloEstilo.Font.Size = 14;
                     tituloEstilo.HorizontalAlignment = ExcelHorizontalAlignment.Center;
@@ -234,7 +234,7 @@ namespace AQUA_CORE.Servicios
                     worksheet.Cells["A1"].Value = "Listado de Estados";
 
                     // Fecha
-                    var fechaEstilo = worksheet.Cells["A2:D2"].Style;
+                    var fechaEstilo = worksheet.Cells["A2:E2"].Style;
                     fechaEstilo.Font.Bold = true;
                     fechaEstilo.Font.Size = 10;
                     fechaEstilo.HorizontalAlignment = ExcelHorizontalAlignment.Center;
@@ -244,19 +244,19 @@ namespace AQUA_CORE.Servicios
                     worksheet.Cells["A2:E2"].Merge = true;
                     worksheet.Cells["A2"].Value = fechaActual;
 
-                    // Nombre de la Organización
-                    var orgEstilo = worksheet.Cells["A3:E3"].Style;
-                    orgEstilo.Font.Bold = true;
-                    orgEstilo.Font.Size = 10;
-                    orgEstilo.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-                    orgEstilo.VerticalAlignment = ExcelVerticalAlignment.Center;
-                    orgEstilo.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                    // Establecer el nombre de la organización
 
                     worksheet.Cells["A3:E3"].Merge = true;
-                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Value = nombreEmpresa; // Nombre de la empresa obtenido dinámicamente
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.Font.Size = 10;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A3"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A3"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
 
                     // Encabezados de Columnas
-                    var encabezadosEstilo = worksheet.Cells["A5:D5"].Style;
+                    var encabezadosEstilo = worksheet.Cells["A5:E5"].Style;
                     encabezadosEstilo.Font.Bold = true;
                     encabezadosEstilo.Fill.PatternType = ExcelFillStyle.Solid;
                     encabezadosEstilo.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
@@ -294,7 +294,7 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-                throw new Exception("Error al generar el catálogo de comunidades en Excel", ex);
+                throw new Exception("Error al generar el catálogo de Estado en Excel", ex);
             }
         }
 

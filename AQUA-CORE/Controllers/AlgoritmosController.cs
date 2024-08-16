@@ -29,8 +29,7 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioAlgoritmos repositorioalgoritmos;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
         private readonly IPdfServicioCatalogo _pdfService;
-
-        public AlgoritmosController(IRepositorioAlgoritmos repositorioAlgoritmos, IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCatalogo pdfService)
+        public AlgoritmosController(IRepositorioAlgoritmos repositorioAlgoritmos, IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService)
         {
 
             this.repositorioalgoritmos = repositorioAlgoritmos;
@@ -213,15 +212,16 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var algoritmosVista = await repositorioalgoritmos.ObtenerListado();
-                var stream = await repositorioalgoritmos.GenerarCatalogoExcelAsync(algoritmosVista);
+                var stream = await repositorioalgoritmos.GenerarCatalogoExcelAsync(algoritmosVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_algoritmos.xlsx");
             }
             catch (Exception ex)
             {
                 // Manejo de errores
-                ViewBag.ErrorMessage = $"Error al descargar el catálogo de comunidades en Excel: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Algoritmos en Excel: {ex.Message}";
                 return View("Error");
             }
         }

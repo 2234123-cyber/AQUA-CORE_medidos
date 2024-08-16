@@ -28,13 +28,13 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioEstadoToma _repositorioestadotoma;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
 
-        public EstadosTomaController(IRepositorioEstadoToma repositorioEstadoToma)
+        public EstadosTomaController(IRepositorioEstadoToma repositorioEstadoToma, IRespositorioDatosEmpresa datosEmpresaService)
         {
-
             this._repositorioestadotoma = repositorioEstadoToma;
-
+            this._datosEmpresaService = datosEmpresaService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -144,15 +144,16 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var estadosVista = await _repositorioestadotoma.ObtenerListado();
-                var stream = await _repositorioestadotoma.GenerarCatalogoExcelAsync(estadosVista);
+                var stream = await _repositorioestadotoma.GenerarCatalogoExcelAsync(estadosVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_EstadosToma.xlsx");
             }
             catch (Exception ex)
             {
                 // Manejo de errores
-                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Estados de Toma en Excel: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo Estados de Toma en Excel: {ex.Message}";
                 return View("Error");
             }
         }

@@ -26,15 +26,13 @@ namespace AQUA_CORE.Controllers
 {
     public class CBrigadaController : Controller
     {
-
         private readonly IRepositorioBrigada _repositoriobrigada;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
-
-        public CBrigadaController(IRepositorioBrigada repositorioBrigada)
+        public CBrigadaController(IRepositorioBrigada repositorioBrigada, IRespositorioDatosEmpresa datosEmpresaService)
         {
-
             this._repositoriobrigada = repositorioBrigada;
-      
+            this._datosEmpresaService = datosEmpresaService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -143,15 +141,16 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var brigadaVista = await _repositoriobrigada.ObtenerListado();
-                var stream = await _repositoriobrigada.GenerarCatalogoExcelAsync(brigadaVista);
+                var stream = await _repositoriobrigada.GenerarCatalogoExcelAsync(brigadaVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_brigada.xlsx");
             }
             catch (Exception ex)
             {
                 // Manejo de errores
-                ViewBag.ErrorMessage = $"Error al descargar el catálogo de comunidades en Excel: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Brigada en Excel: {ex.Message}";
                 return View("Error");
             }
         }

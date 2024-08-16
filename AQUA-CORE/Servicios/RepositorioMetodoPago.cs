@@ -19,7 +19,7 @@ namespace AQUA_CORE.Servicios
         Task<CMetodopago> ObtenerDetalleAsync(int idMetodoPago);
         Task EliminarAsync(int idMetodoPago);
 
-        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CMetodopago> metodopago);
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CMetodopago> metodopago, string nombreEmpresa);
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -211,7 +211,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CMetodopago> metodopago)
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CMetodopago> metodopago, string nombreEmpresa)
         {
             try
             {
@@ -241,7 +241,7 @@ namespace AQUA_CORE.Servicios
 
                     // Establecer el nombre de la organización
                     worksheet.Cells["A3:E3"].Merge = true;
-                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Value = nombreEmpresa;
                     worksheet.Cells["A3"].Style.Font.Bold = true;
                     worksheet.Cells["A3"].Style.Font.Size = 10;
                     worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;

@@ -30,12 +30,14 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioGiro _repositoriogiro;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
 
-        public CGiroesController(IRepositorioGiro repositorioGiro)
+        public CGiroesController(IRepositorioGiro repositorioGiro, IRespositorioDatosEmpresa datosEmpresaService)
         {
 
             this._repositoriogiro = repositorioGiro;
+            this._datosEmpresaService = datosEmpresaService;
 
         }
 
@@ -186,8 +188,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var giroVista = await _repositoriogiro.ObtenerListado();
-                var stream = await _repositoriogiro.GenerarCatalogoExcelAsync(giroVista);
+                var stream = await _repositoriogiro.GenerarCatalogoExcelAsync(giroVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_giro.xlsx");
             }

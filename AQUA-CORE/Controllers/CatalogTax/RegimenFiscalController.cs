@@ -28,12 +28,13 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioRegimenFiscal _repositorioregimenfiscal;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
-        public RegimenFiscalController(IRepositorioRegimenFiscal repositorioRegimenFiscal)
+        public RegimenFiscalController(IRepositorioRegimenFiscal repositorioRegimenFiscal, IRespositorioDatosEmpresa datosEmpresaService)
         {
 
             this._repositorioregimenfiscal = repositorioRegimenFiscal;
-
+            this._datosEmpresaService = datosEmpresaService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -144,9 +145,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
-
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var regimenfiscalVista = await _repositorioregimenfiscal.ObtenerListado();
-                var stream = await _repositorioregimenfiscal.GenerarCatalogoExcelAsync(regimenfiscalVista);
+                var stream = await _repositorioregimenfiscal.GenerarCatalogoExcelAsync(regimenfiscalVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_RegimenFiscal.xlsx");
             }

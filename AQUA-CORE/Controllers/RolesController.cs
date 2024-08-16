@@ -26,12 +26,12 @@ namespace AQUA_CORE.Controllers.ReadingsCatalog
     public class RolesController : Controller
     {
         private readonly IRepositorioRoles _repositorioRoles;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
-
-        public RolesController(IRepositorioRoles RepositorioRoles)
+        public RolesController(IRepositorioRoles RepositorioRoles, IRespositorioDatosEmpresa datosEmpresaService)
         {
-
             this._repositorioRoles = RepositorioRoles;
+            this._datosEmpresaService = datosEmpresaService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -134,8 +134,9 @@ namespace AQUA_CORE.Controllers.ReadingsCatalog
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var rolesVista = await _repositorioRoles.ObtenerListado();
-                var stream = await _repositorioRoles.GenerarCatalogoExcelAsync(rolesVista);
+                var stream = await _repositorioRoles.GenerarCatalogoExcelAsync(rolesVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_TipoRoles.xlsx");
             }

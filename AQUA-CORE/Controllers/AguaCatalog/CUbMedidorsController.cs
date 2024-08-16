@@ -27,10 +27,13 @@ namespace AQUA_CORE.Controllers
     public class CUbMedidorsController : Controller
     {
         private readonly IRepositorioUbicacionMedidor _repositorioubicacionmedidor;
-      
-        public CUbMedidorsController(IRepositorioUbicacionMedidor repositorioUbicacionMedidor)
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+
+        public CUbMedidorsController(IRepositorioUbicacionMedidor repositorioUbicacionMedidor, IRespositorioDatosEmpresa datosEmpresaService)
         {
             this._repositorioubicacionmedidor = repositorioUbicacionMedidor;
+            this._datosEmpresaService = datosEmpresaService;
+
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -137,8 +140,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var MedidorVista = await _repositorioubicacionmedidor.ObtenerListado();
-                var stream = await _repositorioubicacionmedidor.GenerarCatalogoExcelAsync(MedidorVista);
+                var stream = await _repositorioubicacionmedidor.GenerarCatalogoExcelAsync(MedidorVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_ubicacionmedidor.xlsx");
             }

@@ -28,13 +28,14 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioClaveunidad _repositorioclaveunidad;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
 
-        public CClaveunidads(IRepositorioClaveunidad repositorioClaveunidad)
+        public CClaveunidads(IRepositorioClaveunidad repositorioClaveunidad, IRespositorioDatosEmpresa datosEmpresaService)
         {
 
             this._repositorioclaveunidad = repositorioClaveunidad;
-        
+            this._datosEmpresaService = datosEmpresaService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -143,8 +144,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var unidadVista = await _repositorioclaveunidad.ObtenerListado();
-                var stream = await _repositorioclaveunidad.GenerarCatalogoExcelAsync(unidadVista);
+                var stream = await _repositorioclaveunidad.GenerarCatalogoExcelAsync(unidadVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_ClaveUnidad.xlsx");
             }

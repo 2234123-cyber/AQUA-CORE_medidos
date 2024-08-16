@@ -27,10 +27,12 @@ namespace AQUA_CORE.Controllers
     public class CLecturistasController : Controller
     {
         private readonly IRepositorioLecturistas _repositoriolecturistas;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
-        public CLecturistasController(IRepositorioLecturistas repositorioLecturistas)
+        public CLecturistasController(IRepositorioLecturistas repositorioLecturistas, IRespositorioDatosEmpresa datosEmpresaService)
         {
-            this._repositoriolecturistas = repositorioLecturistas;       
+            this._repositoriolecturistas = repositorioLecturistas;
+            this._datosEmpresaService = datosEmpresaService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -140,8 +142,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var comunidadesVista = await _repositoriolecturistas.ObtenerListado();
-                var stream = await _repositoriolecturistas.GenerarCatalogoExcelAsync(comunidadesVista);
+                var stream = await _repositoriolecturistas.GenerarCatalogoExcelAsync(comunidadesVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_Lecturista.xlsx");
             }

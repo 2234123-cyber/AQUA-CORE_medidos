@@ -26,15 +26,13 @@ namespace AQUA_CORE.Controllers
 {
     public class CEstadoprediosController : Controller
     {
-
         private readonly IRepositorioEstadopredio _repositorioestadopredio;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
-
-        public CEstadoprediosController(IRepositorioEstadopredio repositorioestadopredio)
+        public CEstadoprediosController(IRepositorioEstadopredio repositorioestadopredio, IRespositorioDatosEmpresa datosEmpresaService)
         {
-
             this._repositorioestadopredio = repositorioestadopredio;
- 
+            this._datosEmpresaService = datosEmpresaService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -146,8 +144,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var estadoPredioVista = await _repositorioestadopredio.ObtenerListado();
-                var stream = await _repositorioestadopredio.GenerarCatalogoExcelAsync(estadoPredioVista);
+                var stream = await _repositorioestadopredio.GenerarCatalogoExcelAsync(estadoPredioVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_Estadopredios.xlsx");
             }

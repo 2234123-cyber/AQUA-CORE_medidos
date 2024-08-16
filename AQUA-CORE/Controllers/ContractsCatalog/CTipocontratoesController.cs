@@ -28,13 +28,14 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioTipoContrato _repositoriotipocontrato;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
 
-        public CTipocontratoesController(IRepositorioTipoContrato repositorioTipoContrato)
+        public CTipocontratoesController(IRepositorioTipoContrato repositorioTipoContrato, IRespositorioDatosEmpresa datosEmpresaService)
         {
 
             this._repositoriotipocontrato = repositorioTipoContrato;
-
+            this._datosEmpresaService = datosEmpresaService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -144,8 +145,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var tipocontratoVista = await _repositoriotipocontrato.ObtenerListado();
-                var stream = await _repositoriotipocontrato.GenerarCatalogoExcelAsync(tipocontratoVista);
+                var stream = await _repositoriotipocontrato.GenerarCatalogoExcelAsync(tipocontratoVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_TipoContrato.xlsx");
             }

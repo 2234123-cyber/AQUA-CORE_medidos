@@ -18,7 +18,7 @@ namespace AQUA_CORE.Servicios
         Task<CRoles> ObtenerDetalleAsync(int idRoles);
         Task EliminarAsync(int idRoles);
 
-        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CRoles> Roles);
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CRoles> Roles, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
 
@@ -213,7 +213,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CRoles> Roles)
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CRoles> Roles, string nombreEmpresa)
         {
             try
             {
@@ -243,7 +243,7 @@ namespace AQUA_CORE.Servicios
 
                     // Establecer el nombre de la organización
                     worksheet.Cells["A3:E3"].Merge = true;
-                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Value = nombreEmpresa;
                     worksheet.Cells["A3"].Style.Font.Bold = true;
                     worksheet.Cells["A3"].Style.Font.Size = 10;
                     worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
@@ -291,7 +291,7 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex)
             {
                 // Manejar excepciones
-                throw new Exception("Error al generar el catálogo de comunidades en Excel", ex);
+                throw new Exception("Error al generar el catálogo Tipo de Roles en Excel", ex);
             }
         }
 

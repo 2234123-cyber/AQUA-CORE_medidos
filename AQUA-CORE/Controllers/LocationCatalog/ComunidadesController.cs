@@ -29,14 +29,14 @@ namespace AQUA_CORE.Controllers
 
         private readonly IRepositorioComunidades repositoriocomunidades;
         private readonly IRepositorioMunicipio repositoriomunicipio;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
 
-        public ComunidadesController(IRepositorioComunidades repositorioComunidades, IRepositorioMunicipio repositorioMunicipio)
+        public ComunidadesController(IRepositorioComunidades repositorioComunidades, IRepositorioMunicipio repositorioMunicipio, IRespositorioDatosEmpresa datosEmpresaService)
         {
-
             this.repositoriocomunidades = repositorioComunidades;
             this.repositoriomunicipio = repositorioMunicipio;
-
+            this._datosEmpresaService = datosEmpresaService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -158,8 +158,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var comunidadesVista = await repositoriocomunidades.ObtenerListadoV();
-                var stream = await repositoriocomunidades.GenerarCatalogoExcelAsync(comunidadesVista);
+                var stream = await repositoriocomunidades.GenerarCatalogoExcelAsync(comunidadesVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_comunidades.xlsx");
             }
