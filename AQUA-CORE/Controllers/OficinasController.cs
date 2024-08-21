@@ -29,12 +29,14 @@ namespace AQUA_CORE.Controllers
 
         private readonly IRepositorioOficina _repositoriooficina;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-        public OficinasController(IRepositorioOficina repositorioOficina, IRespositorioDatosEmpresa datosEmpresaService)
+        public OficinasController(IRepositorioOficina repositorioOficina, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
 
             this._repositoriooficina = repositorioOficina;
             this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -214,6 +216,64 @@ namespace AQUA_CORE.Controllers
         }
 
 
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<COficinas> listaOficina = await _repositoriooficina.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaOficina, "id_oficina", "Oficina")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFOficina()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<COficinas> enumerableOficina = await _repositoriooficina.ObtenerListado();
+            List<COficinas> listadoOficina = enumerableOficina.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoOficina);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteOficina.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var oficina = await _repositoriooficina.ObtenerDetalleAsync(selectedData);
+
+            if (oficina == null)
+            {
+                return NotFound("La Oficina seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<COficinas> { oficina });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteOficina_{selectedData}.pdf");
+        }
     }
 }
 

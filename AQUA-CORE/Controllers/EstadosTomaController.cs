@@ -29,12 +29,14 @@ namespace AQUA_CORE.Controllers
 
         private readonly IRepositorioEstadoToma _repositorioestadotoma;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
 
-        public EstadosTomaController(IRepositorioEstadoToma repositorioEstadoToma, IRespositorioDatosEmpresa datosEmpresaService)
+        public EstadosTomaController(IRepositorioEstadoToma repositorioEstadoToma, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
             this._repositorioestadotoma = repositorioEstadoToma;
             this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -215,6 +217,63 @@ namespace AQUA_CORE.Controllers
         }
 
 
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<EstadosToma> listaEstados = await _repositorioestadotoma.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaEstados, "Clave", "Descripcion")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFEstadoToma()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<EstadosToma> enumerableEstadoToma = await _repositorioestadotoma.ObtenerListado();
+            List<EstadosToma> listadoEstadoToma = enumerableEstadoToma.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoEstadoToma);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteEstadoToma.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var estadotoma = await _repositorioestadotoma.ObtenerDetalleAsync(selectedData);
+
+            if (estadotoma == null)
+            {
+                return NotFound("El Estado Toma seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<EstadosToma> { estadotoma });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteEstadoToma_{selectedData}.pdf");
+        }
     }
 }
 

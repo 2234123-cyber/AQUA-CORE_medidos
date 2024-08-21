@@ -264,7 +264,7 @@ namespace AQUA_CORE.Servicios
                     encabezadosEstilo.VerticalAlignment = ExcelVerticalAlignment.Center;
                     encabezadosEstilo.Border.Bottom.Style = ExcelBorderStyle.Thin;
 
-                    worksheet.Cells[5, 1].Value = "ID Pais";
+                    worksheet.Cells[5, 1].Value = "ID Estado";
                     worksheet.Cells[5, 2].Value = "Clave de Estado";
                     worksheet.Cells[5, 3].Value = "Estado";
                     worksheet.Cells[5, 4].Value = "ID del Pais";
@@ -273,7 +273,7 @@ namespace AQUA_CORE.Servicios
                     int row = 6;
                     foreach (var estado in estados)
                     {
-                        worksheet.Cells[row, 1].Value = estado.IDPais;
+                        worksheet.Cells[row, 1].Value = estado.IDEstado;
                         worksheet.Cells[row, 2].Value = estado.c_estado;
                         worksheet.Cells[row, 3].Value = estado.Estado;
                         worksheet.Cells[row, 4].Value = estado.IDPais;

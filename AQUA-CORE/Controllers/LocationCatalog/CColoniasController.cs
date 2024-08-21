@@ -29,12 +29,14 @@ namespace AQUA_CORE.Controllers
 
         private readonly IRepositorioColonias repositoriocolonias;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-        public CColoniasController(IRepositorioColonias repositorioColonias, IRespositorioDatosEmpresa datosEmpresaService)
+        public CColoniasController(IRepositorioColonias repositorioColonias, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
 
             this.repositoriocolonias = repositorioColonias;
             this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -210,6 +212,65 @@ namespace AQUA_CORE.Controllers
         }
 
 
+
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CColonias> listaColonias = await repositoriocolonias.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaColonias, "IDColonia", "C_Colonia")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFColonia()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CColonias> enumerableColonia = await repositoriocolonias.ObtenerListado();
+            List<CColonias> listadoColonia = enumerableColonia.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoColonia);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteColonias.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var colonia = await repositoriocolonias.ObtenerDetalleAsync(selectedData);
+
+            if (colonia == null)
+            {
+                return NotFound("La Colonia seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CColonias> { colonia });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteColonia_{selectedData}.pdf");
+        }
     }
 }
 

@@ -29,13 +29,15 @@ namespace AQUA_CORE.Controllers
 
         private readonly IRepositorioTipoContrato _repositoriotipocontrato;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
 
-        public CTipocontratoesController(IRepositorioTipoContrato repositorioTipoContrato, IRespositorioDatosEmpresa datosEmpresaService)
+        public CTipocontratoesController(IRepositorioTipoContrato repositorioTipoContrato, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
 
             this._repositoriotipocontrato = repositorioTipoContrato;
             this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -216,6 +218,63 @@ namespace AQUA_CORE.Controllers
         }
 
 
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CTipocontrato> listaContrato = await _repositoriotipocontrato.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaContrato, "IDTipoContrato", "ClaveTipoContrato")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFTipoContrato()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CTipocontrato> enumerableContrato = await _repositoriotipocontrato.ObtenerListado();
+            List<CTipocontrato> listadoContrato = enumerableContrato.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoContrato);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteTipoContrato.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var contrato = await _repositoriotipocontrato.ObtenerDetalleAsync(selectedData);
+
+            if (contrato == null)
+            {
+                return NotFound("El Tipo Contrato seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CTipocontrato> { contrato });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteTipoContrato_{selectedData}.pdf");
+        }
     }
 }
 

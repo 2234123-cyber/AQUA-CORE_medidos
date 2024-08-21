@@ -1,0 +1,54 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.Models.GenerarReportePDF
+
+    @{
+        ViewData["Title"] = "Generar Reporte PDF";
+        Layout = "~/Views/shared/Catalogos.cshtml";
+    }
+
+    <div class="card-mt">
+        <div class="card-header">Generar Reporte PDF</div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <!-- Formulario para seleccionar un estado y generar el reporte PDF -->
+                    <form asp-action="GenerarReportePDFEspecifico" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="selectedData" class="control-label">Seleccionar Estado Toma</label>
+                            @Html.DropDownListFor(model => model.selectedData, Model.ItemsList, "Selecciona un Estado Toma", new { @class = "form-control" })
+                            
+                            <span asp-validation-for="selectedData" class="text-danger"></span>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <input type="submit" value="Generar PDF de Estado Toma Seleccionado" class="btn btn-primary w-100" />
+                        </div>
+                    </form>
+                </div>
+
+                <div class="col-md-6">
+                    <!-- Formulario para generar un PDF con todos los estados -->
+                    <form asp-action="GenerarReportePDFEstadoToma" method="post">
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <button type="submit" class="btn btn-info" style="width: 75%;">Generar PDF Estado Toma</button>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+            <br />
+            <!-- Botón de regreso -->
+            <div class="d-flex justify-content-end">
+                <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+</div>

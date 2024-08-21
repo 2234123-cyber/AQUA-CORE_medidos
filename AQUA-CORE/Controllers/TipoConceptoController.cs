@@ -20,6 +20,7 @@ using Microsoft.EntityFrameworkCore;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace AQUA_CORE.Controllers
 {
@@ -28,13 +29,15 @@ namespace AQUA_CORE.Controllers
 
         private readonly IRepositorioTipoConcepto repositoriotipoconcepto;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
 
-        public TipoConceptoController(IRepositorioTipoConcepto repositoriotipoconcepto, IRespositorioDatosEmpresa datosEmpresaService)
+        public TipoConceptoController(IRepositorioTipoConcepto repositoriotipoconcepto, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
 
             this.repositoriotipoconcepto = repositoriotipoconcepto;
             this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -213,6 +216,64 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CTipoConcepto> listaTipoConcepto = await repositoriotipoconcepto.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaTipoConcepto, "idc_tipoconcepto", "descripicion")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFTipoConcepto()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CTipoConcepto> enumerableTipoConcepto = await repositoriotipoconcepto.ObtenerListado();
+            List<CTipoConcepto> listadoTipoConcepto = enumerableTipoConcepto.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoTipoConcepto);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteTipoConcepto.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var tipoConcepto = await repositoriotipoconcepto.ObtenerDetalleAsync(selectedData.ToString());
+
+            if (tipoConcepto == null)
+            {
+                return NotFound("El Tipo Concepto seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CTipoConcepto> { tipoConcepto });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteTipoConcepto_{selectedData}.pdf");
+        }
 
     }
 }

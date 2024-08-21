@@ -29,11 +29,14 @@ namespace AQUA_CORE.Controllers.LocationCatalog
         private readonly IRepositorioMunicipio _repositoriomunicipio;
         private readonly IRepositorioEstados _repositorioestados;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
-        public CMunicipiosController(IRepositorioMunicipio RepositorioMunicipio, IRepositorioEstados repositorioEstados, IRespositorioDatosEmpresa datosEmpresaService)
+        private readonly IPdfServicioCatalogo _pdfService;
+
+        public CMunicipiosController(IRepositorioMunicipio RepositorioMunicipio, IRepositorioEstados repositorioEstados, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
             this._repositoriomunicipio = RepositorioMunicipio;
             this._repositorioestados = repositorioEstados;
             this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
 
@@ -163,6 +166,69 @@ namespace AQUA_CORE.Controllers.LocationCatalog
                 return View("Error");
             }
         }
+
+
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<vista_municipio> listamunicipio = await _repositoriomunicipio.ObtenerListadoV();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listamunicipio, "IDMunicipio", "C_Municipio")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFMunicipio()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<vista_municipio> enumerablemunicipio = await _repositoriomunicipio.ObtenerListadoV();
+            List<vista_municipio> listadoMunicipio = enumerablemunicipio.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoMunicipio);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteMunicipio.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var municipio = await _repositoriomunicipio.ObtenerDetalleVistaAsync(selectedData);
+
+            if (municipio == null)
+            {
+                return NotFound("El Municipio seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<vista_municipio> {municipio});
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteMunicipio_{selectedData}.pdf");
+        }
+
+
+
 
 
         // GET: CMunicipios/Delete/5

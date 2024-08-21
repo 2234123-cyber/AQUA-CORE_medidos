@@ -11,6 +11,7 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(CMunicipio objMunicipio);
         Task<IEnumerable<CMunicipio>> ObtenerListado();
         Task<IEnumerable<vista_municipio>> ObtenerListadoV();
+        Task<vista_municipio> ObtenerDetalleVistaAsync(int id);
 
         Task<CMunicipio> ObtenerDetalleAsync(int id);
         Task ModificarAsync(CMunicipio objMunicipio);
@@ -122,6 +123,48 @@ namespace AQUA_CORE.Servicios
             }
 
             return listado;
+        }
+
+
+        public async Task<vista_municipio> ObtenerDetalleVistaAsync(int id)
+        {
+            vista_municipio municipioDetalle = new vista_municipio();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vista_municipio WHERE IDMunicipio = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                municipioDetalle = new vista_municipio
+                                {
+                                    IDMunicipio = (int)reader["IDMunicipio"],
+                                    C_Municipio = (string)reader["C_Municipio"],
+                                    Estado = (string)reader["Estado"],
+                                    Descripcion = (string)reader["Descripcion"]
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalles de vista_municipio: {ex.Message}");
+                throw;
+            }
+
+            return municipioDetalle;
         }
 
 

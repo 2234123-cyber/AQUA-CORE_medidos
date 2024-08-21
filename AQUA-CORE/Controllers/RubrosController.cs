@@ -20,6 +20,7 @@ using Microsoft.EntityFrameworkCore;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace AQUA_CORE.Controllers
 {
@@ -28,13 +29,15 @@ namespace AQUA_CORE.Controllers
 
         private readonly IRepositorioRubros repositoriorubros;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
 
-        public RubrosController(IRepositorioRubros repositoriorubros, IRespositorioDatosEmpresa datosEmpresaService)
+        public RubrosController(IRepositorioRubros repositoriorubros, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
 
             this.repositoriorubros = repositoriorubros;
             this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -200,6 +203,65 @@ namespace AQUA_CORE.Controllers
                 ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
                 return View("Error");
             }
+        }
+
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CRubros> listaRubros = await repositoriorubros.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaRubros, "id_Rubros", "Descripcion")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFRubros()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CRubros> enumerableRubros = await repositoriorubros.ObtenerListado();
+            List<CRubros> listadoRubros = enumerableRubros.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoRubros);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteRubros.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var rubro = await repositoriorubros.ObtenerDetalleAsync(selectedData.ToString());
+
+            if (rubro == null)
+            {
+                return NotFound("El Rubro seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CRubros> { rubro });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteRubro_{selectedData}.pdf");
         }
     }
 

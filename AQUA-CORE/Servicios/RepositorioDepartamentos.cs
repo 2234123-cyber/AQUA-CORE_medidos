@@ -14,8 +14,7 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(CDepartamentos objDepartamentos);
         Task<IEnumerable<CDepartamentos>> ObtenerListado();
         Task<IEnumerable<vista_departamentos>> ObtenerListadoV();
-
-
+        Task<vista_departamentos> ObtenerDetalleAsyncVista(int idDepartamentos);
         Task ModificarAsync(CDepartamentos objDepartamentos);
         Task<CDepartamentos> ObtenerDetalleAsync(int idDepartamentos);
         Task EliminarAsync(int idDepartamentos);
@@ -132,6 +131,52 @@ namespace AQUA_CORE.Servicios
             }
 
             return listado;
+        }
+
+        public async Task<vista_departamentos> ObtenerDetalleAsyncVista(int idDepartamentos)
+        {
+            vista_departamentos departamentoDetalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM  vista_departamentos WHERE id_Departamento = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", idDepartamentos);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                departamentoDetalle = new vista_departamentos
+
+                                {
+
+                                    idDepartamento = (int)reader["id_Departamento"],
+                                    Nombre_Departamento = (string)reader["Nombre_Departamento"],
+                                    Responsable = (string)reader["Responsable"],
+                                    Clave_Departamento = (string)reader["Clave_Departamento"],
+                                    Activo = reader.GetBoolean(reader.GetOrdinal("Activo")),
+                                    Nombre_Rol = (string)reader["Nombre_Rol"]
+
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return departamentoDetalle;
         }
 
 

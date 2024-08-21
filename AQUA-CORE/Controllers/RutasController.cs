@@ -1,4 +1,5 @@
 ﻿
+
 using AQUA_CORE.Servicios;
 using iText.IO.Image;
 using iText.Kernel.Colors;
@@ -32,14 +33,16 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioRutas _repositoriorutas;
         private readonly IRepositorioRegion _repositorioregion;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
 
-        public RutasController(IRepositorioRutas repositorioRutas, IRepositorioRegion repositorioregion, IRespositorioDatosEmpresa datosEmpresaService)
+        public RutasController(IRepositorioRutas repositorioRutas, IRepositorioRegion repositorioregion, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
 
             this._repositoriorutas = repositorioRutas;
             this._repositorioregion = repositorioregion;
             this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -225,6 +228,64 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<vrutas> listaRutas = await _repositoriorutas.ObtenerListadoV();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaRutas, "id_ruta", "Ruta")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFEstado()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<vrutas> enumerableRuta = await _repositoriorutas.ObtenerListadoV();
+            List<vrutas> listadoRuta = enumerableRuta.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoRuta);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteRutas.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del ruta seleccionado
+            var ruta = await _repositoriorutas.ObtenerDetalleVistaAsync(selectedData);
+
+            if (ruta == null)
+            {
+                return NotFound("La Ruta seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el ruta específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<vrutas> { ruta });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteRuta_{selectedData}.pdf");
+        }
 
     }
 }

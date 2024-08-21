@@ -28,11 +28,13 @@ namespace AQUA_CORE.Controllers
     {
         private readonly IRepositorioBrigada _repositoriobrigada;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-        public CBrigadaController(IRepositorioBrigada repositorioBrigada, IRespositorioDatosEmpresa datosEmpresaService)
+        public CBrigadaController(IRepositorioBrigada repositorioBrigada, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
             this._repositoriobrigada = repositorioBrigada;
             this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -211,6 +213,66 @@ namespace AQUA_CORE.Controllers
                 return View("Error");
             }
         }
+
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CBrigadum> listaBrigada = await _repositoriobrigada.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaBrigada, "id", "NOMBRE")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFBrigada()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CBrigadum> enumerableBrigada = await _repositoriobrigada.ObtenerListado();
+            List<CBrigadum> listadoBrigada = enumerableBrigada.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoBrigada);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteBrigada.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var brigada = await _repositoriobrigada.ObtenerDetalleAsync(selectedData.ToString());
+
+            if (brigada == null)
+            {
+                return NotFound("El Estado seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CBrigadum> { brigada });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteBrigada_{selectedData}.pdf");
+        }
+
 
 
     }

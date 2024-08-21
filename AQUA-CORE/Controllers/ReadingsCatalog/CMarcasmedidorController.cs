@@ -28,11 +28,13 @@ namespace AQUA_CORE.Controllers
     {
         private readonly IRepositorioMarcaMedidor _repositoriomarcamedidor;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-        public CMarcasmedidorController(IRepositorioMarcaMedidor repositorioMarcaMedidor, IRespositorioDatosEmpresa datosEmpresaService)
+        public CMarcasmedidorController(IRepositorioMarcaMedidor repositorioMarcaMedidor, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
             this._repositoriomarcamedidor = repositorioMarcaMedidor;
             this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -214,6 +216,63 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CMarcasmedidor> listaMarcamedidor = await _repositoriomarcamedidor.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaMarcamedidor, "IdMarcaMedidor", "descripcion")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFMarcaMedidor()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CMarcasmedidor> enumerablemarca = await _repositoriomarcamedidor.ObtenerListado();
+            List<CMarcasmedidor> listadoMarcamedidor = enumerablemarca.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoMarcamedidor);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteMarcaMedidor.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var marca = await _repositoriomarcamedidor.ObtenerDetalleAsync(selectedData);
+
+            if (marca == null)
+            {
+                return NotFound("El Lecturista seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CMarcasmedidor> { marca });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteMarcamedidor_{selectedData}.pdf");
+        }
 
     }
 }
