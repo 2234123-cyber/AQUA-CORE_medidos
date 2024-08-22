@@ -184,6 +184,46 @@ namespace AQUA_CORE.Servicios
                         AddConceptosContent(document, data.Cast<vista_conceptos>().ToList());
                         break;
 
+                    case nameof(CTipoiva):
+                        AddTituloContent(document, "Listado de Tipo IVA");
+                        AddTipoIVAContent(document, data.Cast<CTipoiva>().ToList());
+                        break;
+
+                    case nameof(CUsocfdi):
+                        AddTituloContent(document, "Listado de Uso CFDI");
+                        AddUsoCFDIContent(document, data.Cast<CUsocfdi>().ToList());
+                        break;
+
+                    case nameof(CFormapago):
+                        AddTituloContent(document, "Listado de Forma Pago");
+                        AddUsoFormaPagoContent(document, data.Cast<CFormapago>().ToList());
+                        break;
+
+                    case nameof(CMetodopago):
+                        AddTituloContent(document, "Listado de Metodo Pago");
+                        AddMetodoPagoContent(document, data.Cast<CMetodopago>().ToList());
+                        break;
+
+                    case nameof(CCondicionesPago):
+                        AddTituloContent(document, "Listado de Condiciones Pago");
+                        AddCondicionesPagoContent(document, data.Cast<CCondicionesPago>().ToList());
+                        break;
+
+                    case nameof(CRegimenfiscal):
+                        AddTituloContent(document, "Listado de Regimen Fiscal");
+                        AddRegimenFiscalContent(document, data.Cast<CRegimenfiscal>().ToList());
+                        break;
+
+                    case nameof(CClaveproductoservicio):
+                        AddTituloContent(document, "Listado de Clave Producto Servicio");
+                        AddProductoServicioContent(document, data.Cast<CClaveproductoservicio>().ToList());
+                        break;
+
+                    case nameof(CClaveunidad):
+                        AddTituloContent(document, "Listado de Clave Unidad");
+                        AddUnidadContent(document, data.Cast<CClaveunidad>().ToList());
+                        break;
+
                     default:
                         throw new ArgumentException("Tipo de datos no soportado");
                 }
@@ -298,8 +338,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -333,8 +373,8 @@ namespace AQUA_CORE.Servicios
         private void AddEstadoContent(Document document, List<CEstado> estadoList)
         {
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Espacio para evitar superposición
             document.Add(new Paragraph("\n").SetFontSize(12));
@@ -381,8 +421,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -426,8 +466,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -469,8 +509,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -513,8 +553,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -557,8 +597,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -597,13 +637,12 @@ namespace AQUA_CORE.Servicios
         }
 
 
-
         private void AddRutasContent(Document document, List<vrutas> rutaList)
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -656,8 +695,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -699,8 +738,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -741,8 +780,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -785,8 +824,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -828,8 +867,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -869,8 +908,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -910,8 +949,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -953,8 +992,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -994,8 +1033,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1039,8 +1078,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1086,8 +1125,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1127,8 +1166,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1170,8 +1209,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1211,8 +1250,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1252,8 +1291,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1301,8 +1340,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1342,8 +1381,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1385,24 +1424,20 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 9;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2,2,2,2,2,2,2,2,2,2,2,2 })).UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2,2,2,2,2,2,2,2,2 })).UseAllAvailableWidth();
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("ID Tipo Concepto").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(new Cell().Add(new Paragraph("Descripción").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(new Cell().Add(new Paragraph("Monto Inicial").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(new Cell().Add(new Paragraph("Descripcion Rubro").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("Sistema").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(new Cell().Add(new Paragraph("Descripcion Concepto").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(new Cell().Add(new Paragraph("AplicaIVA").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(new Cell().Add(new Paragraph("Cuenta contable").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("VSM").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("Obsoleto").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(new Cell().Add(new Paragraph("Unidad Sat").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(new Cell().Add(new Paragraph("Clave Sat").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(new Cell().Add(new Paragraph("Porcentaje").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
@@ -1410,16 +1445,12 @@ namespace AQUA_CORE.Servicios
             // Añadir las filas con los datos de la lista
             foreach (var concepto in conceptosList)
             {
-                table.AddCell(new Cell().Add(new Paragraph(concepto.Id_Concepto.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(concepto.Descripcion_concepto).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(concepto.Monto_Inicial.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(concepto.Descripcion_rubro).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(concepto.Sistema.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(concepto.descripicion_TC).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(concepto.AplicaIVA.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(concepto.cta_cont).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(concepto.vsm.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(concepto.obsoleto.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(concepto.unidadsat).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(concepto.clavesat).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(concepto.porcentaje.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
@@ -1442,5 +1473,351 @@ namespace AQUA_CORE.Servicios
             document.Add(new Paragraph($"Descripcion_concepto: {objconceptos.Descripcion_concepto}"));
 
         }
+
+
+        private void AddTipoIVAContent(Document document, List<CTipoiva> tipoIVAList)
+        {
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize10 = 9;
+            float fontSize9 = 7;
+
+            // Crear una tabla con tres columnas
+            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 2 })).UseAllAvailableWidth();
+
+            // Agregar los encabezados de está tabla en particular
+            table.AddHeaderCell(new Cell().Add(new Paragraph("ID Tipo IVA").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Tasa").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Descripcion Tipo IVA").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+
+            // Añadir las filas con los datos de la lista
+            foreach (var tipoiva in tipoIVAList)
+            {
+                table.AddCell(new Cell().Add(new Paragraph(tipoiva.IDTipoIva.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(tipoiva.Tasa.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(tipoiva.Descripcion).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+       
+            }
+
+
+            // Se crea un contenedor al que se agrega la tabka y despues se agrega el contenedor al documento
+            Div div = new Div().Add(table);
+            div.SetFixedPosition(20, 410, 580); // X, Y, Width (ajustar según sea necesario)
+
+            document.Add(div);
+
+        }
+
+        private void AddTipoIVAContent(Document document, CTipoiva objTipoIVA)
+        {
+
+            document.Add(new Paragraph($"IDTipoIva: {objTipoIVA.IDTipoIva}"));
+            document.Add(new Paragraph($"Tasa: {objTipoIVA.Tasa}"));
+
+        }
+
+
+        private void AddUsoCFDIContent(Document document, List<CUsocfdi> CFDIList)
+        {
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize10 = 9;
+            float fontSize9 = 7;
+
+            // Crear una tabla con tres columnas
+            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 2})).UseAllAvailableWidth();
+
+            // Agregar los encabezados de está tabla en particular
+            table.AddHeaderCell(new Cell().Add(new Paragraph("ID Uso CFDI").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Clave CFDI").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Descripcion Uso CFDI").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+
+            // Añadir las filas con los datos de la lista
+            foreach (var CFDI in CFDIList)
+            {
+                table.AddCell(new Cell().Add(new Paragraph(CFDI.IDUsoCFDI.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(CFDI.ClaveCFDI.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(CFDI.Descripcion).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+
+            }
+
+
+            // Se crea un contenedor al que se agrega la tabka y despues se agrega el contenedor al documento
+            Div div = new Div().Add(table);
+            div.SetFixedPosition(20, 410, 580); // X, Y, Width (ajustar según sea necesario)
+
+            document.Add(div);
+
+        }
+
+        private void AddUsoCFDIContent(Document document, CUsocfdi objUsoCFDI)
+        {
+
+            document.Add(new Paragraph($"IDUsoCFDI: {objUsoCFDI.IDUsoCFDI}"));
+            document.Add(new Paragraph($"ClaveCFDI: {objUsoCFDI.ClaveCFDI}"));
+
+        }
+
+
+        private void AddUsoFormaPagoContent(Document document, List<CFormapago> formapagoList)
+        {
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize10 = 9;
+            float fontSize9 = 7;
+
+            // Crear una tabla con tres columnas
+            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 2})).UseAllAvailableWidth();
+
+            // Agregar los encabezados de está tabla en particular
+            table.AddHeaderCell(new Cell().Add(new Paragraph("ID Forma Pago").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Clave Forma Pago").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Descripcion Uso CFDI").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+
+            // Añadir las filas con los datos de la lista
+            foreach (var formapago in formapagoList)
+            {
+                table.AddCell(new Cell().Add(new Paragraph(formapago.IDFormaPago.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(formapago.ClaveFormaPago.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(formapago.Descripcion).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+
+            }
+
+
+            // Se crea un contenedor al que se agrega la tabka y despues se agrega el contenedor al documento
+            Div div = new Div().Add(table);
+            div.SetFixedPosition(20, 410, 580); // X, Y, Width (ajustar según sea necesario)
+
+            document.Add(div);
+
+        }
+
+        private void AddUsoFormaPagoContent(Document document, CFormapago objformapago)
+        {
+
+            document.Add(new Paragraph($"IDFormaPago: {objformapago.IDFormaPago}"));
+            document.Add(new Paragraph($"ClaveFormaPago: {objformapago.ClaveFormaPago}"));
+
+        }
+
+
+        private void AddMetodoPagoContent(Document document, List<CMetodopago> metodopagoList)
+        {
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize10 = 9;
+            float fontSize9 = 7;
+
+            // Crear una tabla con tres columnas
+            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 2 })).UseAllAvailableWidth();
+
+            // Agregar los encabezados de está tabla en particular
+            table.AddHeaderCell(new Cell().Add(new Paragraph("ID Metodo Pago").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Clave Metodo Pago").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Descripcion Metodo Pago").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+
+            // Añadir las filas con los datos de la lista
+            foreach (var metodopago in metodopagoList)
+            {
+                table.AddCell(new Cell().Add(new Paragraph(metodopago.IDMetodoPago.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(metodopago.ClaveMetodoPago.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(metodopago.Descripcion).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+
+            }
+
+
+            // Se crea un contenedor al que se agrega la tabka y despues se agrega el contenedor al documento
+            Div div = new Div().Add(table);
+            div.SetFixedPosition(20, 410, 580); // X, Y, Width (ajustar según sea necesario)
+
+            document.Add(div);
+
+        }
+
+        private void AddMetodoPagoContent(Document document, CMetodopago objmetodopago)
+        {
+
+            document.Add(new Paragraph($"IDMetodoPago: {objmetodopago.IDMetodoPago}"));
+            document.Add(new Paragraph($"ClaveMetodoPago: {objmetodopago.ClaveMetodoPago}"));
+
+        }
+
+
+        private void AddCondicionesPagoContent(Document document, List<CCondicionesPago> conpagoList)
+        {
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize10 = 9;
+            float fontSize9 = 7;
+
+            // Crear una tabla con tres columnas
+            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 2, 2 })).UseAllAvailableWidth();
+
+            // Agregar los encabezados de está tabla en particular
+            table.AddHeaderCell(new Cell().Add(new Paragraph("ID Condiciones Pago").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Clave Condiciones Pago").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Descripcion Condiciones Pago").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Dias Crédito").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+
+            // Añadir las filas con los datos de la lista
+            foreach (var conpago in conpagoList)
+            {
+                table.AddCell(new Cell().Add(new Paragraph(conpago.id_condicionesPago.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(conpago.ClaveCondicionesPago.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(conpago.Descripcion).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(conpago.Dias_Credito.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+
+            }
+
+
+            // Se crea un contenedor al que se agrega la tabka y despues se agrega el contenedor al documento
+            Div div = new Div().Add(table);
+            div.SetFixedPosition(20, 410, 580); // X, Y, Width (ajustar según sea necesario)
+
+            document.Add(div);
+
+        }
+
+        private void AddCondicionesPagoContent(Document document, CCondicionesPago objconpago)
+        {
+            document.Add(new Paragraph($"id_condicionesPago: {objconpago.id_condicionesPago}"));
+            document.Add(new Paragraph($"ClaveCondicionesPago: {objconpago.ClaveCondicionesPago}"));
+        }
+
+
+        private void AddRegimenFiscalContent(Document document, List<CRegimenfiscal> RegimenList)
+        {
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize10 = 9;
+            float fontSize9 = 7;
+
+            // Crear una tabla con tres columnas
+            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 2, 2, 2 })).UseAllAvailableWidth();
+
+            // Agregar los encabezados de está tabla en particular
+            table.AddHeaderCell(new Cell().Add(new Paragraph("ID Regimen Fiscal").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Clave Regimen Fiscal").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Descripcion ").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Aplica Fisica").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Aplica Moral").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+
+            // Añadir las filas con los datos de la lista
+            foreach (var regimen in RegimenList)
+            {
+                table.AddCell(new Cell().Add(new Paragraph(regimen.IDRegimenFiscal.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(regimen.ClaveRegimenFiscal.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(regimen.Descripcion).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(regimen.AplicaFisica.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(regimen.AplicaMoral.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+
+            }
+
+
+            // Se crea un contenedor al que se agrega la tabka y despues se agrega el contenedor al documento
+            Div div = new Div().Add(table);
+            div.SetFixedPosition(20, 410, 580); // X, Y, Width (ajustar según sea necesario)
+
+            document.Add(div);
+
+        }
+
+        private void AddRegimenFiscalContent(Document document, CRegimenfiscal objregimen)
+        {
+            document.Add(new Paragraph($"IDRegimenFiscal: {objregimen.IDRegimenFiscal}"));
+            document.Add(new Paragraph($"ClaveRegimenFiscal: {objregimen.ClaveRegimenFiscal}"));
+        }
+
+
+        private void AddProductoServicioContent(Document document, List<CClaveproductoservicio> servicioList)
+        {
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize10 = 9;
+            float fontSize9 = 7;
+
+            // Crear una tabla con tres columnas
+            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 2})).UseAllAvailableWidth();
+
+            // Agregar los encabezados de está tabla en particular
+            table.AddHeaderCell(new Cell().Add(new Paragraph("ID Producto Servicio").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Clave Producto Servicio").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Descripcion ").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+   
+            // Añadir las filas con los datos de la lista
+            foreach (var producto in servicioList)
+            {
+                table.AddCell(new Cell().Add(new Paragraph(producto.IDProdServ.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(producto.ClaveProdServ.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(producto.Descripcion).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+
+            }
+
+
+            // Se crea un contenedor al que se agrega la tabka y despues se agrega el contenedor al documento
+            Div div = new Div().Add(table);
+            div.SetFixedPosition(20, 410, 580); // X, Y, Width (ajustar según sea necesario)
+
+            document.Add(div);
+        }
+
+        private void AddProductoServicioContent(Document document, CClaveproductoservicio objservicio)
+        {
+            document.Add(new Paragraph($"IDProdServ: {objservicio.IDProdServ}"));
+            document.Add(new Paragraph($"ClaveProdServ: {objservicio.ClaveProdServ}"));
+        }
+
+
+
+        private void AddUnidadContent(Document document, List<CClaveunidad> unidadList)
+        {
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize10 = 9;
+            float fontSize9 = 7;
+
+            // Crear una tabla con tres columnas
+            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 2, 2 })).UseAllAvailableWidth();
+
+            // Agregar los encabezados de está tabla en particular
+            table.AddHeaderCell(new Cell().Add(new Paragraph("ID Clave Unidad").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Clave Unidad").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Nombre").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Tipo").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+
+            // Añadir las filas con los datos de la lista
+            foreach (var unidad in unidadList)
+            {
+                table.AddCell(new Cell().Add(new Paragraph(unidad.IDClaveUnidad.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(unidad.ClaveUnidad.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(unidad.Nombre).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(unidad.Tipo).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
+
+            }
+
+
+            // Se crea un contenedor al que se agrega la tabka y despues se agrega el contenedor al documento
+            Div div = new Div().Add(table);
+            div.SetFixedPosition(20, 410, 580); // X, Y, Width (ajustar según sea necesario)
+
+            document.Add(div);
+        }
+
+        private void AddUnidadContent(Document document, CClaveunidad objunidad)
+        {
+            document.Add(new Paragraph($"IDClaveUnidad: {objunidad.IDClaveUnidad}"));
+            document.Add(new Paragraph($"ClaveUnidad: {objunidad.ClaveUnidad}"));
+        }
+
     }
+
+
 }

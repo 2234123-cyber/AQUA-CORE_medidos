@@ -29,13 +29,16 @@ namespace AQUA_CORE.Controllers
 
         private readonly IRepositorioUsoCFDI _repositoriousocfdi;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
 
-        public CUsocfdisController(IRepositorioUsoCFDI repositorioUsoCFDI, IRespositorioDatosEmpresa datosEmpresaService)
+        public CUsocfdisController(IRepositorioUsoCFDI repositorioUsoCFDI, IRespositorioDatosEmpresa datosEmpresaService,IPdfServicioCatalogo pdfService)
         {
 
             this._repositoriousocfdi = repositorioUsoCFDI;
             this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
+
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -214,6 +217,66 @@ namespace AQUA_CORE.Controllers
                 return View("Error");
             }
         }
+
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CUsocfdi> listaUsoCFDI = await _repositoriousocfdi.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaUsoCFDI, "IDUsoCFDI", "ClaveCFDI")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFUsoCFDI()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CUsocfdi> enumerableUsoCFDI = await _repositoriousocfdi.ObtenerListado();
+            List<CUsocfdi> listadocfdi = enumerableUsoCFDI.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadocfdi);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteUsoCFDI.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var usocfdi = await _repositoriousocfdi.ObtenerDetalleAsync(selectedData);
+
+            if (usocfdi == null)
+            {
+                return NotFound("El Uso CFDI seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CUsocfdi> { usocfdi });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteUsoCFDI_{selectedData}.pdf");
+        }
+
 
 
     }
