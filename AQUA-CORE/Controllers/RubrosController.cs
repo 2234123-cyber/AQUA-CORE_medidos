@@ -208,7 +208,7 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> GenerarReportePDF()
         {
-            // Obtener la lista de algoritmos desde el repositorio
+            // Obtener la lista de Rubros desde el repositorio
             IEnumerable<CRubros> listaRubros = await repositoriorubros.ObtenerListado();
 
             // Crear el modelo que será pasado a la vista
@@ -244,7 +244,7 @@ namespace AQUA_CORE.Controllers
         [HttpPost]
         public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
         {
-            // Obtener el detalle del estado seleccionado
+            // Obtener el detalle del Rubro seleccionado
             var rubro = await repositoriorubros.ObtenerDetalleAsync(selectedData.ToString());
 
             if (rubro == null)
@@ -252,7 +252,7 @@ namespace AQUA_CORE.Controllers
                 return NotFound("El Rubro seleccionado no fue encontrado.");
             }
 
-            // Generar el reporte PDF con el estado específico
+            // Generar el reporte PDF con el Rubro específico
             byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CRubros> { rubro });
 
             if (pdfBytes == null || pdfBytes.Length == 0)

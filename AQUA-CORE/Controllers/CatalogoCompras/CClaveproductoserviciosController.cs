@@ -29,12 +29,14 @@ namespace AQUA_CORE.Controllers
 
         private readonly IRepositorioClaveproducto _repositorioclaveproducto;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
 
-        public CClaveproductoservicios(IRepositorioClaveproducto repositorioClaveproducto, IRespositorioDatosEmpresa datosEmpresaService)
+        public CClaveproductoservicios(IRepositorioClaveproducto repositorioClaveproducto, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
             this._repositorioclaveproducto = repositorioClaveproducto;
             this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -205,6 +207,66 @@ namespace AQUA_CORE.Controllers
                 return View("Error");
             }
         }
+
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CClaveproductoservicio> listaproducto = await _repositorioclaveproducto.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaproducto, "IDProdServ", "ClaveProdServ")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFClaveProductoServicio()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CClaveproductoservicio> enumerableproducto = await _repositorioclaveproducto.ObtenerListado();
+            List<CClaveproductoservicio> listadoProducto = enumerableproducto.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoProducto);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteProducto.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var producto = await _repositorioclaveproducto.ObtenerDetalleAsync(selectedData.ToString());
+
+            if (producto == null)
+            {
+                return NotFound("La clave producto servicio seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CClaveproductoservicio> { producto });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteProductoServicio_{selectedData}.pdf");
+        }
+
 
 
     }

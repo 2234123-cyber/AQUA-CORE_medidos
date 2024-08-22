@@ -28,11 +28,13 @@ namespace AQUA_CORE.Controllers
     {
         private readonly IRepositorioFormaPago _repositorioformapago;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-        public CFormapagoesController(IRepositorioFormaPago repositorioFormaPago, IRespositorioDatosEmpresa datosEmpresaService)
+        public CFormapagoesController(IRepositorioFormaPago repositorioFormaPago, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
             this._repositorioformapago = repositorioFormaPago;
             this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -212,6 +214,65 @@ namespace AQUA_CORE.Controllers
                 ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
                 return View("Error");
             }
+        }
+
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CFormapago> listaformaPago = await _repositorioformapago.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaformaPago, "IDFormaPago", "ClaveFormaPago")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFFormaPago()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CFormapago> enumerablePago = await _repositorioformapago.ObtenerListado();
+            List<CFormapago> listadoFormaPago = enumerablePago.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoFormaPago);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteFormaPago.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var pago = await _repositorioformapago.ObtenerDetalleAsync(selectedData);
+
+            if (pago == null)
+            {
+                return NotFound("La Forma Pago seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CFormapago> { pago });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteFormaPago_{selectedData}.pdf");
         }
 
 
