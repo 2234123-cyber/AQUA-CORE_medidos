@@ -28,13 +28,16 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioClaveunidad _repositorioclaveunidad;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
 
-        public CClaveunidads(IRepositorioClaveunidad repositorioClaveunidad)
+        public CClaveunidads(IRepositorioClaveunidad repositorioClaveunidad, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
 
             this._repositorioclaveunidad = repositorioClaveunidad;
-        
+            this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -143,8 +146,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var unidadVista = await _repositorioclaveunidad.ObtenerListado();
-                var stream = await _repositorioclaveunidad.GenerarCatalogoExcelAsync(unidadVista);
+                var stream = await _repositorioclaveunidad.GenerarCatalogoExcelAsync(unidadVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_ClaveUnidad.xlsx");
             }
@@ -207,6 +211,65 @@ namespace AQUA_CORE.Controllers
                 ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
                 return View("Error");
             }
+        }
+
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CClaveunidad> listaUnidad = await _repositorioclaveunidad.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaUnidad, "IDClaveUnidad", "ClaveUnidad")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFClaveUnidad()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CClaveunidad> enumerableUnidad = await _repositorioclaveunidad.ObtenerListado();
+            List<CClaveunidad> listadounidad = enumerableUnidad.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadounidad);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteUnidad.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var unidad = await _repositorioclaveunidad.ObtenerDetalleAsync(selectedData.ToString());
+
+            if (unidad == null)
+            {
+                return NotFound("La Clave Unidad seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CClaveunidad> { unidad });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteClaveUnidad_{selectedData}.pdf");
         }
 
 

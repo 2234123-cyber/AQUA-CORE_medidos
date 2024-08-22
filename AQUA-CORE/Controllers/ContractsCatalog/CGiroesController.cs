@@ -30,13 +30,16 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioGiro _repositoriogiro;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
 
-        public CGiroesController(IRepositorioGiro repositorioGiro)
+        public CGiroesController(IRepositorioGiro repositorioGiro, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
 
             this._repositoriogiro = repositorioGiro;
-
+            this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -186,8 +189,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var giroVista = await _repositoriogiro.ObtenerListado();
-                var stream = await _repositoriogiro.GenerarCatalogoExcelAsync(giroVista);
+                var stream = await _repositoriogiro.GenerarCatalogoExcelAsync(giroVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_giro.xlsx");
             }
@@ -254,6 +258,64 @@ namespace AQUA_CORE.Controllers
         }
 
 
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CGiro> listaGiro = await _repositoriogiro.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaGiro, "IDCodGir", "codgir")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFGiro()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CGiro> enumerableGiro = await _repositoriogiro.ObtenerListado();
+            List<CGiro> listadoGiro = enumerableGiro.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoGiro);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteGiro.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var giro = await _repositoriogiro.ObtenerDetalleAsync(selectedData);
+
+            if (giro == null)
+            {
+                return NotFound("El Giro seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CGiro> { giro });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteGiro_{selectedData}.pdf");
+        }
     }
 }
 

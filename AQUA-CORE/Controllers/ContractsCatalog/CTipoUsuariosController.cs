@@ -28,12 +28,15 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioTipoUsuario _repositoriotipousuario;
- 
-        public CTipoUsuariosController(IRepositorioTipoUsuario repositorioTipoUsuario)
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
+
+        public CTipoUsuariosController(IRepositorioTipoUsuario repositorioTipoUsuario, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
 
             this._repositoriotipousuario = repositorioTipoUsuario;
-            
+            this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -144,15 +147,16 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var tipousuarioVista = await _repositoriotipousuario.ObtenerListado();
-                var stream = await _repositoriotipousuario.GenerarCatalogoExcelAsync(tipousuarioVista);
+                var stream = await _repositoriotipousuario.GenerarCatalogoExcelAsync(tipousuarioVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_TipoUsuarios.xlsx");
             }
             catch (Exception ex)
             {
                 // Manejo de errores
-                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Tipo de Usuarios en Excel: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Tipo de Usuario en Excel: {ex.Message}";
                 return View("Error");
             }
         }
@@ -214,7 +218,63 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CTipoUsuario> listaTipoUsuario = await _repositoriotipousuario.ObtenerListado();
 
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaTipoUsuario, "id", "Descripcion")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFTipoUsuario()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CTipoUsuario> enumerableTipoUsuario = await _repositoriotipousuario.ObtenerListado();
+            List<CTipoUsuario> listadoTipoUsuario = enumerableTipoUsuario.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoTipoUsuario);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteTipoUsuario.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var tipousuario = await _repositoriotipousuario.ObtenerDetalleAsync(selectedData);
+
+            if (tipousuario == null)
+            {
+                return NotFound("El Tipo Usuario seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CTipoUsuario> { tipousuario });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteTipoUsuario_{selectedData}.pdf");
+        }
     }
 }
 

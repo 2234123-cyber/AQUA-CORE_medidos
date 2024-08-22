@@ -12,9 +12,11 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<vrutas>> ObtenerListadoV();
         Task ModificarAsync(Rutas objRutas);
         Task<Rutas> ObtenerDetalleAsync(int idRutas);
+        Task<vrutas> ObtenerDetalleVistaAsync(int id);
+
         Task EliminarAsync(int id);
 
-        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vrutas> rutas);
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vrutas> rutas, string nombreEmpresa);
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync(); // Agregar este método a la interfaz
         Task<string> ObtenerNombreEmpresaAsync();
@@ -122,6 +124,50 @@ namespace AQUA_CORE.Servicios
             }
 
             return listado;
+        }
+
+        public async Task<vrutas> ObtenerDetalleVistaAsync(int idRutas)
+        {
+            vrutas rutaDetalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vrutas WHERE id_ruta = @Id";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Id", idRutas);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                rutaDetalle = new vrutas
+                                {
+                                    id_ruta = (int)reader["id_ruta"],
+                                    Ruta = (string)reader["Ruta"],
+                                    REGION = (string)reader["REGION"],
+                                    TomaLec = (vTomaLecEnum)Enum.Parse(typeof(vTomaLecEnum), (string)reader["TomaLec"]),
+                                    Captura = (vCapturaEnum)Enum.Parse(typeof(vCapturaEnum), (string)reader["Captura"]),
+                                    Calculo = (vCalculoEnum)Enum.Parse(typeof(vCalculoEnum), (string)reader["Calculo"]),
+                                    Aplicacion = (vAplicacionEnum)Enum.Parse(typeof(vAplicacionEnum), (string)reader["Aplicacion"]),
+                                    Cierre = (vCierreEnum)Enum.Parse(typeof(vCierreEnum), (string)reader["Cierre"])
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return rutaDetalle;
         }
 
 
@@ -254,7 +300,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vrutas> rutas)
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vrutas> rutas, string nombreEmpresa)
         {
             try
             {
@@ -284,7 +330,7 @@ namespace AQUA_CORE.Servicios
 
                     // Establecer el nombre de la organización
                     worksheet.Cells["A3:H3"].Merge = true;
-                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Value = nombreEmpresa;
                     worksheet.Cells["A3"].Style.Font.Bold = true;
                     worksheet.Cells["A3"].Style.Font.Size = 10;
                     worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
@@ -342,7 +388,7 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex)
             {
                 // Manejar excepciones
-                throw new Exception("Error al generar el catálogo de comunidades en Excel", ex);
+                throw new Exception("Error al generar el catálogo de Rutas en Excel", ex);
             }
         }
 

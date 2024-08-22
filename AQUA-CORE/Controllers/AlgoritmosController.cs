@@ -20,6 +20,7 @@ using Microsoft.EntityFrameworkCore;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace AQUA_CORE.Controllers
 {
@@ -29,8 +30,7 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioAlgoritmos repositorioalgoritmos;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
         private readonly IPdfServicioCatalogo _pdfService;
-
-        public AlgoritmosController(IRepositorioAlgoritmos repositorioAlgoritmos, IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCatalogo pdfService)
+        public AlgoritmosController(IRepositorioAlgoritmos repositorioAlgoritmos, IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService)
         {
 
             this.repositorioalgoritmos = repositorioAlgoritmos;
@@ -188,6 +188,20 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<Algoritmos> listaAlgoritmos = await repositorioalgoritmos.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaAlgoritmos, "clave", "Descrip")
+            };
+
+            return View(viewModel);
+        }
+
 
 
         public async Task<IActionResult> GenerarReportePDFAlgoritmos()
@@ -209,19 +223,45 @@ namespace AQUA_CORE.Controllers
         }
 
 
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFAlgoritmoEspecifico(int selectedData)
+        {
+            // Obtener el detalle del algoritmo seleccionado
+            var algoritmo = await repositorioalgoritmos.ObtenerDetalleAsync(selectedData.ToString());
+
+            if (algoritmo == null)
+            {
+                return NotFound("El algoritmo seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el algoritmo específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<Algoritmos> { algoritmo });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteAlgoritmo_{selectedData}.pdf");
+        }
+
+
+
         public async Task<IActionResult> ImprimirCatalogoExcel()
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var algoritmosVista = await repositorioalgoritmos.ObtenerListado();
-                var stream = await repositorioalgoritmos.GenerarCatalogoExcelAsync(algoritmosVista);
+                var stream = await repositorioalgoritmos.GenerarCatalogoExcelAsync(algoritmosVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_algoritmos.xlsx");
             }
             catch (Exception ex)
             {
                 // Manejo de errores
-                ViewBag.ErrorMessage = $"Error al descargar el catálogo de comunidades en Excel: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Algoritmos en Excel: {ex.Message}";
                 return View("Error");
             }
         }

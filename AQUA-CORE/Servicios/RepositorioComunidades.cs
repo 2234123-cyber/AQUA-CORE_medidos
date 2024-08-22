@@ -16,11 +16,13 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(CComunidades objComunidades);
         Task<IEnumerable<CComunidades>> ObtenerListado();
         Task<IEnumerable<VComunidades>> ObtenerListadoV();
+        Task<VComunidades> ObtenerDetalleVistaAsync(int id);
+
         Task ModificarAsync(CComunidades objComunidades);  
         Task<CComunidades> ObtenerDetalleAsync(int idComunidades);
         Task EliminarAsync(int idComunidades);
 
-        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VComunidades> comunidades);
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VComunidades> comunidades, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
 
@@ -127,6 +129,53 @@ namespace AQUA_CORE.Servicios
 
             return listado;
         }
+
+
+        public async Task<VComunidades> ObtenerDetalleVistaAsync(int idComunidades)
+        {
+            VComunidades comunidadDetalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM VComunidades WHERE id_comunidad = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", idComunidades);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                comunidadDetalle = new VComunidades
+
+                                {
+
+                                    id_comunidad = (int)reader["id_comunidad"],
+                                    Comunidad = (string)reader["Comunidad"],
+                                    Municipio = (string)reader["Municipio"]
+                                    
+
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return comunidadDetalle;
+        }
+
+
 
         public async Task CrearAsync(CComunidades objComunidades)
         {
@@ -258,7 +307,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VComunidades> comunidades)
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VComunidades> comunidades, string nombreEmpresa)
         {
             try
             {
@@ -287,8 +336,9 @@ namespace AQUA_CORE.Servicios
                     worksheet.Cells["A2"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
 
                     // Establecer el nombre de la organización
+                                                    
                     worksheet.Cells["A3:E3"].Merge = true;
-                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Value = nombreEmpresa; // Nombre de la empresa obtenido dinámicamente
                     worksheet.Cells["A3"].Style.Font.Bold = true;
                     worksheet.Cells["A3"].Style.Font.Size = 10;
                     worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
@@ -339,6 +389,7 @@ namespace AQUA_CORE.Servicios
                 throw new Exception("Error al generar el catálogo de comunidades en Excel", ex);
             }
         }
+
 
 
 

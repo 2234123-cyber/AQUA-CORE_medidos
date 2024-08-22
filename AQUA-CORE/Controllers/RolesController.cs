@@ -20,18 +20,21 @@ using Microsoft.EntityFrameworkCore;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace AQUA_CORE.Controllers.ReadingsCatalog
 {
     public class RolesController : Controller
     {
         private readonly IRepositorioRoles _repositorioRoles;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-
-        public RolesController(IRepositorioRoles RepositorioRoles)
+        public RolesController(IRepositorioRoles RepositorioRoles, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
-
             this._repositorioRoles = RepositorioRoles;
+            this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -134,8 +137,9 @@ namespace AQUA_CORE.Controllers.ReadingsCatalog
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var rolesVista = await _repositorioRoles.ObtenerListado();
-                var stream = await _repositorioRoles.GenerarCatalogoExcelAsync(rolesVista);
+                var stream = await _repositorioRoles.GenerarCatalogoExcelAsync(rolesVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_TipoRoles.xlsx");
             }
@@ -190,6 +194,64 @@ namespace AQUA_CORE.Controllers.ReadingsCatalog
         }
 
 
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CRoles> listaRoles = await _repositorioRoles.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaRoles, "id", "nombre")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFRoles()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CRoles> enumerableRoles = await _repositorioRoles.ObtenerListado();
+            List<CRoles> listadoRoles = enumerableRoles.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoRoles);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteRoles.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var roles = await _repositorioRoles.ObtenerDetalleAsync(selectedData);
+
+            if (roles == null)
+            {
+                return NotFound("El Rol seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CRoles> { roles });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteRoles_{selectedData}.pdf");
+        }
 
     }
 }

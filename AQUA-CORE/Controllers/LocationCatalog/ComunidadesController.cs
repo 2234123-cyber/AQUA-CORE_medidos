@@ -29,14 +29,15 @@ namespace AQUA_CORE.Controllers
 
         private readonly IRepositorioComunidades repositoriocomunidades;
         private readonly IRepositorioMunicipio repositoriomunicipio;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-
-        public ComunidadesController(IRepositorioComunidades repositorioComunidades, IRepositorioMunicipio repositorioMunicipio)
+        public ComunidadesController(IRepositorioComunidades repositorioComunidades, IRepositorioMunicipio repositorioMunicipio, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
-
             this.repositoriocomunidades = repositorioComunidades;
             this.repositoriomunicipio = repositorioMunicipio;
-
+            this._datosEmpresaService = datosEmpresaService;
+            this._pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -158,8 +159,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var comunidadesVista = await repositoriocomunidades.ObtenerListadoV();
-                var stream = await repositoriocomunidades.GenerarCatalogoExcelAsync(comunidadesVista);
+                var stream = await repositoriocomunidades.GenerarCatalogoExcelAsync(comunidadesVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_comunidades.xlsx");
             }
@@ -229,6 +231,64 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<VComunidades> listaComunidad = await repositoriocomunidades.ObtenerListadoV();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaComunidad, "id_comunidad", "Comunidad")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFComunidad()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<VComunidades> enumerableComunidad = await repositoriocomunidades.ObtenerListadoV();
+            List<VComunidades> listadoComunidad = enumerableComunidad.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoComunidad);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteComunidad.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var comunidad = await repositoriocomunidades.ObtenerDetalleVistaAsync(selectedData);
+
+            if (comunidad == null)
+            {
+                return NotFound("El Estado seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<VComunidades> { comunidad });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteEstado_{selectedData}.pdf");
+        }
 
     }
 }

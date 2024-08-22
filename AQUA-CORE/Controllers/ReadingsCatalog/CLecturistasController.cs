@@ -27,10 +27,14 @@ namespace AQUA_CORE.Controllers
     public class CLecturistasController : Controller
     {
         private readonly IRepositorioLecturistas _repositoriolecturistas;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-        public CLecturistasController(IRepositorioLecturistas repositorioLecturistas)
+        public CLecturistasController(IRepositorioLecturistas repositorioLecturistas, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
-            this._repositoriolecturistas = repositorioLecturistas;       
+            this._repositoriolecturistas = repositorioLecturistas;
+            this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -140,8 +144,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var comunidadesVista = await _repositoriolecturistas.ObtenerListado();
-                var stream = await _repositoriolecturistas.GenerarCatalogoExcelAsync(comunidadesVista);
+                var stream = await _repositoriolecturistas.GenerarCatalogoExcelAsync(comunidadesVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_Lecturista.xlsx");
             }
@@ -209,6 +214,65 @@ namespace AQUA_CORE.Controllers
                 return View("Error");
             }
         }
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CLecturista> listaLecturista = await _repositoriolecturistas.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaLecturista, "id", "NOMBRE")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFLecturista()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CLecturista> enumerablelecturista = await _repositoriolecturistas.ObtenerListado();
+            List<CLecturista> listadoLecturista = enumerablelecturista.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoLecturista);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteLecturista.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var lecturista = await _repositoriolecturistas.ObtenerDetalleAsync(selectedData.ToString());
+
+            if (lecturista == null)
+            {
+                return NotFound("El Lecturista seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CLecturista> { lecturista });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteLecturista_{selectedData}.pdf");
+        }
+
 
 
     }

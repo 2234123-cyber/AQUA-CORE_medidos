@@ -26,15 +26,15 @@ namespace AQUA_CORE.Controllers
 {
     public class CEstadoprediosController : Controller
     {
-
         private readonly IRepositorioEstadopredio _repositorioestadopredio;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-
-        public CEstadoprediosController(IRepositorioEstadopredio repositorioestadopredio)
+        public CEstadoprediosController(IRepositorioEstadopredio repositorioestadopredio, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
-
             this._repositorioestadopredio = repositorioestadopredio;
- 
+            this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -146,8 +146,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var estadoPredioVista = await _repositorioestadopredio.ObtenerListado();
-                var stream = await _repositorioestadopredio.GenerarCatalogoExcelAsync(estadoPredioVista);
+                var stream = await _repositorioestadopredio.GenerarCatalogoExcelAsync(estadoPredioVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_Estadopredios.xlsx");
             }
@@ -212,6 +213,66 @@ namespace AQUA_CORE.Controllers
                 ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
                 return View("Error");
             }
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CEstadopredio> listaPredio = await _repositorioestadopredio.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaPredio, "idEstado_Predio", "Descripcion")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFEstadoPredio()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CEstadopredio> enumerablePredio = await _repositorioestadopredio.ObtenerListado();
+            List<CEstadopredio> listadoPredio = enumerablePredio.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoPredio);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteEstadoPredio.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var predio = await _repositorioestadopredio.ObtenerDetalleAsync(selectedData);
+
+            if (predio == null)
+            {
+                return NotFound("El Estado Predio seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CEstadopredio> { predio });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteEstadoPredio_{selectedData}.pdf");
         }
 
 

@@ -16,12 +16,13 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<CConceptos>> ObtenerListado();
         Task<IEnumerable<vista_conceptos>> ObtenerListadoV();
 
+        Task<vista_conceptos> ObtenerDetalleAsyncVista(string id);
 
         Task ModificarAsync(CConceptos objConceptos);
         Task<CConceptos> ObtenerDetalleAsync(string id);
         Task EliminarAsync(string id);
 
-        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_conceptos> concepto);
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_conceptos> concepto, string nombreEmpresa);
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -149,6 +150,59 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
+
+        public async Task<vista_conceptos> ObtenerDetalleAsyncVista(string id)
+        {
+            vista_conceptos conceptoDetalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vista_conceptos WHERE Id_Concepto = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                conceptoDetalle = new vista_conceptos
+
+                                {
+
+                                    Id_Concepto = (int)reader["Id_Concepto"],
+                                    Descripcion_concepto = reader["Descripcion_concepto"] as string,
+                                    Monto_Inicial = Convert.ToDouble(reader["Monto_Inicial"]),
+                                    Descripcion_rubro = reader["Descripcion_rubro"] as string,
+                                    Sistema = reader.GetBoolean(reader.GetOrdinal("Sistema")),
+                                    descripicion_TC = reader["descripicion_TC"] as string,
+                                    AplicaIVA = reader.GetBoolean(reader.GetOrdinal("AplicaIVA")),
+                                    cta_cont = reader["cta_cont"] as string,
+                                    vsm = Convert.ToDouble(reader["vsm"]),
+                                    obsoleto = reader.GetBoolean(reader.GetOrdinal("obsoleto")),
+                                    unidadsat = reader["unidadsat"] as string,
+                                    clavesat = reader["clavesat"] as string,
+                                    porcentaje = Convert.ToDouble(reader["porcentaje"])
+
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return conceptoDetalle;
+        }
 
 
         public async Task CrearAsync(CConceptos objConceptos)
@@ -318,7 +372,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_conceptos> conceptos)
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_conceptos> conceptos, string nombreEmpresa)
         {
             try
             {
@@ -345,10 +399,10 @@ namespace AQUA_CORE.Servicios
                     worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
                     worksheet.Cells["A2"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
                     worksheet.Cells["A2"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
-
+                    
                     // Establecer el nombre de la organización
                     worksheet.Cells["A3:M3"].Merge = true;
-                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Value = nombreEmpresa;
                     worksheet.Cells["A3"].Style.Font.Bold = true;
                     worksheet.Cells["A3"].Style.Font.Size = 10;
                     worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;

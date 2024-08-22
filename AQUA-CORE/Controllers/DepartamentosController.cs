@@ -20,6 +20,7 @@ using Microsoft.EntityFrameworkCore;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace AQUA_CORE.Controllers
 {
@@ -28,14 +29,16 @@ namespace AQUA_CORE.Controllers
 
         private readonly IRepositorioDepartamentos _repositoridepartamentos;
         private readonly IRepositorioRoles _repositorioroles;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-
-
-        public DepartamentosController(IRepositorioDepartamentos repoitorioDepartamentos, IRepositorioRoles repositorioRoles)
+        public DepartamentosController(IRepositorioDepartamentos repoitorioDepartamentos, IRepositorioRoles repositorioRoles, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
 
             this._repositoridepartamentos = repoitorioDepartamentos;
             this._repositorioroles = repositorioRoles;
+            this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -151,8 +154,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var departamentoVista = await _repositoridepartamentos.ObtenerListadoV();
-                var stream = await _repositoridepartamentos.GenerarCatalogoExcelAsync(departamentoVista);
+                var stream = await _repositoridepartamentos.GenerarCatalogoExcelAsync(departamentoVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_departamento.xlsx");
             }
@@ -221,6 +225,64 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<vista_departamentos> listaDepartamento = await _repositoridepartamentos.ObtenerListadoV();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaDepartamento, "idDepartamento", "Nombre_Departamento")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFDepartamento()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<vista_departamentos> enumerableDepartamento = await _repositoridepartamentos.ObtenerListadoV();
+            List<vista_departamentos> listadoDepartamento = enumerableDepartamento.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoDepartamento);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteDepartamento.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var departamento = await _repositoridepartamentos.ObtenerDetalleAsyncVista(selectedData);
+
+            if (departamento == null)
+            {
+                return NotFound("El Departamento seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<vista_departamentos> { departamento });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteDepartamento_{selectedData}.pdf");
+        }
 
 
     }

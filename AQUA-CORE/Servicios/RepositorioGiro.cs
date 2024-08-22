@@ -19,7 +19,7 @@ namespace AQUA_CORE.Servicios
         Task<CGiro> ObtenerDetalleAsync(int idGiro);
         Task EliminarAsync(int idGiro);
 
-        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CGiro> giros);
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CGiro> giros, string nombreEmpresa);
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -145,8 +145,6 @@ namespace AQUA_CORE.Servicios
             return null;
         }
 
-
-
         public async Task ModificarAsync(CGiro objGiro)
         {
             try
@@ -262,7 +260,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CGiro> giros)
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CGiro> giros, string nombreEmpresa)
         {
             try
             {
@@ -292,7 +290,7 @@ namespace AQUA_CORE.Servicios
 
                     // Establecer el nombre de la organización
                     worksheet.Cells["A3:E3"].Merge = true;
-                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Value = nombreEmpresa;
                     worksheet.Cells["A3"].Style.Font.Bold = true;
                     worksheet.Cells["A3"].Style.Font.Size = 10;
                     worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
@@ -344,7 +342,7 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex)
             {
                 // Manejar excepciones
-                throw new Exception("Error al generar el catálogo de comunidades en Excel", ex);
+                throw new Exception("Error al generar el catálogo de Giro en Excel", ex);
             }
         }
 

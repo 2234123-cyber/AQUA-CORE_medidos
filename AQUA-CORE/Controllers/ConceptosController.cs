@@ -20,6 +20,7 @@ using Microsoft.EntityFrameworkCore;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 
 namespace AQUA_CORE.Controllers
@@ -32,17 +33,21 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioTipoConcepto _repositorioTipoConcepto;
         private readonly IRepositorioClaveunidad _repositorioClaveunidad;
         private readonly IRepositorioClaveproducto _repositorioClaveproducto;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
 
         public ConceptosController(IRepositorioConceptos repositorioconceptos, IRepositorioRubros repositorioRubros, 
-            IRepositorioTipoConcepto repositorioTipoConcepto, IRepositorioClaveunidad repositorioClaveunidad, IRepositorioClaveproducto repositorioClaveproducto)
+            IRepositorioTipoConcepto repositorioTipoConcepto, IRepositorioClaveunidad repositorioClaveunidad,
+            IRepositorioClaveproducto repositorioClaveproducto, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
             this._repositorioConceptos = repositorioconceptos;
             this._repositorioRubros = repositorioRubros;
             this._repositorioTipoConcepto = repositorioTipoConcepto;
             this._repositorioClaveunidad = repositorioClaveunidad;
             this._repositorioClaveproducto = repositorioClaveproducto;
-            
+            this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -187,8 +192,9 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var conceptoVista = await _repositorioConceptos.ObtenerListadoV();
-                var stream = await _repositorioConceptos.GenerarCatalogoExcelAsync(conceptoVista);
+                var stream = await _repositorioConceptos.GenerarCatalogoExcelAsync(conceptoVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_conceptos.xlsx");
             }
@@ -270,6 +276,64 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<vista_conceptos> listaConceptos = await _repositorioConceptos.ObtenerListadoV();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaConceptos, "Id_Concepto", "Descripcion_concepto")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFConceptos()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<vista_conceptos> enumerableConceptos = await _repositorioConceptos.ObtenerListadoV();
+            List<vista_conceptos> listadoConceptos = enumerableConceptos.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoConceptos);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteConceptos.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var conceptos = await _repositorioConceptos.ObtenerDetalleAsyncVista(selectedData.ToString());
+
+            if (conceptos == null)
+            {
+                return NotFound("El Concepto seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<vista_conceptos> { conceptos });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteConcepto_{selectedData}.pdf");
+        }
 
     }
 

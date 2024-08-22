@@ -28,15 +28,17 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioEstados repositorioestados;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
 
-
-        public CEstadoController(IRepositorioEstados repositorioEstados)
+        public CEstadoController(IRepositorioEstados repositorioEstados, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
 
             this.repositorioestados = repositorioEstados;
-
-
+            this._datosEmpresaService = datosEmpresaService;
+            this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -140,22 +142,20 @@ namespace AQUA_CORE.Controllers
         }
 
 
-
-
-
         public async Task<IActionResult> ImprimirCatalogoExcel()
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var estados = await repositorioestados.ObtenerListado();
-                var stream = await repositorioestados.GenerarCatalogoExcelAsync(estados);
+                var stream = await repositorioestados.GenerarCatalogoExcelAsync(estados, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_estados.xlsx");
             }
             catch (Exception ex)
             {
                 // Manejo de errores
-                ViewBag.ErrorMessage = $"Error al descargar el catálogo de comunidades en Excel: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Estado en Excel: {ex.Message}";
                 return View("Error");
             }
         }
@@ -214,6 +214,64 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CEstado> listaEstados = await repositorioestados.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaEstados, "IDEstado", "c_estado")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFEstado()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CEstado> enumerableEstados = await repositorioestados.ObtenerListado();
+            List<CEstado> listadoEstados = enumerableEstados.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoEstados);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteEstados.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var estado = await repositorioestados.ObtenerDetalleAsync(selectedData.ToString());
+
+            if (estado == null)
+            {
+                return NotFound("El Estado seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CEstado> { estado });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteEstado_{selectedData}.pdf");
+        }
 
     }
 }

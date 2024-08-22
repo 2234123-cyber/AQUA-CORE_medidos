@@ -11,11 +11,12 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(CMunicipio objMunicipio);
         Task<IEnumerable<CMunicipio>> ObtenerListado();
         Task<IEnumerable<vista_municipio>> ObtenerListadoV();
+        Task<vista_municipio> ObtenerDetalleVistaAsync(int id);
 
         Task<CMunicipio> ObtenerDetalleAsync(int id);
         Task ModificarAsync(CMunicipio objMunicipio);
         Task EliminarAsync(int IDMunicipio);
-        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_municipio> municipios);
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_municipio> municipios, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
     }
@@ -125,6 +126,48 @@ namespace AQUA_CORE.Servicios
         }
 
 
+        public async Task<vista_municipio> ObtenerDetalleVistaAsync(int id)
+        {
+            vista_municipio municipioDetalle = new vista_municipio();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vista_municipio WHERE IDMunicipio = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                municipioDetalle = new vista_municipio
+                                {
+                                    IDMunicipio = (int)reader["IDMunicipio"],
+                                    C_Municipio = (string)reader["C_Municipio"],
+                                    Estado = (string)reader["Estado"],
+                                    Descripcion = (string)reader["Descripcion"]
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalles de vista_municipio: {ex.Message}");
+                throw;
+            }
+
+            return municipioDetalle;
+        }
+
+
         public async Task CrearAsync(CMunicipio objMunicipio)
         {
             using (MySqlConnection connection = new MySqlConnection(connectionString))
@@ -176,8 +219,6 @@ namespace AQUA_CORE.Servicios
                 Console.WriteLine($"Error al actualizar ruta: {ex.Message}");
             }
         }
-
-
 
         public async Task<CMunicipio> ObtenerDetalleAsync(int id)
         {
@@ -258,7 +299,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_municipio> municipios)
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_municipio> municipios, string nombreEmpresa)
         {
             try
             {
@@ -288,7 +329,7 @@ namespace AQUA_CORE.Servicios
 
                     // Establecer el nombre de la organización
                     worksheet.Cells["A3:E3"].Merge = true;
-                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Value = nombreEmpresa;
                     worksheet.Cells["A3"].Style.Font.Bold = true;
                     worksheet.Cells["A3"].Style.Font.Size = 10;
                     worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
@@ -338,7 +379,7 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex)
             {
                 // Manejar excepciones
-                throw new Exception("Error al generar el catálogo de comunidades en Excel", ex);
+                throw new Exception("Error al generar el catálogo de Municipio en Excel", ex);
             }
         }
 

@@ -20,6 +20,7 @@ using Microsoft.EntityFrameworkCore;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace AQUA_CORE.Controllers
 {
@@ -27,12 +28,16 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioTipoConcepto repositoriotipoconcepto;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
 
-        public TipoConceptoController(IRepositorioTipoConcepto repositoriotipoconcepto)
+        public TipoConceptoController(IRepositorioTipoConcepto repositoriotipoconcepto, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
 
             this.repositoriotipoconcepto = repositoriotipoconcepto;
+            this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -149,105 +154,14 @@ namespace AQUA_CORE.Controllers
 
 
 
-        public async Task<IActionResult> Pdf()
-        {
-            //Variable string igualado con DateTime para obtener la fecha
-            string date1 = DateTime.UtcNow.ToString("dd-MM-yyyy");
-
-
-
-
-            // Obtener el logotipo de la empresa
-            byte[] logotipoBytes = await repositoriotipoconcepto.ObtenerLogotipoEmpresaAsync();
-
-            // Se crea un MemoryStream para almacenar el PDF generado
-            MemoryStream ms = new MemoryStream();
-
-            // Se crea un escritor PDF y un documento PDF utilizando iTextSharp
-            PdfWriter pw = new PdfWriter(ms);
-            PdfDocument pdfDocument = new PdfDocument(pw);
-            Document doc = new Document(pdfDocument, PageSize.LETTER);
-            doc.SetMargins(75, 35, 70, 35);
-
-            doc.Add(new Paragraph(date1).SetTextAlignment(TextAlignment.RIGHT).SetFontSize(9));
-
-            // Se obtiene la lista completa de rutas
-            var listadoAlgoritmos = await repositoriotipoconcepto.ObtenerListado();
-
-            doc.Add(new Paragraph("COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO").SetTextAlignment(TextAlignment.CENTER).SetFontSize(11));
-            string nombreEmpresa = await repositoriotipoconcepto.ObtenerNombreEmpresaAsync();
-
-
-            // Agregar el nombre de la empresa al documento PDF
-            doc.Add(new Paragraph(nombreEmpresa).SetTextAlignment(TextAlignment.CENTER).SetFontSize(10).SetBold());
-
-
-
-            if (logotipoBytes == null || logotipoBytes.Length == 0)
-            {
-                // Manejar el caso en que el logotipo no se cargue correctamente
-                return BadRequest("No se pudo cargar el logotipo de la empresa.");
-            }
-
-            // Convertir el logotipo a ImageData para usarlo en el PDF
-            ImageData logotipoData = ImageDataFactory.Create(logotipoBytes);
-
-            // Crear el documento PDF y agregar el logotipo
-            Image logo = new Image(logotipoData).ScaleToFit(50, 50); // Ajusta el tamaño según sea necesario
-            doc.Add(logo);
-            doc.Add(new Paragraph("\n"));
-
-
-
-            Table table1 = new Table(1).UseAllAvailableWidth();
-            Cell cell1 = new Cell().Add(new Paragraph("Reporte de Rutas").SetFontSize(9).SetTextAlignment(TextAlignment.CENTER).SetBorder(Border.NO_BORDER));
-            table1.AddCell(cell1);
-            doc.Add(table1);
-
-            // Establecer formato de encabezados de la tabla
-            Style styleCell = new Style().SetBackgroundColor(ColorConstants.LIGHT_GRAY).SetFontSize(9).SetBold();
-
-            // Agregar bordes a la tabla
-            Table _table = new Table(6).UseAllAvailableWidth();
-            _table.SetBorder(Border.NO_BORDER);
-
-            // Agregar encabezados de la tabla
-            _table.AddHeaderCell(new Cell().Add(new Paragraph("#").SetFontSize(9).SetBold()).AddStyle(styleCell));
-            _table.AddHeaderCell(new Cell().Add(new Paragraph("ID Tipo Concepto").SetFontSize(9).SetBold()).AddStyle(styleCell));
-            _table.AddHeaderCell(new Cell().Add(new Paragraph("Descripción").SetFontSize(9).SetBold()).AddStyle(styleCell));
-
-
-            // Ajustar tamaño de letra y agregar contenido a la tabla
-            int x = 0;
-            foreach (var item in listadoAlgoritmos)
-            {
-                x++;
-                _table.AddCell(new Cell().Add(new Paragraph(x.ToString()).SetFontSize(8)));
-                _table.AddCell(new Cell().Add(new Paragraph(item.idc_tipoconcepto.ToString()).SetFontSize(8)));
-                _table.AddCell(new Cell().Add(new Paragraph(item.descripicion.ToString()).SetFontSize(8)));
-              
-            }
-
-            doc.Add(_table);
-
-            doc.Close();
-
-            byte[] bytesStream = ms.ToArray();
-            ms = new MemoryStream();
-            ms.Write(bytesStream, 0, bytesStream.Length);
-            ms.Position = 0;
-
-            return new FileStreamResult(ms, "application/pdf");
-        }
-
-
 
         public async Task<IActionResult> ImprimirCatalogoExcel()
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var conceptoVista = await repositoriotipoconcepto.ObtenerListado();
-                var stream = await repositoriotipoconcepto.GenerarCatalogoExcelAsync(conceptoVista);
+                var stream = await repositoriotipoconcepto.GenerarCatalogoExcelAsync(conceptoVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_tipoconcepto.xlsx");
             }
@@ -302,6 +216,64 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CTipoConcepto> listaTipoConcepto = await repositoriotipoconcepto.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaTipoConcepto, "idc_tipoconcepto", "descripicion")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFTipoConcepto()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CTipoConcepto> enumerableTipoConcepto = await repositoriotipoconcepto.ObtenerListado();
+            List<CTipoConcepto> listadoTipoConcepto = enumerableTipoConcepto.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoTipoConcepto);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteTipoConcepto.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var tipoConcepto = await repositoriotipoconcepto.ObtenerDetalleAsync(selectedData.ToString());
+
+            if (tipoConcepto == null)
+            {
+                return NotFound("El Tipo Concepto seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CTipoConcepto> { tipoConcepto });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteTipoConcepto_{selectedData}.pdf");
+        }
 
     }
 }

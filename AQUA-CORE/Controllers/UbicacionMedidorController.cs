@@ -20,18 +20,22 @@ using Microsoft.EntityFrameworkCore;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace AQUA_CORE.Controllers.ReadingsCatalog
 {
     public class UbicacionMedidorController : Controller
     {
         private readonly IRepositorioUbicacionMedidor _repositorioUbicacionMedidor;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-
-        public UbicacionMedidorController(IRepositorioUbicacionMedidor RepositorioUbicacionMedidor)
+        public UbicacionMedidorController(IRepositorioUbicacionMedidor RepositorioUbicacionMedidor, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
 
             this._repositorioUbicacionMedidor = RepositorioUbicacionMedidor;
+            this._datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -134,8 +138,9 @@ namespace AQUA_CORE.Controllers.ReadingsCatalog
         {
             try
             {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
                 var MedidorVista = await _repositorioUbicacionMedidor.ObtenerListado();
-                var stream = await _repositorioUbicacionMedidor.GenerarCatalogoExcelAsync(MedidorVista);
+                var stream = await _repositorioUbicacionMedidor.GenerarCatalogoExcelAsync(MedidorVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_ubicacionmedidor.xlsx");
             }
@@ -188,6 +193,66 @@ namespace AQUA_CORE.Controllers.ReadingsCatalog
                 return View("Error");
             }
         }
+
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener la lista de algoritmos desde el repositorio
+            IEnumerable<CUbicacionMedidor> listaEstados = await _repositorioUbicacionMedidor.ObtenerListado();
+
+            // Crear el modelo que será pasado a la vista
+            var viewModel = new GenerarReportePDF
+            {
+                ItemsList = new SelectList(listaEstados, "id_ubiMedidor", "Descripcion")
+            };
+
+            return View(viewModel);
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFUbicacion()
+        {
+            // Obtener el listado desde el repositorio de forma asíncrona
+            IEnumerable<CUbicacionMedidor> enumerableEstados = await _repositorioUbicacionMedidor.ObtenerListado();
+            List<CUbicacionMedidor> listadoEstados = enumerableEstados.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoEstados);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteUbicacionMedidor.pdf");
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        {
+            // Obtener el detalle del estado seleccionado
+            var estado = await _repositorioUbicacionMedidor.ObtenerDetalleAsync(selectedData.ToString());
+
+            if (estado == null)
+            {
+                return NotFound("Ubicación Medidor seleccionado no fue encontrado.");
+            }
+
+            // Generar el reporte PDF con el estado específico
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CUbicacionMedidor> { estado });
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", $"ReporteUbicacionMedidor_{selectedData}.pdf");
+        }
+
 
     }
 }

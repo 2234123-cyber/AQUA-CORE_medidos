@@ -14,13 +14,12 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(CDepartamentos objDepartamentos);
         Task<IEnumerable<CDepartamentos>> ObtenerListado();
         Task<IEnumerable<vista_departamentos>> ObtenerListadoV();
-
-
+        Task<vista_departamentos> ObtenerDetalleAsyncVista(int idDepartamentos);
         Task ModificarAsync(CDepartamentos objDepartamentos);
         Task<CDepartamentos> ObtenerDetalleAsync(int idDepartamentos);
         Task EliminarAsync(int idDepartamentos);
 
-        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_departamentos> departamento);
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_departamentos> departamento, string nombreEmpresa);
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -132,6 +131,52 @@ namespace AQUA_CORE.Servicios
             }
 
             return listado;
+        }
+
+        public async Task<vista_departamentos> ObtenerDetalleAsyncVista(int idDepartamentos)
+        {
+            vista_departamentos departamentoDetalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM  vista_departamentos WHERE id_Departamento = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", idDepartamentos);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                departamentoDetalle = new vista_departamentos
+
+                                {
+
+                                    idDepartamento = (int)reader["id_Departamento"],
+                                    Nombre_Departamento = (string)reader["Nombre_Departamento"],
+                                    Responsable = (string)reader["Responsable"],
+                                    Clave_Departamento = (string)reader["Clave_Departamento"],
+                                    Activo = reader.GetBoolean(reader.GetOrdinal("Activo")),
+                                    Nombre_Rol = (string)reader["Nombre_Rol"]
+
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return departamentoDetalle;
         }
 
 
@@ -274,7 +319,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_departamentos> departamentos)
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_departamentos> departamentos, string nombreEmpresa)
         {
             try
             {
@@ -304,7 +349,7 @@ namespace AQUA_CORE.Servicios
 
                     // Establecer el nombre de la organización
                     worksheet.Cells["A3:F3"].Merge = true;
-                    worksheet.Cells["A3"].Value = "COMISION DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE ACTOPAN, HIDALGO";
+                    worksheet.Cells["A3"].Value = nombreEmpresa;
                     worksheet.Cells["A3"].Style.Font.Bold = true;
                     worksheet.Cells["A3"].Style.Font.Size = 10;
                     worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
@@ -359,7 +404,7 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex)
             {
                 // Manejar excepciones
-                throw new Exception("Error al generar el catálogo de comunidades en Excel", ex);
+                throw new Exception("Error al generar el catálogo Departamentos en Excel", ex);
             }
         }
 
