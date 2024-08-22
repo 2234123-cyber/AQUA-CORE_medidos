@@ -12,6 +12,7 @@ using iText.Layout.Borders;
 using iText.Kernel.Colors;
 using AQUA_CORE.Servicios.Servicios_PDF_Itext7;
 using iText.Kernel.Events;
+using iText.Kernel.Geom;
 
 namespace AQUA_CORE.Servicios
 {
@@ -328,64 +329,52 @@ namespace AQUA_CORE.Servicios
 
         }
 
-        private void AddAlgortimosContent(Document document, Algoritmos objAlgoritmo)
-        {
-
-            document.Add(new Paragraph($"Clave: {objAlgoritmo.clave}"));
-            document.Add(new Paragraph($"Dirección: {objAlgoritmo.Descrip}"));
-
-        }
-
 
         private void AddEstadoContent(Document document, List<CEstado> estadoList)
         {
-            // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
             float fontSize10 = 10;
             float fontSize9 = 9;
 
-            // Crear una tabla con tres columnas
-            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 3, 2, 2 })).UseAllAvailableWidth();
-            table.SetAutoLayout();
-            table.SetPadding(5f); // Añadir padding entre el contenido y los bordes de la celda
-            table.SetMargin(10f); // Añadir margen entre las celdas de la tabla
-            table.SetWidth(UnitValue.CreatePercentValue(100)); // Asegurar que la tabla use todo el ancho disponible
+            // Espacio para evitar superposición
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
 
-            // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("IDEstado").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("c_estado").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("Estado").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("IDPais").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            // Table
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] {1, 2})).UseAllAvailableWidth();
 
-            // Añadir las filas con los datos de la lista
-            foreach (var estado in estadoList)
-            {
-                table.AddCell(new Cell().Add(new Paragraph(estado.IDEstado.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(estado.c_estado).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(estado.Estado).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(estado.IDPais.ToString()).SetFont(font).SetFontSize(fontSize9)).SetBorder(Border.NO_BORDER));
-            }
-
-
-            // Se crea un contenedor al que se agrega la tabka y despues se agrega el contenedor al documento
-            Div div = new Div().Add(table);
-            //div.SetFixedPosition(20, 410, 580); // X, Y, Width (ajustar según sea necesario)
-            div.SetMargin(20); // Añadir margen en lugar de una posición fija
-
-            document.Add(div); // Permitir que fluya con el contenido
+            // Encabezados
+            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+                                        .SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("CÓDIGO DEL ESTADO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("ESTADO")));
 
+            
+            foreach (var estado in estadoList)
+            {
+                
+
+                table.AddCell(new Cell().SetTextAlignment(TextAlignment.CENTER)
+                    .SetFont(font).SetFontSize(fontSize9).SetBorder(Border.NO_BORDER)
+                    .Add(new Paragraph(estado.c_estado.ToString())));
+
+                table.AddCell(new Cell().SetTextAlignment(TextAlignment.CENTER)
+                    .SetFont(font).SetFontSize(fontSize9).SetBorder(Border.NO_BORDER)
+                    .Add(new Paragraph(estado.Estado)));
+
+                
+            }
+
+            document.Add(table);
         }
 
-        private void AddEstadoContent(Document document, CEstado objEstado)
-        {
 
-            document.Add(new Paragraph($"IDEstado: {objEstado.IDEstado}"));
-            document.Add(new Paragraph($"c_Estado: {objEstado.c_estado}"));
 
-        }
 
 
         private void AddMunicipioContent(Document document, List<vista_municipio> municipioList)
