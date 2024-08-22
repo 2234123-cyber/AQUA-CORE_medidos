@@ -337,8 +337,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -381,8 +381,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -432,8 +432,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -477,8 +477,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -520,8 +520,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -564,8 +564,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -608,8 +608,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -652,8 +652,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -706,8 +706,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -749,8 +749,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -791,8 +791,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -835,8 +835,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -878,8 +878,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -919,8 +919,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -960,8 +960,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1003,8 +1003,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1044,8 +1044,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1089,8 +1089,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1136,8 +1136,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1177,8 +1177,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1220,8 +1220,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1261,8 +1261,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1302,8 +1302,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1351,8 +1351,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1392,8 +1392,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1435,8 +1435,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1490,8 +1490,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1533,8 +1533,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1576,8 +1576,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1619,8 +1619,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1662,8 +1662,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1705,8 +1705,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1750,8 +1750,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
@@ -1791,8 +1791,8 @@ namespace AQUA_CORE.Servicios
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 10;
-            float fontSize9 = 8;
+            float fontSize10 = 9;
+            float fontSize9 = 7;
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
