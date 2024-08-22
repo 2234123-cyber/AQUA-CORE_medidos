@@ -373,11 +373,10 @@ namespace AQUA_CORE.Servicios
         private void AddEstadoContent(Document document, List<CEstado> estadoList)
         {
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize10 = 9;
-            float fontSize9 = 7;
+            float fontSize9 = 9;
+            float fontSize8 = 8;
 
             // Espacio para evitar superposición
-            document.Add(new Paragraph("\n").SetFontSize(12));
             document.Add(new Paragraph("\n").SetFontSize(12));
             document.Add(new Paragraph("\n").SetFontSize(12));
             document.Add(new Paragraph("\n").SetFontSize(12));
@@ -388,7 +387,7 @@ namespace AQUA_CORE.Servicios
 
             // Encabezados
             Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
-                                        .SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+                                        .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("CÓDIGO DEL ESTADO")));
@@ -400,11 +399,11 @@ namespace AQUA_CORE.Servicios
                 
 
                 table.AddCell(new Cell().SetTextAlignment(TextAlignment.CENTER)
-                    .SetFont(font).SetFontSize(fontSize9).SetBorder(Border.NO_BORDER)
+                    .SetFont(font).SetFontSize(fontSize8).SetBorder(Border.NO_BORDER)
                     .Add(new Paragraph(estado.c_estado.ToString())));
 
                 table.AddCell(new Cell().SetTextAlignment(TextAlignment.CENTER)
-                    .SetFont(font).SetFontSize(fontSize9).SetBorder(Border.NO_BORDER)
+                    .SetFont(font).SetFontSize(fontSize8).SetBorder(Border.NO_BORDER)
                     .Add(new Paragraph(estado.Estado)));
 
                 
