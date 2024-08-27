@@ -234,18 +234,17 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> GenerarReportePDF()
         {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<VComunidades> listaComunidad = await repositoriocomunidades.ObtenerListadoV();
+            // Obtener la lista de estados desde el repositorio
+            IEnumerable<CMunicipio> listaMunicipio = await repositoriomunicipio.ObtenerListado();
 
             // Crear el modelo que será pasado a la vista
             var viewModel = new GenerarReportePDF
             {
-                ItemsList = new SelectList(listaComunidad, "id_comunidad", "Comunidad")
+                ItemsList = new SelectList(listaMunicipio, "C_Municipio", "Descripcion")
             };
 
             return View(viewModel);
         }
-
 
 
         public async Task<IActionResult> GenerarReportePDFComunidad()
@@ -268,27 +267,44 @@ namespace AQUA_CORE.Controllers
 
 
         [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        public async Task<IActionResult> GenerarReportePDFEspecifico(string selectedData)
         {
-            // Obtener el detalle del estado seleccionado
-            var comunidad = await repositoriocomunidades.ObtenerDetalleVistaAsync(selectedData);
-
-            if (comunidad == null)
+            try
             {
-                return NotFound("El Estado seleccionado no fue encontrado.");
+                // Obtener el nombre completo del municipio a partir de la clave
+                string nombreMunicipio = await repositoriomunicipio.ObtenerNombreMunicipioPorClaveAsync(selectedData);
+
+                // Usar el nombre completo para buscar las comunidades
+                IEnumerable<VComunidades> comunidadesPorMunicipio = await repositoriocomunidades.ObtenerComunidadPorMunicipioAsync(nombreMunicipio);
+
+                // Verificar si se encontraron municipios
+                if (!comunidadesPorMunicipio.Any())
+                {
+                    throw new Exception($"No se encontraron Comunidades para el Municipio: {selectedData}");
+                }
+
+                // Convertir a lista
+                List<VComunidades> listadoComunidades = comunidadesPorMunicipio.ToList();
+
+                // Generar el PDF con las comunidades obtenidas
+                byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoComunidades);
+
+                if (pdfBytes == null || pdfBytes.Length == 0)
+                {
+                    return NotFound("No se pudo generar el reporte PDF.");
+                }
+
+                // Retornar el PDF
+                return File(pdfBytes, "application/pdf", "ReporteComunidad_" + selectedData + ".pdf");
             }
-
-            // Generar el reporte PDF con el estado específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<VComunidades> { comunidad });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
+            catch (Exception ex)
             {
-                return NotFound("No se pudo generar el reporte PDF.");
+                // manejar la excepción
+                Console.WriteLine($"Ocurrió un error: {ex.Message}");
+                return StatusCode(500, $"Ocurrió un error al procesar la solicitud: {ex.Message}");
             }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteEstado_{selectedData}.pdf");
         }
+
 
     }
 }

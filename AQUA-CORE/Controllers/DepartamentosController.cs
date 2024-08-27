@@ -228,17 +228,18 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> GenerarReportePDF()
         {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<vista_departamentos> listaDepartamento = await _repositoridepartamentos.ObtenerListadoV();
+            // Obtener la lista de estados desde el repositorio
+            IEnumerable<CRoles> listaRol = await _repositorioroles.ObtenerListado();
 
             // Crear el modelo que será pasado a la vista
             var viewModel = new GenerarReportePDF
             {
-                ItemsList = new SelectList(listaDepartamento, "idDepartamento", "Nombre_Departamento")
+                ItemsList = new SelectList(listaRol, "nombre", "descripcion")
             };
 
             return View(viewModel);
         }
+
 
 
 
@@ -262,28 +263,43 @@ namespace AQUA_CORE.Controllers
 
 
         [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        public async Task<IActionResult> GenerarReportePDFEspecifico(string selectedData)
         {
-            // Obtener el detalle del estado seleccionado
-            var departamento = await _repositoridepartamentos.ObtenerDetalleAsyncVista(selectedData);
-
-            if (departamento == null)
+            try
             {
-                return NotFound("El Departamento seleccionado no fue encontrado.");
+                //// Obtener el nombre completo del estado a partir de la clave
+                //string nombreEstado = await _repositorioestados.ObtenerNombreDepartamentoPorRolAsync(selectedData);
+
+                // se utiliza el nombre completo del estado para obtener los municipios
+                IEnumerable<vista_departamentos> municipiosPorRol = await _repositoridepartamentos.ObtenerDepartamentoPorRolAsync(selectedData);
+
+                // Verificar si se encontraron municipios
+                if (!municipiosPorRol.Any())
+                {
+                    throw new Exception($"No se encontraron municipios para el estado: {selectedData}");
+                }
+
+                // Convertir a lista
+                List<vista_departamentos> listadoDepartamento = municipiosPorRol.ToList();
+
+                // Generar el PDF con los municipios obtenidos
+                byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoDepartamento);
+
+                if (pdfBytes == null || pdfBytes.Length == 0)
+                {
+                    return NotFound("No se pudo generar el reporte PDF.");
+                }
+
+                // Retornar el PDF
+                return File(pdfBytes, "application/pdf", "ReporteDepartamento_" + selectedData + ".pdf");
             }
-
-            // Generar el reporte PDF con el estado específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<vista_departamentos> { departamento });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
+            catch (Exception ex)
             {
-                return NotFound("No se pudo generar el reporte PDF.");
+                // manejar la excepción, se puede registrar o retornar un mensaje
+                Console.WriteLine($"Ocurrió un error: {ex.Message}");
+                return StatusCode(500, $"Ocurrió un error al procesar la solicitud: {ex.Message}");
             }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteDepartamento_{selectedData}.pdf");
         }
-
 
     }
 

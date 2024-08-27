@@ -195,21 +195,6 @@ namespace AQUA_CORE.Controllers.ReadingsCatalog
 
 
 
-        public async Task<IActionResult> GenerarReportePDF()
-        {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<CRoles> listaRoles = await _repositorioRoles.ObtenerListado();
-
-            // Crear el modelo que será pasado a la vista
-            var viewModel = new GenerarReportePDF
-            {
-                ItemsList = new SelectList(listaRoles, "id", "nombre")
-            };
-
-            return View(viewModel);
-        }
-
-
 
         public async Task<IActionResult> GenerarReportePDFRoles()
         {
@@ -229,29 +214,6 @@ namespace AQUA_CORE.Controllers.ReadingsCatalog
             return File(pdfBytes, "application/pdf", "ReporteRoles.pdf");
         }
 
-
-        [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
-        {
-            // Obtener el detalle del estado seleccionado
-            var roles = await _repositorioRoles.ObtenerDetalleAsync(selectedData);
-
-            if (roles == null)
-            {
-                return NotFound("El Rol seleccionado no fue encontrado.");
-            }
-
-            // Generar el reporte PDF con el estado específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CRoles> { roles });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
-            {
-                return NotFound("No se pudo generar el reporte PDF.");
-            }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteRoles_{selectedData}.pdf");
-        }
 
     }
 }

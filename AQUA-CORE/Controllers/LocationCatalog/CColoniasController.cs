@@ -61,7 +61,7 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> Create()
         {
-           
+
             return View();
         }
 
@@ -78,7 +78,7 @@ namespace AQUA_CORE.Controllers
             }
             catch (Exception ex)
             {
-                
+
                 Console.WriteLine($"Error al insertar datos: {ex.Message}");
                 ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
                 return View(modeloColonias);
@@ -93,7 +93,7 @@ namespace AQUA_CORE.Controllers
                 return NotFound();
             }
 
-            var ruta = await repositoriocolonias.ObtenerDetalleAsync(id);          
+            var ruta = await repositoriocolonias.ObtenerDetalleAsync(id);
 
             if (ruta == null)
             {
@@ -129,7 +129,7 @@ namespace AQUA_CORE.Controllers
             }
 
             var rutaDetalle = await repositoriocolonias.ObtenerDetalleAsync(id);
-            
+
             if (rutaDetalle == null)
             {
                 return NotFound();
@@ -214,22 +214,6 @@ namespace AQUA_CORE.Controllers
 
 
 
-        public async Task<IActionResult> GenerarReportePDF()
-        {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<CColonias> listaColonias = await repositoriocolonias.ObtenerListado();
-
-            // Crear el modelo que será pasado a la vista
-            var viewModel = new GenerarReportePDF
-            {
-                ItemsList = new SelectList(listaColonias, "IDColonia", "C_Colonia")
-            };
-
-            return View(viewModel);
-        }
-
-
-
         public async Task<IActionResult> GenerarReportePDFColonia()
         {
             // Obtener el listado desde el repositorio de forma asíncrona
@@ -249,29 +233,7 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
-        {
-            // Obtener el detalle del estado seleccionado
-            var colonia = await repositoriocolonias.ObtenerDetalleAsync(selectedData);
 
-            if (colonia == null)
-            {
-                return NotFound("La Colonia seleccionado no fue encontrado.");
-            }
-
-            // Generar el reporte PDF con el estado específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CColonias> { colonia });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
-            {
-                return NotFound("No se pudo generar el reporte PDF.");
-            }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteColonia_{selectedData}.pdf");
-        }
     }
 }
-
 

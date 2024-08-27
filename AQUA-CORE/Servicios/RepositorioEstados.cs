@@ -20,6 +20,7 @@ namespace AQUA_CORE.Servicios
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CEstado> estados, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
+        Task<string> ObtenerNombreEstadoPorClaveAsync(string claveEstado);
 
     }
 
@@ -373,6 +374,34 @@ namespace AQUA_CORE.Servicios
             }
 
             return nombreEmpresa;
+        }
+
+
+
+        public async Task<string> ObtenerNombreEstadoPorClaveAsync(string claveEstado)
+        {
+            string nombreEstado = string.Empty;
+
+            using (var connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                string query = "SELECT Estado FROM c_estados WHERE c_estado = @ClaveEstado";
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@ClaveEstado", claveEstado);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            nombreEstado = reader.GetString("Estado");
+                        }
+                    }
+                }
+            }
+
+            return nombreEstado;
         }
 
     }

@@ -211,20 +211,6 @@ namespace AQUA_CORE.Controllers
 
 
 
-        public async Task<IActionResult> GenerarReportePDF()
-        {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<CCondicionesPago> listaCondicionesPago = await _repositoriocondicionespago.ObtenerListado();
-
-            // Crear el modelo que será pasado a la vista
-            var viewModel = new GenerarReportePDF
-            {
-                ItemsList = new SelectList(listaCondicionesPago, "id_condicionesPago", "ClaveCondicionesPago")
-            };
-
-            return View(viewModel);
-        }
-
 
 
         public async Task<IActionResult> GenerarReportePDFCondicionesPago()
@@ -246,29 +232,7 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
-        {
-            // Obtener el detalle del estado seleccionado
-            var pago = await _repositoriocondicionespago.ObtenerDetalleAsync(selectedData);
-
-            if (pago == null)
-            {
-                return NotFound("La Condicion Pago seleccionado no fue encontrado.");
-            }
-
-            // Generar el reporte PDF con el estado específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CCondicionesPago> { pago });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
-            {
-                return NotFound("No se pudo generar el reporte PDF.");
-            }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteCondicionesPago_{selectedData}.pdf");
-        }
-
+     
 
     }
 }

@@ -22,6 +22,8 @@ namespace AQUA_CORE.Servicios
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CRubros> rubros, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
+        Task<string> ObtenerConceptoPorRubroAsync(string claveRubro);
+
     }
 
     public class RepositorioRubro : IRepositorioRubros
@@ -374,6 +376,33 @@ namespace AQUA_CORE.Servicios
             }
 
             return nombreEmpresa;
+        }
+
+
+        public async Task<string> ObtenerConceptoPorRubroAsync(string claveRubro)
+        {
+            string nombreDescripcion = string.Empty;
+
+            using (var connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                string query = "SELECT Descripcion FROM c_rubros WHERE id_Rubros = @idRubro";
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@idRubro", claveRubro);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            nombreDescripcion = reader.GetString("Descripcion");
+                        }
+                    }
+                }
+            }
+
+            return nombreDescripcion;
         }
 
     }

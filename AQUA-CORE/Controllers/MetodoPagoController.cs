@@ -217,20 +217,6 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        public async Task<IActionResult> GenerarReportePDF()
-        {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<CMetodopago> listaEstados = await _repositoriometodopago.ObtenerListado();
-
-            // Crear el modelo que será pasado a la vista
-            var viewModel = new GenerarReportePDF
-            {
-                ItemsList = new SelectList(listaEstados, "IDMetodoPago", "ClaveMetodoPago")
-            };
-
-            return View(viewModel);
-        }
-
 
 
         public async Task<IActionResult> GenerarReportePDFMetodoPago()
@@ -251,29 +237,6 @@ namespace AQUA_CORE.Controllers
             return File(pdfBytes, "application/pdf", "ReporteMetodoPago.pdf");
         }
 
-
-        [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
-        {
-            // Obtener el detalle del estado seleccionado
-            var pago = await _repositoriometodopago.ObtenerDetalleAsync(selectedData);
-
-            if (pago == null)
-            {
-                return NotFound("El Metodo Pago seleccionado no fue encontrado.");
-            }
-
-            // Generar el reporte PDF con el estado específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CMetodopago> { pago });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
-            {
-                return NotFound("No se pudo generar el reporte PDF.");
-            }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteMetodoPago_{selectedData}.pdf");
-        }
 
 
     }

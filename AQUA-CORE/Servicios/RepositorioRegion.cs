@@ -23,6 +23,8 @@ namespace AQUA_CORE.Servicios
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
+        Task<string> ObtenerNombreRutaPorRegionAsync(string claveRegion);
+
 
     }
 
@@ -365,6 +367,35 @@ namespace AQUA_CORE.Servicios
             }
 
             return nombreEmpresa;
+        }
+
+
+
+
+        public async Task<string> ObtenerNombreRutaPorRegionAsync(string claveRegion)
+        {
+            string nombreRegion = string.Empty;
+
+            using (var connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                string query = "SELECT Region FROM region WHERE clave_region = @ClaveRegion";
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@ClaveRegion", claveRegion);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            nombreRegion = reader.GetString("Region");
+                        }
+                    }
+                }
+            }
+
+            return nombreRegion;
         }
 
 

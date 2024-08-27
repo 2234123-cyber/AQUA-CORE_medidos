@@ -21,6 +21,7 @@ using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using iText.Kernel.Pdf.Canvas.Wmf;
 
 namespace AQUA_CORE.Controllers.LocationCatalog
 {
@@ -168,20 +169,20 @@ namespace AQUA_CORE.Controllers.LocationCatalog
         }
 
 
-
         public async Task<IActionResult> GenerarReportePDF()
         {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<vista_municipio> listamunicipio = await _repositoriomunicipio.ObtenerListadoV();
+            // Obtener la lista de estados desde el repositorio
+            IEnumerable<CEstado> listaEstados = await _repositorioestados.ObtenerListado();
 
             // Crear el modelo que será pasado a la vista
             var viewModel = new GenerarReportePDF
             {
-                ItemsList = new SelectList(listamunicipio, "IDMunicipio", "C_Municipio")
+                ItemsList = new SelectList(listaEstados, "c_estado", "Estado")
             };
 
             return View(viewModel);
         }
+
 
 
 
@@ -205,29 +206,43 @@ namespace AQUA_CORE.Controllers.LocationCatalog
 
 
         [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        public async Task<IActionResult> GenerarReportePDFEspecifico(string selectedData)
         {
-            // Obtener el detalle del estado seleccionado
-            var municipio = await _repositoriomunicipio.ObtenerDetalleVistaAsync(selectedData);
-
-            if (municipio == null)
+            try
             {
-                return NotFound("El Municipio seleccionado no fue encontrado.");
+                // Obtener el nombre completo del estado a partir de la clave
+                string nombreEstado = await _repositorioestados.ObtenerNombreEstadoPorClaveAsync(selectedData);
+
+                // se utiliza el nombre completo del estado para obtener los municipios
+                IEnumerable<vista_municipio> municipiosPorEstado = await _repositoriomunicipio.ObtenerMunicipiosPorEstadoAsync(nombreEstado);
+
+                // Verificar si se encontraron municipios
+                if (!municipiosPorEstado.Any())
+                {
+                    throw new Exception($"No se encontraron municipios para el estado: {nombreEstado}");
+                }
+
+                // Convertir a lista
+                List<vista_municipio> listadoMunicipio = municipiosPorEstado.ToList();
+
+                // Generar el PDF con los municipios obtenidos
+                byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoMunicipio);
+
+                if (pdfBytes == null || pdfBytes.Length == 0)
+                {
+                    return NotFound("No se pudo generar el reporte PDF.");
+                }
+
+                // Retornar el PDF
+                return File(pdfBytes, "application/pdf", "ReporteMunicipio_" + selectedData + ".pdf");
             }
-
-            // Generar el reporte PDF con el estado específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<vista_municipio> {municipio});
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
+            catch (Exception ex)
             {
-                return NotFound("No se pudo generar el reporte PDF.");
+                // manejar la excepción, se puede registrar o retornar un mensaje
+                Console.WriteLine($"Ocurrió un error: {ex.Message}");
+                return StatusCode(500, $"Ocurrió un error al procesar la solicitud: {ex.Message}");
             }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteMunicipio_{selectedData}.pdf");
         }
-
-
 
 
 

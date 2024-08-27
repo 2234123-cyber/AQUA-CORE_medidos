@@ -218,20 +218,6 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        public async Task<IActionResult> GenerarReportePDF()
-        {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<CTipocontrato> listaContrato = await _repositoriotipocontrato.ObtenerListado();
-
-            // Crear el modelo que será pasado a la vista
-            var viewModel = new GenerarReportePDF
-            {
-                ItemsList = new SelectList(listaContrato, "IDTipoContrato", "ClaveTipoContrato")
-            };
-
-            return View(viewModel);
-        }
-
 
 
         public async Task<IActionResult> GenerarReportePDFTipoContrato()
@@ -253,28 +239,6 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
-        {
-            // Obtener el detalle del estado seleccionado
-            var contrato = await _repositoriotipocontrato.ObtenerDetalleAsync(selectedData);
-
-            if (contrato == null)
-            {
-                return NotFound("El Tipo Contrato seleccionado no fue encontrado.");
-            }
-
-            // Generar el reporte PDF con el estado específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CTipocontrato> { contrato });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
-            {
-                return NotFound("No se pudo generar el reporte PDF.");
-            }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteTipoContrato_{selectedData}.pdf");
-        }
     }
 }
 

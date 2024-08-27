@@ -217,20 +217,6 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        public async Task<IActionResult> GenerarReportePDF()
-        {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<CTipoConcepto> listaTipoConcepto = await repositoriotipoconcepto.ObtenerListado();
-
-            // Crear el modelo que será pasado a la vista
-            var viewModel = new GenerarReportePDF
-            {
-                ItemsList = new SelectList(listaTipoConcepto, "idc_tipoconcepto", "descripicion")
-            };
-
-            return View(viewModel);
-        }
-
 
 
         public async Task<IActionResult> GenerarReportePDFTipoConcepto()
@@ -251,29 +237,6 @@ namespace AQUA_CORE.Controllers
             return File(pdfBytes, "application/pdf", "ReporteTipoConcepto.pdf");
         }
 
-
-        [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
-        {
-            // Obtener el detalle del estado seleccionado
-            var tipoConcepto = await repositoriotipoconcepto.ObtenerDetalleAsync(selectedData.ToString());
-
-            if (tipoConcepto == null)
-            {
-                return NotFound("El Tipo Concepto seleccionado no fue encontrado.");
-            }
-
-            // Generar el reporte PDF con el estado específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CTipoConcepto> { tipoConcepto });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
-            {
-                return NotFound("No se pudo generar el reporte PDF.");
-            }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteTipoConcepto_{selectedData}.pdf");
-        }
 
     }
 }

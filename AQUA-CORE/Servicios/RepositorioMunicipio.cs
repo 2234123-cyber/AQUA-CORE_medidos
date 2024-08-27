@@ -11,14 +11,18 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(CMunicipio objMunicipio);
         Task<IEnumerable<CMunicipio>> ObtenerListado();
         Task<IEnumerable<vista_municipio>> ObtenerListadoV();
-        Task<vista_municipio> ObtenerDetalleVistaAsync(int id);
 
         Task<CMunicipio> ObtenerDetalleAsync(int id);
+        Task<IEnumerable<vista_municipio>> ObtenerMunicipiosPorEstadoAsync(string estado);
+
+
         Task ModificarAsync(CMunicipio objMunicipio);
         Task EliminarAsync(int IDMunicipio);
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_municipio> municipios, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
+        Task<string> ObtenerNombreMunicipioPorClaveAsync(string claveMunicipio);
+
     }
 
     public class RepositorioMunicipio : IRepositorioMunicipio
@@ -126,9 +130,9 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<vista_municipio> ObtenerDetalleVistaAsync(int id)
+        public async Task<IEnumerable<vista_municipio>> ObtenerMunicipiosPorEstadoAsync(string estado)
         {
-            vista_municipio municipioDetalle = new vista_municipio();
+            var municipios = new List<vista_municipio>();
 
             try
             {
@@ -136,23 +140,23 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vista_municipio WHERE IDMunicipio = @Value1";
+                    string selectQuery = "SELECT * FROM vista_municipio WHERE Estado = @Estado";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@Value1", id);
+                        selectCommand.Parameters.AddWithValue("@Estado", estado);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
-                            if (await reader.ReadAsync())
+                            while (await reader.ReadAsync())
                             {
-                                municipioDetalle = new vista_municipio
+                                municipios.Add(new vista_municipio
                                 {
                                     IDMunicipio = (int)reader["IDMunicipio"],
                                     C_Municipio = (string)reader["C_Municipio"],
                                     Estado = (string)reader["Estado"],
                                     Descripcion = (string)reader["Descripcion"]
-                                };
+                                });
                             }
                         }
                     }
@@ -160,12 +164,13 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al obtener detalles de vista_municipio: {ex.Message}");
+                Console.WriteLine($"Error al obtener municipios: {ex.Message}");
                 throw;
             }
 
-            return municipioDetalle;
+            return municipios;
         }
+
 
 
         public async Task CrearAsync(CMunicipio objMunicipio)
@@ -457,6 +462,34 @@ namespace AQUA_CORE.Servicios
             }
 
             return nombreEmpresa;
+        }
+
+
+
+        public async Task<string> ObtenerNombreMunicipioPorClaveAsync(string claveMunicipio)
+        {
+            string nombreMunicipio = string.Empty;
+
+            using (var connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                string query = "SELECT Descripcion FROM C_Municipio WHERE C_Municipio = @ClaveMunicipio";
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@ClaveMunicipio", claveMunicipio);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            nombreMunicipio = reader.GetString("Descripcion");
+                        }
+                    }
+                }
+            }
+
+            return nombreMunicipio;
         }
 
 

@@ -217,20 +217,6 @@ namespace AQUA_CORE.Controllers
 
 
 
-        public async Task<IActionResult> GenerarReportePDF()
-        {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<CEstadopredio> listaPredio = await _repositorioestadopredio.ObtenerListado();
-
-            // Crear el modelo que será pasado a la vista
-            var viewModel = new GenerarReportePDF
-            {
-                ItemsList = new SelectList(listaPredio, "idEstado_Predio", "Descripcion")
-            };
-
-            return View(viewModel);
-        }
-
 
 
         public async Task<IActionResult> GenerarReportePDFEstadoPredio()
@@ -251,29 +237,6 @@ namespace AQUA_CORE.Controllers
             return File(pdfBytes, "application/pdf", "ReporteEstadoPredio.pdf");
         }
 
-
-        [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
-        {
-            // Obtener el detalle del estado seleccionado
-            var predio = await _repositorioestadopredio.ObtenerDetalleAsync(selectedData);
-
-            if (predio == null)
-            {
-                return NotFound("El Estado Predio seleccionado no fue encontrado.");
-            }
-
-            // Generar el reporte PDF con el estado específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CEstadopredio> { predio });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
-            {
-                return NotFound("No se pudo generar el reporte PDF.");
-            }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteEstadoPredio_{selectedData}.pdf");
-        }
 
 
     }

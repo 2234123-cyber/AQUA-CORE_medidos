@@ -229,19 +229,22 @@ namespace AQUA_CORE.Controllers
         }
 
 
+
         public async Task<IActionResult> GenerarReportePDF()
         {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<vrutas> listaRutas = await _repositoriorutas.ObtenerListadoV();
+            // Obtener la lista de estados desde el repositorio
+            IEnumerable<Regiones> listaRegion = await _repositorioregion.ObtenerListado();
+
 
             // Crear el modelo que será pasado a la vista
             var viewModel = new GenerarReportePDF
             {
-                ItemsList = new SelectList(listaRutas, "id_ruta", "Ruta")
+                ItemsList = new SelectList(listaRegion, "clave_region", "Region")
             };
 
             return View(viewModel);
         }
+
 
 
 
@@ -265,26 +268,42 @@ namespace AQUA_CORE.Controllers
 
 
         [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        public async Task<IActionResult> GenerarReportePDFEspecifico(string selectedData)
         {
-            // Obtener el detalle del ruta seleccionado
-            var ruta = await _repositoriorutas.ObtenerDetalleVistaAsync(selectedData);
-
-            if (ruta == null)
+            try
             {
-                return NotFound("La Ruta seleccionado no fue encontrado.");
+                // Obtener el nombre completo del estado a partir de la clave
+                string nombreRuta = await _repositorioregion.ObtenerNombreRutaPorRegionAsync(selectedData);
+
+                // se utiliza el nombre completo del estado para obtener los municipios
+                IEnumerable<vrutas> municipiosPorRegion = await _repositoriorutas.ObtenerRutaPorRegionAsync(nombreRuta);
+
+                // Verificar si se encontraron municipios
+                if (!municipiosPorRegion.Any())
+                {
+                    throw new Exception($"No se encontraron Rutas para la Region: {nombreRuta}");
+                }
+
+                // Convertir a lista
+                List<vrutas> listadoRuta = municipiosPorRegion.ToList();
+
+                // Generar el PDF con los municipios obtenidos
+                byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoRuta);
+
+                if (pdfBytes == null || pdfBytes.Length == 0)
+                {
+                    return NotFound("No se pudo generar el reporte PDF.");
+                }
+
+                // Retornar el PDF
+                return File(pdfBytes, "application/pdf", "ReporteRuta" + selectedData + ".pdf");
             }
-
-            // Generar el reporte PDF con el ruta específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<vrutas> { ruta });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
+            catch (Exception ex)
             {
-                return NotFound("No se pudo generar el reporte PDF.");
+                // manejar la excepción, se puede registrar o retornar un mensaje
+                Console.WriteLine($"Ocurrió un error: {ex.Message}");
+                return StatusCode(500, $"Ocurrió un error al procesar la solicitud: {ex.Message}");
             }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteRuta_{selectedData}.pdf");
         }
 
     }

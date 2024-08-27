@@ -16,8 +16,6 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<CConceptos>> ObtenerListado();
         Task<IEnumerable<vista_conceptos>> ObtenerListadoV();
 
-        Task<vista_conceptos> ObtenerDetalleAsyncVista(string id);
-
         Task ModificarAsync(CConceptos objConceptos);
         Task<CConceptos> ObtenerDetalleAsync(string id);
         Task EliminarAsync(string id);
@@ -26,6 +24,7 @@ namespace AQUA_CORE.Servicios
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
+        Task<IEnumerable<vista_conceptos>> ObtenerConceptoPorRubroAsync(string estado);
 
     }
 
@@ -151,9 +150,9 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<vista_conceptos> ObtenerDetalleAsyncVista(string id)
+        public async Task<IEnumerable<vista_conceptos>> ObtenerConceptoPorRubroAsync(string concepto)
         {
-            vista_conceptos conceptoDetalle = null;
+            var conceptos = new List<vista_conceptos>();
 
             try
             {
@@ -161,21 +160,20 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vista_conceptos WHERE Id_Concepto = @Value1";
+                    string selectQuery = "SELECT * FROM vista_conceptos WHERE Descripcion_rubro = @Rubro";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@Value1", id);
+                        selectCommand.Parameters.AddWithValue("@Rubro", concepto);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
-                            if (await reader.ReadAsync())
+                            while (await reader.ReadAsync())
                             {
-                                conceptoDetalle = new vista_conceptos
-
+                                conceptos.Add(new vista_conceptos
                                 {
-
                                     Id_Concepto = (int)reader["Id_Concepto"],
+
                                     Descripcion_concepto = reader["Descripcion_concepto"] as string,
                                     Monto_Inicial = Convert.ToDouble(reader["Monto_Inicial"]),
                                     Descripcion_rubro = reader["Descripcion_rubro"] as string,
@@ -188,9 +186,7 @@ namespace AQUA_CORE.Servicios
                                     unidadsat = reader["unidadsat"] as string,
                                     clavesat = reader["clavesat"] as string,
                                     porcentaje = Convert.ToDouble(reader["porcentaje"])
-
-
-                                };
+                                });
                             }
                         }
                     }
@@ -198,11 +194,13 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+                Console.WriteLine($"Error al obtener Concepto: {ex.Message}");
+                throw;
             }
 
-            return conceptoDetalle;
+            return conceptos;
         }
+
 
 
         public async Task CrearAsync(CConceptos objConceptos)

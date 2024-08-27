@@ -219,20 +219,7 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        public async Task<IActionResult> GenerarReportePDF()
-        {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<CTipoiva> listaTipoIVA = await _repositoriotipoivas.ObtenerListado();
-
-            // Crear el modelo que será pasado a la vista
-            var viewModel = new GenerarReportePDF
-            {
-                ItemsList = new SelectList(listaTipoIVA, "IDTipoIva", "Tasa")
-            };
-
-            return View(viewModel);
-        }
-
+    
 
 
         public async Task<IActionResult> GenerarReportePDFTipoIVA()
@@ -253,29 +240,6 @@ namespace AQUA_CORE.Controllers
             return File(pdfBytes, "application/pdf", "ReporteTipoIVA.pdf");
         }
 
-
-        [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
-        {
-            // Obtener el detalle del estado seleccionado
-            var tipoIVA = await _repositoriotipoivas.ObtenerDetalleAsync(selectedData);
-
-            if (tipoIVA == null)
-            {
-                return NotFound("El Tipo IVA seleccionado no fue encontrado.");
-            }
-
-            // Generar el reporte PDF con el estado específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CTipoiva> { tipoIVA });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
-            {
-                return NotFound("No se pudo generar el reporte PDF.");
-            }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteTipoIVA_{selectedData}.pdf");
-        }
 
     }
 }

@@ -16,7 +16,8 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(CComunidades objComunidades);
         Task<IEnumerable<CComunidades>> ObtenerListado();
         Task<IEnumerable<VComunidades>> ObtenerListadoV();
-        Task<VComunidades> ObtenerDetalleVistaAsync(int id);
+
+        Task<IEnumerable<VComunidades>> ObtenerComunidadPorMunicipioAsync(string estado);
 
         Task ModificarAsync(CComunidades objComunidades);  
         Task<CComunidades> ObtenerDetalleAsync(int idComunidades);
@@ -128,51 +129,6 @@ namespace AQUA_CORE.Servicios
             }
 
             return listado;
-        }
-
-
-        public async Task<VComunidades> ObtenerDetalleVistaAsync(int idComunidades)
-        {
-            VComunidades comunidadDetalle = null;
-
-            try
-            {
-                using (MySqlConnection connection = new MySqlConnection(connectionString))
-                {
-                    await connection.OpenAsync();
-
-                    string selectQuery = "SELECT * FROM VComunidades WHERE id_comunidad = @Value1";
-
-                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
-                    {
-                        selectCommand.Parameters.AddWithValue("@Value1", idComunidades);
-
-                        using (var reader = await selectCommand.ExecuteReaderAsync())
-                        {
-                            if (await reader.ReadAsync())
-                            {
-                                comunidadDetalle = new VComunidades
-
-                                {
-
-                                    id_comunidad = (int)reader["id_comunidad"],
-                                    Comunidad = (string)reader["Comunidad"],
-                                    Municipio = (string)reader["Municipio"]
-                                    
-
-
-                                };
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
-            }
-
-            return comunidadDetalle;
         }
 
 
@@ -388,6 +344,52 @@ namespace AQUA_CORE.Servicios
                 // Manejar excepciones
                 throw new Exception("Error al generar el catálogo de comunidades en Excel", ex);
             }
+        }
+
+
+
+
+
+        public async Task<IEnumerable<VComunidades>> ObtenerComunidadPorMunicipioAsync(string municipio)
+        {
+            var comunidad = new List<VComunidades>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vcomunidades WHERE Municipio = @Municipio";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Municipio", municipio);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                comunidad.Add(new VComunidades
+                                {
+                                    id_comunidad = (int)reader["id_comunidad"],
+
+                                    Comunidad = (string)reader["Comunidad"],
+
+                                    Municipio = (string)reader["Municipio"]
+                                });
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener municipios: {ex.Message}");
+                throw;
+            }
+
+            return comunidad;
         }
 
 

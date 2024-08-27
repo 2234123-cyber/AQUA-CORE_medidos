@@ -14,7 +14,6 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(CDepartamentos objDepartamentos);
         Task<IEnumerable<CDepartamentos>> ObtenerListado();
         Task<IEnumerable<vista_departamentos>> ObtenerListadoV();
-        Task<vista_departamentos> ObtenerDetalleAsyncVista(int idDepartamentos);
         Task ModificarAsync(CDepartamentos objDepartamentos);
         Task<CDepartamentos> ObtenerDetalleAsync(int idDepartamentos);
         Task EliminarAsync(int idDepartamentos);
@@ -23,6 +22,7 @@ namespace AQUA_CORE.Servicios
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
+        Task<IEnumerable<vista_departamentos>> ObtenerDepartamentoPorRolAsync(string rol);
 
     }
 
@@ -133,9 +133,9 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
-        public async Task<vista_departamentos> ObtenerDetalleAsyncVista(int idDepartamentos)
+        public async Task<IEnumerable<vista_departamentos>> ObtenerDepartamentoPorRolAsync(string rol)
         {
-            vista_departamentos departamentoDetalle = null;
+            var roles = new List<vista_departamentos>();
 
             try
             {
@@ -143,20 +143,18 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM  vista_departamentos WHERE id_Departamento = @Value1";
+                    string selectQuery = "SELECT * FROM vista_departamentos WHERE Nombre_Rol = @Rol";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@Value1", idDepartamentos);
+                        selectCommand.Parameters.AddWithValue("@Rol", rol);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
-                            if (await reader.ReadAsync())
+                            while (await reader.ReadAsync())
                             {
-                                departamentoDetalle = new vista_departamentos
-
+                                roles.Add(new vista_departamentos
                                 {
-
                                     idDepartamento = (int)reader["id_Departamento"],
                                     Nombre_Departamento = (string)reader["Nombre_Departamento"],
                                     Responsable = (string)reader["Responsable"],
@@ -164,8 +162,7 @@ namespace AQUA_CORE.Servicios
                                     Activo = reader.GetBoolean(reader.GetOrdinal("Activo")),
                                     Nombre_Rol = (string)reader["Nombre_Rol"]
 
-
-                                };
+                                });
                             }
                         }
                     }
@@ -173,11 +170,14 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+                Console.WriteLine($"Error al obtener municipios: {ex.Message}");
+                throw;
             }
 
-            return departamentoDetalle;
+            return roles;
         }
+
+
 
 
         public async Task CrearAsync(CDepartamentos objDepartamentos)

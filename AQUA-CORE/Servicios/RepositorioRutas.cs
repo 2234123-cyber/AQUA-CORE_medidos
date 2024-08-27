@@ -12,7 +12,6 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<vrutas>> ObtenerListadoV();
         Task ModificarAsync(Rutas objRutas);
         Task<Rutas> ObtenerDetalleAsync(int idRutas);
-        Task<vrutas> ObtenerDetalleVistaAsync(int id);
 
         Task EliminarAsync(int id);
 
@@ -20,7 +19,11 @@ namespace AQUA_CORE.Servicios
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync(); // Agregar este método a la interfaz
         Task<string> ObtenerNombreEmpresaAsync();
+
+        Task<IEnumerable<vrutas>> ObtenerRutaPorRegionAsync(string rutas);
+
     }
+
 
     public class RepositorioRutas : IRepositorioRutas
     {
@@ -125,10 +128,9 @@ namespace AQUA_CORE.Servicios
 
             return listado;
         }
-
-        public async Task<vrutas> ObtenerDetalleVistaAsync(int idRutas)
+        public async Task<IEnumerable<vrutas>> ObtenerRutaPorRegionAsync(string rutas)
         {
-            vrutas rutaDetalle = null;
+            var ruta = new List<vrutas>();
 
             try
             {
@@ -136,17 +138,17 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vrutas WHERE id_ruta = @Id";
+                    string selectQuery = "SELECT * FROM vrutas WHERE REGION = @REGION";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@Id", idRutas);
+                        selectCommand.Parameters.AddWithValue("@REGION", rutas);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
-                            if (await reader.ReadAsync())
+                            while (await reader.ReadAsync())
                             {
-                                rutaDetalle = new vrutas
+                                ruta.Add(new vrutas
                                 {
                                     id_ruta = (int)reader["id_ruta"],
                                     Ruta = (string)reader["Ruta"],
@@ -156,7 +158,7 @@ namespace AQUA_CORE.Servicios
                                     Calculo = (vCalculoEnum)Enum.Parse(typeof(vCalculoEnum), (string)reader["Calculo"]),
                                     Aplicacion = (vAplicacionEnum)Enum.Parse(typeof(vAplicacionEnum), (string)reader["Aplicacion"]),
                                     Cierre = (vCierreEnum)Enum.Parse(typeof(vCierreEnum), (string)reader["Cierre"])
-                                };
+                                });
                             }
                         }
                     }
@@ -164,11 +166,13 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+                Console.WriteLine($"Error al obtener la ruta: {ex.Message}");
+                throw;
             }
 
-            return rutaDetalle;
+            return ruta;
         }
+
 
 
         public async Task CrearAsync(Rutas objRutas)

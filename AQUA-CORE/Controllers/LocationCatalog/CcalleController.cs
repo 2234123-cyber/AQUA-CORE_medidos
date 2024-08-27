@@ -216,23 +216,7 @@ namespace AQUA_CORE.Controllers
 
 
 
-        public async Task<IActionResult> GenerarReportePDF()
-        {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<CCalle> listaCalle = await repositoriocalle.ObtenerListado();
-
-            // Crear el modelo que será pasado a la vista
-            var viewModel = new GenerarReportePDF
-            {
-                ItemsList = new SelectList(listaCalle, "id", "Nombre")
-            };
-
-            return View(viewModel);
-        }
-
-
-
-        public async Task<IActionResult> GenerarReportePDFEstado()
+        public async Task<IActionResult> GenerarReportePDFCalle()
         {
             // Obtener el listado desde el repositorio de forma asíncrona
             IEnumerable<CCalle> enumerableCalle = await repositoriocalle.ObtenerListado();
@@ -251,28 +235,6 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
-        {
-            // Obtener el detalle del estado seleccionado
-            var calle = await repositoriocalle.ObtenerDetalleAsync(selectedData);
-
-            if (calle == null)
-            {
-                return NotFound("La Calle seleccionado no fue encontrado.");
-            }
-
-            // Generar el reporte PDF con el estado específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CCalle> { calle });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
-            {
-                return NotFound("No se pudo generar el reporte PDF.");
-            }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteCalle_{selectedData}.pdf");
-        }
 
     }
 }

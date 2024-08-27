@@ -206,21 +206,6 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        public async Task<IActionResult> GenerarReportePDF()
-        {
-            // Obtener la lista de Rubros desde el repositorio
-            IEnumerable<CRubros> listaRubros = await repositoriorubros.ObtenerListado();
-
-            // Crear el modelo que será pasado a la vista
-            var viewModel = new GenerarReportePDF
-            {
-                ItemsList = new SelectList(listaRubros, "id_Rubros", "Descripcion")
-            };
-
-            return View(viewModel);
-        }
-
-
 
         public async Task<IActionResult> GenerarReportePDFRubros()
         {
@@ -241,28 +226,6 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
-        {
-            // Obtener el detalle del Rubro seleccionado
-            var rubro = await repositoriorubros.ObtenerDetalleAsync(selectedData.ToString());
-
-            if (rubro == null)
-            {
-                return NotFound("El Rubro seleccionado no fue encontrado.");
-            }
-
-            // Generar el reporte PDF con el Rubro específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CRubros> { rubro });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
-            {
-                return NotFound("No se pudo generar el reporte PDF.");
-            }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteRubro_{selectedData}.pdf");
-        }
     }
 
 }

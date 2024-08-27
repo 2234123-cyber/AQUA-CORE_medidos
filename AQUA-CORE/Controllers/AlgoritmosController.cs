@@ -188,20 +188,6 @@ namespace AQUA_CORE.Controllers
             }
         }
 
-        public async Task<IActionResult> GenerarReportePDF()
-        {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<Algoritmos> listaAlgoritmos = await repositorioalgoritmos.ObtenerListado();
-
-            // Crear el modelo que será pasado a la vista
-            var viewModel = new GenerarReportePDF
-            {
-                ItemsList = new SelectList(listaAlgoritmos, "clave", "Descrip")
-            };
-
-            return View(viewModel);
-        }
-
 
 
         public async Task<IActionResult> GenerarReportePDFAlgoritmos()
@@ -223,29 +209,7 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFAlgoritmoEspecifico(int selectedData)
-        {
-            // Obtener el detalle del algoritmo seleccionado
-            var algoritmo = await repositorioalgoritmos.ObtenerDetalleAsync(selectedData.ToString());
-
-            if (algoritmo == null)
-            {
-                return NotFound("El algoritmo seleccionado no fue encontrado.");
-            }
-
-            // Generar el reporte PDF con el algoritmo específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<Algoritmos> { algoritmo });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
-            {
-                return NotFound("No se pudo generar el reporte PDF.");
-            }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteAlgoritmo_{selectedData}.pdf");
-        }
-
+     
 
 
         public async Task<IActionResult> ImprimirCatalogoExcel()

@@ -214,21 +214,6 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        public async Task<IActionResult> GenerarReportePDF()
-        {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<CClaveunidad> listaUnidad = await _repositorioclaveunidad.ObtenerListado();
-
-            // Crear el modelo que será pasado a la vista
-            var viewModel = new GenerarReportePDF
-            {
-                ItemsList = new SelectList(listaUnidad, "IDClaveUnidad", "ClaveUnidad")
-            };
-
-            return View(viewModel);
-        }
-
-
 
         public async Task<IActionResult> GenerarReportePDFClaveUnidad()
         {
@@ -246,30 +231,6 @@ namespace AQUA_CORE.Controllers
 
             // Retornar el PDF
             return File(pdfBytes, "application/pdf", "ReporteUnidad.pdf");
-        }
-
-
-        [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
-        {
-            // Obtener el detalle del estado seleccionado
-            var unidad = await _repositorioclaveunidad.ObtenerDetalleAsync(selectedData.ToString());
-
-            if (unidad == null)
-            {
-                return NotFound("La Clave Unidad seleccionado no fue encontrado.");
-            }
-
-            // Generar el reporte PDF con el estado específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CClaveunidad> { unidad });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
-            {
-                return NotFound("No se pudo generar el reporte PDF.");
-            }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteClaveUnidad_{selectedData}.pdf");
         }
 
 

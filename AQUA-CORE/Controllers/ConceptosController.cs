@@ -279,13 +279,13 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> GenerarReportePDF()
         {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<vista_conceptos> listaConceptos = await _repositorioConceptos.ObtenerListadoV();
+            // Obtener la lista de estados desde el repositorio
+            IEnumerable<CRubros> listaRubro = await _repositorioRubros.ObtenerListado();
 
             // Crear el modelo que será pasado a la vista
             var viewModel = new GenerarReportePDF
             {
-                ItemsList = new SelectList(listaConceptos, "Id_Concepto", "Descripcion_concepto")
+                ItemsList = new SelectList(listaRubro, "id_Rubros", "Descripcion")
             };
 
             return View(viewModel);
@@ -313,26 +313,42 @@ namespace AQUA_CORE.Controllers
 
 
         [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
+        public async Task<IActionResult> GenerarReportePDFEspecifico(string selectedData)
         {
-            // Obtener el detalle del estado seleccionado
-            var conceptos = await _repositorioConceptos.ObtenerDetalleAsyncVista(selectedData.ToString());
-
-            if (conceptos == null)
+            try
             {
-                return NotFound("El Concepto seleccionado no fue encontrado.");
+                // Obtener el nombre completo del estado a partir de la clave
+                string nombreConcepto = await _repositorioRubros.ObtenerConceptoPorRubroAsync(selectedData);
+
+                // se utiliza el nombre completo del estado para obtener los municipios
+                IEnumerable<vista_conceptos> municipiosPorConcepto = await _repositorioConceptos.ObtenerConceptoPorRubroAsync(nombreConcepto);
+
+                // Verificar si se encontraron municipios
+                if (!municipiosPorConcepto.Any())
+                {
+                    throw new Exception($"No se encontraron Conceptos para el Rubro: {nombreConcepto}");
+                }
+
+                // Convertir a lista
+                List<vista_conceptos> listadoconcepto = municipiosPorConcepto.ToList();
+
+                // Generar el PDF con los municipios obtenidos
+                byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoconcepto);
+
+                if (pdfBytes == null || pdfBytes.Length == 0)
+                {
+                    return NotFound("No se pudo generar el reporte PDF.");
+                }
+
+                // Retornar el PDF
+                return File(pdfBytes, "application/pdf", "ReporteConcepto_" + selectedData + ".pdf");
             }
-
-            // Generar el reporte PDF con el estado específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<vista_conceptos> { conceptos });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
+            catch (Exception ex)
             {
-                return NotFound("No se pudo generar el reporte PDF.");
+                // manejar la excepción, se puede registrar o retornar un mensaje
+                Console.WriteLine($"Ocurrió un error: {ex.Message}");
+                return StatusCode(500, $"Ocurrió un error al procesar la solicitud: {ex.Message}");
             }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteConcepto_{selectedData}.pdf");
         }
 
     }

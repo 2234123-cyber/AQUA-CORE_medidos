@@ -195,21 +195,7 @@ namespace AQUA_CORE.Controllers.ReadingsCatalog
         }
 
 
-        public async Task<IActionResult> GenerarReportePDF()
-        {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<CUbicacionMedidor> listaEstados = await _repositorioUbicacionMedidor.ObtenerListado();
-
-            // Crear el modelo que será pasado a la vista
-            var viewModel = new GenerarReportePDF
-            {
-                ItemsList = new SelectList(listaEstados, "id_ubiMedidor", "Descripcion")
-            };
-
-            return View(viewModel);
-        }
-
-
+      
 
         public async Task<IActionResult> GenerarReportePDFUbicacion()
         {
@@ -230,29 +216,7 @@ namespace AQUA_CORE.Controllers.ReadingsCatalog
         }
 
 
-        [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
-        {
-            // Obtener el detalle del estado seleccionado
-            var estado = await _repositorioUbicacionMedidor.ObtenerDetalleAsync(selectedData.ToString());
-
-            if (estado == null)
-            {
-                return NotFound("Ubicación Medidor seleccionado no fue encontrado.");
-            }
-
-            // Generar el reporte PDF con el estado específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CUbicacionMedidor> { estado });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
-            {
-                return NotFound("No se pudo generar el reporte PDF.");
-            }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteUbicacionMedidor_{selectedData}.pdf");
-        }
-
+       
 
     }
 }

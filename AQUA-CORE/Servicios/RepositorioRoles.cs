@@ -21,6 +21,7 @@ namespace AQUA_CORE.Servicios
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CRoles> Roles, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
+        Task<string> ObtenerNombreDepartamentoPorRolAsync(string claveRol);
 
     }
 
@@ -372,6 +373,31 @@ namespace AQUA_CORE.Servicios
             return nombreEmpresa;
         }
 
+        public async Task<string> ObtenerNombreDepartamentoPorRolAsync(string claveRol)
+        {
+            string nombreRol = string.Empty;
+
+            using (var connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                string query = "SELECT nombre FROM c_roles WHERE descripcion = @ClaveRol";
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@ClaveRol", claveRol);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            nombreRol = reader.GetString("nombre");
+                        }
+                    }
+                }
+            }
+
+            return nombreRol;
+        }
 
 
 

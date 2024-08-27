@@ -224,20 +224,7 @@ namespace AQUA_CORE.Controllers
 
 
 
-        public async Task<IActionResult> GenerarReportePDF()
-        {
-            // Obtener la lista de algoritmos desde el repositorio
-            IEnumerable<CDiametro> listaDiametro = await _repositoriodiametro.ObtenerListado();
-
-            // Crear el modelo que será pasado a la vista
-            var viewModel = new GenerarReportePDF
-            {
-                ItemsList = new SelectList(listaDiametro, "Iddiam", "Descripcion")
-            };
-
-            return View(viewModel);
-        }
-
+    
 
 
         public async Task<IActionResult> GenerarReportePDFDiametro()
@@ -258,29 +245,6 @@ namespace AQUA_CORE.Controllers
             return File(pdfBytes, "application/pdf", "ReporteDiametro.pdf");
         }
 
-
-        [HttpPost]
-        public async Task<IActionResult> GenerarReportePDFEspecifico(int selectedData)
-        {
-            // Obtener el detalle del estado seleccionado
-            var diametro = await _repositoriodiametro.ObtenerDetalleAsync(selectedData);
-
-            if (diametro == null)
-            {
-                return NotFound("El Diametro seleccionado no fue encontrado.");
-            }
-
-            // Generar el reporte PDF con el estado específico
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(new List<CDiametro> { diametro });
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
-            {
-                return NotFound("No se pudo generar el reporte PDF.");
-            }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", $"ReporteDiametro_{selectedData}.pdf");
-        }
 
     }
 }
