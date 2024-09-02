@@ -89,7 +89,7 @@ namespace AQUA_CORE.Controllers
             return RedirectToAction("Index");
         }
 
-        public async Task<IActionResult> Edit(int id)
+        public async Task<IActionResult> Edit(bool id)
         {
             if (id == null)
             {
@@ -125,7 +125,7 @@ namespace AQUA_CORE.Controllers
             return RedirectToAction("Index");
         }
 
-        public async Task<IActionResult> Details(int id)
+        public async Task<IActionResult> Details(bool id)
         {
             if (id == null)
             {
@@ -164,7 +164,7 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        public async Task<IActionResult> Delete(int id)
+        public async Task<IActionResult> Delete(bool id)
         {
             if (id == null)
             {
@@ -193,7 +193,7 @@ namespace AQUA_CORE.Controllers
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ConfirmarEliminacion(int id)
+        public async Task<IActionResult> ConfirmarEliminacion(bool id)
         {
             if (id == null)
             {

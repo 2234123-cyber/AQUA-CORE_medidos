@@ -1,0 +1,268 @@
+﻿
+<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.Models.CTarifa
+
+    @{
+        ViewData["Title"] = "Eliminar";
+        Layout = "~/Views/Shared/Catalogos.cshtml";
+    }
+    <div class="card" style="margin-top:10px">
+        <div class="card-header">¿Estás seguro de que deseas eliminar esta Tarifa?</div>
+        <div class="card-body">
+    
+    <div>
+        <hr />
+        <dl class="row">
+         @*    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Id_Concepto)
+            </dt>
+            <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Id_Concepto)
+            </dd> *@
+
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.descripcion_Tarifa)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.descripcion_Tarifa)
+            </dd>
+
+
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.consumo_minimo)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.consumo_minimo)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.medido)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.medido)
+                    </dd>
+
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Memoria)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Memoria)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.recargos)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.recargos)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Porcentaje_Recargo)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Porcentaje_Recargo)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        Tipo Usuario
+                    </dt>
+
+                    <dd class="col-sm-10">
+                        @ViewBag.TipoUsuario
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Alerta_Captura)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Alerta_Captura)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.alcantarillado)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.alcantarillado)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.alcantarillado_pporcentaje)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.alcantarillado_pporcentaje)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Porcentaje_Alcantarillado)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Porcentaje_Alcantarillado)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.alcantarillado_porcuota)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.alcantarillado_porcuota)
+                    </dd>
+
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.alcantarillado_cuota)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.alcantarillado_cuota)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.saneamiento)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.saneamiento)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.saneamiento_pporcentaje)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.saneamiento_pporcentaje)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Porcentaje_Saneamiento)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Porcentaje_Saneamiento)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.saneamiento_pcuota)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.saneamiento_pcuota)
+                    </dd>
+
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.saneamiento_cuota)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.saneamiento_cuota)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.recargos_consumo)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.recargos_consumo)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.recargos_todo)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.recargos_todo)
+                    </dd>
+
+
+
+                    <dt class="col-sm-2">
+                        IVA
+                    </dt>
+
+                    <dd class="col-sm-10">
+                        @ViewBag.TipoIva
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Porcentaje_Iva)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Porcentaje_Iva)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.iva_consumo)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.iva_consumo)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.iva_alcantarillado)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.iva_alcantarillado)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.iva_saneamiento)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.iva_saneamiento)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.iva_recargo)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.iva_recargo)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.v_uma_agua)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.v_uma_agua)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.v_uma_drenaje)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.v_uma_drenaje)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.v_uma_saneamiento)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.v_uma_saneamiento)
+                    </dd>
+        </dl>
+                <form asp-action="Eliminar">
+                    <input type="hidden" asp-for="id_tarifa" />
+                    <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+                    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                </form>
+    </div>
+</div>
+    </div>
+</div>
+

@@ -54,6 +54,7 @@ builder.Services.AddTransient<IRepositorioEstadoToma, RepositorioEstadoToma>();
 builder.Services.AddTransient<IRepositorioOficina, RepositorioOficina>();
 builder.Services.AddTransient<IRepositorioTipoUsuario, RepositorioTipoUsuario>();
 builder.Services.AddTransient<IRepositorioFuente, RepositorioFuente>();
+builder.Services.AddTransient<IRepositorioTarifa, RepositorioTarifa>();
 
 
 

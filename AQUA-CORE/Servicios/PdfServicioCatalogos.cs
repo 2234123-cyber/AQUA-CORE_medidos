@@ -224,6 +224,12 @@ namespace AQUA_CORE.Servicios
                         AddUnidadContent(document, data.Cast<CClaveunidad>().ToList());
                         break;
 
+                    case nameof(VistaTarifa):
+                        AddTituloContent(document, "Listado de Tarifas");
+                        AddTarifaContent(document, data.Cast<VistaTarifa>().ToList());
+                        break;
+
+
                     default:
                         throw new ArgumentException("Tipo de datos no soportado");
                 }
@@ -1741,7 +1747,106 @@ namespace AQUA_CORE.Servicios
             document.Add(table);
         }
 
-       
+
+
+
+
+        private void AddTarifaContent(Document document, List<VistaTarifa> VTarifaList)
+        {
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize8 = 8;
+            float fontSize7 = 7;
+
+            // Espacio para evitar superposición
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+
+
+            // Crear una tabla con tres columnas
+            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 4, 2, 3, 2, 2, 2, 2, 2, 2, 2 }))
+                .SetMarginLeft(10)
+                .SetMarginRight(10)
+                        .UseAllAvailableWidth();
+            // Encabezados
+            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+                                        .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+
+
+            // Agregar los encabezados de está tabla en particular
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("DESCRIPCION TARIFA")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("CONSUMO MINIMO")));
+            //table.AddHeaderCell(new Cell().Add(new Paragraph("MEDIDO").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            //table.AddHeaderCell(new Cell().Add(new Paragraph("MEMORIA").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            //table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("RECARGOS")));
+            //table.AddHeaderCell(new Cell().Add(new Paragraph("PORCENTAJE RECARGO").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("TIPO USUARIO")));
+            //table.AddHeaderCell(new Cell().Add(new Paragraph("ALERTA CAPTURA").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            //table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("ALCANTARILLADO")));
+            //table.AddHeaderCell(new Cell().Add(new Paragraph("ALCANTARILLADO PORCENTAJE").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            //table.AddHeaderCell(new Cell().Add(new Paragraph("PORCENTAJE ALCANTARILLADO").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            //table.AddHeaderCell(new Cell().Add(new Paragraph("ALCANTARILLADO POR CUOTA").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            //table.AddHeaderCell(new Cell().Add(new Paragraph("ALCANTARILLADO CUOTA").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            //table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("SANEAMIENTO")));
+            //table.AddHeaderCell(new Cell().Add(new Paragraph("SANEAMIENTO POR POCERNTAJE").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            //table.AddHeaderCell(new Cell().Add(new Paragraph("PORCENTAJE SANEAMIENTO").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            //table.AddHeaderCell(new Cell().Add(new Paragraph("SANEAMIENTO POR CUOTA").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            //table.AddHeaderCell(new Cell().Add(new Paragraph("SANEAMIENTO CUOTA").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("RECARGOS CONSUMO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("RECARGOS TODO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("IVA")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("PORCENTAJE IVA")));
+            //table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("IVA CONSUMO")));
+            //table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("IVA ALCANTARILLADO")));
+            //table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("IVA SANEAMIENTO")));
+            //table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("IVA RECARGO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("UMA AGUA")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("UMA DRENAJE")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("UMA SANEAMIENTO")));
+
+            // Añadir las filas con los datos de la lista
+            foreach (var Tarifa in VTarifaList)
+            {
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.descripcion_Tarifa).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.consumo_minimo.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.medido.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.Memoria.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.recargos.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.Porcentaje_Recargo.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Tipo_Usuario).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.Alerta_Captura.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.alcantarillado.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.alcantarillado_pporcentaje.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.Porcentaje_Alcantarillado.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.alcantarillado_porcuota.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.alcantarillado_cuota.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.saneamiento.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.saneamiento_pporcentaje.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.Porcentaje_Saneamiento.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.saneamiento_pcuota.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.saneamiento_cuota.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.recargos_consumo.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.recargos_todo.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IVA.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Porcentaje_Iva.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.iva_consumo.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.iva_alcantarillado.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.iva_saneamiento.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.iva_recargo.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.v_uma_agua.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.v_uma_drenaje.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.v_uma_saneamiento.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+
+            }
+
+            document.Add(table);
+
+        }
+
 
     }
 

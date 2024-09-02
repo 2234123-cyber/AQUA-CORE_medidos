@@ -17,8 +17,8 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<CTipoiva>> ObtenerListado();
 
         Task ModificarAsync(CTipoiva objTipoIva);
-        Task<CTipoiva> ObtenerDetalleAsync(int idTipoIva);
-        Task EliminarAsync(int idTipoIva);
+        Task<CTipoiva> ObtenerDetalleAsync(bool idTipoIva);
+        Task EliminarAsync(bool idTipoIva);
 
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CTipoiva> tipoiva, string nombreEmpresa);
 
@@ -133,7 +133,7 @@ namespace AQUA_CORE.Servicios
             }
         }
 
-        public async Task<CTipoiva> ObtenerDetalleAsync(int idTipoIva)
+        public async Task<CTipoiva> ObtenerDetalleAsync(bool idTipoIva)
         {
             CTipoiva tipoivaDetalle = null;
 
@@ -177,7 +177,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task EliminarAsync(int idTipoIva)
+        public async Task EliminarAsync(bool idTipoIva)
         {
             try
             {

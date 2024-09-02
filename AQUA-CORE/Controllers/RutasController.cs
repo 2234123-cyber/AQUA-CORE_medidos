@@ -248,7 +248,7 @@ namespace AQUA_CORE.Controllers
 
 
 
-        public async Task<IActionResult> GenerarReportePDFEstado()
+        public async Task<IActionResult> GenerarReportePDFRutas()
         {
             // Obtener el listado desde el repositorio de forma asíncrona
             IEnumerable<vrutas> enumerableRuta = await _repositoriorutas.ObtenerListadoV();
