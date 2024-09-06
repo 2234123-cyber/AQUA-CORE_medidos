@@ -38,30 +38,50 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item dropdown">
-                           @*  <a class="nav-link dropdown-toggle" asp-controller="GetConceptos" asp-action="Index" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            *@    
-                            Conceptos a seleccionar
-                          @*   </a> *@
+                            <a class="nav-link dropdown-toggle" asp-controller="GetConceptos" asp-action="Index" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            
+                            Conceptos
+                            </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Listado de conceptos</a></li>
+                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Seleccionar conceptos</a></li>
                                 <li><a class="dropdown-item" asp-controller="Carrito" asp-action="Index">Carrito</a></li>
 
                              </ul> 
                         </li>
 
                         <li class="nav-item dropdown">
-                         @*    <a class="nav-link dropdown-toggle" asp-controller="EncRequisiciones" asp-action="Index" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            *@     Requisiciones
-                          @*   </a> *@
+                            <a class="nav-link dropdown-toggle" asp-controller="EncRequisicion" asp-action="Index" role="button" >
+                                 Requisiciones
+                         </a>
                        
-                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="EncRequisiciones" asp-action="Index">Listado de requisiciones</a></li>
+                           
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" asp-controller="EncOrdenCompra" asp-action="Index" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Orden Compra
+                            </a>
 
-                                <li><a class="dropdown-item" asp-controller="EncRequisiciones" asp-action="Calles">Resumen de contratos</a></li>
-                               
+                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" asp-controller="EncOrdenCompra" asp-action="Index">Listado de O.Compra</a></li>
+
+                            <li><a class="dropdown-item" asp-controller="EncOrdenCompra" asp-action="Create">Crear O.Compra</a></li>
+
                             </ul>
                         </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" asp-controller="EncRecepcion" asp-action="Index" role="button" >
+                                Recepcíón
+                            </a>
 
+                          
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" asp-controller="EncDevolucion" asp-action="Index" role="button">
+                                Devolución
+                            </a>
+
+
+                        </li>
                     </ul>
                 </div>
             </div>
