@@ -230,12 +230,6 @@ namespace AQUA_CORE.Servicios
                         break;
 
 
-                    case nameof(PartidasPresupuestales):
-                        AddTituloContent(document, "Listado de Partidas Presupuestales");
-                        AddPartidasPresupuestalesContent(document, data.Cast<PartidasPresupuestales>().ToList());
-                        break;
-
-
                     default:
                         throw new ArgumentException("Tipo de datos no soportado");
                 }
@@ -1854,7 +1848,6 @@ namespace AQUA_CORE.Servicios
         }
 
 
-
         private void AddPartidasPresupuestalesContent(Document document, List<PartidasPresupuestales> PartidasPresupuestalesList)
         {
             // Definir el tamaño de la fuente
@@ -1891,7 +1884,6 @@ namespace AQUA_CORE.Servicios
             }
             document.Add(table);
         }
-
 
     }
 
