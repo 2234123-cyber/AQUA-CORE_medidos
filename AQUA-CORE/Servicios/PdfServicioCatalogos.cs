@@ -229,6 +229,11 @@ namespace AQUA_CORE.Servicios
                         AddTarifaContent(document, data.Cast<VistaTarifa>().ToList());
                         break;
 
+                       
+                    case nameof(PartidasPresupuestales):
+                        AddTituloContent(document, "Listado de Partidas Presupuestales");
+                        AddPartidasPresupuestalesContent(document, data.Cast<PartidasPresupuestales>().ToList());
+                        break;
 
                     default:
                         throw new ArgumentException("Tipo de datos no soportado");
