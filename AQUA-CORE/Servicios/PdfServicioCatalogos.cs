@@ -1855,7 +1855,6 @@ namespace AQUA_CORE.Servicios
 
 
 
-
         private void AddPartidasPresupuestalesContent(Document document, List<PartidasPresupuestales> PartidasPresupuestalesList)
         {
             // Definir el tamaño de la fuente
