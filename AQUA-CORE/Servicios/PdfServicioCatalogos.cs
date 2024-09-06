@@ -230,12 +230,6 @@ namespace AQUA_CORE.Servicios
                         break;
 
 
-                    case nameof(PartidasPresupuestales):
-                        AddTituloContent(document, "Listado de Partidas Presupuestales");
-                        AddPartidasPresupuestalesContent(document, data.Cast<PartidasPresupuestales>().ToList());
-                        break;
-
-
                     default:
                         throw new ArgumentException("Tipo de datos no soportado");
                 }
@@ -1851,46 +1845,6 @@ namespace AQUA_CORE.Servicios
 
             document.Add(table);
 
-        }
-
-
-
-
-        private void AddPartidasPresupuestalesContent(Document document, List<PartidasPresupuestales> PartidasPresupuestalesList)
-        {
-            // Definir el tamaño de la fuente
-            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize9 = 9;
-            float fontSize7 = 7;
-
-            // Espacio para evitar superposición
-            document.Add(new Paragraph("\n").SetFontSize(12));
-            document.Add(new Paragraph("\n").SetFontSize(12));
-            document.Add(new Paragraph("\n").SetFontSize(12));
-            document.Add(new Paragraph("\n").SetFontSize(12));
-            // Crear una tabla con tres columnas
-            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 2,2 })).UseAllAvailableWidth();
-            // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
-                                        .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
-
-            // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE PARTIDA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCIÓN").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("MONTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("PERIODO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-
-            // Añadir las filas con los datos de la lista
-            foreach (var unidad in PartidasPresupuestalesList)
-            {
-                table.AddCell(new Cell().Add(new Paragraph(unidad.ClavePartida.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(unidad.Descripcion).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(unidad.Monto.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(unidad.Periodo.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-
-            }
-            document.Add(table);
         }
 
 
