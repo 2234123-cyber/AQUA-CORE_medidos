@@ -1,4 +1,4 @@
-﻿@model IEnumerable<AQUA_CORE.Models.Compras.CarritoC>
+﻿@model IEnumerable<AQUA_CORE.Models.Compras.VCarritoC>
 
 @{
     ViewBag.Title = "Index";
@@ -25,17 +25,17 @@
 
 
     <h6 align="right">
-        <a href="@Url.Action("TiendaGeneralC", "TiendaC")">
-            <span class="btn btn-primary btn-xs">Productos</span>
+        <a href="@Url.Action("Index", "GetConceptos")">
+            <span class="btn btn-primary btn-xs">Conceptos</span>
         </a>
     </h6>
 
    
 <div class="table-responsive">
-    <table class="table table-striped" id="TableCar">
+    <table >
         <tr>
-            <th>@Html.DisplayNameFor(model => model.IDConcepto)</th>
-            <th>@Html.DisplayNameFor(model => model.IDProveedor)</th>
+            <th>CONCEPTO</th>
+            <th>RUBRO</th>
      
         </tr>
     </table>
@@ -46,14 +46,14 @@
     var contador = 0;
     foreach (var item in Model)
     {
-        <table class="table table-striped">
+        <table >
             <tr>
-                <td>@Html.DisplayFor(modelItem => item.IDConcepto)</td>
-                <td>@Html.DisplayFor(modelItem => item.IDProveedor)</td>
+                <td>@Html.DisplayFor(modelItem => item.Concepto)</td>
+                <td>@Html.DisplayFor(modelItem => item.Rubro)</td>
              
             </tr>
         </table>
-        <table class="table table-striped">
+        <table>
             <tr cellspacing="5">
                 <th width="400px">@Html.DisplayNameFor(model => model.Nota)</th>
                 <th width="200px">@Html.DisplayNameFor(model => model.Cantidad)</th>

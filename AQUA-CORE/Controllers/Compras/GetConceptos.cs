@@ -78,7 +78,7 @@ namespace AQUA_CORE.Controllers
         public async Task<IActionResult> CarritoC(int IDProveedor)
         {
             //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
-            var listadoCarrito = await _repositorioCompras.ObtenerListado();
+            var listadoCarrito = await _repositorioCompras.ObtenerListadoV();
 
 
 

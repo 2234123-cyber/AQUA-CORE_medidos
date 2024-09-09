@@ -5,7 +5,7 @@ namespace AQUA_CORE.Servicios.Compras
 {
     public interface IRepositorioCompras
     {
-      
+        Task<IEnumerable<VCarritoC>> ObtenerListadoV();
         Task<IEnumerable<CarritoC>> ObtenerListado();
     }
     public class RepositorioCompras : IRepositorioCompras
