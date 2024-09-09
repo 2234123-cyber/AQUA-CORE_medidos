@@ -1,4 +1,4 @@
-﻿@model IEnumerable<AQUA_CORE.Models.Compras.VCarritoC>
+﻿@model IEnumerable<AQUA_CORE.Models.Compras.CarritoC>
 
 @{
     ViewBag.Title = "Index";
@@ -34,8 +34,8 @@
 <div class="table-responsive">
     <table class="table table-striped" id="TableCar">
         <tr>
-            <th>@Html.DisplayNameFor(model => model.Concepto)</th>
-            <th>@Html.DisplayNameFor(model => model.Rubro)</th>
+            <th>@Html.DisplayNameFor(model => model.IDConcepto)</th>
+            <th>@Html.DisplayNameFor(model => model.IDProveedor)</th>
      
         </tr>
     </table>
@@ -48,8 +48,8 @@
     {
         <table class="table table-striped">
             <tr>
-                <td>@Html.DisplayFor(modelItem => item.Concepto)</td>
-                <td>@Html.DisplayFor(modelItem => item.Rubro)</td>
+                <td>@Html.DisplayFor(modelItem => item.IDConcepto)</td>
+                <td>@Html.DisplayFor(modelItem => item.IDProveedor)</td>
              
             </tr>
         </table>
@@ -88,25 +88,33 @@
     }
 }
 
-<div class="table-responsive">
-    <table class="table table-striped" width="50">
-        <tr>
-            <th class="col-lg-1">Moneda Origen</th>
-            <th class="col-lg-1">Subtotal</th>
-            <th class="col-lg-1">IVA</th>
-            <th class="col-lg-1">Total</th>
-        </tr>
-        @foreach (var itemresumen in ViewBag.sumatoria)
-        {
+@if (ViewBag.sumatoria != null && ViewBag.sumatoria.Count > 0)
+{
+    <div class="table-responsive">
+        <table class="table table-striped" width="50">
             <tr>
-                <td class="col-lg-1">@itemresumen.MonedaOrigen</td>
-                <td class="col-lg-1">@String.Format("{0:C}", itemresumen.Subtotal)</td>
-                <td class="col-lg-1">@String.Format("{0:C}", itemresumen.IVA)</td>
-                <td class="col-lg-1">@String.Format("{0:C}", itemresumen.Total)</td>
+                <th class="col-lg-1">Moneda Origen</th>
+                <th class="col-lg-1">Subtotal</th>
+                <th class="col-lg-1">IVA</th>
+                <th class="col-lg-1">Total</th>
             </tr>
-        }
-    </table>
-</div>
+            @foreach (var itemresumen in ViewBag.sumatoria)
+            {
+                <tr>
+                    <td class="col-lg-1">@itemresumen.MonedaOrigen</td>
+                    <td class="col-lg-1">@String.Format("{0:C}", itemresumen.Subtotal)</td>
+                    <td class="col-lg-1">@String.Format("{0:C}", itemresumen.IVA)</td>
+                    <td class="col-lg-1">@String.Format("{0:C}", itemresumen.Total)</td>
+                </tr>
+            }
+        </table>
+    </div>
+}
+else
+{
+    <p>No hay datos disponibles.</p>
+}
+
 
 <script src="~/lib/jquery/dist/jquery.min.js"></script>
 <script>

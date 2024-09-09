@@ -55,8 +55,6 @@ namespace AQUA_CORE.Models.Compras
 
         public int Usuario { get; set; }
 
-
-
        
         public string Concepto { get; set; }
 
@@ -74,9 +72,6 @@ namespace AQUA_CORE.Models.Compras
 
 
         public string Rubro { get; set; }
-
-
-
 
 
 

@@ -34,6 +34,7 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioConceptos _repositorioConceptos;
+
         private readonly IRepositorioCompras _repositorioCompras;
         private readonly IRepositorioRubros _repositorioRubros;
         
@@ -42,17 +43,15 @@ namespace AQUA_CORE.Controllers
 
         private readonly DbA8c8a1Aquan6Context _context;
       
-        public GetConceptosController(IRepositorioConceptos repositorioconceptos, IRepositorioRubros repositorioRubros, /*IRepositorioCompras repositorioCompras,*/ DbA8c8a1Aquan6Context context)
+        public GetConceptosController(IRepositorioConceptos repositorioconceptos, IRepositorioRubros repositorioRubros, IRepositorioCompras repositorioCompras)
         {
            
             this._repositorioConceptos = repositorioconceptos;
             this._repositorioRubros = repositorioRubros;
-            //this._repositorioCompras = repositorioCompras;
+            this._repositorioCompras = repositorioCompras;
            
-           
-            _context = context;
-
         }
+
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
