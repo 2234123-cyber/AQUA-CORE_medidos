@@ -48,17 +48,17 @@
     {
         <table >
             <tr>
-                <td>@Html.DisplayFor(modelItem => item.Concepto)</td>
-                <td>@Html.DisplayFor(modelItem => item.Rubro)</td>
+                <td>@Html.DisplayFor(modelItem => item.concepto)</td>
+                <td>@Html.DisplayFor(modelItem => item.rubro)</td>
              
             </tr>
         </table>
         <table>
             <tr cellspacing="5">
-                <th width="400px">@Html.DisplayNameFor(model => model.Nota)</th>
-                <th width="200px">@Html.DisplayNameFor(model => model.Cantidad)</th>
+                <th width="400px">@Html.DisplayNameFor(model => model.nota)</th>
+                <th width="200px">@Html.DisplayNameFor(model => model.cantidad)</th>
                
-                <th>@Html.DisplayNameFor(model => model.Precio)</th>
+                <th>@Html.DisplayNameFor(model => model.precio)</th>
                
                 <th></th>
             </tr>
@@ -67,18 +67,18 @@
                     <input type="text" class="form-control" id="Nota@contador" name="Nota" value="@ViewBag.nota" />
                 </td>
                 <td width="200">
-                    <input type="number" step="0.5" class="form-control" id="Cantidad@contador" name="Cantidad" value="@item.Cantidad" />
+                    <input type="number" step="0.5" class="form-control" id="Cantidad@contador" name="Cantidad" value="@item.cantidad" />
                 </td>
                
                 <td>
-                    <input type="number" step="0.5" class="form-control" id="Precio@contador" name="Precio" value="@item.Precio" />
+                    <input type="number" step="0.5" class="form-control" id="Precio@contador" name="Precio" value="@item.precio" />
                 </td>
                
                 <td>
-                    <a class="edit" onclick="ActualizarCarrito(@item.IDCarrito, @contador)">
+                    <a class="edit" onclick="ActualizarCarrito(@item.idcarrito, @contador)">
                         <i class="fa fa-save"></i>
                     </a>
-                    <a class="delete" data-id="@item.IDCarrito">
+                    <a class="delete" data-id="@item.idcarrito">
                         <i class="tbl_del_btn fa fa-trash"></i>
                     </a>
                 </td>

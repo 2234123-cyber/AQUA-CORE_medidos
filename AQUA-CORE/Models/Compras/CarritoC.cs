@@ -46,36 +46,31 @@ namespace AQUA_CORE.Models.Compras
         [Required(ErrorMessage = "El campo ID Proveedor es requerido")]
         public int IDProveedor { get; set; }
     }
+
     public class VCarritoC
     {
 
         
-        public int IDCarrito { get; set; }
-
-
-        public int Usuario { get; set; }
+        public int idcarrito { get; set; }
 
        
-        public string Concepto { get; set; }
+        public string concepto { get; set; }
+
+        public int usuario { get; set; }
+        public string rubro { get; set; }
+        
+        public decimal cantidad { get; set; }
 
 
         
-        public decimal Cantidad { get; set; }
+        public decimal precio { get; set; }
 
 
         
-        public decimal Precio { get; set; }
-
-
-        
-        public string Nota { get; set; }
-
-
-        public string Rubro { get; set; }
+        public string nota { get; set; }
 
 
 
-
-        public int IDProveedor { get; set; }
+        public int idproveedor { get; set; }
     }
 }

@@ -13,6 +13,7 @@ namespace AQUA_CORE.Servicios
     {
         Task CrearAsync(CarritoC objCarritoC);
         Task<IEnumerable<CarritoC>> ObtenerListado();
+        Task<IEnumerable<VCarritoC>> ObtenerListadoV();
 
         Task ModificarAsync(CarritoC objCarritoC);
         Task<CarritoC> ObtenerDetalleAsync(string id);
@@ -58,8 +59,8 @@ namespace AQUA_CORE.Servicios
                                     IDCarrito = (int)reader["IDCarrito"],
                                     Usuario = (int)reader["Usuario"],
                                     IDConcepto = (int)reader["IDConcepto"],
-                                    Cantidad = (int)reader["Cantidad"],
-                                    Precio = (int)reader["Precio"],
+                                    Cantidad = Convert.ToDecimal("Cantidad"),
+                                    Precio = Convert.ToDecimal("Precio"),
                                     Nota = (string)reader["Nota"],
                                     IDMoneda = (int)reader["IDMoneda"],
                                     IDProveedor = (int)reader["IDProveedor"]
@@ -82,13 +83,71 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
+
+
+
+        public async Task<IEnumerable<VCarritoC>> ObtenerListadoV()
+        {
+            List<VCarritoC> listado = new List<VCarritoC>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vcarritoc"; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                VCarritoC objConceptos = new VCarritoC
+
+                                {
+                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                    idcarrito = (int)reader["idcarrito"],
+                                    concepto = (string)reader["concepto"],
+                                    usuario = (int)reader["usuario"],
+                                    rubro = (string)reader["rubro"],
+                                    cantidad = reader.GetDecimal(reader.GetOrdinal("cantidad")),
+                                    precio = reader.GetDecimal(reader.GetOrdinal("precio")),
+                                    nota = (string)reader["nota"],
+                                    idproveedor = (int)reader["idproveedor"]
+
+
+                                };
+
+                                listado.Add(objConceptos);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+
+
+
         public async Task CrearAsync(CarritoC objCarritoC)
         {
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO carritoc ( Usuario, IDRubro, Cantidad, Precio,Nota,IDMoneda,IDProveedor) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8)";
+                string insertQuery = "INSERT INTO carritoc ( Usuario, IDConcepto, Cantidad, Precio,Nota,IDMoneda,IDProveedor) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -118,7 +177,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE carritoc SET Usuario = @Value2, IDRubro = @Value3, Cantidad = @Value4, Precio = @Value5, Nota = @Value6, IDMoneda = @Value7, IDProveedor = @Value8 WHERE IDCarrito = @Value1 ";
+                    string updateQuery = "UPDATE carritoc SET Usuario = @Value2, IDConcepto = @Value3, Cantidad = @Value4, Precio = @Value5, Nota = @Value6, IDMoneda = @Value7, IDProveedor = @Value8 WHERE IDCarrito = @Value1 ";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -153,7 +212,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM carritoc WHERE clave = @Value1";
+                    string selectQuery = "SELECT * FROM carritoc WHERE IDCarrito = @Value1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -169,8 +228,8 @@ namespace AQUA_CORE.Servicios
                                     IDCarrito = (int)reader["IDCarrito"],
                                     Usuario = (int)reader["Usuario"],
                                     IDConcepto = (int)reader["IDConcepto"],
-                                    Cantidad = (int)reader["Cantidad"],
-                                    Precio = (int)reader["Precio"],
+                                    Cantidad = Convert.ToDecimal("Cantidad"),
+                                    Precio = Convert.ToDecimal("Precio"),
                                     Nota = (string)reader["Nota"],
                                     IDMoneda = (int)reader["IDMoneda"],
                                     IDProveedor = (int)reader["IDProveedor"]

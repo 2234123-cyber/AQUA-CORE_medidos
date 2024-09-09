@@ -34,21 +34,20 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioConceptos _repositorioConceptos;
+        private readonly IRepositorioCarritoC _repositorioCarritoC;
 
         private readonly IRepositorioCompras _repositorioCompras;
-        private readonly IRepositorioRubros _repositorioRubros;
         
     
-      
-
         private readonly DbA8c8a1Aquan6Context _context;
       
-        public GetConceptosController(IRepositorioConceptos repositorioconceptos, IRepositorioRubros repositorioRubros, IRepositorioCompras repositorioCompras)
+        public GetConceptosController(IRepositorioConceptos repositorioconceptos, IRepositorioCarritoC RepositorioCarritoC)
         {
            
             this._repositorioConceptos = repositorioconceptos;
-            this._repositorioRubros = repositorioRubros;
-            this._repositorioCompras = repositorioCompras;
+         
+            //this._repositorioCompras = repositorioCompras;
+            this._repositorioCarritoC = RepositorioCarritoC;
            
         }
 
@@ -58,12 +57,9 @@ namespace AQUA_CORE.Controllers
             //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
             var listadoConceptos = await _repositorioConceptos.ListadoConceptosC();
 
-
-
             var ElementosPag = listadoConceptos.Skip((page - 1) * pageSize).Take(pageSize);
 
-
-            //Paginación
+              //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
             int count = listadoConceptos.OrderBy(e => e.Id_Concepto).Count(); // Total number of elements
 
@@ -78,22 +74,18 @@ namespace AQUA_CORE.Controllers
         public async Task<IActionResult> CarritoC(int IDProveedor)
         {
             //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
-            var listadoCarrito = await _repositorioCompras.ObtenerListadoV();
-
-
+            var listadoCarrito = await _repositorioCarritoC.ObtenerListadoV();
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = listadoCarrito.OrderBy(e => e.IDCarrito).Count(); // Total number of elements
-
-
+            int count = listadoCarrito.OrderBy(e => e.idcarrito).Count(); // Total number of elements
            
 
             return View(listadoCarrito);
         }
 
 
-
+     
         public async Task<IActionResult> AddCarrito(CarritoC carrito, decimal Cantidad, int IDConcepto)
         {
 
@@ -108,17 +100,18 @@ namespace AQUA_CORE.Controllers
             carrito.IDProveedor = 0;
             try
             {
-                _context.Add(carrito);
-                await _context.SaveChangesAsync();
-                return RedirectToAction("CarritoC");
+                _repositorioCarritoC.CrearAsync(carrito);
             }
-            catch (Exception e)
+            catch (Exception ex)
             {
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, "Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente.");
+                return View(carrito);
 
             }
-           
 
-            return RedirectToAction("Index");
+
+            return RedirectToAction("CarritoC");
         }
 
 

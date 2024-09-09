@@ -94,14 +94,14 @@ namespace AQUA_CORE.Servicios.Compras
                                 {
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
-                                    IDCarrito = (int)reader["IDCarrito"],
-                                    Usuario = (int)reader["usuario"],
-                                    Concepto = (string)reader["Concepto"],
-                                    Cantidad = (int)reader["Cantidad"],
-                                    Precio = Convert.ToDecimal("Precio"),
-                                    Nota = (string)reader["Nota"],
-                                    Rubro = (string)reader["Rubro"],
-                                    IDProveedor = (int)reader["IDProveedor"]
+                                    idcarrito = (int)reader["idcarrito"],
+                                    concepto = (string)reader["concepto"],
+                                    usuario = (int)reader["usuario"],
+                                    rubro = (string)reader["rubro"],
+                                    cantidad = Convert.ToDecimal("cantidad"),
+                                    precio = Convert.ToDecimal("precio"),
+                                    nota = (string)reader["nota"],
+                                    idproveedor = (int)reader["idproveedor"]
 
 
                                 };
@@ -121,5 +121,7 @@ namespace AQUA_CORE.Servicios.Compras
 
             return listado;
         }
+
     }
-    }
+
+}
