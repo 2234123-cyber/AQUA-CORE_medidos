@@ -1,4 +1,4 @@
-﻿using AQUA_CORE.Models;
+﻿using AQUA_CORE.Models.Compras;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using MySqlConnector;
@@ -57,7 +57,7 @@ namespace AQUA_CORE.Servicios
 
                                     IDCarrito = (int)reader["IDCarrito"],
                                     Usuario = (int)reader["Usuario"],
-                                    IDRubro = (int)reader["IDRubro"],
+                                    IDConcepto = (int)reader["IDConcepto"],
                                     Cantidad = (int)reader["Cantidad"],
                                     Precio = (int)reader["Precio"],
                                     Nota = (string)reader["Nota"],
@@ -96,7 +96,7 @@ namespace AQUA_CORE.Servicios
                     //Reemplazar con el modelo recibido de acuerdo al caso
 
                     insertCommand.Parameters.AddWithValue("@Value2", objCarritoC.Usuario);
-                    insertCommand.Parameters.AddWithValue("@Value3", objCarritoC.IDRubro);
+                    insertCommand.Parameters.AddWithValue("@Value3", objCarritoC.IDConcepto);
                     insertCommand.Parameters.AddWithValue("@Value4", objCarritoC.Cantidad);
                     insertCommand.Parameters.AddWithValue("@Value5", objCarritoC.Precio);
                     insertCommand.Parameters.AddWithValue("@Value6", objCarritoC.Nota);
@@ -125,7 +125,7 @@ namespace AQUA_CORE.Servicios
                     {
 
                         updateCommand.Parameters.AddWithValue("@Value2", objCarritoC.Usuario);
-                        updateCommand.Parameters.AddWithValue("@Value3", objCarritoC.IDRubro);
+                        updateCommand.Parameters.AddWithValue("@Value3", objCarritoC.IDConcepto);
                         updateCommand.Parameters.AddWithValue("@Value4", objCarritoC.Cantidad);
                         updateCommand.Parameters.AddWithValue("@Value5", objCarritoC.Precio);
                         updateCommand.Parameters.AddWithValue("@Value6", objCarritoC.Nota);
@@ -168,7 +168,7 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDCarrito = (int)reader["IDCarrito"],
                                     Usuario = (int)reader["Usuario"],
-                                    IDRubro = (int)reader["IDRubro"],
+                                    IDConcepto = (int)reader["IDConcepto"],
                                     Cantidad = (int)reader["Cantidad"],
                                     Precio = (int)reader["Precio"],
                                     Nota = (string)reader["Nota"],

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using AQUA_CORE.Models.Compras;
 using Microsoft.EntityFrameworkCore;
 
 namespace AQUA_CORE.Models;
@@ -2459,10 +2460,27 @@ public partial class DbA8c8a1Aquan6Context : DbContext
                 .HasMaxLength(100)
                 .UseCollation("utf8_general_ci");
         });
+
+
+        modelBuilder.Entity<CarritoC>(entity =>
+        {
+            entity.HasKey(e => e.IDCarrito).HasName("PRIMARY");
+
+            entity.ToTable("carritoc");
+
+            entity.Property(e => e.IDCarrito).HasColumnName("IDCarrito");
+            entity.Property(e => e.Usuario).HasColumnName("usuario");
+            entity.Property(e => e.IDConcepto).HasColumnName("IDConcepto");
+            entity.Property(e => e.Cantidad).HasColumnName("Cantidad");
+            entity.Property(e => e.Precio).HasColumnName("Precio");
+            entity.Property(e => e.Nota).HasColumnName("Nota");
+            entity.Property(e => e.IDMoneda).HasColumnName("IDMoneda");
+            entity.Property(e => e.IDProveedor).HasColumnName("IDProveedor");
+        });
         OnModelCreatingPartial(modelBuilder);
 
 
-
+       
 
 
 

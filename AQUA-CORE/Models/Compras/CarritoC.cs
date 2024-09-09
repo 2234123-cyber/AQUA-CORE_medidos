@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 
-namespace AQUA_CORE.Models
+namespace AQUA_CORE.Models.Compras
 {
     public class CarritoC
     {
@@ -21,7 +21,7 @@ namespace AQUA_CORE.Models
 
         [Display(Name = "ID Rubro")]
         [Required(ErrorMessage = "El campo ID Rubro es requerido")]
-        public int IDRubro { get; set; }
+        public int IDConcepto { get; set; }
 
 
         [Required(ErrorMessage = "El campo Cantidad es requerido")]
@@ -44,6 +44,43 @@ namespace AQUA_CORE.Models
 
         [Display(Name = "ID Proveedor")]
         [Required(ErrorMessage = "El campo ID Proveedor es requerido")]
+        public int IDProveedor { get; set; }
+    }
+    public class VCarritoC
+    {
+
+        
+        public int IDCarrito { get; set; }
+
+
+        public int Usuario { get; set; }
+
+
+
+       
+        public string Concepto { get; set; }
+
+
+        
+        public decimal Cantidad { get; set; }
+
+
+        
+        public decimal Precio { get; set; }
+
+
+        
+        public string Nota { get; set; }
+
+
+        public string Rubro { get; set; }
+
+
+
+
+
+
+
         public int IDProveedor { get; set; }
     }
 }

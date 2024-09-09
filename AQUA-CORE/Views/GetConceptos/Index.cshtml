@@ -4,66 +4,24 @@
 
     @{
         ViewData["Title"] = "Index";
-        Layout = "~/Views/Shared/Catalogos.cshtml";
+        Layout = "~/Views/Shared/_LayoutCompras.cshtml";
     }
 
     <div class="card" style="margin-top:10px">
         <div class="card-header">Conceptos</div>
         <div class="card-body">
-            <p>
-                <a asp-action="Crear" class="btn btn-outline-primary">Agregar Concepto</a>
-
-            </p>
+            
 
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
                     <thead class="table-dark" width: 100%;>
                         <tr>
 
-                            @* <th scope="col" style="margin-bottom: 15px;">
-                            ID Concepto
-                            </th> *@
+                           
 
                             <th scope="col" style="margin-bottom: 15px;">
                                 Descripcion
                             </th>
-
-
-                            <th scope="col" style="margin-bottom: 15px;">
-                                Monto Inicial
-                            </th>
-                            <th scope="col" style="margin-bottom: 15px;">
-                                Rubro
-                            </th>
-                            <th scope="col" style="margin-bottom: 15px;">
-                                Sistema
-                            </th>
-                            <th scope="col" style="margin-bottom: 15px;">
-                                Tipo Concepto
-                            </th>
-                            <th scope="col" style="margin-bottom: 15px;">
-                                Aplica IVA
-                            </th>
-                            <th scope="col" style="margin-bottom: 15px;">
-                                Cuenta Contable
-                            </th>
-                            <th scope="col" style="margin-bottom: 15px;">
-                                UMA
-                            </th>
-                            <th scope="col" style="margin-bottom: 15px;">
-                                Obsoleto
-                            </th>
-                            <th scope="col" style="margin-bottom: 15px;">
-                                Unidad sat
-                            </th>
-                            <th scope="col" style="margin-bottom: 15px;">
-                                Clave sat
-                            </th>
-                            <th scope="col" style="margin-bottom: 15px;">
-                                Porcentaje
-                            </th>
-
-
 
                             <th></th>
                         </tr>
@@ -72,63 +30,25 @@
                         @foreach (var item in Model)
                         {
                             <tr>
-                                @*  <td>
-                            @Html.DisplayFor(modelItem => item.Id_Concepto)
-                            </td> *@
+                              
 
                                 <td>
                                     @Html.DisplayFor(modelItem => item.Descripcion)
                                 </td>
 
 
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.Monto_Inicial)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.Rubro)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.Sistema)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.Tipo_Concepto)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.AplicaIVA)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.cta_cont)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.vsm)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.obsoleto)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.unidadsat)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.clavesat)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.porcentaje)
-                                </td>
+                               
 
                                 <td style="margin-bottom: 15px;">
-                                    <div class="d-flex align-items-center">
-                                        <!-- Input para seleccionar una cantidad -->
-                                        <div>
-                                            <input type="number" class="form-control form-control-sm" min="1" value="1" aria-label="Cantidad" style="max-width: 80px;" />
+                                    <form method="post" asp-action="AddCarrito" asp-controller="GetConceptos" asp-route-searchString="@ViewBag.SearchString">
+                                        <div class="col-xs-6">
+                                             <input class="form-control" style="width:100px" type="number" value="1" min="0" step="any" data-number-to-fixed="3" data-number-stepfactor="100" name="Cantidad" id="Cantidad" required autofocus />
+                                            <input type="hidden" class="form-control" name="IDConcepto" id="IDConcepto" value="@item.Id_Concepto">
+                                            
                                         </div>
+                                        <button class="fa fa-cart-plus fa-2x" style="color:green" type="submit"></button>
+                                    </form>
 
-                                        <!-- ícono de carrito para agregar un concepto -->
-                                        <div style="margin-left: 10px;">
-                                            <button class="btn btn-primary btn-sm" type="button">
-                                                <i class="fas fa-shopping-cart"></i> Agregar
-                                            </button>
-                                        </div>
-                                    </div>
 
                                 </td>
 
