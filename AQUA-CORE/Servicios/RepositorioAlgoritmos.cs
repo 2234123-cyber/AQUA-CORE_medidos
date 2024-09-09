@@ -10,6 +10,7 @@ using Document = iText.Layout.Document;
 
 namespace AQUA_CORE.Servicios
 {
+
     public interface IRepositorioAlgoritmos
     {
         Task CrearAsync(Algoritmos objAlgoritmos);
