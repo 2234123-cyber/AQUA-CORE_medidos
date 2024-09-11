@@ -13,15 +13,14 @@ namespace AQUA_CORE.Models
 
 
 
-        [Display(Name = "ID Requisicion")]
+        [Display(Name = "Requisicion")]
         [Required(ErrorMessage = "El campo ID Requisicion es requerido")]
         public int IDRequisicion { get; set; }
 
 
 
-        [Display(Name = "ID Articulo")]
-        [Required(ErrorMessage = "El campo ID Articulo es requerido")]
-        public int IDArticulo { get; set; }
+        
+        public int IDConcepto{ get; set; }
 
 
 
