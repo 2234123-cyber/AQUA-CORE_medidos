@@ -56,7 +56,7 @@ namespace AQUA_CORE.Servicios
 
                                     IDDetRequisicion = (int)reader["IDDetRequisicion"],
                                     IDRequisicion = (int)reader["IDRequisicion"],
-                                    IDArticulo = (int)reader["IDArticulo"],
+                                    IDConcepto = (int)reader["IDConcepto"],
                                     Cantidad = (decimal)reader["Cantidad"],
                                     Costo = (decimal)reader["Costo"],
                                     Descuento = (decimal)reader["Descuento"],
@@ -102,7 +102,7 @@ namespace AQUA_CORE.Servicios
                     //Reemplazar con el modelo recibido de acuerdo al caso
 
                     insertCommand.Parameters.AddWithValue("@Value2", objDetrequisicion.IDRequisicion);
-                    insertCommand.Parameters.AddWithValue("@Value3", objDetrequisicion.IDArticulo);
+                    insertCommand.Parameters.AddWithValue("@Value3", objDetrequisicion.IDConcepto);
                     insertCommand.Parameters.AddWithValue("@Value4", objDetrequisicion.Cantidad);
                     insertCommand.Parameters.AddWithValue("@Value5", objDetrequisicion.Costo);
                     insertCommand.Parameters.AddWithValue("@Value6", objDetrequisicion.Descuento);
@@ -138,7 +138,7 @@ namespace AQUA_CORE.Servicios
                     {
 
                         updateCommand.Parameters.AddWithValue("@Value2", objDetrequisicion.IDRequisicion);
-                        updateCommand.Parameters.AddWithValue("@Value3", objDetrequisicion.IDArticulo);
+                        updateCommand.Parameters.AddWithValue("@Value3", objDetrequisicion.IDConcepto);
                         updateCommand.Parameters.AddWithValue("@Value4", objDetrequisicion.Cantidad);
                         updateCommand.Parameters.AddWithValue("@Value5", objDetrequisicion.Costo);
                         updateCommand.Parameters.AddWithValue("@Value6", objDetrequisicion.Descuento);
@@ -189,7 +189,7 @@ namespace AQUA_CORE.Servicios
 
                                     IDDetRequisicion = (int)reader["IDDetRequisicion"],
                                     IDRequisicion = (int)reader["IDRequisicion"],
-                                    IDArticulo = (int)reader["IDArticulo"],
+                                    IDConcepto = (int)reader["IDConcepto"],
                                     Cantidad = (decimal)reader["Cantidad"],
                                     Costo = (decimal)reader["Costo"],
                                     Descuento = (decimal)reader["Descuento"],
