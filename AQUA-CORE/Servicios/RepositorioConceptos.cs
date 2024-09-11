@@ -19,8 +19,8 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<vista_conceptos>> ObtenerListadoV();
 
         Task ModificarAsync(CConceptos objConceptos);
-        Task<CConceptos> ObtenerDetalleAsync(string id);
-        Task EliminarAsync(string id);
+        Task<CConceptos> ObtenerDetalleAsync(int id);
+        Task EliminarAsync(int id);
 
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_conceptos> concepto, string nombreEmpresa);
 
@@ -339,7 +339,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<CConceptos> ObtenerDetalleAsync(string id)
+        public async Task<CConceptos> ObtenerDetalleAsync(int id)
         {
             CConceptos conceptoDetalle = null;
 
@@ -392,7 +392,7 @@ namespace AQUA_CORE.Servicios
             return conceptoDetalle;
         }
 
-        public async Task EliminarAsync(string Id_Concepto)
+        public async Task EliminarAsync(int Id_Concepto)
         {
             try
             {

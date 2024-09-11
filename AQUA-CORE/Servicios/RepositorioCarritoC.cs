@@ -147,27 +147,68 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO carritoc ( Usuario, IDConcepto, Cantidad, Precio,Nota,IDMoneda,IDProveedor) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8)";
-                // Agregar @values según sea el caso
+                // Verificar si el concepto ya existe en la tabla "carritoc"
+                string selectQuery = "SELECT Cantidad FROM carritoc WHERE IDConcepto = @IDConcepto AND Usuario = @Usuario";
+                decimal conceptoExistente = 0;
 
-                using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                using (var selectCommand = new MySqlCommand(selectQuery, connection))
                 {
-                    //Reemplazar con el modelo recibido de acuerdo al caso
+                    selectCommand.Parameters.AddWithValue("@IDConcepto", objCarritoC.IDConcepto);
+                    selectCommand.Parameters.AddWithValue("@Usuario", objCarritoC.Usuario);
 
-                    insertCommand.Parameters.AddWithValue("@Value2", objCarritoC.Usuario);
-                    insertCommand.Parameters.AddWithValue("@Value3", objCarritoC.IDConcepto);
-                    insertCommand.Parameters.AddWithValue("@Value4", objCarritoC.Cantidad);
-                    insertCommand.Parameters.AddWithValue("@Value5", objCarritoC.Precio);
-                    insertCommand.Parameters.AddWithValue("@Value6", objCarritoC.Nota);
-                    insertCommand.Parameters.AddWithValue("@Value7", objCarritoC.IDMoneda);
-                    insertCommand.Parameters.AddWithValue("@Value8", objCarritoC.IDProveedor);
-                    await insertCommand.ExecuteNonQueryAsync();
+                    using (var reader = await selectCommand.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            // Si el concepto ya existe, obtenemos la cantidad actual
+                            conceptoExistente = reader.GetDecimal(reader.GetOrdinal("Cantidad"));
+                        }
+                    }
                 }
 
+                if (conceptoExistente > 0)
+                {
+                    // Si ya existe el concepto, sumamos la cantidad a la existente y actualizamos el registro
+                    string updateQuery = "UPDATE carritoc SET Cantidad = @Cantidad WHERE IDConcepto = @IDConcepto AND Usuario = @Usuario";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        decimal nuevaCantidad = conceptoExistente + objCarritoC.Cantidad;
+
+                        updateCommand.Parameters.AddWithValue("@Cantidad", nuevaCantidad);
+                        updateCommand.Parameters.AddWithValue("@IDConcepto", objCarritoC.IDConcepto);
+                        updateCommand.Parameters.AddWithValue("@Usuario", objCarritoC.Usuario);
+
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+                else
+                {
+                    // Si no existe, insertamos un nuevo registro
+
+                    string insertQuery = "INSERT INTO carritoc ( Usuario, IDConcepto, Cantidad, Precio,Nota,IDMoneda,IDProveedor) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8)";
+                    
+
+                    using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                    {
+                        //Reemplazar con el modelo recibido de acuerdo al caso
+
+                        insertCommand.Parameters.AddWithValue("@Value2", objCarritoC.Usuario);
+                        insertCommand.Parameters.AddWithValue("@Value3", objCarritoC.IDConcepto);
+                        insertCommand.Parameters.AddWithValue("@Value4", objCarritoC.Cantidad);
+                        insertCommand.Parameters.AddWithValue("@Value5", objCarritoC.Precio);
+                        insertCommand.Parameters.AddWithValue("@Value6", objCarritoC.Nota);
+                        insertCommand.Parameters.AddWithValue("@Value7", objCarritoC.IDMoneda);
+                        insertCommand.Parameters.AddWithValue("@Value8", objCarritoC.IDProveedor);
+                        await insertCommand.ExecuteNonQueryAsync();
+                    }
+
+
+                }
 
             }
-
         }
+
 
         public async Task ModificarAsync(CarritoC objCarritoC)
         {
@@ -228,8 +269,8 @@ namespace AQUA_CORE.Servicios
                                     IDCarrito = (int)reader["IDCarrito"],
                                     Usuario = (int)reader["Usuario"],
                                     IDConcepto = (int)reader["IDConcepto"],
-                                    Cantidad = Convert.ToDecimal("Cantidad"),
-                                    Precio = Convert.ToDecimal("Precio"),
+                                    Cantidad = reader.GetDecimal(reader.GetOrdinal("Cantidad")),
+                                    Precio = reader.GetDecimal(reader.GetOrdinal("Precio")),
                                     Nota = (string)reader["Nota"],
                                     IDMoneda = (int)reader["IDMoneda"],
                                     IDProveedor = (int)reader["IDProveedor"]

@@ -19,8 +19,8 @@ namespace AQUA_CORE.Models.Compras
 
 
 
-        [Display(Name = "ID Rubro")]
-        [Required(ErrorMessage = "El campo ID Rubro es requerido")]
+        [Display(Name = "Concepto")]
+        [Required(ErrorMessage = "El campo ID Concepto es requerido")]
         public int IDConcepto { get; set; }
 
 

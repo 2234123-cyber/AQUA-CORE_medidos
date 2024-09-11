@@ -36,10 +36,7 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioConceptos _repositorioConceptos;
         private readonly IRepositorioCarritoC _repositorioCarritoC;
 
-        private readonly IRepositorioCompras _repositorioCompras;
-        
     
-        private readonly DbA8c8a1Aquan6Context _context;
       
         public GetConceptosController(IRepositorioConceptos repositorioconceptos, IRepositorioCarritoC RepositorioCarritoC)
         {
@@ -115,6 +112,98 @@ namespace AQUA_CORE.Controllers
         }
 
 
+        public async Task<IActionResult> Editar(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var ruta = await _repositorioCarritoC.ObtenerDetalleAsync(id);
+            IEnumerable<CConceptos> listado = await _repositorioConceptos.ObtenerListado();
+            ViewBag.Concepto = listado;
+
+
+            if (ruta == null)
+            {
+                return NotFound();
+            }
+
+            return View(ruta);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Editar(int id, CarritoC modeloCarritoC)
+        {
+            if (id != modeloCarritoC.IDCarrito)
+            {
+                return NotFound();
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(modeloCarritoC);
+            }
+
+            await _repositorioCarritoC.ModificarAsync(modeloCarritoC);
+
+            return RedirectToAction("CarritoC");
+        }
+
+
+        public async Task<IActionResult> Eliminar(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var sector = await _repositorioCarritoC.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+                var concepto = await _repositorioConceptos.ObtenerDetalleAsync(sector.IDConcepto);
+                ViewBag.Concepto = concepto.Descripcion;
+                return View(sector);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+        [HttpPost, ActionName("Eliminar")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ConfirmarEliminacion(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var sector = await _repositorioCarritoC.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+                await _repositorioCarritoC.EliminarAsync(id);
+                return RedirectToAction(nameof(CarritoC));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+                return View("Error");
+            }
+        }
     }
 
 }
