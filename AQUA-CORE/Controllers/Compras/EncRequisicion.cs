@@ -58,8 +58,13 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> Crear()
         {
+            Encrequisicion requisicon = new Encrequisicion();
+            requisicon.Fecha = DateTime.Now;
+            //crear una lista de la vista vcarritoc
+            //enviarla a la vista con viewbag
+            //crear 
 
-            return View();
+            return View(requisicon);
         }
 
 
