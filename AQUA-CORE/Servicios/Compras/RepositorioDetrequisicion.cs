@@ -94,7 +94,7 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO detrequisicion ( IDRequisicion, IDArticulo, Cantidad, Costo,Descuento,Importe,IVA,ImporteIVA,ImporteTotal,Nota,IDRubro,Suministro,Status,Rubro) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14,@Value15)";
+                string insertQuery = "INSERT INTO detrequisicion ( IDRequisicion, IDConcepto, Cantidad, Costo,Descuento,Importe,IVA,ImporteIVA,ImporteTotal,Nota,IDRubro,Suministro,Status,Rubro) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14,@Value15)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))

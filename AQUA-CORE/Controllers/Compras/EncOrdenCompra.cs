@@ -63,64 +63,62 @@ namespace AQUA_CORE.Controllers
         {
             // Obtener los conceptos desde el repositorio de carrito
             var conceptosCarrito = await _repositorioCarritoC.ObtenerListadoV();
-
-            // Asignar los conceptos al ViewBag
             ViewBag.Carrito = conceptosCarrito;
 
             return View();
         }
 
 
-
         [HttpPost]
-        public async Task<IActionResult> Crear(encordencompra modeloEncordencompra, List<int> conceptosSeleccionados)
+        public async Task<IActionResult> Crear(encordencompra modeloencordencompra, List<detordencompra> detalles)
         {
-            if (!ModelState.IsValid)
-            {
-                // Si el modelo no es válido, recargar la lista de conceptos
-                ViewBag.Carrito = await _repositorioCarritoC.ObtenerListadoV();
-                return View(modeloEncordencompra);
-            }
-
             try
             {
-                // Insertar el encabezado en la tabla 'Encrequisicion'
-                int IDOrdenCompra = await _repositorioencordencompra.CrearAsync(modeloEncordencompra);
+                // Inserta el encabezado y obtiene el ID del encabezado recién insertado
 
-                // Insertar los detalles en la tabla 'DetRequisicion'
-                foreach (var conceptoId in conceptosSeleccionados)
+                int IDOrdenCompra = await _repositorioencordencompra.CrearAsync(modeloencordencompra);
+
+                // Insertar detalles
+                foreach (var detalle in detalles)
                 {
-                    var detalle = new detordencompra
+                    var detalleRequisicion = new detordencompra
                     {
-                        IDOrdenCompra = IDOrdenCompra,  // Usamos el ID recién insertado
-                        IDConcepto = conceptoId,
-                        Cantidad = 0,
-                        Costo = 0,
+                        IDOrdenCompra = IDOrdenCompra,
+                        IDConcepto = detalle.IDConcepto,
+                        Cantidad = detalle.Cantidad,
+                        Costo = detalle.Costo,
                         CantidadPedida = 0,
                         Descuento = 0,
-                        Importe = 0,
+                        Importe = detalle.Importe,
                         IVA = 0,
                         ImporteIva = 0,
                         ImporteTotal = 0,
-                        Nota = "",                   
+                        Nota = detalle.Nota,                      
                         Suministro = 0,
                         Status = "",
                         IDDetExterna = 0
+
                     };
 
-                    await _repositoriodetordencompra.CrearAsync(detalle);
+                    await _repositoriodetordencompra.CrearAsync(detalleRequisicion);
                 }
 
-                // Redirigir al Index después de la inserción
+                Console.WriteLine("Datos insertados correctamente");
                 return RedirectToAction("Index");
+
             }
+
             catch (Exception ex)
             {
-                // Recargar los conceptos en caso de excepción
-                ViewBag.Carrito = await _repositorioCarritoC.ObtenerListadoV();
-                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar la requisición: {ex.Message}");
-                return View(modeloEncordencompra);
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
+
+                // Volver a cargar los conceptos en caso de error
+                var conceptosCarrito = await _repositorioCarritoC.ObtenerListadoV();
+                ViewBag.Carrito = conceptosCarrito;
+                return View(modeloencordencompra);
             }
+
         }
 
 
