@@ -1,0 +1,95 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+
+namespace AQUA_CORE.Models
+{
+    public class encordencompra
+    {
+        [Key]
+
+    
+
+        [Display(Name = "ID Orden Compra")]
+        [Required(ErrorMessage = "El campo Descripción es requerido")]
+        public int IDOrdenCompra { get; set; }
+
+
+        [Required(ErrorMessage = "El campo Fecha es requerido")]
+        public DateTime Fecha { get; set; }
+
+
+        [Display(Name = "Número de Meses")]
+        [Required(ErrorMessage = "El campo Fecha Requiere es requerido")]
+        public DateTime FechaRequiere { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo ID Proveedor es requerido")]
+        public int IDProveedor { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo ID Forma Pago es requerido")]
+        public int IDFormaPago { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo ID Moneda es requerido")]
+        public int IDMoneda { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo Observacion es requerido")]
+        public string Observacion { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo Subtotal es requerido")]
+        public decimal Subtotal { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo IVA es requerido")]
+        public decimal IVA { get; set; }
+
+
+        [Required(ErrorMessage = "El campo Total es requerido")]
+        public decimal Total { get; set; }
+
+
+        [Required(ErrorMessage = "El campo ID Metodo Pago es requerido")]
+        public int IDMetodoPago { get; set; }
+
+
+        [Required(ErrorMessage = "El campo ID Condiciones Pago es requerido")]
+        public int IDCondicionesPago { get; set; }
+
+
+        [Required(ErrorMessage = "El campo Status es requerido")]
+        public string Status { get; set; }
+
+
+        [Required(ErrorMessage = "El campo User ID es requerido")]
+        public int UserID { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo Tipo Cambio es requerido")]
+        public decimal TipoCambio { get; set; }
+
+
+        [Required(ErrorMessage = "El campo ID Uso CFDI es requerido")]
+        public int IDUsoCFDI { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo Entregaren es requerido")]
+        public string Entregaren { get; set; }
+
+
+        [Required(ErrorMessage = "El campo Ticket es requerido")]
+        public string Ticket { get; set; }
+
+    }
+}

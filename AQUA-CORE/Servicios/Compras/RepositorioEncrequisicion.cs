@@ -1,6 +1,7 @@
 ﻿using AQUA_CORE.Models;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
+using iText.StyledXmlParser.Jsoup.Select;
 using MySqlConnector;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
@@ -11,8 +12,10 @@ namespace AQUA_CORE.Servicios
 
     public interface IRepositorioEncrequisicion
     {
-        Task CrearAsync(Encrequisicion objEncrequisicion);
+        Task<int> CrearAsync(Encrequisicion objEncrequisicion);
+
         Task<IEnumerable<Encrequisicion>> ObtenerListado();
+
 
         Task ModificarAsync(Encrequisicion objEncrequisicion);
         Task<Encrequisicion> ObtenerDetalleAsync(string id);
@@ -89,14 +92,17 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
-        public async Task CrearAsync(Encrequisicion objEncrequisicion)
+        public async Task<int> CrearAsync(Encrequisicion objEncrequisicion)
         {
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO encrequisicion ( Fecha, FechaRequiere, IDProveedor, IDFormaPago, IDMoneda, Observacion, Subtotal, IVA, Total, IDMetodoPago, IDCondicionesPago, Status, UserID, TipoCambio, IDUsoCFDI) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14,@Value15,@Value16)";
-                // Agregar @values según sea el caso
+                string insertQuery = @"INSERT INTO encrequisicion 
+            (Fecha, FechaRequiere, IDProveedor, IDFormaPago, IDMoneda, Observacion, Subtotal, IVA, Total, IDMetodoPago, IDCondicionesPago, Status, UserID, TipoCambio, IDUsoCFDI) 
+            VALUES 
+            (@Value2, @Value3, @Value4, @Value5, @Value6, @Value7, @Value8, @Value9, @Value10, @Value11, @Value12, @Value13, @Value14, @Value15, @Value16);
+            SELECT LAST_INSERT_ID();"; // Obtiene el ID insertado
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
@@ -119,13 +125,20 @@ namespace AQUA_CORE.Servicios
                     insertCommand.Parameters.AddWithValue("@Value16", objEncrequisicion.IDUsoCFDI);
 
 
-                    await insertCommand.ExecuteNonQueryAsync();
+                    //await insertCommand.ExecuteNonQueryAsync();
+
+                    // Ejecutar el comando y obtener el ID de la fila insertada
+                    var idRequisicion = Convert.ToInt32(await insertCommand.ExecuteScalarAsync());
+
+                    // Devolver el ID de la requisición insertada
+                    return idRequisicion;
                 }
 
 
             }
 
         }
+
 
         public async Task ModificarAsync(Encrequisicion objEncrequisicion)
         {

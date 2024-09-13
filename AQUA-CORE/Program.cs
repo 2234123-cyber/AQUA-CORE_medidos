@@ -62,6 +62,8 @@ builder.Services.AddTransient<IRepositorioCompras, RepositorioCompras>();
 builder.Services.AddTransient<IRepositorioCarritoC, RepositorioCarritoC>();
 builder.Services.AddTransient<IRepositorioEncrequisicion, RepositorioEncrequisicion>();
 builder.Services.AddTransient<IRepositorioDetrequisicion, RepositorioDetrequisicion>();
+builder.Services.AddTransient<IRepositorioencordencompra, Repositorioencordencompra>();
+builder.Services.AddTransient<IRepositoriodetordencompra, Repositoriodetordencompra>();
 
 
 

@@ -28,12 +28,15 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioEncrequisicion _repositoriorequisicion;
-      
-        public EncRequisicionController(IRepositorioEncrequisicion Repositoriorequisicion)
+        private readonly IRepositorioCarritoC _repositorioCarritoC;
+        private readonly IRepositorioDetrequisicion _repositorioDetrequisicion;
+
+        public EncRequisicionController(IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion repositorioDetrequisicion, IRepositorioCarritoC RepositorioCarritoC)
         {
 
             this._repositoriorequisicion = Repositoriorequisicion;
-           
+            this._repositorioCarritoC = RepositorioCarritoC;
+            this._repositorioDetrequisicion = repositorioDetrequisicion;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -58,30 +61,69 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> Crear()
         {
-            Encrequisicion requisicon = new Encrequisicion();
-            requisicon.Fecha = DateTime.Now;
-            //crear una lista de la vista vcarritoc
-            //enviarla a la vista con viewbag
-            //crear 
+            // Obtener los conceptos desde el repositorio de carrito
+            var conceptosCarrito = await _repositorioCarritoC.ObtenerListadoV();
 
-            return View(requisicon);
+            // Asignar los conceptos al ViewBag
+            ViewBag.Carrito = conceptosCarrito;
+
+            return View();
         }
+
 
 
         [HttpPost]
-        public async Task<IActionResult> Crear(Encrequisicion modeloEncrequisicion)
+        public async Task<IActionResult> Crear(Encrequisicion modeloEncrequisicion, List<int> conceptosSeleccionados)
         {
             if (!ModelState.IsValid)
             {
+                // Si el modelo no es válido, recargar la lista de conceptos
+                ViewBag.Carrito = await _repositorioCarritoC.ObtenerListadoV();
                 return View(modeloEncrequisicion);
             }
 
-            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
-            /*await*/
-            _repositoriorequisicion.CrearAsync(modeloEncrequisicion);
+            try
+            {
+                // Insertar el encabezado en la tabla 'Encrequisicion'
+                int idRequisicion = await _repositoriorequisicion.CrearAsync(modeloEncrequisicion);
 
-            return RedirectToAction("Index");
+                // Insertar los detalles en la tabla 'DetRequisicion'
+                foreach (var conceptoId in conceptosSeleccionados)
+                {
+                    var detalle = new Detrequisicion
+                    {
+                        IDRequisicion = idRequisicion,  // Usamos el ID recién insertado
+                        IDConcepto = conceptoId,
+                        Cantidad = 0,
+                        Costo = 0,
+                        Descuento = 0,
+                        Importe = 0,
+                        IVA = 0,
+                        ImporteIVA = 0,
+                        ImporteTotal = 0,
+                        Nota = "",
+                        IDRubro = 0,
+                        Suministro = 0,
+                        Status = "",
+                        Rubro = ""
+                    };
+
+                    await _repositorioDetrequisicion.CrearAsync(detalle);
+                }
+
+                // Redirigir al Index después de la inserción
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                // Recargar los conceptos en caso de excepción
+                ViewBag.Carrito = await _repositorioCarritoC.ObtenerListadoV();
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar la requisición: {ex.Message}");
+                return View(modeloEncrequisicion);
+            }
         }
+
+
 
         public async Task<IActionResult> Editar(string id)
         {
