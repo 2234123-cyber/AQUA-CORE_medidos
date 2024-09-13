@@ -29,7 +29,8 @@ namespace AQUA_CORE.Controllers
             // GET: Empresas
             public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
             {
-                var datosEmpresa = await _repositorioEmpresa.ObtenerDatosAsync();
+                
+            var datosEmpresa = await _repositorioEmpresa.ObtenerDatosAsync();
                 return View(datosEmpresa);
             }
 
@@ -88,18 +89,47 @@ namespace AQUA_CORE.Controllers
             // POST: Empresas/Editar/5
             [HttpPost]
             [ValidateAntiForgeryToken]
-            public async Task<IActionResult> Edit(int id, [Bind("CodEmpresa,NombreEmpresa,NomAdminEmpresa,DomicilioEmpresa,ColoniaEmpresa,PoblacionEmpresa,ProvinciaEmpresa,CodPostalEmpresa,EmailEmpresa,RFCEmpresa,SiglasEmpresa,LogoEmpresa,FolioOrdTrabajo,ManejaComboCalle,Activa,NombreRecibeDinero,NombreFirmaContrato,NombreDirectorComercial,NumeroDeCajas,SerieFactura,FolioFactura,FolioContrato,ContrComu")] Empresa empresa)
+            public async Task<IActionResult> Edit( Empresa empresa)
             {
-                if (id != empresa.CodEmpresa)
-                {
-                    return NotFound();
-                }
-
-                if (ModelState.IsValid)
-                {
+                
+                    
+                
                     try
                     {
-                        await _repositorioEmpresa.EditarEmpresaAsync(empresa);
+                if (empresa.NomAdminEmpresa== null)
+                {
+                    empresa.NomAdminEmpresa = " ";
+                }
+                if (empresa.NombreDirectorComercial == null)
+                {
+                    empresa.NombreDirectorComercial = " ";
+                }
+
+                if (empresa.NombreFirmaContrato == null)
+                {
+                    empresa.NombreFirmaContrato = " ";
+                }
+
+                if (empresa.SerieFactura == null)
+                {
+                    empresa.SerieFactura = " ";
+                }
+
+                if (empresa.NombreRecibeDinero == null)
+                {
+                    empresa.NombreRecibeDinero = " ";
+                }
+
+
+
+                bool actualizalogo = false;
+                if (empresa.LogoEmpresa != null)
+                {
+                     actualizalogo = true;
+                }
+
+
+                await _repositorioEmpresa.EditarEmpresaAsync(empresa,actualizalogo);
                     }
                     catch (Exception ex)
                     {
@@ -107,8 +137,8 @@ namespace AQUA_CORE.Controllers
                         return View(empresa);
                     }
                     return RedirectToAction(nameof(Index));
-                }
-                return View(empresa);
+              
+               
             }
         }
     }

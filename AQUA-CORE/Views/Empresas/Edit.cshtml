@@ -11,6 +11,7 @@
 <div class="container mt-5">
     <h2 class="mb-4">Editar Empresa</h2>
     <form asp-action="Edit">
+        <input id="CodEmpresa" name="CodEmpresa" type="hidden" value="@Model.CodEmpresa" />
         <div class="row">
             <div class="col-md-6">
                 <div class="mb-3">
@@ -73,7 +74,91 @@
                     <input asp-for="FolioOrdTrabajo" class="form-control" />
                     <span asp-validation-for="FolioOrdTrabajo" class="text-danger"></span>
                 </div>
-                <!-- Add additional fields as needed -->
+                    <div class="mb-3">
+                        <label class="form-label">¿Maneja Combo Calle?</label>
+                        @{
+                           
+                            if (Model.ManejaComboCalle==true)
+                            {
+                                <input id="ManejaComboCalle" name="ManejaComboCalle" class="form-check-input" type="checkbox" checked="checked" />
+                            }
+                            else
+                            {
+                                <input id="ManejaComboCalle" name="ManejaComboCalle" class="form-check-input" type="checkbox"  />
+                            }
+                        }
+                     
+                       
+                    </div>
+                    <div class="mb-3">
+                        <label  class="form-label">¿Activa?</label>
+                        @{
+                            
+                            if (Model.Activa == true)
+                            {
+                                <input id="Activa" name="Activa" class="form-check-input" type="checkbox"   checked="checked" />
+
+                            }
+                            else
+                            {
+                                <input id="Activa" name="Activa" class="form-check-input" type="checkbox"  />
+                                
+                            }
+                        }
+
+                       
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="NombreRecibeDinero" class="form-label"></label>
+                        <input asp-for="NombreRecibeDinero" class="form-control" />
+                       
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="NombreFirmaContrato" class="form-label"></label>
+                        <input asp-for="NombreFirmaContrato" class="form-control" />
+                      
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="NombreDirectorComercial" class="form-label"></label>
+                        <input asp-for="NombreDirectorComercial" class="form-control" />
+                    
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="NumeroDeCajas" class="form-label"></label>
+                        <input asp-for="NumeroDeCajas" class="form-control" />
+                       
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="SerieFactura" class="form-label"></label>
+                        <input asp-for="SerieFactura" class="form-control" />
+                   
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="FolioFactura" class="form-label"></label>
+                        <input asp-for="FolioFactura" class="form-control" />
+                        <span asp-validation-for="FolioFactura" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="FolioContrato" class="form-label"></label>
+                        <input asp-for="FolioContrato" class="form-control" />
+                        <span asp-validation-for="FolioContrato" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label  class="form-label">¿Maneja número de contrato por comunidad?</label>
+                        @{
+                           
+                            if (Model.ContrComu == true)
+                            {
+                                <input id="ContrComu" name="ContrComu" class="form-check-input" type="checkbox" checked="checked" />
+                            }
+                            else
+                            {
+                                <input id="ContrComu" name="ContrComu" class="form-check-input" type="checkbox" />
+                            }
+                        }
+                
+                       
+                    </div>
             </div>
         </div>
         <div class="mt-4">
@@ -82,4 +167,4 @@
         </div>
     </form>
 </div>
-  
+   

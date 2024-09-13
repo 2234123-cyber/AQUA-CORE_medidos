@@ -66,14 +66,14 @@ namespace AQUA_CORE.Models
             public byte[] LogoEmpresa { get; set; }
 
             [DisplayName("Folio Orden de trabajo")]
-            [Required]
+           
             public int FolioOrdTrabajo { get; set; }
 
-            [DisplayName("Manejo de calle en Listado SI")]
-            public bool? ManejaComboCalle { get; set; }
+            [DisplayName("Manejo de calle en Listado ")]
+            public bool ManejaComboCalle { get; set; }
 
             [Column("Activa")]
-            public bool? Activa { get; set; }
+            public bool Activa { get; set; }
 
             [DisplayName("Nombre de la persona que recibe el dinero en caja")]
             [StringLength(250)]
@@ -95,13 +95,13 @@ namespace AQUA_CORE.Models
             public string SerieFactura { get; set; }
 
             [DisplayName("Folio Factura")]
-            public int? FolioFactura { get; set; }
+            public int FolioFactura { get; set; }
 
             [DisplayName("Folio de contrato")]
-            public int? FolioContrato { get; set; }
+            public int FolioContrato { get; set; }
 
             [DisplayName("Maneja numero de contrato por comunidad")]
-            public bool? ContrComu { get; set; }
+            public bool ContrComu { get; set; }
         }
     }
 

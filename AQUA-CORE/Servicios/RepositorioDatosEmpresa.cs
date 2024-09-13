@@ -7,7 +7,7 @@ namespace AQUA_CORE.Servicios
     {
         Task<IEnumerable<Empresa>> ObtenerDatosAsync();
         Task<Empresa> ObtenerDatosSingletonAsync(int id);
-        Task EditarEmpresaAsync(Empresa empresa);
+        Task EditarEmpresaAsync(Empresa empresa,bool actualizarlogo);
         Task<IEnumerable<Empresa>> GetDatosIndexAsync();
 
         Task<int> CrearEmpresa(Empresa nuevaEmpresa);
@@ -32,7 +32,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    const string selectQuery = "SELECT * FROM EMPRESA";
+                    const string selectQuery = "SELECT * FROM empresa";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -55,16 +55,16 @@ namespace AQUA_CORE.Servicios
                                     SiglasEmpresa = reader.GetString(reader.GetOrdinal("Siglas_Empresa")),
                                     LogoEmpresa = reader.IsDBNull(reader.GetOrdinal("Logo_Empresa")) ? null : (byte[])reader["Logo_Empresa"],
                                     FolioOrdTrabajo = reader.GetInt32(reader.GetOrdinal("Folio_OrdTrabajo")),
-                                    ManejaComboCalle = reader.IsDBNull(reader.GetOrdinal("Maneja_Combo_Calle")) ? (bool?)null : reader.GetBoolean(reader.GetOrdinal("Maneja_Combo_Calle")),
-                                    Activa = reader.IsDBNull(reader.GetOrdinal("Activa")) ? (bool?)null : reader.GetBoolean(reader.GetOrdinal("Activa")),
-                                    NombreRecibeDinero = reader.IsDBNull(reader.GetOrdinal("Nombre_Recibe_dinero")) ? null : reader.GetString(reader.GetOrdinal("Nombre_Recibe_dinero")),
-                                    NombreFirmaContrato = reader.IsDBNull(reader.GetOrdinal("Nombre_firma_contrato")) ? null : reader.GetString(reader.GetOrdinal("Nombre_firma_contrato")),
-                                    NombreDirectorComercial = reader.IsDBNull(reader.GetOrdinal("Nombre_director_comercial")) ? null : reader.GetString(reader.GetOrdinal("Nombre_director_comercial")),
-                                    NumeroDeCajas = reader.IsDBNull(reader.GetOrdinal("Numero_de_cajas")) ? (int?)null : reader.GetInt32(reader.GetOrdinal("Numero_de_cajas")),
-                                    SerieFactura = reader.IsDBNull(reader.GetOrdinal("Serie_Factura")) ? null : reader.GetString(reader.GetOrdinal("Serie_Factura")),
-                                    FolioFactura = reader.IsDBNull(reader.GetOrdinal("Folio_Factura")) ? (int?)null : reader.GetInt32(reader.GetOrdinal("Folio_Factura")),
-                                    FolioContrato = reader.IsDBNull(reader.GetOrdinal("FolioContrato")) ? (int?)null : reader.GetInt32(reader.GetOrdinal("FolioContrato")),
-                                    ContrComu = reader.IsDBNull(reader.GetOrdinal("ContrComu")) ? (bool?)null : reader.GetBoolean(reader.GetOrdinal("ContrComu")),
+                                    ManejaComboCalle = reader.GetBoolean(reader.GetOrdinal("Maneja_Combo_Calle")),
+                                    Activa =reader.GetBoolean(reader.GetOrdinal("Activa")),
+                                    NombreRecibeDinero =  reader.GetString(reader.GetOrdinal("Nombre_Recibe_dinero")),
+                                    NombreFirmaContrato = reader.GetString(reader.GetOrdinal("Nombre_firma_contrato")),
+                                    NombreDirectorComercial = reader.GetString(reader.GetOrdinal("Nombre_director_comercial")),
+                                    NumeroDeCajas = reader.GetInt32(reader.GetOrdinal("Numero_de_cajas")),
+                                    SerieFactura =  reader.GetString(reader.GetOrdinal("Serie_Factura")),
+                                    FolioFactura = reader.GetInt32(reader.GetOrdinal("Folio_Factura")),
+                                    FolioContrato =reader.GetInt32(reader.GetOrdinal("FolioContrato")),
+                                    ContrComu =  reader.GetBoolean(reader.GetOrdinal("ContrComu")),
                                 };
 
                                 listado.Add(objEmpresa);
@@ -91,7 +91,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                     string selectQuery = "SELECT * FROM EMPRESA where Cod_Empresa=" + _id;
+                     string selectQuery = "SELECT * FROM empresa where Cod_Empresa=" + _id;
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -114,16 +114,16 @@ namespace AQUA_CORE.Servicios
                                     SiglasEmpresa = reader.GetString(reader.GetOrdinal("Siglas_Empresa")),
                                     LogoEmpresa = reader.IsDBNull(reader.GetOrdinal("Logo_Empresa")) ? null : (byte[])reader["Logo_Empresa"],
                                     FolioOrdTrabajo = reader.GetInt32(reader.GetOrdinal("Folio_OrdTrabajo")),
-                                    ManejaComboCalle = reader.IsDBNull(reader.GetOrdinal("Maneja_Combo_Calle")) ? (bool?)null : reader.GetBoolean(reader.GetOrdinal("Maneja_Combo_Calle")),
-                                    Activa = reader.IsDBNull(reader.GetOrdinal("Activa")) ? (bool?)null : reader.GetBoolean(reader.GetOrdinal("Activa")),
+                                    ManejaComboCalle =  reader.GetBoolean(reader.GetOrdinal("Maneja_Combo_Calle")),
+                                    Activa =  reader.GetBoolean(reader.GetOrdinal("Activa")),
                                     NombreRecibeDinero = reader.IsDBNull(reader.GetOrdinal("Nombre_Recibe_dinero")) ? null : reader.GetString(reader.GetOrdinal("Nombre_Recibe_dinero")),
                                     NombreFirmaContrato = reader.IsDBNull(reader.GetOrdinal("Nombre_firma_contrato")) ? null : reader.GetString(reader.GetOrdinal("Nombre_firma_contrato")),
                                     NombreDirectorComercial = reader.IsDBNull(reader.GetOrdinal("Nombre_director_comercial")) ? null : reader.GetString(reader.GetOrdinal("Nombre_director_comercial")),
-                                    NumeroDeCajas = reader.IsDBNull(reader.GetOrdinal("Numero_de_cajas")) ? (int?)null : reader.GetInt32(reader.GetOrdinal("Numero_de_cajas")),
-                                    SerieFactura = reader.IsDBNull(reader.GetOrdinal("Serie_Factura")) ? null : reader.GetString(reader.GetOrdinal("Serie_Factura")),
-                                    FolioFactura = reader.IsDBNull(reader.GetOrdinal("Folio_Factura")) ? (int?)null : reader.GetInt32(reader.GetOrdinal("Folio_Factura")),
-                                    FolioContrato = reader.IsDBNull(reader.GetOrdinal("FolioContrato")) ? (int?)null : reader.GetInt32(reader.GetOrdinal("FolioContrato")),
-                                    ContrComu = reader.IsDBNull(reader.GetOrdinal("ContrComu")) ? (bool?)null : reader.GetBoolean(reader.GetOrdinal("ContrComu")),
+                                    NumeroDeCajas = reader.GetInt32(reader.GetOrdinal("Numero_de_cajas")),
+                                    SerieFactura =  reader.GetString(reader.GetOrdinal("Serie_Factura")),
+                                    FolioFactura =  reader.GetInt32(reader.GetOrdinal("Folio_Factura")),
+                                    FolioContrato = reader.GetInt32(reader.GetOrdinal("FolioContrato")),
+                                    ContrComu = reader.GetBoolean(reader.GetOrdinal("ContrComu")),
                                 };
                             }
                         }
@@ -138,7 +138,7 @@ namespace AQUA_CORE.Servicios
             return datosEmpresa;
         }
 
-        public async Task EditarEmpresaAsync(Empresa empresa)
+        public async Task EditarEmpresaAsync(Empresa empresa, bool actualizarlogo)
         {
             try
             {
@@ -146,7 +146,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    const string updateQuery = @"
+                     string updateQuery = @"
                         UPDATE EMPRESA 
                         SET 
                             Nombre_Empresa = @NombreEmpresa,
@@ -159,7 +159,7 @@ namespace AQUA_CORE.Servicios
                             Email_Empresa = @EmailEmpresa,
                             RFC_Empresa = @RFCEmpresa,
                             Siglas_Empresa = @SiglasEmpresa,
-                            Logo_Empresa = @LogoEmpresa,
+                       
                             Folio_OrdTrabajo = @FolioOrdTrabajo,
                             Maneja_Combo_Calle = @ManejaComboCalle,
                             Activa = @Activa,
@@ -169,9 +169,14 @@ namespace AQUA_CORE.Servicios
                             Numero_de_cajas = @NumeroDeCajas,
                             Serie_Factura = @SerieFactura,
                             Folio_Factura = @FolioFactura,
-                            FolioContrato = @FolioContrato,
-                            ContrComu = @ContrComu
-                        WHERE Cod_Empresa = @CodEmpresa";
+                            FolioContrato = @FolioContrato,";
+
+                    if (actualizarlogo)
+                    {
+                        updateQuery += "Logo_Empresa = @LogoEmpresa,";
+                    }
+
+                    updateQuery +=" ContrComu = @ContrComu WHERE Cod_Empresa = @CodEmpresa";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
@@ -185,8 +190,14 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@CodPostalEmpresa", empresa.CodPostalEmpresa);
                         updateCommand.Parameters.AddWithValue("@EmailEmpresa", empresa.EmailEmpresa);
                         updateCommand.Parameters.AddWithValue("@RFCEmpresa", empresa.RFCEmpresa);
+
+
+                        if (actualizarlogo)
+                        {
+                            updateCommand.Parameters.AddWithValue("@LogoEmpresa", empresa.LogoEmpresa);
+                        }
                         updateCommand.Parameters.AddWithValue("@SiglasEmpresa", empresa.SiglasEmpresa);
-                        updateCommand.Parameters.AddWithValue("@LogoEmpresa", empresa.LogoEmpresa);
+                      
                         updateCommand.Parameters.AddWithValue("@FolioOrdTrabajo", empresa.FolioOrdTrabajo);
                         updateCommand.Parameters.AddWithValue("@ManejaComboCalle", empresa.ManejaComboCalle);
                         updateCommand.Parameters.AddWithValue("@Activa", empresa.Activa);
@@ -219,7 +230,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    const string selectQuery = "SELECT Siglas_Empresa, Nombre_Empresa, RFC_Empresa, Logo_Empresa FROM EMPRESA";
+                    const string selectQuery = "SELECT Siglas_empresa, Nombre_Empresa, RFC_Empresa, Logo_Empresa FROM empresa";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
