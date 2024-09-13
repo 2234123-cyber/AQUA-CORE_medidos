@@ -28,12 +28,15 @@ namespace AQUA_CORE.Controllers
     {
 
         private readonly IRepositorioEncrequisicion _repositoriorequisicion;
-      
-        public EncRequisicionController(IRepositorioEncrequisicion Repositoriorequisicion)
+        private readonly IRepositorioCarritoC _repositorioCarritoC;
+        private readonly IRepositorioDetrequisicion _repositorioDetrequisicion;
+
+        public EncRequisicionController(IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion repositorioDetrequisicion, IRepositorioCarritoC RepositorioCarritoC)
         {
 
             this._repositoriorequisicion = Repositoriorequisicion;
-           
+            this._repositorioCarritoC = RepositorioCarritoC;
+            this._repositorioDetrequisicion = repositorioDetrequisicion;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -58,30 +61,68 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> Crear()
         {
-            Encrequisicion requisicon = new Encrequisicion();
-            requisicon.Fecha = DateTime.Now;
-            //crear una lista de la vista vcarritoc
-            //enviarla a la vista con viewbag
-            //crear 
+            // Obtener los conceptos desde el repositorio de carrito
+            var conceptosCarrito = await _repositorioCarritoC.ObtenerListadoV();
+            ViewBag.Carrito = conceptosCarrito;
 
-            return View(requisicon);
+            return View();
         }
 
 
         [HttpPost]
-        public async Task<IActionResult> Crear(Encrequisicion modeloEncrequisicion)
+        public async Task<IActionResult> Crear(Encrequisicion modeloEncrequisicion, List<Detrequisicion> detalles)
         {
-            if (!ModelState.IsValid)
+            try
             {
+                // Inserta el encabezado y obtiene el ID del encabezado recién insertado
+
+                int idRequisicion = await _repositoriorequisicion.CrearAsync(modeloEncrequisicion);
+
+                // Insertar detalles
+                foreach (var detalle in detalles)
+                {
+                    var detalleRequisicion = new Detrequisicion
+                    {
+                        IDRequisicion = idRequisicion,
+                        IDConcepto = detalle.IDConcepto,
+                        Cantidad = detalle.Cantidad,
+                        Costo = detalle.Costo,
+                        Descuento = 0,
+                        Importe = detalle.Importe,
+                        IVA = 0,
+                        ImporteIVA = 0,
+                        ImporteTotal = 0,
+                        Nota = detalle.Nota,
+                        IDRubro = 0,
+                        Suministro = 0,
+                        Status = "",
+                        Rubro = ""
+
+
+
+                    };
+
+                    await _repositorioDetrequisicion.CrearAsync(detalleRequisicion);
+                }
+
+                Console.WriteLine("Datos insertados correctamente");
+                return RedirectToAction("Index");
+
+            }
+
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
+
+                // Volver a cargar los conceptos en caso de error
+                var conceptosCarrito = await _repositorioCarritoC.ObtenerListadoV();
+                ViewBag.Carrito = conceptosCarrito;
                 return View(modeloEncrequisicion);
             }
 
-            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
-            /*await*/
-            _repositoriorequisicion.CrearAsync(modeloEncrequisicion);
-
-            return RedirectToAction("Index");
         }
+
 
         public async Task<IActionResult> Editar(string id)
         {

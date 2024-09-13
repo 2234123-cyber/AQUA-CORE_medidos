@@ -1,5 +1,4 @@
-﻿
-<div style="margin-left:10px;margin-right:10px">
+﻿<div style="margin-left:10px;margin-right:10px">
 
     <link rel="stylesheet" href="~/css/estilo.css">
 
@@ -9,84 +8,89 @@
         ViewData["Title"] = "Crear";
         Layout = "~/Views/shared/_LayoutCompras.cshtml";
     }
-    
+
     <div class="card-mt">
-        <div class="card-header">Crear Nueva Ruta</div>
+        <div class="card-header">Crear Nueva Requisición</div>
         <div class="card-body">
 
-    <hr />
-    <div class="row">
-        <div class="col-md-4">
-            <form asp-action="Crear">
-                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <hr />
+            <div class="row">
+                <div class="col-md-6">
+                    <form asp-action="Crear">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="IDRequisicion" class="control-label">ID Requisicion</label>
-                            <input asp-for="IDRequisicion" class="form-control" />
-                            <p class="help-block">Editar ID Requisicion</p>
-                            <span asp-validation-for="IDRequisicion" class="text-danger"></span>
-                        </div>
+
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="Fecha" class="control-label">Fecha</label>
                             <input asp-for="Fecha" class="form-control" />
-                            <p class="help-block">Editar la Fecha</p>
+                            <p class="help-block">Crear Fecha</p>
                             <span asp-validation-for="Fecha" class="text-danger"></span>
                         </div>
+
+
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Observacion" class="control-label">Observacion</label>
+                            <label asp-for="FechaRequiere" class="control-label">Fecha Requisición</label>
+                            <input asp-for="FechaRequiere" class="form-control" />
+                            <p class="help-block">Crear Fecha Requisición</p>
+                            <span asp-validation-for="FechaRequiere" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Observacion" class="control-label">Observación</label>
                             <input asp-for="Observacion" class="form-control" />
-                            <p class="help-block">Editar Observacion</p>
+                            <p class="help-block">Crear Observación</p>
                             <span asp-validation-for="Observacion" class="text-danger"></span>
                         </div>
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Subtotal" class="control-label">Subtotal</label>
-                            <input asp-for="Subtotal" class="form-control" />
-                            <p class="help-block">Editar Subtotal</p>
-                            <span asp-validation-for="Subtotal" class="text-danger"></span>
-                        </div>
 
 
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="IVA" class="control-label">IVA</label>
-                            <input asp-for="IVA" class="form-control" />
-                            <p class="help-block">Editar IVA</p>
-                            <span asp-validation-for="IVA" class="text-danger"></span>
+                            <label for="conceptosCarrito">Conceptos</label>
+                            <select id="conceptosCarrito" name="conceptosCarrito" class="form-control" multiple>
+                                @foreach (var item in ViewBag.Carrito)
+                                {
+                                    <option value="@item.idcarrito">@item.concepto</option>
+                                }
+                            </select>
+                            <p class="help-block">Seleccione los conceptos para la requisición</p>
                         </div>
 
+
+                        <div class="form-group style="margin-bottom: 15px;">
+                            <label for="Nota">Nota</label>
+                            <input type="text" name="detalles[0].Nota" class="form-control" />
+                        </div>
+
+                        <div class="form-group style="margin-bottom: 15px;">
+                            <label for="Cantidad">Cantidad</label>
+                            <input type="number" name="detalles[0].Cantidad" class="form-control" value="0" min="0" />
+                        </div>
+
+                        <div class="form-group style="margin-bottom: 15px;">
+                            <label for="Costo">Costo</label>
+                            <input type="number" name="detalles[0].Costo" class="form-control" value="0" step="0.01" min="0" />
+                        </div>
+
+                        <div class="form-group style="margin-bottom: 15px;">
+                            <label for="Importe">Importe</label>
+                            <input type="number" name="detalles[0].Importe" class="form-control" value="0" step="0.01" min="0" />
+                        </div>
+
+                        <br>
 
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Total" class="control-label">Total</label>
-                            <input asp-for="Total" class="form-control" />
-                            <p class="help-block">Editar Total</p>
-                            <span asp-validation-for="Total" class="text-danger"></span>
+                            <input type="submit" value="Crear" class="btn btn-primary" />
+                            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
                         </div>
 
+                    </form>
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Status" class="control-label">Status</label>
-                            <input asp-for="Status" class="form-control" />
-                            <p class="help-block">Editar Status</p>
-                            <span asp-validation-for="Status" class="text-danger"></span>
-                        </div>
-
-                <br>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <input type="submit" value="Crear" class="btn btn-primary" /> |
-                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
                 </div>
-
-            </form>
-        </div>
-    </div>
+            </div>
         </div>
     </div>
 </div>
 
-
-    @section Scripts {
-        @{
-            await Html.RenderPartialAsync("_ValidationScriptsPartial");
-             <partial name="_ValidationScriptsPartial" />
-             /*se hace uso de la librería JQuery*/
-        }
-    }
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

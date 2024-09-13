@@ -10,95 +10,100 @@
     <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
 
     <div class="table-vigma-container">
-    <div class="card-mt">
+        <div class="card-mt">
             <div class="card-header">Requisicion</div>
-        <div class="card-body">
+            <div class="card-body">
 
                 <p>
                     <a asp-action="Crear" class="btn btn-outline-primary">Crear Requisición</a>
                 </p>
 
-            <div class="vigma-container">
-                <table class="table-vigma" width: 100%;>
-                    <thead class="table-dark" width: 100%;>
-                        <tr>
-                            
-                            <th scope="col" style="margin-bottom: 15px;">
-                                    IDRequisicion
-                            </th>
-                            <th scope="col" style="margin-bottom: 15px;">
+                <div class="vigma-container">
+                    <table class="table-vigma" width: 100%;>
+                        <thead class="table-dark" width: 100%;>
+                            <tr>
+
+                                <th scope="col" style="margin-bottom: 15px;">
                                     Fecha
-                            </th>
-                            <th scope="col" style="margin-bottom: 15px;">
-                                    Observacion
-                            </th>
-                            <th scope="col" style="margin-bottom: 15px;">
-                                    Subtotal
-                            </th>
-
+                                </th>
                                 <th scope="col" style="margin-bottom: 15px;">
-                                    IVA
+                                    Fecha Requisicion
+                                </th>
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    Concepto
+                                </th>
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    Nota
                                 </th>
 
                                 <th scope="col" style="margin-bottom: 15px;">
-                                    Total
+                                    Cantidad
                                 </th>
 
                                 <th scope="col" style="margin-bottom: 15px;">
-                                    Status
+                                    Costo
+                                </th>
+
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    Importe
                                 </th>
 
                                 <th></th>
- 
-                        </tr>
-                    </thead>
-                    <tbody>
-
-                        @foreach (var item in Model)
-                        {
-                            <tr>
-                              
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.IDRequisicion)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.Fecha)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.Observacion)
-                                </td>
-
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.Subtotal)
-                                </td>
-
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.IVA)
-                                    </td>
-
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.Total)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.Status)
-                                    </td>
-
-                                <td style="margin-bottom: 15px;">
-                                        <a asp-action="Editar" asp-route-id="@item.IDRequisicion" class="btn btn-outline-primary">Editar</a> |
-                                        <a asp-action="Detalles" asp-route-id="@item.IDRequisicion" class="btn btn-outline-secondary">Detalles</a> |
-                                        <a asp-action="Eliminar" asp-route-id="@item.IDRequisicion" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
-                                </td>
 
                             </tr>
-                        }
-                    </tbody>
-                </table>
+                        </thead>
+
+                        <tbody>
+
+                            @using (Html.BeginForm())
+                            {
+                                var contador = 0;
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Fecha)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.FechaRequiere)
+                                        </td>
+
+                                        <td>
+                                            <input type="text" class="form-control" id="Nota@contador" name="Nota" value="@ViewBag.nota" />
+                                        </td>
+                                        <td>
+                                            <input type="number" step="0.5" class="form-control" id="Cantidad@contador" name="Cantidad" value="@ViewBag.cantidad" />
+                                        </td>
+                                        <td>
+                                            <input type="number" step="0.5" class="form-control" id="Precio@contador" name="Precio" value="@ViewBag.costo" />
+                                        </td>
+                                        <td>
+                                            <input type="number" step="0.5" class="form-control" id="Precio@contador" name="Precio" value="@ViewBag.importe" />
+                                        </td>
+
+
+
+
+
+                                        @*  <td style="margin-bottom: 15px;">
+                                <a asp-action="Editar" asp-route-id="@item.IDRequisicion" class="btn btn-outline-primary">Editar</a> |
+                                <a asp-action="Detalles" asp-route-id="@item.IDRequisicion" class="btn btn-outline-secondary">Detalles</a> |
+                                <a asp-action="Eliminar" asp-route-id="@item.IDRequisicion" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                                </td> *@
+
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
-    </div>
 </div>
-   
+
 <div>
     <nav id="pagination" aria-label="Page navigation example">
         @if (ViewBag.TotalPages > 1)

@@ -1,6 +1,245 @@
-﻿namespace AQUA_CORE.Controllers.Compras
+﻿using AQUA_CORE.Models;
+using AQUA_CORE.Servicios;
+using iText.IO.Image;
+using iText.Kernel.Colors;
+using iText.Kernel.Geom;
+using iText.Kernel.Pdf;
+using iText.Layout.Element;
+using iText.Layout.Properties;
+using iText.Layout;
+using Microsoft.AspNetCore.Mvc;
+using System;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using Document = iText.Layout.Document;
+using Table = iText.Layout.Element.Table;
+using Cell = iText.Layout.Element.Cell;
+using Border = iText.Layout.Borders.Border;
+using Microsoft.EntityFrameworkCore;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
+using Image = iText.Layout.Element.Image;
+using Microsoft.AspNetCore.Mvc.Rendering;
+
+namespace AQUA_CORE.Controllers
 {
-    public class EncOrdenCompra
+    public class EncOrdenCompraController : Controller
     {
+
+        private readonly IRepositorioencordencompra _repositorioencordencompra;
+        private readonly IRepositorioCarritoC _repositorioCarritoC;
+        private readonly IRepositoriodetordencompra _repositoriodetordencompra;
+
+        public EncOrdenCompraController(IRepositorioencordencompra Repositorioencordencompra, IRepositoriodetordencompra Repositoriodetordencompra, IRepositorioCarritoC RepositorioCarritoC)
+        {
+
+            this._repositorioencordencompra = Repositorioencordencompra;
+            this._repositorioCarritoC = RepositorioCarritoC;
+            this._repositoriodetordencompra = Repositoriodetordencompra;
+        }
+
+        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        {
+            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
+            var listadoRegion = await _repositorioencordencompra.ObtenerListado();
+
+            var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = listadoRegion.OrderBy(e => e.IDOrdenCompra).Count(); // Total number of elements
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+
+            return View(ElementosPag);
+
+        }
+
+        public async Task<IActionResult> Crear()
+        {
+            // Obtener los conceptos desde el repositorio de carrito
+            var conceptosCarrito = await _repositorioCarritoC.ObtenerListadoV();
+            ViewBag.Carrito = conceptosCarrito;
+
+            return View();
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> Crear(encordencompra modeloencordencompra, List<detordencompra> detalles)
+        {
+            try
+            {
+                // Inserta el encabezado y obtiene el ID del encabezado recién insertado
+
+                int IDOrdenCompra = await _repositorioencordencompra.CrearAsync(modeloencordencompra);
+
+                // Insertar detalles
+                foreach (var detalle in detalles)
+                {
+                    var detalleRequisicion = new detordencompra
+                    {
+                        IDOrdenCompra = IDOrdenCompra,
+                        IDConcepto = detalle.IDConcepto,
+                        Cantidad = detalle.Cantidad,
+                        Costo = detalle.Costo,
+                        CantidadPedida = 0,
+                        Descuento = 0,
+                        Importe = detalle.Importe,
+                        IVA = 0,
+                        ImporteIva = 0,
+                        ImporteTotal = 0,
+                        Nota = detalle.Nota,                      
+                        Suministro = 0,
+                        Status = "",
+                        IDDetExterna = 0
+
+                    };
+
+                    await _repositoriodetordencompra.CrearAsync(detalleRequisicion);
+                }
+
+                Console.WriteLine("Datos insertados correctamente");
+                return RedirectToAction("Index");
+
+            }
+
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
+
+                // Volver a cargar los conceptos en caso de error
+                var conceptosCarrito = await _repositorioCarritoC.ObtenerListadoV();
+                ViewBag.Carrito = conceptosCarrito;
+                return View(modeloencordencompra);
+            }
+
+        }
+
+
+
+        public async Task<IActionResult> Editar(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var ruta = await _repositorioencordencompra.ObtenerDetalleAsync(id);
+
+            if (ruta == null)
+            {
+                return NotFound();
+            }
+
+            return View(ruta);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Editar(int id, encordencompra modeloencordencompra)
+        {
+            if (id != modeloencordencompra.IDOrdenCompra)
+            {
+                return NotFound();
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(modeloencordencompra);
+            }
+
+            await _repositorioencordencompra.ModificarAsync(modeloencordencompra);
+
+            return RedirectToAction("Index");
+        }
+
+        public async Task<IActionResult> Detalles(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var rutaDetalle = await _repositorioencordencompra.ObtenerDetalleAsync(id);
+
+            if (rutaDetalle == null)
+            {
+                return NotFound();
+            }
+
+            return View(rutaDetalle);
+        }
+
+
+
+
+
+        public async Task<IActionResult> Eliminar(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var sector = await _repositorioencordencompra.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+                return View(sector);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+        [HttpPost, ActionName("Eliminar")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ConfirmarEliminacion(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var sector = await _repositorioencordencompra.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+                await _repositorioencordencompra.EliminarAsync(id);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+
+
+
+
+
     }
+
 }
+
+
+
