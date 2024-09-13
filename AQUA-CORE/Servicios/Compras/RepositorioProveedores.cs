@@ -17,6 +17,7 @@ namespace AQUA_CORE.Servicios.Compras
 
         Task<IEnumerable<vproveedor>> ObtenerListadov();
         Task<IEnumerable<SelectListItem>> GetComboProveedores();
+        Task<IEnumerable<SelectListItem>> GetComboProveedores(int IDProveedor);
         Task ModificarAsync(Proveedor proveedor);
         Task<Proveedor> ObtenerDetalleAsync(int idProveedor);
         Task EliminarAsync(int idProveedor);
@@ -366,6 +367,28 @@ namespace AQUA_CORE.Servicios.Compras
             elemenr1.Value = "0";
             elemenr1.Text = " Selecciona una empresa ";
             listaresultado.Append(elemenr1);
+
+            return listaresultado;
+        }
+        public async Task<IEnumerable<SelectListItem>> GetComboProveedores(int IDProveedor)
+
+        {
+            IEnumerable<SelectListItem> listaresultado = new List<SelectListItem>();
+
+            var listaproveedor = await ObtenerListado();
+
+            foreach (Proveedor elemento in listaproveedor)
+            {
+                SelectListItem elemenr = new SelectListItem();
+                elemenr.Value = elemento.IDProveedor.ToString();
+                elemenr.Text = elemento.Empresa;
+                if (elemento.IDProveedor == IDProveedor)
+                {
+                    elemenr.Selected = true;
+                }
+                listaresultado.Append(elemenr);
+            }
+         
 
             return listaresultado;
         }
