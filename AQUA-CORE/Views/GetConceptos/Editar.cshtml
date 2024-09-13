@@ -1,0 +1,68 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+    @model AQUA_CORE.Models.Compras.CarritoC
+
+    @{
+        ViewData["Title"] = "Editar";
+        Layout = "~/Views/shared/_LayoutCompras.cshtml";
+    }
+
+    <div class="card-mt">
+        <div class="card-header">Editar Concepto </div>
+        <div class="card-body">
+
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="Editar">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="IDCarrito" />
+
+                        @* <div class="form-group">
+                            <label class="control-label">Concepto</label>
+                            <p class="form-control-plaintext">@Model.IDConcepto</p>  <!-- Mostrar el concepto sin editar -->
+                        </div> *@
+                        
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Nota" class="control-label">Nota</label>
+                            <input asp-for="Nota" class="form-control" />
+                            <p class="help-block">Editar Nota</p>
+                            <span asp-validation-for="Nota" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Cantidad" class="control-label">Cantidad</label>
+                            <input asp-for="Cantidad" class="form-control" />
+                            <p class="help-block">Editar Cantidad</p>
+                            <span asp-validation-for="Cantidad" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Precio" class="control-label">Precio</label>
+                            <input asp-for="Precio" class="form-control" />
+                            <p class="help-block">Editar Precio</p>
+                            <span asp-validation-for="Precio" class="text-danger"></span>
+                        </div>
+
+
+                <br />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Guardar" class="btn btn-primary" /> |
+                            <a asp-action="CarritoC" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+            </form>
+        </div>
+    </div>
+        </div>
+        </div>
+</div>
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+            /*se hace uso de la librería JQuery*/
+        }
+    }
+

@@ -14,11 +14,13 @@ namespace AQUA_CORE.Servicios
     {
         Task CrearAsync(CConceptos objConceptos);
         Task<IEnumerable<CConceptos>> ObtenerListado();
+        Task<IEnumerable<CConceptos>> ListadoConceptosC();
+        
         Task<IEnumerable<vista_conceptos>> ObtenerListadoV();
 
         Task ModificarAsync(CConceptos objConceptos);
-        Task<CConceptos> ObtenerDetalleAsync(string id);
-        Task EliminarAsync(string id);
+        Task<CConceptos> ObtenerDetalleAsync(int id);
+        Task EliminarAsync(int id);
 
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_conceptos> concepto, string nombreEmpresa);
 
@@ -94,6 +96,61 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
+        public async Task<IEnumerable<CConceptos>> ListadoConceptosC()
+        {
+            List<CConceptos> listado = new List<CConceptos>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM conceptoscxc where rubro=11"; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                CConceptos objConceptos = new CConceptos
+
+                                {
+                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                    Id_Concepto = (int)reader["Id_Concepto"],
+                                    Descripcion = (string)reader["Descripcion"],
+                                    Monto_Inicial = Convert.ToDouble(reader["Monto_Inicial"]),
+                                    Rubro = (string)reader["Rubro"],
+                                    Sistema = reader.GetBoolean(reader.GetOrdinal("Sistema")),
+                                    Tipo_Concepto = (string)reader["Tipo_Concepto"],
+                                    AplicaIVA = reader.GetBoolean(reader.GetOrdinal("AplicaIVA")),
+                                    cta_cont = (string)reader["cta_cont"],
+                                    vsm = Convert.ToDouble(reader["vsm"]),
+                                    obsoleto = reader.GetBoolean(reader.GetOrdinal("obsoleto")),
+                                    unidadsat = (string)reader["unidadsat"],
+                                    clavesat = (string)reader["clavesat"],
+                                    porcentaje = Convert.ToDouble(reader["porcentaje"])
+
+                                };
+
+                                listado.Add(objConceptos);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
 
         public async Task<IEnumerable<vista_conceptos>> ObtenerListadoV()
         {
@@ -282,7 +339,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<CConceptos> ObtenerDetalleAsync(string id)
+        public async Task<CConceptos> ObtenerDetalleAsync(int id)
         {
             CConceptos conceptoDetalle = null;
 
@@ -335,7 +392,7 @@ namespace AQUA_CORE.Servicios
             return conceptoDetalle;
         }
 
-        public async Task EliminarAsync(string Id_Concepto)
+        public async Task EliminarAsync(int Id_Concepto)
         {
             try
             {

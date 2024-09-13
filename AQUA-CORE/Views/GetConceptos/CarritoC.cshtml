@@ -1,0 +1,166 @@
+﻿@model IEnumerable<AQUA_CORE.Models.Compras.VCarritoC>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutCompras.cshtml";
+}
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#IDProveedor").change(function () {
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("getPrecio", "TiendaC")',
+                dataType: 'json',
+                data: { id: $("#IDProveedor").val() },
+                success: function () {
+                    location.reload();
+                }
+            });
+            return false;
+        });
+    });
+</script>
+
+
+<div class="table-vigma-container">
+    <div class="card-mt">
+
+        <h6 align="right">
+            <a href="@Url.Action("Index", "GetConceptos")">
+                <span class="btn btn-primary btn-xs">Conceptos</span>
+            </a>
+        </h6>
+
+        <p>
+            <a asp-controller="EncRequisicion" asp-action="Crear" class="btn btn-outline-primary">Generar Requisición</a>
+            <a asp-action="GenerarReportePDFAlgoritmos" class="btn btn-outline-warning">Generar Orden de Compra</a>
+        </p>
+   
+        <div class="table-responsive vigma-container">
+            <table class="table-vigma" width: 100%;>
+                <thead class="table-dark" width: 100%;>
+                    <tr>
+               
+                        <th scope="col" style="margin-bottom: 15px;">
+                            CONCEPTO
+                        </th>
+                        <th scope="col" style="margin-bottom: 15px;">
+                            RUBRO
+                        </th>
+                        <th scope="col" style="margin-bottom: 15px;">
+                            NOTA
+                        </th>
+                        <th scope="col" style="margin-bottom: 15px;">
+                            CANTIDAD
+                        </th>
+                        <th scope="col" style="margin-bottom: 15px;">
+                            PRECIO
+                        </th>
+
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @using (Html.BeginForm())
+                    {
+                        var contador = 0;
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => item.concepto)</td>
+                                <td>@Html.DisplayFor(modelItem => item.rubro)</td>
+                                <td>
+                                    <input type="text" class="form-control" id="Nota@contador" name="Nota" value="@ViewBag.nota" />
+                                </td>
+                                <td>
+                                    <input type="number" step="0.5" class="form-control" id="Cantidad@contador" name="Cantidad" value="@item.cantidad" />
+                                </td>
+                                <td>
+                                    <input type="number" step="0.5" class="form-control" id="Precio@contador" name="Precio" value="@item.precio" />
+                                </td>
+
+                                <td style="margin-bottom: 15px;">
+                                    <a asp-action="Editar" asp-route-id="@item.idcarrito, @contador">
+                                        <i class="fa fa-save" style="font-size: 24px;"></i>
+                                    </a>
+
+                                   
+                                    <a asp-action="Eliminar" asp-route-id="@item.idcarrito">
+                                        <i class="tbl_del_btn fa fa-trash" style="font-size: 24px;"></i>
+                                    </a>
+                                </td>
+
+
+                                
+                            </tr>
+                            contador++;
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@if (ViewBag.sumatoria != null && ViewBag.sumatoria.Count > 0)
+{
+    <div class="table-responsive">
+        <table class="table table-striped" width="50">
+            <tr>
+                <th class="col-lg-1">Moneda Origen</th>
+                <th class="col-lg-1">Subtotal</th>
+                <th class="col-lg-1">IVA</th>
+                <th class="col-lg-1">Total</th>
+            </tr>
+            @foreach (var itemresumen in ViewBag.sumatoria)
+            {
+                <tr>
+                    <td class="col-lg-1">@itemresumen.MonedaOrigen</td>
+                    <td class="col-lg-1">@String.Format("{0:C}", itemresumen.Subtotal)</td>
+                    <td class="col-lg-1">@String.Format("{0:C}", itemresumen.IVA)</td>
+                    <td class="col-lg-1">@String.Format("{0:C}", itemresumen.Total)</td>
+                </tr>
+            }
+        </table>
+    </div>
+}
+else
+{
+    @* <p>No hay datos disponibles.</p> *@
+}
+
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script>
+    var url = '@Url.Action("Deleteitem", "CarritoC")';
+    $('.delete').click(function () {
+        var row = $(this).closest('tr');
+        $.post(url, { id: $(this).data('id') }, function (response) {
+            if (response) {
+                location.reload();
+                row.remove();
+            }
+        }).fail(function (response) {
+            // display error message?
+        });
+    });
+</script>
+
+<script>
+    var urledit = '@Url.Action("Edititem", "CarritoC")';
+    function ActualizarCarrito(id, numero) {
+        var nota = document.getElementById("Nota" + numero).value;
+        var cantidad = document.getElementById("Cantidad" + numero).value;
+        var Precio = document.getElementById("Precio" + numero).value;
+
+        $.post(urledit, { id: id, cantidad: cantidad, nota: nota, Precio: Precio }, function (response) {
+            if (response) {
+                location.reload();
+            }
+        }).fail(function (response) {
+            // display error message?
+        });
+    }
+</script>

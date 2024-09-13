@@ -62,8 +62,7 @@
 
 
   <ItemGroup>
-    <Folder Include="Servicios\Compras\" />
-    <Folder Include="Servicios\Solcitudes\" />
+    <Folder Include="Servicios\NewFolder\" />
     <Folder Include="Views\NewFolder1\" />
     <Folder Include="wwwroot\Estilos\Vigma\NewFolder\" />
   </ItemGroup>

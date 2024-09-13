@@ -1,5 +1,6 @@
 using AQUA_CORE.Models;
 using AQUA_CORE.Servicios;
+using AQUA_CORE.Servicios.Compras;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -55,6 +56,14 @@ builder.Services.AddTransient<IRepositorioOficina, RepositorioOficina>();
 builder.Services.AddTransient<IRepositorioTipoUsuario, RepositorioTipoUsuario>();
 builder.Services.AddTransient<IRepositorioFuente, RepositorioFuente>();
 builder.Services.AddTransient<IRepositorioTarifa, RepositorioTarifa>();
+builder.Services.AddTransient<IRepositorioPartidasPresupuestales, RepositorioPartidasPresupuestales>();
+builder.Services.AddTransient<IRepositorioFolioCompras, RepositorioFolioCompras>();
+builder.Services.AddTransient<IRepositorioCompras, RepositorioCompras>();
+builder.Services.AddTransient<IRepositorioCarritoC, RepositorioCarritoC>();
+builder.Services.AddTransient<IRepositorioEncrequisicion, RepositorioEncrequisicion>();
+builder.Services.AddTransient<IRepositorioDetrequisicion, RepositorioDetrequisicion>();
+
+
 
 
 
