@@ -2,6 +2,7 @@
 using AQUA_CORE.Models;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using MySqlConnector;
 
 using Document = iText.Layout.Document;
@@ -287,7 +288,27 @@ namespace AQUA_CORE.Servicios
             return nombreEmpresa;
         }
 
+        public async Task<IEnumerable<SelectListItem>> GetComboRegimen()
 
+        {
+            IEnumerable<SelectListItem> listaresultado = new List<SelectListItem>();
+
+            var listaregimen = await ObtenerListado();
+
+            foreach (CTiporegiman elemento in listaregimen)
+            {
+                SelectListItem elemenr = new SelectListItem();
+                elemenr.Value = elemento.IDTipoRegimen.ToString();
+                elemenr.Text = elemento.ClaveTipoComprobante + " | " + elemento.Descripcion;
+               listaresultado.Append(elemenr);
+            }
+            SelectListItem elemenr1 = new SelectListItem();
+            elemenr1.Value = "0";
+            elemenr1.Text = " Selecciona el tipo de Reginmen fiscal ";
+            listaresultado.Append(elemenr1);
+
+            return listaresultado;
+        }
     }
 
 }
