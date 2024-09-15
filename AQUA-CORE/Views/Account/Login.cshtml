@@ -1,0 +1,83 @@
+﻿@model AQUA_CORE.Models.Administracion.LoginViewModel
+@{
+    ViewData["Title"] = "Ingresar";
+    Layout = "Vacio";
+}
+<style>
+    body {
+        background-image: url('/imagenes/Core.jpg'); /* Ruta de la imagen */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+    }
+
+    .register_wrap {
+        background-color: rgba(255, 255, 255, 0.9); /* Fondo blanco semitransparente para el formulario */
+        padding-top: 40px;
+        padding-bottom: 40px;
+       
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        max-width: 500px;
+        width: 100%;
+    }
+</style>
+
+<div class="register_wrap">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col">
+                <!-- login box -->
+                <div class="register_form p-4 shadow-sm rounded">
+                    <h4 class="mb-4">Ingreso de usuario</h4>
+
+                    <!-- input form -->
+                    <form asp-action="Login" method="post">
+
+                        <div class="mb-3">
+                            <label for="UserName" class="form-label">Usuario <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="UserName" name="UserName" placeholder="Escribe el usuario" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="Password" class="form-label">Password <span class="text-danger">*</span></label>
+                            <input type="password" class="form-control" id="Password" name="Password" placeholder="Contraseña" required>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <!-- remember me -->
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="RememberMe" name="RememberMe">
+                                <label class="form-check-label" for="RememberMe">Recuérdame</label>
+                            </div>
+                            <a href="forgot-password.html" class="text-decoration-none">¿Olvidaste tu contraseña?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 rounded-pill">Ingresar</button>
+                    </form>
+
+                    <!-- error message -->
+                    @if (!string.IsNullOrEmpty(ViewBag.Mensaje))
+                    {
+                        <div class="alert alert-danger mt-3" role="alert">
+                            @ViewBag.Mensaje
+                        </div>
+                    }
+
+                    <div class="text-center mt-3">
+                        <p>
+                            ¿No tienes cuenta?
+                            <button type="button" class="btn btn-link text-primary p-0" onclick="location.href='~/certificadores/Crear2'">Contacta a soporte</button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

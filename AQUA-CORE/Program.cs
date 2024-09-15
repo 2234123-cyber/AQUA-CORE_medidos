@@ -1,6 +1,10 @@
+using AQUA_CORE;
 using AQUA_CORE.Models;
+using AQUA_CORE.Models.Administracion;
 using AQUA_CORE.Servicios;
+using AQUA_CORE.Servicios.Administracion;
 using AQUA_CORE.Servicios.Compras;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -65,16 +69,42 @@ builder.Services.AddTransient<IRepositorioDetrequisicion, RepositorioDetrequisic
 builder.Services.AddTransient<IRepositorioencordencompra, Repositorioencordencompra>();
 builder.Services.AddTransient<IRepositoriodetordencompra, Repositoriodetordencompra>();
 builder.Services.AddTransient<IRepositorioProveedores, RepositorioProveedores>();
+builder.Services.AddTransient<IUsuarioRepository, UsuarioRepository>();
+
+var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+
+
+
+//builder.Services.AddDbContext<DbA8c8a1Aquan6Context>(optionsBuilder => optionsBuilder.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+
+
+builder.Services.AddIdentity<UsuarioCore, IdentityRole>(options =>
+{
+    options.Password.RequireDigit = true;
+    options.Password.RequiredLength = 8;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequireUppercase = false;
+    options.Password.RequireLowercase = true;
+
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(30);
+    options.Lockout.MaxFailedAccessAttempts = 5;
+    options.Lockout.AllowedForNewUsers = true;
+
+
+    options.User.RequireUniqueEmail = false;
+
+})
+.AddEntityFrameworkStores<ApplicationDbContext>()
+.AddDefaultTokenProviders()
+.AddSignInManager<SignInManager<UsuarioCore>>();
 
 
 
 
 
 
-
-
-
-builder.Services.AddDbContext<DbA8c8a1Aquan6Context>(optionsBuilder => optionsBuilder.UseMySql(builder.Configuration.GetConnectionString("ConexionMySql"), Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.26-mysql")));
 
 var app = builder.Build();
 
@@ -88,6 +118,15 @@ app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthorization();
+
+
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    var userManager = services.GetRequiredService<UserManager<UsuarioCore>>();
+    SeedData.Initialize(services, userManager).Wait();
+}
 
 
 app.MapControllerRoute(
