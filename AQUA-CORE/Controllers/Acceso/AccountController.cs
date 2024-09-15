@@ -56,7 +56,7 @@ namespace AQUA_CORE.Controllers.Acceso
                 {
                     // El inicio de sesión falló, mostrar mensaje de error
                     ViewBag.Mensaje = "Usuario o contraseña incorrectos";
-                    return View(model);
+                    return RedirectToAction("FalloIdentidad");
                 }
             }
 
@@ -64,6 +64,12 @@ namespace AQUA_CORE.Controllers.Acceso
             return View(model);
         }
 
+
+        public async Task<IActionResult> FalloIdentidad(string mensaje)
+        {
+            ViewBag.Mensaje = mensaje;
+            return View();
+        }
         public async Task<IActionResult> Logout()
         {
             // Cierra la sesión del usuario
