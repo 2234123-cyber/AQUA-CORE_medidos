@@ -14,15 +14,23 @@ namespace AQUA_CORE.Controllers.Compras
         private readonly IRepositorioRegimenFiscal _repositorioRegimenFiscal;
         private readonly IRepositorioEstados _repositorioEstados;
         private readonly IRepositorioMetodoPago _repositorioMetodoPago;
+        private readonly IRepositorioFormaPago _repositorioFormaPago;
+        private readonly IRepositorioCondicionesPago _repositorioCondicionesPago;
+        private readonly IRepositorioTipoIvas _repositorioTipoIva;
+        private readonly IRepositorioPaises _repositorioPaises;
 
 
 
-        public ProveedoresController(IRepositorioProveedores repositorioProveedor, IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago)
+        public ProveedoresController(IRepositorioProveedores repositorioProveedor, IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago, IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva, IRepositorioPaises repositorioPaises)
         {
             _repositorioProveedor = repositorioProveedor;
             _repositorioRegimenFiscal = repositorioRegimenFiscal;
             _repositorioEstados = repositorioEstados;
             _repositorioMetodoPago = repositorioMetodoPago;
+            _repositorioFormaPago = repositorioFormaPago;
+            _repositorioCondicionesPago = repositorioCondicionesPago;
+            _repositorioTipoIva = repositorioTipoIva;
+            _repositorioPaises = repositorioPaises;
         }
 
         // GET: Proveedores
@@ -71,6 +79,12 @@ namespace AQUA_CORE.Controllers.Compras
 
             var listaMetodoPago = await _repositorioMetodoPago.ObtenerListado();
             ViewBag.IDMetodoPago = listaMetodoPago;
+
+            var listatipoiva = await _repositorioTipoIva.ObtenerListado();
+            ViewBag.IDTipoIVA = listatipoiva;
+
+            var listaPaises = await _repositorioPaises.ObtenerListado();
+            ViewBag.IDPais = listaPaises;
 
             return View(prov);
         }
