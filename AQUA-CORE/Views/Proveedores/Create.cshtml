@@ -78,22 +78,6 @@
 
                         <!-- Estado y País -->
                         <div class="row">
-
-
-                            <div class="col-md-6 mb-3">
-                                <label asp-for="IDEstado" class="form-label"></label>
-                                <select asp-for="IDEstado" class="form-select" name="IDEstado" itemid="IDEstado">
-                                    <option value="">Seleccione un estado</option>
-                                    @if (ViewBag.IDEstado != null)
-                                    {
-                                        foreach (AQUA_CORE.Models.CEstado item in ViewBag.IDEstado)
-                                        {
-                                            <option value="@item.IDEstado">@item.Estado</option>
-                                        }
-                                    }
-                                </select>
-                                <span asp-validation-for="IDEstado" class="text-danger"></span>
-                            </div>
                         
 
                             <div class="col-md-6 mb-3">
@@ -110,7 +94,25 @@
                                 </select>
                                 <span asp-validation-for="IDPais" class="text-danger"></span>
                             </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="IDEstado" class="form-label"></label>
+                                <select asp-for="IDEstado" class="form-select" name="IDEstado" itemid="IDEstado">
+                                    <option value="">Seleccione un estado</option>
+                                    @if (ViewBag.IDEstado != null)
+                                    {
+                                        foreach (AQUA_CORE.Models.CEstado item in ViewBag.IDEstado)
+                                        {
+                                            <option value="@item.IDEstado">@item.Estado</option>
+                                        }
+                                    }
+                                </select>
+                                <span asp-validation-for="IDEstado" class="text-danger"></span>
+                            </div>
+
                         </div>
+
+                       
 
                         <!-- Moneda, Forma de Pago, Metodo de Pago -->
                         <div class="row">
