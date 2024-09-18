@@ -94,16 +94,21 @@
                                 </select>
                                 <span asp-validation-for="IDEstado" class="text-danger"></span>
                             </div>
+                        
 
-
-                            <div class="col-md-6 mb-3">
-                                <label asp-for="IDPais" class="form-label"></label>
-                                <select asp-for="IDPais" class="form-select">
-                                    <option value="">Seleccione un país</option>
-                                    <!-- Opciones deben venir del controlador -->
-                                </select>
-                                <span asp-validation-for="IDPais" class="text-danger"></span>
-                            </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="IDPais" class="form-label"></label>
+                            <select asp-for="IDPais" class="form-select" name="IDPais" itemid="IDPais">
+                                <option value="">Seleccione un país</option>
+                                @if (ViewBag.IDPais != null)
+                                {
+                                    foreach (AQUA_CORE.Models.CPaise item in ViewBag.IDPais)
+                                    {
+                                        <option value="@item.Idpais">@item.Pais</option>
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="IDPais" class="text-danger"></span>
                         </div>
 
                         <!-- Moneda, Forma de Pago, Metodo de Pago -->
@@ -119,9 +124,15 @@
 
                             <div class="col-md-4 mb-3">
                                 <label asp-for="IDFormaPago" class="form-label"></label>
-                                <select asp-for="IDFormaPago" class="form-select">
+                                <select asp-for="IDFormaPago" class="form-select" name="IDFormaPago" itemid="IDFormaPago">
                                     <option value="">Seleccione una forma de pago</option>
-                                    <!-- Opciones deben venir del controlador -->
+                                    @if (ViewBag.IDFormaPago != null)
+                                    {
+                                        foreach (AQUA_CORE.Models.CFormapago item in ViewBag.IDFormaPago)
+                                        {
+                                            <option value="@item.IDFormaPago">@item.Descripcion</option>
+                                        }
+                                    }
                                 </select>
                                 <span asp-validation-for="IDFormaPago" class="text-danger"></span>
                             </div>
@@ -140,6 +151,39 @@
                                 </select>
                                 <span asp-validation-for="IDMetodoPago" class="text-danger"></span>
                             </div>
+
+                            <!-- Condiciones pago -->
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="idcondicionesPago" class="form-label"></label>
+                                <select asp-for="idcondicionesPago" class="form-select" name="idcondicionesPago" itemid="idcondicionesPago">
+                                    <option value="">Seleccione las condiciones de pago</option>
+                                    @if (ViewBag.idcondicionesPago != null)
+                                    {
+                                        foreach (AQUA_CORE.Models.CCondicionesPago item in ViewBag.idcondicionesPago)
+                                        {
+                                            <option value="@item.id_condicionesPago">@item.Descripcion</option>
+                                        }
+                                    }
+                                </select>
+                                <span asp-validation-for="idcondicionesPago" class="text-danger"></span>
+                            </div>
+
+                            <!-- tipo IVA -->
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="IDTipoIVA" class="form-label"></label>
+                                <select asp-for="IDTipoIVA" class="form-select" name="IDTipoIVA" itemid="IDTipoIVA">
+                                    <option value="">Seleccione el tipo de IVA</option>
+                                    @if (ViewBag.IDMetodoPago != null)
+                                    {
+                                        foreach (AQUA_CORE.Models.CTipoiva item in ViewBag.IDTipoIVA)
+                                        {
+                                            <option value="@item.IDTipoIva">@item.Descripcion</option>
+                                        }
+                                    }
+                                </select>
+                                <span asp-validation-for="IDTipoIVA" class="text-danger"></span>
+                            </div>
+
 
                         </div>
 
