@@ -85,7 +85,7 @@ namespace AQUA_CORE.Controllers.Compras
             ViewBag.IDFormaPago = listaformapago;
 
             var listacondicionespago = await _repositorioCondicionesPago.ObtenerListado();
-            ViewBag.id_condicionesPago = listacondicionespago;
+            ViewBag.IDCondicionesPago = listacondicionespago;
 
             var listatipoiva = await _repositorioTipoIva.ObtenerListado();
             ViewBag.IDTipoIVA = listatipoiva;

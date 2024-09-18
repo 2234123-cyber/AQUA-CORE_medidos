@@ -162,11 +162,11 @@
                             <!-- Condiciones pago -->
                             <div class="col-md-4 mb-3">
                                 <label asp-for="IDCondicionesPago" class="form-label"></label>
-                                <select asp-for="IDCondicionesPago" class="form-select" name="id_condicionesPago" itemid="id_condicionesPago">
+                                <select asp-for="IDCondicionesPago" class="form-select" name="IDCondicionesPago" itemid="IDCondicionesPago">
                                     <option value="">Seleccione las condiciones de pago</option>
-                                    @if (ViewBag.id_condicionesPago != null)
+                                    @if (ViewBag.IDCondicionesPago != null)
                                     {
-                                        foreach (AQUA_CORE.Models.CCondicionesPago item in ViewBag.id_condicionesPago)
+                                        foreach (AQUA_CORE.Models.CCondicionesPago item in ViewBag.IDCondicionesPago)
                                         {
                                             <option value="@item.id_condicionesPago">@item.Descripcion</option>
                                         }
@@ -175,7 +175,7 @@
                                 <span asp-validation-for="IDCondicionesPago" class="text-danger"></span>
                             </div>
 
-                            <!-- tipo IVA -->
+                            <!-- tipo IVA --> 
                             <div class="col-md-4 mb-3">
                                 <label asp-for="IDTipoIVA" class="form-label"></label>
                                 <select asp-for="IDTipoIVA" class="form-select" name="IDTipoIVA" itemid="IDTipoIVA">
