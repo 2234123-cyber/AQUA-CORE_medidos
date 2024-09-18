@@ -6,7 +6,7 @@
 
 @{
     ViewData["Title"] = "Create";
-    Layout = "~/Views/shared/Catalogos.cshtml";
+    Layout = "~/Views/shared/_LayoutCompras.cshtml";
 }
 <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
 
@@ -149,8 +149,8 @@
 
                             <!-- Condiciones pago -->
                             <div class="col-md-4 mb-3">
-                                <label asp-for="idcondicionesPago" class="form-label"></label>
-                                <select asp-for="idcondicionesPago" class="form-select" name="idcondicionesPago" itemid="idcondicionesPago">
+                                <label asp-for="IDCondicionesPago" class="form-label"></label>
+                                <select asp-for="IDCondicionesPago" class="form-select" name="idcondicionesPago" itemid="idcondicionesPago">
                                     <option value="">Seleccione las condiciones de pago</option>
                                     @if (ViewBag.idcondicionesPago != null)
                                     {
@@ -160,7 +160,7 @@
                                         }
                                     }
                                 </select>
-                                <span asp-validation-for="idcondicionesPago" class="text-danger"></span>
+                                <span asp-validation-for="IDCondicionesPago" class="text-danger"></span>
                             </div>
 
                             <!-- tipo IVA -->
