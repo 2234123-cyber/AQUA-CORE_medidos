@@ -18,10 +18,10 @@ namespace AQUA_CORE.Controllers.Compras
         private readonly IRepositorioCondicionesPago _repositorioCondicionesPago;
         private readonly IRepositorioTipoIvas _repositorioTipoIva;
         private readonly IRepositorioPaises _repositorioPaises;
+        private readonly IRepositorioMoneda _repositorioMoneda;
 
 
-
-        public ProveedoresController(IRepositorioProveedores repositorioProveedor, IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago, IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva, IRepositorioPaises repositorioPaises)
+        public ProveedoresController(IRepositorioProveedores repositorioProveedor, IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago, IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva, IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda)
         {
             _repositorioProveedor = repositorioProveedor;
             _repositorioRegimenFiscal = repositorioRegimenFiscal;
@@ -31,6 +31,7 @@ namespace AQUA_CORE.Controllers.Compras
             _repositorioCondicionesPago = repositorioCondicionesPago;
             _repositorioTipoIva = repositorioTipoIva;
             _repositorioPaises = repositorioPaises;
+            _repositorioMoneda = repositorioMoneda;
         }
 
         // GET: Proveedores
@@ -80,11 +81,20 @@ namespace AQUA_CORE.Controllers.Compras
             var listaMetodoPago = await _repositorioMetodoPago.ObtenerListado();
             ViewBag.IDMetodoPago = listaMetodoPago;
 
+            var listaformapago = await _repositorioFormaPago.ObtenerListado();
+            ViewBag.IDFormaPago = listaformapago;
+
+            var listacondicionespago = await _repositorioCondicionesPago.ObtenerListado();
+            ViewBag.id_condicionesPago = listacondicionespago;
+
             var listatipoiva = await _repositorioTipoIva.ObtenerListado();
             ViewBag.IDTipoIVA = listatipoiva;
 
             var listaPaises = await _repositorioPaises.ObtenerListado();
             ViewBag.IDPais = listaPaises;
+
+            var listaamoneda = await _repositorioMoneda.ObtenerListadoAsync();
+            ViewBag.IDMoneda = listaamoneda;
 
             return View(prov);
         }

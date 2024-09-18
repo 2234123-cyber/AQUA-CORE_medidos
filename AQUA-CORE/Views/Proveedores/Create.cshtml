@@ -98,9 +98,15 @@
 
                             <div class="col-md-6 mb-3">
                                 <label asp-for="IDPais" class="form-label"></label>
-                                <select asp-for="IDPais" class="form-select">
-                                    <option value="">Seleccione un país</option>
-                                    <!-- Opciones deben venir del controlador -->
+                                <select asp-for="IDPais" class="form-select" name="IDPais" itemid="IDPais">
+                                    <option value="">Seleccione un pais</option>
+                                    @if (ViewBag.IDPais != null)
+                                    {
+                                        foreach (AQUA_CORE.Models.CPaise item in ViewBag.IDPais)
+                                        {
+                                            <option value="@item.Idpais">@item.Pais</option>
+                                        }
+                                    }
                                 </select>
                                 <span asp-validation-for="IDPais" class="text-danger"></span>
                             </div>
@@ -110,9 +116,15 @@
                         <div class="row">
                             <div class="col-md-4 mb-3">
                                 <label asp-for="IDMoneda" class="form-label"></label>
-                                <select asp-for="IDMoneda" class="form-select">
-                                    <option value="">Seleccione una moneda</option>
-                                    <!-- Opciones deben venir del controlador -->
+                                <select asp-for="IDMoneda" class="form-select" name="IDMoneda" itemid="IDMoneda">
+                                    <option value="">Seleccione un estado</option>
+                                    @if (ViewBag.IDMoneda != null)
+                                    {
+                                        foreach (AQUA_CORE.Models.CMonedum item in ViewBag.IDMoneda)
+                                        {
+                                            <option value="@item.Idmoneda">@item.Descripcion</option>
+                                        }
+                                    }
                                 </select>
                                 <span asp-validation-for="IDMoneda" class="text-danger"></span>
                             </div>
@@ -149,18 +161,18 @@
 
                             <!-- Condiciones pago -->
                             <div class="col-md-4 mb-3">
-                                <label asp-for="IDCondicionesPago" class="form-label"></label>
-                                <select asp-for="IDCondicionesPago" class="form-select" name="idcondicionesPago" itemid="idcondicionesPago">
+                                <label asp-for="id_condicionesPago" class="form-label"></label>
+                                <select asp-for="id_condicionesPago" class="form-select" name="id_condicionesPago" itemid="id_condicionesPago">
                                     <option value="">Seleccione las condiciones de pago</option>
-                                    @if (ViewBag.idcondicionesPago != null)
+                                    @if (ViewBag.id_condicionesPago != null)
                                     {
-                                        foreach (AQUA_CORE.Models.CCondicionesPago item in ViewBag.idcondicionesPago)
+                                        foreach (AQUA_CORE.Models.CCondicionesPago item in ViewBag.id_condicionesPago)
                                         {
                                             <option value="@item.id_condicionesPago">@item.Descripcion</option>
                                         }
                                     }
                                 </select>
-                                <span asp-validation-for="IDCondicionesPago" class="text-danger"></span>
+                                <span asp-validation-for="id_condicionesPago" class="text-danger"></span>
                             </div>
 
                             <!-- tipo IVA -->
