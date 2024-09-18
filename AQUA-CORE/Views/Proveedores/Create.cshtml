@@ -96,15 +96,20 @@
                             </div>
 
 
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-4 mb-3">
                                 <label asp-for="IDPais" class="form-label"></label>
-                                <select asp-for="IDPais" class="form-select">
-                                    <option value="">Seleccione un país</option>
-                                    <!-- Opciones deben venir del controlador -->
+                                <select asp-for="IDPais" class="form-select" name="IDPais" itemid="IDPais">
+                                    <option value="">Seleccione un metodo de pago</option>
+                                    @if (ViewBag.IDPais != null)
+                                    {
+                                        foreach (AQUA_CORE.Models.CPaise item in ViewBag.IDPais)
+                                        {
+                                            <option value="@item.Idpais">@item.Pais</option>
+                                        }
+                                    }
                                 </select>
                                 <span asp-validation-for="IDPais" class="text-danger"></span>
                             </div>
-                        </div>
 
                         <!-- Moneda, Forma de Pago, Metodo de Pago -->
                         <div class="row">

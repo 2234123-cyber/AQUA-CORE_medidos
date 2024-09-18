@@ -1,0 +1,202 @@
+﻿// REPOSITORIO MONEDA
+using AQUA_CORE.Models;
+using MySqlConnector;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
+using System.Data;
+
+namespace AQUA_CORE.Servicios
+{
+    public interface IRepositorioMoneda
+    {
+        Task CrearAsync(CMonedum objMoneda);
+        Task<IEnumerable<CMonedum>> ObtenerListadoAsync();
+        Task ModificarAsync(CMonedum objMoneda);
+        Task<CMonedum> ObtenerDetalleAsync(int idMoneda);
+        Task EliminarAsync(int idMoneda);
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CMonedum> monedas, string nombreEmpresa);
+    }
+
+    public class RepositorioMoneda : IRepositorioMoneda
+    {
+        private readonly string connectionString;
+
+        public RepositorioMoneda(IConfiguration configuration)
+        {
+            connectionString = configuration.GetConnectionString("ConexionMySql");
+        }
+
+        public async Task<IEnumerable<CMonedum>> ObtenerListadoAsync()
+        {
+            List<CMonedum> listado = new List<CMonedum>();
+
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                string selectQuery = "SELECT * FROM c_moneda"; // Reemplaza con el nombre correcto de tu tabla
+
+                using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                {
+                    using (var reader = await selectCommand.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            CMonedum objMoneda = new CMonedum
+                            {
+                                Idmoneda = (int)reader["Idmoneda"],
+                                ClaveMoneda = (string)reader["ClaveMoneda"],
+                                Descripcion = (string)reader["Descripcion"],
+                                NoDecimales = (int)reader["NoDecimales"],
+                                Variacion = reader["Variacion"] as int?
+                            };
+                            listado.Add(objMoneda);
+                        }
+                    }
+                }
+            }
+
+            return listado;
+        }
+
+        public async Task CrearAsync(CMonedum objMoneda)
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                string insertQuery = "INSERT INTO c_moneda (ClaveMoneda, Descripcion, NoDecimales, Variacion) VALUES (@Clave, @Descripcion, @NoDecimales, @Variacion)";
+
+                using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                {
+                    insertCommand.Parameters.AddWithValue("@Clave", objMoneda.ClaveMoneda);
+                    insertCommand.Parameters.AddWithValue("@Descripcion", objMoneda.Descripcion);
+                    insertCommand.Parameters.AddWithValue("@NoDecimales", objMoneda.NoDecimales);
+                    insertCommand.Parameters.AddWithValue("@Variacion", objMoneda.Variacion);
+
+                    await insertCommand.ExecuteNonQueryAsync();
+                }
+            }
+        }
+
+        public async Task ModificarAsync(CMonedum objMoneda)
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                string updateQuery = "UPDATE c_moneda SET ClaveMoneda = @Clave, Descripcion = @Descripcion, NoDecimales = @NoDecimales, Variacion = @Variacion WHERE Idmoneda = @Id";
+
+                using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                {
+                    updateCommand.Parameters.AddWithValue("@Id", objMoneda.Idmoneda);
+                    updateCommand.Parameters.AddWithValue("@Clave", objMoneda.ClaveMoneda);
+                    updateCommand.Parameters.AddWithValue("@Descripcion", objMoneda.Descripcion);
+                    updateCommand.Parameters.AddWithValue("@NoDecimales", objMoneda.NoDecimales);
+                    updateCommand.Parameters.AddWithValue("@Variacion", objMoneda.Variacion);
+
+                    await updateCommand.ExecuteNonQueryAsync();
+                }
+            }
+        }
+
+        public async Task<CMonedum> ObtenerDetalleAsync(int idMoneda)
+        {
+            CMonedum moneda = null;
+
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                string selectQuery = "SELECT * FROM c_moneda WHERE Idmoneda = @Id";
+
+                using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                {
+                    selectCommand.Parameters.AddWithValue("@Id", idMoneda);
+
+                    using (var reader = await selectCommand.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            moneda = new CMonedum
+                            {
+                                Idmoneda = (int)reader["Idmoneda"],
+                                ClaveMoneda = (string)reader["ClaveMoneda"],
+                                Descripcion = (string)reader["Descripcion"],
+                                NoDecimales = (int)reader["NoDecimales"],
+                                Variacion = reader["Variacion"] as int?
+                            };
+                        }
+                    }
+                }
+            }
+
+            return moneda;
+        }
+
+        public async Task EliminarAsync(int idMoneda)
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                string deleteQuery = "DELETE FROM c_moneda WHERE Idmoneda = @Id";
+
+                using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
+                {
+                    deleteCommand.Parameters.AddWithValue("@Id", idMoneda);
+                    await deleteCommand.ExecuteNonQueryAsync();
+                }
+            }
+        }
+
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CMonedum> monedas, string nombreEmpresa)
+        {
+            try
+            {
+                using (var package = new ExcelPackage())
+                {
+                    var worksheet = package.Workbook.Worksheets.Add("Catálogo Monedas");
+                    string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
+                    worksheet.Cells["A1:E1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "Listado de Monedas";
+                    worksheet.Cells["A1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1"].Style.Font.Size = 14;
+                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A1"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+
+                    worksheet.Cells["A2:E2"].Merge = true;
+                    worksheet.Cells["A2"].Value = fechaActual;
+                    worksheet.Cells["A3:E3"].Merge = true;
+                    worksheet.Cells["A3"].Value = nombreEmpresa;
+
+                    worksheet.Cells[5, 1].Value = "ID Moneda";
+                    worksheet.Cells[5, 2].Value = "Clave Moneda";
+                    worksheet.Cells[5, 3].Value = "Descripción";
+                    worksheet.Cells[5, 4].Value = "Número de Decimales";
+                    worksheet.Cells[5, 5].Value = "Variación";
+
+                    int row = 6;
+                    foreach (var moneda in monedas)
+                    {
+                        worksheet.Cells[row, 1].Value = moneda.Idmoneda;
+                        worksheet.Cells[row, 2].Value = moneda.ClaveMoneda;
+                        worksheet.Cells[row, 3].Value = moneda.Descripcion;
+                        worksheet.Cells[row, 4].Value = moneda.NoDecimales;
+                        worksheet.Cells[row, 5].Value = moneda.Variacion;
+
+                        row++;
+                    }
+
+                    worksheet.Cells.AutoFitColumns();
+
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    return stream;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error al generar el catálogo de monedas en Excel", ex);
+            }
+        }
+    }
+}
