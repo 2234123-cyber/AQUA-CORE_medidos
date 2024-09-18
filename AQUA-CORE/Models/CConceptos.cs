@@ -48,6 +48,7 @@ namespace AQUA_CORE.Models
         [Display(Name = "Unidad SAT")]
         public string unidadsat { get; set; }
 
+
         [Required(ErrorMessage = "El campo Clave SAT es requerido")]
         [Display(Name = "Clave SAT")]
         public string clavesat { get; set; }

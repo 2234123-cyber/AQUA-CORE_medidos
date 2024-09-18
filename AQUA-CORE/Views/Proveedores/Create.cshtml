@@ -1,0 +1,176 @@
+﻿
+<link rel="stylesheet" href="~/css/estilo.css">
+
+
+@model AQUA_CORE.Models.Compras.Proveedor
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/shared/Catalogos.cshtml";
+}
+<link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+
+<h3>INGRESA UN PROVEEDOR </h3>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+                <div class="card">
+                    <div class="card-body">
+                        <!-- Nombre de la Empresa -->
+                        <div class="mb-3">
+                            <label asp-for="Empresa"  class="form-label"></label>
+                            <input asp-for="Empresa" name="Empresa" id="Empresa" class="form-control" />
+                            <span asp-validation-for="Empresa" class="text-danger"></span>
+                        </div>
+
+                        <!-- RFC -->
+                        <div class="mb-3">
+                            <label asp-for="RFC" class="form-label"></label>
+                            <input asp-for="RFC" name="RFC" id="RFC" class="form-control" />
+                            <span asp-validation-for="RFC" class="text-danger"></span>
+                        </div>
+
+                        <!-- Regimen Fiscal -->
+                        <div class="mb-3">
+                            <label asp-for="IDRegimenFiscal" class="form-label"></label>
+                            <select asp-for="IDRegimenFiscal" class="form-select" name="IDRegimenFiscal" itemid="IDRegimenFiscal">
+                                <option value="">Seleccione un régimen fiscal</option>
+                                @if (ViewBag.IDRegimenFiscal != null)
+                                {
+                                    foreach (AQUA_CORE.Models.CRegimenfiscal item in ViewBag.IDRegimenFiscal)
+                                    {
+                                        <option value="@item.IDRegimenFiscal">@item.Descripcion</option>
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="IDRegimenFiscal" class="text-danger"></span>
+                        </div>
+
+
+                        <!-- Dirección: Calle, NoExt, NoInt -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Calle" class="form-label"></label>
+                                <input asp-for="Calle" class="form-control" />
+                                <span asp-validation-for="Calle" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="NoExt" class="form-label"></label>
+                                <input asp-for="NoExt" class="form-control" />
+                                <span asp-validation-for="NoExt" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="NoInt" class="form-label"></label>
+                                <input asp-for="NoInt" class="form-control" />
+                                <span asp-validation-for="NoInt" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Código Postal -->
+                        <div class="mb-3">
+                            <label asp-for="CP" class="form-label"></label>
+                            <input asp-for="CP" class="form-control" />
+                            <span asp-validation-for="CP" class="text-danger"></span>
+                        </div>
+
+                        <!-- Estado y País -->
+                        <div class="row">
+
+
+                            <div class="mb-3">
+                                <label asp-for="IDEstado" class="form-label"></label>
+                                <select asp-for="IDEstado" class="form-select" name="IDEstado" itemid="IDEstado">
+                                    <option value="">Seleccione un estado</option>
+                                    @if (ViewBag.IDEstado != null)
+                                    {
+                                        foreach (AQUA_CORE.Models.CEstado item in ViewBag.IDEstado)
+                                        {
+                                            <option value="@item.IDEstado">@item.Estado</option>
+                                        }
+                                    }
+                                </select>
+                                <span asp-validation-for="IDEstado" class="text-danger"></span>
+                            </div>
+
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="IDPais" class="form-label"></label>
+                                <select asp-for="IDPais" class="form-select">
+                                    <option value="">Seleccione un país</option>
+                                    <!-- Opciones deben venir del controlador -->
+                                </select>
+                                <span asp-validation-for="IDPais" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Moneda, Forma de Pago, Metodo de Pago -->
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="IDMoneda" class="form-label"></label>
+                                <select asp-for="IDMoneda" class="form-select">
+                                    <option value="">Seleccione una moneda</option>
+                                    <!-- Opciones deben venir del controlador -->
+                                </select>
+                                <span asp-validation-for="IDMoneda" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="IDFormaPago" class="form-label"></label>
+                                <select asp-for="IDFormaPago" class="form-select">
+                                    <option value="">Seleccione una forma de pago</option>
+                                    <!-- Opciones deben venir del controlador -->
+                                </select>
+                                <span asp-validation-for="IDFormaPago" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="IDMetodoPago" class="form-label"></label>
+                                <select asp-for="IDMetodoPago" class="form-select" name="IDMetodoPago" itemid="IDMetodoPago">
+                                    <option value="">Seleccione un metodo de pago</option>
+                                    @if (ViewBag.IDMetodoPago != null)
+                                    {
+                                        foreach (AQUA_CORE.Models.CMetodopago item in ViewBag.IDMetodoPago)
+                                        {
+                                            <option value="@item.IDMetodoPago">@item.Descripcion</option>
+                                        }
+                                    }
+                                </select>
+                                <span asp-validation-for="IDMetodoPago" class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+                        <!-- Otros campos opcionales -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Producto" class="form-label"></label>
+                                <input asp-for="Producto" class="form-control" />
+                                <span asp-validation-for="Producto" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Confianza" class="form-label"></label>
+                                <input asp-for="Confianza" class="form-control" />
+                                <span asp-validation-for="Confianza" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

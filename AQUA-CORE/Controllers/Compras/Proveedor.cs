@@ -11,10 +11,18 @@ namespace AQUA_CORE.Controllers.Compras
     public class ProveedoresController : Controller
     {
         private readonly IRepositorioProveedores _repositorioProveedor;
+        private readonly IRepositorioRegimenFiscal _repositorioRegimenFiscal;
+        private readonly IRepositorioEstados _repositorioEstados;
+        private readonly IRepositorioMetodoPago _repositorioMetodoPago;
 
-        public ProveedoresController(IRepositorioProveedores repositorioProveedor)
+
+
+        public ProveedoresController(IRepositorioProveedores repositorioProveedor, IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago)
         {
             _repositorioProveedor = repositorioProveedor;
+            _repositorioRegimenFiscal = repositorioRegimenFiscal;
+            _repositorioEstados = repositorioEstados;
+            _repositorioMetodoPago = repositorioMetodoPago;
         }
 
         // GET: Proveedores
@@ -50,9 +58,21 @@ namespace AQUA_CORE.Controllers.Compras
         }
 
         // GET: Proveedores/Create
-        public IActionResult Create()
+        public async Task<IActionResult> CreateAsync()
         {
-            return View();
+            Proveedor prov = new Proveedor();
+            prov.Servicio = 10;
+            prov.Tentrego = 10;
+            var listaregimen = await _repositorioRegimenFiscal.ObtenerListado();
+            ViewBag.IDRegimenFiscal = listaregimen;
+
+            var listaestado = await _repositorioEstados.ObtenerListado();
+            ViewBag.IDEstado = listaestado;
+
+            var listaMetodoPago = await _repositorioMetodoPago.ObtenerListado();
+            ViewBag.IDMetodoPago = listaMetodoPago;
+
+            return View(prov);
         }
 
         // POST: Proveedores/Create
