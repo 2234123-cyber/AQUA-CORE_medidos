@@ -67,6 +67,7 @@ builder.Services.AddTransient<IRepositoriodetordencompra, Repositoriodetordencom
 builder.Services.AddTransient<IRepositorioProveedores, RepositorioProveedores>();
 builder.Services.AddTransient<IUsuarioRepository, UsuarioRepository>();
 builder.Services.AddTransient<IRepositorioPaises, RepositorioPaises>();
+builder.Services.AddTransient<IRepositorioMoneda, RepositorioMoneda>();
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
