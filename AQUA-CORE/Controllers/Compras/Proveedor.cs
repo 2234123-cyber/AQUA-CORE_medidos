@@ -14,18 +14,15 @@ namespace AQUA_CORE.Controllers.Compras
         private readonly IRepositorioRegimenFiscal _repositorioRegimenFiscal;
         private readonly IRepositorioEstados _repositorioEstados;
         private readonly IRepositorioMetodoPago _repositorioMetodoPago;
-        private readonly IRepositorioPaises _repositorioPaises;
 
 
 
-
-        public ProveedoresController(IRepositorioProveedores repositorioProveedor, IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago, IRepositorioPaises repositorioPaises)
+        public ProveedoresController(IRepositorioProveedores repositorioProveedor, IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago)
         {
             _repositorioProveedor = repositorioProveedor;
             _repositorioRegimenFiscal = repositorioRegimenFiscal;
             _repositorioEstados = repositorioEstados;
             _repositorioMetodoPago = repositorioMetodoPago;
-            _repositorioPaises = repositorioPaises;
         }
 
         // GET: Proveedores
@@ -74,9 +71,6 @@ namespace AQUA_CORE.Controllers.Compras
 
             var listaMetodoPago = await _repositorioMetodoPago.ObtenerListado();
             ViewBag.IDMetodoPago = listaMetodoPago;
-
-            var listaPaises = await _repositorioPaises.ObtenerListado();
-            ViewBag.IDPais = listaPaises;
 
             return View(prov);
         }
