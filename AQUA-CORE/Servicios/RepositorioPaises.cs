@@ -1,5 +1,4 @@
 ﻿using AQUA_CORE.Models;
-using AQUA_CORE.Models.Compras;
 using MySql.Data.MySqlClient;
 
 namespace AQUA_CORE.Servicios
@@ -11,8 +10,6 @@ namespace AQUA_CORE.Servicios
         Task EliminarAsync(int idPais);
         Task ModificarAsync(CPaise objPais);
         Task<IEnumerable<CPaise>> ObtenerListado();
-
-        Task<CPaise> ObtenerDetalleAsync(int idPais);
     }
     public class RepositorioPaises : IRepositorioPaises
     {
@@ -159,7 +156,6 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex)
             {
                 Console.WriteLine($"Error al obtener los detalles: {ex.Message}");
-                throw;
             }
 
             return paisDetalle;

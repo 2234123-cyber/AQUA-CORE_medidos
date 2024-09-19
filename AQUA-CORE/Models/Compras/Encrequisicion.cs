@@ -80,7 +80,7 @@ namespace AQUA_CORE.Models
 
         [Display(Name = " User ID ")]
         [Required(ErrorMessage = "El campo User ID es requerido")]
-        public string UserID { get; set; }
+        public int UserID { get; set; }
 
 
 

@@ -112,7 +112,7 @@ namespace AQUA_CORE.Servicios
 
                                     idcarrito = (int)reader["idcarrito"],
                                     concepto = (string)reader["concepto"],
-                                    usuario = (string)reader["usuario"],
+                                    usuario = (int)reader["usuario"],
                                     rubro = (string)reader["rubro"],
                                     cantidad = reader.GetDecimal(reader.GetOrdinal("cantidad")),
                                     precio = reader.GetDecimal(reader.GetOrdinal("precio")),
