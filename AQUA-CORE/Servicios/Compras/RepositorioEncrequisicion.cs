@@ -70,7 +70,7 @@ namespace AQUA_CORE.Servicios
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
                                     Status = (string)reader["Status"],
-                                    UserID = (int)reader["UserID"],
+                                    UserID = (string)reader["UserID"],
                                     TipoCambio = (decimal)reader["TipoCambio"],
                                     IDUsoCFDI = (int)reader["IDUsoCFDI"]
 
@@ -217,7 +217,7 @@ namespace AQUA_CORE.Servicios
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
                                     Status = (string)reader["Status"],
-                                    UserID = (int)reader["UserID"],
+                                    UserID = (string)reader["UserID"],
                                     TipoCambio = (decimal)reader["TipoCambio"],
                                     IDUsoCFDI = (int)reader["IDUsoCFDI"]
                                 };
