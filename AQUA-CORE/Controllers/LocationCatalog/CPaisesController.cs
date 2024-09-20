@@ -41,106 +41,137 @@ namespace AQUA_CORE.Controllers.LocationCatalog
             return View(pagedPaise);
         }
 
-        // GET: CPaises/Details/5
-        public async Task<IActionResult> Details(int idPais)
-        {
-            var pagedPaise = await _Repositoriopaises.ObtenerDetalleAsync(idPais);
-
-            if (pagedPaise == null)
-            {
-                return NotFound();
-            }
-
-            return View(pagedPaise);
-        }
 
         // GET: CPaises/Create
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
+
             return View();
         }
-
         // POST: CPaises/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CPaise CPaise)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                await _Repositoriopaises.CrearAsync(CPaise);
-                return RedirectToAction(nameof(Index));
+                return View(CPaise);
             }
-            return View(CPaise);
+
+            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+            /*await*/
+            _Repositoriopaises.CrearAsync(CPaise);
+
+            return RedirectToAction("Index");
         }
 
-        // POST: CPaises/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        // GET: Proveedores/Edit/5
-        public async Task<IActionResult> Edit(int idPais)
+
+        public async Task<IActionResult> Edit(int id)
         {
-            var pais = await _Repositoriopaises.ObtenerDetalleAsync(idPais);
-            if (pais == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            return View(pais);
-        }
+            var ruta = await _Repositoriopaises.ObtenerDetalleAsync(id);
 
-        // POST: Proveedores/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int idPais, CPaise paises)
-        {
-            if (idPais != paises.Idpais)
+            if (ruta == null)
             {
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+            return View(ruta);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(int id, CPaise modeloAlgoritmo)
+        {
+            if (id != modeloAlgoritmo.IDPais)
             {
-                try
-                {
-                    await _Repositoriopaises.ModificarAsync(paises);
-                }
-                catch (Exception ex)
-                {
-                    // Manejo de errores
-                    ModelState.AddModelError(string.Empty, "Error al actualizar el pais.");
-                    Console.WriteLine(ex.Message);
-                }
-                return RedirectToAction(nameof(Index));
+                return NotFound();
             }
 
-            return View(paises);
+            if (!ModelState.IsValid)
+            {
+                return View(modeloAlgoritmo);
+            }
+
+            await _Repositoriopaises.ModificarAsync(modeloAlgoritmo);
+
+            return RedirectToAction("Index");
         }
+
+        public async Task<IActionResult> Details(int id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var rutaDetalle = await _Repositoriopaises.ObtenerDetalleAsync(id);
+
+            if (rutaDetalle == null)
+            {
+                return NotFound();
+            }
+
+            return View(rutaDetalle);
+        }
+
 
         //PruebaCarlos
 
         // GET: CPaises/Delete/5
-        public async Task<IActionResult> Delete(int idPais)
+        public async Task<IActionResult> Delete(int id)
         {
-            var paises = await _Repositoriopaises.ObtenerDetalleAsync(idPais);
-            if (paises == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            return View(paises);
+            try
+            {
+                var sector = await _Repositoriopaises.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+                return View(sector);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
         }
 
         // POST: CPaises/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public async Task<IActionResult> ConfirmarEliminacion(int id)
         {
-            await _Repositoriopaises.EliminarAsync(id);
-            return RedirectToAction(nameof(Index));
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var sector = await _Repositoriopaises.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
+
+                await _Repositoriopaises.EliminarAsync(id);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+                return View("Error");
+            }
         }
     }
 }

@@ -10,7 +10,7 @@ namespace AQUA_CORE.Models;
 public partial class CPaise
 {
     [Required(ErrorMessage = "El campo ID País es requerido")]
-    public int Idpais { get; set; }
+    public int IDPais { get; set; }
 
     [Required(ErrorMessage = "El campo Código es requerido")]
     public string Codigo { get; set; } = null!;
