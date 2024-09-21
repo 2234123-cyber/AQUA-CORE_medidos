@@ -61,8 +61,8 @@ namespace AQUA_CORE.Models.Compras
         
         public decimal cantidad { get; set; }
 
+        public decimal importe { get; set; }
 
-        
         public decimal precio { get; set; }
 
 

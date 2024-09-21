@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
-namespace AQUA_CORE.Models
+namespace AQUA_CORE.Models.Compras
 {
     public class encordencompra
     {

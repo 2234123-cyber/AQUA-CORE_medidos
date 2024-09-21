@@ -1,4 +1,6 @@
-﻿@model IEnumerable<AQUA_CORE.Models.Compras.VCarritoC>
+﻿@using AQUA_CORE.Models.Compras;
+@using Microsoft.AspNetCore.Identity;
+@model IEnumerable<AQUA_CORE.Models.Compras.VCarritoC>;
 
 @{
     ViewBag.Title = "Index";
@@ -23,7 +25,16 @@
     });
 </script>
 
+@inject UserManager<AQUA_CORE.Models.Administracion.UsuarioCore> UserManager
+@inject SignInManager<AQUA_CORE.Models.Administracion.UsuarioCore> SignInManager
 
+@{
+    var user = await UserManager.GetUserAsync(User); // Obtiene el usuario actual
+    var isSignedIn = SignInManager.IsSignedIn(User); // Verifica si el usuario está autenticado
+}
+@using (Html.BeginForm())
+{
+    <input  type="hidden" name="Usuario" id="Usuario" value="@user"/>
 <div class="table-vigma-container">
     <div class="card-mt">
 
@@ -32,12 +43,29 @@
                 <span class="btn btn-primary btn-xs">Conceptos</span>
             </a>
         </h6>
-
+        @if (!User.IsInRole("Admin"))
+                            {
         <p>
             <a asp-controller="EncRequisicion" asp-action="Crear" class="btn btn-outline-primary">Generar Requisición</a>
             <a asp-action="GenerarReportePDFAlgoritmos" class="btn btn-outline-warning">Generar Orden de Compra</a>
         </p>
-   
+                            }
+
+            @{
+
+                List<Proveedor> lista = ViewBag.Proveedores as List<AQUA_CORE.Models.Compras.Proveedor>;
+            }
+            <div class="form-group">
+                <label class="control-label">Clave de Estado</label>
+                <select id="idproveedor" name="idproveedor" class="form-control">
+                    @foreach (Proveedor item in lista)
+                    {
+                        <option value="@item.IDProveedor">@item.Empresa</option>
+                    }
+                    <!-- Agrega más opciones según sea necesario -->
+                </select>
+                            
+            </div>
         <div class="table-responsive vigma-container">
             <table class="table-vigma" width: 100%;>
                 <thead class="table-dark" width: 100%;>
@@ -63,47 +91,50 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @using (Html.BeginForm())
-                    {
-                        var contador = 0;
-                        foreach (var item in Model)
-                        {
-                            <tr>
-                                <td>@Html.DisplayFor(modelItem => item.concepto)</td>
-                                <td>@Html.DisplayFor(modelItem => item.rubro)</td>
-                                <td>
-                                    <input type="text" class="form-control" id="Nota@contador" name="Nota" value="@ViewBag.nota" />
-                                </td>
-                                <td>
-                                    <input type="number" step="0.5" class="form-control" id="Cantidad@contador" name="Cantidad" value="@item.cantidad" />
-                                </td>
-                                <td>
-                                    <input type="number" step="0.5" class="form-control" id="Precio@contador" name="Precio" value="@item.precio" />
-                                </td>
+                  
+                        @{
+                            var contador = 0;
+                            foreach (VCarritoC item in ViewBag.Carrito)
+                            {
+                                <tr>
+                                    <td>@Html.DisplayFor(modelItem => item.concepto)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.rubro)</td>
+                                    <td>
+                                        <input type="text" class="form-control" id="Nota@contador" name="Nota" value="@ViewBag.nota" />
+                                    </td>
+                                    <td>
+                                        <input type="number" step="any" class="form-control" id="Cantidad@contador" name="Cantidad" value="@item.cantidad" />
+                                    </td>
+                                    <td>
+                                        <input type="number" step="any" class="form-control" id="Precio@contador" name="Precio" value="@item.precio" />
+                                    </td>
 
-                                <td style="margin-bottom: 15px;">
-                                    <a asp-action="Editar" asp-route-id="@item.idcarrito, @contador">
-                                        <i class="fa fa-save" style="font-size: 24px;"></i>
-                                    </a>
-
-                                   
-                                    <a asp-action="Eliminar" asp-route-id="@item.idcarrito">
-                                        <i class="tbl_del_btn fa fa-trash" style="font-size: 24px;"></i>
-                                    </a>
-                                </td>
+                                    <td style="margin-bottom: 15px;">
+                                        <a asp-action="Editar" asp-route-id="@item.idcarrito, @contador">
+                                            <i class="fa fa-save" style="font-size: 24px;"></i>
+                                        </a>
 
 
-                                
-                            </tr>
-                            contador++;
+                                        <a asp-action="Eliminar" asp-route-id="@item.idcarrito">
+                                            <i class="tbl_del_btn fa fa-trash" style="font-size: 24px;"></i>
+                                        </a>
+                                    </td>
+
+
+
+                                </tr>
+                                contador++;
+                            }
                         }
-                    }
+
+                        
+                   
                 </tbody>
             </table>
         </div>
     </div>
 </div>
-
+    }
 @if (ViewBag.sumatoria != null && ViewBag.sumatoria.Count > 0)
 {
     <div class="table-responsive">
