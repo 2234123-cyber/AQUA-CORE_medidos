@@ -13,7 +13,6 @@
         <div class="card-body">
     <h3>¿Estás seguro que deseas eliminar este registro?</h3>
 <div>
-    <h4>CPaise</h4>
     <hr />
         <dl class="row" style="margin-bottom: 15px;">
             <dt class="col-sm-2">
@@ -31,7 +30,7 @@
     </dl>
     
         <form asp-action="Delete">
-            <input type="hidden" asp-for="Idpais" />
+                    <input type="hidden" asp-for="IDPais" />
             <input type="submit" value="Eliminar" class="btn btn-danger" /> |
             <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
         </form>
