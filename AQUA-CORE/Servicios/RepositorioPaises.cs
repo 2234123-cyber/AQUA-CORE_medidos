@@ -145,9 +145,9 @@ namespace AQUA_CORE.Servicios
                                 paisDetalle = new CPaise
 
                                 {
-                                    Idpais = (int)reader["ispais"],
-                                    Codigo = (string)reader["codigo"],
-                                    Pais = (string)reader["pais"]
+                                    IDPais = (int)reader["IDPais"],
+                                    Codigo = (string)reader["Codigo"],
+                                    Pais = (string)reader["Pais"]
 
                                 };
                             }
