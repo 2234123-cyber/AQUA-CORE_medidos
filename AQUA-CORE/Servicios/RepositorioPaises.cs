@@ -132,7 +132,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM c_paises WHERE IDPais = @Value1";
+                    string selectQuery = "SELECT * FROM C_PAISES WHERE IDPAIS = @Value1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {

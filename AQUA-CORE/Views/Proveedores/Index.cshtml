@@ -72,6 +72,11 @@
                                 <td>
                                     @Html.DisplayFor(modelItem => item.ClaveMetodoPago)
                                 </td>
+
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@item.IDProveedor"  class="btn btn-outline-primary">Editar</a> |
+                                    <a asp-action="Details" asp-route-id="@item.IDProveedor" class="btn btn-outline-secondary">Detalles</a> 
+                                </td>
                             </tr>
                         }
                     </tbody>

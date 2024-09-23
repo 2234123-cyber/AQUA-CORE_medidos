@@ -89,7 +89,7 @@ namespace AQUA_CORE.Controllers
             return RedirectToAction("Index");
         }
 
-        public async Task<IActionResult> Edit(bool id)
+        public async Task<IActionResult> Edit(int id)
         {
             if (id == null)
             {
@@ -125,13 +125,9 @@ namespace AQUA_CORE.Controllers
             return RedirectToAction("Index");
         }
 
-        public async Task<IActionResult> Details(bool id)
+        public async Task<IActionResult> Details(int id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
+            
             var rutaDetalle = await _repositoriotipoivas.ObtenerDetalleAsync(id);
 
 
@@ -164,12 +160,9 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        public async Task<IActionResult> Delete(bool id)
+        public async Task<IActionResult> Delete(int id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            
 
             try
             {
@@ -193,7 +186,7 @@ namespace AQUA_CORE.Controllers
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ConfirmarEliminacion(bool id)
+        public async Task<IActionResult> ConfirmarEliminacion(int id)
         {
             if (id == null)
             {

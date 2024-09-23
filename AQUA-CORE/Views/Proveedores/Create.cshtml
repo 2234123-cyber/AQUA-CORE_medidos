@@ -23,8 +23,8 @@
                     <div class="card-body">
 
                         <h3 style="text-align: center;">INGRESA UN PROVEEDOR</h3>
-
-
+                        <input name="Servicio" id="Servicio" value="@Model.Servicio" type="hidden" />
+                        <input name="Tentrego" id="Tentrego" value="@Model.Tentrego" type="hidden" />
                         <!-- Nombre de la Empresa -->
                         <div class="mb-3">
                             <label asp-for="Empresa"  class="form-label"></label>
@@ -58,35 +58,49 @@
 
                         <!-- Dirección: Calle, NoExt, NoInt -->
                         <div class="row">
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-4 mb-4">
                                 <label asp-for="Calle" class="form-label"></label>
                                 <input asp-for="Calle" class="form-control" />
                                 <span asp-validation-for="Calle" class="text-danger"></span>
                             </div>
-                            <div class="col-md-3 mb-3">
+                            <div class="col-md-4 mb-4">
                                 <label asp-for="NoExt" class="form-label"></label>
                                 <input asp-for="NoExt" class="form-control" />
                                 <span asp-validation-for="NoExt" class="text-danger"></span>
                             </div>
-                            <div class="col-md-3 mb-3">
+                            <div class="col-md-4 mb-4">
                                 <label asp-for="NoInt" class="form-label"></label>
                                 <input asp-for="NoInt" class="form-control" />
                                 <span asp-validation-for="NoInt" class="text-danger"></span>
                             </div>
                         </div>
 
-                        <!-- Código Postal -->
-                        <div class="mb-3">
-                            <label asp-for="CP" class="form-label"></label>
-                            <input asp-for="CP" class="form-control" />
-                            <span asp-validation-for="CP" class="text-danger"></span>
+                        <div class="row">
+                            <div class="col-md-6 mb-6">
+                                <label asp-for="Colonia" class="form-label"></label>
+                                <input asp-for="Colonia" name="Colonia" id="Colonia" class="form-control" />
+                                <span asp-validation-for="Colonia" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-6">
+                                <label asp-for="Municipio" class="form-label"></label>
+                                <input asp-for="Municipio" name="Municipio" id="Municipio" class="form-control" />
+                                <span asp-validation-for="Municipio" class="text-danger"></span>
+                            </div>
+                            
                         </div>
+
+                        <!-- Código Postal -->
+                        
 
                         <!-- Estado y País -->
                         <div class="row">
-                        
+                            <div class="col-md-4 mb-4">
+                                <label asp-for="CP" class="form-label"></label>
+                                <input asp-for="CP" class="form-control" />
+                                <span asp-validation-for="CP" class="text-danger"></span>
+                            </div>
 
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-4 mb-4">
                                 <label asp-for="IDPais" class="form-label"></label>
                                 <select asp-for="IDPais" class="form-select" name="IDPais" itemid="IDPais">
                                     <option value="">Seleccione un pais</option>
@@ -101,7 +115,7 @@
                                 <span asp-validation-for="IDPais" class="text-danger"></span>
                             </div>
 
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-4 mb-4">
                                 <label asp-for="IDEstado" class="form-label"></label>
                                 <select asp-for="IDEstado" class="form-select" name="IDEstado" itemid="IDEstado">
                                     <option value="">Seleccione un estado</option>
@@ -118,7 +132,20 @@
 
                         </div>
 
-                       
+
+                        <div class="row">
+                            <div class="col-md-6 mb-6">
+                                <label asp-for="Telefonouno" class="form-label"></label>
+                                <input asp-for="Telefonouno" name="Telefonouno" id="Telefonouno" class="form-control" />
+                                <span asp-validation-for="Telefonouno" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-6">
+                                <label asp-for="Telefonodos" class="form-label"></label>
+                                <input asp-for="Telefonodos" name="Telefonodos" id="Telefonodos" class="form-control" />
+                                <span asp-validation-for="Telefonodos" class="text-danger"></span>
+                            </div>
+
+                        </div>
 
                         <!-- Moneda, Forma de Pago, Metodo de Pago -->
                         <div class="row">
@@ -213,6 +240,11 @@
                                 <label asp-for="Confianza" class="form-label"></label>
                                 <input asp-for="Confianza" class="form-control" />
                                 <span asp-validation-for="Confianza" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="cuentaContable" class="form-label"></label>
+                                <input asp-for="cuentaContable" class="form-control" />
+                                <span asp-validation-for="cuentaContable" class="text-danger"></span>
                             </div>
                         </div>
 

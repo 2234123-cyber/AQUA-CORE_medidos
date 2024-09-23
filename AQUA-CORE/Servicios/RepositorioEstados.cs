@@ -12,11 +12,11 @@ namespace AQUA_CORE.Servicios
     {
         Task CrearAsync(CEstado objEstado);
         Task<IEnumerable<CEstado>> ObtenerListado();
-        Task<CEstado> ObtenerDetalleAsync(string id);
+        Task<CEstado> ObtenerDetalleAsync(int id);
 
         Task ModificarAsync(CEstado objEstado);
 
-        Task EliminarAsync(string id);
+        Task EliminarAsync(int id);
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CEstado> estados, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -134,7 +134,7 @@ namespace AQUA_CORE.Servicios
             }
         }
 
-        public async Task<CEstado> ObtenerDetalleAsync(string id)
+        public async Task<CEstado> ObtenerDetalleAsync(int id)
         {
             CEstado Estadodetalle = new CEstado();
 
@@ -179,7 +179,7 @@ namespace AQUA_CORE.Servicios
             return Estadodetalle;
         }
 
-        public async Task EliminarAsync(string id)
+        public async Task EliminarAsync(int id)
         {
             try
             {

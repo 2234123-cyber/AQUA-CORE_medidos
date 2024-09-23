@@ -13,6 +13,7 @@ using iText.Kernel.Colors;
 using AQUA_CORE.Servicios.Servicios_PDF_Itext7;
 using iText.Kernel.Events;
 using iText.Kernel.Geom;
+using AQUA_CORE.Controllers;
 
 namespace AQUA_CORE.Servicios
 {
@@ -233,6 +234,11 @@ namespace AQUA_CORE.Servicios
                     case nameof(PartidasPresupuestales):
                         AddTituloContent(document, "Listado de Partidas Presupuestales");
                         AddPartidasPresupuestalesContent(document, data.Cast<PartidasPresupuestales>().ToList());
+                        break;
+
+                    case nameof(CMonedum):
+                        AddTituloContent(document, "Listado de Monedas");
+                        AddMonedasContent(document, data.Cast<CMonedum>().ToList());
                         break;
 
                     default:
@@ -1888,6 +1894,57 @@ namespace AQUA_CORE.Servicios
 
             }
             document.Add(table);
+        }
+
+
+
+
+
+        private void AddMonedasContent(Document document, List<CMonedum> MonedasList)
+        {
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize8 = 8;
+            float fontSize7 = 7;
+
+            // Espacio para evitar superposición
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+
+
+            // Crear una tabla con tres columnas
+            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 3, 2, 2 }))
+                .SetMarginLeft(10)
+                .SetMarginRight(10)
+                        .UseAllAvailableWidth();
+            // Encabezados
+            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+                                        .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+
+
+            // Agregar los encabezados de está tabla en particular
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("CLAVE MONEDA")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("DESCRIPCION")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NUMERO DECIMAL")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("VARIACION")));
+            
+
+            // Añadir las filas con los datos de la lista
+            foreach (var Tarifa in MonedasList)
+            {
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.ClaveMoneda).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Descripcion.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+               table.AddCell(new Cell().Add(new Paragraph(Tarifa.NoDecimales.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Variacion.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+
+            }
+
+            document.Add(table);
+
         }
 
     }
