@@ -1042,11 +1042,11 @@ public partial class DbA8c8a1Aquan6Context : DbContext
 
         modelBuilder.Entity<CPaise>(entity =>
         {
-            entity.HasKey(e => e.IDPais).HasName("PRIMARY");
+            entity.HasKey(e => e.Idpais).HasName("PRIMARY");
 
             entity.ToTable("c_paises");
 
-            entity.Property(e => e.IDPais).HasColumnName("IDPais");
+            entity.Property(e => e.Idpais).HasColumnName("IDPais");
             entity.Property(e => e.Codigo).HasMaxLength(4);
             entity.Property(e => e.Pais).HasMaxLength(100);
         });
