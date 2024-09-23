@@ -133,14 +133,11 @@ namespace AQUA_CORE.Controllers.LocationCatalog
 
         public async Task<IActionResult> Details(int id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            
 
             var rutaDetalle = await _repositoriomunicipio.ObtenerDetalleAsync(id);
-            var estados = await _repositorioestados.ObtenerDetalleAsync(rutaDetalle.C_Estado);
-            ViewBag.Estados = estados.Estado;
+            var estados = rutaDetalle.C_Estado; //await _repositorioestados.ObtenerDetalleAsync(rutaDetalle.i);
+            ViewBag.Estados = estados;
 
             if (rutaDetalle == null)
             {
@@ -262,8 +259,8 @@ namespace AQUA_CORE.Controllers.LocationCatalog
                     return NotFound();
                 }
 
-                var estados = await _repositorioestados.ObtenerDetalleAsync(sector.C_Estado);
-                ViewBag.Estados = estados.Estado;
+                var estados = sector.C_Estado; //await _repositorioestados.ObtenerDetalleAsync(sector.C_Estado);
+                ViewBag.Estados = estados;
 
                 return View(sector);
             }

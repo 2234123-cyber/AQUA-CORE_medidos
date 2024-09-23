@@ -10,6 +10,9 @@ namespace AQUA_CORE.Servicios
         Task EliminarAsync(int idPais);
         Task ModificarAsync(CPaise objPais);
         Task<IEnumerable<CPaise>> ObtenerListado();
+        Task<CPaise> ObtenerDetalleAsync(int idPais);
+
+       
     }
     public class RepositorioPaises : IRepositorioPaises
     {
@@ -130,7 +133,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM C_PAISES WHERE IDPAIS = @Value1";
+                    string selectQuery = "SELECT * FROM c_paises WHERE IDPAIS = @Value1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -143,7 +146,7 @@ namespace AQUA_CORE.Servicios
                                 paisDetalle = new CPaise
 
                                 {
-                                    Idpais = (int)reader["ispais"],
+                                    Idpais = (int)reader["idpais"],
                                     Codigo = (string)reader["codigo"],
                                     Pais = (string)reader["pais"]
 
