@@ -21,6 +21,8 @@ using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using AQUA_CORE.Models.Compras;
+using AQUA_CORE.Servicios.Compras;
 
 namespace AQUA_CORE.Controllers
 {
@@ -30,13 +32,16 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioEncrequisicion _repositoriorequisicion;
         private readonly IRepositorioCarritoC _repositorioCarritoC;
         private readonly IRepositorioDetrequisicion _repositorioDetrequisicion;
+        private readonly IRepositorioProveedores _repositorioProveedores;
 
-        public EncRequisicionController(IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion repositorioDetrequisicion, IRepositorioCarritoC RepositorioCarritoC)
+        public EncRequisicionController(IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion repositorioDetrequisicion, IRepositorioCarritoC RepositorioCarritoC, IRepositorioProveedores RepositorioProveedores)
         {
 
             this._repositoriorequisicion = Repositoriorequisicion;
             this._repositorioCarritoC = RepositorioCarritoC;
             this._repositorioDetrequisicion = repositorioDetrequisicion;
+            this._repositorioProveedores = RepositorioProveedores;
+
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -59,12 +64,18 @@ namespace AQUA_CORE.Controllers
 
         }
 
-        public async Task<IActionResult> Crear()
+        public async Task<IActionResult> Crear(int? idproveedor)
         {
             // Obtener los conceptos desde el repositorio de carrito
             var conceptosCarrito = await _repositorioCarritoC.ObtenerListadoV();
             ViewBag.Carrito = conceptosCarrito;
+            IEnumerable<Proveedor> listado = await _repositorioProveedores.ObtenerListado();
+            ViewBag.Proveedores = listado;
 
+            ///hacer com,bo para metodo de pago
+            ///combo de condiciones de pago
+            ///combo forma de pago
+            ///comno de uso cfdi
             return View();
         }
 

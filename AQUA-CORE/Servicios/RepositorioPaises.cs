@@ -7,12 +7,11 @@ namespace AQUA_CORE.Servicios
     public interface IRepositorioPaises
     {
         Task CrearAsync(CPaise objPais);
-        Task EliminarAsync(int idPais);
+        Task EliminarAsync(int IdPais);
         Task ModificarAsync(CPaise objPais);
         Task<IEnumerable<CPaise>> ObtenerListado();
-        Task<CPaise> ObtenerDetalleAsync(int idPais);
 
-       
+        Task<CPaise> ObtenerDetalleAsync(int IdPais);
     }
     public class RepositorioPaises : IRepositorioPaises
     {
@@ -48,9 +47,9 @@ namespace AQUA_CORE.Servicios
                                 {
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
-                                    Idpais = (int)reader["idpais"],
-                                    Codigo = (string)reader["codigo"],
-                                    Pais = (string)reader["pais"],
+                                    IDPais = (int)reader["IDPais"],
+                                    Codigo = (string)reader["Codigo"],
+                                    Pais = (string)reader["Pais"],
 
                                 };
 
@@ -77,14 +76,14 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO c_paises (CODIGO, PAIS) VALUES (@Value1, @Value2)";
+                string insertQuery = "INSERT INTO c_paises (Codigo, Pais) VALUES (@Value2, @Value3)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
                     //Reemplazar con el modelo recibido de acuerdo al caso
-                    insertCommand.Parameters.AddWithValue("@Value1", objPais.Codigo);
-                    insertCommand.Parameters.AddWithValue("@Value2", objPais.Pais);
+                    insertCommand.Parameters.AddWithValue("@Value2", objPais.Codigo);
+                    insertCommand.Parameters.AddWithValue("@Value3", objPais.Pais);
 
                     await insertCommand.ExecuteNonQueryAsync();
                 }
@@ -100,13 +99,13 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE C_PAISES SET CODIGO = @Value2, PAIS = @Value3 WHERE IDPAIS = @Value1";
+                    string updateQuery = "UPDATE c_paises SET Codigo = @Value2, Pais = @Value3 WHERE IDPais = @Value1";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
 
-                        updateCommand.Parameters.AddWithValue("@Value1", objPais.Idpais);
+                        updateCommand.Parameters.AddWithValue("@Value1", objPais.IDPais);
                         updateCommand.Parameters.AddWithValue("@Value2", objPais.Codigo);
                         updateCommand.Parameters.AddWithValue("@Value3", objPais.Pais);
 
@@ -123,7 +122,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<CPaise> ObtenerDetalleAsync(int idPais)
+        public async Task<CPaise> ObtenerDetalleAsync(int IDPais)
         {
             CPaise paisDetalle = null;
 
@@ -133,11 +132,11 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM c_paises WHERE IDPAIS = @Value1";
+                    string selectQuery = "SELECT * FROM C_PAISES WHERE IDPAIS = @Value1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@Value1", idPais);
+                        selectCommand.Parameters.AddWithValue("@Value1", IDPais);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
@@ -146,7 +145,7 @@ namespace AQUA_CORE.Servicios
                                 paisDetalle = new CPaise
 
                                 {
-                                    Idpais = (int)reader["idpais"],
+                                    Idpais = (int)reader["ispais"],
                                     Codigo = (string)reader["codigo"],
                                     Pais = (string)reader["pais"]
 
@@ -165,7 +164,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task EliminarAsync(int idPais)
+        public async Task EliminarAsync(int IDPais)
         {
             try
             {
@@ -173,12 +172,12 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM C_PAISES WHERE IDPAIS = @Value1";
+                    string deleteQuery = "DELETE FROM c_paises WHERE IDPais = @Value1";
                     //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
                     {
-                        deleteCommand.Parameters.AddWithValue("@Value1", idPais);
+                        deleteCommand.Parameters.AddWithValue("@Value1", IDPais);
                         //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
                         await deleteCommand.ExecuteNonQueryAsync();
                     }
@@ -186,7 +185,7 @@ namespace AQUA_CORE.Servicios
             }
             catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
             {
-                Console.WriteLine($"El sector con la clave '{idPais}' no existe.");
+                Console.WriteLine($"El sector con la clave '{IDPais}' no existe.");
             }
             catch (MySqlException ex)
             {

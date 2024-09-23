@@ -25,33 +25,40 @@ using iText.Commons.Actions.Contexts;
 using AQUA_CORE.Servicios.Compras;
 using AQUA_CORE.Models.Compras;
 using Microsoft.AspNetCore.Server.IIS.Core;
+using Microsoft.AspNetCore.Identity;
+using System.Security.Claims;
+using AQUA_CORE.Models.Administracion;
 
 namespace AQUA_CORE.Controllers
 {
-
+  
 
     public class GetConceptosController : Controller
     {
 
         private readonly IRepositorioConceptos _repositorioConceptos;
         private readonly IRepositorioCarritoC _repositorioCarritoC;
+        private readonly IRepositorioProveedores _repositorioProveedores;
+        private readonly UserManager<UsuarioCore> _userManager;
 
-    
-      
-        public GetConceptosController(IRepositorioConceptos repositorioconceptos, IRepositorioCarritoC RepositorioCarritoC)
+
+        public GetConceptosController(IRepositorioConceptos repositorioconceptos, IRepositorioCarritoC RepositorioCarritoC, UserManager<UsuarioCore> userManager, IRepositorioProveedores RepositorioProveedores)
         {
-           
+            _userManager = userManager;
             this._repositorioConceptos = repositorioconceptos;
          
             //this._repositorioCompras = repositorioCompras;
             this._repositorioCarritoC = RepositorioCarritoC;
-           
+            this._repositorioProveedores = RepositorioProveedores;
+
         }
 
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
+            var user = await _userManager.GetUserAsync(User);
+            var userName = User.Identity.Name;
+           
             var listadoConceptos = await _repositorioConceptos.ListadoConceptosC();
 
             var ElementosPag = listadoConceptos.Skip((page - 1) * pageSize).Take(pageSize);
@@ -68,24 +75,28 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        public async Task<IActionResult> CarritoC(int IDProveedor)
+        public async Task<IActionResult> CarritoC(int idproveedor)
         {
-            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
+           
             var listadoCarrito = await _repositorioCarritoC.ObtenerListadoV();
-
+            ViewBag.Carrito = listadoCarrito;
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
             int count = listadoCarrito.OrderBy(e => e.idcarrito).Count(); // Total number of elements
-           
+            IEnumerable<Proveedor> listado = await _repositorioProveedores.ObtenerListado();
+            ViewBag.Proveedores = listado;
 
             return View(listadoCarrito);
         }
 
-
      
-        public async Task<IActionResult> AddCarrito(CarritoC carrito, decimal Cantidad, int IDConcepto)
-        {
 
+        public async Task<IActionResult> AddCarrito(CarritoC carrito, decimal Cantidad, int IDConcepto, string Usuario)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            // Obtener el objeto completo del usuario autenticado
+            var usuario = await _userManager.FindByIdAsync(userId);
             //OBTENER EL ID DE USUARIO QUE INGRESA
             carrito.Usuario = 0;
          

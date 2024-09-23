@@ -22,6 +22,8 @@ using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
+using AQUA_CORE.Models.Compras;
+
 namespace AQUA_CORE.Controllers
 {
     public class EncOrdenCompraController : Controller

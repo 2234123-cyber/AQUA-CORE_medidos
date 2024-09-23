@@ -1,8 +1,11 @@
 ﻿using AQUA_CORE.Models;
-
+using AQUA_CORE.Models.Compras;
+using AQUA_CORE.Servicios;
+using iText.Commons.Actions.Contexts;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.EntityFrameworkCore;
 using System.Drawing;
 
@@ -10,170 +13,165 @@ namespace AQUA_CORE.Controllers.LocationCatalog
 {
     public class CPaisesController : Controller
     {
-        private readonly DbA8c8a1Aquan6Context _context;
+        private readonly IRepositorioPaises _Repositoriopaises;
 
-        public CPaisesController(DbA8c8a1Aquan6Context context)
+        public CPaisesController(IRepositorioPaises repositoriopaises)
         {
-            _context = context;
+            _Repositoriopaises = repositoriopaises;
         }
 
         // GET: CPaises
         List<CPaise> listaDeProductos;
-        public IActionResult Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+
+        public async Task<IActionResult> Index(int? page)
         {
-            listaDeProductos = _context.CPaises.ToList();
+            var paises = await _Repositoriopaises.ObtenerListado();
 
-            //Paginación
-            //var usuarios1 = _context.TaxRegimes.ToList();
-            var usuarios = listaDeProductos.Skip((page - 1) * pageSize).Take(pageSize);
+            int pageSize = 10; // Número de elementos por página
+            int pageNumber = page ?? 1; // Número de página actual, por defecto la primera
 
+            var pagedPaise = paises
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
 
-            //Paginación
-            // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = _context.CPaises.OrderBy(e => e.Idpais).Count(); // Total number of elements
+            ViewBag.CurrentPage = pageNumber;
+            ViewBag.TotalPages = (int)Math.Ceiling(paises.Count() / (double)pageSize);
 
-
-
-
-            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
-            ViewBag.CurrentPage = page;
-            return View(usuarios);
-            //Paginación
+            return View(pagedPaise);
         }
 
-        // GET: CPaises/Details/5
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null || _context.CPaises == null)
-            {
-                return NotFound();
-            }
-
-            var cPaise = await _context.CPaises
-                .FirstOrDefaultAsync(m => m.Idpais == id);
-            if (cPaise == null)
-            {
-                return NotFound();
-            }
-
-            return View(cPaise);
-        }
 
         // GET: CPaises/Create
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
+
             return View();
         }
-
         // POST: CPaises/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Idpais,Codigo,Pais")] CPaise cPaise)
+        public async Task<IActionResult> Create(CPaise CPaise)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                _context.Add(cPaise);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                return View(CPaise);
             }
-            return View(cPaise);
+
+            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+            /*await*/
+            _Repositoriopaises.CrearAsync(CPaise);
+
+            return RedirectToAction("Index");
         }
 
-        // GET: CPaises/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+
+        public async Task<IActionResult> Edit(int id)
         {
-            if (id == null || _context.CPaises == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            var cPaise = await _context.CPaises.FindAsync(id);
-            if (cPaise == null)
+            var ruta = await _Repositoriopaises.ObtenerDetalleAsync(id);
+
+            if (ruta == null)
             {
                 return NotFound();
             }
-            return View(cPaise);
+
+            return View(ruta);
         }
 
-        // POST: CPaises/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Idpais,Codigo,Pais")] CPaise cPaise)
+        public async Task<IActionResult> Edit(int id, CPaise modeloAlgoritmo)
         {
-            if (id != cPaise.Idpais)
+            if (id != modeloAlgoritmo.IDPais)
             {
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                try
-                {
-                    _context.Update(cPaise);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!CPaiseExists(cPaise.Idpais))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
+                return View(modeloAlgoritmo);
             }
-            return View(cPaise);
+
+            await _Repositoriopaises.ModificarAsync(modeloAlgoritmo);
+
+            return RedirectToAction("Index");
         }
+
+        public async Task<IActionResult> Details(int id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var rutaDetalle = await _Repositoriopaises.ObtenerDetalleAsync(id);
+
+            if (rutaDetalle == null)
+            {
+                return NotFound();
+            }
+
+            return View(rutaDetalle);
+        }
+
 
         //PruebaCarlos
 
         // GET: CPaises/Delete/5
-        public async Task<IActionResult> Delete(int? id)
+        public async Task<IActionResult> Delete(int id)
         {
-            if (id == null || _context.CPaises == null)
+            if (id == null)
             {
                 return NotFound();
             }
 
-            var cPaise = await _context.CPaises
-                .FirstOrDefaultAsync(m => m.Idpais == id);
-            if (cPaise == null)
+            try
             {
-                return NotFound();
-            }
+                var sector = await _Repositoriopaises.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
 
-            return View(cPaise);
+                return View(sector);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
+                return View("Error");
+            }
         }
 
         // POST: CPaises/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public async Task<IActionResult> ConfirmarEliminacion(int id)
         {
-            if (_context.CPaises == null)
+            if (id == null)
             {
-                return Problem("Entity set 'DbA8c8a1Aquan6Context.CPaises'  is null.");
-            }
-            var cPaise = await _context.CPaises.FindAsync(id);
-            if (cPaise != null)
-            {
-                _context.CPaises.Remove(cPaise);
+                return NotFound();
             }
 
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
+            try
+            {
+                var sector = await _Repositoriopaises.ObtenerDetalleAsync(id);
+                if (sector == null)
+                {
+                    return NotFound();
+                }
 
-        private bool CPaiseExists(int id)
-        {
-            return (_context.CPaises?.Any(e => e.Idpais == id)).GetValueOrDefault();
+                await _Repositoriopaises.EliminarAsync(id);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+                return View("Error");
+            }
         }
     }
 }

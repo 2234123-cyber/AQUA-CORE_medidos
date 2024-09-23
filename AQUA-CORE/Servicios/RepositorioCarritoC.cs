@@ -97,7 +97,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vcarritoc"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM vcarritoc "; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -112,7 +112,7 @@ namespace AQUA_CORE.Servicios
 
                                     idcarrito = (int)reader["idcarrito"],
                                     concepto = (string)reader["concepto"],
-                                    usuario = (int)reader["usuario"],
+                                    usuario = (string)reader["usuario"],
                                     rubro = (string)reader["rubro"],
                                     cantidad = reader.GetDecimal(reader.GetOrdinal("cantidad")),
                                     precio = reader.GetDecimal(reader.GetOrdinal("precio")),
