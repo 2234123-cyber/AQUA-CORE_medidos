@@ -57,7 +57,7 @@ namespace AQUA_CORE.Servicios
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
                                     IDCarrito = (int)reader["IDCarrito"],
-                                    Usuario = (int)reader["Usuario"],
+                                    Usuario = (string)reader["Usuario"],
                                     IDConcepto = (int)reader["IDConcepto"],
                                     Cantidad = Convert.ToDecimal("Cantidad"),
                                     Precio = Convert.ToDecimal("Precio"),
@@ -267,7 +267,7 @@ namespace AQUA_CORE.Servicios
 
                                 {
                                     IDCarrito = (int)reader["IDCarrito"],
-                                    Usuario = (int)reader["Usuario"],
+                                    Usuario = (string)reader["Usuario"],
                                     IDConcepto = (int)reader["IDConcepto"],
                                     Cantidad = reader.GetDecimal(reader.GetOrdinal("Cantidad")),
                                     Precio = reader.GetDecimal(reader.GetOrdinal("Precio")),
