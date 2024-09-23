@@ -147,23 +147,22 @@ namespace AQUA_CORE.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Editar(int id, CarritoC modeloCarritoC)
+        public async Task<IActionResult> Editar(int id, CarritoC modeloCarrito)
         {
-            if (id != modeloCarritoC.IDCarrito)
+            if (id != modeloCarrito.IDCarrito)
             {
                 return NotFound();
             }
 
             if (!ModelState.IsValid)
             {
-                return View(modeloCarritoC);
+                return View(modeloCarrito);
             }
 
-            await _repositorioCarritoC.ModificarAsync(modeloCarritoC);
+            await _repositorioCarritoC.ModificarAsync(modeloCarrito);
 
-            return RedirectToAction("CarritoC");
+            return RedirectToAction("Index");
         }
-
 
 
 
