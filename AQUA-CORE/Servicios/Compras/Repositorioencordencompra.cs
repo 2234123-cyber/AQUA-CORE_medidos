@@ -1,4 +1,5 @@
 ﻿using AQUA_CORE.Models;
+using AQUA_CORE.Models.Compras;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using iText.StyledXmlParser.Jsoup.Select;
