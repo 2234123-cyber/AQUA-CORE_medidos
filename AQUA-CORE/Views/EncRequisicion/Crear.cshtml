@@ -105,6 +105,15 @@
                                         <input type="number" disabled step="any" name="Total" id="@Total" value="@item.importe" class="form-control" />
 
                                     </td>
+
+
+                                    <td>
+                                        <!-- editar -->
+                                        <a asp-action="Editar" asp-controller="GetConceptos" asp-route-id="@item.idcarrito" class="btn btn-sm btn-outline-primary" title="Editar">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                    </td>
+
                                 </tr>
                                 contador++;
                             }
