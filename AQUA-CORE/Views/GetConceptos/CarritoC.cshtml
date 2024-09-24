@@ -56,14 +56,11 @@
 
                             }
 
-            @{
-
-                List<Proveedor> lista = ViewBag.Proveedores as List<AQUA_CORE.Models.Compras.Proveedor>;
-            }
+           
             <div class="form-group">
                 <label class="control-label">Proveedor</label>
                 <select id="idproveedor" name="idproveedor" class="form-control">
-                    @foreach (Proveedor item in lista)
+                    @foreach (Proveedor item in ViewBag.Proveedores)
                     {
                         <option value="@item.IDProveedor">@item.Empresa</option>
                     }

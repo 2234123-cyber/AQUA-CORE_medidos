@@ -1,4 +1,15 @@
-﻿@{
+﻿@using Microsoft.AspNetCore.Identity;
+
+
+
+@inject UserManager<AQUA_CORE.Models.Administracion.UsuarioCore> UserManager
+@inject SignInManager<AQUA_CORE.Models.Administracion.UsuarioCore> SignInManager
+
+@{
+    var usuario = await UserManager.GetUserAsync(User); // Obtiene el usuario autenticado
+
+}
+@{
     ViewData["Title"] = "Inicio";
     Layout = "~/Views/Shared/vacio.cshtml";
 
@@ -35,6 +46,9 @@
 
 
 </head>
+@inject UserManager<AQUA_CORE.Models.Administracion.UsuarioCore> UserManager
+@inject SignInManager<AQUA_CORE.Models.Administracion.UsuarioCore> SignInManager
+
 
     <div class="d-flex h-100 mx-auto flex-column" style="width:100%">
         <header>
@@ -229,8 +243,7 @@
     </div>
 
 
-
-
+    
 
 
 
