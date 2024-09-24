@@ -4,6 +4,7 @@ using AQUA_CORE.Models.Administracion;
 using AQUA_CORE.Servicios;
 using AQUA_CORE.Servicios.Administracion;
 using AQUA_CORE.Servicios.Compras;
+using AQUA_CORE.Servicios.Servicios_PDF_Itext7;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -68,8 +69,8 @@ builder.Services.AddTransient<IRepositorioProveedores, RepositorioProveedores>()
 builder.Services.AddTransient<IUsuarioRepository, UsuarioRepository>();
 builder.Services.AddTransient<IRepositorioPaises, RepositorioPaises>();
 builder.Services.AddTransient<IRepositorioMoneda, RepositorioMoneda>();
-builder.Services.AddTransient<IRepositorioMCalle, RepositorioMCalle>();
-
+builder.Services.AddTransient<IRepositorioToma, RepositorioMToma>();
+builder.Services.AddTransient<IRepositorioBanqueta, RepositorioMBanqueta>();
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
