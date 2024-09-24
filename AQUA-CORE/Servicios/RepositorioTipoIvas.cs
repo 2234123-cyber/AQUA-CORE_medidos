@@ -2,6 +2,7 @@
 using AQUA_CORE.Models;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using MySqlConnector;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
@@ -15,6 +16,8 @@ namespace AQUA_CORE.Servicios
     {
         Task CrearAsync(CTipoiva objTipoIva);
         Task<IEnumerable<CTipoiva>> ObtenerListado();
+
+        Task<IEnumerable<SelectListItem>> getcombo(int id);
 
         Task ModificarAsync(CTipoiva objTipoIva);
         Task<CTipoiva> ObtenerDetalleAsync(int idTipoIva);
@@ -81,6 +84,59 @@ namespace AQUA_CORE.Servicios
 
             return listado;
         }
+
+        public async Task<IEnumerable<SelectListItem>> getcombo(int id)
+        {
+            List<SelectListItem> listado = new List<SelectListItem>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM c_tipoiva order by Descripcion"; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                SelectListItem option = new SelectListItem();
+                                bool sel = false;
+
+                                if (reader["IDTipoIva"].ToString() == id.ToString())
+                                {
+                                    sel = true;
+                                }
+
+                                // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                option.Value = (string)reader["IDTipoIva"];
+                                option.Text = (string)reader["Descripcion"];
+                                option.Selected = sel;
+
+
+
+                                listado.Add(option);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+
 
 
         public async Task CrearAsync(CTipoiva objTipoIva)
