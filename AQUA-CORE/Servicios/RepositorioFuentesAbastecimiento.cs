@@ -6,8 +6,7 @@ using System.Collections.Generic;
 using iText.Kernel.Pdf;
 using iText.Layout;
 using iText.Layout.Element;
-
-
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace AQUA_CORE.Servicios
 {

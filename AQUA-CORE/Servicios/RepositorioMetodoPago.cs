@@ -94,7 +94,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM c_metodopago order by "; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM c_metodopago  "; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -112,7 +112,7 @@ namespace AQUA_CORE.Servicios
 
                                 // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
-                                option.Value = (string)reader["IDMetodoPago"];
+                                option.Value = reader["IDMetodoPago"].ToString();
                                 option.Text = (string)reader["Descripcion"];
                                 option.Selected = sel;
 
