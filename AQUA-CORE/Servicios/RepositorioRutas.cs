@@ -2,6 +2,7 @@
 using MySqlConnector;
 using OfficeOpenXml.Style;
 using OfficeOpenXml;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace AQUA_CORE.Servicios
 {
@@ -9,6 +10,8 @@ namespace AQUA_CORE.Servicios
     {
         Task CrearAsync(Rutas objRutas);
         Task<IEnumerable<Rutas>> ObtenerListado();
+
+        Task<IEnumerable<SelectListItem>> getcombo(int id);
         Task<IEnumerable<vrutas>> ObtenerListadoV();
         Task ModificarAsync(Rutas objRutas);
         Task<Rutas> ObtenerDetalleAsync(int idRutas);
@@ -75,6 +78,57 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex)
             {
                 Console.WriteLine($"Error al obtener listado de rutas: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        public async Task<IEnumerable<SelectListItem>> getcombo(int id)
+        {
+            List<SelectListItem> listado = new List<SelectListItem>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM rutas order by "; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                SelectListItem option = new SelectListItem();
+                                bool sel = false;
+
+                                if (reader["id_ruta"].ToString() == id.ToString())
+                                {
+                                    sel = true;
+                                }
+
+                                // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                option.Value = (string)reader["id_ruta"];
+                                option.Text = (string)reader["Descripcion"];
+                                option.Selected = sel;
+
+
+
+                                listado.Add(option);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
             }
 
             return listado;
