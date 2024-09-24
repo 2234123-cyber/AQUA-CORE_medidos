@@ -21,6 +21,11 @@ namespace AQUA_CORE.Servicios.Compras
         Task ModificarAsync(Proveedor proveedor);
         Task<Proveedor> ObtenerDetalleAsync(int idProveedor);
         Task EliminarAsync(int idProveedor);
+
+        Task<bool> Suspender(int IDProveedor);
+
+        Task<bool> Activar(int IDProveedor);
+
     }
 
     public class RepositorioProveedores : IRepositorioProveedores
@@ -391,6 +396,52 @@ namespace AQUA_CORE.Servicios.Compras
          
 
             return listaresultado;
+        }
+
+        public async Task<bool> Suspender(int IDProveedor)
+        {
+            bool sehizo = false;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = @"UPDATE proveedores SET Status = 'Suspendido' WHERE IDProveedor = @IDProveedor";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@IDProveedor", IDProveedor);
+                        sehizo |= true;
+                    }
+                }
+            }
+            catch (Exception ex) { Console.WriteLine(ex.ToString()); }
+            return sehizo;
+        }
+
+        public async Task<bool> Activar(int IDProveedor)
+        {
+            bool sehizo = false;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = @"UPDATE proveedores SET Status = 'Activo' WHERE IDProveedor = @IDProveedor";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@IDProveedor", IDProveedor);
+                        sehizo |= true;
+                    }
+                }
+            }
+            catch (Exception ex) { Console.WriteLine(ex.ToString()); }
+            return sehizo;
         }
     }
 }

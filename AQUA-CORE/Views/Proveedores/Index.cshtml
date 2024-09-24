@@ -76,7 +76,15 @@
 
                                 <td>
                                     <a asp-action="Edit" asp-route-id="@item.IDProveedor"  class="btn btn-outline-primary">Editar</a> |
-                                    <a asp-action="Details" asp-route-id="@item.IDProveedor" class="btn btn-outline-secondary">Detalles</a> 
+                                    <a asp-action="Details" asp-route-id="@item.IDProveedor" class="btn btn-outline-secondary">Detalles</a>
+                                    @if (item.Status == "Activo")
+                                    {
+                                        <a asp-action="Suspender" asp-route-id="@item.IDProveedor" class="btn btn-danger">Suspender</a>
+                                    }
+                                    @if (item.Status == "Suspendido")
+                                    {
+                                        <a asp-action="Activar" asp-route-id="@item.IDProveedor" class="btn btn-success">Activar</a>
+                                    }
                                 </td>
                             </tr>
                         }
