@@ -98,7 +98,7 @@ namespace AQUA_CORE.Controllers
             // Obtener el objeto completo del usuario autenticado
             var usuario = await _userManager.FindByIdAsync(userId);
             //OBTENER EL ID DE USUARIO QUE INGRESA
-            carrito.Usuario = 0;
+            carrito.Usuario = "";
          
             carrito.Precio = 0;
             carrito.Nota = "";
@@ -123,6 +123,9 @@ namespace AQUA_CORE.Controllers
         }
 
 
+        
+
+
         public async Task<IActionResult> Editar(string id)
         {
             if (id == null)
@@ -132,8 +135,8 @@ namespace AQUA_CORE.Controllers
 
             var ruta = await _repositorioCarritoC.ObtenerDetalleAsync(id);
             IEnumerable<CConceptos> listado = await _repositorioConceptos.ObtenerListado();
-            ViewBag.Concepto = listado;
-
+            ViewBag.Rubros = listado;
+          
 
             if (ruta == null)
             {
@@ -144,22 +147,23 @@ namespace AQUA_CORE.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Editar(int id, CarritoC modeloCarritoC)
+        public async Task<IActionResult> Editar(int id, CarritoC modeloCarrito)
         {
-            if (id != modeloCarritoC.IDCarrito)
+            if (id != modeloCarrito.IDCarrito)
             {
                 return NotFound();
             }
 
             if (!ModelState.IsValid)
             {
-                return View(modeloCarritoC);
+                return View(modeloCarrito);
             }
 
-            await _repositorioCarritoC.ModificarAsync(modeloCarritoC);
+            await _repositorioCarritoC.ModificarAsync(modeloCarrito);
 
-            return RedirectToAction("CarritoC");
+            return RedirectToAction("Index");
         }
+
 
 
         public async Task<IActionResult> Eliminar(string id)

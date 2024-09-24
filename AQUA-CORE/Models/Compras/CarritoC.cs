@@ -15,7 +15,7 @@ namespace AQUA_CORE.Models.Compras
 
 
         [Required(ErrorMessage = "El campo Usuario es requerido")]
-        public int Usuario { get; set; }
+        public string Usuario { get; set; }
 
 
 
