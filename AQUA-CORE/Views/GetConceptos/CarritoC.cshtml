@@ -45,10 +45,15 @@
         </h6>
         @if (!User.IsInRole("Admin"))
                             {
-        <p>
-            <a asp-controller="EncRequisicion" asp-action="Crear" class="btn btn-outline-primary">Generar Requisición</a>
-            <a asp-action="GenerarReportePDFAlgoritmos" class="btn btn-outline-warning">Generar Orden de Compra</a>
-        </p>
+                <p class="text-center">
+                    <a asp-controller="EncRequisicion" asp-action="Crear" class="btn btn-outline-primary btn-lg mr-2">
+                        <i class="fas fa-file-alt"></i> Generar Requisición
+                    </a>
+                    <a asp-controller="encordencompra" asp-action="Crear" class="btn btn-outline-warning btn-lg ml-2">
+                        <i class="fas fa-shopping-cart"></i> Generar Orden de Compra
+                    </a>
+                </p>
+
                             }
 
             @{
@@ -66,6 +71,9 @@
                 </select>
                             
             </div>
+
+            <br /> 
+
         <div class="table-responsive vigma-container">
             <table class="table-vigma" width: 100%;>
                 <thead class="table-dark" width: 100%;>
@@ -110,7 +118,7 @@
                                     </td>
 
                                     <td style="margin-bottom: 15px;">
-                                        <a asp-action="Editar" asp-route-id="@item.idcarrito, @contador">
+                                        <a asp-action="Editar" asp-route-id="@item.idcarrito">
                                             <i class="fa fa-save" style="font-size: 24px;"></i>
                                         </a>
 

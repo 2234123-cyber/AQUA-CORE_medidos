@@ -1,6 +1,7 @@
 ﻿using AQUA_CORE.Models.Compras;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using MySqlConnector;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
@@ -13,6 +14,8 @@ namespace AQUA_CORE.Servicios
     {
         Task CrearAsync(CarritoC objCarritoC);
         Task<IEnumerable<CarritoC>> ObtenerListado();
+
+        Task<IEnumerable<SelectListItem>> getcombo(int id);
         Task<IEnumerable<VCarritoC>> ObtenerListadoV();
 
         Task ModificarAsync(CarritoC objCarritoC);
@@ -57,7 +60,7 @@ namespace AQUA_CORE.Servicios
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
                                     IDCarrito = (int)reader["IDCarrito"],
-                                    Usuario = (int)reader["Usuario"],
+                                    Usuario = (string)reader["Usuario"],
                                     IDConcepto = (int)reader["IDConcepto"],
                                     Cantidad = Convert.ToDecimal("Cantidad"),
                                     Precio = Convert.ToDecimal("Precio"),
@@ -83,8 +86,56 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
+        public async Task<IEnumerable<SelectListItem>> getcombo(int id)
+        {
+            List<SelectListItem> listado = new List<SelectListItem>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM carritoc order by "; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                SelectListItem option = new SelectListItem();
+                                bool sel = false;
+
+                                if (reader["IDCarrito"].ToString() == id.ToString())
+                                {
+                                    sel = true;
+                                }
+
+                                // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                option.Value = (string)reader["IDCarrito"];
+                                option.Text = (string)reader["Descripcion"];
+                                option.Selected = sel;
 
 
+
+                                listado.Add(option);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
 
         public async Task<IEnumerable<VCarritoC>> ObtenerListadoV()
         {
@@ -267,7 +318,7 @@ namespace AQUA_CORE.Servicios
 
                                 {
                                     IDCarrito = (int)reader["IDCarrito"],
-                                    Usuario = (int)reader["Usuario"],
+                                    Usuario = (string)reader["Usuario"],
                                     IDConcepto = (int)reader["IDConcepto"],
                                     Cantidad = reader.GetDecimal(reader.GetOrdinal("Cantidad")),
                                     Precio = reader.GetDecimal(reader.GetOrdinal("Precio")),

@@ -14,7 +14,20 @@ using Microsoft.AspNetCore.Identity;
                 : base(options)
             {
             }
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // Mapear los nombres de las tablas de Identity a minúsculas
+            modelBuilder.Entity<IdentityRole>(entity => { entity.ToTable("aspnetroles"); });
+            modelBuilder.Entity<IdentityUserRole<string>>(entity => { entity.ToTable("aspnetuserroles"); });
+            modelBuilder.Entity<UsuarioCore>(entity => { entity.ToTable("aspnetusers"); });
+            modelBuilder.Entity<IdentityUserClaim<string>>(entity => { entity.ToTable("aspnetuserclaims"); });
+            modelBuilder.Entity<IdentityUserLogin<string>>(entity => { entity.ToTable("aspnetuserlogins"); });
+            modelBuilder.Entity<IdentityRoleClaim<string>>(entity => { entity.ToTable("aspnetroleclaims"); });
+            modelBuilder.Entity<IdentityUserToken<string>>(entity => { entity.ToTable("aspnetusertokens"); });
         }
+    }
 
    
 

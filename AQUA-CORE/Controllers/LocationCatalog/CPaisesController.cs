@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.EntityFrameworkCore;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
 using System.Drawing;
 
 namespace AQUA_CORE.Controllers.LocationCatalog
@@ -14,10 +16,17 @@ namespace AQUA_CORE.Controllers.LocationCatalog
     public class CPaisesController : Controller
     {
         private readonly IRepositorioPaises _Repositoriopaises;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-        public CPaisesController(IRepositorioPaises repositoriopaises)
+
+        public CPaisesController(IRepositorioPaises repositoriopaises, IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService)
         {
             _Repositoriopaises = repositoriopaises;
+            _pdfService = pdfService;
+            _datosEmpresaService = repositorioEmpresa;
+
+
         }
 
         // GET: CPaises
@@ -173,5 +182,44 @@ namespace AQUA_CORE.Controllers.LocationCatalog
                 return View("Error");
             }
         }
+
+        public async Task<IActionResult> GenerarReportePDFPaises()
+        {
+            // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
+            IEnumerable<CPaise> enumerableAlgoritmos = await _Repositoriopaises.ObtenerListado();
+            List<CPaise> listadoAlgoritmos = enumerableAlgoritmos.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoAlgoritmos);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReportePaises.pdf");
+        }
+
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+                var algoritmosVista = await _Repositoriopaises.ObtenerListado();
+                var stream = await _Repositoriopaises.GenerarCatalogoExcelAsync(algoritmosVista, datosEmpresa.NombreEmpresa);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_paises.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Paises en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
+
     }
 }

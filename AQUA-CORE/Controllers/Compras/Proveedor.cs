@@ -58,6 +58,28 @@ namespace AQUA_CORE.Controllers.Compras
         {
             var proveedor = await _repositorioProveedor.ObtenerDetalleAsync(id);
 
+            var metododepago = await _repositorioMetodoPago.ObtenerDetalleAsync(proveedor.IDMetodoPago);
+            var formadepago = await _repositorioFormaPago.ObtenerDetalleAsync(proveedor.IDFormaPago);
+            var regimenfiscal = await _repositorioRegimenFiscal.ObtenerDetalleAsync(proveedor.IDRegimenFiscal);
+            var estados = await _repositorioEstados.ObtenerDetalleAsync(proveedor.IDEstado);
+            var moneda = await _repositorioMoneda.ObtenerDetalleAsync(proveedor.IDMoneda);
+            var condicionesdepago = await _repositorioCondicionesPago.ObtenerDetalleAsync(proveedor.IDCondicionesPago);
+            var IVA = await _repositorioTipoIva.ObtenerDetalleAsync(proveedor.IDTipoIVA);
+            var pais = await _repositorioPaises.ObtenerDetalleAsync(proveedor.IDPais);
+
+
+
+            ViewBag.metododepago = metododepago.Descripcion;
+            ViewBag.formapago= formadepago.Descripcion;
+            ViewBag.regimenfiscal = regimenfiscal.Descripcion;
+            ViewBag.estados = estados.Estado;
+            ViewBag.moneda = moneda.ClaveMoneda;
+            ViewBag.condicionesdepago = condicionesdepago.Descripcion;
+            ViewBag.IVA = IVA.Descripcion;
+            ViewBag.pais = pais.Pais;
+           
+
+
             if (proveedor == null)
             {
                 return NotFound();
@@ -72,6 +94,7 @@ namespace AQUA_CORE.Controllers.Compras
             Proveedor prov = new Proveedor();
             prov.Servicio = 10;
             prov.Tentrego = 10;
+
             var listaregimen = await _repositorioRegimenFiscal.ObtenerListado();
             ViewBag.IDRegimenFiscal = listaregimen;
 
@@ -104,18 +127,59 @@ namespace AQUA_CORE.Controllers.Compras
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Proveedor proveedor)
         {
-            if (ModelState.IsValid)
+            proveedor.Status = "Activo";
+            if (proveedor.cuentaContable == "")
             {
+                proveedor.cuentaContable = "?";
+            }
+            if (proveedor.Telefonouno == null)
+            {
+                proveedor.Telefonouno = "";
+            }
+            if (proveedor.Telefonodos== null)
+            {
+                proveedor.Telefonodos = "";
+            }
+
+
                 await _repositorioProveedor.CrearAsync(proveedor);
                 return RedirectToAction(nameof(Index));
-            }
-            return View(proveedor);
+
+
         }
 
         // GET: Proveedores/Edit/5
         public async Task<IActionResult> Edit(int id)
         {
+
+
             var proveedor = await _repositorioProveedor.ObtenerDetalleAsync(id);
+
+            var listaregimen = await _repositorioRegimenFiscal.ObtenerListado();
+            ViewBag.IDRegimenFiscal = listaregimen;
+
+            var listaestado = await _repositorioEstados.ObtenerListado();
+            ViewBag.IDEstado = listaestado;
+
+            var listaMetodoPago = await _repositorioMetodoPago.ObtenerListado();
+            ViewBag.IDMetodoPago = listaMetodoPago;
+
+            var listaformapago = await _repositorioFormaPago.ObtenerListado();
+            ViewBag.IDFormaPago = listaformapago;
+
+            var listacondicionespago = await _repositorioCondicionesPago.ObtenerListado();
+            ViewBag.IDCondicionesPago = listacondicionespago;
+
+            var listatipoiva = await _repositorioTipoIva.ObtenerListado();
+            ViewBag.IDTipoIVA = listatipoiva;
+
+            var listaPaises = await _repositorioPaises.ObtenerListado();
+            ViewBag.IDPais = listaPaises;
+
+            var listaamoneda = await _repositorioMoneda.ObtenerListadoAsync();
+            ViewBag.IDMoneda = listaamoneda;
+
+
             if (proveedor == null)
             {
                 return NotFound();
@@ -133,10 +197,16 @@ namespace AQUA_CORE.Controllers.Compras
             {
                 return NotFound();
             }
-
-            if (ModelState.IsValid)
+            if (proveedor.Telefonouno == null)
             {
-                try
+                proveedor.Telefonouno = "";
+            }
+            if (proveedor.Telefonodos == null)
+            {
+                proveedor.Telefonodos = "";
+            }
+
+            try
                 {
                     await _repositorioProveedor.ModificarAsync(proveedor);
                 }
@@ -147,9 +217,9 @@ namespace AQUA_CORE.Controllers.Compras
                     Console.WriteLine(ex.Message);
                 }
                 return RedirectToAction(nameof(Index));
-            }
+         
 
-            return View(proveedor);
+     
         }
 
         // GET: Proveedores/Delete/5

@@ -11,18 +11,18 @@
         <div class="card-header">Editar Concepto </div>
         <div class="card-body">
 
-    <hr />
-    <div class="row">
-        <div class="col-md-4">
-            <form asp-action="Editar">
-                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                <input type="hidden" asp-for="IDCarrito" />
+            <hr />
+            <div class="row">
+                <div class="col-md-4">
+                    <form asp-action="Editar" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="IDCarrito" />
 
                         @* <div class="form-group">
-                            <label class="control-label">Concepto</label>
-                            <p class="form-control-plaintext">@Model.IDConcepto</p>  <!-- Mostrar el concepto sin editar -->
+                        <label class="control-label">Concepto</label>
+                        <p class="form-control-plaintext">@Model.IDConcepto</p>  <!-- Mostrar el concepto sin editar -->
                         </div> *@
-                        
+
 
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="Nota" class="control-label">Nota</label>
@@ -47,22 +47,25 @@
                         </div>
 
 
-                <br />
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <input type="submit" value="Guardar" class="btn btn-primary" /> |
+                        <br />
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <input type="submit" value="Guardar" class="btn btn-primary" /> |
                             <a asp-action="CarritoC" class="btn btn-outline-secondary">Regresar a la lista</a>
+                        </div>
+
+                        
+                    </form>
                 </div>
-            </form>
+            </div>
         </div>
     </div>
-        </div>
-        </div>
 </div>
-    @section Scripts {
-        @{
-            await Html.RenderPartialAsync("_ValidationScriptsPartial");
-            <partial name="_ValidationScriptsPartial" />
-            /*se hace uso de la librería JQuery*/
-        }
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+        /*se hace uso de la librería JQuery*/
     }
+}
 

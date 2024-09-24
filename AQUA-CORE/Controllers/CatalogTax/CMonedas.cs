@@ -3,16 +3,21 @@ using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 using AQUA_CORE.Models;
 using AQUA_CORE.Servicios;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
 
 namespace AQUA_CORE.Controllers
 {
     public class CMonedas : Controller
     {
         private readonly IRepositorioMoneda _repositorioMoneda;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-        public CMonedas(IRepositorioMoneda repositorioMoneda)
+        public CMonedas(IRepositorioMoneda repositorioMoneda, IPdfServicioCatalogo pdfService)
         {
             _repositorioMoneda = repositorioMoneda;
+            _pdfService = pdfService;
         }
 
         // GET: CMonedas
@@ -142,6 +147,43 @@ namespace AQUA_CORE.Controllers
                 return View("Error");
             }
         }
+
+        public async Task<IActionResult> GenerarReportePDFMonedas()
+        {
+            // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
+            IEnumerable<CMonedum> enumerableAlgoritmos = await _repositorioMoneda.ObtenerListadoAsync();
+            List<CMonedum> listadoAlgoritmos = enumerableAlgoritmos.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoAlgoritmos);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteMonedas.pdf");
+        }
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+                var algoritmosVista = await _repositorioMoneda.ObtenerListadoAsync();
+                var stream = await _repositorioMoneda.GenerarCatalogoExcelAsync(algoritmosVista, datosEmpresa.NombreEmpresa);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_moneda.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Monedas en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
+
 
     }
 }
