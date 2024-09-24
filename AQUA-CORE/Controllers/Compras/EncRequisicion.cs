@@ -33,15 +33,24 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioCarritoC _repositorioCarritoC;
         private readonly IRepositorioDetrequisicion _repositorioDetrequisicion;
         private readonly IRepositorioProveedores _repositorioProveedores;
+        private readonly IRepositorioMetodoPago _repositorioMetodoPago;
+        private readonly IRepositorioCondicionesPago _repositorioCondicionesPago;
+        private readonly IRepositorioFormaPago _repositorioFormaPago;
+        private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
 
-        public EncRequisicionController(IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion repositorioDetrequisicion, IRepositorioCarritoC RepositorioCarritoC, IRepositorioProveedores RepositorioProveedores)
+        public EncRequisicionController(IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion repositorioDetrequisicion,
+            IRepositorioCarritoC RepositorioCarritoC, IRepositorioProveedores RepositorioProveedores, IRepositorioMetodoPago RepositorioMetodoPago,
+            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI)
         {
 
             this._repositoriorequisicion = Repositoriorequisicion;
             this._repositorioCarritoC = RepositorioCarritoC;
             this._repositorioDetrequisicion = repositorioDetrequisicion;
             this._repositorioProveedores = RepositorioProveedores;
-
+            this._repositorioMetodoPago = RepositorioMetodoPago;
+            this._repositorioCondicionesPago = RepositorioCondicionesPago;
+            this._repositorioFormaPago = RepositorioFormaPago;
+            this._repositorioUsoCFDI = repositorioUsoCFDI;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -72,6 +81,19 @@ namespace AQUA_CORE.Controllers
             IEnumerable<Proveedor> listado = await _repositorioProveedores.ObtenerListado();
             ViewBag.Proveedores = listado;
 
+
+            IEnumerable<CMetodopago> listadoMP = await _repositorioMetodoPago.ObtenerListado();
+            ViewBag.Metodopago = listadoMP;
+
+            IEnumerable<CCondicionesPago> listadoCP = await _repositorioCondicionesPago.ObtenerListado();
+            ViewBag.CondicionesPago = listadoCP;
+
+            IEnumerable<CFormapago> listadoFP = await _repositorioFormaPago.ObtenerListado();
+            ViewBag.FormaPago = listadoFP;
+
+            IEnumerable<CUsocfdi> listadoUCFDI = await _repositorioUsoCFDI.ObtenerListado();
+            ViewBag.UsoCFDI = listadoUCFDI;
+           
             ///hacer com,bo para metodo de pago
             ///combo de condiciones de pago
             ///combo forma de pago
@@ -123,6 +145,11 @@ namespace AQUA_CORE.Controllers
 
             catch (Exception ex)
             {
+                ViewBag.Metodopago = await _repositorioMetodoPago.ObtenerListado();
+                ViewBag.CondicionesPago = await _repositorioCondicionesPago.ObtenerListado();
+                ViewBag.FormaPago = await _repositorioFormaPago.ObtenerListado();
+                ViewBag.UsoCFDI = await _repositorioUsoCFDI.ObtenerListado();
+
                 Console.WriteLine($"Error al insertar datos: {ex.Message}");
                 ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
 

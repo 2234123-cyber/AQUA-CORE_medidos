@@ -43,6 +43,94 @@
                             <span asp-validation-for="Observacion" class="text-danger"></span>
                         </div>
 
+
+
+                        @{
+
+                            List<CMetodopago> listadoMP = ViewBag.Metodopago as List<AQUA_CORE.Models.CMetodopago>; ;
+                        }
+                        <div class="form-group">
+                            <label asp-for="IDMetodoPago" class="control-label">Método Pago</label>
+                            <select id="IDMetodoPago" name="IDMetodoPago" class="form-control">
+                                @foreach (CMetodopago item in listadoMP)
+                                {
+                                    <option value="@item.IDMetodoPago">@item.Descripcion</option>
+                                }
+                                <!-- Agrega más opciones según sea necesario -->
+                            </select>
+
+
+
+                            <span asp-validation-for="IDMetodoPago" class="text-danger"></span>
+
+                        </div>
+
+
+                        @{
+
+                            List<CCondicionesPago> listadoCP = ViewBag.CondicionesPago as List<AQUA_CORE.Models.CCondicionesPago>; ;
+                        }
+                        <div class="form-group">
+                            <label asp-for="IDCondicionesPago" class="control-label">Condiciones Pago</label>
+                            <select id="IDCondicionesPago" name="IDCondicionesPago" class="form-control">
+                                @foreach (CCondicionesPago item in listadoCP)
+                                {
+                                    <option value="@item.id_condicionesPago">@item.Descripcion</option>
+                                }
+                                <!-- Agrega más opciones según sea necesario -->
+                            </select>
+
+
+
+                            <span asp-validation-for="IDCondicionesPago" class="text-danger"></span>
+
+                        </div>
+
+
+
+                        @{
+
+                            List<CFormapago> listadoFP = ViewBag.FormaPago as List<AQUA_CORE.Models.CFormapago>; ;
+                        }
+                        <div class="form-group">
+                            <label asp-for="IDFormaPago" class="control-label">Forma Pago</label>
+                            <select id="IDFormaPago" name="IDFormaPago" class="form-control">
+                                @foreach (CFormapago item in listadoFP)
+                                {
+                                    <option value="@item.IDFormaPago">@item.Descripcion</option>
+                                }
+                                <!-- Agrega más opciones según sea necesario -->
+                            </select>
+
+
+
+                            <span asp-validation-for="IDFormaPago" class="text-danger"></span>
+
+                        </div>
+
+
+                        @{
+
+                            List<CUsocfdi> listadoUCFDI = ViewBag.UsoCFDI as List<AQUA_CORE.Models.CUsocfdi>; ;
+                        }
+                        <div class="form-group">
+                            <label asp-for="IDUsoCFDI" class="control-label">Uso CFDI</label>
+                            <select id="IDUsoCFDI" name="IDUsoCFDI" class="form-control">
+                                @foreach (CUsocfdi item in listadoUCFDI)
+                                {
+                                    <option value="@item.IDUsoCFDI">@item.Descripcion</option>
+                                }
+                                <!-- Agrega más opciones según sea necesario -->
+                            </select>
+
+
+
+                            <span asp-validation-for="IDUsoCFDI" class="text-danger"></span>
+
+                        </div>
+
+                        <br>
+
                         <table>
                             <tr>
                                 <th>
