@@ -33,6 +33,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="Controllers\CatalogoCompras\CatalogoCompras.rar" />
+    <None Remove="Controllers\CatalogTax\CatalogTax.rar" />
     <None Remove="Views\Shared\_Layout.rar" />
   </ItemGroup>
 
@@ -63,6 +65,9 @@
 
 
   <ItemGroup>
+    <Folder Include="Controllers\CatalogoCartaPorte\" />
+    <Folder Include="Controllers\CatalogoCompras\" />
+    <Folder Include="Migrations\" />
     <Folder Include="Servicios\NewFolder\" />
     <Folder Include="Views\NewFolder1\" />
     <Folder Include="wwwroot\Estilos\Vigma\NewFolder\" />
