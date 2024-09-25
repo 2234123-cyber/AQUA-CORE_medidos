@@ -14,7 +14,7 @@ namespace AQUA_CORE.Servicios
     public interface IRepositorioCarritoC
     {
         Task CrearAsync(CarritoC objCarritoC);
-        Task<IEnumerable<CarritoC>> ObtenerListado();
+        Task<IEnumerable<CarritoC>> ObtenerListado(string usuario);
 
         Task<IEnumerable<SelectListItem>> getcombo(int id);
         Task<IEnumerable<VCarritoC>> ObtenerListadoV(string usuario);
@@ -36,7 +36,7 @@ namespace AQUA_CORE.Servicios
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
 
-        public async Task<IEnumerable<CarritoC>> ObtenerListado()
+        public async Task<IEnumerable<CarritoC>> ObtenerListado(string usuario)
         {
             List<CarritoC> listado = new List<CarritoC>();
 
@@ -47,7 +47,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM carritoc"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM carritoc where usuario='"+usuario+"'"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -275,7 +275,7 @@ namespace AQUA_CORE.Servicios
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-
+                        updateCommand.Parameters.AddWithValue("@Value1", objCarritoC.IDCarrito);
                         updateCommand.Parameters.AddWithValue("@Value2", objCarritoC.Usuario);
                         updateCommand.Parameters.AddWithValue("@Value3", objCarritoC.IDConcepto);
                         updateCommand.Parameters.AddWithValue("@Value4", objCarritoC.Cantidad);

@@ -71,6 +71,7 @@ namespace AQUA_CORE.Servicios.Compras
                                     IDMoneda = (int)reader["IDMoneda"],
                                     IDFormaPago = (int)reader["IDFormaPago"],
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
+                                    IDUsoCFDI = (int)reader["IDUsoCFDI"],
                                     Status = reader["Status"] as string,
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
                                     Producto = reader["Producto"] as string,
@@ -109,9 +110,9 @@ namespace AQUA_CORE.Servicios.Compras
 
                     string insertQuery = @"
                     INSERT INTO proveedores 
-                    (IDRegimenFiscal, Empresa, Calle, NoExt, NoInt, Colonia, Municipio, CP, IDEstado, IDPais, IDMoneda, IDFormaPago, IDMetodoPago, Status, IDCondicionesPago, Producto, Confianza, Servicio, Tentrego, Calidad, Telefonouno, Telefonodos, RFC, IDTipoIVA, cuentaContable)
+                    (IDRegimenFiscal, Empresa, Calle, NoExt, NoInt, Colonia, Municipio, CP, IDEstado, IDPais, IDMoneda, IDFormaPago, IDMetodoPago,IDUsoCFDI, Status, IDCondicionesPago, Producto, Confianza, Servicio, Tentrego, Calidad, Telefonouno, Telefonodos, RFC, IDTipoIVA, cuentaContable)
                     VALUES 
-                    (@IDRegimenFiscal, @Empresa, @Calle, @NoExt, @NoInt, @Colonia, @Municipio, @CP, @IDEstado, @IDPais, @IDMoneda, @IDFormaPago, @IDMetodoPago, @Status, @IDCondicionesPago, @Producto, @Confianza, @Servicio, @Tentrego, @Calidad, @Telefonouno, @Telefonodos, @RFC, @IDTipoIVA, @cuentaContable)";
+                    (@IDRegimenFiscal, @Empresa, @Calle, @NoExt, @NoInt, @Colonia, @Municipio, @CP, @IDEstado, @IDPais, @IDMoneda, @IDFormaPago, @IDMetodoPago,@IDUsoCFDI, @Status, @IDCondicionesPago, @Producto, @Confianza, @Servicio, @Tentrego, @Calidad, @Telefonouno, @Telefonodos, @RFC, @IDTipoIVA, @cuentaContable)";
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
@@ -128,6 +129,7 @@ namespace AQUA_CORE.Servicios.Compras
                         insertCommand.Parameters.AddWithValue("@IDMoneda", proveedor.IDMoneda);
                         insertCommand.Parameters.AddWithValue("@IDFormaPago", proveedor.IDFormaPago);
                         insertCommand.Parameters.AddWithValue("@IDMetodoPago", proveedor.IDMetodoPago);
+                        insertCommand.Parameters.AddWithValue("@IDUsoCFDI", proveedor.IDUsoCFDI);
                         insertCommand.Parameters.AddWithValue("@Status", proveedor.Status);
                         insertCommand.Parameters.AddWithValue("@IDCondicionesPago", proveedor.IDCondicionesPago);
                         insertCommand.Parameters.AddWithValue("@Producto", proveedor.Producto);
@@ -161,7 +163,7 @@ namespace AQUA_CORE.Servicios.Compras
 
                     string updateQuery = @"
                     UPDATE proveedores 
-                    SET IDRegimenFiscal = @IDRegimenFiscal, Empresa = @Empresa, Calle = @Calle, NoExt = @NoExt, NoInt = @NoInt, Colonia = @Colonia, Municipio = @Municipio, CP = @CP, IDEstado = @IDEstado, IDPais = @IDPais, IDMoneda = @IDMoneda, IDFormaPago = @IDFormaPago, IDMetodoPago = @IDMetodoPago, Status = @Status, IDCondicionesPago = @IDCondicionesPago, Producto = @Producto, Confianza = @Confianza, Servicio = @Servicio, Tentrego = @Tentrego, Calidad = @Calidad, Telefonouno = @Telefonouno, Telefonodos = @Telefonodos, RFC = @RFC, IDTipoIVA = @IDTipoIVA, cuentaContable = @cuentaContable
+                    SET IDRegimenFiscal = @IDRegimenFiscal, Empresa = @Empresa, Calle = @Calle, NoExt = @NoExt, NoInt = @NoInt, Colonia = @Colonia, Municipio = @Municipio, CP = @CP, IDEstado = @IDEstado, IDPais = @IDPais, IDMoneda = @IDMoneda, IDFormaPago = @IDFormaPago, IDMetodoPago = @IDMetodoPago, IDUsoCFDI = @IDUsoCFDI, Status = @Status, IDCondicionesPago = @IDCondicionesPago, Producto = @Producto, Confianza = @Confianza, Servicio = @Servicio, Tentrego = @Tentrego, Calidad = @Calidad, Telefonouno = @Telefonouno, Telefonodos = @Telefonodos, RFC = @RFC, IDTipoIVA = @IDTipoIVA, cuentaContable = @cuentaContable
                     WHERE IDProveedor = @IDProveedor";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -180,6 +182,7 @@ namespace AQUA_CORE.Servicios.Compras
                         updateCommand.Parameters.AddWithValue("@IDMoneda", proveedor.IDMoneda);
                         updateCommand.Parameters.AddWithValue("@IDFormaPago", proveedor.IDFormaPago);
                         updateCommand.Parameters.AddWithValue("@IDMetodoPago", proveedor.IDMetodoPago);
+                        updateCommand.Parameters.AddWithValue("@IDUsoCFDI", proveedor.IDUsoCFDI);
                         updateCommand.Parameters.AddWithValue("@Status", proveedor.Status);
                         updateCommand.Parameters.AddWithValue("@IDCondicionesPago", proveedor.IDCondicionesPago);
                         updateCommand.Parameters.AddWithValue("@Producto", proveedor.Producto);
@@ -241,6 +244,7 @@ namespace AQUA_CORE.Servicios.Compras
                                     IDMoneda = (int)reader["IDMoneda"],
                                     IDFormaPago = (int)reader["IDFormaPago"],
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
+                                    IDUsoCFDI = (int)reader["IDUsoCFDI"],
                                     Status = reader["Status"] as string,
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
                                     Producto = reader["Producto"] as string,
@@ -326,6 +330,7 @@ namespace AQUA_CORE.Servicios.Compras
                                     IDMoneda = (int)reader["IDMoneda"],
                                     IDFormaPago = (int)reader["IDFormaPago"],
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
+                                    IDUsoCFDI = (int)reader["IDUsoCFDI"],
                                     Status = reader["Status"] as string,
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
                                     Producto = (string)reader["Producto"],
@@ -378,22 +383,21 @@ namespace AQUA_CORE.Servicios.Compras
         public async Task<IEnumerable<SelectListItem>> GetComboProveedores(int IDProveedor)
 
         {
-            IEnumerable<SelectListItem> listaresultado = new List<SelectListItem>();
+            List<SelectListItem> listaresultado = new List<SelectListItem>();
 
             var listaproveedor = await ObtenerListado();
 
             foreach (Proveedor elemento in listaproveedor)
             {
-                SelectListItem elemenr = new SelectListItem();
-                elemenr.Value = elemento.IDProveedor.ToString();
-                elemenr.Text = elemento.Empresa;
-                if (elemento.IDProveedor == IDProveedor)
+                SelectListItem elementoSelect = new SelectListItem
                 {
-                    elemenr.Selected = true;
-                }
-                listaresultado.Append(elemenr);
+                    Value = elemento.IDProveedor.ToString(),
+                    Text = elemento.Empresa,
+                    Selected = elemento.IDProveedor == IDProveedor // Se puede inicializar directamente
+                };
+
+                listaresultado.Add(elementoSelect); // Agrega el elemento a la lista
             }
-         
 
             return listaresultado;
         }

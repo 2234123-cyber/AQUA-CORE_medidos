@@ -47,7 +47,7 @@ namespace AQUA_CORE.Models
 
 
         [Required(ErrorMessage = "El campo IVA es requerido")]
-        public byte IVA { get; set; }
+        public bool IVA { get; set; }
 
 
 

@@ -166,7 +166,7 @@ namespace AQUA_CORE.Controllers
                 carrito.Usuario = user.Id;  // Asignamos el nombre de usuario
                 carrito.Cantidad = Cantidad;
                 carrito.IDConcepto = IDConcepto;
-                // Insertar carrito en base de datos
+                carrito.Nota = "";
                 await _repositorioCarritoC.CrearAsync(carrito);
 
                 return RedirectToAction("CarritoC");
@@ -274,13 +274,17 @@ namespace AQUA_CORE.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> EdititemAsync (int id, decimal cantidad, string nota, decimal precio)
+        public async Task<IActionResult> Edititem (int id, decimal cantidad, string nota, decimal precio)
         {
+            if (nota==null)
+            {
+                nota = "";
+            }
             var carrito = await _repositorioCarritoC.ObtenerDetalleAsync(id);
             carrito.Precio = precio;
             carrito.Cantidad = cantidad;
             carrito.Nota=nota;
-            
+           
 
 
             try

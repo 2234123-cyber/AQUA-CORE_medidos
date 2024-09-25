@@ -24,12 +24,13 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using AQUA_CORE.Models.Compras;
 using AQUA_CORE.Servicios.Compras;
 using System.Security.Claims;
+using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 
 namespace AQUA_CORE.Controllers
 {
     public class EncRequisicionController : Controller
     {
-
+        private readonly IRepositorioProveedores _repositorioProveedor;
         private readonly IRepositorioEncrequisicion _repositoriorequisicion;
         private readonly IRepositorioCarritoC _repositorioCarritoC;
         private readonly IRepositorioDetrequisicion _repositorioDetrequisicion;
@@ -39,11 +40,11 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioFormaPago _repositorioFormaPago;
         private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
 
-        public EncRequisicionController(IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion repositorioDetrequisicion,
+        public EncRequisicionController(IRepositorioProveedores repositorioProveedor, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion repositorioDetrequisicion,
             IRepositorioCarritoC RepositorioCarritoC, IRepositorioProveedores RepositorioProveedores, IRepositorioMetodoPago RepositorioMetodoPago,
             IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI)
         {
-
+            _repositorioProveedor = repositorioProveedor;
             this._repositoriorequisicion = Repositoriorequisicion;
             this._repositorioCarritoC = RepositorioCarritoC;
             this._repositorioDetrequisicion = repositorioDetrequisicion;
@@ -76,25 +77,27 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> Crear(int IDProveedor)
         {
+            var proveedor = await _repositorioProveedor.ObtenerDetalleAsync(IDProveedor);
+
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             // Obtener los conceptos desde el repositorio de carrito
             var conceptosCarrito = await _repositorioCarritoC.ObtenerListadoV(userId);
             ViewBag.Carrito = conceptosCarrito;
-            IEnumerable<Proveedor> listado = await _repositorioProveedores.ObtenerListado();
+            IEnumerable<SelectListItem> listado = await _repositorioProveedores.GetComboProveedores(IDProveedor);
             ViewBag.Proveedores = listado;
+            ViewData["Proveedores"] = listado;
 
-
-            IEnumerable<CMetodopago> listadoMP = await _repositorioMetodoPago.ObtenerListado();
+            IEnumerable<SelectListItem> listadoMP = await _repositorioMetodoPago.getcombo(proveedor.IDMetodoPago);
             ViewBag.Metodopago = listadoMP;
 
-            IEnumerable<CCondicionesPago> listadoCP = await _repositorioCondicionesPago.ObtenerListado();
+            IEnumerable<SelectListItem> listadoCP = await _repositorioCondicionesPago.GetCombo(proveedor.IDCondicionesPago);
             ViewBag.CondicionesPago = listadoCP;
 
-            IEnumerable<CFormapago> listadoFP = await _repositorioFormaPago.ObtenerListado();
+            IEnumerable<SelectListItem> listadoFP = await _repositorioFormaPago.getcombo(proveedor.IDFormaPago);
             ViewBag.FormaPago = listadoFP;
 
-            IEnumerable<CUsocfdi> listadoUCFDI = await _repositorioUsoCFDI.ObtenerListado();
+            IEnumerable<SelectListItem> listadoUCFDI = await _repositorioUsoCFDI.getcombo(proveedor.IDUsoCFDI);
             ViewBag.UsoCFDI = listadoUCFDI;
            
             ///hacer com,bo para metodo de pago
@@ -106,43 +109,59 @@ namespace AQUA_CORE.Controllers
 
 
         [HttpPost]
-        public async Task<IActionResult> Crear(Encrequisicion modeloEncrequisicion, List<Detrequisicion> detalles)
+        public async Task<IActionResult> Crear(Encrequisicion modeloEncrequisicion )
         {
+
+            modeloEncrequisicion.Fecha = DateTime.Now;
+            modeloEncrequisicion.Status = "Activo";
+
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             try
             {
                 // Inserta el encabezado y obtiene el ID del encabezado recién insertado
 
-                int idRequisicion = await _repositoriorequisicion.CrearAsync(modeloEncrequisicion);
+                var nuevoRegistro = await _repositoriorequisicion.CrearAsync(modeloEncrequisicion);
 
                 // Insertar detalles
-                foreach (var detalle in detalles)
+                try
                 {
-                    var detalleRequisicion = new Detrequisicion
+                    
+                    List<Detrequisicion> listaresultado = new List<Detrequisicion>();
+
+                    var listadoCarrito = await _repositorioCarritoC.ObtenerListado(userId);
+
+                    foreach (CarritoC c in listadoCarrito)
                     {
-                        IDRequisicion = idRequisicion,
-                        IDConcepto = detalle.IDConcepto,
-                        Cantidad = detalle.Cantidad,
-                        Costo = detalle.Costo,
-                        Descuento = 0,
-                        Importe = detalle.Importe,
-                        IVA = 0,
-                        ImporteIVA = 0,
-                        ImporteTotal = 0,
-                        Nota = detalle.Nota,
-                        IDRubro = 0,
-                        Suministro = 0,
-                        Status = "",
-                        Rubro = ""
+                        Detrequisicion elementoSelect = new Detrequisicion
+                        {
+                            IDRequisicion = nuevoRegistro,
+                            IDConcepto = c.IDConcepto,
+                            Cantidad = c.Cantidad,
+                            Costo = c.Precio,
+                            Descuento = 0,
+                            Importe = (c.Cantidad * c.Precio),
+                            IVA = false,
+                            ImporteIVA = 0,
+                            ImporteTotal = (c.Cantidad * c.Precio),
+                            Nota = c.Nota,
+                            IDRubro = 0,
+                            Suministro = 0,
+                            Status = "Activo",
+                            Rubro = " "
 
 
 
-                    };
+                        };
 
-                    await _repositorioDetrequisicion.CrearAsync(detalleRequisicion);
+                        //listaresultado.Add(elementoSelect);
+                        await _repositorioDetrequisicion.CrearAsync(elementoSelect);
+                    }
                 }
+                catch (Exception e)
+                {
 
+                }
                 Console.WriteLine("Datos insertados correctamente");
                 return RedirectToAction("Index");
 
