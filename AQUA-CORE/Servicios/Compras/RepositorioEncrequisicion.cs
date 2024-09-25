@@ -16,12 +16,14 @@ namespace AQUA_CORE.Servicios
         Task<int> CrearAsync(Encrequisicion objEncrequisicion);
 
         Task<IEnumerable<Encrequisicion>> ObtenerListado();
-
+        Task<IEnumerable<VEncrequisicion>> ObtenerListadoV();
 
         Task ModificarAsync(Encrequisicion objEncrequisicion);
-        Task<Encrequisicion> ObtenerDetalleAsync(string id);
-        Task EliminarAsync(string id);
+        Task<Encrequisicion> ObtenerDetalle(int id);
+        Task<VEncrequisicion> VObtenerDetalle(int id);
 
+        Task<IEnumerable<VDetrequisicion>> VObtenerDetalleAsync(int id);
+       
 
     }
 
@@ -32,6 +34,112 @@ namespace AQUA_CORE.Servicios
         public RepositorioEncrequisicion(IConfiguration configuration)
         {
             connectionString = configuration.GetConnectionString("ConexionMySql");
+        }
+
+        public async Task<Encrequisicion> ObtenerDetalle(int id)
+        {
+            Encrequisicion encrequi = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM encrequisicion WHERE idrequisicion = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                encrequi = new Encrequisicion
+
+                                {
+                                    IDRequisicion = (int)reader["IDRequisicion"],
+                                    Fecha = (DateTime)reader["Fecha"],
+                                    FechaRequiere = (DateTime)reader["FechaRequiere"],
+                                    IDProveedor = (int)reader["IDProveedor"],
+                                    IDFormaPago = (int)reader["IDFormaPago"],
+                                    IDMoneda = (int)reader["IDMoneda"],
+                                    Observacion = (string)reader["Observacion"],
+                                    Subtotal = (int)reader["Subtotal"],
+                                    IVA = (int)reader["IVA"],
+                                    IDMetodoPago = (int)reader["IDMetodoPago"],
+                                    IDCondicionesPago = (int)reader["IDCondicionesPago"],
+                                    Status = (string)reader["Status"],
+                                    UserID = (string)reader["UserID"],
+                                    TipoCambio = (int)reader["TipoCambio"],
+                                    IDUsoCFDI = (int)reader["IDUsoCFDI"]
+                                  
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return encrequi;
+        }
+        public async Task<VEncrequisicion> VObtenerDetalle(int id)
+        {
+            VEncrequisicion encrequi = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vencrequisicion WHERE idrequisicion = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                encrequi = new VEncrequisicion
+
+                                {
+                                    IDRequisicion = (int)reader["IDRequisicion"],
+                                    Fecha = (DateTime)reader["Fecha"],
+                                    FechaRequiere = (DateTime)reader["FechaRequiere"],
+                                    Proveedor = (string)reader["Proveedor"],
+                                    FormaPago = (string)reader["FormaPago"],
+                                    //IDMoneda = (int)reader["IDMoneda"],
+                                    Observacion = (string)reader["Observacion"],
+                                    Subtotal = (decimal)reader["Subtotal"],
+                                    IVA = (decimal)reader["IVA"],
+                                    Total = (decimal)reader["Total"],
+                                    MetodoPago = (string)reader["MetodoPago"],
+                                    CondicionesPago = (string)reader["CondicionesPago"],
+                                    Status = (string)reader["Status"],
+                                    Usuario = (string)reader["Usuario"],
+                                    TipoCambio = (decimal)reader["TipoCambio"],
+                                    UsoCFDI = (string)reader["UsoCFDI"]
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return encrequi;
         }
 
         public async Task<IEnumerable<Encrequisicion>> ObtenerListado()
@@ -71,9 +179,67 @@ namespace AQUA_CORE.Servicios
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
                                     Status = (string)reader["Status"],
-                                    UserID = (int)reader["UserID"],
+                                    UserID = (string)reader["UserID"],
                                     TipoCambio = (decimal)reader["TipoCambio"],
                                     IDUsoCFDI = (int)reader["IDUsoCFDI"]
+
+                                };
+
+                                listado.Add(objEncrequisicion);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+        public async Task<IEnumerable<VEncrequisicion>> ObtenerListadoV()
+        {
+            List<VEncrequisicion> listado = new List<VEncrequisicion>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vencrequisicion"; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                VEncrequisicion objEncrequisicion = new VEncrequisicion
+
+                                {
+                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                    IDRequisicion = (int)reader["IDRequisicion"],
+                                    Fecha = (DateTime)reader["Fecha"],
+                                    FechaRequiere = (DateTime)reader["FechaRequiere"],
+                                    Proveedor = (string)reader["Proveedor"],
+                                    FormaPago = (string)reader["FormaPago"],
+                                    //IDMoneda = (int)reader["IDMoneda"],
+                                    Observacion = (string)reader["Observacion"],
+                                    Subtotal = (decimal)reader["Subtotal"],
+                                    IVA = (decimal)reader["IVA"],
+                                    Total = (decimal)reader["Total"],
+                                    MetodoPago = (string)reader["MetodoPago"],
+                                    CondicionesPago = (string)reader["CondicionesPago"],
+                                    Status = (string)reader["Status"],
+                                    Usuario = (string)reader["Usuario"],
+                                    TipoCambio = (decimal)reader["TipoCambio"],
+                                    UsoCFDI = (string)reader["UsoCFDI"]
 
                                 };
 
@@ -181,10 +347,10 @@ namespace AQUA_CORE.Servicios
             }
         }
 
-
-        public async Task<Encrequisicion> ObtenerDetalleAsync(string id)
+        public async Task<IEnumerable<VDetrequisicion>> VObtenerDetalleAsync(int id)  
         {
-            Encrequisicion EncrequisicionDetalle = null;
+            List<VDetrequisicion> listado = new List<VDetrequisicion>();
+
 
             try
             {
@@ -192,39 +358,39 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM encrequisicion WHERE clave = @Value1";
-
+                    string selectQuery = "SELECT * FROM vdetrequisicion WHERE idrequisicion ="+ id;
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@Value1", id);
-
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
-                            if (await reader.ReadAsync())
+                            while (await reader.ReadAsync())
                             {
-                                EncrequisicionDetalle = new Encrequisicion
+                                VDetrequisicion objCarritoC = new VDetrequisicion
 
                                 {
+                                    IDDetRequisicion = (int)reader["IDDetRequisicion"],
                                     IDRequisicion = (int)reader["IDRequisicion"],
-                                    Fecha = (DateTime)reader["Fecha"],
-                                    FechaRequiere = (DateTime)reader["FechaRequiere"],
-                                    IDProveedor = (int)reader["IDProveedor"],
-                                    IDFormaPago = (int)reader["IDFormaPago"],
-                                    IDMoneda = (int)reader["IDMoneda"],
-                                    Observacion = (string)reader["Observacion"],
-                                    Subtotal = (decimal)reader["Subtotal"],
-                                    IVA = (decimal)reader["IVA"],
-                                    Total = (decimal)reader["Total"],
-                                    IDMetodoPago = (int)reader["IDMetodoPago"],
-                                    IDCondicionesPago = (int)reader["IDCondicionesPago"],
-                                    Status = (string)reader["Status"],
-                                    UserID = (int)reader["UserID"],
-                                    TipoCambio = (decimal)reader["TipoCambio"],
-                                    IDUsoCFDI = (int)reader["IDUsoCFDI"]
+
+                                    Concepto = (string)reader["Concepto"],
+                                    Cantidad = reader.GetDecimal(reader.GetOrdinal("Cantidad")),
+                                    Costo = reader.GetDecimal(reader.GetOrdinal("Costo")),
+                                    Descuento = reader.GetDecimal(reader.GetOrdinal("Descuento")),
+                                    Importe = reader.GetDecimal(reader.GetOrdinal("Importe")),
+                                    IVA = (bool)reader["IVA"],
+                                    ImporteIVA = reader.GetDecimal(reader.GetOrdinal("ImporteIVA")),
+                                    ImporteTotal = reader.GetDecimal(reader.GetOrdinal("ImporteTotal")),
+                                    Nota = (string)reader["Nota"],
+                                    Rubro = (string)reader["Rubro"],
+                                    Suministro = reader.GetDecimal(reader.GetOrdinal("Suministro")),
+                                    Status = (string)reader["Status"]
+
                                 };
+
+                                listado.Add(objCarritoC);
                             }
                         }
                     }
+                  
                 }
             }
             catch (Exception ex)
@@ -232,41 +398,41 @@ namespace AQUA_CORE.Servicios
                 Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
             }
 
-            return EncrequisicionDetalle;
+            return listado;
         }
 
-        public async Task EliminarAsync(string id)
-        {
-            try
-            {
-                using (MySqlConnection connection = new MySqlConnection(connectionString))
-                {
-                    await connection.OpenAsync();
+        //public async Task EliminarAsync(string id)
+        //{
+        //    try
+        //    {
+        //        using (MySqlConnection connection = new MySqlConnection(connectionString))
+        //        {
+        //            await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM encrequisicion WHERE IDRequisicion = @Value1";
-                    //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
+        //            string deleteQuery = "DELETE FROM encrequisicion WHERE IDRequisicion = @Value1";
+        //            //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
 
-                    using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
-                    {
-                        deleteCommand.Parameters.AddWithValue("@Value1", id);
-                        //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
-                        await deleteCommand.ExecuteNonQueryAsync();
-                    }
-                }
-            }
-            catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
-            {
-                Console.WriteLine($"El sector con la clave '{id}' no existe.");
-            }
-            catch (MySqlException ex)
-            {
-                Console.WriteLine($"Error al eliminar el sector: {ex.Message}");
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
-            }
-        }
+        //            using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
+        //            {
+        //                deleteCommand.Parameters.AddWithValue("@Value1", id);
+        //                //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
+        //                await deleteCommand.ExecuteNonQueryAsync();
+        //            }
+        //        }
+        //    }
+        //    catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
+        //    {
+        //        Console.WriteLine($"El sector con la clave '{id}' no existe.");
+        //    }
+        //    catch (MySqlException ex)
+        //    {
+        //        Console.WriteLine($"Error al eliminar el sector: {ex.Message}");
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
+        //    }
+        //}
 
 
 

@@ -58,7 +58,7 @@ namespace AQUA_CORE.Controllers
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
             //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
-            var listadoRegion = await _repositoriorequisicion.ObtenerListado();
+            var listadoRegion = await _repositoriorequisicion.ObtenerListadoV();
 
             var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
 
@@ -111,12 +111,12 @@ namespace AQUA_CORE.Controllers
         [HttpPost]
         public async Task<IActionResult> Crear(Encrequisicion modeloEncrequisicion )
         {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             modeloEncrequisicion.Fecha = DateTime.Now;
             modeloEncrequisicion.Status = "Activo";
-
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
+            modeloEncrequisicion.UserID = userId;
+           
             try
             {
                 // Inserta el encabezado y obtiene el ID del encabezado recién insertado
@@ -149,10 +149,10 @@ namespace AQUA_CORE.Controllers
                             Suministro = 0,
                             Status = "Activo",
                             Rubro = " "
+                            
 
 
-
-                        };
+                                                    };
 
                         //listaresultado.Add(elementoSelect);
                         await _repositorioDetrequisicion.CrearAsync(elementoSelect);
@@ -186,114 +186,18 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        public async Task<IActionResult> Editar(string id)
+      
+
+        public async Task<IActionResult> Detalles(int id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            var enc = await _repositoriorequisicion.VObtenerDetalle(id);
 
-            var ruta = await _repositoriorequisicion.ObtenerDetalleAsync(id);
+            var rutaDetalle = await _repositoriorequisicion.VObtenerDetalleAsync(id);
+            ViewBag.DetRequi = rutaDetalle;
 
-            if (ruta == null)
-            {
-                return NotFound();
-            }
 
-            return View(ruta);
+            return View(enc);
         }
-
-        [HttpPost]
-        public async Task<IActionResult> Editar(int id, Encrequisicion modeloEncrequisicion)
-        {
-            if (id != modeloEncrequisicion.IDRequisicion)
-            {
-                return NotFound();
-            }
-
-            if (!ModelState.IsValid)
-            {
-                return View(modeloEncrequisicion);
-            }
-
-            await _repositoriorequisicion.ModificarAsync(modeloEncrequisicion);
-
-            return RedirectToAction("Index");
-        }
-
-        public async Task<IActionResult> Detalles(string id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var rutaDetalle = await _repositoriorequisicion.ObtenerDetalleAsync(id);
-
-            if (rutaDetalle == null)
-            {
-                return NotFound();
-            }
-
-            return View(rutaDetalle);
-        }
-
-
-
-
-
-        public async Task<IActionResult> Eliminar(string id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            try
-            {
-                var sector = await _repositoriorequisicion.ObtenerDetalleAsync(id);
-                if (sector == null)
-                {
-                    return NotFound();
-                }
-
-                return View(sector);
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
-                return View("Error");
-            }
-        }
-
-
-        [HttpPost, ActionName("Eliminar")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ConfirmarEliminacion(string id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            try
-            {
-                var sector = await _repositoriorequisicion.ObtenerDetalleAsync(id);
-                if (sector == null)
-                {
-                    return NotFound();
-                }
-
-                await _repositoriorequisicion.EliminarAsync(id);
-                return RedirectToAction(nameof(Index));
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
-                return View("Error");
-            }
-        }
-
 
 
 
