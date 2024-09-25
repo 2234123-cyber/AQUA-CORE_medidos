@@ -3,148 +3,87 @@ using System.ComponentModel.DataAnnotations;
 
 namespace AQUA_CORE.Models.Padron
 {
-    public class VUsuario
-    {
-        [Display(Name = "Cuenta")]
-        public int Cuenta { get; set; }
 
-        [Display(Name = "Nombre")]
-        public string Nombre { get; set; }
+  
+        public class VUsuario
+        {
+            [Key]
+            public int IDUsuario { get; set; }
 
-        [Display(Name = "Catastral")]
-        public string Catastral { get; set; }
+            [Required]
+            public int Cuenta { get; set; }
 
-        [Display(Name = "Comunidad")]
-        public string Comunidad { get; set; }
+            [Required]
+            [StringLength(255)]
+            public string Nombre { get; set; }
 
-        [Display(Name = "Domicilio")]
-        public string Domicilio { get; set; }
+            public int IDCalle { get; set; }
 
-        [Display(Name = "Giro")]
-        public string Giro { get; set; }
+            [StringLength(255)]
+            public string Nombres { get; set; } // Nombre de la calle
 
-        [Display(Name = "Número Exterior")]
-        public string Numext { get; set; }
+            public int IDColonia { get; set; }
 
-        [Display(Name = "Número Interior")]
-        public string Numint { get; set; }
+            [StringLength(255)]
+            public string NombreAsentamiento { get; set; } // Nombre de la colonia
 
-        [Display(Name = "Estado del Predio")]
-        public string Estadopredio { get; set; }
+            public int IDComunidad { get; set; }
 
-        [Display(Name = "Código Postal")]
-        public string Cp { get; set; }
+            [StringLength(255)]
+            public string Comunidad { get; set; }
 
-        [Display(Name = "ID Colonia")]
-        public string Id_colonia { get; set; }
+            public int IDMunicipio { get; set; }
 
-        [Display(Name = "Colonia")]
-        public string Colonia { get; set; }
+            [StringLength(255)]
+            public string Descripcion { get; set; } // Descripción del municipio
 
-        [Display(Name = "RFC")]
-        public string Rfc { get; set; }
+            public int IDEstado { get; set; }
 
-        [Display(Name = "Municipio")]
-        public string Municipio { get; set; }
+            [StringLength(255)]
+            public string Estado { get; set; } // Estado
 
-        [Display(Name = "Fecha de Alta")]
-        public DateTime Fechaalta { get; set; }
+            public int IDPais { get; set; }
 
-        [Display(Name = "Fecha de Baja")]
-        public DateTime Fecha_baja { get; set; }
+            [StringLength(255)]
+            public string Pais { get; set; } // País
 
-        [Display(Name = "Fecha de Instalación")]
-        public DateTime Fechainst { get; set; }
+            [StringLength(5)]
+            public string Cp { get; set; } // Código Postal
 
-        [Display(Name = "Estado")]
-        public string Estado { get; set; }
+            [StringLength(10)]
+            public string Numext { get; set; } // Número exterior
 
-        [Display(Name = "Tipo de Usuario")]
-        public string TipoUsu { get; set; }
+            [StringLength(10)]
+            public string Numint { get; set; } // Número interior
 
-        [Display(Name = "Número de Medidor")]
-        public string Nodemedidor { get; set; }
+            [StringLength(500)]
+            public string Referencias { get; set; } // Referencias del usuario
 
-        [Display(Name = "Marca del Medidor")]
-        public string Marcamedidor { get; set; }
+            [StringLength(20)]
+            public string Telefono { get; set; }
 
-        [Display(Name = "Diámetro del Medidor")]
-        public string Diammedidor { get; set; }
+            [StringLength(20)]
+            public string Telefono2 { get; set; }
 
-        [Display(Name = "Sector")]
-        public string Sector { get; set; }
+            [StringLength(255)]
+            public string Email { get; set; }
 
-        public string Ruta { get; set; }
+            [StringLength(255)]
+            public string Password { get; set; }
 
-        public string Telefono { get; set; }
+            [StringLength(255)]
+            public string Pregsect { get; set; } // Pregunta de seguridad
 
-        public string Descripcion_cuota { get; set; }
+            [StringLength(255)]
+            public string Ressect { get; set; } // Respuesta de seguridad
 
-        [Display(Name = "requiere una descripción")]
-        public string Descripcion { get; set; }
+            public int IDUser { get; set; } // ID del usuario en la tabla 'user'
 
-        public string NumLec { get; set; }
+           
 
-        public string LecturaAct { get; set; }
+            
 
-        [Display(Name = "Lote")]
-        public string Lote { get; set; }
-
-        [Display(Name = "Manzana")]
-        public string Manzana { get; set; }
-
-        [Display(Name = "Región")]
-        public string Region { get; set; }
-
-        [Display(Name = "ID Comunidad")]
-        public string Id_comunidad { get; set; }
-
-        [Display(Name = "Convenio")]
-        public string Convenio { get; set; }
-
-        [Display(Name = "Mostrar")]
-        public string Mostrar { get; set; }
-
-        [Display(Name = "ID Tipo de Usuario")]
-        public string Id_tipo_usuario { get; set; }
-
-        [Display(Name = "Tarifa")]
-        public string Tarifa { get; set; }
-
-        [Display(Name = "Deuda de Agua")]
-        public string Deudaagua { get; set; }
-
-        [Display(Name = "Deuda de Alcantarillado")]
-        public string Deudaalcantarillado { get; set; }
-
-        [Display(Name = "Otros")]
-        public string Otros { get; set; }
-
-        [Display(Name = "Recargos")]
-        public string Recargos { get; set; }
-
-        [Display(Name = "Alcance de Consumo")]
-        public string Alcaconsumo { get; set; }
-
-        [Display(Name = "Crédito")]
-        public string Credito { get; set; }
-
-        [Display(Name = "Total")]
-        public decimal Total { get; set; }
-
-        [Display(Name = "Cambio de Medidor")]
-        public string CamMed { get; set; }
-
-        [Display(Name = "Dirección de Ubicación")]
-        public string DirUbi { get; set; }
-
-        [Display(Name = "Dirección Física")]
-        public string DirFis { get; set; }
-
-        [Display(Name = "Lectura Anterior")]
-        public string LecturaAnt { get; set; }
-
-        [Display(Name = "Requerimiento")]
-        public string Requeri { get; set; }
+            public int Numlec { get; set; } // Número de lecturas
+        }
     }
-}
+
