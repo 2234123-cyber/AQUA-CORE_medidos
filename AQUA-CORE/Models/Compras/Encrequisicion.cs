@@ -80,7 +80,7 @@ namespace AQUA_CORE.Models.Compras
 
         [Display(Name = " User ID ")]
         [Required(ErrorMessage = "El campo User ID es requerido")]
-        public int UserID { get; set; }
+        public string UserID { get; set; }
 
 
 
@@ -93,5 +93,88 @@ namespace AQUA_CORE.Models.Compras
         [Display(Name = "Uso CFDI ")]
         [Required(ErrorMessage = "El campo ID Uso CFDI es requerido")]
         public int IDUsoCFDI { get; set; }
+    }
+
+    public class VEncrequisicion
+    {
+
+        [Key]
+
+         public int IDRequisicion { get; set; }
+
+
+        public DateTime Fecha { get; set; }
+
+
+
+       
+       public DateTime FechaRequiere { get; set; }
+
+
+        
+        public string Proveedor { get; set; }
+
+
+
+        
+        public string FormaPago { get; set; }
+
+
+      
+        //public string Moneda { get; set; }
+
+
+
+       
+        public string Observacion { get; set; }
+
+
+
+       
+        public decimal Subtotal { get; set; }
+
+
+
+        
+        public decimal IVA { get; set; }
+
+
+
+        
+        public decimal Total { get; set; }
+
+
+
+        [Display(Name = "Metodo Pago ")]
+      
+        public string MetodoPago { get; set; }
+
+
+
+        [Display(Name = "Condiciones Pago ")]
+       
+        public string CondicionesPago { get; set; }
+
+
+
+       
+        public string Status { get; set; }
+
+
+
+       
+        public string Usuario { get; set; }
+
+
+
+        [Display(Name = " Tipo Cambio ")]
+   
+        public decimal TipoCambio { get; set; }
+
+
+
+        [Display(Name = "Uso CFDI ")]
+       
+        public string UsoCFDI { get; set; }
     }
 }
