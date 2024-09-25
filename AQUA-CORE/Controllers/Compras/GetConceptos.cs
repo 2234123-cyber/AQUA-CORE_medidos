@@ -42,9 +42,10 @@ namespace AQUA_CORE.Controllers
         private readonly UserManager<UsuarioCore> _userManager;
 
 
-        public GetConceptosController(IRepositorioConceptos repositorioconceptos, IRepositorioCarritoC RepositorioCarritoC, UserManager<UsuarioCore> userManager, IRepositorioProveedores RepositorioProveedores)
+        public GetConceptosController(IRepositorioConceptos repositorioconceptos, IRepositorioCarritoC RepositorioCarritoC, SignInManager<UsuarioCore> signInManager, UserManager<UsuarioCore> userManager, IRepositorioProveedores RepositorioProveedores)
         {
             _userManager = userManager;
+           
             this._repositorioConceptos = repositorioconceptos;
          
             //this._repositorioCompras = repositorioCompras;
@@ -56,9 +57,13 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            var user = await _userManager.GetUserAsync(User);
-            var userName = User.Identity.Name;
-           
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            // Obtener el objeto completo del usuario autenticado
+            var usuario = await _userManager.FindByIdAsync(userId);
+
+            //ViewBag.UsuarioR = usuario.Id;
+
             var listadoConceptos = await _repositorioConceptos.ListadoConceptosC();
 
             var ElementosPag = listadoConceptos.Skip((page - 1) * pageSize).Take(pageSize);
@@ -77,8 +82,13 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> CarritoC(int idproveedor)
         {
-           
-            var listadoCarrito = await _repositorioCarritoC.ObtenerListadoV();
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            // Obtener el objeto completo del usuario autenticado
+            var usuario = await _userManager.FindByIdAsync(userId);
+
+            //ViewBag.UsuarioR = usuario.Id;
+            var listadoCarrito = await _repositorioCarritoC.ObtenerListadoV(userId);
             ViewBag.Carrito = listadoCarrito;
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
@@ -89,44 +99,87 @@ namespace AQUA_CORE.Controllers
             return View(listadoCarrito);
         }
 
-     
+
+
+        //public async Task<IActionResult> AddCarrito(CarritoC carrito, decimal Cantidad, int IDConcepto, string Usuario)
+        //{
+        //    // Obtener el ID del usuario autenticado (ClaimTypes.NameIdentifier)
+        //    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        //    // Obtener el objeto completo del usuario autenticado
+        //    var usuario = await _userManager.FindByIdAsync(userId);
+
+        //    if (usuario != null)
+        //    {
+        //        // Asignar el nombre de usuario o cualquier otro campo que necesites al carrito
+        //        carrito.Usuario = usuario.UserName; // O usa cualquier otra propiedad del usuario que quieras guardar
+        //    }
+        //    //OBTENER EL ID DE USUARIO QUE INGRESA
+        //    carrito.Usuario = "";
+
+        //    carrito.Precio = 0;
+        //    carrito.Nota = "";
+        //    carrito.IDMoneda = 0;
+        //    carrito.Cantidad = Cantidad;
+        //    carrito.IDConcepto = IDConcepto;
+        //    carrito.IDProveedor = 0;
+        //    try
+        //    {
+        //        _repositorioCarritoC.CrearAsync(carrito);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Console.WriteLine($"Error al insertar datos: {ex.Message}");
+        //        ModelState.AddModelError(string.Empty, "Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente.");
+        //        return View(carrito);
+
+        //    }
+
+
+        //    return RedirectToAction("CarritoC");
+        //}
+
+
 
         public async Task<IActionResult> AddCarrito(CarritoC carrito, decimal Cantidad, int IDConcepto, string Usuario)
         {
+            // Obtener el ID del usuario autenticado
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             // Obtener el objeto completo del usuario autenticado
-            var usuario = await _userManager.FindByIdAsync(userId);
-            //OBTENER EL ID DE USUARIO QUE INGRESA
-            carrito.Usuario = "";
-         
-            carrito.Precio = 0;
-            carrito.Nota = "";
-            carrito.IDMoneda = 0;
-            carrito.Cantidad = Cantidad;
-            carrito.IDConcepto = IDConcepto;
-            carrito.IDProveedor = 0;
-            try
+            var user = await _userManager.FindByIdAsync(userId);
+
+
+            if (user != null)
             {
-                _repositorioCarritoC.CrearAsync(carrito);
+                // Añadir claim de NameIdentifier si no existe
+                var claims = await _userManager.GetClaimsAsync(user);
+                var nameIdentifierClaim = claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier);
+
+                if (nameIdentifierClaim == null)
+                {
+                    var claim = new Claim(ClaimTypes.NameIdentifier, user.Id.ToString());
+                    await _userManager.AddClaimAsync(user, claim);
+                }
+
+                // Asignar el usuario al carrito
+                carrito.Usuario = user.Id;  // Asignamos el nombre de usuario
+                carrito.Cantidad = Cantidad;
+                carrito.IDConcepto = IDConcepto;
+                carrito.Nota = "";
+                await _repositorioCarritoC.CrearAsync(carrito);
+
+                return RedirectToAction("CarritoC");
             }
-            catch (Exception ex)
+            else
             {
-                Console.WriteLine($"Error al insertar datos: {ex.Message}");
-                ModelState.AddModelError(string.Empty, "Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente.");
+                ModelState.AddModelError("", "Error obteniendo el usuario.");
                 return View(carrito);
-
             }
-
-
-            return RedirectToAction("CarritoC");
         }
 
 
-        
-
-
-        public async Task<IActionResult> Editar(string id)
+        public async Task<IActionResult> Editar(int id)
         {
             if (id == null)
             {
@@ -166,7 +219,7 @@ namespace AQUA_CORE.Controllers
 
 
 
-        public async Task<IActionResult> Eliminar(string id)
+        public async Task<IActionResult> Eliminar(int id)
         {
             if (id == null)
             {
@@ -195,7 +248,7 @@ namespace AQUA_CORE.Controllers
 
         [HttpPost, ActionName("Eliminar")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ConfirmarEliminacion(string id)
+        public async Task<IActionResult> ConfirmarEliminacion(int id)
         {
             if (id == null)
             {
@@ -219,6 +272,38 @@ namespace AQUA_CORE.Controllers
                 return View("Error");
             }
         }
+
+        [HttpPost]
+        public async Task<IActionResult> Edititem (int id, decimal cantidad, string nota, decimal precio)
+        {
+            if (nota==null)
+            {
+                nota = "";
+            }
+            var carrito = await _repositorioCarritoC.ObtenerDetalleAsync(id);
+            carrito.Precio = precio;
+            carrito.Cantidad = cantidad;
+            carrito.Nota=nota;
+           
+
+
+            try
+            {
+                // Registro de los valores recibidos
+                
+
+                
+
+                await _repositorioCarritoC.ModificarAsync(carrito);
+                return Json(new { success = true });
+            }
+            catch (Exception ex)
+            {
+                // Devolver el código de error y mensaje de excepción
+                return StatusCode(500, new { success = false, message = ex.Message });
+            }
+        }
+
     }
 
 }

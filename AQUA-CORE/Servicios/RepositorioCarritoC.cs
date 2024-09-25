@@ -1,4 +1,5 @@
-﻿using AQUA_CORE.Models.Compras;
+﻿using AQUA_CORE.Models;
+using AQUA_CORE.Models.Compras;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -13,14 +14,14 @@ namespace AQUA_CORE.Servicios
     public interface IRepositorioCarritoC
     {
         Task CrearAsync(CarritoC objCarritoC);
-        Task<IEnumerable<CarritoC>> ObtenerListado();
+        Task<IEnumerable<CarritoC>> ObtenerListado(string usuario);
 
         Task<IEnumerable<SelectListItem>> getcombo(int id);
-        Task<IEnumerable<VCarritoC>> ObtenerListadoV();
+        Task<IEnumerable<VCarritoC>> ObtenerListadoV(string usuario);
 
         Task ModificarAsync(CarritoC objCarritoC);
-        Task<CarritoC> ObtenerDetalleAsync(string id);
-        Task EliminarAsync(string id);
+        Task<CarritoC> ObtenerDetalleAsync(int id);
+        Task EliminarAsync(int id);
 
 
      
@@ -35,7 +36,7 @@ namespace AQUA_CORE.Servicios
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
 
-        public async Task<IEnumerable<CarritoC>> ObtenerListado()
+        public async Task<IEnumerable<CarritoC>> ObtenerListado(string usuario)
         {
             List<CarritoC> listado = new List<CarritoC>();
 
@@ -46,7 +47,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM carritoc"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM carritoc where usuario='"+usuario+"'"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -137,7 +138,7 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
-        public async Task<IEnumerable<VCarritoC>> ObtenerListadoV()
+        public async Task<IEnumerable<VCarritoC>> ObtenerListadoV(string usuario)
         {
             List<VCarritoC> listado = new List<VCarritoC>();
 
@@ -148,7 +149,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vcarritoc "; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM vcarritoc  where usuario='"+ usuario + "'"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -274,7 +275,7 @@ namespace AQUA_CORE.Servicios
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-
+                        updateCommand.Parameters.AddWithValue("@Value1", objCarritoC.IDCarrito);
                         updateCommand.Parameters.AddWithValue("@Value2", objCarritoC.Usuario);
                         updateCommand.Parameters.AddWithValue("@Value3", objCarritoC.IDConcepto);
                         updateCommand.Parameters.AddWithValue("@Value4", objCarritoC.Cantidad);
@@ -294,7 +295,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<CarritoC> ObtenerDetalleAsync(string id)
+        public async Task<CarritoC> ObtenerDetalleAsync(int id)
         {
             CarritoC CarritoCDetalle = null;
 
@@ -339,7 +340,7 @@ namespace AQUA_CORE.Servicios
             return CarritoCDetalle;
         }
 
-        public async Task EliminarAsync(string id)
+        public async Task EliminarAsync(int id)
         {
             try
             {

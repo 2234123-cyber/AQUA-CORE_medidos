@@ -1,5 +1,7 @@
 ﻿//REPOSITORIO COMUNIDAD
 using AQUA_CORE.Models;
+using AQUA_CORE.Models.Compras;
+using Google.Protobuf.WellKnownTypes;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -17,7 +19,7 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(CCondicionesPago objConPago);
         Task<IEnumerable<CCondicionesPago>> ObtenerListado();
 
-        Task<IEnumerable<SelectListItem>> getcombo(int id);
+        Task<IEnumerable<SelectListItem>> GetCombo(int id);
 
         Task ModificarAsync(CCondicionesPago objConPago);
         Task<CCondicionesPago> ObtenerDetalleAsync(int idConPago);
@@ -86,59 +88,28 @@ namespace AQUA_CORE.Servicios
 
             return listado;
         }
-        public async Task<IEnumerable<SelectListItem>> getcombo(int id)
+        public async Task<IEnumerable<SelectListItem>> GetCombo(int id)
         {
-            List<SelectListItem> listado = new List<SelectListItem>();
+            List<SelectListItem> listaresultado = new List<SelectListItem>();
 
-            try
+            var listaproveedor = await ObtenerListado();
+
+            foreach (CCondicionesPago elemento in listaproveedor)
             {
-
-                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                SelectListItem elementoSelect = new SelectListItem
                 {
-                    await connection.OpenAsync();
+                    Value = elemento.id_condicionesPago.ToString(),
+                    Text = elemento.Descripcion,
+                    Selected = elemento.id_condicionesPago == id // Se puede inicializar directamente
+                };
 
-                    string selectQuery = "SELECT * FROM c_condicionespago order by "; // Reemplaza con el nombre de tu tabla
-
-                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
-                    {
-                        using (var reader = await selectCommand.ExecuteReaderAsync())
-                        {
-                            while (await reader.ReadAsync())
-                            {
-                                SelectListItem option = new SelectListItem();
-                                bool sel = false;
-
-                                if (reader["id_condicionesPago"].ToString() == id.ToString())
-                                {
-                                    sel = true;
-                                }
-
-                                // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
-
-                                option.Value = (string)reader["id_condicionesPago"];
-                                option.Text = (string)reader["Descripcion"];
-                                option.Selected = sel;
-
-
-
-                                listado.Add(option);
-                            }
-                        }
-                    }
-                }
-
-            }
-            catch (Exception ex)
-            {
-                // Manejo de excepciones
-                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+                listaresultado.Add(elementoSelect); // Agrega el elemento a la lista
             }
 
-            return listado;
+            return listaresultado;
         }
 
-
-        public async Task CrearAsync(CCondicionesPago objConPago)
+            public async Task CrearAsync(CCondicionesPago objConPago)
         {
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
@@ -433,7 +404,7 @@ namespace AQUA_CORE.Servicios
             return nombreEmpresa;
         }
 
-
+        
     }
 
 }

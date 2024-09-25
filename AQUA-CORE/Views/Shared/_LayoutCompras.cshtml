@@ -1,4 +1,14 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNetCore.Identity;
+
+@inject UserManager<AQUA_CORE.Models.Administracion.UsuarioCore> UserManager
+@inject SignInManager<AQUA_CORE.Models.Administracion.UsuarioCore> SignInManager
+
+@{
+    var usuario = await UserManager.GetUserAsync(User); // Obtiene el usuario autenticado
+   
+}
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">

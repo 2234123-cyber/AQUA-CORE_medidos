@@ -34,14 +34,67 @@
                             <p class="help-block">Crear Fecha Requisición</p>
                             <span asp-validation-for="FechaRequiere" class="text-danger"></span>
                         </div>
-                        
 
+                        <div class="form-group">
+                            <label asp-for="IDProveedor" class="control-label">Proveedor</label>
+                            <select asp-for="IDProveedor" class="form-control" asp-items="ViewBag.Proveedores as IEnumerable<SelectListItem>">
+                                <option value="">Seleccione un proveedor</option>
+                            </select>
+                          <span asp-validation-for="IDProveedor" class="text-danger"></span>
+
+                        </div>
+
+                       
+                        <div class="form-group">
+                            <label asp-for="IDMetodoPago" class="control-label">Método Pago</label>
+                            <select asp-for="IDMetodoPago" class="form-control" asp-items="ViewBag.Metodopago as IEnumerable<SelectListItem>">
+                                <option value=""></option>
+                            </select>
+
+                            <span asp-validation-for="IDMetodoPago" class="text-danger"></span>
+
+                        </div>
+
+
+                        <div class="form-group">
+                            <label asp-for="IDCondicionesPago" class="control-label">Condiciones Pago</label>
+                            <select asp-for="IDCondicionesPago" class="form-control" asp-items="ViewBag.CondicionesPago as IEnumerable<SelectListItem>">
+                                <option value=""></option>
+                            </select>
+
+                            <span asp-validation-for="IDCondicionesPago" class="text-danger"></span>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <label asp-for="IDFormaPago" class="control-label">Forma Pago</label>
+                            <select asp-for="IDFormaPago" class="form-control" asp-items="ViewBag.FormaPago as IEnumerable<SelectListItem>">
+                                <option value=""></option>
+                            </select>
+
+                            <span asp-validation-for="IDFormaPago" class="text-danger"></span>
+
+                        </div>
+
+
+                        <div class="form-group">
+                            <label asp-for="IDUsoCFDI" class="control-label">Uso CFDI</label>
+                            <select asp-for="IDUsoCFDI" class="form-control" asp-items="ViewBag.UsoCFDI as IEnumerable<SelectListItem>">
+                                <option value=""></option>
+                            </select>
+
+                            <span asp-validation-for="IDUsoCFDI" class="text-danger"></span>
+
+                        </div>
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="Observacion" class="control-label">Observación</label>
                             <input asp-for="Observacion" class="form-control" />
                             <p class="help-block">Crear Observación</p>
                             <span asp-validation-for="Observacion" class="text-danger"></span>
                         </div>
+                        <br>
 
                         <table>
                             <tr>
@@ -142,3 +195,42 @@
 @section Scripts {
     @await Html.PartialAsync("_ValidationScriptsPartial")
 }
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+
+<script>
+    var urledit = '@Url.Action("Edititem", "GetConceptos")';
+
+    function ActualizarCarrito(id, numero) {
+
+        var nota = document.getElementById("Nota" + numero).value;
+        var cantidad = document.getElementById("Cantidad" + numero).value;
+        var Precio = document.getElementById("Precio" + numero).value;
+
+        $.ajax({
+            url: urledit,
+            type: "POST",
+            data: {
+                id: id,
+                cantidad: cantidad,
+                nota: nota,
+                Precio: Precio
+            },
+            success: function (response) {
+                if (response) {
+                    location.reload();
+
+
+                }
+            },
+            error: function (response) {
+                // manejar errores aquí si es necesario
+                console.log("Error al actualizar el carrito");
+            }
+        });
+    }
+
+
+
+
+</script>

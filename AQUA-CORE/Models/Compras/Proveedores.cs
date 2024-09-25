@@ -67,6 +67,11 @@ namespace AQUA_CORE.Models.Compras
         public int IDFormaPago { get; set; }
 
         [Required]
+        [Display(Name = "Uso CFDI")]
+
+        public int IDUsoCFDI { get; set; }
+
+        [Required]
         [Display(Name = "Metodo de pago")]
 
         public int IDMetodoPago { get; set; }

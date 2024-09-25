@@ -30,9 +30,9 @@
                     <div class="card h-100">
                         <div class="card-body">
                             <h5 class="card-title text-center">@Html.DisplayFor(modelItem => item.Descripcion)</h5>
-                            <form method="post" asp-action="AddCarrito" asp-controller="GetConceptos" asp-route-searchString="@ViewBag.SearchString">
+                            <form method="post" asp-action="AddCarrito" asp-controller="GetConceptos">
 
-                                <input type="hidden" name="Usuario" id="Usuario" value="@User.Identity.Name" />
+                                <input type="hidden" name="Usuario" id="Usuario" value="@ViewBag.UsuarioR" />
 
                                 <div class="mb-3">
                                     <label for="Cantidad" class="form-label">Cantidad</label>

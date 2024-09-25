@@ -24,6 +24,21 @@
         });
     });
 </script>
+<script>
+    $(document).ready(function () {
+        $("#Boton").click(function () {
+            var proveedorSeleccionado = $("#IDProveedor").val();
+            if (proveedorSeleccionado === "0") {
+                alert("Por favor, selecciona un proveedor.");
+                return; // Sal de la función si no hay proveedor seleccionado
+            }
+            // Redirige a la nueva URL en lugar de hacer una llamada AJAX
+            window.location.href = '@Url.Action("Crear", "EncRequisicion")?IDProveedor=' + proveedorSeleccionado;
+        });
+    });
+</script>
+
+
 
 @inject UserManager<AQUA_CORE.Models.Administracion.UsuarioCore> UserManager
 @inject SignInManager<AQUA_CORE.Models.Administracion.UsuarioCore> SignInManager
@@ -43,27 +58,28 @@
                 <span class="btn btn-primary btn-xs">Conceptos</span>
             </a>
         </h6>
-        @if (!User.IsInRole("Admin"))
+        @if (User.IsInRole("Admin"))
                             {
                 <p class="text-center">
-                    <a asp-controller="EncRequisicion" asp-action="Crear" class="btn btn-outline-primary btn-lg mr-2">
+
+                    <a class="btn btn-outline-info btn-lg mr-2" id="Boton" name="Boton">
                         <i class="fas fa-file-alt"></i> Generar Requisición
                     </a>
+
+
                     <a asp-controller="encordencompra" asp-action="Crear" class="btn btn-outline-warning btn-lg ml-2">
                         <i class="fas fa-shopping-cart"></i> Generar Orden de Compra
                     </a>
                 </p>
 
                             }
-
-            @{
-
-                List<Proveedor> lista = ViewBag.Proveedores as List<AQUA_CORE.Models.Compras.Proveedor>;
-            }
+           
+           
             <div class="form-group">
                 <label class="control-label">Proveedor</label>
-                <select id="idproveedor" name="idproveedor" class="form-control">
-                    @foreach (Proveedor item in lista)
+                <select id="IDProveedor" name="IDProveedor" class="form-control">
+                    <option value="0"></option>
+                    @foreach (Proveedor item in ViewBag.Proveedores)
                     {
                         <option value="@item.IDProveedor">@item.Empresa</option>
                     }
@@ -104,33 +120,37 @@
                             var contador = 0;
                             foreach (VCarritoC item in ViewBag.Carrito)
                             {
-                                <tr>
-                                    <td>@Html.DisplayFor(modelItem => item.concepto)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.rubro)</td>
-                                    <td>
-                                        <input type="text" class="form-control" id="Nota@contador" name="Nota" value="@ViewBag.nota" />
-                                    </td>
-                                    <td>
-                                        <input type="number" step="any" class="form-control" id="Cantidad@contador" name="Cantidad" value="@item.cantidad" />
-                                    </td>
-                                    <td>
-                                        <input type="number" step="any" class="form-control" id="Precio@contador" name="Precio" value="@item.precio" />
-                                    </td>
+                                string Nota = "Nota" + contador;
+                                string Cantidad = "Cantidad" + contador;
+                                string Precio = "Precio" + contador;
+                                    <tr>
+                                        <td>@Html.DisplayFor(modelItem => item.concepto)</td>
+                                        <td>@Html.DisplayFor(modelItem => item.rubro)</td>
+                                        <td>
+                                            <input type="text" class="form-control" id="@Nota" name="Nota" value="@item.nota" />
+                                        </td>
+                                        <td>
+                                            <input type="number" step="any" class="form-control" id="@Cantidad" name="Cantidad" value="@item.cantidad" />
+                                        </td>
+                                        <td>
+                                            <input type="number" step="any" class="form-control" id="@Precio" name="Precio" value="@item.precio" />
+                                        </td>
 
-                                    <td style="margin-bottom: 15px;">
-                                        <a asp-action="Editar" asp-route-id="@item.idcarrito">
-                                            <i class="fa fa-save" style="font-size: 24px;"></i>
-                                        </a>
+                                        <td style="margin-bottom: 15px;">
+                                            <a class="edit" onclick="ActualizarCarrito(@item.idcarrito,@contador )">
+                                                <i class="fa fa-save"></i>
 
-
-                                        <a asp-action="Eliminar" asp-route-id="@item.idcarrito">
-                                            <i class="tbl_del_btn fa fa-trash" style="font-size: 24px;"></i>
-                                        </a>
-                                    </td>
+                                            </a>
 
 
+                                            <a asp-action="Eliminar" asp-route-id="@item.idcarrito">
+                                                <i class="tbl_del_btn fa fa-trash" style="font-size: 24px;"></i>
+                                            </a>
+                                        </td>
 
-                                </tr>
+
+
+                                    </tr>
                                 contador++;
                             }
                         }
@@ -172,34 +192,61 @@ else
 
 
 <script src="~/lib/jquery/dist/jquery.min.js"></script>
-<script>
-    var url = '@Url.Action("Deleteitem", "CarritoC")';
-    $('.delete').click(function () {
-        var row = $(this).closest('tr');
-        $.post(url, { id: $(this).data('id') }, function (response) {
-            if (response) {
-                location.reload();
-                row.remove();
-            }
-        }).fail(function (response) {
-            // display error message?
-        });
-    });
-</script>
+
 
 <script>
-    var urledit = '@Url.Action("Edititem", "CarritoC")';
+    var urledit = '@Url.Action("Edititem", "GetConceptos")';
+
     function ActualizarCarrito(id, numero) {
+       
         var nota = document.getElementById("Nota" + numero).value;
         var cantidad = document.getElementById("Cantidad" + numero).value;
         var Precio = document.getElementById("Precio" + numero).value;
 
-        $.post(urledit, { id: id, cantidad: cantidad, nota: nota, Precio: Precio }, function (response) {
-            if (response) {
-                location.reload();
+        $.ajax({
+            url: urledit,
+            type: "POST",
+            data: {
+                id: id,
+                cantidad: cantidad,
+                nota: nota,
+                Precio: Precio
+            },
+            success: function (response) {
+                if (response) {
+                    location.reload();
+                }
+            },
+            error: function (response) {
+                // manejar errores aquí si es necesario
+                console.log("Error al actualizar el carrito");
             }
-        }).fail(function (response) {
-            // display error message?
         });
     }
+
+
+    
+ 
+</script>
+<script>
+    $(document).ready(function () {
+        $("#Boton").change(function () {
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("Crear", "EncRequisicion")',
+                dataType: 'html',
+                data: { IDProveedor: proveedorSeleccionado },
+                success: function (response) {
+                    $("#resultadoRequisicion").html(response);
+                },
+                error: function (xhr, status, error) {
+                    console.log("Error:", error);
+                    console.log("Status:", status);
+                    console.log("Response:", xhr.responseText);
+                }
+            });
+            return false;
+        });
+    });
+
 </script>
