@@ -2095,7 +2095,7 @@ public partial class DbA8c8a1Aquan6Context : DbContext
                 .HasColumnName("id_calle")
                 .UseCollation("utf8_general_ci");
             entity.Property(e => e.IdColonia).HasColumnName("id_colonia");
-            entity.Property(e => e.Idlocalidad).HasColumnName("IDLocalidad");
+            //entity.Property(e => e.Idlocalidad).HasColumnName("IDLocalidad");
             entity.Property(e => e.Idmunicipio).HasColumnName("IDMunicipio");
             entity.Property(e => e.Iduser).HasColumnName("IDUser");
             entity.Property(e => e.Idvia).HasColumnName("IDVia");
