@@ -44,7 +44,7 @@ namespace AQUA_CORE.Servicios.Padron
                             {
                                 Cuenta = reader.GetInt32("Cuenta"),
                                 Nombre = reader.GetString("Nombre"),
-                                Catastral = reader.GetString("Catastral"),
+                                Catastral = reader.GetString("Catastral"),    
                                 Comunidad = reader.GetString("Comunidad"),
                                 Domicilio = reader.GetString("Domicilio"),
                                 Giro = reader.GetString("Giro"),
