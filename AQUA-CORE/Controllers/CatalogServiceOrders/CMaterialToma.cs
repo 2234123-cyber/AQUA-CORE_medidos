@@ -2,6 +2,8 @@
 using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
 
 namespace AQUA_CORE.Controllers.CatalogServiceOrders
 {
@@ -10,12 +12,16 @@ namespace AQUA_CORE.Controllers.CatalogServiceOrders
     {
 
         private readonly IRepositorioToma _RepositorioMToma;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-        public CMaterialToma(IRepositorioToma RepositorioMToma)
+        public CMaterialToma(IRepositorioToma RepositorioMToma, IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService)
         {
             _RepositorioMToma = RepositorioMToma;
+            _pdfService = pdfService;
+            _datosEmpresaService = repositorioEmpresa;
 
-            }
+        }
 
         public async Task<IActionResult> Index(int? page)
         {
@@ -160,6 +166,42 @@ namespace AQUA_CORE.Controllers.CatalogServiceOrders
             catch (Exception ex)
             {
                 ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+        public async Task<IActionResult> GenerarReportePDFMaterialToma()
+        {
+            // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
+            IEnumerable<MToma> enumerableAlgoritmos = await _RepositorioMToma.ObtenerListado();
+            List<MToma> listadoAlgoritmos = enumerableAlgoritmos.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoAlgoritmos);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteMaterialToma.pdf");
+        }
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+                var algoritmosVista = await _RepositorioMToma.ObtenerListado();
+                var stream = await _RepositorioMToma.GenerarCatalogoExcelAsync(algoritmosVista, datosEmpresa.NombreEmpresa);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_materialtoma.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Material Toma en Excel: {ex.Message}";
                 return View("Error");
             }
         }
