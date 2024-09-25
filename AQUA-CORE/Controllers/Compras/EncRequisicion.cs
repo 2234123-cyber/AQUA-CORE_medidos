@@ -92,6 +92,7 @@ namespace AQUA_CORE.Controllers
             ViewBag.Metodopago = listadoMP;
 
             IEnumerable<SelectListItem> listadoCP = await _repositorioCondicionesPago.GetCombo(proveedor.IDCondicionesPago);
+
             ViewBag.CondicionesPago = listadoCP;
 
             IEnumerable<SelectListItem> listadoFP = await _repositorioFormaPago.getcombo(proveedor.IDFormaPago);
