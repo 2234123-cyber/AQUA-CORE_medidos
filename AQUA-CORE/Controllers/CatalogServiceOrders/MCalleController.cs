@@ -1,62 +1,57 @@
 ﻿using AQUA_CORE.Models;
 using AQUA_CORE.Servicios;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using OfficeOpenXml.Style;
 
 namespace AQUA_CORE.Controllers.CatalogServiceOrders
 {
     public class MCalleController : Controller
     {
-        private readonly IRepositorioMCalle _RepositorioMCalle;
+        private readonly IRepositorioMCalle _repositorioMCalle;
 
-        public MCalleController(IRepositorioMCalle RepositorioMCalle )
+        public MCalleController(IRepositorioMCalle repositorioMCalle)
         {
-            _RepositorioMCalle = RepositorioMCalle;        }
+            _repositorioMCalle = repositorioMCalle;
+        }
 
-        // GET: MCalleController
-        List<MCalle> listaDeProductos;
         public async Task<IActionResult> Index(int? page)
         {
-            var calle = await _RepositorioMCalle.ObtenerListado();
+            var mcalle = await _repositorioMCalle.ObtenerListado();
 
             int pageSize = 10; // Número de elementos por página
             int pageNumber = page ?? 1; // Número de página actual, por defecto la primera
 
-            var pagedPaise = calle
+            var pagedMcalle = mcalle
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .ToList();
 
             ViewBag.CurrentPage = pageNumber;
-            ViewBag.TotalPages = (int)Math.Ceiling(calle.Count() / (double)pageSize);
+            ViewBag.TotalPages = (int)Math.Ceiling(mcalle.Count() / (double)pageSize);
 
-            return View(pagedPaise);
+            return View(pagedMcalle);
         }
-        // GET: MCalleController/Details/5
-        // GET: CPaises/Create
+
+        // GET: MCalle/Create
         public async Task<IActionResult> Create()
         {
-
             return View();
         }
-        // POST: CPaises/Create
 
+        // POST: MCalle/Create
         [HttpPost]
-        public async Task<IActionResult> Create(MCalle MCalle)
+        public async Task<IActionResult> Create(MCalle mCalle)
         {
             if (!ModelState.IsValid)
             {
-                return View(MCalle);
+                return View(mCalle);
             }
 
-            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
-            /*await*/
-            _RepositorioMCalle.CrearAsync(MCalle);
+            _repositorioMCalle.CrearAsync(mCalle);
 
             return RedirectToAction("Index");
         }
 
+        // GET: MCalle/Edit/5
         public async Task<IActionResult> Edit(int id)
         {
             if (id == null)
@@ -64,7 +59,7 @@ namespace AQUA_CORE.Controllers.CatalogServiceOrders
                 return NotFound();
             }
 
-            var ruta = await _RepositorioMCalle.ObtenerDetalleAsync(id);
+            var ruta = await _repositorioMCalle.ObtenerDetalleAsync(id);
 
             if (ruta == null)
             {
@@ -74,6 +69,7 @@ namespace AQUA_CORE.Controllers.CatalogServiceOrders
             return View(ruta);
         }
 
+        // POST: MCalle/Edit/5
         [HttpPost]
         public async Task<IActionResult> Edit(int id, MCalle modeloAlgoritmo)
         {
@@ -87,11 +83,12 @@ namespace AQUA_CORE.Controllers.CatalogServiceOrders
                 return View(modeloAlgoritmo);
             }
 
-            await _RepositorioMCalle.ModificarAsync(modeloAlgoritmo);
+            await _repositorioMCalle.ModificarAsync(modeloAlgoritmo);
 
             return RedirectToAction("Index");
         }
 
+        // GET: MCalle/Details/5
         public async Task<IActionResult> Details(int id)
         {
             if (id == null)
@@ -99,7 +96,7 @@ namespace AQUA_CORE.Controllers.CatalogServiceOrders
                 return NotFound();
             }
 
-            var rutaDetalle = await _RepositorioMCalle.ObtenerDetalleAsync(id);
+            var rutaDetalle = await _repositorioMCalle.ObtenerDetalleAsync(id);
 
             if (rutaDetalle == null)
             {
@@ -109,6 +106,7 @@ namespace AQUA_CORE.Controllers.CatalogServiceOrders
             return View(rutaDetalle);
         }
 
+        // GET: MCalle/Delete/5
         public async Task<IActionResult> Delete(int id)
         {
             if (id == null)
@@ -118,7 +116,7 @@ namespace AQUA_CORE.Controllers.CatalogServiceOrders
 
             try
             {
-                var sector = await _RepositorioMCalle.ObtenerDetalleAsync(id);
+                var sector = await _repositorioMCalle.ObtenerDetalleAsync(id);
                 if (sector == null)
                 {
                     return NotFound();
@@ -133,7 +131,7 @@ namespace AQUA_CORE.Controllers.CatalogServiceOrders
             }
         }
 
-        // POST: CPaises/Delete/5
+        // POST: MCalle/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ConfirmarEliminacion(int id)
@@ -145,13 +143,13 @@ namespace AQUA_CORE.Controllers.CatalogServiceOrders
 
             try
             {
-                var sector = await _RepositorioMCalle.ObtenerDetalleAsync(id);
+                var sector = await _repositorioMCalle.ObtenerDetalleAsync(id);
                 if (sector == null)
                 {
                     return NotFound();
                 }
 
-                await _RepositorioMCalle.EliminarAsync(id);
+                await _repositorioMCalle.EliminarAsync(id);
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
