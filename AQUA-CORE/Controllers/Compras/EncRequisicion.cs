@@ -100,10 +100,7 @@ namespace AQUA_CORE.Controllers
             IEnumerable<SelectListItem> listadoUCFDI = await _repositorioUsoCFDI.getcombo(proveedor.IDUsoCFDI);
             ViewBag.UsoCFDI = listadoUCFDI;
            
-            ///hacer com,bo para metodo de pago
-            ///combo de condiciones de pago
-            ///combo forma de pago
-            ///comno de uso cfdi
+            
             return View();
         }
 
