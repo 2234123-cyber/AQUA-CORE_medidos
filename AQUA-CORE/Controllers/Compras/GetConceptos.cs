@@ -88,7 +88,7 @@ namespace AQUA_CORE.Controllers
             var usuario = await _userManager.FindByIdAsync(userId);
 
             //ViewBag.UsuarioR = usuario.Id;
-            var listadoCarrito = await _repositorioCarritoC.ObtenerListadoV();
+            var listadoCarrito = await _repositorioCarritoC.ObtenerListadoV(userId);
             ViewBag.Carrito = listadoCarrito;
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
@@ -163,7 +163,7 @@ namespace AQUA_CORE.Controllers
                 }
 
                 // Asignar el usuario al carrito
-                carrito.Usuario = user.UserName;  // Asignamos el nombre de usuario
+                carrito.Usuario = user.Id;  // Asignamos el nombre de usuario
                 carrito.Cantidad = Cantidad;
                 carrito.IDConcepto = IDConcepto;
                 // Insertar carrito en base de datos
@@ -179,7 +179,7 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        public async Task<IActionResult> Editar(string id)
+        public async Task<IActionResult> Editar(int id)
         {
             if (id == null)
             {
@@ -219,7 +219,7 @@ namespace AQUA_CORE.Controllers
 
 
 
-        public async Task<IActionResult> Eliminar(string id)
+        public async Task<IActionResult> Eliminar(int id)
         {
             if (id == null)
             {
@@ -248,7 +248,7 @@ namespace AQUA_CORE.Controllers
 
         [HttpPost, ActionName("Eliminar")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ConfirmarEliminacion(string id)
+        public async Task<IActionResult> ConfirmarEliminacion(int id)
         {
             if (id == null)
             {
@@ -272,6 +272,34 @@ namespace AQUA_CORE.Controllers
                 return View("Error");
             }
         }
+
+        [HttpPost]
+        public async Task<IActionResult> EdititemAsync (int id, decimal cantidad, string nota, decimal precio)
+        {
+            var carrito = await _repositorioCarritoC.ObtenerDetalleAsync(id);
+            carrito.Precio = precio;
+            carrito.Cantidad = cantidad;
+            carrito.Nota=nota;
+            
+
+
+            try
+            {
+                // Registro de los valores recibidos
+                
+
+                
+
+                await _repositorioCarritoC.ModificarAsync(carrito);
+                return Json(new { success = true });
+            }
+            catch (Exception ex)
+            {
+                // Devolver el código de error y mensaje de excepción
+                return StatusCode(500, new { success = false, message = ex.Message });
+            }
+        }
+
     }
 
 }

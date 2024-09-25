@@ -23,6 +23,7 @@ using Image = iText.Layout.Element.Image;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using AQUA_CORE.Models.Compras;
 using AQUA_CORE.Servicios.Compras;
+using System.Security.Claims;
 
 namespace AQUA_CORE.Controllers
 {
@@ -73,10 +74,12 @@ namespace AQUA_CORE.Controllers
 
         }
 
-        public async Task<IActionResult> Crear(int? idproveedor)
+        public async Task<IActionResult> Crear(int IDProveedor)
         {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
             // Obtener los conceptos desde el repositorio de carrito
-            var conceptosCarrito = await _repositorioCarritoC.ObtenerListadoV();
+            var conceptosCarrito = await _repositorioCarritoC.ObtenerListadoV(userId);
             ViewBag.Carrito = conceptosCarrito;
             IEnumerable<Proveedor> listado = await _repositorioProveedores.ObtenerListado();
             ViewBag.Proveedores = listado;
@@ -105,6 +108,8 @@ namespace AQUA_CORE.Controllers
         [HttpPost]
         public async Task<IActionResult> Crear(Encrequisicion modeloEncrequisicion, List<Detrequisicion> detalles)
         {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
             try
             {
                 // Inserta el encabezado y obtiene el ID del encabezado recién insertado
@@ -154,7 +159,7 @@ namespace AQUA_CORE.Controllers
                 ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
 
                 // Volver a cargar los conceptos en caso de error
-                var conceptosCarrito = await _repositorioCarritoC.ObtenerListadoV();
+                var conceptosCarrito = await _repositorioCarritoC.ObtenerListadoV(userId);
                 ViewBag.Carrito = conceptosCarrito;
                 return View(modeloEncrequisicion);
             }
