@@ -1,6 +1,10 @@
 ﻿using AQUA_CORE.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MySqlConnector;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
+
+using Document = iText.Layout.Document;
 
 namespace AQUA_CORE.Servicios
 {
@@ -8,10 +12,12 @@ namespace AQUA_CORE.Servicios
     {
         Task CrearAsync(MCalle objCalle);
         Task<IEnumerable<MCalle>> ObtenerListado();
-        Task<MCalle> ObtenerDetalleAsync(int idCalle);
+        Task<MCalle> ObtenerDetalleAsync(int id_materialcalle);
         Task ModificarAsync(MCalle objCalle);
-        Task EliminarAsync(int idCalle);
-        Task<IEnumerable<SelectListItem>> ObtenerComboMaterialesAsync(int id);
+        Task EliminarAsync(int id_materialcalle);
+        Task<IEnumerable<SelectListItem>> ObtenerComboMaterialesAsync(int id_materialcalle);
+
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<MCalle> mCalle, string nombreEmpresa);
     }
 
     public class RepositorioMCalle : IRepositorioMCalle
@@ -157,5 +163,85 @@ namespace AQUA_CORE.Servicios
 
             return listado;
         }
+
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<MCalle> mCalle, string nombreEmpresa)
+        {
+            try
+            {
+                using (var package = new ExcelPackage())
+                {
+                    var worksheet = package.Workbook.Worksheets.Add("Catalogo de Material Calle");
+                    string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
+                    // Establecer el título
+                    worksheet.Cells["A1:D1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "Listado de Material Calle";
+                    worksheet.Cells["A1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1"].Style.Font.Size = 14;
+                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A1"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A1"].Style.Border.Top.Style = ExcelBorderStyle.Thin;
+                    worksheet.Cells["A1"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer la fecha
+                    worksheet.Cells["A2:D2"].Merge = true;
+                    worksheet.Cells["A2"].Value = fechaActual;
+                    worksheet.Cells["A2"].Style.Font.Bold = true;
+                    worksheet.Cells["A2"].Style.Font.Size = 10;
+                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A2"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A2"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer el nombre de la organización
+                    worksheet.Cells["A3:D3"].Merge = true;
+                    worksheet.Cells["A3"].Value = nombreEmpresa;
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.Font.Size = 10;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A3"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A3"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Encabezados de columnas
+                    worksheet.Cells[5, 1].Value = "Material Calle";
+                    
+
+                    // Establecer estilo para el encabezado
+                    using (var range = worksheet.Cells["A5:D5"])
+                    {
+                        range.Style.Font.Bold = true;
+                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                        range.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                        range.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                    }
+
+                    // se Rellena la hoja de trabajo con los datos de la vista de comunidades
+                    int row = 6;
+                    foreach (var algo in mCalle)
+                    {
+                        worksheet.Cells[row, 1].Value = algo.material;
+    
+                        row++;
+                    }
+
+                    // Ajustar el tamaño de las columnas
+                    worksheet.Cells.AutoFitColumns();
+
+                    // Guardar el paquete Excel en un flujo de memoria
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    return stream;
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejar excepciones
+                throw new Exception("Error al generar el catálogo de Algoritmo en Excel", ex);
+            }
+        }
+
     }
 }
