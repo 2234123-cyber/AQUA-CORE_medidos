@@ -1,16 +1,23 @@
 ﻿using AQUA_CORE.Models;
 using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Mvc;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
 
 namespace AQUA_CORE.Controllers.CatalogServiceOrders
 {
     public class CMaterialBanqueta : Controller
     {
         private readonly IRepositorioBanqueta _RepositorioMBanqueta;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-        public CMaterialBanqueta(IRepositorioBanqueta RepositorioMBanqueta)
+        public CMaterialBanqueta(IRepositorioBanqueta RepositorioMBanqueta, IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService)
         {
             _RepositorioMBanqueta = RepositorioMBanqueta;
+            _pdfService = pdfService;
+            _datosEmpresaService = repositorioEmpresa;
+
         }
 
         public async Task<IActionResult> Index(int? page)
@@ -152,6 +159,42 @@ namespace AQUA_CORE.Controllers.CatalogServiceOrders
             catch (Exception ex)
             {
                 ViewBag.ErrorMessage = $"Error al eliminar el material: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+        public async Task<IActionResult> GenerarReportePDFMaterialBanqueta()
+        {
+            // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
+            IEnumerable<MBanqueta> enumerableAlgoritmos = await _RepositorioMBanqueta.ObtenerListado();
+            List<MBanqueta> listadoAlgoritmos = enumerableAlgoritmos.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoAlgoritmos);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteMaterialBanqueta.pdf");
+        }
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+                var algoritmosVista = await _RepositorioMBanqueta.ObtenerListado();
+                var stream = await _RepositorioMBanqueta.GenerarCatalogoExcelAsync(algoritmosVista, datosEmpresa.NombreEmpresa);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_materialbanqueta.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Material Toma en Excel: {ex.Message}";
                 return View("Error");
             }
         }
