@@ -1,16 +1,22 @@
 ﻿using AQUA_CORE.Models;
 using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Mvc;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
 
 namespace AQUA_CORE.Controllers.CatalogServiceOrders
 {
     public class MCalleController : Controller
     {
         private readonly IRepositorioMCalle _repositorioMCalle;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-        public MCalleController(IRepositorioMCalle repositorioMCalle)
+        public MCalleController(IRepositorioMCalle repositorioMCalle, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa repositorioEmpresa)
         {
             _repositorioMCalle = repositorioMCalle;
+            _datosEmpresaService = repositorioEmpresa;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(int? page)
@@ -158,5 +164,42 @@ namespace AQUA_CORE.Controllers.CatalogServiceOrders
                 return View("Error");
             }
         }
+
+        public async Task<IActionResult>GenerarReportePDFMCalle()
+        {
+            // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
+            IEnumerable<MCalle> enumerableAlgoritmos = await _repositorioMCalle.ObtenerListado();
+            List<MCalle> listadoAlgoritmos = enumerableAlgoritmos.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoAlgoritmos);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteMaterialCalle.pdf");
+        }
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+                var algoritmosVista = await _repositorioMCalle.ObtenerListado();
+                var stream = await _repositorioMCalle.GenerarCatalogoExcelAsync(algoritmosVista, datosEmpresa.NombreEmpresa);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_materialcalle.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Monedas en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
+
     }
 }

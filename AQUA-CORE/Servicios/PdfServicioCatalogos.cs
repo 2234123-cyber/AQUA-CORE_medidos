@@ -246,16 +246,6 @@ namespace AQUA_CORE.Servicios
                         AddPaisesContent(document, data.Cast<CPaise>().ToList());
                         break;
 
-                    case nameof(MToma):
-                        AddTituloContent(document, "Listado de Material Toma");
-                        AddMaterialTomaContent(document, data.Cast<MToma>().ToList());
-                        break;
-
-                    case nameof(MBanqueta):
-                        AddTituloContent(document, "Listado de Material Banqueta");
-                        AddMaterialBanquetaContent(document, data.Cast<MBanqueta>().ToList());
-                        break;
-
                     default:
                         throw new ArgumentException("Tipo de datos no soportado");
                 }
@@ -1999,6 +1989,38 @@ namespace AQUA_CORE.Servicios
 
             }
 
+            document.Add(table);
+
+        }
+
+        private void AddMCalleContent(Document document, List<MCalle> MCalleList)
+        {
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize8 = 8;
+            float fontSize7 = 7;
+
+            // Espacio para evitar superposición
+            document.Add(new Paragraph("\n").SetFontSize(12));
+
+
+            // Crear una tabla con tres columnas
+            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2}))
+                .SetMarginLeft(10)
+                .SetMarginRight(10)
+                        .UseAllAvailableWidth();
+            // Encabezados
+            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+                                        .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+            // Agregar los encabezados de está tabla en particular
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("Material")));
+           // Añadir las filas con los datos de la lista
+            foreach (var Tarifa in MCalleList)
+            {
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.material).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+            }
             document.Add(table);
 
         }
