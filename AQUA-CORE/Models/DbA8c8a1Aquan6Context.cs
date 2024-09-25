@@ -2063,80 +2063,80 @@ public partial class DbA8c8a1Aquan6Context : DbContext
             entity.Property(e => e.UserId).HasColumnName("UserID");
         });
 
-        modelBuilder.Entity<Usuario>(entity =>
-        {
-            entity.HasKey(e => e.Idusuario).HasName("PRIMARY");
+        //modelBuilder.Entity<Usuario>(entity =>
+        //{
+        //    entity.HasKey(e => e.Idusuario).HasName("PRIMARY");
 
-            entity.ToTable("usuario");
+        //    entity.ToTable("usuario");
 
-            entity.Property(e => e.Idusuario).HasColumnName("IDUsuario");
-            entity.Property(e => e.CEstado)
-                .HasMaxLength(3)
-                .HasColumnName("c_estado")
-                .UseCollation("utf8_general_ci");
-            entity.Property(e => e.CPais)
-                .HasMaxLength(3)
-                .HasColumnName("c_Pais")
-                .UseCollation("utf8_general_ci");
-            entity.Property(e => e.ClaveTipoUsuario)
-                .HasMaxLength(1)
-                .UseCollation("utf8_general_ci");
-            entity.Property(e => e.Cp)
-                .HasMaxLength(5)
-                .HasColumnName("cp")
-                .UseCollation("utf8_general_ci");
-            entity.Property(e => e.Cuenta).HasColumnName("cuenta");
-            entity.Property(e => e.Email)
-                .HasMaxLength(100)
-                .HasColumnName("email")
-                .UseCollation("utf8_general_ci");
-            entity.Property(e => e.IdCalle)
-                .HasMaxLength(5)
-                .HasColumnName("id_calle")
-                .UseCollation("utf8_general_ci");
-            entity.Property(e => e.IdColonia).HasColumnName("id_colonia");
-            entity.Property(e => e.Idlocalidad).HasColumnName("IDLocalidad");
-            entity.Property(e => e.Idmunicipio).HasColumnName("IDMunicipio");
-            entity.Property(e => e.Iduser).HasColumnName("IDUser");
-            entity.Property(e => e.Idvia).HasColumnName("IDVia");
-            entity.Property(e => e.Nombre)
-                .HasMaxLength(120)
-                .HasColumnName("NOMBRE")
-                .UseCollation("utf8_general_ci");
-            entity.Property(e => e.Numext)
-                .HasMaxLength(30)
-                .HasColumnName("numext")
-                .UseCollation("utf8_general_ci");
-            entity.Property(e => e.Numint)
-                .HasMaxLength(30)
-                .HasColumnName("numint")
-                .UseCollation("utf8_general_ci");
-            entity.Property(e => e.Numlec).HasColumnName("numlec");
-            entity.Property(e => e.Password)
-                .HasMaxLength(50)
-                .HasColumnName("password")
-                .UseCollation("utf8_general_ci");
-            entity.Property(e => e.Pregsect)
-                .HasMaxLength(100)
-                .HasColumnName("pregsect")
-                .UseCollation("utf8_general_ci");
-            entity.Property(e => e.Referencias)
-                .HasMaxLength(100)
-                .HasColumnName("referencias")
-                .UseCollation("utf8_general_ci");
-            entity.Property(e => e.Ressect)
-                .HasMaxLength(100)
-                .HasColumnName("ressect")
-                .UseCollation("utf8_general_ci");
-            entity.Property(e => e.Telefono)
-                .HasMaxLength(25)
-                .HasColumnName("telefono")
-                .UseCollation("utf8_general_ci");
-            entity.Property(e => e.Telefono2)
-                .HasMaxLength(25)
-                .HasColumnName("TELEFONO2")
-                .UseCollation("utf8_general_ci");
-        });
+        //    entity.Property(e => e.Idusuario).HasColumnName("IDUsuario");
+        //    entity.Property(e => e.CEstado)
+        //        .HasMaxLength(3)
+        //        .HasColumnName("c_estado")
+        //        .UseCollation("utf8_general_ci");
+        //    entity.Property(e => e.CPais)
+        //        .HasMaxLength(3)
+        //        .HasColumnName("c_Pais")
+        //        .UseCollation("utf8_general_ci");
+        //    entity.Property(e => e.ClaveTipoUsuario)
+        //        .HasMaxLength(1)
+        //        .UseCollation("utf8_general_ci");
+        //    entity.Property(e => e.Cp)
+        //        .HasMaxLength(5)
+        //        .HasColumnName("cp")
+        //        .UseCollation("utf8_general_ci");
+        //    entity.Property(e => e.Cuenta).HasColumnName("cuenta");
+        //    entity.Property(e => e.Email)
+        //        .HasMaxLength(100)
+        //        .HasColumnName("email")
+        //        .UseCollation("utf8_general_ci");
+        //    entity.Property(e => e.IdCalle)
+        //        .HasMaxLength(5)
+        //        .HasColumnName("id_calle")
+        //        .UseCollation("utf8_general_ci");
+        //    entity.Property(e => e.IdColonia).HasColumnName("id_colonia");
+        //    entity.Property(e => e.Idlocalidad).HasColumnName("IDLocalidad");
+        //    entity.Property(e => e.Idmunicipio).HasColumnName("IDMunicipio");
+        //    entity.Property(e => e.Iduser).HasColumnName("IDUser");
+        //    entity.Property(e => e.Idvia).HasColumnName("IDVia");
+        //    entity.Property(e => e.Nombre)
+        //        .HasMaxLength(120)
+        //        .HasColumnName("NOMBRE")
+        //        .UseCollation("utf8_general_ci");
+        //    entity.Property(e => e.Numext)
+        //        .HasMaxLength(30)
+        //        .HasColumnName("numext")
+        //        .UseCollation("utf8_general_ci");
+        //    entity.Property(e => e.Numint)
+        //        .HasMaxLength(30)
+        //        .HasColumnName("numint")
+        //        .UseCollation("utf8_general_ci");
+        //    entity.Property(e => e.Numlec).HasColumnName("numlec");
+        //    entity.Property(e => e.Password)
+        //        .HasMaxLength(50)
+        //        .HasColumnName("password")
+        //        .UseCollation("utf8_general_ci");
+        //    entity.Property(e => e.Pregsect)
+        //        .HasMaxLength(100)
+        //        .HasColumnName("pregsect")
+        //        .UseCollation("utf8_general_ci");
+        //    entity.Property(e => e.Referencias)
+        //        .HasMaxLength(100)
+        //        .HasColumnName("referencias")
+        //        .UseCollation("utf8_general_ci");
+        //    entity.Property(e => e.Ressect)
+        //        .HasMaxLength(100)
+        //        .HasColumnName("ressect")
+        //        .UseCollation("utf8_general_ci");
+        //    entity.Property(e => e.Telefono)
+        //        .HasMaxLength(25)
+        //        .HasColumnName("telefono")
+        //        .UseCollation("utf8_general_ci");
+        //    entity.Property(e => e.Telefono2)
+        //        .HasMaxLength(25)
+        //        .HasColumnName("TELEFONO2")
+        //        .UseCollation("utf8_general_ci");
+        //});
 
         modelBuilder.Entity<Usuarioaudiencium>(entity =>
         {
