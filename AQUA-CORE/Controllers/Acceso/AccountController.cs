@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
 
 namespace AQUA_CORE.Controllers.Acceso
 {
@@ -28,8 +29,6 @@ namespace AQUA_CORE.Controllers.Acceso
         {
             return View();
         }
-
-        // Método para manejar la solicitud de inicio de sesión
         [HttpPost]
         public async Task<IActionResult> Login(LoginViewModel model)
 
@@ -39,11 +38,11 @@ namespace AQUA_CORE.Controllers.Acceso
             if (ModelState.IsValid)
             {
 
-              Microsoft.AspNetCore.Identity.SignInResult result = await _signInManager.PasswordSignInAsync(model.UserName, model.Password, model.RememberMe, lockoutOnFailure: false);
+                Microsoft.AspNetCore.Identity.SignInResult result = await _signInManager.PasswordSignInAsync(model.UserName, model.Password, model.RememberMe, lockoutOnFailure: false);
                 if (result.Succeeded)
                 {
                     // Redirigir al usuario a la página de inicio después de iniciar sesión correctamente
-                   
+
 
                     return RedirectToAction("Menu", "Home");
                 }
@@ -56,19 +55,12 @@ namespace AQUA_CORE.Controllers.Acceso
                 {
                     // El inicio de sesión falló, mostrar mensaje de error
                     ViewBag.Mensaje = "Usuario o contraseña incorrectos";
-                    return RedirectToAction("FalloIdentidad");
+                    return View(model);
                 }
             }
 
             // Si llegamos aquí, significa que ocurrió un error de validación, volver a mostrar el formulario con errores
             return View(model);
-        }
-
-
-        public async Task<IActionResult> FalloIdentidad(string mensaje)
-        {
-            ViewBag.Mensaje = mensaje;
-            return View();
         }
         public async Task<IActionResult> Logout()
         {
@@ -81,6 +73,22 @@ namespace AQUA_CORE.Controllers.Acceso
             // Redirige al usuario a la página de inicio
             return RedirectToAction("Index", "Home");
         }
+        public IActionResult FalloIdentidad(string mensaje)
+        {
+            ViewBag.Mensaje = mensaje;
+            return View();
+        }
+        //public async Task<IActionResult> Logout()
+        //{
+        //    // Cierra la sesión del usuario
+        //    await _signInManager.SignOutAsync();
+
+        //    // Limpia las cookies de autenticación del usuario
+        //    await HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
+
+        //    // Redirige al usuario a la página de inicio
+        //    return RedirectToAction("Index", "Home");
+        //}
 
 
         public IActionResult Register()
