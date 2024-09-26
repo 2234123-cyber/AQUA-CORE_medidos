@@ -7,7 +7,7 @@ using OfficeOpenXml;
 using OfficeOpenXml.Style;
 
 using Document = iText.Layout.Document;
-
+ 
 
 namespace AQUA_CORE.Servicios
 {
