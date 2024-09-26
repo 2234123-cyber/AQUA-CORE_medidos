@@ -1,95 +1,13 @@
-﻿<div style="margin-left:10px;margin-right:10px">
-    @model IEnumerable<AQUA_CORE.Models.CAlmacenes>
+﻿<@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
 
-    @{
-        ViewData["Title"] = "Index";
-        Layout = "~/Views/shared/Catalogos.cshtml";
-    }
-    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
-    <div class="table-vigma-container">
-        <div class="card-mt">
-            <div class="card-header">Almacenes</div>
-            <div class="card-body">
-                <p>
-                    <a asp-action="Create" class="btn btn-outline-primary">Agregar un Almacén</a>
-                    <a asp-action="GenerarReportePDF" class="btn btn-outline-warning">Generar Reporte PDF</a>
-                    <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
-                </p>
-                <div class="vigma-container">
-                    <table class="table-vigma">
-                        <thead>
-                            <tr>
-                                <th>ID Almacén</th>
-                                <th>Nombre del Almacén</th>
-                                <th>Responsable</th>
-                                <th></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var item in Model)
-                            {
-                                <tr>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.IDAlmacenes)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.Nombre_almacen)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.Responsable)
-                                    </td>
-                                    <td>
-                                        <a asp-action="Edit" asp-route-id="@item.IDAlmacenes" class="btn btn-outline-primary btn-sm">Editar</a> |
-                                        <a asp-action="Details" asp-route-id="@item.IDAlmacenes" class="btn btn-outline-secondary btn-sm">Detalles</a> |
-                                        <a asp-action="Delete" asp-route-id="@item.IDAlmacenes" class="btn btn-outline-danger btn-sm">Eliminar</a>
-                                    </td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_LayoutAlmacenes.cshtml";
+}
 
-    <div>
-        <nav id="pagination" aria-label="Page navigation example">
-            @if (ViewBag.TotalPages > 1)
-            {
-                <ul class="pagination justify-content-center">
-                    @if (ViewBag.CurrentPage > 1)
-                    {
-                        <li class="page-item">
-                            <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage - 1)" class="btn btn-outline-primary">Regresar</a>
-                        </li>
-                    }
-                    @for (int i = 1; i <= ViewBag.TotalPages; i++)
-                    {
-                        <li class="page-item @(ViewBag.CurrentPage == i ? " active" : "")">
-                            <a class="page-link" href="#" data-page="@i">@i</a>
-                        </li>
-                    }
-                    @if (ViewBag.CurrentPage < ViewBag.TotalPages)
-                    {
-                        <li class="page-item">
-                            <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
-                        </li>
-                        <li class="page-item">
-                            <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
-                        </li>
-                    }
-                </ul>
-            }
-        </nav>
-    </div>
-
-    <script>
-        // Manejar clics en los enlaces de paginación
-        document.getElementById("pagination").addEventListener("click", function (e) {
-            if (e.target.tagName === "A") {
-                e.preventDefault();
-                var page = parseInt(e.target.getAttribute("data-page"));
-                window.location.href = "@Url.Action("Index")" + "?page=" + page;
-            }
-        });
-    </script>
+<div style="margin-top:20px;align-content:center !important">
+    <h3>Bienvenidos a almacenes</h3>
+    <h5>En el menu superior elige un catalogo de acuerdo al tema</h5>
+</div>

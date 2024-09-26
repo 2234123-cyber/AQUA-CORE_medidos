@@ -9,15 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Views\NewFolder\**" />
     <Compile Remove="wwwroot\NewFolder\**" />
-    <Content Remove="Views\NewFolder\**" />
     <Content Remove="wwwroot\NewFolder\**" />
-    <EmbeddedResource Remove="Views\NewFolder\**" />
     <EmbeddedResource Remove="wwwroot\NewFolder\**" />
-    <None Remove="Views\NewFolder\**" />
     <None Remove="wwwroot\NewFolder\**" />
-    <TypeScriptCompile Remove="Views\NewFolder\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -67,6 +62,8 @@
   <ItemGroup>
     <Folder Include="Controllers\CatalogoCartaPorte\" />
     <Folder Include="Controllers\CatalogoCompras\" />
+    <Folder Include="Controllers\NewFolder1\" />
+    <Folder Include="Controllers\NewFolder2\" />
     <Folder Include="Migrations\" />
     <Folder Include="Servicios\NewFolder\" />
     <Folder Include="Views\NewFolder1\" />
