@@ -51,9 +51,33 @@ namespace AQUA_CORE.Servicios
                         {
                             VUsuario usuario = new VUsuario
                             {
+                                IDUsuario = reader.GetInt32("IDUsuario"),
                                 Cuenta = reader.GetInt32("Cuenta"),
                                 Nombre = reader.GetString("Nombre"),
-                                // Aquí van los demás campos...
+                                IDCalle = reader.GetInt32("IDCalle"),
+                                Nombres = reader.GetString("Nombres"),
+                                IDColonia = reader.GetInt32("IDColonia"),
+                                NombreAsentamiento = reader.GetString("NombreAsentamiento"),
+                                IDComunidad = reader.GetInt32("IDComunidad"),
+                                Comunidad = reader.GetString("Comunidad"),
+                                IDMunicipio = reader.GetInt32("IDMunicipio"),
+                                Descripcion = reader.GetString("Descripcion"),
+                                IDEstado = reader.GetInt32("IDEstado"),
+                                Estado = reader.GetString("Estado"),
+                                IDPais = reader.GetInt32("IDPais"),
+                                Pais = reader.GetString("Pais"),
+                                Cp = reader.GetString("cp"),
+                                Numext = reader.GetString("numext"),
+                                Numint = reader.GetString("numint"),
+                                Referencias = reader.GetString("referencias"),
+                                Telefono = reader.GetString("telefono"),
+                                Telefono2 = reader.GetString("TELEFONO2"),
+                                Email = reader.GetString("email"),
+                                Password = reader.GetString("password"),
+                                Pregsect = reader.GetString("pregsect"),
+                                Ressect = reader.GetString("ASressect"),
+                                IDUser = reader.GetInt32("IDUser"),
+                                Numlec = reader.GetInt32("numlec")
                             };
 
                             listado.Add(usuario);
@@ -91,9 +115,33 @@ namespace AQUA_CORE.Servicios
                             {
                                 usuario = new VUsuario
                                 {
+                                    IDUsuario = reader.GetInt32("IDUsuario"),
                                     Cuenta = reader.GetInt32("Cuenta"),
                                     Nombre = reader.GetString("Nombre"),
-                                    // Aquí van los demás campos...
+                                    IDCalle = reader.GetInt32("IDCalle"),
+                                    Nombres = reader.GetString("Nombres"),
+                                    IDColonia = reader.GetInt32("IDColonia"),
+                                    NombreAsentamiento = reader.GetString("NombreAsentamiento"),
+                                    IDComunidad = reader.GetInt32("IDComunidad"),
+                                    Comunidad = reader.GetString("Comunidad"),
+                                    IDMunicipio = reader.GetInt32("IDMunicipio"),
+                                    Descripcion = reader.GetString("Descripcion"),
+                                    IDEstado = reader.GetInt32("IDEstado"),
+                                    Estado = reader.GetString("Estado"),
+                                    IDPais = reader.GetInt32("IDPais"),
+                                    Pais = reader.GetString("Pais"),
+                                    Cp = reader.GetString("cp"),
+                                    Numext = reader.GetString("numext"),
+                                    Numint = reader.GetString("numint"),
+                                    Referencias = reader.GetString("referencias"),
+                                    Telefono = reader.GetString("telefono"),
+                                    Telefono2 = reader.GetString("TELEFONO2"),
+                                    Email = reader.GetString("email"),
+                                    Password = reader.GetString("password"),
+                                    Pregsect = reader.GetString("pregsect"),
+                                    Ressect = reader.GetString("ASressect"),
+                                    IDUser = reader.GetInt32("IDUser"),
+                                    Numlec = reader.GetInt32("numlec")
                                 };
                             }
                         }

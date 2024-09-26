@@ -55,24 +55,130 @@ namespace AQUA_CORE.Controllers
             this._repositorioUsoCFDI = repositorioUsoCFDI;
         }
 
-        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        //public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        //{
+        //    //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
+        //    var listadoRegion = await _repositoriorequisicion.ObtenerListadoV();
+
+        //    var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+        //    //Paginación
+        //    // DROPDOWNLIST FOR UPDATING PAGE SIZE
+        //    int count = listadoRegion.OrderBy(e => e.IDRequisicion).Count(); // Total number of elements
+
+
+        //    ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+        //    ViewBag.CurrentPage = page;
+
+        //    return View(ElementosPag);
+
+        //}
+        //public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        //{
+        //    // Si la cadena de búsqueda es nula, utilizamos la búsqueda actual
+        //    if (searchString != null)
+        //    {
+        //        page = 1;
+        //    }
+        //    else
+        //    {
+        //        searchString = currentFilter;
+        //    }
+
+        //    // Almacenamos el filtro actual en ViewBag para que se mantenga en las siguientes páginas
+        //    ViewBag.CurrentFilter = searchString;
+
+        //    // Obtenemos la lista completa desde el repositorio
+        //    var listadoRegion = await _repositoriorequisicion.ObtenerListadoV();
+
+        //    // Filtramos los resultados por el número de requisición (u otra columna relevante)
+        //    if (!String.IsNullOrEmpty(searchString))
+        //    {
+        //        listadoRegion = listadoRegion.Where(r => r.IDRequisicion.ToString().Contains(searchString)).ToList();
+        //    }
+
+        //    // Ordenamos si es necesario (esto depende del valor de sortOrder si lo implementas)
+        //    // listadoRegion = SortByOrder(listadoRegion, sortOrder);
+
+        //    // Contamos el número total de elementos después del filtro
+        //    int count = listadoRegion.Count();
+
+        //    // Paginamos los resultados filtrados
+        //    var elementosPaginados = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+
+        //    // Calculamos el número total de páginas
+        //    ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+        //    ViewBag.CurrentPage = page;
+
+        //    return View(elementosPaginados);
+        //}
+
+        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, string searchFecha, string searchStatus, int page = 1, int pageSize = 10)
         {
-            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
+            // Si hay nueva búsqueda, reiniciar a la página 1
+            if (searchString != null || searchFecha != null || searchStatus != null)
+            {
+                page = 1;
+            }
+            else
+            {
+                searchString = currentFilter;
+            }
+
+            // Guardamos los filtros actuales en ViewData para mantenerlos a lo largo de la paginación
+            ViewData["CurrentFilter"] = searchString;
+            ViewData["CurrentFecha"] = searchFecha;
+            ViewData["CurrentStatus"] = searchStatus;
+
+            // Obtenemos la lista completa desde el repositorio
             var listadoRegion = await _repositoriorequisicion.ObtenerListadoV();
 
-            var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
+            // Filtramos los resultados por número de requisición
+            if (!String.IsNullOrEmpty(searchString))
+            {
+                listadoRegion = listadoRegion.Where(r => r.IDRequisicion.ToString().Contains(searchString)).ToList();
+            }
 
+            // Filtramos por fecha si se proporcionó y es válida
+            if (!String.IsNullOrEmpty(searchFecha) && DateTime.TryParse(searchFecha, out DateTime fecha))
+            {
+                listadoRegion = listadoRegion.Where(r => r.Fecha.Date == fecha.Date).ToList();
+            }
+            var statusList = new List<SelectListItem>
+    {
+        new SelectListItem { Value = "Activo", Text = "Activo" },
+        new SelectListItem { Value = "Inactivo", Text = "Inactivo" },
+        new SelectListItem { Value = "Cancelado", Text = "Cancelado" },
+        new SelectListItem { Value = "Finalizado", Text = "Finalizado" }
+    };
+            if (!string.IsNullOrEmpty(searchStatus))
+            {
+                statusList.FirstOrDefault(x => x.Value == searchStatus).Selected = true;
+            }
 
-            //Paginación
-            // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = listadoRegion.OrderBy(e => e.IDRequisicion).Count(); // Total number of elements
+            // Pasar la lista de estatus al ViewBag
+            ViewBag.StatusList = new SelectList(statusList, "Value", "Text", searchStatus);
+            // Filtramos por status
+            if (!String.IsNullOrEmpty(searchStatus))
+            {
+                listadoRegion = listadoRegion.Where(r => r.Status.Equals(searchStatus, StringComparison.OrdinalIgnoreCase)).ToList();
+            }
 
+            // Ordenamos los resultados si es necesario (esto depende del valor de sortOrder si lo implementas)
+            // listadoRegion = SortByOrder(listadoRegion, sortOrder);
 
-            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
-            ViewBag.CurrentPage = page;
+            // Contamos el número total de elementos después del filtro
+            int count = listadoRegion.Count();
 
-            return View(ElementosPag);
+            // Paginamos los resultados filtrados
+            var elementosPaginados = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+          
+            // Calculamos el número total de páginas
+            ViewData["TotalPages"] = (int)Math.Ceiling((double)count / pageSize);
+            ViewData["CurrentPage"] = page;
 
+            return View(elementosPaginados);
         }
 
         public async Task<IActionResult> Crear(int IDProveedor)
@@ -92,6 +198,7 @@ namespace AQUA_CORE.Controllers
             ViewBag.Metodopago = listadoMP;
 
             IEnumerable<SelectListItem> listadoCP = await _repositorioCondicionesPago.GetCombo(proveedor.IDCondicionesPago);
+
             ViewBag.CondicionesPago = listadoCP;
 
             IEnumerable<SelectListItem> listadoFP = await _repositorioFormaPago.getcombo(proveedor.IDFormaPago);
@@ -100,10 +207,7 @@ namespace AQUA_CORE.Controllers
             IEnumerable<SelectListItem> listadoUCFDI = await _repositorioUsoCFDI.getcombo(proveedor.IDUsoCFDI);
             ViewBag.UsoCFDI = listadoUCFDI;
            
-            ///hacer com,bo para metodo de pago
-            ///combo de condiciones de pago
-            ///combo forma de pago
-            ///comno de uso cfdi
+            
             return View();
         }
 
@@ -112,11 +216,16 @@ namespace AQUA_CORE.Controllers
         public async Task<IActionResult> Crear(Encrequisicion modeloEncrequisicion )
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var proveedor = await _repositorioProveedor.ObtenerDetalleAsync(modeloEncrequisicion.IDProveedor);
 
             modeloEncrequisicion.Fecha = DateTime.Now;
             modeloEncrequisicion.Status = "Activo";
             modeloEncrequisicion.UserID = userId;
-           
+            modeloEncrequisicion.IDMoneda = proveedor.IDMoneda;
+            if (modeloEncrequisicion.Observacion ==null)
+            {
+                modeloEncrequisicion.Observacion = "";
+            }
             try
             {
                 // Inserta el encabezado y obtiene el ID del encabezado recién insertado
@@ -130,9 +239,10 @@ namespace AQUA_CORE.Controllers
                     List<Detrequisicion> listaresultado = new List<Detrequisicion>();
 
                     var listadoCarrito = await _repositorioCarritoC.ObtenerListado(userId);
-
+                    decimal sumaimporte = 0;
                     foreach (CarritoC c in listadoCarrito)
                     {
+                        sumaimporte += (c.Cantidad * c.Precio);
                         Detrequisicion elementoSelect = new Detrequisicion
                         {
                             IDRequisicion = nuevoRegistro,
@@ -150,13 +260,17 @@ namespace AQUA_CORE.Controllers
                             Status = "Activo",
                             Rubro = " "
                             
-
-
-                                                    };
+                        };
 
                         //listaresultado.Add(elementoSelect);
                         await _repositorioDetrequisicion.CrearAsync(elementoSelect);
+                        
                     }
+                    var enc = await _repositoriorequisicion.ObtenerDetalle(nuevoRegistro);
+                    enc.Total = sumaimporte;
+                    enc.Subtotal = sumaimporte;
+                    enc.IVA = 0;
+                    await _repositoriorequisicion.ModificarAsync(enc);
                 }
                 catch (Exception e)
                 {

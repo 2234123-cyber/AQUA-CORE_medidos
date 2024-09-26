@@ -6,9 +6,9 @@ namespace AQUA_CORE.Controllers.Padron
 {
     public class PadronController : Controller
     {
-        private readonly IRepositorioVUsuarios _repoVUsuarios;
+        private readonly IRepositorioUsuarios _repoVUsuarios;
 
-        public PadronController(IRepositorioVUsuarios repoVUsuarios)
+        public PadronController(IRepositorioUsuarios repoVUsuarios)
         {
             _repoVUsuarios = repoVUsuarios;
         }
@@ -25,18 +25,12 @@ namespace AQUA_CORE.Controllers.Padron
         public async Task<IActionResult> Listado()
         {
             // Obtener listado de usuarios desde el servicio
-            var usuarios = await _repoVUsuarios.ObtenerListadoAsync();
+            var usuarios = await _repoVUsuarios.ObtenerListadoUsuario();
 
             // Mapear a ViewModel si es necesario
-            var viewModel = usuarios.Select(u => new VUsuario
-            {
-                Cuenta = u.Cuenta,
-                Nombre = u.Nombre,
-                Catastral = u.Catastral,
-                // Mapea más propiedades según los campos que deseas mostrar en el grid
-            });
+            
 
-            return View(viewModel);
+            return View(usuarios);
         }
     }
 }
