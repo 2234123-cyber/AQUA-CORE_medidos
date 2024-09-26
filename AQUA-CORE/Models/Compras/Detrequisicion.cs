@@ -70,9 +70,9 @@ namespace AQUA_CORE.Models
 
 
 
-        [Display(Name = "ID Rubro ")]
-        [Required(ErrorMessage = "El campo ID Rubro es requerido")]
-        public int IDRubro { get; set; }
+        [Display(Name = "ID Almacen ")]
+      
+        public int IDAlmacen { get; set; }
 
 
 
@@ -87,10 +87,7 @@ namespace AQUA_CORE.Models
 
 
      
-        [Required(ErrorMessage = "El campo Rubro es requerido")]
-        public string Rubro { get; set; }
-
-
+       
 
        
     }
@@ -155,7 +152,7 @@ namespace AQUA_CORE.Models
 
 
         
-        public string Rubro { get; set; }
+        public string Almacen { get; set; }
 
 
 
@@ -167,8 +164,7 @@ namespace AQUA_CORE.Models
        
         public string Status { get; set; }
 
-        public int IDDetExterna { get; set; }
-
+        
 
     }
 }

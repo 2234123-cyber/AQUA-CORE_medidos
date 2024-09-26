@@ -179,6 +179,48 @@
                 </tbody>
             </table>
         </div>
+
+            <div class="table-responsive vigma-container">
+                <table class="table-vigma" width: 100%;>
+                    <thead class="table-dark" width: 100%;>
+                        <tr>
+                            <th>
+                                Subtotal
+                            </th>
+                            <th>
+                                IVA
+                            </th>
+                            <th>
+                                Total
+                            </th>
+                            </tr>
+                        @foreach (var itemresumen in ViewBag.sumatoria)
+                        {
+
+                            <tr>
+                                <td class="col-lg-1">
+                                    @itemresumen.MonedaOrigen
+                                </td>
+                                <td class="col-lg-1">
+                                    @String.Format("{0:C}", itemresumen.Subtotal)
+                                </td>
+                                <td class="col-lg-1">
+                                    @String.Format("{0:C}", itemresumen.IVA)
+                                </td>
+                                <td class="col-lg-1">
+                                    @String.Format("{0:C}", itemresumen.Total)
+                                </td>
+                                @*<td class="col-lg-1">
+                        @String.Format("{0:C}", itemresumen.TotalenPesos)
+                        </td>*@
+
+                            </tr>
+                        }
+                            </thead>
+                            </table>
+            </div>
+
+     
     </div>
 </div>
     }

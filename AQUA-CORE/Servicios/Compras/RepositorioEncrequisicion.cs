@@ -379,7 +379,7 @@ namespace AQUA_CORE.Servicios
                                     ImporteIVA = reader.GetDecimal(reader.GetOrdinal("ImporteIVA")),
                                     ImporteTotal = reader.GetDecimal(reader.GetOrdinal("ImporteTotal")),
                                     Nota = (string)reader["Nota"],
-                                    Rubro = (string)reader["Rubro"],
+                                    Almacen = (string)reader["Almacen"],
                                     Suministro = reader.GetDecimal(reader.GetOrdinal("Suministro")),
                                     Status = (string)reader["Status"]
 
