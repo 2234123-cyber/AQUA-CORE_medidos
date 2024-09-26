@@ -41,10 +41,11 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioFormaPago _repositorioFormaPago;
         private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
         private readonly IRepositorioDetrequisicion _repositoriodetrequisicion;
+        private readonly IRepositorioResumenT _repositorioTotales;
 
         public EncRequisicionController(IRepositorioProveedores repositorioProveedor, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion repositorioDetrequisicion,
             IRepositorioCarritoC RepositorioCarritoC, IRepositorioProveedores RepositorioProveedores, IRepositorioMetodoPago RepositorioMetodoPago,
-            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioConceptos repositorioConceptos, IRepositorioDetrequisicion repositoriodetrequisicion)
+            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioConceptos repositorioConceptos, IRepositorioDetrequisicion repositoriodetrequisicion, IRepositorioResumenT repositorioTotales)
         {
             _repositorioProveedor = repositorioProveedor;
             this._repositoriorequisicion = Repositoriorequisicion;
@@ -57,6 +58,7 @@ namespace AQUA_CORE.Controllers
             this._repositorioUsoCFDI = repositorioUsoCFDI;
             _repositorioConceptos = repositorioConceptos;
             _repositoriodetrequisicion = repositoriodetrequisicion;
+            _repositorioTotales = repositorioTotales;
         }
 
         //public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -190,7 +192,8 @@ namespace AQUA_CORE.Controllers
             var proveedor = await _repositorioProveedor.ObtenerDetalleAsync(IDProveedor);
 
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
+            var totales = await _repositorioTotales.ObtenerTotalesCarrito(userId);
+            ViewBag.sumatoria = totales;
             // Obtener los conceptos desde el repositorio de carrito
             var conceptosCarrito = await _repositorioCarritoC.ObtenerListadoV(userId);
             ViewBag.Carrito = conceptosCarrito;

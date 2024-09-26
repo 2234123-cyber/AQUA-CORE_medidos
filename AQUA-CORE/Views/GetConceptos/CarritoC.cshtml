@@ -117,7 +117,7 @@
                             CONCEPTO
                         </th>
                         <th scope="col" style="margin-bottom: 15px;">
-                            RUBRO
+                            UNIDAD
                         </th>
                         <th scope="col" style="margin-bottom: 15px;">
                             NOTA
@@ -143,7 +143,7 @@
                                 string Precio = "Precio" + contador;
                                     <tr>
                                         <td>@Html.DisplayFor(modelItem => item.concepto)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.rubro)</td>
+                                        <td>@Html.DisplayFor(modelItem => item.unidad)</td>
                                         <td>
                                             <input type="text" class="form-control" id="@Nota" name="Nota" value="@item.nota" />
                                         </td>
@@ -194,29 +194,34 @@
                                 Total
                             </th>
                             </tr>
-                        @foreach (var itemresumen in ViewBag.sumatoria)
-                        {
+                    </thead>
+                    <tbody>
+                            @foreach (var itemresumen in ViewBag.sumatoria)
+                            {
 
                             <tr>
+
                                 <td class="col-lg-1">
-                                    @itemresumen.MonedaOrigen
+
+                                        @String.Format("{0:C}", itemresumen.Subtotal)
                                 </td>
                                 <td class="col-lg-1">
-                                    @String.Format("{0:C}", itemresumen.Subtotal)
+                                        @String.Format("{0:C}", itemresumen.IVA)
+
                                 </td>
                                 <td class="col-lg-1">
-                                    @String.Format("{0:C}", itemresumen.IVA)
+                                        @String.Format("{0:C}", itemresumen.Total)
+
                                 </td>
-                                <td class="col-lg-1">
-                                    @String.Format("{0:C}", itemresumen.Total)
-                                </td>
-                                @*<td class="col-lg-1">
+                                    @*<td class="col-lg-1">
                         @String.Format("{0:C}", itemresumen.TotalenPesos)
                         </td>*@
 
                             </tr>
-                        }
-                            </thead>
+                            }
+    </tbody>
+    
+                         
                             </table>
             </div>
 
@@ -224,32 +229,7 @@
     </div>
 </div>
     }
-@if (ViewBag.sumatoria != null && ViewBag.sumatoria.Count > 0)
-{
-    <div class="table-responsive">
-        <table class="table table-striped" width="50">
-            <tr>
-                <th class="col-lg-1">Moneda Origen</th>
-                <th class="col-lg-1">Subtotal</th>
-                <th class="col-lg-1">IVA</th>
-                <th class="col-lg-1">Total</th>
-            </tr>
-            @foreach (var itemresumen in ViewBag.sumatoria)
-            {
-                <tr>
-                    <td class="col-lg-1">@itemresumen.MonedaOrigen</td>
-                    <td class="col-lg-1">@String.Format("{0:C}", itemresumen.Subtotal)</td>
-                    <td class="col-lg-1">@String.Format("{0:C}", itemresumen.IVA)</td>
-                    <td class="col-lg-1">@String.Format("{0:C}", itemresumen.Total)</td>
-                </tr>
-            }
-        </table>
-    </div>
-}
-else
-{
-    @* <p>No hay datos disponibles.</p> *@
-}
+
 
 
 <script src="~/lib/jquery/dist/jquery.min.js"></script>
