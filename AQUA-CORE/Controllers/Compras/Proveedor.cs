@@ -20,9 +20,13 @@ namespace AQUA_CORE.Controllers.Compras
         private readonly IRepositorioPaises _repositorioPaises;
         private readonly IRepositorioMoneda _repositorioMoneda;
         private readonly IRepositorioUsuarios _repositoriousuario;
+        private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
 
 
-        public ProveedoresController(IRepositorioProveedores repositorioProveedor, IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago, IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva, IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios)
+        public ProveedoresController(IRepositorioProveedores repositorioProveedor, 
+            IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago,
+            IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva, 
+            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI)
         {
             _repositorioProveedor = repositorioProveedor;
             _repositorioRegimenFiscal = repositorioRegimenFiscal;
@@ -34,6 +38,7 @@ namespace AQUA_CORE.Controllers.Compras
             _repositorioPaises = repositorioPaises;
             _repositorioMoneda = repositorioMoneda;
             _repositoriousuario = repositorioUsuarios;
+            _repositorioUsoCFDI = repositorioUsoCFDI;
         }
 
         // GET: Proveedores
@@ -121,6 +126,11 @@ namespace AQUA_CORE.Controllers.Compras
             var listaamoneda = await _repositorioMoneda.ObtenerListadoAsync();
             ViewBag.IDMoneda = listaamoneda;
 
+            var listauso = await _repositorioUsoCFDI.ObtenerListado();
+            ViewBag.IDUsoCFDI = listauso;
+
+
+
             return View(prov);
         }
 
@@ -184,11 +194,11 @@ namespace AQUA_CORE.Controllers.Compras
             var listaamoneda = await _repositorioMoneda.ObtenerListadoAsync();
             ViewBag.IDMoneda = listaamoneda;
 
+            var listauso = await _repositorioUsoCFDI.ObtenerListado();
+            ViewBag.IDUsoCFDI = listauso;
 
-            if (proveedor == null)
-            {
-                return NotFound();
-            }
+
+          
 
             return View(proveedor);
         }
@@ -198,9 +208,9 @@ namespace AQUA_CORE.Controllers.Compras
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Proveedor proveedor)
         {
-            if (id != proveedor.IDProveedor)
+            if (proveedor.cuentaContable == "")
             {
-                return NotFound();
+                proveedor.cuentaContable = "?";
             }
             if (proveedor.Telefonouno == null)
             {
@@ -209,6 +219,11 @@ namespace AQUA_CORE.Controllers.Compras
             if (proveedor.Telefonodos == null)
             {
                 proveedor.Telefonodos = "";
+            }
+
+            if (proveedor.NoInt == null)
+            {
+                proveedor.NoInt = "";
             }
 
             try
