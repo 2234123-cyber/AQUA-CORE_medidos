@@ -66,13 +66,12 @@ namespace AQUA_CORE.Servicios
                                     IDFormaPago = (int)reader["IDFormaPago"],
                                     IDMoneda = (int)reader["IDMoneda"],
                                     Observacion = (string)reader["Observacion"],
-                                    Subtotal = (int)reader["Subtotal"],
-                                    IVA = (int)reader["IVA"],
+                                                                    
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
                                     Status = (string)reader["Status"],
                                     UserID = (string)reader["UserID"],
-                                    TipoCambio = (int)reader["TipoCambio"],
+                                    
                                     IDUsoCFDI = (int)reader["IDUsoCFDI"]
                                   
                                 };
@@ -211,7 +210,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vencrequisicion"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM vencrequisicion order by idrequisicion desc"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -320,7 +319,7 @@ namespace AQUA_CORE.Servicios
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-
+                        updateCommand.Parameters.AddWithValue("@Value1", objEncrequisicion.IDRequisicion);
                         updateCommand.Parameters.AddWithValue("@Value2", objEncrequisicion.Fecha);
                         updateCommand.Parameters.AddWithValue("@Value3", objEncrequisicion.FechaRequiere);
                         updateCommand.Parameters.AddWithValue("@Value4", objEncrequisicion.IDProveedor);
@@ -368,8 +367,8 @@ namespace AQUA_CORE.Servicios
                                 VDetrequisicion objCarritoC = new VDetrequisicion
 
                                 {
-                                    IDDetRequisicion = (int)reader["IDDetRequisicion"],
-                                    IDRequisicion = (int)reader["IDRequisicion"],
+                                    IDDetOrdenCompra = (int)reader["IDDetRequisicion"],
+                                    IDOrdenCompra = (int)reader["IDRequisicion"],
 
                                     Concepto = (string)reader["Concepto"],
                                     Cantidad = reader.GetDecimal(reader.GetOrdinal("Cantidad")),

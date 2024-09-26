@@ -24,28 +24,43 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 using AQUA_CORE.Models.Compras;
 using System.Security.Claims;
+using AQUA_CORE.Servicios.Compras;
 
 namespace AQUA_CORE.Controllers
 {
     public class EncOrdenCompraController : Controller
     {
-
+        private readonly IRepositorioProveedores _repositorioProveedor;
         private readonly IRepositorioencordencompra _repositorioencordencompra;
         private readonly IRepositorioCarritoC _repositorioCarritoC;
         private readonly IRepositoriodetordencompra _repositoriodetordencompra;
+        private readonly IRepositorioProveedores _repositorioProveedores;
+        private readonly IRepositorioMetodoPago _repositorioMetodoPago;
+        private readonly IRepositorioCondicionesPago _repositorioCondicionesPago;
+        private readonly IRepositorioFormaPago _repositorioFormaPago;
+        private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
 
-        public EncOrdenCompraController(IRepositorioencordencompra Repositorioencordencompra, IRepositoriodetordencompra Repositoriodetordencompra, IRepositorioCarritoC RepositorioCarritoC)
+
+        public EncOrdenCompraController(IRepositorioProveedores RepositorioProveedor, IRepositorioencordencompra Repositorioencordencompra, 
+            IRepositorioCarritoC RepositorioCarritoC, IRepositoriodetordencompra Repositoriodetordencompra, 
+            IRepositorioProveedores repositorioProveedores, IRepositorioMetodoPago RepositorioMetodoPago,
+            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI)
         {
-
+            this._repositorioProveedor = RepositorioProveedor;
             this._repositorioencordencompra = Repositorioencordencompra;
             this._repositorioCarritoC = RepositorioCarritoC;
             this._repositoriodetordencompra = Repositoriodetordencompra;
+            this._repositorioProveedores = repositorioProveedores;
+            this._repositorioMetodoPago = RepositorioMetodoPago;
+            this._repositorioCondicionesPago = RepositorioCondicionesPago;
+            this._repositorioFormaPago = RepositorioFormaPago;
+            this._repositorioUsoCFDI = repositorioUsoCFDI;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
             //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
-            var listadoRegion = await _repositorioencordencompra.ObtenerListado();
+            var listadoRegion = await _repositorioencordencompra.ObtenerListadoV();
 
             var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
 
@@ -62,54 +77,91 @@ namespace AQUA_CORE.Controllers
 
         }
 
-        public async Task<IActionResult> Crear()
+        public async Task<IActionResult> Crear(int IDProveedor)
         {
+            var proveedor = await _repositorioProveedor.ObtenerDetalleAsync(IDProveedor);
+
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             // Obtener los conceptos desde el repositorio de carrito
             var conceptosCarrito = await _repositorioCarritoC.ObtenerListadoV(userId);
             ViewBag.Carrito = conceptosCarrito;
+            IEnumerable<SelectListItem> listado = await _repositorioProveedores.GetComboProveedores(IDProveedor);
+            ViewBag.Proveedores = listado;
+            ViewData["Proveedores"] = listado;
 
+            IEnumerable<SelectListItem> listadoMP = await _repositorioMetodoPago.getcombo(proveedor.IDMetodoPago);
+            ViewBag.Metodopago = listadoMP;
+
+            IEnumerable<SelectListItem> listadoCP = await _repositorioCondicionesPago.GetCombo(proveedor.IDCondicionesPago);
+            ViewBag.CondicionesPago = listadoCP;
+
+            IEnumerable<SelectListItem> listadoFP = await _repositorioFormaPago.getcombo(proveedor.IDFormaPago);
+            ViewBag.FormaPago = listadoFP;
+
+            IEnumerable<SelectListItem> listadoUCFDI = await _repositorioUsoCFDI.getcombo(proveedor.IDUsoCFDI);
+            ViewBag.UsoCFDI = listadoUCFDI;
+
+            
             return View();
         }
 
 
+
         [HttpPost]
-        public async Task<IActionResult> Crear(encordencompra modeloencordencompra, List<detordencompra> detalles)
+        public async Task<IActionResult> Crear(encordencompra modeloencordencompra)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            modeloencordencompra.Fecha = DateTime.Now;
+            modeloencordencompra.Status = "Activo";
+            modeloencordencompra.UserID = userId;
 
             try
             {
                 // Inserta el encabezado y obtiene el ID del encabezado recién insertado
 
-                int IDOrdenCompra = await _repositorioencordencompra.CrearAsync(modeloencordencompra);
+                var nuevoRegistro = await _repositorioencordencompra.CrearAsync(modeloencordencompra);
 
                 // Insertar detalles
-                foreach (var detalle in detalles)
+                try
                 {
-                    var detalleRequisicion = new detordencompra
+
+                    List<detordencompra> listaresultado = new List<detordencompra>();
+
+                    var listadoCarrito = await _repositorioCarritoC.ObtenerListado(userId);
+
+                    foreach (CarritoC c in listadoCarrito)
                     {
-                        IDOrdenCompra = IDOrdenCompra,
-                        IDConcepto = detalle.IDConcepto,
-                        Cantidad = detalle.Cantidad,
-                        Costo = detalle.Costo,
-                        CantidadPedida = 0,
-                        Descuento = 0,
-                        Importe = detalle.Importe,
-                        IVA = 0,
-                        ImporteIva = 0,
-                        ImporteTotal = 0,
-                        Nota = detalle.Nota,                      
-                        Suministro = 0,
-                        Status = "",
-                        IDDetExterna = 0
+                        detordencompra elementoSelect = new detordencompra
+                        {
+                            IDOrdenCompra = nuevoRegistro,
+                            IDConcepto = c.IDConcepto,
+                            Cantidad = c.Cantidad,
+                            Costo = c.Precio,
+                            CantidadPedida = 0,
+                            Descuento = 0,
+                            Importe = (c.Cantidad * c.Precio),
+                            IVA = false,
+                            ImporteIva = 0,
+                            ImporteTotal = (c.Cantidad * c.Precio),
+                            Nota = c.Nota,
+                            Suministro = 0,
+                            Status = "Activo",
+                            IDDetExterna = 0
 
-                    };
 
-                    await _repositoriodetordencompra.CrearAsync(detalleRequisicion);
+
+                        };
+
+                        //listaresultado.Add(elementoSelect);
+                        await _repositoriodetordencompra.CrearAsync(elementoSelect);
+                    }
                 }
+                catch (Exception e)
+                {
 
+                }
                 Console.WriteLine("Datos insertados correctamente");
                 return RedirectToAction("Index");
 
@@ -117,6 +169,11 @@ namespace AQUA_CORE.Controllers
 
             catch (Exception ex)
             {
+                ViewBag.Metodopago = await _repositorioMetodoPago.ObtenerListado();
+                ViewBag.CondicionesPago = await _repositorioCondicionesPago.ObtenerListado();
+                ViewBag.FormaPago = await _repositorioFormaPago.ObtenerListado();
+                ViewBag.UsoCFDI = await _repositorioUsoCFDI.ObtenerListado();
+
                 Console.WriteLine($"Error al insertar datos: {ex.Message}");
                 ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
 
@@ -125,117 +182,18 @@ namespace AQUA_CORE.Controllers
                 ViewBag.Carrito = conceptosCarrito;
                 return View(modeloencordencompra);
             }
-
         }
 
 
-
-        public async Task<IActionResult> Editar(string id)
+        public async Task<IActionResult> Detalles(int id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            var enc = await _repositorioencordencompra.VObtenerDetalle(id);
 
-            var ruta = await _repositorioencordencompra.ObtenerDetalleAsync(id);
-
-            if (ruta == null)
-            {
-                return NotFound();
-            }
-
-            return View(ruta);
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> Editar(int id, encordencompra modeloencordencompra)
-        {
-            if (id != modeloencordencompra.IDOrdenCompra)
-            {
-                return NotFound();
-            }
-
-            if (!ModelState.IsValid)
-            {
-                return View(modeloencordencompra);
-            }
-
-            await _repositorioencordencompra.ModificarAsync(modeloencordencompra);
-
-            return RedirectToAction("Index");
-        }
-
-        public async Task<IActionResult> Detalles(string id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var rutaDetalle = await _repositorioencordencompra.ObtenerDetalleAsync(id);
-
-            if (rutaDetalle == null)
-            {
-                return NotFound();
-            }
-
-            return View(rutaDetalle);
-        }
+            var rutaDetalle = await _repositorioencordencompra.VObtenerDetalleAsync(id);
+            ViewBag.DetRequi = rutaDetalle;
 
 
-
-
-
-        public async Task<IActionResult> Eliminar(string id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            try
-            {
-                var sector = await _repositorioencordencompra.ObtenerDetalleAsync(id);
-                if (sector == null)
-                {
-                    return NotFound();
-                }
-
-                return View(sector);
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
-                return View("Error");
-            }
-        }
-
-
-        [HttpPost, ActionName("Eliminar")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ConfirmarEliminacion(string id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            try
-            {
-                var sector = await _repositorioencordencompra.ObtenerDetalleAsync(id);
-                if (sector == null)
-                {
-                    return NotFound();
-                }
-
-                await _repositorioencordencompra.EliminarAsync(id);
-                return RedirectToAction(nameof(Index));
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
-                return View("Error");
-            }
+            return View(enc);
         }
 
 

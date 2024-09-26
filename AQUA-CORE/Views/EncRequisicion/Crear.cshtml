@@ -23,15 +23,15 @@
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="Fecha" class="control-label">Fecha</label>
                             <input asp-for="@DateTime.Now" disabled type="date" class="form-control" />
-                            <p class="help-block">Crear Fecha</p>
+                            
                             <span asp-validation-for="Fecha" class="text-danger"></span>
                         </div>
 
 
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="FechaRequiere" class="control-label">Fecha Requisición</label>
+                            <label asp-for="FechaRequiere" class="control-label">Fecha Requiere</label>
                             <input asp-for="FechaRequiere" type="date" class="form-control" />
-                            <p class="help-block">Crear Fecha Requisición</p>
+                           
                             <span asp-validation-for="FechaRequiere" class="text-danger"></span>
                         </div>
 
