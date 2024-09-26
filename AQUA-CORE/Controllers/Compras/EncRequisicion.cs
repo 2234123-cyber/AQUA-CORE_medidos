@@ -25,6 +25,7 @@ using AQUA_CORE.Models.Compras;
 using AQUA_CORE.Servicios.Compras;
 using System.Security.Claims;
 using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
+using AQUA_CORE.Servicios.Inventario;
 
 namespace AQUA_CORE.Controllers
 {
@@ -42,11 +43,14 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
         private readonly IRepositorioDetrequisicion _repositoriodetrequisicion;
         private readonly IRepositorioResumenT _repositorioTotales;
+        private readonly IRepositorioInventario _repositorioInventario;
+        
 
         public EncRequisicionController(IRepositorioProveedores repositorioProveedor, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion repositorioDetrequisicion,
             IRepositorioCarritoC RepositorioCarritoC, IRepositorioProveedores RepositorioProveedores, IRepositorioMetodoPago RepositorioMetodoPago,
-            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioConceptos repositorioConceptos, IRepositorioDetrequisicion repositoriodetrequisicion, IRepositorioResumenT repositorioTotales)
+            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioConceptos repositorioConceptos, IRepositorioDetrequisicion repositoriodetrequisicion, IRepositorioResumenT repositorioTotales, IRepositorioInventario RepositorioInventario)
         {
+            _repositorioInventario = RepositorioInventario;
             _repositorioProveedor = repositorioProveedor;
             this._repositoriorequisicion = Repositoriorequisicion;
             this._repositorioCarritoC = RepositorioCarritoC;
@@ -299,6 +303,8 @@ namespace AQUA_CORE.Controllers
 
                                 foreach (Detrequisicion d in rutaDetalle)
                                 {
+                                    var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(c.IDConcepto, 1);
+
                                     MovimientosKardex movimientos = new MovimientosKardex
                                     {
 
@@ -318,7 +324,7 @@ namespace AQUA_CORE.Controllers
                                     };
 
                                     //listaresultado.Add(elementoSelect);
-                                    //await _repositorioDetrequisicion.CrearAsync(movimientos);
+                                    await _repositorioDetrequisicion.CrearAsync(movimientos);
                                 }
                             }
                             

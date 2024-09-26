@@ -8,6 +8,8 @@ namespace AQUA_CORE.Servicios.Inventario
     {
         Task<IEnumerable<InventarioAlmacen>> ObtenerListado();
         Task<InventarioAlmacen> ObtenerPorId(int id);
+        Task<InventarioAlmacen> ObtenerPorConceptoAlmacen(int idconcepto, int idalmacen);
+        
         Task Agregar(InventarioAlmacen inventario);
         Task Actualizar(InventarioAlmacen inventario);
         Task Eliminar(int id);
@@ -102,6 +104,50 @@ namespace AQUA_CORE.Servicios.Inventario
             {
                 // Manejo de excepciones
                 Console.WriteLine($"Error al Obtener por ID: {ex.Message}");
+            }
+
+            return inventario;
+        }
+        public async Task<InventarioAlmacen> ObtenerPorConceptoAlmacen(int idconcepto, int idalmacen)
+        {
+            InventarioAlmacen inventario = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string selectQuery = "SELECT * FROM inventarioalmacen WHERE idconcepto = @idconcepto AND idalmacen = @idalmacen";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        // Añadir parámetros por separado
+                        selectCommand.Parameters.AddWithValue("@idconcepto", idconcepto);
+                        selectCommand.Parameters.AddWithValue("@idalmacen", idalmacen);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                inventario = new InventarioAlmacen
+                                {
+                                    Id = (int)reader["id"],
+                                    IDConcepto = (int)reader["IDConcepto"],
+                                    IDAlmacen = (int)reader["IDAlmacen"],
+                                    Existencia = (decimal)reader["Existencia"],
+                                    PorLlegar = (decimal)reader["Por_llegar"],
+                                    Apartado = (decimal)reader["Apartado"],
+                                    Disponible = (decimal)reader["Disponible"]
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al obtener por concepto y almacén: {ex.Message}");
             }
 
             return inventario;
