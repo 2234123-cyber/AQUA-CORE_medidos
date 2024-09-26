@@ -1,5 +1,6 @@
-﻿<div style="margin-left:10px;margin-right:10px">
-    @model IEnumerable<AQUA_CORE.Models.CAlmacenes>
+﻿<@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
 
     @{
         ViewData["Title"] = "Index";
@@ -12,26 +13,22 @@
             <div class="card-body">
                 <p>
                     <a asp-action="Create" class="btn btn-outline-primary">Agregar un Almacén</a>
-                    <a asp-action="GenerarReportePDF" class="btn btn-outline-warning">Generar Reporte PDF</a>
+                    <a asp-action="GenerarReportePDFAlmacenes" class="btn btn-outline-warning">Generar Reporte PDF</a>
                     <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
                 </p>
                 <div class="vigma-container">
                     <table class="table-vigma">
                         <thead>
                             <tr>
-                                <th>ID Almacén</th>
                                 <th>Nombre del Almacén</th>
                                 <th>Responsable</th>
-                                <th></th>
+                                <th>Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach (var item in Model)
                             {
                                 <tr>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.IDAlmacenes)
-                                    </td>
                                     <td>
                                         @Html.DisplayFor(modelItem => item.Nombre_almacen)
                                     </td>
