@@ -49,7 +49,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM PartidasPresupuestales"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM partidaspresupuestales"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -97,7 +97,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM PartidasPresupuestales order by "; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM partidaspresupuestales order by "; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -144,7 +144,7 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO PartidasPresupuestales ( ClavePartida, Descripcion, Monto, Periodo) VALUES ( @Value2, @Value3, @Value4, @Value5)";
+                string insertQuery = "INSERT INTO partidaspresupuestales ( ClavePartida, Descripcion, Monto, Periodo) VALUES ( @Value2, @Value3, @Value4, @Value5)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -171,7 +171,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE PartidasPresupuestales SET ClavePartida = @Value2, Descripcion = @Value3, Monto = @Value4, Periodo = @Value5 WHERE id = @Value1 ";
+                    string updateQuery = "UPDATE partidaspresupuestales SET ClavePartida = @Value2, Descripcion = @Value3, Monto = @Value4, Periodo = @Value5 WHERE id = @Value1 ";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -204,7 +204,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM PartidasPresupuestales WHERE id = @Value1";
+                    string selectQuery = "SELECT * FROM partidaspresupuestales WHERE id = @Value1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -244,7 +244,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM PartidasPresupuestales WHERE id = @Value1";
+                    string deleteQuery = "DELETE FROM partidaspresupuestales WHERE id = @Value1";
                     //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
