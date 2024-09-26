@@ -64,7 +64,7 @@ namespace AQUA_CORE.Controllers
 
             //ViewBag.UsuarioR = usuario.Id;
 
-            var listadoConceptos = await _repositorioConceptos.ListadoConceptosC();
+            var listadoConceptos = await _repositorioConceptos.ObtenerListadoV();
 
             var ElementosPag = listadoConceptos.Skip((page - 1) * pageSize).Take(pageSize);
 

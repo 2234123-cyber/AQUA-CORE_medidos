@@ -214,7 +214,7 @@ namespace AQUA_CORE.Servicios
                                 {
 
                                     IDProdServ = (int)reader["IdprodServ"],
-                                    ClaveProdServ = (string)reader["ClaveProdServ"],
+                                    ClaveProdServ = (String)reader["ClaveProdServ"],
                                     Descripcion = (string)reader["Descripcion"],
 
 
@@ -233,7 +233,7 @@ namespace AQUA_CORE.Servicios
             return claveproductoDetalle;
         }
 
-        public async Task EliminarAsync(string idClaveproducto)
+        public async Task EliminarAsync(String idClaveproducto)
         {
             try
             {

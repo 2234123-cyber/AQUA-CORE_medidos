@@ -264,7 +264,8 @@ namespace AQUA_CORE.Controllers
 
                         //listaresultado.Add(elementoSelect);
                         await _repositorioDetrequisicion.CrearAsync(elementoSelect);
-                        
+                        await _repositorioCarritoC.EliminarAsync(c.IDCarrito);
+
                     }
                     var enc = await _repositoriorequisicion.ObtenerDetalle(nuevoRegistro);
                     enc.Total = sumaimporte;

@@ -469,7 +469,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vdetordencompra WHERE iddetordencompra =" + id;
+                    string selectQuery = "SELECT * FROM vdetrequisicion WHERE idrequisicion =" + id;
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
                         using (var reader = await selectCommand.ExecuteReaderAsync())
@@ -479,8 +479,8 @@ namespace AQUA_CORE.Servicios
                                 VDetrequisicion objCarritoC = new VDetrequisicion
 
                                 {
-                                    IDDetOrdenCompra = (int)reader["iddetordencompra"],
-                                    IDOrdenCompra = (int)reader["idordencompra"],
+                                    IDDetRequisicion = (int)reader["IDDetRequisicion"],
+                                    IDRequisicion = (int)reader["IDRequisicion"],
                                     Concepto = (string)reader["Concepto"],
                                     Cantidad = reader.GetDecimal(reader.GetOrdinal("cantidad")),
                                     Costo = reader.GetDecimal(reader.GetOrdinal("Costo")),
