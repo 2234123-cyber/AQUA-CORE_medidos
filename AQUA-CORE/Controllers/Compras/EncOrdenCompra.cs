@@ -182,7 +182,7 @@ namespace AQUA_CORE.Controllers
                             Descuento = 0,
                             Importe = importe,
                             IVA = concepto.AplicaIVA,
-                            ImporteIVA = IVA,
+                            ImporteIva = IVA,
                             ImporteTotal = importeT,
                             Nota = c.Nota,
                             Suministro = 0,

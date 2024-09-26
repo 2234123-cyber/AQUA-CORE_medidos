@@ -75,6 +75,7 @@ builder.Services.AddTransient<IRepositorioMCalle, RepositorioMCalle>();
 builder.Services.AddTransient<IRepositorioAlmacenes, RepositorioAlmacenes>();
 builder.Services.AddTransient<IRepositorioAlmacenistas, RepositorioAlmacenistas>();
 builder.Services.AddTransient<IRepositorioCliente, RepositorioCliente>();
+builder.Services.AddTransient<IRepositorioResumenT, RepositorioResumenTotales>();
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>

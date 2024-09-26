@@ -186,9 +186,9 @@ namespace AQUA_CORE.Controllers.Cobranza
                 cliente.Telefonodos = "";
             }
 
-            if (proveedor.NoInt == null)
+            if (cliente.NoInt == null)
             {
-                proveedor.NoInt = "";
+                cliente.NoInt = "";
             }
 
             if (!ModelState.IsValid)
