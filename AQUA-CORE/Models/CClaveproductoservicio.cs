@@ -7,7 +7,7 @@ public partial class CClaveproductoservicio
 {
     public int IDProdServ { get; set; }
 
-    public string ClaveProdServ { get; set; } = null!;
+    public String ClaveProdServ { get; set; } = null!;
 
     public string Descripcion { get; set; } = null!;
 }
