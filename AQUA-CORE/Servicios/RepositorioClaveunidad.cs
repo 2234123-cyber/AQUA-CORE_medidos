@@ -20,7 +20,7 @@ namespace AQUA_CORE.Servicios
 
 
         Task ModificarAsync(CClaveunidad objClaveunidad);
-        Task<CClaveunidad> ObtenerDetalleAsync(string idClaveunidad);
+        Task<CClaveunidad> ObtenerDetalleAsync(int idClaveunidad);
         Task EliminarAsync(string idClaveunidad);
 
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CClaveunidad> claveunidad, string nombreEmpresa);
@@ -192,7 +192,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<CClaveunidad> ObtenerDetalleAsync(string idClaveunidad)
+        public async Task<CClaveunidad> ObtenerDetalleAsync(int idClaveunidad)
         {
             CClaveunidad claveunidadDetalle = null;
 

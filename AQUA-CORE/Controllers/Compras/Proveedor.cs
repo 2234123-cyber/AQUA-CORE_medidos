@@ -19,9 +19,10 @@ namespace AQUA_CORE.Controllers.Compras
         private readonly IRepositorioTipoIvas _repositorioTipoIva;
         private readonly IRepositorioPaises _repositorioPaises;
         private readonly IRepositorioMoneda _repositorioMoneda;
+        private readonly IRepositorioUsuarios _repositoriousuario;
 
 
-        public ProveedoresController(IRepositorioProveedores repositorioProveedor, IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago, IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva, IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda)
+        public ProveedoresController(IRepositorioProveedores repositorioProveedor, IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago, IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva, IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios)
         {
             _repositorioProveedor = repositorioProveedor;
             _repositorioRegimenFiscal = repositorioRegimenFiscal;
@@ -32,6 +33,7 @@ namespace AQUA_CORE.Controllers.Compras
             _repositorioTipoIva = repositorioTipoIva;
             _repositorioPaises = repositorioPaises;
             _repositorioMoneda = repositorioMoneda;
+            _repositoriousuario = repositorioUsuarios;
         }
 
         // GET: Proveedores
@@ -141,7 +143,10 @@ namespace AQUA_CORE.Controllers.Compras
                 proveedor.Telefonodos = "";
             }
 
-
+            if(proveedor.NoInt==null)
+            {
+                proveedor.NoInt = "";
+            }
                 await _repositorioProveedor.CrearAsync(proveedor);
                 return RedirectToAction(nameof(Index));
 
@@ -242,5 +247,44 @@ namespace AQUA_CORE.Controllers.Compras
             await _repositorioProveedor.EliminarAsync(id);
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Suspender(int id)
+        {
+            await _repositorioProveedor.Suspender(id);
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Activar(int id)
+        {
+            await _repositorioProveedor.Activar(id);
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetDatosUsuario(int id)
+        {
+            if (id <= 0)
+            {
+                return BadRequest("El ID del usuario no es válido.");
+            }
+
+            try
+            {
+                var usuario = await _repositoriousuario.ObtenerUsuarioPorCuenta(id);
+                if (usuario == null)
+                {
+                    return NotFound("Usuario no encontrado.");
+                }
+
+                return Json(usuario);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"Error interno del servidor: {ex.Message}");
+            }
+        }
+
     }
 }

@@ -329,7 +329,9 @@ namespace AQUA_CORE.Servicios.Compras
                                     IDPais = (int)reader["IDPais"],
                                     IDMoneda = (int)reader["IDMoneda"],
                                     IDFormaPago = (int)reader["IDFormaPago"],
+                                    ClaveFormaPago = (string)reader["ClaveFormaPago"],
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
+                                    ClaveMetodoPago = (string)reader["ClaveMetodoPago"],
                                     IDUsoCFDI = (int)reader["IDUsoCFDI"],
                                     Status = reader["Status"] as string,
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
@@ -417,8 +419,10 @@ namespace AQUA_CORE.Servicios.Compras
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
                         updateCommand.Parameters.AddWithValue("@IDProveedor", IDProveedor);
+                        updateCommand.ExecuteNonQuery();
                         sehizo |= true;
                     }
+                   
                 }
             }
             catch (Exception ex) { Console.WriteLine(ex.ToString()); }
@@ -440,6 +444,7 @@ namespace AQUA_CORE.Servicios.Compras
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
                         updateCommand.Parameters.AddWithValue("@IDProveedor", IDProveedor);
+                        updateCommand.ExecuteNonQuery();
                         sehizo |= true;
                     }
                 }

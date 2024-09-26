@@ -14,7 +14,9 @@ namespace AQUA_CORE.Models
         [Display(Name = "Descripción")]
 
         [Required(ErrorMessage = "El campo Folio es requerido")]
-        public string Folio { get; set; }
+        public int Folio { get; set; }
+
+        public string Serie { get;set; }
 
 
     }

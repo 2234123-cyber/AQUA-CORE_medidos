@@ -58,76 +58,58 @@ namespace AQUA_CORE.Controllers
 
         }
 
-        public async Task<IActionResult> Crear()
+        //public async Task<IActionResult> Crear()
+        //{
+
+        //    return View();
+        //}
+
+
+        //[HttpPost]
+        //public async Task<IActionResult> Crear(FolioCompras modeloFolioCompras)
+        //{
+        //    if (!ModelState.IsValid)
+        //    {
+        //        return View(modeloFolioCompras);
+        //    }
+
+        //    //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+        //    /*await*/
+        //    _repositorioFolioCompras.CrearAsync(modeloFolioCompras);
+
+        //    return RedirectToAction("Index");
+        //}
+        [HttpGet]
+        public async Task<IActionResult> Editar(int id)
         {
+            
+            var folio = await _repositorioFolioCompras.ObtenerDetalleAsync(id);
 
-            return View();
-        }
+           
 
-
-        [HttpPost]
-        public async Task<IActionResult> Crear(FolioCompras modeloFolioCompras)
-        {
-            if (!ModelState.IsValid)
-            {
-                return View(modeloFolioCompras);
-            }
-
-            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
-            /*await*/
-            _repositorioFolioCompras.CrearAsync(modeloFolioCompras);
-
-            return RedirectToAction("Index");
-        }
-
-        public async Task<IActionResult> Editar(string id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var ruta = await _repositorioFolioCompras.ObtenerDetalleAsync(id);
-
-            if (ruta == null)
-            {
-                return NotFound();
-            }
-
-            return View(ruta);
+            return View(folio);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Editar(int id, FolioCompras modeloFolioCompras)
+        public async Task<IActionResult> Editar( FolioCompras modeloFolioCompras)
         {
-            if (id != modeloFolioCompras.ID)
+            
+            if (modeloFolioCompras.Serie == null)
             {
-                return NotFound();
+                modeloFolioCompras.Serie = "";
             }
-
-            if (!ModelState.IsValid)
-            {
-                return View(modeloFolioCompras);
-            }
-
+          
             await _repositorioFolioCompras.ModificarAsync(modeloFolioCompras);
 
             return RedirectToAction("Index");
         }
 
-        public async Task<IActionResult> Detalles(string id)
+        public async Task<IActionResult> Detalles(int id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
 
             var rutaDetalle = await _repositorioFolioCompras.ObtenerDetalleAsync(id);
 
-            if (rutaDetalle == null)
-            {
-                return NotFound();
-            }
+            
 
             return View(rutaDetalle);
         }
@@ -136,7 +118,7 @@ namespace AQUA_CORE.Controllers
 
 
 
-        public async Task<IActionResult> Eliminar(string id)
+        public async Task<IActionResult> Eliminar(int id)
         {
             if (id == null)
             {
@@ -163,7 +145,7 @@ namespace AQUA_CORE.Controllers
 
         [HttpPost, ActionName("Eliminar")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ConfirmarEliminacion(string id)
+        public async Task<IActionResult> ConfirmarEliminacion(int id)
         {
             if (id == null)
             {

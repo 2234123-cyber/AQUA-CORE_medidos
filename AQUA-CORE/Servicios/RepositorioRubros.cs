@@ -19,8 +19,8 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<SelectListItem>> getcombo(int id);
 
         Task ModificarAsync(CRubros objAlgoritmos);
-        Task<CRubros> ObtenerDetalleAsync(string idRubros);
-        Task EliminarAsync(string id);
+        Task<CRubros> ObtenerDetalleAsync(int idRubros);
+        Task EliminarAsync(int id);
 
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CRubros> rubros, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
@@ -196,7 +196,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<CRubros> ObtenerDetalleAsync(string idRubro)
+        public async Task<CRubros> ObtenerDetalleAsync(int idRubro)
         {
             CRubros algoritmoDetalle = null;
 
@@ -240,7 +240,7 @@ namespace AQUA_CORE.Servicios
             return algoritmoDetalle;
         }
 
-        public async Task EliminarAsync(string id_Rubros)
+        public async Task EliminarAsync(int id_Rubros)
         {
             try
             {

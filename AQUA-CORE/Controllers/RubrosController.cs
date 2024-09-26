@@ -85,7 +85,7 @@ namespace AQUA_CORE.Controllers
             return RedirectToAction("Index");
         }
 
-        public async Task<IActionResult> Editar(string id)
+        public async Task<IActionResult> Editar(int id)
         {
             if (id == null)
             {
@@ -124,7 +124,7 @@ namespace AQUA_CORE.Controllers
             return RedirectToAction("Index");
         }
 
-        public async Task<IActionResult> Detalles(string id)
+        public async Task<IActionResult> Detalles(int id)
         {
             if (id == null)
             {
@@ -164,7 +164,7 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        public async Task<IActionResult> Eliminar(string id)
+        public async Task<IActionResult> Eliminar(int id)
         {
             try
             {
@@ -185,7 +185,7 @@ namespace AQUA_CORE.Controllers
 
         [HttpPost, ActionName("Eliminar")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> EliminarConfirmado(string id)
+        public async Task<IActionResult> EliminarConfirmado(int id)
         {
             try
             {

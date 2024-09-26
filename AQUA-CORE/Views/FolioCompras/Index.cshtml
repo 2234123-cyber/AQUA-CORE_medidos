@@ -15,17 +15,16 @@
             <div class="card-body">
 
                 <p>
-                    <a asp-action="Crear" class="btn btn-outline-primary">Crear Nuevo Folio Compras</a>
-                    @* <a asp-action="GenerarReportePDFFolioCompras" class="btn btn-outline-warning">Generar Reporte PDF</a>
-                    <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
-                    </p> *@
+                  
 
                     <div class="vigma-container">
                         <table class="table-vigma" width: 100%;>
                             <thead class="table-dark" width: 100%;>
                                 <tr>
 
-
+                                    <th scope="col" style="margin-bottom: 15px;">
+                                        Serie
+                                    </th>
                                     <th scope="col" style="margin-bottom: 15px;">
                                         Folio
                                     </th>
@@ -39,7 +38,9 @@
                                 @foreach (var item in Model)
                                 {
                                     <tr>
-
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Serie)
+                                        </td>
                                         <td>
                                             @Html.DisplayFor(modelItem => item.Folio)
                                         </td>
