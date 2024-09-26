@@ -12,26 +12,22 @@
             <div class="card-body">
                 <p>
                     <a asp-action="Create" class="btn btn-outline-primary">Agregar un Almacén</a>
-                    <a asp-action="GenerarReportePDF" class="btn btn-outline-warning">Generar Reporte PDF</a>
+                    <a asp-action="GenerarReportePDFAlmacenes" class="btn btn-outline-warning">Generar Reporte PDF</a>
                     <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
                 </p>
                 <div class="vigma-container">
                     <table class="table-vigma">
                         <thead>
                             <tr>
-                                <th>ID Almacén</th>
                                 <th>Nombre del Almacén</th>
                                 <th>Responsable</th>
-                                <th></th>
+                                <th>Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach (var item in Model)
                             {
                                 <tr>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.IDAlmacenes)
-                                    </td>
                                     <td>
                                         @Html.DisplayFor(modelItem => item.Nombre_almacen)
                                     </td>
@@ -93,3 +89,4 @@
             }
         });
     </script>
+</div>
