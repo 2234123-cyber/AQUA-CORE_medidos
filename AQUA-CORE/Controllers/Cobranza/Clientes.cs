@@ -1,9 +1,7 @@
 ﻿using AQUA_CORE.Models.Clientes;
+using AQUA_CORE.Models.Compras;
 using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Mvc;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace AQUA_CORE.Controllers.Cobranza
 {
@@ -12,12 +10,40 @@ namespace AQUA_CORE.Controllers.Cobranza
         private readonly IRepositorioCliente _repositorioCliente;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
         private readonly IPdfServicioCatalogo _pdfService;
+        private readonly IRepositorioRegimenFiscal _repositorioRegimenFiscal;
+        private readonly IRepositorioEstados _repositorioEstados;
+        private readonly IRepositorioMetodoPago _repositorioMetodoPago;
+        private readonly IRepositorioFormaPago _repositorioFormaPago;
+        private readonly IRepositorioCondicionesPago _repositorioCondicionesPago;
+        private readonly IRepositorioTipoIvas _repositorioTipoIva;
+        private readonly IRepositorioPaises _repositorioPaises;
+        private readonly IRepositorioMoneda _repositorioMoneda;
+        private readonly IRepositorioUsuarios _repositoriousuario;
+        private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
 
-        public Clientes(IRepositorioCliente repositorioCliente, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa repositorioEmpresa)
+
+        public Clientes(IRepositorioCliente repositorioCliente, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa repositorioEmpresa,
+             IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago,
+            IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
+            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI)
+        
         {
             _repositorioCliente = repositorioCliente;
             _datosEmpresaService = repositorioEmpresa;
+            _repositorioRegimenFiscal = repositorioRegimenFiscal;
+            _repositorioEstados = repositorioEstados;
+            _repositorioMetodoPago = repositorioMetodoPago;
+            _repositorioFormaPago = repositorioFormaPago;
+            _repositorioCondicionesPago = repositorioCondicionesPago;
+            _repositorioTipoIva = repositorioTipoIva;
+            _repositorioPaises = repositorioPaises;
+            _repositorioMoneda = repositorioMoneda;
+            _repositoriousuario = repositorioUsuarios;
+            _repositorioUsoCFDI = repositorioUsoCFDI;
+
             _pdfService = pdfService;
+
+
         }
 
         public async Task<IActionResult> Index(int? page)
@@ -41,6 +67,36 @@ namespace AQUA_CORE.Controllers.Cobranza
         // GET: Cobranza/Create
         public async Task<IActionResult> Create()
         {
+
+            var listaregimen = await _repositorioRegimenFiscal.ObtenerListado();
+            ViewBag.IDRegimenFiscal = listaregimen;
+
+            var listaestado = await _repositorioEstados.ObtenerListado();
+            ViewBag.IDEstado = listaestado;
+
+            var listaMetodoPago = await _repositorioMetodoPago.ObtenerListado();
+            ViewBag.IDMetodoPago = listaMetodoPago;
+
+            var listaformapago = await _repositorioFormaPago.ObtenerListado();
+            ViewBag.IDFormaPago = listaformapago;
+
+            var listacondicionespago = await _repositorioCondicionesPago.ObtenerListado();
+            ViewBag.IDCondicionesPago = listacondicionespago;
+
+            var listatipoiva = await _repositorioTipoIva.ObtenerListado();
+            ViewBag.IDTipoIVA = listatipoiva;
+
+            var listaPaises = await _repositorioPaises.ObtenerListado();
+            ViewBag.IDPais = listaPaises;
+
+            var listaamoneda = await _repositorioMoneda.ObtenerListadoAsync();
+            ViewBag.IDMoneda = listaamoneda;
+
+            var listauso = await _repositorioUsoCFDI.ObtenerListado();
+            ViewBag.IDUsoCFDI = listauso;
+
+
+
             return View();
         }
 
@@ -48,9 +104,19 @@ namespace AQUA_CORE.Controllers.Cobranza
         [HttpPost]
         public async Task<IActionResult> Create(Cliente cliente)
         {
-            if (!ModelState.IsValid)
+
+            cliente.Status = "Activo";
+            if (cliente.cuentaContable == "")
             {
-                return View(cliente);
+                cliente.cuentaContable = "?";
+            }
+            if (cliente.Telefonouno == null)
+            {
+                cliente.Telefonouno = "";
+            }
+            if (cliente.Telefonodos == null)
+            {
+                cliente.Telefonodos = "";
             }
 
             await _repositorioCliente.CrearAsync(cliente);
@@ -61,10 +127,36 @@ namespace AQUA_CORE.Controllers.Cobranza
         // GET: Cobranza/Edit/5
         public async Task<IActionResult> Edit(int id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+
+            var listaregimen = await _repositorioRegimenFiscal.ObtenerListado();
+            ViewBag.IDRegimenFiscal = listaregimen;
+
+            var listaestado = await _repositorioEstados.ObtenerListado();
+            ViewBag.IDEstado = listaestado;
+
+            var listaMetodoPago = await _repositorioMetodoPago.ObtenerListado();
+            ViewBag.IDMetodoPago = listaMetodoPago;
+
+            var listaformapago = await _repositorioFormaPago.ObtenerListado();
+            ViewBag.IDFormaPago = listaformapago;
+
+            var listacondicionespago = await _repositorioCondicionesPago.ObtenerListado();
+            ViewBag.IDCondicionesPago = listacondicionespago;
+
+            var listatipoiva = await _repositorioTipoIva.ObtenerListado();
+            ViewBag.IDTipoIVA = listatipoiva;
+
+            var listaPaises = await _repositorioPaises.ObtenerListado();
+            ViewBag.IDPais = listaPaises;
+
+            var listaamoneda = await _repositorioMoneda.ObtenerListadoAsync();
+            ViewBag.IDMoneda = listaamoneda;
+
+            var listauso = await _repositorioUsoCFDI.ObtenerListado();
+            ViewBag.IDUsoCFDI = listauso;
+
+
+
 
             var cliente = await _repositorioCliente.ObtenerDetalleAsync(id);
 
@@ -80,9 +172,23 @@ namespace AQUA_CORE.Controllers.Cobranza
         [HttpPost]
         public async Task<IActionResult> Edit(int id, Cliente cliente)
         {
-            if (id != cliente.IDCliente)
+
+            if (cliente.cuentaContable == "")
             {
-                return NotFound();
+                cliente.cuentaContable = "?";
+            }
+            if (cliente.Telefonouno == null)
+            {
+                cliente.Telefonouno = "";
+            }
+            if (cliente.Telefonodos == null)
+            {
+                cliente.Telefonodos = "";
+            }
+
+            if (proveedor.NoInt == null)
+            {
+                proveedor.NoInt = "";
             }
 
             if (!ModelState.IsValid)
@@ -98,12 +204,31 @@ namespace AQUA_CORE.Controllers.Cobranza
         // GET: Cobranza/Details/5
         public async Task<IActionResult> Details(int id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
             var clienteDetalle = await _repositorioCliente.ObtenerDetalleAsync(id);
+
+
+            var metododepago = await _repositorioMetodoPago.ObtenerDetalleAsync(clienteDetalle.IDMetodoPago);
+            var formadepago = await _repositorioFormaPago.ObtenerDetalleAsync(clienteDetalle.IDFormaPago);
+            var regimenfiscal = await _repositorioRegimenFiscal.ObtenerDetalleAsync(clienteDetalle.IDRegimenFiscal);
+            var estados = await _repositorioEstados.ObtenerDetalleAsync(clienteDetalle.IDEstado);
+            var moneda = await _repositorioMoneda.ObtenerDetalleAsync(clienteDetalle.IDMoneda);
+            var condicionesdepago = await _repositorioCondicionesPago.ObtenerDetalleAsync(clienteDetalle.IDCondicionesPago);
+            var IVA = await _repositorioTipoIva.ObtenerDetalleAsync(clienteDetalle.IDTipoIVA);
+            var pais = await _repositorioPaises.ObtenerDetalleAsync(clienteDetalle.IDPais);
+
+
+
+            ViewBag.metododepago = metododepago.Descripcion;
+            ViewBag.formapago = formadepago.Descripcion;
+            ViewBag.regimenfiscal = regimenfiscal.Descripcion;
+            ViewBag.estados = estados.Estado;
+            ViewBag.moneda = moneda.ClaveMoneda;
+            ViewBag.condicionesdepago = condicionesdepago.Descripcion;
+            ViewBag.IVA = IVA.Descripcion;
+            ViewBag.pais = pais.Pais;
+
+
+            ;
 
             if (clienteDetalle == null)
             {
