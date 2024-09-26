@@ -298,7 +298,7 @@ namespace AQUA_CORE.Controllers
 
 
         [HttpPost]
-        public async Task<IActionResult> Crear(encordencompra modeloencordencompra)
+        public async Task<IActionResult> CrearOC(encordencompra modeloencordencompra)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
