@@ -223,12 +223,27 @@
                                         <span asp-validation-for="IDCondicionesPago" class="text-danger"></span>
                                     </div>
 
+                                    <div class="col-md-4 mb-3">
+                                        <label asp-for="IDUsoCFDI" class="form-label"></label>
+                                        <select asp-for="IDUsoCFDI" class="form-select" name="IDUsoCFDI" itemid="IDUsoCFDI">
+                                            <option value="">Seleccione el uso del cfdi</option>
+                                            @if (ViewBag.IDUsoCFDI != null)
+                                            {
+                                                foreach (AQUA_CORE.Models.CUsocfdi item in ViewBag.IDUsoCFDI)
+                                                {
+                                                    <option value="@item.IDUsoCFDI">@item.Descripcion</option>
+                                                }
+                                            }
+                                        </select>
+                                        <span asp-validation-for="IDUsoCFDI" class="text-danger"></span>
+                                    </div>
+
                                     <!-- tipo IVA -->
                                     <div class="col-md-4 mb-3">
                                         <label asp-for="IDTipoIVA" class="form-label"></label>
                                         <select asp-for="IDTipoIVA" class="form-select" name="IDTipoIVA" itemid="IDTipoIVA">
                                             <option value="">Seleccione el tipo de IVA</option>
-                                            @if (ViewBag.IDMetodoPago != null)
+                                            @if (ViewBag.IDTipoIVA != null)
                                             {
                                                 foreach (AQUA_CORE.Models.CTipoiva item in ViewBag.IDTipoIVA)
                                                 {
