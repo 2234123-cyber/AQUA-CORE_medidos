@@ -27,8 +27,8 @@ namespace AQUA_CORE.Servicios
 
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_conceptos> concepto, string nombreEmpresa);
 
-        Task<byte[]> ObtenerLogotipoEmpresaAsync();
-        Task<string> ObtenerNombreEmpresaAsync();
+        //Task<byte[]> ObtenerLogotipoEmpresaAsync();
+        //Task<string> ObtenerNombreEmpresaAsync();
         Task<IEnumerable<vista_conceptos>> ObtenerConceptoPorRubroAsync(string estado);
 
     }

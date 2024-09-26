@@ -249,9 +249,9 @@ namespace AQUA_CORE.Controllers
             ViewBag.UsoCFDI = listadoUCFDI;
 
             ///
-            var rutaDetalle = await _repositoriodetrequisicion.ObtenerListado(enc.IDRequisicion);
-            try
-            {
+            //var rutaDetalle = await _repositoriodetrequisicion.ObtenerListado(enc.IDRequisicion);
+            //try
+            //{
 
             //    List<CarritoRequi> listaresultado = new List<CarritoRequi>();
 
