@@ -11,7 +11,7 @@
 
         
     }
-    @model IEnumerable<AQUA_CORE.Models.CConceptos>
+    @model IEnumerable<AQUA_CORE.Models.vista_conceptos>
 
     @{
         ViewData["Title"] = "Index";
@@ -28,7 +28,8 @@
                 <div class="col-lg-2 col-md-4 col-sm-6 mb-4 d-flex align-items-stretch">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h5 class="card-title text-center">@Html.DisplayFor(modelItem => item.Descripcion)</h5>
+                            <h6 class="card-title text-center">@Html.DisplayFor(modelItem => item.Descripcion_concepto)</h6>
+                            <div >@item.unidadsat</div>
                             <form method="post" asp-action="AddCarrito" asp-controller="GetConceptos">
 
                                 <input type="hidden" name="Usuario" id="Usuario" value="@ViewBag.UsuarioR" />

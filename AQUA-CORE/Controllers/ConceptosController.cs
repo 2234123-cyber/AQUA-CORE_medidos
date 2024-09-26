@@ -50,7 +50,7 @@ namespace AQUA_CORE.Controllers
             _pdfService = pdfService;
         }
 
-        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 12)
         {
             //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
             var listadoConceptos = await _repositorioConceptos.ObtenerListadoV();
