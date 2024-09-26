@@ -103,7 +103,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM VUsuario WHERE Cuenta = @Usuario";
+                    string selectQuery = "SELECT * FROM vusuario WHERE Cuenta = @Usuario";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -140,7 +140,7 @@ namespace AQUA_CORE.Servicios
                                     Password = reader.GetString("password"),
                                     Pregsect = reader.GetString("pregsect"),
                                     Ressect = reader.GetString("ASressect"),
-                                    IDUser = reader.GetInt32("IDUser"),
+                                   
                                     Numlec = reader.GetInt32("numlec")
                                 };
                             }

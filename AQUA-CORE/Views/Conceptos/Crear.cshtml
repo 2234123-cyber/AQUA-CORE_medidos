@@ -48,14 +48,11 @@
                 </div>
 
 
-                        @{
-
-                            List<CRubros> lista = ViewBag.Rubros as List<AQUA_CORE.Models.CRubros>; ;
-                        }
+                     
                         <div class="form-group">
-                            <label asp-for="Rubro" class="control-label"></label>
+                            <label asp-for="IDRubro" class="control-label"></label>
                             <select id="Rubro" name="Rubro" class="form-control">
-                                @foreach (CRubros item in lista)
+                                @foreach (CRubros item in ViewBag.Rubros)
                                 {
                                     <option value="@item.id_Rubros">@item.Descripcion</option>
                                 }
@@ -64,7 +61,7 @@
 
 
 
-                            <span asp-validation-for="Rubro" class="text-danger"></span>
+                            <span asp-validation-for="IDRubro" class="text-danger"></span>
 
                         </div>
 
@@ -78,26 +75,7 @@
                         </div>
 
 
-                        @{
-
-                            List<CTipoConcepto> lista1 = ViewBag.TipoConcepto as List<AQUA_CORE.Models.CTipoConcepto>; ;
-                        }
-                        <div class="form-group">
-                            <label asp-for="Tipo_Concepto" class="control-label"></label>
-                            <select id="Tipo_Concepto" name="Tipo_Concepto" class="form-control">
-                                @foreach (CTipoConcepto item in lista1)
-                                {
-                                    <option value="@item.idc_tipoconcepto">@item.descripicion</option>
-                                }
-                                <!-- Agrega más opciones según sea necesario -->
-                            </select>
-
-
-
-                            <span asp-validation-for="Tipo_Concepto" class="text-danger"></span>
-
-                        </div>
-
+                       
 
                         <div class="form-group" style="margin-bottom: 15px;">
                             <div class="form-check">
@@ -130,14 +108,10 @@
                         </div>
 
 
-                        @{
-
-                            List<CClaveunidad> lista3 = ViewBag.Claveunidad as List<AQUA_CORE.Models.CClaveunidad>; ;
-                        }
                         <div class="form-group">
-                            <label asp-for="unidadsat" class="control-label">Unidad Sat</label>
-                            <select id="unidadsat" name="unidadsat" class="form-control">
-                                @foreach (CClaveunidad item in lista3)
+                            <label asp-for="IDUnidadSat" class="control-label">Unidad Sat</label>
+                            <select id="IDUnidadSat" name="IDUnidadSat" class="form-control">
+                                @foreach (CClaveunidad item in ViewBag.Claveunidad)
                                 {
                                     <option value="@item.IDClaveUnidad">@item.Nombre</option>
                                 }
@@ -146,20 +120,17 @@
 
 
 
-                            <span asp-validation-for="unidadsat" class="text-danger"></span>
+                            <span asp-validation-for="IDUnidadSat" class="text-danger"></span>
 
                         </div>
 
 
 
-                        @{
-
-                            List<CClaveproductoservicio> lista4 = ViewBag.Claveproducto as List<AQUA_CORE.Models.CClaveproductoservicio>; ;
-                        }
+                       
                         <div class="form-group">
-                            <label asp-for="clavesat" class="control-label">Clave Sat</label>
-                            <select id="clavesat" name="clavesat" class="form-control">
-                                @foreach (CClaveproductoservicio item in lista4)
+                            <label asp-for="IDProdSat" class="control-label">Clave Sat</label>
+                            <select id="IDProdSat" name="IDProdSat" class="form-control">
+                                @foreach (CClaveproductoservicio item in ViewBag.Claveproducto)
                                 {
                                     <option value="@item.IDProdServ">@item.Descripcion</option>
                                 }
@@ -168,7 +139,7 @@
 
 
 
-                            <span asp-validation-for="clavesat" class="text-danger"></span>
+                            <span asp-validation-for="IDProdSat" class="text-danger"></span>
 
                         </div>
 

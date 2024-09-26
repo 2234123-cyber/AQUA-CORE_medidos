@@ -48,7 +48,7 @@ namespace AQUA_CORE.Models
 
 
         [Required(ErrorMessage = "El campo IVA es requerido")]
-        public byte IVA { get; set; }
+        public bool IVA { get; set; }
 
 
 
@@ -74,6 +74,58 @@ namespace AQUA_CORE.Models
 
         [Required(ErrorMessage = "El campo ID Det Externa es requerido")]
         public int IDDetExterna { get; set; }
+
+    }
+
+    public class vdetordencompra
+    {
+
+
+        [Key]
+
+
+        public int IDDetRequisicion { get; set; }
+
+        public int IDRequisicion { get; set; }
+
+
+        public string Concepto { get; set; }
+
+
+
+        public decimal Cantidad { get; set; }
+
+
+        public decimal Costo { get; set; }
+
+        public decimal CantidadPedida { get; set; }
+
+
+        public decimal Descuento { get; set; }
+
+
+        public decimal Importe { get; set; }
+
+
+        public bool IVA { get; set; }
+
+
+        public decimal ImporteIVA { get; set; }
+
+
+        public decimal ImporteTotal { get; set; }
+
+
+        public string Nota { get; set; }
+
+
+        public decimal Suministro { get; set; }
+
+
+        public string Status { get; set; }
+
+        public int IDDetExterna { get; set; }
+
 
     }
 }

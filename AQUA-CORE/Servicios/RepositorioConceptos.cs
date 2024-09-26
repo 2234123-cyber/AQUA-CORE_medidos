@@ -54,7 +54,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM conceptoscxc"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM conceptoscxc order by Descripcion"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -70,15 +70,15 @@ namespace AQUA_CORE.Servicios
                                     Id_Concepto = (int)reader["Id_Concepto"],
                                     Descripcion = (string)reader["Descripcion"],                        
                                     Monto_Inicial = Convert.ToDouble(reader["Monto_Inicial"]),
-                                    Rubro = (string)reader["Rubro"],
+                                    IDRubro = (int)reader["IDRubro"],
                                     Sistema = reader.GetBoolean(reader.GetOrdinal("Sistema")),
-                                    Tipo_Concepto = (string)reader["Tipo_Concepto"],
+                                    
                                     AplicaIVA = reader.GetBoolean(reader.GetOrdinal("AplicaIVA")),
                                     cta_cont = (string)reader["cta_cont"],
                                     vsm = Convert.ToDouble(reader["vsm"]),
                                     obsoleto = reader.GetBoolean(reader.GetOrdinal("obsoleto")),
-                                    unidadsat = (string)reader["unidadsat"],
-                                    clavesat = (string)reader["clavesat"],
+                                    IDUnidadSat = (int)reader["IDUnidadSat"],
+                                    IDProdSat = (int)reader["IDProdSat"],
                                     porcentaje = Convert.ToDouble(reader["porcentaje"])
 
                                 };
@@ -110,7 +110,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM conceptoscxc order by "; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM conceptoscxc order by Descripcion "; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -161,7 +161,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM conceptoscxc where rubro=11 and sistema='false'"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM conceptoscxc where IDRubro=11 and sistema='false'"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -177,15 +177,15 @@ namespace AQUA_CORE.Servicios
                                     Id_Concepto = (int)reader["Id_Concepto"],
                                     Descripcion = (string)reader["Descripcion"],
                                     Monto_Inicial = Convert.ToDouble(reader["Monto_Inicial"]),
-                                    Rubro = (string)reader["Rubro"],
+                                    IDRubro = (int)reader["IDRubro"],
                                     Sistema = reader.GetBoolean(reader.GetOrdinal("Sistema")),
-                                    Tipo_Concepto = (string)reader["Tipo_Concepto"],
+
                                     AplicaIVA = reader.GetBoolean(reader.GetOrdinal("AplicaIVA")),
                                     cta_cont = (string)reader["cta_cont"],
                                     vsm = Convert.ToDouble(reader["vsm"]),
                                     obsoleto = reader.GetBoolean(reader.GetOrdinal("obsoleto")),
-                                    unidadsat = (string)reader["unidadsat"],
-                                    clavesat = (string)reader["clavesat"],
+                                    IDUnidadSat = (int)reader["IDUnidadSat"],
+                                    IDProdSat = (int)reader["IDProdSat"],
                                     porcentaje = Convert.ToDouble(reader["porcentaje"])
 
                                 };
@@ -216,7 +216,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vista_conceptos"; // Reemplaza con el nombre de tu vista o tabla
+                    string selectQuery = "SELECT * FROM vista_conceptos order by Descripcion_concepto "; // Reemplaza con el nombre de tu vista o tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -232,7 +232,7 @@ namespace AQUA_CORE.Servicios
                                     Monto_Inicial = Convert.ToDouble(reader["Monto_Inicial"]),
                                     Descripcion_rubro = reader["Descripcion_rubro"] as string,
                                     Sistema = reader.GetBoolean(reader.GetOrdinal("Sistema")),
-                                    descripicion_TC = reader["descripicion_TC"] as string,
+                                   
                                     AplicaIVA = reader.GetBoolean(reader.GetOrdinal("AplicaIVA")),
                                     cta_cont = reader["cta_cont"] as string,
                                     vsm = Convert.ToDouble(reader["vsm"]),
@@ -322,7 +322,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = "INSERT INTO conceptoscxc (Descripcion, Monto_Inicial, Rubro,Sistema,Tipo_Concepto,AplicaIVA,cta_cont,vsm,obsoleto,unidadsat,clavesat,porcentaje) VALUES (@Value2, @Value3, @Value4, @Value5, @Value6, @Value7, @Value8, @Value9, @Value10, @Value11, @Value12, @Value13)";
+                    string insertQuery = "INSERT INTO conceptoscxc (Descripcion, Monto_Inicial, Rubro,Sistema,AplicaIVA,cta_cont,vsm,obsoleto,unidadsat,clavesat,porcentaje) VALUES (@Value2, @Value3, @Value4, @Value5,  @Value7, @Value8, @Value9, @Value10, @Value11, @Value12, @Value13)";
                     // Agregar @values según sea el caso
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -331,15 +331,15 @@ namespace AQUA_CORE.Servicios
                         //insertCommand.Parameters.AddWithValue("@Value1", objConceptos.Id_Concepto);
                         insertCommand.Parameters.AddWithValue("@Value2", objConceptos.Descripcion);
                         insertCommand.Parameters.AddWithValue("@Value3", objConceptos.Monto_Inicial);
-                        insertCommand.Parameters.AddWithValue("@Value4", objConceptos.Rubro);
+                        insertCommand.Parameters.AddWithValue("@Value4", objConceptos.IDRubro);
                         insertCommand.Parameters.AddWithValue("@Value5", objConceptos.Sistema);
-                        insertCommand.Parameters.AddWithValue("@Value6", objConceptos.Tipo_Concepto);
+                   
                         insertCommand.Parameters.AddWithValue("@Value7", objConceptos.AplicaIVA);
                         insertCommand.Parameters.AddWithValue("@Value8", objConceptos.cta_cont);
                         insertCommand.Parameters.AddWithValue("@Value9", objConceptos.vsm);
                         insertCommand.Parameters.AddWithValue("@Value10", objConceptos.obsoleto);
-                        insertCommand.Parameters.AddWithValue("@Value11", objConceptos.unidadsat);
-                        insertCommand.Parameters.AddWithValue("@Value12", objConceptos.clavesat);
+                        insertCommand.Parameters.AddWithValue("@Value11", objConceptos.IDUnidadSat);
+                        insertCommand.Parameters.AddWithValue("@Value12", objConceptos.IDProdSat);
                         insertCommand.Parameters.AddWithValue("@Value13", objConceptos.porcentaje);
                         await insertCommand.ExecuteNonQueryAsync();
                     }
@@ -362,7 +362,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE conceptoscxc SET Descripcion = @Value2, Monto_Inicial = @Value3, Rubro = @Value4, Sistema = @Value5,Tipo_Concepto = @Value6,AplicaIVA = @Value7,cta_cont = @Value8,vsm = @Value9,obsoleto = @Value10,unidadsat = @Value11,clavesat = @Value12,porcentaje = @Value13 WHERE Id_Concepto = @Value1";
+                    string updateQuery = "UPDATE conceptoscxc SET Descripcion = @Value2, Monto_Inicial = @Value3, IDRubro = @Value4, Sistema = @Value5,AplicaIVA = @Value6,cta_cont = @Value7,vsm = @Value8,obsoleto = @Value9,IDUnidadSat = @Value10,IDProdSAT = @Value11,porcentaje = @Value12 WHERE Id_Concepto = @Value1";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -371,16 +371,16 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@Value1", objConceptos.Id_Concepto);
                         updateCommand.Parameters.AddWithValue("@Value2", objConceptos.Descripcion);
                         updateCommand.Parameters.AddWithValue("@Value3", objConceptos.Monto_Inicial);
-                        updateCommand.Parameters.AddWithValue("@Value4", objConceptos.Rubro);
+                        updateCommand.Parameters.AddWithValue("@Value4", objConceptos.IDRubro);
                         updateCommand.Parameters.AddWithValue("@Value5", objConceptos.Sistema);
-                        updateCommand.Parameters.AddWithValue("@Value6", objConceptos.Tipo_Concepto);
-                        updateCommand.Parameters.AddWithValue("@Value7", objConceptos.AplicaIVA);
-                        updateCommand.Parameters.AddWithValue("@Value8", objConceptos.cta_cont);
-                        updateCommand.Parameters.AddWithValue("@Value9", objConceptos.vsm);
-                        updateCommand.Parameters.AddWithValue("@Value10", objConceptos.obsoleto);
-                        updateCommand.Parameters.AddWithValue("@Value11", objConceptos.unidadsat);
-                        updateCommand.Parameters.AddWithValue("@Value12", objConceptos.clavesat);
-                        updateCommand.Parameters.AddWithValue("@Value13", objConceptos.porcentaje);
+                    
+                        updateCommand.Parameters.AddWithValue("@Value6", objConceptos.AplicaIVA);
+                        updateCommand.Parameters.AddWithValue("@Value7", objConceptos.cta_cont);
+                        updateCommand.Parameters.AddWithValue("@Value8", objConceptos.vsm);
+                        updateCommand.Parameters.AddWithValue("@Value9", objConceptos.obsoleto);
+                        updateCommand.Parameters.AddWithValue("@Value10", objConceptos.IDUnidadSat);
+                        updateCommand.Parameters.AddWithValue("@Value11", objConceptos.IDProdSat);
+                        updateCommand.Parameters.AddWithValue("@Value12", objConceptos.porcentaje);
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
@@ -417,19 +417,20 @@ namespace AQUA_CORE.Servicios
 
                                 {
 
+
                                     Id_Concepto = (int)reader["Id_Concepto"],
                                     Descripcion = (string)reader["Descripcion"],
-                                    Monto_Inicial = (double)reader["Monto_Inicial"],
-                                    Rubro = (string)reader["Rubro"],
+                                    Monto_Inicial = Convert.ToDouble(reader["Monto_Inicial"]),
+                                    IDRubro = (int)reader["IDRubro"],
                                     Sistema = reader.GetBoolean(reader.GetOrdinal("Sistema")),
-                                    Tipo_Concepto = (string)reader["Tipo_Concepto"],
+
                                     AplicaIVA = reader.GetBoolean(reader.GetOrdinal("AplicaIVA")),
                                     cta_cont = (string)reader["cta_cont"],
-                                    vsm = (double)reader["vsm"],
+                                    vsm = Convert.ToDouble(reader["vsm"]),
                                     obsoleto = reader.GetBoolean(reader.GetOrdinal("obsoleto")),
-                                    unidadsat = (string)reader["unidadsat"],
-                                    clavesat = (string)reader["clavesat"],
-                                    porcentaje = (double)reader["porcentaje"]
+                                    IDUnidadSat = (int)reader["IDUnidadSat"],
+                                    IDProdSat = (int)reader["IDProdSat"],
+                                    porcentaje = Convert.ToDouble(reader["porcentaje"])
 
 
                                 };
@@ -524,14 +525,14 @@ namespace AQUA_CORE.Servicios
                     worksheet.Cells[5, 3].Value = "Monto Inicial";
                     worksheet.Cells[5, 4].Value = "Descripción de Rubro";
                     worksheet.Cells[5, 5].Value = "Sistema ";
-                    worksheet.Cells[5, 6].Value = "Descripción TC";
-                    worksheet.Cells[5, 7].Value = "Aplica IVA";
-                    worksheet.Cells[5, 8].Value = "Cuenta contable";
-                    worksheet.Cells[5, 9].Value = "VSM";
-                    worksheet.Cells[5, 10].Value = "Obsoleto";
-                    worksheet.Cells[5, 11].Value = "Unidad SAT";
-                    worksheet.Cells[5, 12].Value = "Clave SAT";
-                    worksheet.Cells[5, 13].Value = "Porcentaje";
+                  
+                    worksheet.Cells[5, 6].Value = "Aplica IVA";
+                    worksheet.Cells[5, 7].Value = "Cuenta contable";
+                    worksheet.Cells[5, 8].Value = "UMA";
+                    worksheet.Cells[5, 9].Value = "Obsoleto";
+                    worksheet.Cells[5, 10].Value = "Unidad SAT";
+                    worksheet.Cells[5, 11].Value = "Clave SAT";
+                    worksheet.Cells[5, 12].Value = "Porcentaje";
 
                     // Establecer estilo para el encabezado
                     using (var range = worksheet.Cells["A5:M5"])
@@ -553,14 +554,14 @@ namespace AQUA_CORE.Servicios
                         worksheet.Cells[row, 3].Value = comunidad.Monto_Inicial;
                         worksheet.Cells[row, 4].Value = comunidad.Descripcion_rubro;
                         worksheet.Cells[row, 5].Value = comunidad.Sistema;
-                        worksheet.Cells[row, 6].Value = comunidad.descripicion_TC;
-                        worksheet.Cells[row, 7].Value = comunidad.AplicaIVA;
-                        worksheet.Cells[row, 8].Value = comunidad.cta_cont;
-                        worksheet.Cells[row, 9].Value = comunidad.vsm;
-                        worksheet.Cells[row, 10].Value = comunidad.obsoleto;
-                        worksheet.Cells[row, 11].Value = comunidad.unidadsat;
-                        worksheet.Cells[row, 12].Value = comunidad.clavesat;
-                        worksheet.Cells[row, 13].Value = comunidad.porcentaje;
+                       
+                        worksheet.Cells[row, 6].Value = comunidad.AplicaIVA;
+                        worksheet.Cells[row, 7].Value = comunidad.cta_cont;
+                        worksheet.Cells[row, 8].Value = comunidad.vsm;
+                        worksheet.Cells[row, 9].Value = comunidad.obsoleto;
+                        worksheet.Cells[row, 10].Value = comunidad.unidadsat;
+                        worksheet.Cells[row, 11].Value = comunidad.clavesat;
+                        worksheet.Cells[row, 12].Value = comunidad.porcentaje;
 
                         row++;
                     }

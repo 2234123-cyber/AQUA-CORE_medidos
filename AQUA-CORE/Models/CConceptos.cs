@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -18,15 +19,14 @@ namespace AQUA_CORE.Models
         public double Monto_Inicial { get; set; }
 
         [Required(ErrorMessage = "El campo Rubro es requerido")]
-        public string Rubro { get; set; }
+        [Display(Name = "Rubro")]
+        public int IDRubro { get; set; }
 
         [Required(ErrorMessage = "El campo Sistema es requerido")]
         public bool Sistema { get; set; }
 
 
-        [Required(ErrorMessage = "El campo Tipo de Concepto es requerido")]
-        [Display(Name = "Tipo de Concepto")]
-        public string Tipo_Concepto { get; set; }
+        
 
 
         [Required(ErrorMessage = "El campo Aplica IVA es requerido")]
@@ -39,6 +39,8 @@ namespace AQUA_CORE.Models
         public string cta_cont { get; set; }
 
         [Required(ErrorMessage = "El campo VSM es requerido")]
+
+        [Display(Name = "Valor de la UMA")]
         public double vsm { get; set; }
 
         [Required(ErrorMessage = "El campo Obsoleto es requerido")]
@@ -46,14 +48,14 @@ namespace AQUA_CORE.Models
 
         [Required(ErrorMessage = "El campo Unidad SAT es requerido")]
         [Display(Name = "Unidad SAT")]
-        public string unidadsat { get; set; }
+        public int IDUnidadSat { get; set; }
 
 
         [Required(ErrorMessage = "El campo Clave SAT es requerido")]
         [Display(Name = "Clave SAT")]
-        public string clavesat { get; set; }
+        public int IDProdSat { get; set; }
 
-        [Required(ErrorMessage = "El campo Porcentaje es requerido")]
+        
         public double porcentaje { get; set; }
     }
 

@@ -318,31 +318,40 @@ namespace AQUA_CORE.Servicios.Compras
                                 {
                                     IDProveedor = (int)reader["IDProveedor"],
                                     IDRegimenFiscal = (int)reader["IDRegimenFiscal"],
-                                    Empresa = reader["Empresa"] as string,
-                                    Calle = reader["Calle"] as string,
-                                    NoExt = reader["NoExt"] as string,
+                                    UsoCFDI= (string)reader["UsoCFDI"],
+                                    RegimenFiscal = (string)reader["RegimenFiscal"],
+                                    Empresa = (string)reader["Empresa"],
+                                    Calle = (string)reader["Calle"],
+                                    NoExt = (string)reader["NoExt"],
                                     NoInt = reader["NoInt"] as string,
-                                    Colonia = reader["Colonia"] as string,
-                                    Municipio = reader["Municipio"] as string,
-                                    CP = reader["CP"] as string,
+                                Colonia = (string)reader["Colonia"],
+                                    Municipio = (string)reader["Municipio"],
+                                    CP = (string)reader["CP"],
                                     IDEstado = (int)reader["IDEstado"],
+                                    Estado=(string)reader["Estado"],
                                     IDPais = (int)reader["IDPais"],
+                                    Pais = (string)reader["Pais"],
                                     IDMoneda = (int)reader["IDMoneda"],
+                                    Moneda = (string)reader["Moneda"],
                                     IDFormaPago = (int)reader["IDFormaPago"],
+                                    ClaveFormaPago = (string)reader["ClaveFormaPago"],
+                                    FormaPago = (string)reader["FormaPago"],
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
                                     IDUsoCFDI = (int)reader["IDUsoCFDI"],
                                     Status = reader["Status"] as string,
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
+                                    ClaveCondicionesPago = (string)reader["ClaveCondicionesPago"],
+                                    Condiciones = (string)reader["Condiciones"],
                                     Producto = (string)reader["Producto"],
                                     Confianza = (string)reader["Confianza"],
                                     Servicio = (decimal)reader["Servicio"],
                                     Tentrego = (decimal)reader["Tentrego"],
                                     Calidad = (decimal)reader["Calidad"],
-                                    Telefonouno = reader["Telefonouno"] as string,
-                                    Telefonodos = reader["Telefonodos"] as string,
-                                    RFC = reader["RFC"] as string,
+                                    Telefonouno = (string)reader["Telefonouno"],
+                                    Telefonodos = (string)reader["Telefonodos"],
+                                    RFC = (string)reader["RFC"],
                                     IDTipoIVA = (int)reader["IDTipoIVA"],
-                                    cuentaContable = reader["cuentaContable"] as string
+                                    CuentaContable = (string)reader["CuentaContable"]
                                 };
 
                                 listado.Add(proveedor);
@@ -417,8 +426,10 @@ namespace AQUA_CORE.Servicios.Compras
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
                         updateCommand.Parameters.AddWithValue("@IDProveedor", IDProveedor);
+                        updateCommand.ExecuteNonQuery();
                         sehizo |= true;
                     }
+                   
                 }
             }
             catch (Exception ex) { Console.WriteLine(ex.ToString()); }
@@ -440,6 +451,7 @@ namespace AQUA_CORE.Servicios.Compras
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
                         updateCommand.Parameters.AddWithValue("@IDProveedor", IDProveedor);
+                        updateCommand.ExecuteNonQuery();
                         sehizo |= true;
                     }
                 }

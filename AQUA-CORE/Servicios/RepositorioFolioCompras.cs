@@ -18,8 +18,8 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<SelectListItem>> getcombo(int id);
 
         Task ModificarAsync(FolioCompras objFolioCompras);
-        Task<FolioCompras> ObtenerDetalleAsync(string idFolioCompras);
-        Task EliminarAsync(string id);
+        Task<FolioCompras> ObtenerDetalleAsync(int idFolioCompras);
+        Task EliminarAsync(int id);
 
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<FolioCompras> FolioCompras, string nombreEmpresa);
 
@@ -48,7 +48,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM FolioCompras"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM foliocompras"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -62,8 +62,8 @@ namespace AQUA_CORE.Servicios
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
                                     ID = (int)reader["ID"],
-                                    Folio = (string)reader["Folio"]
-
+                                    Folio = (int)reader["Folio"],
+                                    Serie = (string)reader["Serie"]
 
                                 };
 
@@ -94,7 +94,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM FolioCompras order by "; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM foliocompras order by serie "; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -141,13 +141,13 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO FolioCompras ( Folio) VALUES ( @Value2)";
+                string insertQuery = "INSERT INTO foliocompras (Serie, Folio) VALUES ( @Value1, @Value2)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
                     //Reemplazar con el modelo recibido de acuerdo al caso
-
+                    insertCommand.Parameters.AddWithValue("@Value1", objFolioCompras.Serie);
                     insertCommand.Parameters.AddWithValue("@Value2", objFolioCompras.Folio);
 
                     await insertCommand.ExecuteNonQueryAsync();
@@ -166,7 +166,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE FolioCompras SET Folio = @Value2 WHERE ID = @Value1 ";
+                    string updateQuery = "UPDATE foliocompras SET Folio = @Value2, SERIE=@Value3 WHERE ID = @Value1 ";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -174,7 +174,7 @@ namespace AQUA_CORE.Servicios
 
                         updateCommand.Parameters.AddWithValue("@Value1", objFolioCompras.ID);
                         updateCommand.Parameters.AddWithValue("@Value2", objFolioCompras.Folio);
-
+                        updateCommand.Parameters.AddWithValue("@Value3", objFolioCompras.Serie);
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
@@ -187,7 +187,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<FolioCompras> ObtenerDetalleAsync(string idFolioCompras)
+        public async Task<FolioCompras> ObtenerDetalleAsync(int idFolioCompras)
         {
             FolioCompras FolioComprasDetalle = null;
 
@@ -197,7 +197,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM FolioCompras WHERE ID = @Value1";
+                    string selectQuery = "SELECT * FROM foliocompras WHERE ID = @Value1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -211,8 +211,8 @@ namespace AQUA_CORE.Servicios
 
                                 {
                                     ID = (int)reader["ID"],
-                                    Folio = (string)reader["Folio"]
-
+                                    Folio = (int)reader["Folio"],
+                                    Serie =(string)reader["Serie"]
                                 };
                             }
                         }
@@ -227,7 +227,7 @@ namespace AQUA_CORE.Servicios
             return FolioComprasDetalle;
         }
 
-        public async Task EliminarAsync(string id)
+        public async Task EliminarAsync(int id)
         {
             try
             {
@@ -235,7 +235,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM FolioCompras WHERE ID = @Value1";
+                    string deleteQuery = "DELETE FROM foliocompras WHERE ID = @Value1";
                     //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
@@ -301,7 +301,8 @@ namespace AQUA_CORE.Servicios
 
                     // Encabezados de columnas
                     worksheet.Cells[5, 1].Value = "ID";
-                    worksheet.Cells[5, 2].Value = "FOLIO";
+                    worksheet.Cells[5, 2].Value = "SERIE";
+                    worksheet.Cells[5, 3].Value = "FOLIO";
 
 
                     // Establecer estilo para el encabezado
@@ -320,7 +321,8 @@ namespace AQUA_CORE.Servicios
                     foreach (var algo in FolioCompras)
                     {
                         worksheet.Cells[row, 1].Value = algo.ID;
-                        worksheet.Cells[row, 2].Value = algo.Folio;
+                        worksheet.Cells[row, 2].Value = algo.Serie;
+                        worksheet.Cells[row, 3].Value = algo.Folio;
 
 
                         row++;

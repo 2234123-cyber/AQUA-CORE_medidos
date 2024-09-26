@@ -169,7 +169,8 @@ namespace AQUA_CORE.Servicios
                                     cantidad = reader.GetDecimal(reader.GetOrdinal("cantidad")),
                                     precio = reader.GetDecimal(reader.GetOrdinal("precio")),
                                     nota = (string)reader["nota"],
-                                    idproveedor = (int)reader["idproveedor"]
+                                    idproveedor = (int)reader["idproveedor"],
+                                    importe= reader.GetDecimal(reader.GetOrdinal("importe"))
 
 
                                 };

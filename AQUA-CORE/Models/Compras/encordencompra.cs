@@ -40,7 +40,7 @@ namespace AQUA_CORE.Models.Compras
 
 
 
-        [Required(ErrorMessage = "El campo Observacion es requerido")]
+        
         public string Observacion { get; set; }
 
 
@@ -71,7 +71,7 @@ namespace AQUA_CORE.Models.Compras
 
 
         [Required(ErrorMessage = "El campo User ID es requerido")]
-        public int UserID { get; set; }
+        public string UserID { get; set; }
 
 
 
@@ -91,5 +91,96 @@ namespace AQUA_CORE.Models.Compras
         [Required(ErrorMessage = "El campo Ticket es requerido")]
         public string Ticket { get; set; }
 
+    }
+
+    public class Vencordencompra
+    {
+
+        [Key]
+
+        public int IDOrdenCompra { get; set; }
+
+
+        public DateTime Fecha { get; set; }
+
+
+
+
+        public DateTime FechaRequiere { get; set; }
+
+
+
+        public string Proveedor { get; set; }
+
+
+
+
+        public string FormaPago { get; set; }
+
+
+
+        //public string Moneda { get; set; }
+
+
+
+
+        public string Observacion { get; set; }
+
+
+
+
+        public decimal Subtotal { get; set; }
+
+
+
+
+        public decimal IVA { get; set; }
+
+
+
+
+        public decimal Total { get; set; }
+
+
+
+        [Display(Name = "Metodo Pago ")]
+
+        public string MetodoPago { get; set; }
+
+
+
+        [Display(Name = "Condiciones Pago ")]
+
+        public string CondicionesPago { get; set; }
+
+
+
+
+        public string Status { get; set; }
+
+
+
+
+        public string Usuario { get; set; }
+
+
+
+        [Display(Name = " Tipo Cambio ")]
+
+        public decimal TipoCambio { get; set; }
+
+
+
+        [Display(Name = "Uso CFDI ")]
+
+        public string UsoCFDI { get; set; }
+
+
+        [Required(ErrorMessage = "El campo Entregaren es requerido")]
+        public string Entregaren { get; set; }
+
+
+        [Required(ErrorMessage = "El campo Ticket es requerido")]
+        public string Ticket { get; set; }
     }
 }

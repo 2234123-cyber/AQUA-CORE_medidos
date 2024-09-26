@@ -50,7 +50,7 @@ namespace AQUA_CORE.Controllers
             _pdfService = pdfService;
         }
 
-        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 12)
         {
             //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
             var listadoConceptos = await _repositorioConceptos.ObtenerListadoV();
@@ -76,8 +76,8 @@ namespace AQUA_CORE.Controllers
        
             IEnumerable<CRubros> listado = await _repositorioRubros.ObtenerListado();
             ViewBag.Rubros = listado;
-            IEnumerable<CTipoConcepto> listadoTC = await _repositorioTipoConcepto.ObtenerListado();
-            ViewBag.TipoConcepto = listadoTC;
+            //IEnumerable<CTipoConcepto> listadoTC = await _repositorioTipoConcepto.ObtenerListado();
+            //ViewBag.TipoConcepto = listadoTC;
             IEnumerable<CClaveunidad> listadoCU = await _repositorioClaveunidad.ObtenerListado();
             ViewBag.Claveunidad = listadoCU;
             IEnumerable<CClaveproductoservicio> listadoPS = await _repositorioClaveproducto.ObtenerListado();
@@ -98,10 +98,14 @@ namespace AQUA_CORE.Controllers
             catch (Exception ex)
             {
 
-                ViewBag.Rubros = await _repositorioRubros.ObtenerListado();
-                ViewBag.TipoConcepto = await _repositorioTipoConcepto.ObtenerListado();
-                ViewBag.Claveunidad = await _repositorioClaveunidad.ObtenerListado();
-                ViewBag.Claveproducto = await _repositorioClaveproducto.ObtenerListado();
+                IEnumerable<CRubros> listado = await _repositorioRubros.ObtenerListado();
+                ViewBag.Rubros = listado;
+                //IEnumerable<CTipoConcepto> listadoTC = await _repositorioTipoConcepto.ObtenerListado();
+                //ViewBag.TipoConcepto = listadoTC;
+                IEnumerable<CClaveunidad> listadoCU = await _repositorioClaveunidad.ObtenerListado();
+                ViewBag.Claveunidad = listadoCU;
+                IEnumerable<CClaveproductoservicio> listadoPS = await _repositorioClaveproducto.ObtenerListado();
+                ViewBag.Claveproducto = listadoPS;
 
                 Console.WriteLine($"Error al insertar datos: {ex.Message}");
                 ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
@@ -123,36 +127,34 @@ namespace AQUA_CORE.Controllers
 
             var ruta = await _repositorioConceptos.ObtenerDetalleAsync(id);
             IEnumerable<CRubros> listado = await _repositorioRubros.ObtenerListado();
-            IEnumerable<CTipoConcepto> listado1 = await _repositorioTipoConcepto.ObtenerListado();
-            IEnumerable<CClaveunidad> listado2 = await _repositorioClaveunidad.ObtenerListado();
-            IEnumerable<CClaveproductoservicio> listado3 = await _repositorioClaveproducto.ObtenerListado();
             ViewBag.Rubros = listado;
-            ViewBag.TipoConcepto = listado1;
-            ViewBag.Claveunidad = listado2;
-            ViewBag.Claveproducto = listado3;
+            //IEnumerable<CTipoConcepto> listadoTC = await _repositorioTipoConcepto.ObtenerListado();
+            //ViewBag.TipoConcepto = listadoTC;
+            IEnumerable<CClaveunidad> listadoCU = await _repositorioClaveunidad.ObtenerListado();
+            ViewBag.Claveunidad = listadoCU;
+            IEnumerable<CClaveproductoservicio> listadoPS = await _repositorioClaveproducto.ObtenerListado();
+            ViewBag.Claveproducto = listadoPS;
 
-            if (ruta == null)
-            {
-                return NotFound();
-            }
+          
 
             return View(ruta);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Editar(int id, CConceptos modeloComunidades)
+        public async Task<IActionResult> Editar( CConceptos concepto)
         {
-            if (id != modeloComunidades.Id_Concepto)
+
+            if( concepto.cta_cont==null)
             {
-                return NotFound();
+                concepto.cta_cont = "";
             }
 
-            if (!ModelState.IsValid)
+            if (concepto.Monto_Inicial < 0)
             {
-                return View(modeloComunidades);
+                concepto.Monto_Inicial = 0;
             }
 
-            await _repositorioConceptos.ModificarAsync(modeloComunidades);
+            await _repositorioConceptos.ModificarAsync(concepto);
 
             return RedirectToAction("Index");
         }
@@ -167,14 +169,13 @@ namespace AQUA_CORE.Controllers
 
             var rutaDetalle = await _repositorioConceptos.ObtenerDetalleAsync(id);
 
-            var rubro = await _repositorioRubros.ObtenerDetalleAsync(rutaDetalle.Rubro);
+            var rubro = await _repositorioRubros.ObtenerDetalleAsync(rutaDetalle.IDRubro);
             ViewBag.Rubros = rubro.Descripcion;
-            var TC = await _repositorioTipoConcepto.ObtenerDetalleAsync(rutaDetalle.Tipo_Concepto);
-            ViewBag.TipoConcepto = TC.descripicion;
+           
 
-            var CU = await _repositorioClaveunidad.ObtenerDetalleAsync(rutaDetalle.unidadsat);
+            var CU = await _repositorioClaveunidad.ObtenerDetalleAsync(rutaDetalle.IDUnidadSat);
             ViewBag.Claveunidad = CU.Nombre;
-            var CP = await _repositorioClaveproducto.ObtenerDetalleAsync(rutaDetalle.clavesat);
+            var CP = await _repositorioClaveproducto.ObtenerDetalleAsync(rutaDetalle.IDProdSat);
             ViewBag.Claveproducto = CP.Descripcion;
 
             if (rutaDetalle == null)
@@ -224,17 +225,16 @@ namespace AQUA_CORE.Controllers
                     return NotFound();
                 }
 
-                var rubro = await _repositorioRubros.ObtenerDetalleAsync(sector.Rubro);
+                var rubro = await _repositorioRubros.ObtenerDetalleAsync(sector.IDRubro);
                 ViewBag.Rubros = rubro.Descripcion;
 
-                var TC = await _repositorioTipoConcepto.ObtenerDetalleAsync(sector.Tipo_Concepto);
-                ViewBag.TipoConcepto = TC.descripicion;
+           
 
 
-                var CU = await _repositorioClaveunidad.ObtenerDetalleAsync(sector.unidadsat);
+                var CU = await _repositorioClaveunidad.ObtenerDetalleAsync(sector.IDUnidadSat);
                 ViewBag.Claveunidad = CU.Nombre;
 
-                var CP = await _repositorioClaveproducto.ObtenerDetalleAsync(sector.clavesat);
+                var CP = await _repositorioClaveproducto.ObtenerDetalleAsync(sector.IDProdSat);
                 ViewBag.Claveproducto = CP.Descripcion;
 
 

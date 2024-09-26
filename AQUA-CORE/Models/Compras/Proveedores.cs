@@ -129,46 +129,70 @@ namespace AQUA_CORE.Models.Compras
         public string cuentaContable { get; set; }
     }
 
-    public class vproveedor : Proveedor
+    public class vproveedor 
     {
-       
-        public string ClaveTipoComprobante { get; set; }
+        public int IDProveedor { get; set; }
 
-        [StringLength(100)]
+        public int IDRegimenFiscal { get; set; }
+
+
         public string RegimenFiscal { get; set; }
 
-      
-        public string Estado { get; set; }
+        public int IDUsoCFDI { get; set; }
+        public string UsoCFDI { get; set; }
+        public string Empresa { get; set; }
 
-      
+
+        public string Calle { get; set; }
+        public string NoExt { get; set; }
+        public string NoInt { get; set; }
+
+        public string Colonia { get; set; }
+        public string Municipio { get; set; }
+        public string CP { get; set; }
+        public int IDEstado { get; set; }
+        public string Estado { get; set; }
+        public int IDPais { get; set; }
+
         public string Pais { get; set; }
 
-      
-        public string Moneda { get; set; }
+        public int IDMoneda { get; set; }
 
-      
+        public string Moneda { get; set; }
+        public int IDFormaPago { get; set; }
+
+
         public string ClaveFormaPago { get; set; }
 
-        [StringLength(100)]
+       
         public string FormaPago { get; set; }
 
-       
+        public int IDMetodoPago { get; set; }
 
-        [StringLength(50)]
+
+      
         public string ClaveMetodoPago { get; set; }
 
-        [StringLength(100)]
+       
         public string MetodoPago { get; set; }
 
+        public string Status { get; set; }
 
+        public int IDCondicionesPago { get; set; }
         public string ClaveCondicionesPago { get; set; }
 
-        [StringLength(100)]
         public string Condiciones { get; set; }
+        public string Producto { get; set; }
+        public string Confianza { get; set; }
+        public decimal Servicio { get; set; }
+        public decimal Tentrego { get; set; }
+        public decimal Calidad { get; set; }
+        public string Telefonouno { get; set; }
+        public string Telefonodos { get; set; }
+        public string RFC { get; set; }
+        public int IDTipoIVA { get; set; }
 
         public decimal Tasa { get; set; }
-
-        [StringLength(50)]
-        public string CuentaContable { get; set; }
+       public string CuentaContable { get; set; }
     }
 }
