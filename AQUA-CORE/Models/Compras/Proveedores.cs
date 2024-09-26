@@ -137,6 +137,8 @@ namespace AQUA_CORE.Models.Compras
 
 
         public string RegimenFiscal { get; set; }
+
+        public int IDUsoCFDI { get; set; }
         public string UsoCFDI { get; set; }
         public string Empresa { get; set; }
 
