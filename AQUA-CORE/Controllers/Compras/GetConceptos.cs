@@ -66,7 +66,7 @@ namespace AQUA_CORE.Controllers
 
             //ViewBag.UsuarioR = usuario.Id;
 
-            var listadoConceptos = await _repositorioConceptos.ObtenerListadoV();
+            var listadoConceptos = await _repositorioConceptos.ObtenerListadoCarritoC();
 
             var ElementosPag = listadoConceptos.Skip((page - 1) * pageSize).Take(pageSize);
 
@@ -322,5 +322,5 @@ public class ResumenT
 
     public decimal Total { get; set; }
 
-    public decimal TotalenPesos { get; set; }
+   
 }

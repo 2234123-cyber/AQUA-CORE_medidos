@@ -57,7 +57,7 @@ namespace AQUA_CORE.Models.Compras
         public string concepto { get; set; }
 
         public string usuario { get; set; }
-        public string rubro { get; set; }
+        public string unidad { get; set; }
         
         public decimal cantidad { get; set; }
 
