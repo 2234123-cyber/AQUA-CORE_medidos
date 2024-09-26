@@ -41,7 +41,6 @@ namespace AQUA_CORE.Models.Compras
 
 
 
-        [Required(ErrorMessage = "El campo Observacion es requerido")]
         public string Observacion { get; set; }
 
 

@@ -9,8 +9,7 @@
         var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
         var email = User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value;
 
-        <p>ID del usuario: @userId</p>
-        <p>Correo electrónico: @email</p>
+        
     }
     @model IEnumerable<AQUA_CORE.Models.CConceptos>
 
