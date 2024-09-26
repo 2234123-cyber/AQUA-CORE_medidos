@@ -65,10 +65,10 @@ namespace AQUA_CORE.Servicios
                                     ImporteIVA = (decimal)reader["ImporteIVA"],
                                     ImporteTotal = (decimal)reader["ImporteTotal"],
                                     Nota = (string)reader["Nota"],
-                                    IDRubro = (int)reader["IDRubro"],
+                                    IDAlmacen = (int)reader["IDAlmacen"],
                                     Suministro = (decimal)reader["Suministro"],
-                                    Status = (string)reader["Status"],
-                                    Rubro = (string)reader["Rubro"]
+                                    Status = (string)reader["Status"]
+                                  
 
                                 };
 
@@ -94,7 +94,7 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO detrequisicion ( IDRequisicion, IDConcepto, Cantidad, Costo,Descuento,Importe,IVA,ImporteIVA,ImporteTotal,Nota,IDRubro,Suministro,Status,Rubro) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14,@Value15)";
+                string insertQuery = "INSERT INTO detrequisicion ( IDRequisicion, IDConcepto, Cantidad, Costo,Descuento,Importe,IVA,ImporteIVA,ImporteTotal,Nota,IDAlmacen,Suministro,Status) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -111,10 +111,10 @@ namespace AQUA_CORE.Servicios
                     insertCommand.Parameters.AddWithValue("@Value9", objDetrequisicion.ImporteIVA);
                     insertCommand.Parameters.AddWithValue("@Value10", objDetrequisicion.ImporteTotal);
                     insertCommand.Parameters.AddWithValue("@Value11", objDetrequisicion.Nota);
-                    insertCommand.Parameters.AddWithValue("@Value12", objDetrequisicion.IDRubro);
+                    insertCommand.Parameters.AddWithValue("@Value12", objDetrequisicion.IDAlmacen);
                     insertCommand.Parameters.AddWithValue("@Value13", objDetrequisicion.Suministro);
                     insertCommand.Parameters.AddWithValue("@Value14", objDetrequisicion.Status);
-                    insertCommand.Parameters.AddWithValue("@Value15", objDetrequisicion.Rubro);
+                  
                     await insertCommand.ExecuteNonQueryAsync();
                 }
 
@@ -131,7 +131,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE detrequisicion SET IDRequisicion = @Value2, IDArticulo = @Value3, Cantidad = @Value4, Costo = @Value5, Descuento = @Value6, Importe = @Value7, IVA = @Value8,ImporteIVA = @Value9, ImporteTotal=@Value10,Nota=@Value11,IDRubro=@Value12,Suministro=@Value13,Status=@Value14,Rubro=@Value15  WHERE IDDetRequisicion = @Value1 ";
+                    string updateQuery = "UPDATE detrequisicion SET IDRequisicion = @Value2, IDArticulo = @Value3, Cantidad = @Value4, Costo = @Value5, Descuento = @Value6, Importe = @Value7, IVA = @Value8,ImporteIVA = @Value9, ImporteTotal=@Value10,Nota=@Value11,IDAlmacen=@Value12,Suministro=@Value13,Status=@Value14  WHERE IDDetRequisicion = @Value1 ";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -147,10 +147,10 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@Value9", objDetrequisicion.ImporteIVA);
                         updateCommand.Parameters.AddWithValue("@Value10", objDetrequisicion.ImporteTotal);
                         updateCommand.Parameters.AddWithValue("@Value11", objDetrequisicion.Nota);
-                        updateCommand.Parameters.AddWithValue("@Value12", objDetrequisicion.IDRubro);
+                        updateCommand.Parameters.AddWithValue("@Value12", objDetrequisicion.IDAlmacen);
                         updateCommand.Parameters.AddWithValue("@Value13", objDetrequisicion.Suministro);
                         updateCommand.Parameters.AddWithValue("@Value14", objDetrequisicion.Status);
-                        updateCommand.Parameters.AddWithValue("@Value15", objDetrequisicion.Rubro);
+                    
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
@@ -198,10 +198,10 @@ namespace AQUA_CORE.Servicios
                                     ImporteIVA = (decimal)reader["ImporteIVA"],
                                     ImporteTotal = (decimal)reader["ImporteTotal"],
                                     Nota = (string)reader["Nota"],
-                                    IDRubro = (int)reader["IDRubro"],
+                                    IDAlmacen = (int)reader["IDAlmacen"],
                                     Suministro = (decimal)reader["Suministro"],
-                                    Status = (string)reader["Status"],
-                                    Rubro = (string)reader["Rubro"]
+                                    Status = (string)reader["Status"]
+                                   
 
                                 };
                             }

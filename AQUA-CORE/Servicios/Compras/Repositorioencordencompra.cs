@@ -493,8 +493,8 @@ namespace AQUA_CORE.Servicios
                                     Nota = (string)reader["nota"],
                                     
                                     Suministro = reader.GetDecimal(reader.GetOrdinal("suministro")),
-                                    Status = (string)reader["status"],
-                                    IDDetExterna = (int)reader["iddetexterna"]
+                                    Status = (string)reader["status"]
+                                   
 
                                 };
 

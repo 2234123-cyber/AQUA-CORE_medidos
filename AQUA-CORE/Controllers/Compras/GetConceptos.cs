@@ -39,14 +39,16 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioConceptos _repositorioConceptos;
         private readonly IRepositorioCarritoC _repositorioCarritoC;
         private readonly IRepositorioProveedores _repositorioProveedores;
+        private readonly IRepositorioResumenT _repositorioTotales;
         private readonly UserManager<UsuarioCore> _userManager;
 
 
-        public GetConceptosController(IRepositorioConceptos repositorioconceptos, IRepositorioCarritoC RepositorioCarritoC, SignInManager<UsuarioCore> signInManager, UserManager<UsuarioCore> userManager, IRepositorioProveedores RepositorioProveedores)
+        public GetConceptosController(IRepositorioConceptos repositorioconceptos, IRepositorioCarritoC RepositorioCarritoC, SignInManager<UsuarioCore> signInManager, UserManager<UsuarioCore> userManager, IRepositorioProveedores RepositorioProveedores, IRepositorioResumenT resumenT)
         {
             _userManager = userManager;
            
             this._repositorioConceptos = repositorioconceptos;
+            _repositorioTotales = resumenT;
          
             //this._repositorioCompras = repositorioCompras;
             this._repositorioCarritoC = RepositorioCarritoC;
@@ -95,7 +97,8 @@ namespace AQUA_CORE.Controllers
             int count = listadoCarrito.OrderBy(e => e.idcarrito).Count(); // Total number of elements
             IEnumerable<Proveedor> listado = await _repositorioProveedores.ObtenerListado();
             ViewBag.Proveedores = listado;
-
+            var totales = await _repositorioTotales.ObtenerTotalesCarrito(userId);
+            ViewBag.sumatoria= totales;
             return View(listadoCarrito);
         }
 
@@ -310,3 +313,14 @@ namespace AQUA_CORE.Controllers
 
 
 
+public class ResumenT
+{
+   
+    public decimal Subtotal { get; set; }
+
+    public decimal IVA { get; set; }
+
+    public decimal Total { get; set; }
+
+    public decimal TotalenPesos { get; set; }
+}

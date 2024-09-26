@@ -1,0 +1,62 @@
+﻿using AQUA_CORE.Models.Compras;
+using MySql.Data.MySqlClient;
+
+namespace AQUA_CORE.Servicios.Compras
+{
+    public interface IRepositorioResumenT
+    {
+        
+        Task<ResumenT> ObtenerTotalesCarrito(string usuario);
+    }
+    public class RepositorioResumenTotales : IRepositorioResumenT
+    {
+        private readonly string connectionString;
+
+        public RepositorioResumenTotales(IConfiguration configuration)
+        {
+            connectionString = configuration.GetConnectionString("ConexionMySql");
+        }
+
+        public async Task<ResumenT> ObtenerTotalesCarrito(string id)
+        {
+             ResumenT resumenT = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT SUM(subquery.importe) AS Subtotal,  SUM(subquery.importeiva) AS IVA, SUM(subquery.importetotal) AS Total FROM (SELECT (c.precio * c.cantidad) AS importe, CASE  WHEN cx.aplicaiva THEN ((c.precio * c.cantidad) * 0.16)ELSE 0 END AS importeiva, ((c.precio * c.cantidad) +  CASE  WHEN cx.aplicaiva THEN ((c.precio * c.cantidad) * 0.16) ELSE 0 END) AS importetotal FROM carritoc AS c INNER JOIN conceptoscxc AS cx ON cx.Id_Concepto = c.IDConcepto  WHERE c.usuario = '@Value1') AS subquery;";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                resumenT = new ResumenT
+
+                                {
+                                    Subtotal = (decimal)reader["Subtotal"],
+                                    IVA = (decimal)reader["IVA"],
+                                    Total = (decimal)reader["Total"]
+
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return resumenT;
+        }
+    }
+    }

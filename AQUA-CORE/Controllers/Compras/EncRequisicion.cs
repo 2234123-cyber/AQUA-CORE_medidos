@@ -31,6 +31,7 @@ namespace AQUA_CORE.Controllers
     public class EncRequisicionController : Controller
     {
         private readonly IRepositorioProveedores _repositorioProveedor;
+        private readonly IRepositorioConceptos _repositorioConceptos;
         private readonly IRepositorioEncrequisicion _repositoriorequisicion;
         private readonly IRepositorioCarritoC _repositorioCarritoC;
         private readonly IRepositorioDetrequisicion _repositorioDetrequisicion;
@@ -39,10 +40,11 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioCondicionesPago _repositorioCondicionesPago;
         private readonly IRepositorioFormaPago _repositorioFormaPago;
         private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
+        private readonly IRepositorioDetrequisicion _repositoriodetrequisicion;
 
         public EncRequisicionController(IRepositorioProveedores repositorioProveedor, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion repositorioDetrequisicion,
             IRepositorioCarritoC RepositorioCarritoC, IRepositorioProveedores RepositorioProveedores, IRepositorioMetodoPago RepositorioMetodoPago,
-            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI)
+            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioConceptos repositorioConceptos, IRepositorioDetrequisicion repositoriodetrequisicion)
         {
             _repositorioProveedor = repositorioProveedor;
             this._repositoriorequisicion = Repositoriorequisicion;
@@ -53,6 +55,8 @@ namespace AQUA_CORE.Controllers
             this._repositorioCondicionesPago = RepositorioCondicionesPago;
             this._repositorioFormaPago = RepositorioFormaPago;
             this._repositorioUsoCFDI = repositorioUsoCFDI;
+            _repositorioConceptos = repositorioConceptos;
+            _repositoriodetrequisicion = repositoriodetrequisicion;
         }
 
         //public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -240,25 +244,42 @@ namespace AQUA_CORE.Controllers
 
                     var listadoCarrito = await _repositorioCarritoC.ObtenerListado(userId);
                     decimal sumaimporte = 0;
+                    decimal sumaimporteIVA = 0;
+                    decimal sumaimporteT = 0;
                     foreach (CarritoC c in listadoCarrito)
                     {
+                        var concepto = await _repositorioConceptos.ObtenerDetalleAsync(c.IDConcepto);
+
+                        
+                        decimal importe = (c.Cantidad * c.Precio);
+                        decimal IVA = 0;
+                        decimal importeT = (c.Cantidad * c.Precio);
+                        if (concepto.AplicaIVA)
+                        {
+                            IVA = importe * 0.16M;
+                            importeT = importe + IVA;
+                        }
+
                         sumaimporte += (c.Cantidad * c.Precio);
+                        sumaimporteIVA += IVA;
+                        sumaimporteT += importeT;
                         Detrequisicion elementoSelect = new Detrequisicion
                         {
+                            
                             IDRequisicion = nuevoRegistro,
                             IDConcepto = c.IDConcepto,
                             Cantidad = c.Cantidad,
                             Costo = c.Precio,
                             Descuento = 0,
-                            Importe = (c.Cantidad * c.Precio),
-                            IVA = false,
-                            ImporteIVA = 0,
-                            ImporteTotal = (c.Cantidad * c.Precio),
+                            Importe = importe,
+                            IVA = concepto.AplicaIVA,
+                            ImporteIVA = IVA,
+                            ImporteTotal = importeT,
                             Nota = c.Nota,
-                            IDRubro = 0,
+                            IDAlmacen = 1,
                             Suministro = 0,
                             Status = "Activo",
-                            Rubro = " "
+                           
                             
                         };
 
@@ -266,12 +287,33 @@ namespace AQUA_CORE.Controllers
                         await _repositorioDetrequisicion.CrearAsync(elementoSelect);
                         await _repositorioCarritoC.EliminarAsync(c.IDCarrito);
 
+                        //agregar al kardex si ctrl inventario
+                        try
+                        {
+                            if (concepto.CtrlInventario)
+                            {
+                                var rutaDetalle = await _repositoriodetrequisicion.ObtenerListado(nuevoRegistro);
+
+                                foreach (Detrequisicion d in rutaDetalle)
+                                {
+
+                                }
+                            }
+                            
+                        }
+                        catch (Exception e)
+                        {
+
+                        }
                     }
                     var enc = await _repositoriorequisicion.ObtenerDetalle(nuevoRegistro);
-                    enc.Total = sumaimporte;
-                    enc.Subtotal = sumaimporte;
-                    enc.IVA = 0;
+                    enc.Total = sumaimporteT;
+                    enc.Subtotal =sumaimporte;
+                    enc.IVA = sumaimporteIVA;
                     await _repositoriorequisicion.ModificarAsync(enc);
+
+                    
+                    
                 }
                 catch (Exception e)
                 {
