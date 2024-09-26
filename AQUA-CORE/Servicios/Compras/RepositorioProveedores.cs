@@ -337,7 +337,7 @@ namespace AQUA_CORE.Servicios.Compras
                                     ClaveFormaPago = (string)reader["ClaveFormaPago"],
                                     FormaPago = (string)reader["FormaPago"],
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
-                                    IDUsoCFDI = (int)reader["IDUsoCFDI"],
+                                    //IDUsoCFDI = (int)reader["IDUsoCFDI"],
                                     Status = reader["Status"] as string,
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
                                     ClaveCondicionesPago = (string)reader["ClaveCondicionesPago"],
