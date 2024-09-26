@@ -19,7 +19,7 @@ namespace AQUA_CORE.Models.Compras
 
 
 
-        [Display(Name = "Fecha Requiere ")]
+        [Display(Name = "Fecha Requerimiento ")]
         [Required(ErrorMessage = "El campo Fecha Requiere es requerido")]
         public DateTime FechaRequiere { get; set; }
 
@@ -41,7 +41,6 @@ namespace AQUA_CORE.Models.Compras
 
 
 
-        [Required(ErrorMessage = "El campo Observacion es requerido")]
         public string Observacion { get; set; }
 
 

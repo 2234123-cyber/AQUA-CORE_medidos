@@ -34,6 +34,22 @@
             }
             // Redirige a la nueva URL en lugar de hacer una llamada AJAX
             window.location.href = '@Url.Action("Crear", "EncRequisicion")?IDProveedor=' + proveedorSeleccionado;
+            window.location.href = '@Url.Action("Crear", "EncOrdenCompra")?IDProveedor=' + proveedorSeleccionado;
+        });
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+        $("#Boton2").click(function () {
+            var proveedorSeleccionado = $("#IDProveedor").val();
+            if (proveedorSeleccionado === "0") {
+                alert("Por favor, selecciona un proveedor.");
+                return; // Sal de la función si no hay proveedor seleccionado
+            }
+            // Redirige a la nueva URL en lugar de hacer una llamada AJAX
+           
+            window.location.href = '@Url.Action("Crear", "EncOrdenCompra")?IDProveedor=' + proveedorSeleccionado;
         });
     });
 </script>
@@ -66,10 +82,13 @@
                         <i class="fas fa-file-alt"></i> Generar Requisición
                     </a>
 
-
-                    <a asp-controller="encordencompra" asp-action="Crear" class="btn btn-outline-warning btn-lg ml-2">
+                    <a class="btn btn-outline-warning btn-lg ml-2" id="Boton2" name="Boton2">
                         <i class="fas fa-shopping-cart"></i> Generar Orden de Compra
                     </a>
+
+                    @* <a asp-controller="encordencompra" asp-action="Crear" class="btn btn-outline-warning btn-lg ml-2">
+                        <i class="fas fa-shopping-cart"></i> Generar Orden de Compra
+                    </a> *@
                 </p>
 
                             }
@@ -138,7 +157,7 @@
 
                                         <td style="margin-bottom: 15px;">
                                             <a class="edit" onclick="ActualizarCarrito(@item.idcarrito,@contador )">
-                                                <i class="fa fa-save"></i>
+                                            <i class="fa fa-save" style="font-size: 24px;"></i>
 
                                             </a>
 
@@ -234,6 +253,29 @@ else
             $.ajax({
                 type: 'GET',
                 url: '@Url.Action("Crear", "EncRequisicion")',
+                dataType: 'html',
+                data: { IDProveedor: proveedorSeleccionado },
+                success: function (response) {
+                    $("#resultadoRequisicion").html(response);
+                },
+                error: function (xhr, status, error) {
+                    console.log("Error:", error);
+                    console.log("Status:", status);
+                    console.log("Response:", xhr.responseText);
+                }
+            });
+            return false;
+        });
+    });
+
+</script>
+
+<script>
+    $(document).ready(function () {
+        $("#Boton2").change(function () {
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("Crear", "EncOrdenCompra")',
                 dataType: 'html',
                 data: { IDProveedor: proveedorSeleccionado },
                 success: function (response) {

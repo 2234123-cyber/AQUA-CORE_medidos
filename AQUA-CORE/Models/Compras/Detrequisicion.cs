@@ -102,9 +102,9 @@ namespace AQUA_CORE.Models
         [Key]
 
        
-        public int IDDetRequisicion { get; set; }
+        public int IDDetOrdenCompra { get; set; }
 
-        public int IDRequisicion { get; set; }
+        public int IDOrdenCompra { get; set; }
 
 
 
@@ -119,6 +119,8 @@ namespace AQUA_CORE.Models
 
 
         public decimal Costo { get; set; }
+
+        public decimal CantidadPedida { get; set; }
 
 
         
@@ -164,6 +166,8 @@ namespace AQUA_CORE.Models
 
        
         public string Status { get; set; }
+
+        public int IDDetExterna { get; set; }
 
 
     }

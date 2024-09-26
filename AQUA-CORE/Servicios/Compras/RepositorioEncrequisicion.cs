@@ -368,8 +368,8 @@ namespace AQUA_CORE.Servicios
                                 VDetrequisicion objCarritoC = new VDetrequisicion
 
                                 {
-                                    IDDetRequisicion = (int)reader["IDDetRequisicion"],
-                                    IDRequisicion = (int)reader["IDRequisicion"],
+                                    IDDetOrdenCompra = (int)reader["IDDetRequisicion"],
+                                    IDOrdenCompra = (int)reader["IDRequisicion"],
 
                                     Concepto = (string)reader["Concepto"],
                                     Cantidad = reader.GetDecimal(reader.GetOrdinal("Cantidad")),
