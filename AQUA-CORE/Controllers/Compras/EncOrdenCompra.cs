@@ -253,44 +253,44 @@ namespace AQUA_CORE.Controllers
             try
             {
 
-                List<CarritoRequi> listaresultado = new List<CarritoRequi>();
+            //    List<CarritoRequi> listaresultado = new List<CarritoRequi>();
 
                
-                decimal sumaimporte = 0;
-                foreach (Detrequisicion c in rutaDetalle)
-                {
+            //    decimal sumaimporte = 0;
+            //    foreach (Detrequisicion c in rutaDetalle)
+            //    {
                     
-                    CarritoRequi elementoSelect = new CarritoRequi
-                    {
+            //        CarritoRequi elementoSelect = new CarritoRequi
+            //        {
                         
-                        //IDRequisicion = nuevoRegistro,
-                        //IDConcepto = c.IDConcepto,
-                        //Cantidad = c.Cantidad,
-                        //Costo = c.Precio,
-                        //Descuento = 0,
-                        //Importe = (c.Cantidad * c.Precio),
-                        //IVA = false,
-                        //ImporteIVA = 0,
-                        //ImporteTotal = (c.Cantidad * c.Precio),
-                        //Nota = c.Nota,
-                        //IDRubro = 0,
-                        //Suministro = 0,
-                        //Status = "Activo",
-                        //Rubro = " "
+            //            //IDRequisicion = nuevoRegistro,
+            //            //IDConcepto = c.IDConcepto,
+            //            //Cantidad = c.Cantidad,
+            //            //Costo = c.Precio,
+            //            //Descuento = 0,
+            //            //Importe = (c.Cantidad * c.Precio),
+            //            //IVA = false,
+            //            //ImporteIVA = 0,
+            //            //ImporteTotal = (c.Cantidad * c.Precio),
+            //            //Nota = c.Nota,
+            //            //IDRubro = 0,
+            //            //Suministro = 0,
+            //            //Status = "Activo",
+            //            //Rubro = " "
 
-                    };
+            //        };
 
-                    //listaresultado.Add(elementoSelect);
-                    //await _repositorioDetrequisicion.CrearAsync(elementoSelect);
+            //        //listaresultado.Add(elementoSelect);
+            //        //await _repositorioDetrequisicion.CrearAsync(elementoSelect);
                    
 
-                }
+            //    }
                
-            }
-            catch (Exception e)
-            {
+            //}
+            //catch (Exception e)
+            //{
 
-            }
+            //}
 
             return View();
         }
