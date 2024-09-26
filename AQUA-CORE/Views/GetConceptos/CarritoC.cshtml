@@ -33,8 +33,7 @@
                 return; // Sal de la función si no hay proveedor seleccionado
             }
             // Redirige a la nueva URL en lugar de hacer una llamada AJAX
-            window.location.href = '@Url.Action("Crear", "EncRequisicion")?IDProveedor=' + proveedorSeleccionado;
-            window.location.href = '@Url.Action("Crear", "EncOrdenCompra")?IDProveedor=' + proveedorSeleccionado;
+            window.location.href = '@Url.Action("Crear", "EncRequisicion")?IDProveedor=' + proveedorSeleccionado;          
         });
     });
 </script>
