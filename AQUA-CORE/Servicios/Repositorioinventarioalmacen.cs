@@ -42,8 +42,8 @@ namespace AQUA_CORE.Servicios.Inventario
                                 InventarioAlmacen objInventario = new InventarioAlmacen
                                 {
                                     Id = (int)reader["id"],
-                                    IdArticulo = (int)reader["id_Articulo"],
-                                    IdAlmacen = (int)reader["id_Almacen"],
+                                    IDConcepto = (int)reader["IDConcepto"],
+                                    IDAlmacen = (int)reader["IDAlmacen"],
                                     Existencia = (decimal)reader["Existencia"],
                                     PorLlegar = (decimal)reader["Por_llegar"],
                                     Apartado = (decimal)reader["Apartado"],
@@ -86,8 +86,8 @@ namespace AQUA_CORE.Servicios.Inventario
                                 inventario = new InventarioAlmacen
                                 {
                                     Id = (int)reader["id"],
-                                    IdArticulo = (int)reader["id_Articulo"],
-                                    IdAlmacen = (int)reader["id_Almacen"],
+                                    IDConcepto = (int)reader["IDConcepto"],
+                                    IDAlmacen = (int)reader["IDAlmacen"],
                                     Existencia = (decimal)reader["Existencia"],
                                     PorLlegar = (decimal)reader["Por_llegar"],
                                     Apartado = (decimal)reader["Apartado"],
@@ -114,12 +114,12 @@ namespace AQUA_CORE.Servicios.Inventario
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string insertQuery = "INSERT INTO inventarioalmacen (id_Articulo, id_Almacen, Existencia, Por_llegar, Apartado, Disponible) VALUES (@idArticulo, @idAlmacen, @existencia, @porLlegar, @apartado, @disponible)";
+                    string insertQuery = "INSERT INTO inventarioalmacen (IDConcepto, IDAlmacen, Existencia, Por_llegar, Apartado, Disponible) VALUES (@IDCpncepto, @IDAlmacen, @existencia, @porLlegar, @apartado, @disponible)";
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
-                        insertCommand.Parameters.AddWithValue("@idArticulo", inventario.IdArticulo);
-                        insertCommand.Parameters.AddWithValue("@idAlmacen", inventario.IdAlmacen);
+                        insertCommand.Parameters.AddWithValue("@IDConcepto", inventario.IDConcepto);
+                        insertCommand.Parameters.AddWithValue("@IDAlmacen", inventario.IDAlmacen);
                         insertCommand.Parameters.AddWithValue("@existencia", inventario.Existencia);
                         insertCommand.Parameters.AddWithValue("@porLlegar", inventario.PorLlegar);
                         insertCommand.Parameters.AddWithValue("@apartado", inventario.Apartado);
@@ -143,13 +143,13 @@ namespace AQUA_CORE.Servicios.Inventario
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string updateQuery = "UPDATE inventarioalmacen SET id_Articulo = @idArticulo, id_Almacen = @idAlmacen, Existencia = @existencia, Por_llegar = @porLlegar, Apartado = @apartado, Disponible = @disponible WHERE id = @id";
+                    string updateQuery = "UPDATE inventarioalmacen SET IDConcepto = @IDConcepto, IDAlmacen = @IDAlmacen, Existencia = @existencia, Por_llegar = @porLlegar, Apartado = @apartado, Disponible = @disponible WHERE id = @id";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
                         updateCommand.Parameters.AddWithValue("@id", inventario.Id);
-                        updateCommand.Parameters.AddWithValue("@idArticulo", inventario.IdArticulo);
-                        updateCommand.Parameters.AddWithValue("@idAlmacen", inventario.IdAlmacen);
+                        updateCommand.Parameters.AddWithValue("@IDConcepto", inventario.IDConcepto);
+                        updateCommand.Parameters.AddWithValue("@IDAlmacen", inventario.IDAlmacen);
                         updateCommand.Parameters.AddWithValue("@existencia", inventario.Existencia);
                         updateCommand.Parameters.AddWithValue("@porLlegar", inventario.PorLlegar);
                         updateCommand.Parameters.AddWithValue("@apartado", inventario.Apartado);

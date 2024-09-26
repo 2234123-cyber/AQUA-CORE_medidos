@@ -299,7 +299,26 @@ namespace AQUA_CORE.Controllers
 
                                 foreach (Detrequisicion d in rutaDetalle)
                                 {
+                                    MovimientosKardex movimientos = new MovimientosKardex
+                                    {
 
+                                        Fecha = DateTime.Now,
+                                        IDConcepto = d.IDConcepto,
+                                        Accion = "Creación Requisición",
+                                        cantidad = d.Cantidad,
+                                        Documento = "Requisición",
+                                        NoDocumento = nuevoRegistro,
+                                        Lote = "",
+                                        IDAlmacen = 1,
+                                        TipoOperacion = "N/A",
+                                        acumulado = 0,
+                                        observacion = "",
+                                        Usuario=userId
+
+                                    };
+
+                                    //listaresultado.Add(elementoSelect);
+                                    //await _repositorioDetrequisicion.CrearAsync(movimientos);
                                 }
                             }
                             
