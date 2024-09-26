@@ -41,7 +41,7 @@ namespace AQUA_CORE.Servicios.Compras
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM MovimientosKardex"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM movimientoskardex"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
