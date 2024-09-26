@@ -27,8 +27,8 @@ namespace AQUA_CORE.Servicios
 
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vista_conceptos> concepto, string nombreEmpresa);
 
-        Task<byte[]> ObtenerLogotipoEmpresaAsync();
-        Task<string> ObtenerNombreEmpresaAsync();
+        //Task<byte[]> ObtenerLogotipoEmpresaAsync();
+        //Task<string> ObtenerNombreEmpresaAsync();
         Task<IEnumerable<vista_conceptos>> ObtenerConceptoPorRubroAsync(string estado);
 
     }
@@ -79,6 +79,9 @@ namespace AQUA_CORE.Servicios
                                     obsoleto = reader.GetBoolean(reader.GetOrdinal("obsoleto")),
                                     IDUnidadSat = (int)reader["IDUnidadSat"],
                                     IDProdSat = (int)reader["IDProdSat"],
+                                    Compra = reader.GetBoolean(reader.GetOrdinal("Compra")),
+                                    Venta = reader.GetBoolean(reader.GetOrdinal("Venta")),
+                                    CtrlInventario = reader.GetBoolean(reader.GetOrdinal("CtrlInventario")),
                                     porcentaje = Convert.ToDouble(reader["porcentaje"])
 
                                 };
@@ -186,6 +189,9 @@ namespace AQUA_CORE.Servicios
                                     obsoleto = reader.GetBoolean(reader.GetOrdinal("obsoleto")),
                                     IDUnidadSat = (int)reader["IDUnidadSat"],
                                     IDProdSat = (int)reader["IDProdSat"],
+                                    Compra = reader.GetBoolean(reader.GetOrdinal("Compra")),
+                                    Venta = reader.GetBoolean(reader.GetOrdinal("Venta")),
+                                    CtrlInventario = reader.GetBoolean(reader.GetOrdinal("CtrlInventario")),
                                     porcentaje = Convert.ToDouble(reader["porcentaje"])
 
                                 };
@@ -239,6 +245,8 @@ namespace AQUA_CORE.Servicios
                                     obsoleto = reader.GetBoolean(reader.GetOrdinal("obsoleto")),
                                     unidadsat = reader["unidadsat"] as string,
                                     clavesat = reader["clavesat"] as string,
+
+
                                     porcentaje = Convert.ToDouble(reader["porcentaje"])
                                 };
 
@@ -322,7 +330,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = "INSERT INTO conceptoscxc (Descripcion, Monto_Inicial, Rubro,Sistema,AplicaIVA,cta_cont,vsm,obsoleto,unidadsat,clavesat,porcentaje) VALUES (@Value2, @Value3, @Value4, @Value5,  @Value7, @Value8, @Value9, @Value10, @Value11, @Value12, @Value13)";
+                    string insertQuery = "INSERT INTO conceptoscxc (Descripcion, Monto_Inicial, Rubro,Sistema,AplicaIVA,cta_cont,vsm,obsoleto,unidadsat,IDProdSat,Compra,Venta,CtrlInventario,porcentaje) VALUES (@Value2, @Value3, @Value4, @Value5,  @Value6, @Value7, @Value8, @Value9, @Value10, @Value11, @Value12,@Value13,@Value14,@Value15)";
                     // Agregar @values según sea el caso
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -334,13 +342,16 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@Value4", objConceptos.IDRubro);
                         insertCommand.Parameters.AddWithValue("@Value5", objConceptos.Sistema);
                    
-                        insertCommand.Parameters.AddWithValue("@Value7", objConceptos.AplicaIVA);
-                        insertCommand.Parameters.AddWithValue("@Value8", objConceptos.cta_cont);
-                        insertCommand.Parameters.AddWithValue("@Value9", objConceptos.vsm);
-                        insertCommand.Parameters.AddWithValue("@Value10", objConceptos.obsoleto);
-                        insertCommand.Parameters.AddWithValue("@Value11", objConceptos.IDUnidadSat);
-                        insertCommand.Parameters.AddWithValue("@Value12", objConceptos.IDProdSat);
-                        insertCommand.Parameters.AddWithValue("@Value13", objConceptos.porcentaje);
+                        insertCommand.Parameters.AddWithValue("@Value6", objConceptos.AplicaIVA);
+                        insertCommand.Parameters.AddWithValue("@Value7", objConceptos.cta_cont);
+                        insertCommand.Parameters.AddWithValue("@Value8", objConceptos.vsm);
+                        insertCommand.Parameters.AddWithValue("@Value9", objConceptos.obsoleto);
+                        insertCommand.Parameters.AddWithValue("@Value10", objConceptos.IDUnidadSat);
+                        insertCommand.Parameters.AddWithValue("@Value11", objConceptos.IDProdSat);
+                        insertCommand.Parameters.AddWithValue("@Value12", objConceptos.Compra);
+                        insertCommand.Parameters.AddWithValue("@Value13", objConceptos.Venta);
+                        insertCommand.Parameters.AddWithValue("@Value14", objConceptos.CtrlInventario);
+                        insertCommand.Parameters.AddWithValue("@Value14", objConceptos.porcentaje);
                         await insertCommand.ExecuteNonQueryAsync();
                     }
                 }
@@ -362,7 +373,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE conceptoscxc SET Descripcion = @Value2, Monto_Inicial = @Value3, IDRubro = @Value4, Sistema = @Value5,AplicaIVA = @Value6,cta_cont = @Value7,vsm = @Value8,obsoleto = @Value9,IDUnidadSat = @Value10,IDProdSAT = @Value11,porcentaje = @Value12 WHERE Id_Concepto = @Value1";
+                    string updateQuery = "UPDATE conceptoscxc SET Descripcion = @Value2, Monto_Inicial = @Value3, IDRubro = @Value4, Sistema = @Value5,AplicaIVA = @Value6,cta_cont = @Value7,vsm = @Value8,obsoleto = @Value9,IDUnidadSat = @Value10,IDProdSAT = @Value11, Compra = @Value12,Venta = @Value13,CtrlInventario = @Value14,porcentaje = @Value15 WHERE Id_Concepto = @Value1";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -380,7 +391,11 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@Value9", objConceptos.obsoleto);
                         updateCommand.Parameters.AddWithValue("@Value10", objConceptos.IDUnidadSat);
                         updateCommand.Parameters.AddWithValue("@Value11", objConceptos.IDProdSat);
-                        updateCommand.Parameters.AddWithValue("@Value12", objConceptos.porcentaje);
+
+                        updateCommand.Parameters.AddWithValue("@Value12", objConceptos.Compra);
+                        updateCommand.Parameters.AddWithValue("@Value13", objConceptos.Venta);
+                        updateCommand.Parameters.AddWithValue("@Value14", objConceptos.CtrlInventario);
+                        updateCommand.Parameters.AddWithValue("@Value15", objConceptos.porcentaje);
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
@@ -430,6 +445,9 @@ namespace AQUA_CORE.Servicios
                                     obsoleto = reader.GetBoolean(reader.GetOrdinal("obsoleto")),
                                     IDUnidadSat = (int)reader["IDUnidadSat"],
                                     IDProdSat = (int)reader["IDProdSat"],
+                                    Compra = reader.GetBoolean(reader.GetOrdinal("Compra")),
+                                    Venta = reader.GetBoolean(reader.GetOrdinal("Venta")),
+                                    CtrlInventario = reader.GetBoolean(reader.GetOrdinal("CtrlInventario")),
                                     porcentaje = Convert.ToDouble(reader["porcentaje"])
 
 
@@ -585,83 +603,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<byte[]> ObtenerLogotipoEmpresaAsync()
-        {
-            byte[] logotipo = null;
-
-            try
-            {
-                using (MySqlConnection connection = new MySqlConnection(connectionString))
-                {
-                    await connection.OpenAsync();
-
-                    string selectQuery = "SELECT Logo_Empresa FROM empresa";
-
-                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
-                    {
-                        using (var reader = await selectCommand.ExecuteReaderAsync())
-                        {
-                            if (await reader.ReadAsync())
-                            {
-                                logotipo = (byte[])reader["Logo_Empresa"];
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error al obtener el logotipo de la empresa: {ex.Message}");
-            }
-
-            return logotipo;
-        }
-
-
-        // Agregar una nueva función en el servicio para obtener el nombre de la empresa
-        public async Task<string> ObtenerNombreEmpresaAsync()
-        {
-            string nombreEmpresa = null;
-
-            try
-            {
-                Console.WriteLine("Intentando obtener el nombre de la empresa...");
-
-                using (MySqlConnection connection = new MySqlConnection(connectionString))
-                {
-                    await connection.OpenAsync();
-                    Console.WriteLine("Conexión abierta.");
-
-                    string selectQuery = "SELECT Nombre_Empresa FROM empresa ";
-                    Console.WriteLine("Query SQL: " + selectQuery);
-
-                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
-                    {
-                        using (var reader = await selectCommand.ExecuteReaderAsync())
-                        {
-                            if (await reader.ReadAsync())
-                            {
-                                nombreEmpresa = reader.GetString("Nombre_Empresa");
-                                Console.WriteLine("Nombre de empresa obtenido: " + nombreEmpresa);
-                            }
-                            else
-                            {
-                                Console.WriteLine("No se encontraron filas en el resultado.");
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error al obtener el nombre de la empresa: {ex.Message}");
-            }
-
-            return nombreEmpresa;
-        }
-
-
-
+       
 
 
     }

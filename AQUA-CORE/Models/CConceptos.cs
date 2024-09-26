@@ -54,8 +54,11 @@ namespace AQUA_CORE.Models
         [Required(ErrorMessage = "El campo Clave SAT es requerido")]
         [Display(Name = "Clave SAT")]
         public int IDProdSat { get; set; }
+        public bool Compra { get; set; }
+        public bool Venta { get; set; }
+        public bool CtrlInventario { get; set; }
 
-        
+
         public double porcentaje { get; set; }
     }
 
