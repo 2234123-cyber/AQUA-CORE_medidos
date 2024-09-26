@@ -324,7 +324,7 @@ namespace AQUA_CORE.Servicios.Compras
                                     Calle = (string)reader["Calle"],
                                     NoExt = (string)reader["NoExt"],
                                     NoInt = reader["NoInt"] as string,
-                                Colonia = (string)reader["Colonia"],
+                                    Colonia = (string)reader["Colonia"],
                                     Municipio = (string)reader["Municipio"],
                                     CP = (string)reader["CP"],
                                     IDEstado = (int)reader["IDEstado"],
