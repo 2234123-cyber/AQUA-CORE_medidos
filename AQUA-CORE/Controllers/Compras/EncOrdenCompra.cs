@@ -753,6 +753,22 @@ namespace AQUA_CORE.Controllers
                     var encRequi = await _repositoriorequisicion.ObtenerDetalle(IDRequisicion);
                     encRequi.Status = "Finalizado";
                     await _repositoriorequisicion.ModificarAsync(encRequi);
+
+                    //insertar a tbla elementosOC
+                    try
+                    {
+                        var detorden = await _repositoriodetordencompra.ObtenerListado(nuevoRegistro);
+
+                        foreach (var item in detorden)
+                        {
+
+                        }
+                    }
+                    catch (Exception )
+                    {
+
+                    }
+
                 }
                 catch (Exception e)
                 {
