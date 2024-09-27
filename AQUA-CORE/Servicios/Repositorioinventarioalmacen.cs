@@ -6,6 +6,9 @@ namespace AQUA_CORE.Servicios.Inventario
     public interface IRepositorioInventario
     {
         Task<IEnumerable<InventarioAlmacen>> ObtenerListado();
+
+        Task<IEnumerable<vinventarioalmacen>> ObtenerListadoV();
+
         Task<InventarioAlmacen> ObtenerPorId(int id);
         Task<InventarioAlmacen> ObtenerPorConceptoAlmacen(int idconcepto, int idalmacen);
         
@@ -65,6 +68,57 @@ namespace AQUA_CORE.Servicios.Inventario
 
             return listado;
         }
+
+
+
+
+        public async Task<IEnumerable<vinventarioalmacen>> ObtenerListadoV()
+        {
+            List<vinventarioalmacen> listado = new List<vinventarioalmacen>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vinventarioalmacen"; // Reemplaza con el nombre de tu vista o tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                vinventarioalmacen objConceptos = new vinventarioalmacen
+                                {
+                                    Id = (int)reader["id"],
+                                    Des_concepto = (string)reader["Des_concepto"],
+                                    Nombre_almacen = (string)reader["Nombre_almacen"],
+                                    Existencia = (decimal)reader["Existencia"],
+                                    PorLlegar = (decimal)reader["Porllegar"],
+                                    Apartado = (decimal)reader["Apartado"],
+                                    Disponible = (decimal)reader["Disponible"]
+                                };
+
+                                listado.Add(objConceptos);
+
+                                // Depuración: Imprimir datos recuperados
+                                //Console.WriteLine($"Id_Concepto: {objConceptos.Id_Concepto}, Descripcion_concepto: {objConceptos.Descripcion_concepto}, Monto_Inicial: {objConceptos.Monto_Inicial}");
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
 
         public async Task<InventarioAlmacen> ObtenerPorId(int id)
         {
