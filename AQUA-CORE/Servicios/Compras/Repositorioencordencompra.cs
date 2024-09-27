@@ -24,7 +24,7 @@ namespace AQUA_CORE.Servicios
         Task<encordencompra> ObtenerDetalle(int id);
         Task<Vencordencompra> VObtenerDetalle(int id);
 
-        Task<IEnumerable<VDetrequisicion>> VObtenerDetalleAsync(int id);
+        Task<IEnumerable<vdetordencompra>> VObtenerDetalleAsync(int id);
 
         Task EliminarAsync(string id);
 
@@ -300,7 +300,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vencordencompra"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM vencordencompra order by numero desc"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -471,29 +471,29 @@ namespace AQUA_CORE.Servicios
 
 
 
-        public async Task<IEnumerable<VDetrequisicion>> VObtenerDetalleAsync(int id)
+        public async Task<IEnumerable<vdetordencompra>> VObtenerDetalleAsync(int id)
         {
-            List<VDetrequisicion> listado = new List<VDetrequisicion>();
+            List<vdetordencompra> listado = new List<vdetordencompra>();
 
 
             try
             {
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
-                {
+                {   
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vdetrequisicion WHERE idrequisicion =" + id;
+                    string selectQuery = "SELECT * FROM vdetordencompra WHERE IDORDENCOMPRA =" + id;
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
                             while (await reader.ReadAsync())
                             {
-                                VDetrequisicion objCarritoC = new VDetrequisicion
+                                vdetordencompra objCarritoC = new vdetordencompra
 
                                 {
-                                    IDDetRequisicion = (int)reader["IDDetRequisicion"],
-                                    IDRequisicion = (int)reader["IDRequisicion"],
+                                    IDDetOrdencompra = (int)reader["IDDetOrdencompra"],
+                                    IDOrdencompra = (int)reader["IDOrdencompra"],
                                     Concepto = (string)reader["Concepto"],
                                     Cantidad = reader.GetDecimal(reader.GetOrdinal("cantidad")),
                                     Costo = reader.GetDecimal(reader.GetOrdinal("Costo")),

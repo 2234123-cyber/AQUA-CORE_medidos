@@ -1,5 +1,4 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
-
     @model IEnumerable<AQUA_CORE.Models.Compras.Vencordencompra>
 
     @{
@@ -14,90 +13,68 @@
             <div class="card-header">Orden Compra</div>
             <div class="card-body">
 
-
+                <!-- Formulario para los filtros de búsqueda -->
+                @using (Html.BeginForm("Index", "Encordencompra", FormMethod.Get))
+                {
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <label for="searchSerie">Serie</label>
+                            <input type="text" name="searchSerie" class="form-control" value="@ViewBag.CurrentSerie" placeholder="Buscar por Serie" />
+                        </div>
+                        <div class="col-md-3">
+                            <label for="searchString">Número de Orden</label>
+                            <input type="text" name="searchString" class="form-control" value="@ViewBag.CurrentFilter" placeholder="Buscar por Número" />
+                        </div>
+                        <div class="col-md-3">
+                            <label for="searchFecha">Fecha</label>
+                            <input type="date" name="searchFecha" class="form-control" value="@ViewBag.CurrentFecha" />
+                        </div>
+                        <div class="col-md-3">
+                            <label for="searchStatus">Status</label>
+                            @Html.DropDownList("searchStatus", ViewBag.StatusList as SelectList, "--Selecciona Status--", new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-primary">Buscar</button>
+                            <a href="@Url.Action("Index", "EncOrdenCompra")" class="btn btn-secondary">Limpiar Filtros</a>
+                        </div>
+                    </div>
+                }
 
                 <div class="vigma-container">
                     <table class="table-vigma" width: 100%;>
                         <thead class="table-dark" width: 100%;>
                             <tr>
-                                <th scope="col" style="margin-bottom: 15px;">
-                                   Serie
-                                </th>
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Número
-                                </th>
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Fecha
-                                </th>
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Fecha Orden Compra
-                                </th>
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Proveedor
-                                </th>
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Subtotal
-                                </th>
-
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    IVA
-                                </th>
-
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    TOTAL
-                                </th>
-
-
-
-                                <th></th>
-
+                                <th scope="col">Serie</th>
+                                <th scope="col">Número</th>
+                                <th scope="col">Fecha</th>
+                                <th scope="col">Fecha Requiere</th>
+                                <th scope="col">Proveedor</th>
+                                <th scope="col">Subtotal</th>
+                                <th scope="col">IVA</th>
+                                <th scope="col">Total</th>
+                                <th scope="col">Acciones</th>
                             </tr>
                         </thead>
 
                         <tbody>
-
-                            @using (Html.BeginForm())
+                            @foreach (var item in Model)
                             {
-                                var contador = 0;
-                                @foreach (var item in Model)
-                                {
-                                    <tr>
-
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.Serie)
-                                        </td>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.Numero)
-                                        </td>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.Fecha)
-                                        </td>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.FechaRequiere)
-                                        </td>
-
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.Proveedor)
-                                        </td>
-
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.Subtotal)
-                                        </td>
-
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.IVA)
-                                        </td>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.Total)
-                                        </td>
-
-                                        <td style="margin-bottom: 15px;">
-                                            <a asp-action="Detalles" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-secondary">Detalles</a> |
-                                            <a asp-action="Cancelar" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-danger" margin-right: 30px;>Cancelar</a>
-                                        </td>
-
-                                    </tr>
-                                }
+                                <tr>
+                                    <td>@Html.DisplayFor(modelItem => item.Serie)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Numero)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Fecha)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.FechaRequiere)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Proveedor)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Subtotal)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.IVA)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Total)</td>
+                                    <td>
+                                        <a asp-action="Detalles" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-secondary">Detalles</a> |
+                                        <a asp-action="Cancelar" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-danger">Cancelar</a>
+                                    </td>
+                                </tr>
                             }
                         </tbody>
                     </table>
@@ -107,6 +84,7 @@
     </div>
 </div>
 
+<!-- Paginación -->
 <div>
     <nav id="pagination" aria-label="Page navigation example">
         @if (ViewBag.TotalPages > 1)
@@ -114,38 +92,30 @@
             <ul class="pagination justify-content-center">
                 @if (ViewBag.CurrentPage > 1)
                 {
-                    @* <li class="page-item disabled"><a class="page-link" aria-disabled="true" href="#" data-page="1">&laquo;
-            Primera</a></li> *@
-
                     <li class="page-item">
-
-                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage - 1)"
-                           class="btn btn-outline-primary">
-                            Regresar
-                        </a>
-
+                        <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1, searchString = ViewBag.CurrentFilter, searchSerie = ViewBag.CurrentSerie, searchFecha = ViewBag.CurrentFecha, searchStatus = ViewBag.CurrentStatus })">Regresar</a>
                     </li>
                 }
                 @for (int i = 1; i <= ViewBag.TotalPages; i++)
                 {
-                    <li class="page-item @(ViewBag.CurrentPage == i ? " active"
-                : "" )">
-                        <a class="page-link" href="#" data-page="@i">@i</a>
+                    <li class="page-item @(ViewBag.CurrentPage == i ? " active" : "")">
+                        <a class="page-link" href="@Url.Action("Index", new { page = i, searchString = ViewBag.CurrentFilter, searchSerie = ViewBag.CurrentSerie, searchFecha = ViewBag.CurrentFecha, searchStatus = ViewBag.CurrentStatus })">@i</a>
                     </li>
                 }
                 @if (ViewBag.CurrentPage < ViewBag.TotalPages)
                 {
                     <li class="page-item">
-                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
+                        <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1, searchString = ViewBag.CurrentFilter, searchSerie = ViewBag.CurrentSerie, searchFecha = ViewBag.CurrentFecha, searchStatus = ViewBag.CurrentStatus })">Siguiente &rsaquo;</a>
                     </li>
                     <li class="page-item">
-                        <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
+                        <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.TotalPages, searchString = ViewBag.CurrentFilter, searchSerie = ViewBag.CurrentSerie, searchFecha = ViewBag.CurrentFecha, searchStatus = ViewBag.CurrentStatus })">Última &raquo;</a>
                     </li>
                 }
             </ul>
         }
     </nav>
 </div>
+
 
 <script>
     // Manejar clics en los enlaces de paginación
@@ -156,29 +126,4 @@
             window.location.href = "@Url.Action("Index")" + "?page=" + page;
         }
     });
-</script>
-
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script>
-    function generarReporteAlgoritmos() {
-        // Serializar el modelo a JSON
-        var model = @Html.Raw(Json.Serialize(Model));
-
-        $.ajax({
-            url: '@Url.Action("GenerarReporteAlgortimos", "Reporte")',
-            type: 'POST',
-            contentType: 'application/json',
-            data: JSON.stringify({ model: model }),
-            success: function (response) {
-                var blob = new Blob([response], { type: 'application/pdf' });
-                var link = document.createElement('a');
-                link.href = window.URL.createObjectURL(blob);
-                link.download = 'ReporteAlgoritmos.pdf';
-                link.click();
-            },
-            error: function (xhr, status, error) {
-                console.error(error);
-            }
-        });
-    }
 </script>

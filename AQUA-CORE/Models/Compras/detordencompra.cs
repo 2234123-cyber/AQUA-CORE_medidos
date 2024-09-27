@@ -87,9 +87,9 @@ namespace AQUA_CORE.Models
         [Key]
 
 
-        public int IDDetRequisicion { get; set; }
+        public int IDDetOrdencompra { get; set; }
 
-        public int IDRequisicion { get; set; }
+        public int IDOrdencompra { get; set; }
 
 
         public string Concepto { get; set; }

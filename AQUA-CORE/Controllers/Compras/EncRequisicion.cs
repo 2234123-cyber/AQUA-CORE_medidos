@@ -67,65 +67,7 @@ namespace AQUA_CORE.Controllers
             _repositorioKardex = repositorioKardex;
         }
 
-        //public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
-        //{
-        //    //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
-        //    var listadoRegion = await _repositoriorequisicion.ObtenerListadoV();
-
-        //    var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
-
-
-        //    //Paginación
-        //    // DROPDOWNLIST FOR UPDATING PAGE SIZE
-        //    int count = listadoRegion.OrderBy(e => e.IDRequisicion).Count(); // Total number of elements
-
-
-        //    ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
-        //    ViewBag.CurrentPage = page;
-
-        //    return View(ElementosPag);
-
-        //}
-        //public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
-        //{
-        //    // Si la cadena de búsqueda es nula, utilizamos la búsqueda actual
-        //    if (searchString != null)
-        //    {
-        //        page = 1;
-        //    }
-        //    else
-        //    {
-        //        searchString = currentFilter;
-        //    }
-
-        //    // Almacenamos el filtro actual en ViewBag para que se mantenga en las siguientes páginas
-        //    ViewBag.CurrentFilter = searchString;
-
-        //    // Obtenemos la lista completa desde el repositorio
-        //    var listadoRegion = await _repositoriorequisicion.ObtenerListadoV();
-
-        //    // Filtramos los resultados por el número de requisición (u otra columna relevante)
-        //    if (!String.IsNullOrEmpty(searchString))
-        //    {
-        //        listadoRegion = listadoRegion.Where(r => r.IDRequisicion.ToString().Contains(searchString)).ToList();
-        //    }
-
-        //    // Ordenamos si es necesario (esto depende del valor de sortOrder si lo implementas)
-        //    // listadoRegion = SortByOrder(listadoRegion, sortOrder);
-
-        //    // Contamos el número total de elementos después del filtro
-        //    int count = listadoRegion.Count();
-
-        //    // Paginamos los resultados filtrados
-        //    var elementosPaginados = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize).ToList();
-
-        //    // Calculamos el número total de páginas
-        //    ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
-        //    ViewBag.CurrentPage = page;
-
-        //    return View(elementosPaginados);
-        //}
-
+        
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, string searchFecha, string searchStatus, int page = 1, int pageSize = 10)
         {
             // Si hay nueva búsqueda, reiniciar a la página 1
@@ -160,7 +102,7 @@ namespace AQUA_CORE.Controllers
             var statusList = new List<SelectListItem>
     {
         new SelectListItem { Value = "Activo", Text = "Activo" },
-        new SelectListItem { Value = "Inactivo", Text = "Inactivo" },
+      
         new SelectListItem { Value = "Cancelado", Text = "Cancelado" },
         new SelectListItem { Value = "Finalizado", Text = "Finalizado" }
     };
@@ -314,8 +256,8 @@ namespace AQUA_CORE.Controllers
                                         {
                                             existencia = (inventario.Existencia - inventario.Apartado);
 
-                                            inventario.PorLlegar = inventario.PorLlegar + d.Cantidad;
-                                            await _repositorioInventario.Actualizar(inventario);
+                                            //inventario.PorLlegar = inventario.PorLlegar + d.Cantidad;
+                                            //await _repositorioInventario.Actualizar(inventario);
 
                                            
                                         }
@@ -327,7 +269,7 @@ namespace AQUA_CORE.Controllers
                                                 IDConcepto = d.IDConcepto,
                                                 IDAlmacen = 1,
                                                 Existencia = 0,
-                                                PorLlegar = d.Cantidad,
+                                                PorLlegar = 0,
                                                 Apartado = 0,
                                                 Disponible = 0
                                             };

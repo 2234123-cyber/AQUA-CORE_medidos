@@ -13,27 +13,32 @@
         <div class="card-mt">
             <div class="card-header">Requisiciones</div>
             <div class="card-body">
-
-                <form asp-action="Index" method="get">
-                    <table class="table-vigma">
-                        <thead class="table-dark" width: 100%;>
-                        <tr>
-                                <th><strong>No. Requisición:</strong></th>
-                            <th><input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" /></th>
+                @using (Html.BeginForm("Index", "EncRequisicion", FormMethod.Get))
+                {
+                    <div class="row mb-3">
                        
-                            <th><strong>Fecha:</strong></th>
-                            <th><input type="date" name="searchFecha" value="@ViewData["CurrentFecha"]" class="form-control" /></th>
+                        <div class="col-md-3">
+                            <label for="searchString">No.Requisición</label>
+                            <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label for="searchFecha">Fecha</label>
+                            <input type="date" name="searchFecha" value="@ViewData["CurrentFecha"]" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label for="searchStatus">Status</label>
+                            @Html.DropDownList("searchStatus", ViewBag.StatusList as SelectList, "--Selecciona Status--", new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-primary">Buscar</button>
+                            <a href="@Url.Action("Index", "EncOrdenCompra")" class="btn btn-secondary">Limpiar Filtros</a>
+                        </div>
+                    </div>
+                }
 
-                                <th><strong>Status:</strong></th>
-                            <th>@Html.DropDownList("searchStatus", ViewBag.StatusList as SelectList, "--Selecciona Status--", new { @class = "form-control" })</th>
-                       
-                            <th colspan="2">
-                                <input type="submit" value="Buscar" class="btn btn-primary" />
-                            </th>
-                        </tr>
-                        </thead>
-                    </table>
-                </form>
+
 
                 <div class="vigma-container">
                     <table class="table-vigma" width: 100%;>
