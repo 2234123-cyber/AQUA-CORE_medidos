@@ -1,19 +1,24 @@
-﻿using AQUA_CORE.Servicios;
+﻿using AQUA_CORE.Models;
+using AQUA_CORE.Servicios;
 using AQUA_CORE.Servicios.Compras;
+using AQUA_CORE.Servicios.Inventario;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AQUA_CORE.Controllers.Almacenes
 {
-    public class InventarioAlmacen : Controller
+    public class InventarioAlmacenController : Controller
     {
         private readonly IRepositorioMovimientosKardex _repositorioMovimientosKardex;
+        private readonly IRepositorioInventario _RepositorioInventario;
 
-        public InventarioAlmacen(IRepositorioMovimientosKardex RepositorioMovimientosKardex)
+        public InventarioAlmacenController(IRepositorioMovimientosKardex RepositorioMovimientosKardex, IRepositorioInventario RepositorioInventario)
         {
 
             this._repositorioMovimientosKardex = RepositorioMovimientosKardex;
-          
+            this._RepositorioInventario = RepositorioInventario;
+
+
         }
 
 
@@ -38,32 +43,27 @@ namespace AQUA_CORE.Controllers.Almacenes
         }
 
         // GET: InventarioAlmacen/Details/5
-        public ActionResult Details(int id)
+        public async Task<IActionResult> Crear()
         {
+
             return View();
         }
 
-        // GET: InventarioAlmacen/Create
-        public ActionResult Create()
-        {
-            return View();
-        }
 
-        // POST: InventarioAlmacen/Create
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
+        public async Task<IActionResult> Crear(InventarioAlmacen modeloInventarioAlmacen)
         {
-            try
+            if (!ModelState.IsValid)
             {
-                return RedirectToAction(nameof(Index));
+                return View(modeloInventarioAlmacen);
             }
-            catch
-            {
-                return View();
-            }
-        }
 
+            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+            /*await*/
+            _RepositorioInventario.Agregar(modeloInventarioAlmacen);
+
+            return RedirectToAction("Index");
+        }
         // GET: InventarioAlmacen/Edit/5
         public ActionResult Edit(int id)
         {
