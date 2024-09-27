@@ -1,4 +1,5 @@
 ﻿using AQUA_CORE.Models;
+using AQUA_CORE.Models.Compras;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using MySqlConnector;
@@ -13,7 +14,7 @@ namespace AQUA_CORE.Servicios
     {
         Task CrearAsync(Detrequisicion objDetrequisicion);
         Task<IEnumerable<Detrequisicion>> ObtenerListado(int id);
-
+        Task<Detrequisicion> ObtenerDetalleAsync(int id);
         Task ModificarAsync(Detrequisicion objDetrequisicion);
         //Task<Detrequisicion> ObtenerDetalleAsync();
         Task EliminarAsync(string id);
@@ -251,6 +252,56 @@ namespace AQUA_CORE.Servicios
         }
 
 
+        public async Task<Detrequisicion> ObtenerDetalleAsync(int id)
+        {
+            Detrequisicion det = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM detrequisicion WHERE iddetrequisicion = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                det = new Detrequisicion
+
+                                {
+                                    IDDetRequisicion = (int)reader["IDDetRequisicion"],
+                                    IDRequisicion = (int)reader["IDRequisicion"],
+                                    IDConcepto = (int)reader["IDConcepto"],
+                                    Cantidad = (decimal)reader["Cantidad"],
+                                    Costo = (decimal)reader["Costo"],
+                                    Descuento = (decimal)reader["Descuento"],
+                                    Importe = (decimal)reader["Importe"],
+                                    IVA = (bool)reader["IVA"],
+                                    ImporteIVA = (decimal)reader["ImporteIVA"],
+                                    ImporteTotal = (decimal)reader["ImporteTotal"],
+                                    Nota = (string)reader["Nota"],
+                                    IDAlmacen = (int)reader["IDAlmacen"],
+                                    Suministro = (decimal)reader["Suministro"],
+                                    Status = (string)reader["Status"]
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return det;
+        }
 
 
 

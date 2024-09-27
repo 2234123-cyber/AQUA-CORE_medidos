@@ -14,8 +14,8 @@ namespace AQUA_CORE.Servicios
     public interface IRepositoriodetordencompra
     {
         Task CrearAsync(detordencompra objdetordencompra);
-        Task<IEnumerable<detordencompra>> ObtenerListado();
-
+        Task<IEnumerable<detordencompra>> ObtenerListado(int id);
+        
         Task ModificarAsync(detordencompra objdetordencompra);
         Task<detordencompra> ObtenerDetalleAsync(string iddetordencompra);
         Task EliminarAsync(string id);
@@ -33,7 +33,7 @@ namespace AQUA_CORE.Servicios
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
 
-        public async Task<IEnumerable<detordencompra>> ObtenerListado()
+        public async Task<IEnumerable<detordencompra>> ObtenerListado(int id)
         {
             List<detordencompra> listado = new List<detordencompra>();
 
@@ -44,7 +44,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM detordencompra"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM detordencompra where idordencompra="+ id; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
