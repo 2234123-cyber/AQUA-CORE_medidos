@@ -1,6 +1,5 @@
 ﻿using AQUA_CORE.Models;
 using MySql.Data.MySqlClient;
-using Microsoft.Extensions.Configuration;
 
 namespace AQUA_CORE.Servicios.Inventario
 {
@@ -214,16 +213,16 @@ namespace AQUA_CORE.Servicios.Inventario
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string insertQuery = "INSERT INTO inventarioalmacen (IDConcepto, IDAlmacen, Existencia, PorLlegar, Apartado, Disponible) VALUES (@IDConcepto, @IDAlmacen, @existencia, @porLlegar, @apartado, @disponible)";
+                    string insertQuery = "INSERT INTO inventarioalmacen (IDConcepto, IDAlmacen, Existencia, PorLlegar, Apartado, Disponible) VALUES (@IDConcepto, @IDAlmacen, @Existencia, @PorLlegar, @Apartado, @Disponible)";
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
                         insertCommand.Parameters.AddWithValue("@IDConcepto", inventario.IDConcepto);
                         insertCommand.Parameters.AddWithValue("@IDAlmacen", inventario.IDAlmacen);
-                        insertCommand.Parameters.AddWithValue("@existencia", inventario.Existencia);
-                        insertCommand.Parameters.AddWithValue("@porLlegar", inventario.PorLlegar);
-                        insertCommand.Parameters.AddWithValue("@apartado", inventario.Apartado);
-                        insertCommand.Parameters.AddWithValue("@disponible", inventario.Disponible);
+                        insertCommand.Parameters.AddWithValue("@Existencia", inventario.Existencia);
+                        insertCommand.Parameters.AddWithValue("@PorLlegar", inventario.PorLlegar);
+                        insertCommand.Parameters.AddWithValue("@Apartado", inventario.Apartado);
+                        insertCommand.Parameters.AddWithValue("@Disponible", inventario.Disponible);
 
                         await insertCommand.ExecuteNonQueryAsync();
                     }
