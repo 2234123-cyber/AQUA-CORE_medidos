@@ -160,7 +160,7 @@ namespace AQUA_CORE.Servicios.Inventario
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string insertQuery = "INSERT INTO inventarioalmacen (IDConcepto, IDAlmacen, Existencia, Porllegar, Apartado, Disponible) VALUES (@IDCpncepto, @IDAlmacen, @existencia, @porLlegar, @apartado, @disponible)";
+                    string insertQuery = "INSERT INTO inventarioalmacen (IDConcepto, IDAlmacen, Existencia, PorLlegar, Apartado, Disponible) VALUES (@IDConcepto, @IDAlmacen, @existencia, @porLlegar, @apartado, @disponible)";
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
