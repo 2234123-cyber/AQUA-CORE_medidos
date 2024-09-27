@@ -89,9 +89,8 @@
 
                         </div>
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Observacion" class="control-label">Observación</label>
+                            <label asp-for="Observacion"></label>
                             <input asp-for="Observacion" class="form-control" />
-                            <p class="help-block">Crear Observación</p>
                             <span asp-validation-for="Observacion" class="text-danger"></span>
                         </div>
                         <br>
@@ -176,6 +175,11 @@
                         <a asp-action="Editar" asp-controller="GetConceptos" asp-route-id="@item.idcarrito" class="btn btn-sm btn-outline-primary" title="Editar">
                             <i class="fas fa-edit"></i>
                         </a>
+
+                                <a class="edit" onclick="ActualizarCarrito(@item.idcarrito,@contador )">
+                                    <i class="fa fa-save" style="font-size: 15px;"></i>
+
+                                </a>
                     </td>
 
                 </tr>
@@ -191,54 +195,56 @@
 <br>
 
 
-<div class="table-responsive vigma-container">
-    <table class="table-vigma" width: 100%;>
-        <thead class="table-dark" width: 100%;>
-            <tr>
-                <th>
-                    Subtotal
-                </th>
-                <th>
-                    IVA
-                </th>
-                <th>
-                    Total
-                </th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var itemresumen in ViewBag.sumatoria)
-            {
+        <div class="table-responsive vigma-container">
+            <table class="table-vigma" width: 100%;>
+                <thead class="table-dark" width: 100%;>
+                    <tr>
+                        <th>
+                            Subtotal
+                        </th>
+                        <th>
+                            IVA
+                        </th>
+                        <th>
+                            Total
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var itemresumen in ViewBag.sumatoria)
+                    {
 
-                <tr>
+                        <tr>
 
-                    <td class="col-lg-1">
+                            <td class="col-lg-1">
 
-                        @String.Format("{0:C}", itemresumen.Subtotal)
-                    </td>
-                    <td class="col-lg-1">
-                        @String.Format("{0:C}", itemresumen.IVA)
+                                @String.Format("{0:C}", itemresumen.Subtotal)
+                            </td>
+                            <td class="col-lg-1">
+                                @String.Format("{0:C}", itemresumen.IVA)
 
-                    </td>
-                    <td class="col-lg-1">
-                        @String.Format("{0:C}", itemresumen.Total)
+                            </td>
+                            <td class="col-lg-1">
+                                @String.Format("{0:C}", itemresumen.Total)
 
-                    </td>
-                    @*<td class="col-lg-1">
-                @String.Format("{0:C}", itemresumen.TotalenPesos)
-                </td>*@
+                            </td>
+                            @*<td class="col-lg-1">
+                        @String.Format("{0:C}", itemresumen.TotalenPesos)
+                        </td>*@
 
-                </tr>
-            }
-        </tbody>
+                        </tr>
+                    }
+                </tbody>
 
 
-    </table>
-    <div class="form-group" style="margin-bottom: 15px;">
-        <input type="submit" value="Crear" class="btn btn-primary" />
-        <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
-    </div>
-</div>
+            </table>
+
+            <div class="form-group" style="margin-bottom: 15px;">
+                <input type="submit" value="Crear" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+            </div>
+
+        </div>
 
 
     </form>
