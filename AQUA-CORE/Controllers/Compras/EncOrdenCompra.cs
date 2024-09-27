@@ -26,6 +26,7 @@ using AQUA_CORE.Models.Compras;
 using System.Security.Claims;
 using AQUA_CORE.Servicios.Compras;
 using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
+using AQUA_CORE.Servicios.Inventario;
 
 namespace AQUA_CORE.Controllers
 {
@@ -45,12 +46,18 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioResumenT _repositorioTotales;
         private readonly IRepositorioConceptos _repositorioConceptos;
         private readonly IRepositorioCarritoRequi _repositorioCarritoR;
+        private readonly IRepositorioInventario _repositorioInventario;
+        private readonly IRepositorioMovimientosKardex _repositorioKardex;
+
 
         public EncOrdenCompraController(IRepositorioProveedores RepositorioProveedor, IRepositorioencordencompra Repositorioencordencompra, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion Repositoriodetrequisicion,
             IRepositorioCarritoC RepositorioCarritoC, IRepositoriodetordencompra Repositoriodetordencompra, 
             IRepositorioProveedores repositorioProveedores, IRepositorioMetodoPago RepositorioMetodoPago,
-            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioResumenT repositorioTotales, IRepositorioConceptos repositorioConceptos, IRepositorioCarritoRequi repositorioCarritoR)
+            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioResumenT repositorioTotales, IRepositorioConceptos repositorioConceptos, IRepositorioCarritoRequi repositorioCarritoR, IRepositorioInventario repositorioInventario, IRepositorioMovimientosKardex movimientosKardex)
         {
+
+            this._repositorioInventario = repositorioInventario;
+            this._repositorioKardex = movimientosKardex;
             this._repositorioProveedor = RepositorioProveedor;
             this._repositorioencordencompra = Repositorioencordencompra;
             this._repositorioCarritoC = RepositorioCarritoC;
@@ -263,15 +270,15 @@ namespace AQUA_CORE.Controllers
 
 
         //CREAR DESDE REQUI
-        public async Task<IActionResult> CrearOC(int IDRequisicion)
+        public async Task<IActionResult> CrearOC(int id)
         {
-            var enc = await _repositoriorequisicion.ObtenerDetalle(IDRequisicion);
+            var enc = await _repositoriorequisicion.ObtenerDetalle(id);
             var proveedor = await _repositorioProveedor.ObtenerDetalleAsync(enc.IDProveedor);
 
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
 
-            var detalleRequi = await _repositoriodetrequisicion.ObtenerListado(IDRequisicion);
+            var detalleRequi = await _repositoriodetrequisicion.ObtenerListado(id);
 
             foreach (Detrequisicion d in detalleRequi)
             {
@@ -293,12 +300,17 @@ namespace AQUA_CORE.Controllers
             }
 
 
-
+            encordencompra orden = new encordencompra();
+            orden.Fecha = DateTime.Now;
+            orden.Observacion = enc.Observacion;
+            
 
 
             // Obtener los conceptos desde el repositorio de carrito
             var conceptosCarrito = await _repositorioCarritoR.ObtenerListadoV(userId);
             ViewBag.Carrito = conceptosCarrito;
+
+
             IEnumerable<SelectListItem> listado = await _repositorioProveedores.GetComboProveedores(enc.IDProveedor);
             ViewBag.Proveedores = listado;
             ViewData["Proveedores"] = listado;
@@ -315,51 +327,10 @@ namespace AQUA_CORE.Controllers
             IEnumerable<SelectListItem> listadoUCFDI = await _repositorioUsoCFDI.getcombo(proveedor.IDUsoCFDI);
             ViewBag.UsoCFDI = listadoUCFDI;
 
-            ///
-            //var rutaDetalle = await _repositoriodetrequisicion.ObtenerListado(enc.IDRequisicion);
-            //try
-            //{
+            var totales = await _repositorioTotales.ObtenerTotalesCarritoR(userId);
+            ViewBag.sumatoria = totales;
 
-            //    List<CarritoRequi> listaresultado = new List<CarritoRequi>();
-
-               
-            //    decimal sumaimporte = 0;
-            //    foreach (Detrequisicion c in rutaDetalle)
-            //    {
-                    
-            //        CarritoRequi elementoSelect = new CarritoRequi
-            //        {
-                        
-            //            //IDRequisicion = nuevoRegistro,
-            //            //IDConcepto = c.IDConcepto,
-            //            //Cantidad = c.Cantidad,
-            //            //Costo = c.Precio,
-            //            //Descuento = 0,
-            //            //Importe = (c.Cantidad * c.Precio),
-            //            //IVA = false,
-            //            //ImporteIVA = 0,
-            //            //ImporteTotal = (c.Cantidad * c.Precio),
-            //            //Nota = c.Nota,
-            //            //IDRubro = 0,
-            //            //Suministro = 0,
-            //            //Status = "Activo",
-            //            //Rubro = " "
-
-            //        };
-
-            //        //listaresultado.Add(elementoSelect);
-            //        //await _repositorioDetrequisicion.CrearAsync(elementoSelect);
-                   
-
-            //    }
-               
-            //}
-            //catch (Exception e)
-            //{
-
-            //}
-
-            return View();
+            return View(orden);
         }
 
 
@@ -396,39 +367,126 @@ namespace AQUA_CORE.Controllers
 
                     List<detordencompra> listaresultado = new List<detordencompra>();
 
-                    var listadoCarrito = await _repositorioCarritoC.ObtenerListado(userId);
+                    var listadoCarrito = await _repositorioCarritoR.ObtenerListado(userId);
                     decimal sumaimporte = 0;
-                    foreach (CarritoC c in listadoCarrito)
+                    decimal sumaimporteIVA = 0;
+                    decimal sumaimporteT = 0;
+                    foreach (CarritoRequi c in listadoCarrito)
                     {
+                        var concepto = await _repositorioConceptos.ObtenerDetalleAsync(c.IDConcepto);
+                        var detrequi = await _repositoriodetrequisicion.ObtenerDetalleAsync(c.IDDetExterna);
+
+                        decimal importe = (c.Cantidad * c.Costo);
+                        decimal IVA = 0;
+                        decimal importeT = (c.Cantidad * c.Costo);
+                        if (concepto.AplicaIVA)
+                        {
+                            IVA = importe * 0.16M;
+                            importeT = importe + IVA;
+                        }
+
+                        sumaimporte += (c.Cantidad * c.Costo);
+                        sumaimporteIVA += IVA;
+                        sumaimporteT += importeT;
                         detordencompra elementoSelect = new detordencompra
                         {
                             IDOrdenCompra = nuevoRegistro,
                             IDConcepto = c.IDConcepto,
                             Cantidad = c.Cantidad,
-                            Costo = c.Precio,
-                            CantidadPedida = 0,
+                            Costo = c.Costo,
+                            CantidadPedida = c.Cantidad,
                             Descuento = 0,
-                            Importe = (c.Cantidad * c.Precio),
-                            IVA = false,
-                            ImporteIva = 0,
-                            ImporteTotal = (c.Cantidad * c.Precio),
+                            Importe = importe,
+                            IVA = concepto.AplicaIVA,
+                            ImporteIva = IVA,
+                            ImporteTotal = importeT,
                             Nota = c.Nota,
                             Suministro = 0,
                             Status = "Inactivo",
-                            IDDetExterna = 0
-
-
-
+                            IDDetExterna = c.IDDetExterna,
+                            IDAlmacen =1                
+                           
                         };
 
                         //listaresultado.Add(elementoSelect);
                         await _repositoriodetordencompra.CrearAsync(elementoSelect);
-                        await _repositorioCarritoC.EliminarAsync(c.IDCarrito);
+                        await _repositorioCarritoR.EliminarAsync(c.IDCarrito);
+                        try
+                        {
+                            if (concepto.CtrlInventario)
+                            {
+                                var rutaDetalle = await _repositoriodetordencompra.ObtenerListado(nuevoRegistro);
+
+                                foreach (detordencompra d in rutaDetalle)
+                                {
+                                    decimal existencia = 0;
+                                    var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(c.IDConcepto, 1);
+                                    //crear o editar el Inventario
+                                    try
+                                    {
+                                        if (inventario != null) // modificar inventario
+                                        {
+                                            existencia = (inventario.Existencia - inventario.Apartado);
+
+                                            inventario.PorLlegar = inventario.PorLlegar + d.Cantidad;
+                                            await _repositorioInventario.Actualizar(inventario);
+
+
+                                        }
+                                        else//crear inventario
+                                        {
+                                            InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
+                                            {
+
+                                                IDConcepto = d.IDConcepto,
+                                                IDAlmacen = 1,
+                                                Existencia = 0,
+                                                PorLlegar = d.Cantidad,
+                                                Apartado = 0,
+                                                Disponible = 0
+                                            };
+
+                                            await _repositorioInventario.Agregar(inventarioAlmacen);
+                                        }
+                                    }
+                                    catch (Exception er)
+                                    {
+
+                                    }
+
+                                    MovimientosKardex movimientos = new MovimientosKardex
+                                    {
+
+                                        Fecha = DateTime.Now,
+                                        IDConcepto = d.IDConcepto,
+                                        Accion = "Creación Orden Compra",
+                                        cantidad = d.Cantidad,
+                                        Documento = "Orden Compra",
+                                        NoDocumento = nuevoRegistro,
+                                        Lote = "",
+                                        IDAlmacen = 1,
+                                        TipoOperacion = "N/A",
+                                        acumulado = existencia,
+                                        observacion = "",
+                                        Usuario = userId
+
+                                    };
+
+                                    //listaresultado.Add(elementoSelect);
+                                    await _repositorioKardex.CrearAsync(movimientos);
+                                }
+                            }
+
+                        }
+                        catch (Exception e)
+                        {
+
+                        }
                     }
                     var enc = await _repositorioencordencompra.ObtenerDetalle(nuevoRegistro);
-                    enc.Total = sumaimporte;
+                    enc.Total = sumaimporteT;
                     enc.Subtotal = sumaimporte;
-                    enc.IVA = 0;
+                    enc.IVA = sumaimporteIVA;
                     await _repositorioencordencompra.ModificarAsync(enc);
                 }
                 catch (Exception e)
@@ -626,7 +684,33 @@ namespace AQUA_CORE.Controllers
                 return View(modeloencordencompra);
             }
         }
+        [HttpPost]
+        public async Task<IActionResult> Edititem(int id, decimal cantidad, string nota, decimal precio)
+        {
+            if (nota == null)
+            {
+                nota = "";
+            }
+            var carrito = await _repositorioCarritoR.ObtenerDetalleAsync(id);
+            carrito.Costo = precio;
+            carrito.Cantidad = cantidad;
+            carrito.Nota = nota;
 
+
+
+            try
+            {
+                // Registro de los valores recibidos
+
+                await _repositorioCarritoR.ModificarAsync(carrito);
+                return Json(new { success = true });
+            }
+            catch (Exception ex)
+            {
+                // Devolver el código de error y mensaje de excepción
+                return StatusCode(500, new { success = false, message = ex.Message });
+            }
+        }
     }
 
 }

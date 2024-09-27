@@ -6,8 +6,12 @@ namespace AQUA_CORE.Servicios.Compras
     public interface IRepositorioCarritoRequi
     {
         Task CrearAsync(CarritoRequi objCarritoC);
+        Task<CarritoRequi> ObtenerDetalleAsync(int id);
         Task<IEnumerable<VCarritoRequi>> ObtenerListadoV(string usuario);
         Task<IEnumerable<CarritoRequi>> ObtenerListado(string usuario);
+        Task ModificarAsync(CarritoRequi objCarritoC);
+        Task EliminarAsync(int id);
+
     }
     public class RepositorioCarritoRequi : IRepositorioCarritoRequi
     {
@@ -192,6 +196,113 @@ namespace AQUA_CORE.Servicios.Compras
 
             }
         }
+
+        public async Task<CarritoRequi> ObtenerDetalleAsync(int id)
+        {
+            CarritoRequi CarritoCDetalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM carritorequi WHERE IDCarrito = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                CarritoCDetalle = new CarritoRequi
+
+                                {
+                                    IDCarrito = (int)reader["IDCarrito"],
+                                    Usuario = (string)reader["Usuario"],
+                                    IDConcepto = (int)reader["IDConcepto"],
+                                    Cantidad = reader.GetDecimal(reader.GetOrdinal("Cantidad")),
+                                    Costo = reader.GetDecimal(reader.GetOrdinal("Costo")),
+                                    Nota = (string)reader["Nota"]
+                                  
+                                  
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return CarritoCDetalle;
+        }
+        public async Task ModificarAsync(CarritoRequi objCarritoC)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = "UPDATE carritorequi SET   Cantidad = @Value2, costo = @Value3, Nota = @Value4 WHERE IDCarrito = @Value1 ";
+
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@Value1", objCarritoC.IDCarrito);
+                       
+                        updateCommand.Parameters.AddWithValue("@Value2", objCarritoC.Cantidad);
+                        updateCommand.Parameters.AddWithValue("@Value3", objCarritoC.Costo);
+                        updateCommand.Parameters.AddWithValue("@Value4", objCarritoC.Nota);
+                      
+
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al actualizar ruta: {ex.Message}");
+            }
+        }
+        public async Task EliminarAsync(int id)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string deleteQuery = "DELETE FROM carritorequi WHERE IDCarrito = @Value1";
+                    //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
+
+                    using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
+                    {
+                        deleteCommand.Parameters.AddWithValue("@Value1", id);
+                        //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
+                        await deleteCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
+            {
+                Console.WriteLine($"El sector con la clave '{id}' no existe.");
+            }
+            catch (MySqlException ex)
+            {
+                Console.WriteLine($"Error al eliminar el sector: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
+            }
+        }
+
 
     }
 
