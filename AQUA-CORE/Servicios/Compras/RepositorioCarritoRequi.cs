@@ -1,0 +1,198 @@
+﻿using AQUA_CORE.Models.Compras;
+using MySql.Data.MySqlClient;
+
+namespace AQUA_CORE.Servicios.Compras
+{
+    public interface IRepositorioCarritoRequi
+    {
+        Task CrearAsync(CarritoRequi objCarritoC);
+        Task<IEnumerable<VCarritoRequi>> ObtenerListadoV(string usuario);
+        Task<IEnumerable<CarritoRequi>> ObtenerListado(string usuario);
+    }
+    public class RepositorioCarritoRequi : IRepositorioCarritoRequi
+    {
+        private readonly string connectionString;
+
+        public RepositorioCarritoRequi(IConfiguration configuration)
+        {
+            connectionString = configuration.GetConnectionString("ConexionMySql");
+        }
+
+
+        public async Task<IEnumerable<CarritoRequi>> ObtenerListado(string usuario)
+        {
+            List<CarritoRequi> listado = new List<CarritoRequi>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM carritorequi where usuario='"+ usuario+"'"; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                CarritoRequi objConceptos = new CarritoRequi
+
+                                {
+                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                    IDCarrito = (int)reader["IDCarrito"],
+                                    IDRequisicion = (int)reader["IDRequisicion"],
+                                    IDConcepto = (int)reader["IDConcepto"],
+                                    Cantidad = (int)reader["Cantidad"],
+                                    Costo = Convert.ToDecimal("Costo"),
+                                    Importe = Convert.ToDecimal("Importe"),
+                                    Nota = (string)reader["Nota"],
+                                    Usuario = (string)reader["Usuario"],
+                                    
+                                    IDDetExterna = (int)reader["IDDetExterna"]
+                                   
+
+                                };
+
+                                listado.Add(objConceptos);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        public async Task<IEnumerable<VCarritoRequi>> ObtenerListadoV(string usuario)
+        {
+            List<VCarritoRequi> listado = new List<VCarritoRequi>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vcarritorequi where usuario='"+ usuario+"'"; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                VCarritoRequi objConceptos = new VCarritoRequi
+
+                                {
+                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                    idcarrito = (int)reader["idcarrito"],
+                                    concepto = (string)reader["concepto"],
+                                    usuario = (string)reader["usuario"],
+                                   
+                                    cantidad = Convert.ToDecimal("cantidad"),
+                                    costo = Convert.ToDecimal("costo"),
+                                    nota = (string)reader["nota"]
+                                   
+
+
+                                };
+
+                                listado.Add(objConceptos);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+        public async Task CrearAsync(CarritoRequi objCarritoC)
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                // Verificar si el concepto ya existe en la tabla "carritoc"
+                string selectQuery = "SELECT Cantidad FROM carritorequi WHERE IDConcepto = @IDConcepto AND Usuario = @Usuario";
+                decimal conceptoExistente = 0;
+
+                using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                {
+                    selectCommand.Parameters.AddWithValue("@IDConcepto", objCarritoC.IDConcepto);
+                    selectCommand.Parameters.AddWithValue("@Usuario", objCarritoC.Usuario);
+
+                    using (var reader = await selectCommand.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            // Si el concepto ya existe, obtenemos la cantidad actual
+                            conceptoExistente = reader.GetDecimal(reader.GetOrdinal("Cantidad"));
+                        }
+                    }
+                }
+
+                if (conceptoExistente > 0)
+                {
+                    // Si ya existe el concepto, sumamos la cantidad a la existente y actualizamos el registro
+                    string updateQuery = "UPDATE carritorequi SET Cantidad = @Cantidad WHERE IDConcepto = @IDConcepto AND Usuario = @Usuario";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        decimal nuevaCantidad = conceptoExistente + objCarritoC.Cantidad;
+
+                        updateCommand.Parameters.AddWithValue("@Cantidad", nuevaCantidad);
+                        updateCommand.Parameters.AddWithValue("@IDConcepto", objCarritoC.IDConcepto);
+                        updateCommand.Parameters.AddWithValue("@Usuario", objCarritoC.Usuario);
+
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+                else
+                {
+                    // Si no existe, insertamos un nuevo registro
+
+                    string insertQuery = "INSERT INTO carritorequi ( idrequisicion,Usuario, IDConcepto, Cantidad, costo,Nota,importe,   iddetexterna) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9)";
+
+
+                    using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                    {
+                        //Reemplazar con el modelo recibido de acuerdo al caso
+
+                        insertCommand.Parameters.AddWithValue("@Value2", objCarritoC.IDRequisicion);
+                        insertCommand.Parameters.AddWithValue("@Value3", objCarritoC.Usuario);
+                        insertCommand.Parameters.AddWithValue("@Value4", objCarritoC.IDConcepto);
+                        insertCommand.Parameters.AddWithValue("@Value5", objCarritoC.Cantidad);
+                        insertCommand.Parameters.AddWithValue("@Value6", objCarritoC.Costo);
+                        insertCommand.Parameters.AddWithValue("@Value7", objCarritoC.Nota);
+                        insertCommand.Parameters.AddWithValue("@Value8", objCarritoC.Importe);
+                        insertCommand.Parameters.AddWithValue("@Value9", objCarritoC.IDDetExterna);
+                        await insertCommand.ExecuteNonQueryAsync();
+                    }
+
+
+                }
+
+            }
+        }
+
+    }
+
+}

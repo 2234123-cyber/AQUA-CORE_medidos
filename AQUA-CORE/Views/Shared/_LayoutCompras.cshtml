@@ -77,7 +77,13 @@
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" asp-controller="EncOrdenCompra" asp-action="Index" role="button" >
                                 Orden Compra
-                            </a>                           
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" asp-controller="EncOrdenCompra" asp-action="Index">Ordenes de compra</a></li>
+
+                                <li><a class="dropdown-item" asp-controller="EncOrdenCompra" asp-action="CrearOCV">Crear OC</a></li>
+                               
+                            </ul>
                         </li>
 
                         <li class="nav-item dropdown">

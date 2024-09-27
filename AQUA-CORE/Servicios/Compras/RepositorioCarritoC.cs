@@ -8,7 +8,7 @@ using OfficeOpenXml;
 using OfficeOpenXml.Style;
 
 
-namespace AQUA_CORE.Servicios
+namespace AQUA_CORE.Servicios.Compras
 {
 
     public interface IRepositorioCarritoC
@@ -24,10 +24,10 @@ namespace AQUA_CORE.Servicios
         Task EliminarAsync(int id);
 
 
-     
+
     }
 
-    public class RepositorioCarritoC: IRepositorioCarritoC
+    public class RepositorioCarritoC : IRepositorioCarritoC
     {
         private readonly string connectionString;
 
@@ -47,7 +47,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM carritoc where usuario='"+usuario+"'"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM carritoc where usuario='" + usuario + "'"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -149,7 +149,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vcarritoc  where usuario='"+ usuario + "'"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM vcarritoc  where usuario='" + usuario + "'"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -170,7 +170,7 @@ namespace AQUA_CORE.Servicios
                                     precio = reader.GetDecimal(reader.GetOrdinal("precio")),
                                     nota = (string)reader["nota"],
                                     idproveedor = (int)reader["idproveedor"],
-                                    importe= reader.GetDecimal(reader.GetOrdinal("importe"))
+                                    importe = reader.GetDecimal(reader.GetOrdinal("importe"))
 
 
                                 };
@@ -240,7 +240,7 @@ namespace AQUA_CORE.Servicios
                     // Si no existe, insertamos un nuevo registro
 
                     string insertQuery = "INSERT INTO carritoc ( Usuario, IDConcepto, Cantidad, Precio,Nota,IDMoneda,IDProveedor) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8)";
-                    
+
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {

@@ -31,7 +31,7 @@ using AQUA_CORE.Models.Administracion;
 
 namespace AQUA_CORE.Controllers
 {
-  
+
 
     public class GetConceptosController : Controller
     {

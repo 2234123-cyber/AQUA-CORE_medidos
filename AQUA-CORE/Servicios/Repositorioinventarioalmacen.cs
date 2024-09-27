@@ -1,6 +1,5 @@
 ﻿using AQUA_CORE.Models;
 using MySql.Data.MySqlClient;
-using Microsoft.Extensions.Configuration;
 
 namespace AQUA_CORE.Servicios.Inventario
 {
@@ -160,7 +159,7 @@ namespace AQUA_CORE.Servicios.Inventario
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string insertQuery = "INSERT INTO inventarioalmacen (IDConcepto, IDAlmacen, Existencia, PorLlegar, Apartado, Disponible) VALUES (@IDConcepto, @IDAlmacen, @existencia, @porLlegar, @apartado, @disponible)";
+                    string insertQuery = "INSERT INTO inventarioalmacen (IDConcepto, IDAlmacen, Existencia, PorLlegar, Apartado, Disponible) VALUES (@IDConcepto, @IDAlmacen, @Existencia, @PorLlegar, @Apartado, @Disponible)";
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
