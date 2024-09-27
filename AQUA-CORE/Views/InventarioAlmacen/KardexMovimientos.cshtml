@@ -4,7 +4,7 @@
 
     @{
         ViewData["Title"] = "Index";
-        Layout = "~/Views/shared/Catalogos.cshtml";
+        Layout = "~/Views/shared/_layoutInventario.cshtml";
     }
 
     <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
@@ -26,9 +26,7 @@
                                     Fecha
                             </th>
 
-                            <th scope="col" style="margin-bottom: 15px;">
-                                    Concepto
-                            </th>
+                          
 
                             <th scope="col" style="margin-bottom: 15px;">
                                     Acción
@@ -69,11 +67,9 @@
                             <tr>
                               
                                 <td>
-                                        @Html.DisplayFor(modelItem => item.Fecha.ToString("dd/MM/yyyy"))
+                                        @Html.DisplayFor(modelItem => item.Fecha)
                                 </td>
-                                <td>
-                                        @Html.DisplayFor(modelItem => item.IDConcepto)
-                                </td>
+                               
                                 <td>
                                         @Html.DisplayFor(modelItem => item.Accion)
                                 </td>
