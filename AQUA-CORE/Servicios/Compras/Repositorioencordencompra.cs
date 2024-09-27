@@ -26,7 +26,7 @@ namespace AQUA_CORE.Servicios
 
         Task<IEnumerable<vdetordencompra>> VObtenerDetalleAsync(int id);
 
-        Task EliminarAsync(string id);
+        Task CancelarAsync(string id);
 
       
 
@@ -231,13 +231,14 @@ namespace AQUA_CORE.Servicios
                                     IDFormaPago = (int)reader["IDFormaPago"],
                                     IDMoneda = (int)reader["IDMoneda"],
                                     Observacion = (string)reader["Observacion"],
-                                    Subtotal = (int)reader["Subtotal"],
-                                    IVA = (int)reader["IVA"],
+                                    Subtotal = (decimal)reader["Subtotal"],
+                                    IVA = (decimal)reader["IVA"],
+                                    Total = (decimal)reader["Total"],
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
                                     Status = (string)reader["Status"],
                                     UserID = (string)reader["UserID"],
-                                    TipoCambio = (int)reader["TipoCambio"],
+                                    TipoCambio = (decimal)reader["TipoCambio"],
                                     IDUsoCFDI = (int)reader["IDUsoCFDI"],
                                     Entregaren = (string)reader["Entregaren"],
                                     Ticket = (string)reader["Ticket"]
@@ -255,7 +256,7 @@ namespace AQUA_CORE.Servicios
             return encordencompraDetalle;
         }
 
-        public async Task EliminarAsync(string id)
+        public async Task CancelarAsync(string id)
         {
             try
             {
@@ -263,30 +264,31 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM encordencompra WHERE IDOrdenCompra = @Value1";
-                    //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
+                
+                    string updateQuery = "UPDATE encordencompra SET Status = @Status WHERE IDOrdenCompra = @IDOrdenCompra";
 
-                    using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                        deleteCommand.Parameters.AddWithValue("@Value1", id);
-                        //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
-                        await deleteCommand.ExecuteNonQueryAsync();
+                        updateCommand.Parameters.AddWithValue("@Status", "Cancelado"); // Cambia este valor según el campo que tengas
+                        updateCommand.Parameters.AddWithValue("@IDOrdenCompra", id);
+                        await updateCommand.ExecuteNonQueryAsync();
                     }
                 }
             }
             catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
             {
-                Console.WriteLine($"El sector con la clave '{id}' no existe.");
+                Console.WriteLine($"La orden de compra con la clave '{id}' no existe.");
             }
             catch (MySqlException ex)
             {
-                Console.WriteLine($"Error al eliminar el sector: {ex.Message}");
+                Console.WriteLine($"Error al cancelar la orden de compra: {ex.Message}");
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
+                Console.WriteLine($"Error inesperado al cancelar la orden de compra: {ex.Message}");
             }
         }
+
 
 
         public async Task<IEnumerable<Vencordencompra>> ObtenerListadoV()

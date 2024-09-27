@@ -111,11 +111,18 @@
                                         </td>
 
                                          <td style="margin-bottom: 15px;">
+                                            @if (item.Status != "Cancelado")
+                                            {
+                                                <a asp-action="Cancelar" asp-route-id="@item.IDRequisicion" class="btn btn-outline-danger">
+                                                    <i class="fas fa-times-circle"></i> Cancelar
+                                                </a>
+                                            }
+                                            
                                             <a asp-action="Detalles" asp-route-id="@item.IDRequisicion" class="btn btn-outline-secondary">Detalles</a> 
                                 
                                             <a asp-action="CrearOC" asp-controller="EncOrdenCompra" asp-route-id="@item.IDRequisicion" class="btn btn-outline-info" margin-right: 30px;>Crear OC</a>
 
-                                            <a asp-action="Cancelar" asp-route-id="@item.IDRequisicion" class="btn btn-outline-danger" margin-right: 30px;>Cancelar</a>
+                                            
                                         </td>
 
                                     </tr>

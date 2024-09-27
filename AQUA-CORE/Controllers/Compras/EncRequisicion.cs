@@ -363,6 +363,60 @@ namespace AQUA_CORE.Controllers
             return View(enc);
         }
 
+        public async Task<IActionResult> Cancelar(int id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var ordenCompra = await _repositoriorequisicion.ObtenerDetalle(id);
+                if (ordenCompra == null)
+                {
+                    return NotFound();
+                }
+
+                // Aquí se establece si la orden está cancelada o no
+                ViewBag.IsCancelled = ordenCompra.Status == "Cancelado";
+
+                return View(ordenCompra);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar la orden de compra para cancelación: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+        [HttpPost, ActionName("Cancelar")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ConfirmarCancelacion(int id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var ordenCompra = await _repositoriorequisicion.ObtenerDetalle(id);
+                if (ordenCompra == null)
+                {
+                    return NotFound();
+                }
+
+                await _repositoriorequisicion.CancelarAsync(id);
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al cancelar la orden de compra: {ex.Message}";
+                return View("Error");
+            }
+        }
 
 
 
