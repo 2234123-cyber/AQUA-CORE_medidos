@@ -1,4 +1,4 @@
-﻿@model IEnumerable<AQUA_CORE.Models.Clientes.Cliente>
+﻿@model IEnumerable<AQUA_CORE.Models.Clientes.vclientes>
 
 @{
     ViewBag.Title = "Listado de Clientes";
@@ -11,7 +11,7 @@
         <div class="card-body">
             <p>
                 <a asp-action="Create" class="btn btn-outline-primary">Agregar Cliente</a>
-                <a asp-action="GenerarReportePDFMCalle" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
+                <a asp-action="GenerarReportePDF" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
                 <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
             </p>
 
@@ -37,8 +37,8 @@
                                 <td>@Html.DisplayFor(modelItem => item.RFC)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Telefonouno)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Telefonodos)</td>
-                                <td>@Html.DisplayFor(modelItem => item.IDFormaPago)</td>
-                                <td>@Html.DisplayFor(modelItem => item.IDMetodoPago)</td>
+                                <td>@Html.DisplayFor(modelItem => item.ClaveFormaPago)</td>
+                                <td>@Html.DisplayFor(modelItem => item.ClaveMetodoPago)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Status)</td>
                                 <td>
                                     <a asp-action="Edit" asp-route-id="@item.IDCliente" class="btn btn-outline-primary">Editar</a> |

@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Configuration;
 using System;
+using AQUA_CORE.Models.Compras;
 
 namespace AQUA_CORE.Servicios
 {
@@ -15,6 +16,7 @@ namespace AQUA_CORE.Servicios
     {
         Task CrearAsync(Cliente cliente);
         Task<IEnumerable<Cliente>> ObtenerListado();
+        Task<IEnumerable<vclientes>> ObtenerListadov();
         Task<Cliente> ObtenerDetalleAsync(int idCliente);
         Task ModificarAsync(Cliente cliente);
         Task EliminarAsync(int idCliente);
@@ -93,6 +95,75 @@ namespace AQUA_CORE.Servicios
 
             return listado;
         }
+
+        async Task<IEnumerable<vclientes>> IRepositorioCliente.ObtenerListadov()
+        {
+            List<vclientes> listado = new List<vclientes>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vclientes ORDER BY Empresa"; // Cambiado a vclientes
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                vclientes cliente = new vclientes
+                                {
+                                    IDCliente = (int)reader["IDCliente"], // Cambiado a IDCliente
+                                    IDRegimenFiscal = (int)reader["IDRegimenFiscal"],
+                                    UsoCFDI = (string)reader["UsoCFDI"],
+                                    RegimenFiscal = (string)reader["RegimenFiscal"],
+                                    Empresa = (string)reader["Empresa"],
+                                    Calle = (string)reader["Calle"],
+                                    NoExt = (string)reader["NoExt"],
+                                    NoInt = reader["NoInt"] as string,
+                                    Colonia = (string)reader["Colonia"],
+                                    Municipio = (string)reader["Municipio"],
+                                    CP = (string)reader["CP"],
+                                    IDEstado = (int)reader["IDEstado"],
+                                    Estado = (string)reader["Estado"],
+                                    IDPais = (int)reader["IDPais"],
+                                    Pais = (string)reader["Pais"],
+                                    IDMoneda = (int)reader["IDMoneda"],
+                                    Moneda = (string)reader["Moneda"],
+                                    IDFormaPago = (int)reader["IDFormaPago"],
+                                    ClaveFormaPago = (string)reader["ClaveFormaPago"],
+                                    FormaPago = (string)reader["FormaPago"],
+                                    IDMetodoPago = (int)reader["IDMetodoPago"],
+                                    ClaveMetodoPago = (string)reader["ClaveMetodoPago"],
+                                    IDUsoCFDI = (int)reader["IDUsoCFDI"],
+                                    Status = reader["Status"] as string,
+                                    IDCondicionesPago = (int)reader["IDCondicionesPago"],
+                                    ClaveCondicionesPago = (string)reader["ClaveCondicionesPago"],
+                                    Condiciones = (string)reader["Condiciones"],
+                                    Telefonouno = (string)reader["Telefonouno"],
+                                    Telefonodos = (string)reader["Telefonodos"],
+                                    RFC = (string)reader["RFC"],
+                                    IDTipoIVA = (int)reader["IDTipoIVA"],
+                                    cuentaContable = (string)reader["CuentaContable"]
+                                };
+
+                                listado.Add(cliente);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
 
         public async Task<Cliente> ObtenerDetalleAsync(int idCliente)
         {
