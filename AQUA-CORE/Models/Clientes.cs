@@ -97,7 +97,7 @@ namespace AQUA_CORE.Models.Clientes
         public int IDUsoCFDI { get; set; }
     }
 
-    public class vcliente
+    public class vclientes
     {
         public int IDCliente { get; set; }
 

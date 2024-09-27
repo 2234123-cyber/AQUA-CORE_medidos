@@ -48,7 +48,7 @@ namespace AQUA_CORE.Controllers.Cobranza
 
         public async Task<IActionResult> Index(int? page)
         {
-            var clientes = await _repositorioCliente.ObtenerListado();
+            var clientes = await _repositorioCliente.ObtenerListadov();
 
             int pageSize = 10; // Número de elementos por página
             int pageNumber = page ?? 1; // Número de página actual, por defecto la primera
