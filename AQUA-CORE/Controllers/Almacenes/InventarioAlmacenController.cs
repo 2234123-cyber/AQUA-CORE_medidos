@@ -42,6 +42,31 @@ namespace AQUA_CORE.Controllers.Almacenes
 
         }
 
+
+        public async Task<IActionResult> KardexMovimientos(int id, string idConcepto, string idAlmacen)
+        {
+            try
+            {
+
+                var listadoMovimientos = await _repositorioMovimientosKardex.ObtenerListado(idConcepto, idAlmacen);
+
+                // Pasar los parámetros a la vista para mantener el contexto
+                ViewBag.IdConcepto = idConcepto;
+                ViewBag.IdAlmacen = idAlmacen;
+
+                return View(listadoMovimientos);
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                Console.WriteLine($"Error al obtener movimientos del Kardex: {ex.Message}");
+                return View("Error");
+            }
+        }
+
+
+
+
         // GET: InventarioAlmacen/Details/5
         public async Task<IActionResult> Crear()
         {

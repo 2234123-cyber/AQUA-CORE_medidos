@@ -11,7 +11,7 @@
 
     <div class="table-vigma-container">
     <div class="card-mt">
-            <div class="card-header">Movimientos Kardex</div>
+            <div class="card-header">Kardex</div>
         <div class="card-body">
 
 
@@ -19,13 +19,16 @@
                 <table class="table-vigma" width: 100%;>
                     <thead class="table-dark" width: 100%;>
                         <tr>
+                                <p>Concepto: @ViewBag.IdConcepto, Almacén: @ViewBag.IdAlmacen</p>
                             
                             <th scope="col" style="margin-bottom: 15px;">
                                     Fecha
                             </th>
+
                             <th scope="col" style="margin-bottom: 15px;">
                                     Concepto
                             </th>
+
                             <th scope="col" style="margin-bottom: 15px;">
                                     Accion
                             </th>
@@ -41,9 +44,9 @@
                                     Número Documento
                                 </th>
 
-                                <th scope="col" style="margin-bottom: 15px;">
+                                @* <th scope="col" style="margin-bottom: 15px;">
                                     Lote
-                                </th>
+                                </th> *@
                                 <th scope="col" style="margin-bottom: 15px;">
                                     Almacen
                                 </th>
@@ -59,11 +62,11 @@
                                 <th scope="col" style="margin-bottom: 15px;">
                                     Observación
                                 </th>
-
+@* 
                                 <th scope="col" style="margin-bottom: 15px;">
                                     Usuario
                                 </th>
-
+ *@
 
 
                                 <th></th>
@@ -76,7 +79,7 @@
                             <tr>
                               
                                 <td>
-                                        @Html.DisplayFor(modelItem => item.Fecha)
+                                        @Html.DisplayFor(modelItem => item.Fecha.ToString("dd/MM/yyyy"))
                                 </td>
                                 <td>
                                         @Html.DisplayFor(modelItem => item.IDConcepto)
@@ -116,10 +119,10 @@
 
 
 
-                                    <td>
+                                   @*  <td>
                                         @Html.DisplayFor(modelItem => item.Usuario)
                                     </td>
-
+ *@
                            @*      <td style="margin-bottom: 15px;">
                                         <a asp-action="Editar" asp-route-id="@item.IDMovimiento" class="btn btn-outline-primary">Editar</a> |
                                         <a asp-action="Detalles" asp-route-id="@item.IDMovimiento" class="btn btn-outline-secondary">Detalles</a> |

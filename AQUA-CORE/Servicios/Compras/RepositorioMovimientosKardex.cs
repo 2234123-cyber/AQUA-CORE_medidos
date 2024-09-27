@@ -16,7 +16,7 @@ namespace AQUA_CORE.Servicios.Compras
     {
 
         Task CrearAsync(MovimientosKardex objMovimientosKardex);
-        Task<IEnumerable<MovimientosKardex>> ObtenerListado();
+        Task<IEnumerable<MovimientosKardex>> ObtenerListado(string idAlmacen, string idConcepto);
 
        
     }
@@ -31,30 +31,28 @@ namespace AQUA_CORE.Servicios.Compras
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
 
-        public async Task<IEnumerable<MovimientosKardex>> ObtenerListado()
+
+
+        public async Task<IEnumerable<MovimientosKardex>> ObtenerListado(string idConcepto, string idAlmacen)
         {
             List<MovimientosKardex> listado = new List<MovimientosKardex>();
-
             try
             {
-
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-
-                    string selectQuery = "SELECT * FROM movimientoskardex"; // Reemplaza con el nombre de tu tabla
-
+                    string selectQuery = "SELECT * FROM movimientoskardex WHERE IDConcepto = @idConcepto AND IDAlmacen = @idAlmacen";
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
+                        selectCommand.Parameters.AddWithValue("@idConcepto", idConcepto);
+                        selectCommand.Parameters.AddWithValue("@idAlmacen", idAlmacen);
+
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
                             while (await reader.ReadAsync())
                             {
                                 MovimientosKardex objMovimientosKardex = new MovimientosKardex
-
                                 {
-                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
-
                                     IDMovimiento = (int)reader["IDMovimiento"],
                                     Fecha = (DateTime)reader["Fecha"],
                                     IDConcepto = (int)reader["IDConcepto"],
@@ -68,25 +66,19 @@ namespace AQUA_CORE.Servicios.Compras
                                     acumulado = (decimal)reader["acumulado"],
                                     observacion = (string)reader["observacion"],
                                     Usuario = (string)reader["Usuario"]
-
                                 };
-
                                 listado.Add(objMovimientosKardex);
                             }
                         }
                     }
                 }
-
             }
             catch (Exception ex)
             {
-                // Manejo de excepciones
                 Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
             }
-
             return listado;
         }
-
 
 
 

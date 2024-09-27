@@ -79,10 +79,23 @@
                                         @Html.DisplayFor(modelItem => item.Disponible)
                                     </td>
 
-                                <td style="margin-bottom: 15px;">
-                                        <a asp-action="Editar" asp-route-id="@item.Id" class="btn btn-outline-primary">Editar</a> |
-                                        <a asp-action="Detalles" asp-route-id="@item.Id" class="btn btn-outline-secondary">Detalles</a> |
-                                        <a asp-action="Eliminar" asp-route-id="@item.Id" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                                <td style="margin-bottom: 15px;">                                    
+
+
+                                        <div class="text-center mb-3">
+                                            <a asp-action="KardexMovimientos"
+                                               asp-controller="InventarioAlmacen"
+                                           
+                                               asp-route-idConcepto="@item.Des_concepto"
+                                               asp-route-idAlmacen="@item.Nombre_almacen"
+                                               class="btn btn-outline-secondary btn-lg">
+                                                <i class="fas fa-info-circle"></i> Kardex
+                                            </a>
+                                        </div>
+
+
+
+                                        
                                 </td>
 
                             </tr>
