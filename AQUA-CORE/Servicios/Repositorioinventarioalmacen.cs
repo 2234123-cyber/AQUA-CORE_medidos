@@ -98,13 +98,14 @@ namespace AQUA_CORE.Servicios.Inventario
                                     Existencia = (decimal)reader["Existencia"],
                                     PorLlegar = (decimal)reader["Porllegar"],
                                     Apartado = (decimal)reader["Apartado"],
-                                    Disponible = (decimal)reader["Disponible"]
+                                    Disponible = (decimal)reader["Disponible"],
+                                    IDConcepto = (int)reader["IDConcepto"],
+                                    IDAlmacen = (int)reader["IDAlmacen"]
                                 };
 
                                 listado.Add(objConceptos);
 
-                                // Depuración: Imprimir datos recuperados
-                                //Console.WriteLine($"Id_Concepto: {objConceptos.Id_Concepto}, Descripcion_concepto: {objConceptos.Descripcion_concepto}, Monto_Inicial: {objConceptos.Monto_Inicial}");
+                                
                             }
                         }
                     }

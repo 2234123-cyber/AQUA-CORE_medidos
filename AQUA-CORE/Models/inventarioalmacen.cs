@@ -72,21 +72,23 @@ namespace AQUA_CORE.Models
 
         [Display(Name = "Artículos por disponibles")]
         public decimal Disponible { get; set; }
+        public int  IDConcepto { get; set; }
+        public int IDAlmacen { get; set; }
 
         // Constructor por defecto
-        public vinventarioalmacen() { }
+        //public vinventarioalmacen() { }
 
         // Constructor con parámetros
-        public vinventarioalmacen(int id, string idArticulo, string idAlmacen, decimal existencia, decimal porLlegar, decimal apartado, decimal disponible)
-        {
-            Id = id;
-            Des_concepto = idArticulo;
-            Nombre_almacen = idAlmacen;
-            Existencia = existencia;
-            PorLlegar = porLlegar;
-            Apartado = apartado;
-            Disponible = disponible;
-        }
+        //public vinventarioalmacen(int id, string idArticulo, string idAlmacen, decimal existencia, decimal porLlegar, decimal apartado, decimal disponible)
+        //{
+        //    Id = id;
+        //    Des_concepto = idArticulo;
+        //    Nombre_almacen = idAlmacen;
+        //    Existencia = existencia;
+        //    PorLlegar = porLlegar;
+        //    Apartado = apartado;
+        //    Disponible = disponible;
+        //}
 
         // Método para mostrar información del inventario
         public override string ToString()

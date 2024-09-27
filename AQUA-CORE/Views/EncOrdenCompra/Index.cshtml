@@ -21,7 +21,10 @@
                         <thead class="table-dark" width: 100%;>
                             <tr>
                                 <th scope="col" style="margin-bottom: 15px;">
-                                    No.Orden Compra
+                                   Serie
+                                </th>
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    Número
                                 </th>
                                 <th scope="col" style="margin-bottom: 15px;">
                                     Fecha
@@ -61,7 +64,10 @@
                                     <tr>
 
                                         <td>
-                                            @Html.DisplayFor(modelItem => item.IDOrdenCompra)
+                                            @Html.DisplayFor(modelItem => item.Serie)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Numero)
                                         </td>
                                         <td>
                                             @Html.DisplayFor(modelItem => item.Fecha)

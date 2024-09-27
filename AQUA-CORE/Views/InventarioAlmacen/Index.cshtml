@@ -14,13 +14,7 @@
         <div class="card-header">Inventario</div>
         <div class="card-body">
 
-           @*  <p>
-                <a asp-action="Crear" class="btn btn-outline-primary">Crear Nuevo Algoritmo</a>
-                    <a asp-action="GenerarReportePDFAlgoritmos" class="btn btn-outline-warning">Generar Reporte PDF</a>
-
-                    <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
-
-            </p> *@
+       
 
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
@@ -86,8 +80,8 @@
                                             <a asp-action="KardexMovimientos"
                                                asp-controller="InventarioAlmacen"
                                            
-                                               asp-route-idConcepto="@item.Des_concepto"
-                                               asp-route-idAlmacen="@item.Nombre_almacen"
+                                               asp-route-idConcepto="@item.IDConcepto"
+                                               asp-route-idAlmacen="@item.IDAlmacen"
                                                class="btn btn-outline-secondary btn-lg">
                                                 <i class="fas fa-info-circle"></i> Kardex
                                             </a>

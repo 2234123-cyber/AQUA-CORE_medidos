@@ -91,6 +91,10 @@ namespace AQUA_CORE.Models.Compras
         [Required(ErrorMessage = "El campo Ticket es requerido")]
         public string Ticket { get; set; }
 
+        public string Serie { get; set; }
+
+        public int Numero { get; set; }
+
     }
 
     public class Vencordencompra
@@ -152,6 +156,10 @@ namespace AQUA_CORE.Models.Compras
         [Display(Name = "Condiciones Pago ")]
 
         public string CondicionesPago { get; set; }
+
+        public string Serie { get; set; }
+
+        public int Numero { get; set; }
 
 
 

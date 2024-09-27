@@ -66,6 +66,8 @@ namespace AQUA_CORE.Servicios
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
                                     IDOrdenCompra = (int)reader["IDOrdenCompra"],
+                                    Serie = (string)reader["Serie"],
+                                    Numero = (int)reader["Numero"],
                                     Fecha = (DateTime)reader["Fecha"],
                                     FechaRequiere = (DateTime)reader["FechaRequiere"],
                                     IDProveedor = (int)reader["IDProveedor"],
@@ -108,8 +110,8 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = @"INSERT INTO encordencompra ( Fecha, FechaRequiere, IDProveedor, IDFormaPago,IDMoneda,Observacion,Subtotal,IVA,Total,IDMetodoPago,IDCondicionesPago,Status,UserID,TipoCambio,IDUsoCFDI,Entregaren,Ticket) 
-                VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14,@Value15,@Value16,@Value17,@Value18);
+                string insertQuery = @"INSERT INTO encordencompra ( Fecha, FechaRequiere, IDProveedor, IDFormaPago,IDMoneda,Observacion,Subtotal,IVA,Total,IDMetodoPago,IDCondicionesPago,Status,UserID,TipoCambio,IDUsoCFDI,Entregaren,Ticket, Serie, Numero) 
+                VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14,@Value15,@Value16,@Value17,@Value18, @Value19, @Value20);
                 SELECT LAST_INSERT_ID(); ";
                 // Agregar @values según sea el caso
 
@@ -134,6 +136,8 @@ namespace AQUA_CORE.Servicios
                     insertCommand.Parameters.AddWithValue("@Value16", objencordencompra.IDUsoCFDI);
                     insertCommand.Parameters.AddWithValue("@Value17", objencordencompra.Entregaren);
                     insertCommand.Parameters.AddWithValue("@Value18", objencordencompra.Ticket);
+                    insertCommand.Parameters.AddWithValue("@Value19", objencordencompra.Serie);
+                    insertCommand.Parameters.AddWithValue("@Value20", objencordencompra.Numero);
 
 
                     //await insertCommand.ExecuteNonQueryAsync();
@@ -219,6 +223,8 @@ namespace AQUA_CORE.Servicios
 
                                 {
                                     IDOrdenCompra = (int)reader["IDOrdenCompra"],
+                                    Serie = (string)reader["Serie"],
+                                    Numero = (int)reader["Numero"],
                                     Fecha = (DateTime)reader["Fecha"],
                                     FechaRequiere = (DateTime)reader["FechaRequiere"],
                                     IDProveedor = (int)reader["IDProveedor"],
@@ -308,6 +314,8 @@ namespace AQUA_CORE.Servicios
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
                                     IDOrdenCompra = (int)reader["idordenCompra"],
+                                    Serie = (string)reader["Serie"],
+                                    Numero = (int)reader["Numero"],
                                     Fecha = (DateTime)reader["Fecha"],
                                     FechaRequiere = (DateTime)reader["FechaRequiere"],
                                     Proveedor = (string)reader["Proveedor"],
@@ -367,6 +375,8 @@ namespace AQUA_CORE.Servicios
 
                                 {
                                     IDOrdenCompra = (int)reader["IDOrdenCompra"],
+                                    Serie = (string)reader["Serie"],
+                                    Numero = (int)reader["Numero"],
                                     Fecha = (DateTime)reader["Fecha"],
                                     FechaRequiere = (DateTime)reader["FechaRequiere"],
                                     IDProveedor = (int)reader["IDProveedor"],
@@ -425,6 +435,8 @@ namespace AQUA_CORE.Servicios
 
                                 {
                                     IDOrdenCompra = (int)reader["idordenCompra"],
+                                    Serie = (string)reader["Serie"],
+                                    Numero = (int)reader["Numero"],
                                     Fecha = (DateTime)reader["Fecha"],
                                     FechaRequiere = (DateTime)reader["FechaRequiere"],
                                     Proveedor = (string)reader["Proveedor"],

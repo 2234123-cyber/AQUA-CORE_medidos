@@ -43,16 +43,19 @@ namespace AQUA_CORE.Controllers.Almacenes
         }
 
 
-        public async Task<IActionResult> KardexMovimientos(int id, string idConcepto, string idAlmacen)
+        public async Task<IActionResult> KardexMovimientos(int idConcepto, int idAlmacen)
         {
             try
             {
 
                 var listadoMovimientos = await _repositorioMovimientosKardex.ObtenerListado(idConcepto, idAlmacen);
 
-                // Pasar los parámetros a la vista para mantener el contexto
-                ViewBag.IdConcepto = idConcepto;
-                ViewBag.IdAlmacen = idAlmacen;
+                //obtener la descripcion del almacen
+                //obtener la descripcion del concepto
+
+             
+                ViewBag.Concepto = "";
+                ViewBag.Almacen = "";
 
                 return View(listadoMovimientos);
             }

@@ -16,7 +16,7 @@ namespace AQUA_CORE.Servicios.Compras
     {
 
         Task CrearAsync(MovimientosKardex objMovimientosKardex);
-        Task<IEnumerable<MovimientosKardex>> ObtenerListado(string idAlmacen, string idConcepto);
+        Task<IEnumerable<MovimientosKardex>> ObtenerListado(int idAlmacen, int idConcepto);
 
        
     }
@@ -33,7 +33,7 @@ namespace AQUA_CORE.Servicios.Compras
 
 
 
-        public async Task<IEnumerable<MovimientosKardex>> ObtenerListado(string idConcepto, string idAlmacen)
+        public async Task<IEnumerable<MovimientosKardex>> ObtenerListado(int idConcepto, int idAlmacen)
         {
             List<MovimientosKardex> listado = new List<MovimientosKardex>();
             try

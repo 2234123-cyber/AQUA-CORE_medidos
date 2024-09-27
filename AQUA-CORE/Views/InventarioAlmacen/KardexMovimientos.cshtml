@@ -14,13 +14,14 @@
             <div class="card-header">Kardex</div>
         <div class="card-body">
 
-
+                <strong>
+                    <p>Concepto: @ViewBag.Concepto, Almacén: @ViewBag.Almacen</p>
+                </strong>
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
                     <thead class="table-dark" width: 100%;>
                         <tr>
-                                <p>Concepto: @ViewBag.IdConcepto, Almacén: @ViewBag.IdAlmacen</p>
-                            
+                              
                             <th scope="col" style="margin-bottom: 15px;">
                                     Fecha
                             </th>
@@ -30,7 +31,7 @@
                             </th>
 
                             <th scope="col" style="margin-bottom: 15px;">
-                                    Accion
+                                    Acción
                             </th>
                             <th scope="col" style="margin-bottom: 15px;">
                                     Cantidad
@@ -44,15 +45,10 @@
                                     Número Documento
                                 </th>
 
-                                @* <th scope="col" style="margin-bottom: 15px;">
-                                    Lote
-                                </th> *@
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Almacen
-                                </th>
+                             
 
                                 <th scope="col" style="margin-bottom: 15px;">
-                                    Tipo Operacion
+                                    Tipo Operación
                                 </th>
 
                                 <th scope="col" style="margin-bottom: 15px;">
@@ -62,12 +58,6 @@
                                 <th scope="col" style="margin-bottom: 15px;">
                                     Observación
                                 </th>
-@* 
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Usuario
-                                </th>
- *@
-
 
                                 <th></th>
  
@@ -100,10 +90,7 @@
                                         @Html.DisplayFor(modelItem => item.NoDocumento)
                                     </td>
 
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.IDAlmacen)
-                                    </td>
-
+                                   
                                     <td>
                                         @Html.DisplayFor(modelItem => item.TipoOperacion)
                                     </td>
@@ -118,16 +105,6 @@
                                     </td>
 
 
-
-                                   @*  <td>
-                                        @Html.DisplayFor(modelItem => item.Usuario)
-                                    </td>
- *@
-                           @*      <td style="margin-bottom: 15px;">
-                                        <a asp-action="Editar" asp-route-id="@item.IDMovimiento" class="btn btn-outline-primary">Editar</a> |
-                                        <a asp-action="Detalles" asp-route-id="@item.IDMovimiento" class="btn btn-outline-secondary">Detalles</a> |
-                                        <a asp-action="Eliminar" asp-route-id="@item.IDMovimiento" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
-                                </td> *@
 
                             </tr>
                         }

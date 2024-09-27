@@ -48,12 +48,13 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioCarritoRequi _repositorioCarritoR;
         private readonly IRepositorioInventario _repositorioInventario;
         private readonly IRepositorioMovimientosKardex _repositorioKardex;
+        private readonly IRepositorioFolioCompras _repositorioFolioCompras;
 
 
         public EncOrdenCompraController(IRepositorioProveedores RepositorioProveedor, IRepositorioencordencompra Repositorioencordencompra, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion Repositoriodetrequisicion,
             IRepositorioCarritoC RepositorioCarritoC, IRepositoriodetordencompra Repositoriodetordencompra, 
             IRepositorioProveedores repositorioProveedores, IRepositorioMetodoPago RepositorioMetodoPago,
-            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioResumenT repositorioTotales, IRepositorioConceptos repositorioConceptos, IRepositorioCarritoRequi repositorioCarritoR, IRepositorioInventario repositorioInventario, IRepositorioMovimientosKardex movimientosKardex)
+            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioResumenT repositorioTotales, IRepositorioConceptos repositorioConceptos, IRepositorioCarritoRequi repositorioCarritoR, IRepositorioInventario repositorioInventario, IRepositorioMovimientosKardex movimientosKardex, IRepositorioFolioCompras repositorioFolioCompras)
         {
 
             this._repositorioInventario = repositorioInventario;
@@ -72,6 +73,7 @@ namespace AQUA_CORE.Controllers
             _repositorioTotales = repositorioTotales;
             _repositorioConceptos = repositorioConceptos;
             _repositorioCarritoR = repositorioCarritoR;
+            _repositorioFolioCompras = repositorioFolioCompras;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -682,12 +684,41 @@ namespace AQUA_CORE.Controllers
                 modeloencordencompra.Entregaren = "";
 
             }
+            int folio = 0;
+            string serie = "A";
+            int IDFolio = 0;
+            try // obtener folio y serie de la tabla folicompras
+            {
+                var listadofolio = await _repositorioFolioCompras.ObtenerListado();
 
+                // Filtrar por la serie "A"
+                var folioCompra = listadofolio.FirstOrDefault(s => s.Serie == serie);
+
+                // Si existe algún resultado, asignar el folio
+                if (folioCompra != null)
+                {
+                    folio = folioCompra.Folio;
+                    IDFolio = folioCompra.ID;
+                    // Asumiendo que existe una propiedad Folio
+                }
+            }
+            catch (Exception e)
+            {
+                // Manejo de la excepción
+            }
+            modeloencordencompra.Numero = folio+1;
+            modeloencordencompra.Serie = serie;
             try
             {
                 // Inserta el encabezado y obtiene el ID del encabezado recién insertado
 
                 var nuevoRegistro = await _repositorioencordencompra.CrearAsync(modeloencordencompra);
+                //actualizar folio
+                var foliosL = await _repositorioFolioCompras.ObtenerDetalleAsync(IDFolio);
+                foliosL.Folio = modeloencordencompra.Numero;
+
+                await _repositorioFolioCompras.ModificarAsync(foliosL);
+
 
                 // Insertar detalles
                 try
