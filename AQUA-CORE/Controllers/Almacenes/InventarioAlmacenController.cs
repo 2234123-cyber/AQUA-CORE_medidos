@@ -54,8 +54,8 @@ namespace AQUA_CORE.Controllers.Almacenes
                 //obtener la descripcion del concepto
 
              
-                ViewBag.Concepto = "";
-                ViewBag.Almacen = "";
+                ViewBag.Concepto = idConcepto;
+                ViewBag.Almacen = idAlmacen;
 
                 return View(listadoMovimientos);
             }
