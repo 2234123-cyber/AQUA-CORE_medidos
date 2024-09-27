@@ -47,7 +47,7 @@ namespace AQUA_CORE.Servicios.Inventario
                                     IDConcepto = (int)reader["IDConcepto"],
                                     IDAlmacen = (int)reader["IDAlmacen"],
                                     Existencia = (decimal)reader["Existencia"],
-                                    PorLlegar = (decimal)reader["Por_llegar"],
+                                    PorLlegar = (decimal)reader["Porllegar"],
                                     Apartado = (decimal)reader["Apartado"],
                                     Disponible = (decimal)reader["Disponible"]
                                 };
@@ -91,7 +91,7 @@ namespace AQUA_CORE.Servicios.Inventario
                                     IDConcepto = (int)reader["IDConcepto"],
                                     IDAlmacen = (int)reader["IDAlmacen"],
                                     Existencia = (decimal)reader["Existencia"],
-                                    PorLlegar = (decimal)reader["Por_llegar"],
+                                    PorLlegar = (decimal)reader["Porllegar"],
                                     Apartado = (decimal)reader["Apartado"],
                                     Disponible = (decimal)reader["Disponible"]
                                 };
@@ -135,7 +135,7 @@ namespace AQUA_CORE.Servicios.Inventario
                                     IDConcepto = (int)reader["IDConcepto"],
                                     IDAlmacen = (int)reader["IDAlmacen"],
                                     Existencia = (decimal)reader["Existencia"],
-                                    PorLlegar = (decimal)reader["Por_llegar"],
+                                    PorLlegar = (decimal)reader["Porllegar"],
                                     Apartado = (decimal)reader["Apartado"],
                                     Disponible = (decimal)reader["Disponible"]
                                 };
@@ -189,7 +189,7 @@ namespace AQUA_CORE.Servicios.Inventario
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string updateQuery = "UPDATE inventarioalmacen SET IDConcepto = @IDConcepto, IDAlmacen = @IDAlmacen, Existencia = @existencia, Por_llegar = @porLlegar, Apartado = @apartado, Disponible = @disponible WHERE id = @id";
+                    string updateQuery = "UPDATE inventarioalmacen SET IDConcepto = @IDConcepto, IDAlmacen = @IDAlmacen, Existencia = @existencia, Porllegar = @porLlegar, Apartado = @apartado, Disponible = @disponible WHERE id = @id";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
