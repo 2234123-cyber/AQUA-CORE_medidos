@@ -1,7 +1,10 @@
-﻿using AQUA_CORE.Models.Clientes;
+﻿using AQUA_CORE.Models;
+using AQUA_CORE.Models.Clientes;
 using AQUA_CORE.Models.Compras;
 using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Mvc;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
 
 namespace AQUA_CORE.Controllers.Cobranza
 {
@@ -20,6 +23,7 @@ namespace AQUA_CORE.Controllers.Cobranza
         private readonly IRepositorioMoneda _repositorioMoneda;
         private readonly IRepositorioUsuarios _repositoriousuario;
         private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
+    
 
 
         public Clientes(IRepositorioCliente repositorioCliente, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa repositorioEmpresa,
@@ -337,6 +341,24 @@ namespace AQUA_CORE.Controllers.Cobranza
         {
             await _repositorioCliente.Activar(id);
             return RedirectToAction(nameof(Index));
+        }
+
+        public async Task<IActionResult> GenerarReportePDF()
+        {
+            // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
+            IEnumerable<Cliente> enumerableAlgoritmos = await _repositorioCliente.ObtenerListado();
+            List<Cliente> listadoAlgoritmos = enumerableAlgoritmos.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoAlgoritmos);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteClientes.pdf");
         }
 
     }
