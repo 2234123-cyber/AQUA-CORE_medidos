@@ -65,9 +65,11 @@
                                 </th>
 
                                 <th scope="col" style="margin-bottom: 15px;">
-                                    TOTAL
+                                    Total
                                 </th>
-
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    Doc. Siguiente
+                                </th>
                              
 
                                 <th></th>
@@ -109,6 +111,9 @@
                                         <td>
                                             @Html.DisplayFor(modelItem => item.Total)
                                         </td>
+                                        <td>
+                                           @* Rastrear docSig *@
+                                        </td>
 
                                          <td style="margin-bottom: 15px;">
                                             @if (item.Status != "Cancelado")
@@ -120,9 +125,13 @@
                                             
                                             <a asp-action="Detalles" asp-route-id="@item.IDRequisicion" class="btn btn-outline-secondary">Detalles</a> 
                                 
-                                            <a asp-action="CrearOC" asp-controller="EncOrdenCompra" asp-route-id="@item.IDRequisicion" class="btn btn-outline-info" margin-right: 30px;>Crear OC</a>
+                                            @{
+                                                
+                                                if (item.Status=="Activo")
+                                                {
+                                                    <a asp-action="CrearOC" asp-controller="EncOrdenCompra" asp-route-id="@item.IDRequisicion" class="btn btn-outline-info" margin-right: 30px;>Crear OC</a>
 
-                                            
+                                            <a asp-action="Cancelar" asp-route-id="@item.IDRequisicion" class="btn btn-outline-danger" margin-right: 30px;>Cancelar</a>
                                         </td>
 
                                     </tr>

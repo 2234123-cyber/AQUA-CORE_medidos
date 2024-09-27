@@ -131,4 +131,16 @@ namespace AQUA_CORE.Models
 
 
     }
-}
+
+    public class elementosoc
+    {
+        [Key]
+
+        
+        public int id { get; set; }
+        public int iddetrequisicion { get; set; }
+        public int ididrequisicion { get; set; }
+        public int iddetordencompra { get; set; }
+        public int idordencompra { get; set; }
+    }
+    }
