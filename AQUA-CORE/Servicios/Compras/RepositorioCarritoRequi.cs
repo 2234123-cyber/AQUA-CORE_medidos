@@ -1,4 +1,5 @@
 ﻿using AQUA_CORE.Models.Compras;
+using Microsoft.Extensions.Hosting;
 using MySql.Data.MySqlClient;
 
 namespace AQUA_CORE.Servicios.Compras
@@ -7,6 +8,8 @@ namespace AQUA_CORE.Servicios.Compras
     {
         Task CrearAsync(CarritoRequi objCarritoC);
         Task<CarritoRequi> ObtenerDetalleAsync(int id);
+
+        Task<CarritoRequi> ObtenerDetalleCarritoR(string usuario, int iddetexterna);
         Task<IEnumerable<VCarritoRequi>> ObtenerListadoV(string usuario);
         Task<IEnumerable<CarritoRequi>> ObtenerListado(string usuario);
         Task ModificarAsync(CarritoRequi objCarritoC);
@@ -50,9 +53,9 @@ namespace AQUA_CORE.Servicios.Compras
                                     IDCarrito = (int)reader["IDCarrito"],
                                     IDRequisicion = (int)reader["IDRequisicion"],
                                     IDConcepto = (int)reader["IDConcepto"],
-                                    Cantidad = (int)reader["Cantidad"],
-                                    Costo = Convert.ToDecimal("Costo"),
-                                    Importe = Convert.ToDecimal("Importe"),
+                                    Cantidad = reader.GetDecimal(reader.GetOrdinal("Cantidad")),
+                                    Costo =  reader.GetDecimal(reader.GetOrdinal("Costo")),
+                                    Importe = reader.GetDecimal(reader.GetOrdinal("Importe")),
                                     Nota = (string)reader["Nota"],
                                     Usuario = (string)reader["Usuario"],
                                     
@@ -104,9 +107,9 @@ namespace AQUA_CORE.Servicios.Compras
                                     idcarrito = (int)reader["idcarrito"],
                                     concepto = (string)reader["concepto"],
                                     usuario = (string)reader["usuario"],
-                                   
-                                    cantidad = Convert.ToDecimal("cantidad"),
-                                    costo = Convert.ToDecimal("costo"),
+                                   importe= reader.GetDecimal(reader.GetOrdinal("importe")),
+                                    cantidad =  reader.GetDecimal(reader.GetOrdinal("cantidad")),
+                                    costo =  reader.GetDecimal(reader.GetOrdinal("Costo")),
                                     nota = (string)reader["nota"]
                                    
 
@@ -195,6 +198,51 @@ namespace AQUA_CORE.Servicios.Compras
                 }
 
             }
+        }
+        public async Task<CarritoRequi> ObtenerDetalleCarritoR(string usuario, int iddetexterna)
+        {
+            CarritoRequi CarritoCDetalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM carritorequi WHERE usuario = @Value1 and iddetexterna=@Value2";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", usuario);
+                        selectCommand.Parameters.AddWithValue("@Value2", iddetexterna);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                CarritoCDetalle = new CarritoRequi
+
+                                {
+                                    IDCarrito = (int)reader["IDCarrito"],
+                                    Usuario = (string)reader["Usuario"],
+                                    IDConcepto = (int)reader["IDConcepto"],
+                                    Cantidad = reader.GetDecimal(reader.GetOrdinal("Cantidad")),
+                                    Costo = reader.GetDecimal(reader.GetOrdinal("Costo")),
+                                    Nota = (string)reader["Nota"]
+
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return CarritoCDetalle;
         }
 
         public async Task<CarritoRequi> ObtenerDetalleAsync(int id)

@@ -184,8 +184,9 @@
 
                             <td>
                                 <!-- editar -->
-                                <a asp-action="Editar" asp-controller="EncOrdenCompra" asp-route-id="@item.idcarrito" class="btn btn-sm btn-outline-primary" title="Editar">
-                                    <i class="fas fa-edit"></i>
+                                <a class="edit" onclick="ActualizarCarritoR(@item.idcarrito,@contador )">
+                                    <i class="fa fa-save" style="font-size: 15px;"></i>
+
                                 </a>
                             </td>
 
@@ -257,7 +258,7 @@
 <script>
     var urledit = '@Url.Action("Edititem", "EncOrdenCompra")';
 
-    function ActualizarCarrito(id, numero) {
+    function ActualizarCarritoR(id, numero) {
 
         var nota = document.getElementById("Nota" + numero).value;
         var cantidad = document.getElementById("Cantidad" + numero).value;
@@ -270,7 +271,7 @@
                 id: id,
                 cantidad: cantidad,
                 nota: nota,
-                Costo: Costo
+                costo: Costo
             },
             success: function (response) {
                 if (response) {
