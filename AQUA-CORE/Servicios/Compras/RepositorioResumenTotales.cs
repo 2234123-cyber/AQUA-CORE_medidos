@@ -1,4 +1,5 @@
-﻿using AQUA_CORE.Models.Compras;
+﻿using AQUA_CORE.Models;
+using AQUA_CORE.Models.Compras;
 using MySql.Data.MySqlClient;
 
 namespace AQUA_CORE.Servicios.Compras
@@ -6,7 +7,8 @@ namespace AQUA_CORE.Servicios.Compras
     public interface IRepositorioResumenT
     {
         
-        Task<ResumenT> ObtenerTotalesCarrito(string usuario);
+        Task<List<ResumenT>> ObtenerTotalesCarrito(string usuario);
+        Task<List<ResumenT>> ObtenerTotalesCarritoR(string usuario);
     }
     public class RepositorioResumenTotales : IRepositorioResumenT
     {
@@ -17,9 +19,9 @@ namespace AQUA_CORE.Servicios.Compras
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
 
-        public async Task<ResumenT> ObtenerTotalesCarrito(string id)
+        public async Task<List<ResumenT>> ObtenerTotalesCarrito(string id)
         {
-             ResumenT resumenT = null;
+            List<ResumenT> resumenes = new List<ResumenT>();
 
             try
             {
@@ -27,25 +29,24 @@ namespace AQUA_CORE.Servicios.Compras
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT SUM(subquery.importe) AS Subtotal,  SUM(subquery.importeiva) AS IVA, SUM(subquery.importetotal) AS Total FROM (SELECT (c.precio * c.cantidad) AS importe, CASE  WHEN cx.aplicaiva THEN ((c.precio * c.cantidad) * 0.16)ELSE 0 END AS importeiva, ((c.precio * c.cantidad) +  CASE  WHEN cx.aplicaiva THEN ((c.precio * c.cantidad) * 0.16) ELSE 0 END) AS importetotal FROM carritoc AS c INNER JOIN conceptoscxc AS cx ON cx.Id_Concepto = c.IDConcepto  WHERE c.usuario = '@Value1') AS subquery;";
+                    string selectQuery = "SELECT SUM(subquery.importe) AS Subtotal, SUM(subquery.importeiva) AS IVA, SUM(subquery.importetotal) AS Total FROM (SELECT (c.precio * c.cantidad) AS importe, CASE WHEN cx.aplicaiva THEN ((c.precio * c.cantidad) * 0.16) ELSE 0 END AS importeiva, ((c.precio * c.cantidad) + CASE WHEN cx.aplicaiva THEN ((c.precio * c.cantidad) * 0.16) ELSE 0 END) AS importetotal FROM carritoc AS c INNER JOIN conceptoscxc AS cx ON cx.Id_Concepto = c.IDConcepto WHERE c.usuario = @id) AS subquery;";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@Value1", id);
+                        selectCommand.Parameters.AddWithValue("@id", id);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
-                            if (await reader.ReadAsync())
+                            while (await reader.ReadAsync())
                             {
-                                resumenT = new ResumenT
-
+                                var resumenT = new ResumenT
                                 {
-                                    Subtotal = (decimal)reader["Subtotal"],
-                                    IVA = (decimal)reader["IVA"],
-                                    Total = (decimal)reader["Total"]
-
-
+                                    Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.GetDecimal(reader.GetOrdinal("Total"))
                                 };
+
+                                resumenes.Add(resumenT);
                             }
                         }
                     }
@@ -53,10 +54,52 @@ namespace AQUA_CORE.Servicios.Compras
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+                Console.WriteLine($"Error al obtener totales del carrito: {ex.Message}");
             }
 
-            return resumenT;
+            return resumenes;
         }
+
+        public async Task<List<ResumenT>> ObtenerTotalesCarritoR(string id)
+        {
+            List<ResumenT> resumenes = new List<ResumenT>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT SUM(subquery.importe) AS Subtotal, SUM(subquery.importeiva) AS IVA, SUM(subquery.importetotal) AS Total FROM (SELECT (c.costo * c.cantidad) AS importe, CASE WHEN cx.aplicaiva THEN ((c.costo * c.cantidad) * 0.16) ELSE 0 END AS importeiva, ((c.costo * c.cantidad) + CASE WHEN cx.aplicaiva THEN ((c.costo * c.cantidad) * 0.16) ELSE 0 END) AS importetotal FROM carritorequi AS c INNER JOIN conceptoscxc AS cx ON cx.Id_Concepto = c.IDConcepto WHERE c.usuario = @id) AS subquery;";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@id", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                var resumenT = new ResumenT
+                                {
+                                    Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.GetDecimal(reader.GetOrdinal("Total"))
+                                };
+
+                                resumenes.Add(resumenT);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener totales del carrito: {ex.Message}");
+            }
+
+            return resumenes;
+        }
+
     }
-    }
+}

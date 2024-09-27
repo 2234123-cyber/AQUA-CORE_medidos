@@ -106,11 +106,11 @@
                                         </td>
 
                                          <td style="margin-bottom: 15px;">
-                                <a asp-action="Detalles" asp-route-id="@item.IDRequisicion" class="btn btn-outline-secondary">Detalles</a> |
-                                <a asp-action="Cancelar" asp-route-id="@item.IDRequisicion" class="btn btn-outline-danger" margin-right: 30px;>Cancelar</a>
-                                            <a asp-action="CrearOC" asp-route-id="@item.IDRequisicion" class="btn btn-outline-danger" margin-right: 30px;>Crear OC</a>
+                                            <a asp-action="Detalles" asp-route-id="@item.IDRequisicion" class="btn btn-outline-secondary">Detalles</a> 
+                                
+                                            <a asp-action="CrearOC" asp-controller="EncOrdenCompra" asp-route-id="@item.IDRequisicion" class="btn btn-outline-info" margin-right: 30px;>Crear OC</a>
 
-
+                                            <a asp-action="Cancelar" asp-route-id="@item.IDRequisicion" class="btn btn-outline-danger" margin-right: 30px;>Cancelar</a>
                                         </td>
 
                                     </tr>
@@ -186,27 +186,3 @@
     });
 </script>
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script>
-    function generarReporteAlgoritmos() {
-        // Serializar el modelo a JSON
-        var model = @Html.Raw(Json.Serialize(Model));
-
-        $.ajax({
-            url: '@Url.Action("GenerarReporteAlgortimos", "Reporte")',
-            type: 'POST',
-            contentType: 'application/json',
-            data: JSON.stringify({ model: model }),
-            success: function (response) {
-                var blob = new Blob([response], { type: 'application/pdf' });
-                var link = document.createElement('a');
-                link.href = window.URL.createObjectURL(blob);
-                link.download = 'ReporteAlgoritmos.pdf';
-                link.click();
-            },
-            error: function (xhr, status, error) {
-                console.error(error);
-            }
-        });
-    }
-</script>

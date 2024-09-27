@@ -31,7 +31,7 @@ using AQUA_CORE.Models.Administracion;
 
 namespace AQUA_CORE.Controllers
 {
-  
+
 
     public class GetConceptosController : Controller
     {
@@ -66,17 +66,27 @@ namespace AQUA_CORE.Controllers
 
             //ViewBag.UsuarioR = usuario.Id;
 
-            var listadoConceptos = await _repositorioConceptos.ObtenerListadoV();
+            // Obtener el listado completo de conceptos
+            var listadoConceptos = await _repositorioConceptos.ObtenerListadoCarritoC();
 
+            // Si existe un valor de búsqueda, filtrar la lista por dicho valor
+            if (!string.IsNullOrEmpty(searchString))
+            {
+                listadoConceptos = listadoConceptos
+                    .Where(c => c.Descripcion_concepto.Contains(searchString, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+
+            // Paginación
             var ElementosPag = listadoConceptos.Skip((page - 1) * pageSize).Take(pageSize);
 
-              //Paginación
-            // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = listadoConceptos.OrderBy(e => e.Id_Concepto).Count(); // Total number of elements
+            // Total de elementos después del filtrado
+            int count = listadoConceptos.Count();
 
-
+            // Calcular el número total de páginas
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
+            ViewBag.CurrentFilter = searchString;
 
             return View(ElementosPag);
         }
@@ -322,5 +332,5 @@ public class ResumenT
 
     public decimal Total { get; set; }
 
-    public decimal TotalenPesos { get; set; }
+   
 }

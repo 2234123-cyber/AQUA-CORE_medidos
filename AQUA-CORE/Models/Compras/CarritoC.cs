@@ -57,7 +57,7 @@ namespace AQUA_CORE.Models.Compras
         public string concepto { get; set; }
 
         public string usuario { get; set; }
-        public string rubro { get; set; }
+        public string unidad { get; set; }
         
         public decimal cantidad { get; set; }
 
@@ -85,34 +85,24 @@ namespace AQUA_CORE.Models.Compras
 
         public int IDRequisicion { get; set; }
 
-
-        public string UserID { get; set; }
-
-
-
-        
         public int IDConcepto { get; set; }
-
-
-        
         public decimal Cantidad { get; set; }
-
         public decimal Costo { get; set; }
 
+        
 
-       
+
+        public decimal Importe { get; set; }
+
         public string Nota { get; set; }
 
 
-        [Display(Name = "ID Moneda")]
-        [Required(ErrorMessage = "El campo ID Moneda es requerido")]
-        public int IDMoneda { get; set; }
+        public string Usuario { get; set; }
+
+        public int IDDetExterna { get; set; }
 
 
 
-        [Display(Name = "ID Proveedor")]
-        [Required(ErrorMessage = "El campo ID Proveedor es requerido")]
-        public int IDProveedor { get; set; }
     }
 
     public class VCarritoRequi
@@ -125,20 +115,18 @@ namespace AQUA_CORE.Models.Compras
         public string concepto { get; set; }
 
         public string usuario { get; set; }
-        public string rubro { get; set; }
+       
 
         public decimal cantidad { get; set; }
 
         public decimal importe { get; set; }
 
-        public decimal precio { get; set; }
+        public decimal costo { get; set; }
 
 
 
         public string nota { get; set; }
 
 
-
-        public int idproveedor { get; set; }
     }
 }

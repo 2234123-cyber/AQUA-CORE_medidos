@@ -25,6 +25,7 @@ using AQUA_CORE.Models.Compras;
 using AQUA_CORE.Servicios.Compras;
 using System.Security.Claims;
 using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
+using AQUA_CORE.Servicios.Inventario;
 
 namespace AQUA_CORE.Controllers
 {
@@ -41,11 +42,16 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioFormaPago _repositorioFormaPago;
         private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
         private readonly IRepositorioDetrequisicion _repositoriodetrequisicion;
+        private readonly IRepositorioResumenT _repositorioTotales;
+        private readonly IRepositorioInventario _repositorioInventario;
+        private readonly IRepositorioMovimientosKardex _repositorioKardex;
+
 
         public EncRequisicionController(IRepositorioProveedores repositorioProveedor, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion repositorioDetrequisicion,
             IRepositorioCarritoC RepositorioCarritoC, IRepositorioProveedores RepositorioProveedores, IRepositorioMetodoPago RepositorioMetodoPago,
-            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioConceptos repositorioConceptos, IRepositorioDetrequisicion repositoriodetrequisicion)
+            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioConceptos repositorioConceptos, IRepositorioDetrequisicion repositoriodetrequisicion, IRepositorioResumenT repositorioTotales, IRepositorioInventario RepositorioInventario, IRepositorioMovimientosKardex repositorioKardex)
         {
+            _repositorioInventario = RepositorioInventario;
             _repositorioProveedor = repositorioProveedor;
             this._repositoriorequisicion = Repositoriorequisicion;
             this._repositorioCarritoC = RepositorioCarritoC;
@@ -57,6 +63,8 @@ namespace AQUA_CORE.Controllers
             this._repositorioUsoCFDI = repositorioUsoCFDI;
             _repositorioConceptos = repositorioConceptos;
             _repositoriodetrequisicion = repositoriodetrequisicion;
+            _repositorioTotales = repositorioTotales;
+            _repositorioKardex = repositorioKardex;
         }
 
         //public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
@@ -190,7 +198,8 @@ namespace AQUA_CORE.Controllers
             var proveedor = await _repositorioProveedor.ObtenerDetalleAsync(IDProveedor);
 
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
+            var totales = await _repositorioTotales.ObtenerTotalesCarrito(userId);
+            ViewBag.sumatoria = totales;
             // Obtener los conceptos desde el repositorio de carrito
             var conceptosCarrito = await _repositorioCarritoC.ObtenerListadoV(userId);
             ViewBag.Carrito = conceptosCarrito;
@@ -296,7 +305,61 @@ namespace AQUA_CORE.Controllers
 
                                 foreach (Detrequisicion d in rutaDetalle)
                                 {
+                                    decimal existencia = 0;
+                                    var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(c.IDConcepto, 1);
+                                    //crear o editar el Inventario
+                                    try
+                                    {
+                                        if (inventario != null) // modificar inventario
+                                        {
+                                            existencia = (inventario.Existencia - inventario.Apartado);
 
+                                            inventario.PorLlegar = inventario.PorLlegar + d.Cantidad;
+                                            await _repositorioInventario.Actualizar(inventario);
+
+                                           
+                                        }
+                                        else//crear inventario
+                                        {
+                                            InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
+                                            {
+
+                                                IDConcepto = d.IDConcepto,
+                                                IDAlmacen = 1,
+                                                Existencia = 0,
+                                                PorLlegar = d.Cantidad,
+                                                Apartado = 0,
+                                                Disponible = 0
+                                            };
+
+                                            await _repositorioInventario.Agregar(inventarioAlmacen);
+                                        }
+                                    }
+                                    catch (Exception er)
+                                    {
+
+                                    }
+                                    
+                                    MovimientosKardex movimientos = new MovimientosKardex
+                                    {
+
+                                        Fecha = DateTime.Now,
+                                        IDConcepto = d.IDConcepto,
+                                        Accion = "Creación Requisición",
+                                        cantidad = d.Cantidad,
+                                        Documento = "Requisición",
+                                        NoDocumento = nuevoRegistro,
+                                        Lote = "",
+                                        IDAlmacen = 1,
+                                        TipoOperacion = "N/A",
+                                        acumulado = existencia,
+                                        observacion = "",
+                                        Usuario=userId
+
+                                    };
+
+                                    //listaresultado.Add(elementoSelect);
+                                    await _repositorioKardex.CrearAsync(movimientos);
                                 }
                             }
                             

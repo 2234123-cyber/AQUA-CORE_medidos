@@ -47,11 +47,13 @@ namespace AQUA_CORE.Models
 
 
 
+
         [Required(ErrorMessage = "El campo IVA es requerido")]
         public bool IVA { get; set; }
 
 
 
+        [Display(Name = "Importe IVA")]
         [Required(ErrorMessage = "El campo Importe Iva es requerido")]
         public decimal ImporteIva { get; set; }
 
@@ -74,6 +76,7 @@ namespace AQUA_CORE.Models
 
         [Required(ErrorMessage = "El campo ID Det Externa es requerido")]
         public int IDDetExterna { get; set; }
+        public int IDAlmacen { get; set; }
 
     }
 

@@ -14,8 +14,8 @@ namespace AQUA_CORE.Servicios
     public interface IRepositoriodetordencompra
     {
         Task CrearAsync(detordencompra objdetordencompra);
-        Task<IEnumerable<detordencompra>> ObtenerListado();
-
+        Task<IEnumerable<detordencompra>> ObtenerListado(int id);
+        
         Task ModificarAsync(detordencompra objdetordencompra);
         Task<detordencompra> ObtenerDetalleAsync(string iddetordencompra);
         Task EliminarAsync(string id);
@@ -33,7 +33,7 @@ namespace AQUA_CORE.Servicios
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
 
-        public async Task<IEnumerable<detordencompra>> ObtenerListado()
+        public async Task<IEnumerable<detordencompra>> ObtenerListado(int id)
         {
             List<detordencompra> listado = new List<detordencompra>();
 
@@ -44,7 +44,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM detordencompra"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM detordencompra where idordencompra="+ id; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -71,7 +71,8 @@ namespace AQUA_CORE.Servicios
                                     Nota = (string)reader["Nota"],
                                     Suministro = (decimal)reader["Suministro"],
                                     Status = (string)reader["Status"],
-                                    IDDetExterna = (int)reader["IDDetExterna"]
+                                    IDDetExterna = (int)reader["IDDetExterna"],
+                                    IDAlmacen = (int)reader["IDAlmacen"]
 
                                 };
 
@@ -97,7 +98,7 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO detordencompra ( IDOrdenCompra, IDConcepto, Cantidad, Costo,CantidadPedida,Descuento,Importe,IVA,ImporteIva,ImporteTotal,Nota,Suministro,Status,IDDetExterna) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14,@Value15)";
+                string insertQuery = "INSERT INTO detordencompra ( IDOrdenCompra, IDConcepto, Cantidad, Costo,CantidadPedida,Descuento,Importe,IVA,ImporteIva,ImporteTotal,Nota,Suministro,Status,IDDetExterna,IDAlmacen) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14,@Value15,@Value16)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -118,6 +119,7 @@ namespace AQUA_CORE.Servicios
                     insertCommand.Parameters.AddWithValue("@Value13", objdetordencompra.Suministro);
                     insertCommand.Parameters.AddWithValue("@Value14", objdetordencompra.Status);
                     insertCommand.Parameters.AddWithValue("@Value15", objdetordencompra.IDDetExterna);
+                    insertCommand.Parameters.AddWithValue("@Value16", objdetordencompra.IDAlmacen);
 
                     await insertCommand.ExecuteNonQueryAsync();
                 }
@@ -135,7 +137,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE detordencompra SET IDOrdenCompra = @Value2, IDConcepto = @Value3, Cantidad = @Value4, Costo = @Value5, CantidadPedida = @Value6,  Descuento = @Value7, Importe = @Value8, IVA = @Value9, ImporteIva = @Value10, ImporteTotal = @Value11, Nota = @Value12, Suministro = @Value13, Status = @Value14, IDDetExterna = @Value15 WHERE IDDetOrdenCompra = @Value1 ";
+                    string updateQuery = "UPDATE detordencompra SET IDOrdenCompra = @Value2, IDConcepto = @Value3, Cantidad = @Value4, Costo = @Value5, CantidadPedida = @Value6,  Descuento = @Value7, Importe = @Value8, IVA = @Value9, ImporteIva = @Value10, ImporteTotal = @Value11, Nota = @Value12, Suministro = @Value13, Status = @Value14, IDDetExterna = @Value15,IDAlmacen = @Value16 WHERE IDDetOrdenCompra = @Value1 ";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -156,6 +158,7 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@Value13", objdetordencompra.Suministro);
                         updateCommand.Parameters.AddWithValue("@Value14", objdetordencompra.Status);
                         updateCommand.Parameters.AddWithValue("@Value15", objdetordencompra.IDDetExterna);
+                        updateCommand.Parameters.AddWithValue("@Value16", objdetordencompra.IDAlmacen);
 
 
                         await updateCommand.ExecuteNonQueryAsync();
@@ -206,7 +209,8 @@ namespace AQUA_CORE.Servicios
                                     Nota = (string)reader["Nota"],
                                     Suministro = (decimal)reader["Suministro"],
                                     Status = (string)reader["Status"],
-                                    IDDetExterna = (int)reader["IDDetExterna"]
+                                    IDDetExterna = (int)reader["IDDetExterna"],
+                                    IDAlmacen = (int)reader["IDAlmacen"]
 
                                 };
                             }

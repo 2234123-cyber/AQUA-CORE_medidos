@@ -14,6 +14,7 @@ using AQUA_CORE.Servicios.Servicios_PDF_Itext7;
 using iText.Kernel.Events;
 using iText.Kernel.Geom;
 using AQUA_CORE.Controllers;
+using AQUA_CORE.Models.Clientes;
 
 namespace AQUA_CORE.Servicios
 {
@@ -244,6 +245,11 @@ namespace AQUA_CORE.Servicios
                     case nameof(CPaise):
                         AddTituloContent(document, "Listado de Paises");
                         AddPaisesContent(document, data.Cast<CPaise>().ToList());
+                        break;
+
+                    case nameof(Cliente):
+                        AddTituloContent(document, "Listado de Clientes");
+                        AddClientesContent(document, data.Cast<Cliente>().ToList());
                         break;
 
                     default:
@@ -2096,6 +2102,90 @@ namespace AQUA_CORE.Servicios
             foreach (var Tarifa in PaisesList)
             {
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.material).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+
+            }
+
+            document.Add(table);
+
+        }
+
+        private void AddClientesContent(Document document, List<Cliente> ClientesList)
+        {
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize8 = 8;
+            float fontSize7 = 7;
+
+            // Espacio para evitar superposición
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+
+
+            // Crear una tabla con tres columnas
+            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2 }))
+                .SetMarginLeft(10)
+                .SetMarginRight(10)
+                        .UseAllAvailableWidth();
+            // Encabezados
+            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+                                        .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+
+
+            // Agregar los encabezados de está tabla en particular
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("REGIMEN FISCAL")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("EMPRESA")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("CALLE")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NOEXT")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NOINT")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("COLONIA")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("MUNICIPIO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("CP")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("ESTADO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("PAIS")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("MONEDA")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("FORMA PAGO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("METODO PAGO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("STATUS")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("CONDICIONES PAGO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("TELEFONO UNO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("TELEFONO DOS")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("RFC")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("TIPO IVA")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("CUENTA CONTABLE")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("USO CFDI")));
+
+            // Añadir las filas con los datos de la lista
+            foreach (var Tarifa in ClientesList)
+            {
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDRegimenFiscal.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Empresa).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Calle).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.NoExt).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.NoInt).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Colonia).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Municipio).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.CP).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDEstado.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDPais.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDMoneda.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDFormaPago.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDMetodoPago.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Status).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDCondicionesPago.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Telefonodos.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Telefonodos.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.RFC.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDTipoIVA.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.cuentaContable).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDUsoCFDI.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+
+
 
             }
 

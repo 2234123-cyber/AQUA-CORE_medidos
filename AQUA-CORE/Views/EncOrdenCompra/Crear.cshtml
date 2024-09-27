@@ -8,194 +8,244 @@
         ViewData["Title"] = "Crear";
         Layout = "~/Views/shared/_LayoutCompras.cshtml";
     }
+     <form asp-action="Crear">
+        <div class="card-mt">
+            <div class="card-header">Crear Nueva Orden Compra</div>
+            <div class="card-body">
 
-    <div class="card-mt">
-        <div class="card-header">Crear Nueva Orden Compra</div>
-        <div class="card-body">
-
-            <hr />
-            <div class="row">
-                <div class="col-md-6">
-                    <form asp-action="Crear">
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Fecha" class="control-label">Fecha</label>
-                            <input asp-for="@DateTime.Now" disabled type="date" class="form-control" />
-                            <p class="help-block">Crear Fecha</p>
-                            <span asp-validation-for="Fecha" class="text-danger"></span>
-                        </div>
+                <hr />
+                <div class="row">
+                    <div class="col-md-6">
+                       
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="FechaRequiere" class="control-label">Fecha Requisición</label>
-                            <input asp-for="FechaRequiere" type="date" class="form-control" />
-                            <p class="help-block">Crear Fecha Requisición</p>
-                            <span asp-validation-for="FechaRequiere" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label asp-for="IDProveedor" class="control-label">Proveedor</label>
-                            <select asp-for="IDProveedor" class="form-control" asp-items="ViewBag.Proveedores as IEnumerable<SelectListItem>">
-                                <option value="">Seleccione un proveedor</option>
-                            </select>
-                            <span asp-validation-for="IDProveedor" class="text-danger"></span>
-
-                        </div>
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <label asp-for="Fecha" class="control-label">Fecha</label>
+                                <input asp-for="@DateTime.Now" disabled type="date" class="form-control" />
+                                <p class="help-block">Crear Fecha</p>
+                                <span asp-validation-for="Fecha" class="text-danger"></span>
+                            </div>
 
 
-                        <div class="form-group">
-                            <label asp-for="IDMetodoPago" class="control-label">Método Pago</label>
-                            <select asp-for="IDMetodoPago" class="form-control" asp-items="ViewBag.Metodopago as IEnumerable<SelectListItem>">
-                                <option value=""></option>
-                            </select>
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <label asp-for="FechaRequiere" class="control-label">Fecha Requiere</label>
+                                <input asp-for="FechaRequiere" type="date" class="form-control" />
+                                <p class="help-block">Crear Fecha Requisición</p>
+                                <span asp-validation-for="FechaRequiere" class="text-danger"></span>
+                            </div>
 
-                            <span asp-validation-for="IDMetodoPago" class="text-danger"></span>
+                            <div class="form-group">
+                                <label asp-for="IDProveedor" class="control-label">Proveedor</label>
+                                <select asp-for="IDProveedor" class="form-control" asp-items="ViewBag.Proveedores as IEnumerable<SelectListItem>">
+                                    <option value="">Seleccione un proveedor</option>
+                                </select>
+                                <span asp-validation-for="IDProveedor" class="text-danger"></span>
 
-                        </div>
-
-
-                        <div class="form-group">
-                            <label asp-for="IDCondicionesPago" class="control-label">Condiciones Pago</label>
-                            <select asp-for="IDCondicionesPago" class="form-control" asp-items="ViewBag.CondicionesPago as IEnumerable<SelectListItem>">
-                                <option value=""></option>
-                            </select>
-
-                            <span asp-validation-for="IDCondicionesPago" class="text-danger"></span>
-
-                        </div>
+                            </div>
 
 
+                            <div class="form-group">
+                                <label asp-for="IDMetodoPago" class="control-label">Método Pago</label>
+                                <select asp-for="IDMetodoPago" class="form-control" asp-items="ViewBag.Metodopago as IEnumerable<SelectListItem>">
+                                    <option value=""></option>
+                                </select>
 
-                        <div class="form-group">
-                            <label asp-for="IDFormaPago" class="control-label">Forma Pago</label>
-                            <select asp-for="IDFormaPago" class="form-control" asp-items="ViewBag.FormaPago as IEnumerable<SelectListItem>">
-                                <option value=""></option>
-                            </select>
+                                <span asp-validation-for="IDMetodoPago" class="text-danger"></span>
 
-                            <span asp-validation-for="IDFormaPago" class="text-danger"></span>
-
-                        </div>
+                            </div>
 
 
-                        <div class="form-group">
-                            <label asp-for="IDUsoCFDI" class="control-label">Uso CFDI</label>
-                            <select asp-for="IDUsoCFDI" class="form-control" asp-items="ViewBag.UsoCFDI as IEnumerable<SelectListItem>">
-                                <option value=""></option>
-                            </select>
+                            <div class="form-group">
+                                <label asp-for="IDCondicionesPago" class="control-label">Condiciones Pago</label>
+                                <select asp-for="IDCondicionesPago" class="form-control" asp-items="ViewBag.CondicionesPago as IEnumerable<SelectListItem>">
+                                    <option value=""></option>
+                                </select>
 
-                            <span asp-validation-for="IDUsoCFDI" class="text-danger"></span>
+                                <span asp-validation-for="IDCondicionesPago" class="text-danger"></span>
 
-                        </div>
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Entregaren" class="control-label">Entregar en</label>
-                            <input asp-for="Entregaren" class="form-control" />
+                            </div>
+
+
+
+                            <div class="form-group">
+                                <label asp-for="IDFormaPago" class="control-label">Forma Pago</label>
+                                <select asp-for="IDFormaPago" class="form-control" asp-items="ViewBag.FormaPago as IEnumerable<SelectListItem>">
+                                    <option value=""></option>
+                                </select>
+
+                                <span asp-validation-for="IDFormaPago" class="text-danger"></span>
+
+                            </div>
+
+
+                            <div class="form-group">
+                                <label asp-for="IDUsoCFDI" class="control-label">Uso CFDI</label>
+                                <select asp-for="IDUsoCFDI" class="form-control" asp-items="ViewBag.UsoCFDI as IEnumerable<SelectListItem>">
+                                    <option value=""></option>
+                                </select>
+
+                                <span asp-validation-for="IDUsoCFDI" class="text-danger"></span>
+
+                            </div>
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <label asp-for="Entregaren" class="control-label">Entregar en</label>
+                                <input asp-for="Entregaren" class="form-control" />
+
+                                <span asp-validation-for="Entregaren" class="text-danger"></span>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <label asp-for="Observacion" class="control-label">Observación</label>
+                                <input asp-for="Observacion" class="form-control" />
+
+                                <span asp-validation-for="Observacion" class="text-danger"></span>
+                            </div>
+                            <br>
+
                            
-                            <span asp-validation-for="Entregaren" class="text-danger"></span>
-                        </div>
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Observacion" class="control-label">Observación</label>
-                            <input asp-for="Observacion" class="form-control" />
-                          
-                            <span asp-validation-for="Observacion" class="text-danger"></span>
-                        </div>
-                        <br>
-
-                        <table>
-                            <tr>
-                                <th>
-                                    CONCEPTO
-                                </th>
-                                <th>
-                                    NOTA
-                                </th>
-                                <th>
-                                    CANTIDAD
-                                </th>
-                                <th>
-                                    PRECIO
-                                </th>
-                                <th>
-                                    TOTAL
-                                </th>
-                                <th></th>
-                            </tr>
-                            @{
-                                int contador = 0;
-                            }
-                            @foreach (VCarritoC item in ViewBag.Carrito)
-                            {
-                                <tr>
-                                    <td>
-                                        <div class="form-group" style="margin-bottom: 15px;">
-                                            @item.concepto
-                                        </div>
-                                    </td>
-                                    <td>
-
-                                        @{
-                                            string Nota = "Nota" + contador;
-                                        }
-                                        <input type="text" name="Nota" id="@Nota" value="@item.nota" class="form-control" />
-
-                                    </td>
-                                    <td>
-
-                                        @{
-                                            string Cantidad = "Cantidad" + contador;
-                                        }
-                                        <input type="number" step="any" name="Cantidad" id="@Cantidad" value="@item.cantidad" class="form-control" />
-
-                                    </td>
-                                    <td>
-
-                                        @{
-                                            string Precio = "Precio" + contador;
-                                        }
-                                        <input type="number" step="any" name="Precio" id="@Precio" value="@item.precio" class="form-control" />
-
-                                    </td>
-                                    <td>
-
-                                        @{
-                                            string Total = "Total" + contador;
-                                        }
-                                        <input type="number" disabled step="any" name="Total" id="@Total" value="@item.importe" class="form-control" />
-
-                                    </td>
-
-
-                                    <td>
-                                        <!-- editar -->
-                                        <a asp-action="Editar" asp-controller="GetConceptos" asp-route-id="@item.idcarrito" class="btn btn-sm btn-outline-primary" title="Editar">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
-                                    </td>
-
-                                </tr>
-                                contador++;
-                            }
-
-
-                        </table>
 
 
 
+                            <br>
 
-                        <br>
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <input type="submit" value="Crear" class="btn btn-primary" />
-                            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
-                        </div>
 
-                    </form>
-
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+        <div class="table-responsive vigma-container">
+            <table class="table-vigma" width: 100%;>
+                <thead class="table-dark" width: 100%;>
+                    <tr>
+                        <th>
+                            CONCEPTO
+                        </th>
+                        <th>
+                            NOTA
+                        </th>
+                        <th>
+                            CANTIDAD
+                        </th>
+                        <th>
+                            PRECIO
+                        </th>
+                        <th>
+                            TOTAL
+                        </th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int contador = 0;
+                    }
+                    @foreach (VCarritoC item in ViewBag.Carrito)
+                    {
+                        <tr>
+                            <td>
+                                <div class="form-group" style="margin-bottom: 15px;">
+                                    @item.concepto
+                                </div>
+                            </td>
+                            <td>
+
+                                @{
+                                    string Nota = "Nota" + contador;
+                                }
+                                <input type="text" name="Nota" id="@Nota" value="@item.nota" class="form-control" />
+
+                            </td>
+                            <td>
+
+                                @{
+                                    string Cantidad = "Cantidad" + contador;
+                                }
+                                <input type="number" step="any" name="Cantidad" id="@Cantidad" value="@item.cantidad" class="form-control" />
+
+                            </td>
+                            <td>
+
+                                @{
+                                    string Precio = "Precio" + contador;
+                                }
+                                <input type="number" step="any" name="Precio" id="@Precio" value="@item.precio" class="form-control" />
+
+                            </td>
+                            <td>
+
+                                @{
+                                    string Total = "Total" + contador;
+                                }
+                                <input type="number" disabled step="any" name="Total" id="@Total" value="@item.importe" class="form-control" />
+
+                            </td>
+
+
+                            <td>
+                                <!-- editar -->
+                                <a asp-action="Editar" asp-controller="GetConceptos" asp-route-id="@item.idcarrito" class="btn btn-sm btn-outline-primary" title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                            </td>
+
+                        </tr>
+                        contador++;
+                    }
+                </tbody>
+            </table>
+
+        </div>
+
+        <div class="table-responsive vigma-container">
+            <table class="table-vigma" width: 100%;>
+                <thead class="table-dark" width: 100%;>
+                    <tr>
+                        <th>
+                            Subtotal
+                        </th>
+                        <th>
+                            IVA
+                        </th>
+                        <th>
+                            Total
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var itemresumen in ViewBag.sumatoria)
+                    {
+
+                        <tr>
+
+                            <td class="col-lg-1">
+
+                                @String.Format("{0:C}", itemresumen.Subtotal)
+                            </td>
+                            <td class="col-lg-1">
+                                @String.Format("{0:C}", itemresumen.IVA)
+
+                            </td>
+                            <td class="col-lg-1">
+                                @String.Format("{0:C}", itemresumen.Total)
+
+                            </td>
+                           
+
+                        </tr>
+                    }
+                </tbody>
+
+
+            </table>
+            <div class="form-group" style="margin-bottom: 15px;">
+                <input type="submit" value="Crear" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+            </div>
+        </div>
+         </form>
+
+    
 </div>
 
 @section Scripts {
