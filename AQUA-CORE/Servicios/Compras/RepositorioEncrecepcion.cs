@@ -17,7 +17,7 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(encrecepcion objAlgoritmos);
         Task<IEnumerable<encrecepcion>> ObtenerListado();
 
-        Task<encrecepcion> ObtenerDetalleAsync(string idAlgoritmos);
+        Task<encrecepcion> ObtenerDetalleAsync(int id);
         Task CancelarAsync(int id);
 
 
@@ -96,7 +96,7 @@ namespace AQUA_CORE.Servicios
                 await connection.OpenAsync();
 
                 string insertQuery = "INSERT INTO encrecepcion ( Fecha, Observacion, Usuario, " +
-                    "DocumentoFactura,Subtotal,IVA,Total,IDProveedor,IDMetodoPago,IDMetodoPago,IDFormaPago,Nota,IDAlmacen,Suministro,Status,IDDetExterna,Lote) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14)";
+                    "DocumentoFactura,Subtotal,IVA,Total,IDProveedor,IDMetodoPago,IDFormaPago,IDCondicionesPago,IDUsoCFDI,Status) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -128,7 +128,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        public async Task<encrecepcion> ObtenerDetalleAsync(string idAlgoritmo)
+        public async Task<encrecepcion> ObtenerDetalleAsync(int id)
         {
             encrecepcion Detalle = null;
 
@@ -142,7 +142,7 @@ namespace AQUA_CORE.Servicios
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@Value1", idAlgoritmo);
+                        selectCommand.Parameters.AddWithValue("@Value1", id);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {

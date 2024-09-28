@@ -85,6 +85,7 @@ builder.Services.AddTransient<IRepositorioElementosOC, RepositorioElementosOC>()
 
 builder.Services.AddTransient<IRepositorioEncrecepcion, RepositorioEncrecepcion>();
 builder.Services.AddTransient<IRepositorioDetrecepcion, RepositorioDetrecepcion>();
+builder.Services.AddTransient<IRepositorioEncdevolucion, RepositorioEncdevolucion>();
 
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");

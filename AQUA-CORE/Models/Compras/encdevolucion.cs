@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AQUA_CORE.Models.Compras
 {
-    public class encdeolucion
+    public class encdevolucion
     {
         [Key]
         [Required(ErrorMessage = "El campo ID Devolución es requerido")]

@@ -1,0 +1,164 @@
+﻿
+<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.Models.Compras.encdevolucion
+
+    @{
+        ViewData["Title"] = "Cancelar";
+        Layout = "~/Views/shared/_LayoutCompras.cshtml";
+    }
+    <div class="card-mt">
+        <div class="card-header">¿Estás seguro de que deseas CANCELAR esta Devolución?</div>
+        <div class="card-body">
+
+            <div>
+                <hr />
+                <dl class="row">
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Fecha)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Fecha)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Observacion)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Observacion)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Usuario)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Usuario)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.DocumentoFactura)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.DocumentoFactura)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.DocumentoFactura)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.DocumentoFactura)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Subtotal)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Subtotal)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.IVA)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.IVA)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Total)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Total)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.IDProveedor)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.IDProveedor)
+
+
+                    <dt class="col-sm-2">
+                            @Html.DisplayNameFor(model => model.IDMetodoPago)
+                    </dt>
+                    <dd class="col-sm-10">
+                            @Html.DisplayFor(model => model.IDMetodoPago)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                            @Html.DisplayNameFor(model => model.IDFormaPago)
+                    </dt>
+                    <dd class="col-sm-10">
+                            @Html.DisplayFor(model => model.IDFormaPago)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                            @Html.DisplayNameFor(model => model.IDMoneda)
+                    </dt>
+                    <dd class="col-sm-10">
+                            @Html.DisplayFor(model => model.IDMoneda)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                            @Html.DisplayNameFor(model => model.IDCondicionesPago)
+                    </dt>
+                    <dd class="col-sm-10">
+                            @Html.DisplayFor(model => model.IDCondicionesPago)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                            @Html.DisplayNameFor(model => model.IDAlmacen)
+                    </dt>
+                    <dd class="col-sm-10">
+                            @Html.DisplayFor(model => model.IDAlmacen)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                            @Html.DisplayNameFor(model => model.IDUsoCFDI)
+                    </dt>
+                    <dd class="col-sm-10">
+                            @Html.DisplayFor(model => model.IDUsoCFDI)
+                    </dd>
+
+
+                    <dt class="col-sm-2">
+                            @Html.DisplayNameFor(model => model.TipoCambio)
+                    </dt>
+                    <dd class="col-sm-10">
+                            @Html.DisplayFor(model => model.TipoCambio)
+                    </dd>
+
+
+
+                    <dt class="col-sm-2">
+                            @Html.DisplayNameFor(model => model.Status)
+                    </dt>
+                    <dd class="col-sm-10">
+                            @Html.DisplayFor(model => model.Status)
+                    </dd>
+
+                    <dd>
+                </dl>
+
+                <form asp-action="Cancelar" asp-route-id="@Model.IDDevolucion" method="post">
+                    <input type="submit" value="Cancelar" class="btn btn-danger" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <partial name="_ValidationScriptsPartial" />
+}
