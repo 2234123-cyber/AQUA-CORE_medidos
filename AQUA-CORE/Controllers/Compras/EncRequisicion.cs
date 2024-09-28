@@ -394,7 +394,8 @@ namespace AQUA_CORE.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ConfirmarCancelacion(int id)
         {
-            
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
 
             try
             {
@@ -406,30 +407,21 @@ namespace AQUA_CORE.Controllers
                 var detrequi = await _repositoriodetrequisicion.ObtenerListado(id);
                 foreach (Detrequisicion d in detrequi)
                 {
+                    var concepto = await _repositorioConceptos.ObtenerDetalleAsync(d.IDConcepto);
                     try
                     {
                         if (concepto.CtrlInventario)
                         {
-                            var rutaDetalle = await _repositoriodetrequisicion.ObtenerListado(nuevoRegistro);
-
-                            foreach (Detrequisicion d in rutaDetalle)
-                            {
+                         
+                          
                                 decimal existencia = 0;
-                                var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(c.IDConcepto, 1);
+                                var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(d.IDConcepto, d.IDAlmacen);
                                 //crear o editar el Inventario
                                 try
                                 {
-                                    if (inventario != null) // modificar inventario
+                                    if (inventario == null) // modificar inventario
                                     {
-                                        existencia = (inventario.Existencia - inventario.Apartado);
-
-                                        //inventario.PorLlegar = inventario.PorLlegar + d.Cantidad;
-                                        //await _repositorioInventario.Actualizar(inventario);
-
-
-                                    }
-                                    else//crear inventario
-                                    {
+                                      
                                         InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
                                         {
 
@@ -454,10 +446,10 @@ namespace AQUA_CORE.Controllers
 
                                     Fecha = DateTime.Now,
                                     IDConcepto = d.IDConcepto,
-                                    Accion = "Creación Requisición",
+                                    Accion = "Cancelación Requisición",
                                     cantidad = d.Cantidad,
                                     Documento = "Requisición",
-                                    NoDocumento = nuevoRegistro,
+                                    NoDocumento = d.IDRequisicion,
                                     Lote = "",
                                     IDAlmacen = 1,
                                     TipoOperacion = "N/A",
@@ -469,7 +461,7 @@ namespace AQUA_CORE.Controllers
 
                                 //listaresultado.Add(elementoSelect);
                                 await _repositorioKardex.CrearAsync(movimientos);
-                            }
+                            
                         }
 
                     }
