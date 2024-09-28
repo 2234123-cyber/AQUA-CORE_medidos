@@ -153,6 +153,8 @@ namespace AQUA_CORE.Controllers
             // Obtención del listado
             var listadoRegion = await _repositorioencordencompra.ObtenerListadoV();
 
+
+
             // Filtros de búsqueda
             if (!string.IsNullOrEmpty(searchString)) // Filtrar por número de orden
             {
@@ -1033,6 +1035,64 @@ namespace AQUA_CORE.Controllers
                 return StatusCode(500, new { success = false, message = ex.Message });
             }
         }
+
+
+        public async Task<IActionResult> Cancelar(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var ordenCompra = await _repositorioencordencompra.ObtenerDetalleAsync(id);
+                if (ordenCompra == null)
+                {
+                    return NotFound();
+                }
+
+                // Aquí se establece si la orden está cancelada o no
+                ViewBag.IsCancelled = ordenCompra.Status == "Cancelado"; 
+
+                return View(ordenCompra);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar la orden de compra para cancelación: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+        [HttpPost, ActionName("Cancelar")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ConfirmarCancelacion(string id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var ordenCompra = await _repositorioencordencompra.ObtenerDetalleAsync(id);
+                if (ordenCompra == null)
+                {
+                    return NotFound();
+                }
+
+                await _repositorioencordencompra.CancelarAsync(id);
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al cancelar la orden de compra: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
     }
 
 }

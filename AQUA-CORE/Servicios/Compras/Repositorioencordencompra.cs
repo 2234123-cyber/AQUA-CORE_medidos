@@ -231,24 +231,20 @@ namespace AQUA_CORE.Servicios.Compras
                                     IDFormaPago = (int)reader["IDFormaPago"],
                                     IDMoneda = (int)reader["IDMoneda"],
                                     Observacion = (string)reader["Observacion"],
-<<<<<<< HEAD
+
                                     Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
                                     IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
                                     Total = reader.GetDecimal(reader.GetOrdinal("Total")),
-=======
-                                    Subtotal = (decimal)reader["Subtotal"],
-                                    IVA = (decimal)reader["IVA"],
-                                    Total = (decimal)reader["Total"],
->>>>>>> f31faee94c65af111a73c58c747d6ff76e3584b1
+
+                                  
+
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
                                     Status = (string)reader["Status"],
                                     UserID = (string)reader["UserID"],
-<<<<<<< HEAD
+
                                     TipoCambio = reader.GetDecimal(reader.GetOrdinal("TipoCambio")),
-=======
-                                    TipoCambio = (decimal)reader["TipoCambio"],
->>>>>>> f31faee94c65af111a73c58c747d6ff76e3584b1
+
                                     IDUsoCFDI = (int)reader["IDUsoCFDI"],
                                     Entregaren = (string)reader["Entregaren"],
                                     Ticket = (string)reader["Ticket"]

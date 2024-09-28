@@ -23,7 +23,7 @@ namespace AQUA_CORE.Servicios
         Task<VEncrequisicion> VObtenerDetalle(int id);
 
         Task<IEnumerable<VDetrequisicion>> VObtenerDetalleAsync(int id);
-       
+        Task CancelarAsync(int id);
 
     }
 
@@ -46,7 +46,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM encrequisicion WHERE idrequisicion = @Value1";
+                    string selectQuery = "SELECT * FROM encrequisicion WHERE IDRequisicion = @Value1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -402,39 +402,38 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
-        //public async Task EliminarAsync(string id)
-        //{
-        //    try
-        //    {
-        //        using (MySqlConnection connection = new MySqlConnection(connectionString))
-        //        {
-        //            await connection.OpenAsync();
+        public async Task CancelarAsync(int id)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
 
-        //            string deleteQuery = "DELETE FROM encrequisicion WHERE IDRequisicion = @Value1";
-        //            //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
 
-        //            using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
-        //            {
-        //                deleteCommand.Parameters.AddWithValue("@Value1", id);
-        //                //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
-        //                await deleteCommand.ExecuteNonQueryAsync();
-        //            }
-        //        }
-        //    }
-        //    catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
-        //    {
-        //        Console.WriteLine($"El sector con la clave '{id}' no existe.");
-        //    }
-        //    catch (MySqlException ex)
-        //    {
-        //        Console.WriteLine($"Error al eliminar el sector: {ex.Message}");
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
-        //    }
-        //}
+                    string updateQuery = "UPDATE encrequisicion SET Status = @Status WHERE IDRequisicion = @IDRequisicion";
 
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@Status", "Cancelado"); // Cambia este valor según el campo que tengas
+                        updateCommand.Parameters.AddWithValue("@IDRequisicion", id);
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
+            {
+                Console.WriteLine($"La orden de compra con la clave '{id}' no existe.");
+            }
+            catch (MySqlException ex)
+            {
+                Console.WriteLine($"Error al cancelar la orden de compra: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error inesperado al cancelar la orden de compra: {ex.Message}");
+            }
+        }
 
 
 

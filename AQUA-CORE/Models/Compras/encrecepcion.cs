@@ -1,0 +1,63 @@
+﻿using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace AQUA_CORE.Models.Compras
+{
+    public class encrecepcion
+    {
+        [Key]
+        [Required(ErrorMessage = "El campo ID Recepción es requerido")]
+        [Display(Name = "ID Recepción")]
+        public int IDRecepcion { get; set; }
+
+        [Required(ErrorMessage = "El campo Fecha es requerido")]
+        public DateTime Fecha { get; set; }
+
+        [StringLength(250)]
+        [Display(Name = "Observación")]
+        public string Observacion { get; set; }
+
+        [Required(ErrorMessage = "El campo Usuario es requerido")]
+        public int Usuario { get; set; }
+
+        [Display(Name = "Documento Factura")]
+        public string DocumentoFactura { get; set; }
+
+        [Required(ErrorMessage = "El campo Subtotal es requerido")]
+       
+        public decimal Subtotal { get; set; }
+
+        [Required(ErrorMessage = "El campo IVA es requerido")]
+   
+        public decimal IVA { get; set; }
+
+        [Required(ErrorMessage = "El campo Total es requerido")]
+     
+        public decimal Total { get; set; }
+
+        [Required(ErrorMessage = "El campo ID Proveedor es requerido")]
+        [Display(Name = "ID Proveedor")]
+        public int IDProveedor { get; set; }
+
+        [Required(ErrorMessage = "El campo ID Método Pago es requerido")]
+        [Display(Name = "ID Método Pago")]
+        public int IDMetodoPago { get; set; }
+
+        [Required(ErrorMessage = "El campo ID Forma Pago es requerido")]
+        [Display(Name = "ID Forma Pago")]
+        public int IDFormaPago { get; set; }
+
+        [Required(ErrorMessage = "El campo ID Condiciones Pago es requerido")]
+        [Display(Name = "ID Condiciones Pago")]
+        public int IDCondicionesPago { get; set; }
+
+        [Required(ErrorMessage = "El campo ID Uso CFDI es requerido")]
+        [Display(Name = "ID Uso CFDI")]
+        public int IDUsoCFDI { get; set; }
+
+        [Required(ErrorMessage = "El campo Status es requerido")]
+        [StringLength(20)]
+        public string Status { get; set; }
+    }
+}
