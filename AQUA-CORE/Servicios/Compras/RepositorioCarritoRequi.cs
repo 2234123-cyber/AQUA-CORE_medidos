@@ -1,6 +1,7 @@
 ﻿using AQUA_CORE.Models.Compras;
 using Microsoft.Extensions.Hosting;
 using MySql.Data.MySqlClient;
+using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 
 namespace AQUA_CORE.Servicios.Compras
 {
@@ -14,6 +15,7 @@ namespace AQUA_CORE.Servicios.Compras
         Task<IEnumerable<CarritoRequi>> ObtenerListado(string usuario);
         Task ModificarAsync(CarritoRequi objCarritoC);
         Task EliminarAsync(int id);
+        Task EliminarPartidas(string usuario);
 
     }
     public class RepositorioCarritoRequi : IRepositorioCarritoRequi
@@ -105,6 +107,7 @@ namespace AQUA_CORE.Servicios.Compras
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
                                     idcarrito = (int)reader["idcarrito"],
+                                    idrequisicion = (int)reader["idrequisicion"],
                                     concepto = (string)reader["concepto"],
                                     usuario = (string)reader["usuario"],
                                    importe= reader.GetDecimal(reader.GetOrdinal("importe")),
@@ -351,6 +354,38 @@ namespace AQUA_CORE.Servicios.Compras
             }
         }
 
+        public async Task EliminarPartidas(string usuario)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string deleteQuery = "DELETE FROM carritorequi WHERE usuario ='@Value1'";
+                    //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
+
+                    using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
+                    {
+                        deleteCommand.Parameters.AddWithValue("@Value1", usuario);
+                        //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
+                        await deleteCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
+            {
+               
+            }
+            catch (MySqlException ex)
+            {
+                Console.WriteLine($"Error al eliminar el sector: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
+            }
+        }
 
     }
 
