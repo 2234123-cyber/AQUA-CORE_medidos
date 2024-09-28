@@ -488,6 +488,31 @@ namespace AQUA_CORE.Controllers
         }
 
 
+        [HttpPost]
+        public async Task<IActionResult> Edititem(int id, decimal cantidad, string nota, decimal precio)
+        {
+            if (nota == null)
+            {
+                nota = "";
+            }
+            var carrito = await _repositorioCarritoC.ObtenerDetalleAsync(id);
+            carrito.Precio = precio;
+            carrito.Cantidad = cantidad;
+            carrito.Nota = nota;
+
+            try
+            {
+                // Registro de los valores recibidos
+
+                await _repositorioCarritoC.ModificarAsync(carrito);
+                return Json(new { success = true });
+            }
+            catch (Exception ex)
+            {
+                // Devolver el código de error y mensaje de excepción
+                return StatusCode(500, new { success = false, message = ex.Message });
+            }
+        }
 
 
 

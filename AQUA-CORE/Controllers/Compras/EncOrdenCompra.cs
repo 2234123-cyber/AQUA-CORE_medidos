@@ -939,25 +939,23 @@ namespace AQUA_CORE.Controllers
                 return View(modeloencordencompra);
             }
         }
+
         [HttpPost]
-        public async Task<IActionResult> Edititem(int id, decimal cantidad, string nota, decimal costo)
+        public async Task<IActionResult> Edititem(int id, decimal cantidad, string nota, decimal precio)
         {
             if (nota == null)
             {
                 nota = "";
             }
-            var carrito = await _repositorioCarritoR.ObtenerDetalleAsync(id);
-            carrito.Costo = costo;
+            var carrito = await _repositorioCarritoC.ObtenerDetalleAsync(id);
+            carrito.Precio = precio;
             carrito.Cantidad = cantidad;
             carrito.Nota = nota;
 
-
-
             try
             {
-                // Registro de los valores recibidos
-
-                await _repositorioCarritoR.ModificarAsync(carrito);
+ 
+                await _repositorioCarritoC.ModificarAsync(carrito);
                 return Json(new { success = true });
             }
             catch (Exception ex)
@@ -968,7 +966,6 @@ namespace AQUA_CORE.Controllers
         }
 
 
-      
 
         public async Task<IActionResult> Cancelar(int id)
         {

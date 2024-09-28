@@ -189,6 +189,12 @@
                                 <a asp-action="Editar" asp-controller="GetConceptos" asp-route-id="@item.idcarrito" class="btn btn-sm btn-outline-primary" title="Editar">
                                     <i class="fas fa-edit"></i>
                                 </a>
+
+                                <a class="edit" onclick="ActualizarCarrito(@item.idcarrito,@contador )">
+                                    <i class="fa fa-save" style="font-size: 15px;"></i>
+
+                                </a>
+
                             </td>
 
                         </tr>
@@ -198,6 +204,7 @@
             </table>
 
         </div>
+        <br>
 
         <div class="table-responsive vigma-container">
             <table class="table-vigma" width: 100%;>
@@ -242,6 +249,7 @@
 
 
             </table>
+            <br>
 
             <div class="form-group" style="margin-bottom: 15px;">
                 <input type="submit" value="Crear" class="btn btn-primary" />
@@ -291,8 +299,4 @@
             }
         });
     }
-
-
-
-
 </script>
