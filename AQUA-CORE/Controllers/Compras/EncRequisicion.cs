@@ -170,6 +170,8 @@ namespace AQUA_CORE.Controllers
         [HttpPost]
         public async Task<IActionResult> Crear(Encrequisicion modeloEncrequisicion )
         {
+            int IDAlmacen = 1;//por defecto
+
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var proveedor = await _repositorioProveedor.ObtenerDetalleAsync(modeloEncrequisicion.IDProveedor);
 
@@ -227,7 +229,7 @@ namespace AQUA_CORE.Controllers
                             ImporteIVA = IVA,
                             ImporteTotal = importeT,
                             Nota = c.Nota,
-                            IDAlmacen = 1,
+                            IDAlmacen = IDAlmacen,
                             Suministro = 0,
                             Status = "Activo",
                            
@@ -248,16 +250,15 @@ namespace AQUA_CORE.Controllers
                                 foreach (Detrequisicion d in rutaDetalle)
                                 {
                                     decimal existencia = 0;
-                                    var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(c.IDConcepto, 1);
+                                    var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(c.IDConcepto, d.IDAlmacen);
                                     //crear o editar el Inventario
                                     try
                                     {
                                         if (inventario != null) // modificar inventario
                                         {
-                                            existencia = (inventario.Existencia - inventario.Apartado);
+                                            existencia = inventario.Existencia;
 
-                                            //inventario.PorLlegar = inventario.PorLlegar + d.Cantidad;
-                                            //await _repositorioInventario.Actualizar(inventario);
+                                            
 
                                            
                                         }
@@ -267,7 +268,7 @@ namespace AQUA_CORE.Controllers
                                             {
 
                                                 IDConcepto = d.IDConcepto,
-                                                IDAlmacen = 1,
+                                                IDAlmacen = d.IDAlmacen,
                                                 Existencia = 0,
                                                 PorLlegar = 0,
                                                 Apartado = 0,
@@ -292,7 +293,7 @@ namespace AQUA_CORE.Controllers
                                         Documento = "Requisición",
                                         NoDocumento = nuevoRegistro,
                                         Lote = "",
-                                        IDAlmacen = 1,
+                                        IDAlmacen = d.IDAlmacen,
                                         TipoOperacion = "N/A",
                                         acumulado = existencia,
                                         observacion = "",
@@ -426,7 +427,7 @@ namespace AQUA_CORE.Controllers
                                         {
 
                                             IDConcepto = d.IDConcepto,
-                                            IDAlmacen = 1,
+                                            IDAlmacen = d.IDAlmacen,
                                             Existencia = 0,
                                             PorLlegar = 0,
                                             Apartado = 0,
@@ -434,7 +435,11 @@ namespace AQUA_CORE.Controllers
                                         };
 
                                         await _repositorioInventario.Agregar(inventarioAlmacen);
-                                    }
+                                }
+                                else
+                                {
+                                    existencia = inventario.Existencia;
+                                }
                                 }
                                 catch (Exception er)
                                 {
@@ -451,7 +456,7 @@ namespace AQUA_CORE.Controllers
                                     Documento = "Requisición",
                                     NoDocumento = d.IDRequisicion,
                                     Lote = "",
-                                    IDAlmacen = 1,
+                                    IDAlmacen = d.IDAlmacen,
                                     TipoOperacion = "N/A",
                                     acumulado = existencia,
                                     observacion = "",
@@ -477,7 +482,7 @@ namespace AQUA_CORE.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al cancelar la orden de compra: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al cancelar la requisición: {ex.Message}";
                 return View("Error");
             }
         }

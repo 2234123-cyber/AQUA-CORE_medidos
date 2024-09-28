@@ -51,11 +51,9 @@
                                     No.Requisición
                                 </th>
                                 <th scope="col" style="margin-bottom: 15px;">
-                                    Fecha
+                                    Fechas
                                 </th>
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Fecha Requiere
-                                </th>
+                               
                                 <th scope="col" style="margin-bottom: 15px;">
                                     Proveedor
                                 </th>
@@ -82,23 +80,65 @@
 
                         <tbody>
 
-                            @using (Html.BeginForm())
-                            {
-                                var contador = 0;
-                                @foreach (var item in Model)
+                         
+                                @{
+                                    var contador = 0;
+                                }
+                         @foreach (var item in Model)
                                 {
-                                    <tr>
 
-                                        <td>
+                                string colortabla = "tdStatus-default";
+                                if (item.Status=="Cancelado")
+                                {
+                                    colortabla = "tdStatus-danger";
+                                }
+                                if (item.Status == "Finalizado")
+                                {
+                                    colortabla = "tdStatus-primary";
+                                }
+                                if (item.Status == "Activo")
+                                {
+                                    colortabla = "tdStatus-success";
+                                }
+                                <tr>
+
+                                    <td class="@colortabla">
                                             @Html.DisplayFor(modelItem => item.IDRequisicion)
+                                            <br>
                                             <strong>  @Html.DisplayFor(modelItem => item.Status)</strong>
                                         </td>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.Fecha)
-                                        </td>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.FechaRequiere)
-                                        </td>
+                                    <td>
+                                        <table class="table-vigma">
+                                            <tr>
+                                                <th class="tdTablaFechas-default">
+                                                    Fecha Creación
+                                                </th>
+
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    @Html.DisplayFor(modelItem => item.Fecha)
+                                                </td>
+
+                                            </tr>
+                                            <tr>
+                                                <th class="tdTablaFechas-default ">
+                                                    Fecha Requerida
+                                                </th>
+
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    @Html.DisplayFor(modelItem => item.FechaRequiere)
+                                                </td>
+
+                                            </tr>
+                                        </table>
+
+
+                                    </td>
+
+                                   
 
                                         <td>
                                             @Html.DisplayFor(modelItem => item.Proveedor)
@@ -184,7 +224,7 @@
 
                                     </tr>
                                 }
-                            }
+                           
                         </tbody>
                     </table>
                 </div>

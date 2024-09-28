@@ -193,6 +193,7 @@ namespace AQUA_CORE.Controllers
         [HttpPost]
         public async Task<IActionResult> Crear(encordencompra modeloencordencompra)
         {
+            int IDAlmacen = 1; //por defecto preguntar
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             modeloencordencompra.Fecha = DateTime.Now;
             modeloencordencompra.Status = "Inactivo";
@@ -291,7 +292,7 @@ namespace AQUA_CORE.Controllers
                             Suministro = 0,
                             Status = "Inactivo",
                             IDDetExterna = 0,
-                            IDAlmacen = 1
+                            IDAlmacen = IDAlmacen
 
 
 
@@ -315,7 +316,7 @@ namespace AQUA_CORE.Controllers
                                     {
                                         if (inventario != null) // modificar inventario
                                         {
-                                            existencia = (inventario.Existencia - inventario.Apartado);
+                                            existencia = inventario.Existencia;
 
                                             inventario.PorLlegar = inventario.PorLlegar + d.Cantidad;
                                             await _repositorioInventario.Actualizar(inventario);
@@ -328,7 +329,7 @@ namespace AQUA_CORE.Controllers
                                             {
 
                                                 IDConcepto = d.IDConcepto,
-                                                IDAlmacen = 1,
+                                                IDAlmacen = d.IDAlmacen,
                                                 Existencia = 0,
                                                 PorLlegar = d.Cantidad,
                                                 Apartado = 0,
@@ -352,7 +353,7 @@ namespace AQUA_CORE.Controllers
                                         Documento = "Orden Compra",
                                         NoDocumento = nuevoRegistro,
                                         Lote = "",
-                                        IDAlmacen = 1,
+                                        IDAlmacen = IDAlmacen,
                                         TipoOperacion = "N/A",
                                         acumulado = existencia,
                                         observacion = "",
@@ -503,6 +504,7 @@ namespace AQUA_CORE.Controllers
         [HttpPost]
         public async Task<IActionResult> CrearOC(encordencompra modeloencordencompra)
         {
+            
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             modeloencordencompra.Fecha = DateTime.Now;
@@ -601,8 +603,8 @@ namespace AQUA_CORE.Controllers
                             Suministro = 0,
                             Status = "Inactivo",
                             IDDetExterna = c.IDDetExterna,
-                            IDAlmacen =1                
-                           
+                            IDAlmacen = detrequi.IDAlmacen
+
                         };
 
                         //listaresultado.Add(elementoSelect);
@@ -617,13 +619,13 @@ namespace AQUA_CORE.Controllers
                                 foreach (detordencompra d in rutaDetalle)
                                 {
                                     decimal existencia = 0;
-                                    var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(c.IDConcepto, 1);
+                                    var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(c.IDConcepto, d.IDAlmacen);
                                     //crear o editar el Inventario
                                     try
                                     {
                                         if (inventario != null) // modificar inventario
                                         {
-                                            existencia = (inventario.Existencia - inventario.Apartado);
+                                            existencia = inventario.Existencia;
 
                                             inventario.PorLlegar = inventario.PorLlegar + d.Cantidad;
                                             await _repositorioInventario.Actualizar(inventario);
@@ -636,7 +638,7 @@ namespace AQUA_CORE.Controllers
                                             {
 
                                                 IDConcepto = d.IDConcepto,
-                                                IDAlmacen = 1,
+                                                IDAlmacen =d.IDAlmacen,
                                                 Existencia = 0,
                                                 PorLlegar = d.Cantidad,
                                                 Apartado = 0,
@@ -661,7 +663,7 @@ namespace AQUA_CORE.Controllers
                                         Documento = "Orden Compra",
                                         NoDocumento = nuevoRegistro,
                                         Lote = "",
-                                        IDAlmacen = 1,
+                                        IDAlmacen = d.IDAlmacen,
                                         TipoOperacion = "N/A",
                                         acumulado = existencia,
                                         observacion = "",
@@ -966,6 +968,8 @@ namespace AQUA_CORE.Controllers
         }
 
 
+      
+
         public async Task<IActionResult> Cancelar(int id)
         {
             if (id == null)
@@ -992,15 +996,10 @@ namespace AQUA_CORE.Controllers
                 return View("Error");
             }
         }
-
-        [HttpPost, ActionName("Cancelar")]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ConfirmarCancelacion(int id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
 
             try
             {
@@ -1009,8 +1008,82 @@ namespace AQUA_CORE.Controllers
                 {
                     return NotFound();
                 }
+                var detrequi = await _repositoriodetordencompra.ObtenerListado(id);
+                foreach (detordencompra d in detrequi)
+                {
+                    var concepto = await _repositorioConceptos.ObtenerDetalleAsync(d.IDConcepto);
+                    try
+                    {
+                        if (concepto.CtrlInventario)
+                        {
+
+
+                            decimal existencia = 0;
+                            var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(d.IDConcepto, d.IDAlmacen);
+                            //crear o editar el Inventario
+                            try
+                            {
+                                if (inventario == null) // modificar inventario
+                                {
+
+                                    InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
+                                    {
+
+                                        IDConcepto = d.IDConcepto,
+                                        IDAlmacen = d.IDAlmacen,
+                                        Existencia = 0,
+                                        PorLlegar = 0,
+                                        Apartado = 0,
+                                        Disponible = 0
+                                    };
+
+                                    await _repositorioInventario.Agregar(inventarioAlmacen);
+                                }
+                                else
+                                {
+                                    existencia = inventario.Existencia;
+
+                                    inventario.PorLlegar = inventario.PorLlegar - d.Cantidad;
+                                    await _repositorioInventario.Actualizar(inventario);
+                                }
+                            }
+                            catch (Exception er)
+                            {
+
+                            }
+
+                            MovimientosKardex movimientos = new MovimientosKardex
+                            {
+
+                                Fecha = DateTime.Now,
+                                IDConcepto = d.IDConcepto,
+                                Accion = "Cancelación O.Compra",
+                                cantidad = d.Cantidad,
+                                Documento = "O.Compra",
+                                NoDocumento = d.IDOrdenCompra,
+                                Lote = "",
+                                IDAlmacen = d.IDAlmacen,
+                                TipoOperacion = "N/A",
+                                acumulado = existencia,
+                                observacion = "",
+                                Usuario = userId
+
+                            };
+
+                            //listaresultado.Add(elementoSelect);
+                            await _repositorioKardex.CrearAsync(movimientos);
+
+                        }
+
+                    }
+                    catch (Exception e)
+                    {
+
+                    }
+                }
 
                 await _repositorioencordencompra.CancelarAsync(id);
+
 
                 return RedirectToAction(nameof(Index));
             }

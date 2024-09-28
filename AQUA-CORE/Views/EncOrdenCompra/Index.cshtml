@@ -1,6 +1,8 @@
-﻿<div style="margin-left:10px;margin-right:10px">
+﻿@using AQUA_CORE.Servicios.Compras;
+<div style="margin-left:10px;margin-right:10px">
     @model IEnumerable<AQUA_CORE.Models.Compras.Vencordencompra>
-
+    @inject IRepositorioElementosOC _repositorioElementosOC
+    @inject IRepositorioencordencompra _repositorioOC
     @{
         ViewData["Title"] = "Index";
         Layout = "~/Views/shared/_LayoutCompras.cshtml";
@@ -46,14 +48,16 @@
                     <table class="table-vigma" width: 100%;>
                         <thead class="table-dark" width: 100%;>
                             <tr>
-                                <th scope="col">Serie</th>
-                                <th scope="col">Número</th>
-                                <th scope="col">Fecha</th>
-                                <th scope="col">Fecha Requiere</th>
+                                <th scope="col">No. OCompra</th>
+                             
+                                <th scope="col">Fechas</th>
+                                
                                 <th scope="col">Proveedor</th>
                                 <th scope="col">Subtotal</th>
                                 <th scope="col">IVA</th>
                                 <th scope="col">Total</th>
+                                <th scope="col">Doc.Anterior</th>
+                                <th scope="col">Doc.Siguiente</th>
                                 <th scope="col">Acciones</th>
                             </tr>
                         </thead>
@@ -61,31 +65,126 @@
                         <tbody>
                             @foreach (var item in Model)
                             {
+                                string colortabla = "tdStatus-default";
+                                if (item.Status == "Cancelado")
+                                {
+                                    colortabla = "tdStatus-danger";
+                                }
+                                if (item.Status == "Finalizado")
+                                {
+                                    colortabla = "tdStatus-primary";
+                                }
+                                if (item.Status == "Activo")
+                                {
+                                    colortabla = "tdStatus-success";
+                                }
                                 <tr>
-                                    <td>@Html.DisplayFor(modelItem => item.Serie)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.Numero)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.Fecha)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.FechaRequiere)</td>
+
+                                    <td class="@colortabla">
+                                        @Html.DisplayFor(modelItem => item.Serie) @Html.DisplayFor(modelItem => item.Numero)
+                                        <br>
+                                       
+                                        <strong>  @Html.DisplayFor(modelItem => item.Status)</strong>
+
+                                    </td>
+                                    <td>
+                                        <table>
+                                            <tr>
+                                                <th class="tdTablaFechas-default">
+                                                    Fecha Creación
+                                                </th>
+                                               
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    @Html.DisplayFor(modelItem => item.Fecha)
+                                                </td>
+                                               
+                                            </tr>
+                                            <tr>
+                                                <th class="tdTablaFechas-default">
+                                                    Fecha Requerida
+                                                </th>
+
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    @Html.DisplayFor(modelItem => item.FechaRequiere)
+                                                </td>
+
+                                            </tr>
+                                        </table>
+                                       
+                                       
+                                    </td>
+                                   
                                     <td>@Html.DisplayFor(modelItem => item.Proveedor)</td>
                                     <td>@Html.DisplayFor(modelItem => item.Subtotal)</td>
                                     <td>@Html.DisplayFor(modelItem => item.IVA)</td>
                                     <td>@Html.DisplayFor(modelItem => item.Total)</td>
                                     <td>
+                                        @* Rastrear docSig *@
 
-                                        @if (item.Status != "Cancelado")
-                                        {
-                                            <a asp-action="Cancelar" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-danger">
-                                                <i class="fas fa-times-circle"></i> Cancelar
-                                            </a>
+                                        @{
+                                           
+                                            int idrequi = 0;
+                                            try
+                                            {
+                                                var DocSig = await _repositorioElementosOC.DocAnteriorRequi(item.IDOrdenCompra);
+                                                var oc = DocSig.FirstOrDefault();
+                                                if (oc != null)
+                                                {
+                                                    idrequi = oc.idrequisicion;
+                                                   
+                                                }
+                                            }
+                                            catch (Exception e)
+                                            {
+
+                                            }
+                                            if (idrequi!=0)
+                                            {
+                                                <strong>Requisición @idrequi</strong>
+
+                                            }
+
                                         }
 
+
+                                    </td>
+
+                                    <td>
+                                        @* documento siguiente *@
+                                    </td>
+                                    <td>
                                         <a asp-action="Detalles" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-secondary">
                                             <i class="fas fa-info-circle"></i> Detalles
-                                        </a> |                                       
-
-                                        <a asp-action="Crear" asp-controller="EncOrdenCompra" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-success">
-                                            <i class="fas fa-box-open"></i> Crear Recepción
                                         </a>
+                                        @{
+                                            if (item.Status == "Inactivo")
+                                            {
+                                                <a asp-action="Autorizar" asp-controller="EncOrdenCompra" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-success">
+                                                    <i class="fa fa-chek"></i> Autorizar
+                                                </a>
+                                            }
+                                            if(item.Status=="Autorizado")
+                                            {
+                                                <a asp-action="Crear" asp-controller="EncRecepcion" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-warning">
+                                                    <i class="fas fa-box-open"></i> Crear Recepción
+                                                </a>
+                                            }
+                                            if (item.Status != "Cancelado" && item.Status!="Finalizado")
+                                            {
+                                                <a asp-action="Cancelar" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-danger">
+                                                    <i class="fas fa-times-circle"></i> Cancelar
+                                                </a>
+                                            }
+                                        }
+                                       
+                                        
+                                      
+
+                                       
                                     </td>
                                 </tr>
                             }
