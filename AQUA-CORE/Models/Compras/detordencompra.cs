@@ -139,7 +139,7 @@ namespace AQUA_CORE.Models
         
         public int id { get; set; }
         public int iddetrequisicion { get; set; }
-        public int ididrequisicion { get; set; }
+        public int idrequisicion { get; set; }
         public int iddetordencompra { get; set; }
         public int idordencompra { get; set; }
     }

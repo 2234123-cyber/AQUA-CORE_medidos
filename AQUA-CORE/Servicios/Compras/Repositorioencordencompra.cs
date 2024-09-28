@@ -10,7 +10,7 @@ using OfficeOpenXml.Style;
 using Document = iText.Layout.Document;
 
 
-namespace AQUA_CORE.Servicios
+namespace AQUA_CORE.Servicios.Compras
 {
 
     public interface IRepositorioencordencompra
@@ -19,14 +19,14 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<encordencompra>> ObtenerListado();
         Task<IEnumerable<Vencordencompra>> ObtenerListadoV();
         Task ModificarAsync(encordencompra objencordencompra);
-        Task<encordencompra> ObtenerDetalleAsync(string idencordencompra);
+        Task<encordencompra> ObtenerDetalleAsync(int idencordencompra);
 
         Task<encordencompra> ObtenerDetalle(int id);
         Task<Vencordencompra> VObtenerDetalle(int id);
 
         Task<IEnumerable<vdetordencompra>> VObtenerDetalleAsync(int id);
 
-        Task CancelarAsync(string id);
+        Task CancelarAsync(int id);
 
       
 
@@ -74,8 +74,9 @@ namespace AQUA_CORE.Servicios
                                     IDFormaPago = (int)reader["IDFormaPago"],
                                     IDMoneda = (int)reader["IDMoneda"],
                                     Observacion = (string)reader["Observacion"],
-                                    Subtotal = (int)reader["Subtotal"],
-                                    IVA = (int)reader["IVA"],
+                                    Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.GetDecimal(reader.GetOrdinal("Total")),
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
                                     Status = (string)reader["Status"],
@@ -199,7 +200,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<encordencompra> ObtenerDetalleAsync(string idencordencompra)
+        public async Task<encordencompra> ObtenerDetalleAsync(int idencordencompra)
         {
             encordencompra encordencompraDetalle = null;
 
@@ -231,14 +232,20 @@ namespace AQUA_CORE.Servicios
                                     IDFormaPago = (int)reader["IDFormaPago"],
                                     IDMoneda = (int)reader["IDMoneda"],
                                     Observacion = (string)reader["Observacion"],
-                                    Subtotal = (decimal)reader["Subtotal"],
-                                    IVA = (decimal)reader["IVA"],
-                                    Total = (decimal)reader["Total"],
+
+                                    Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.GetDecimal(reader.GetOrdinal("Total")),
+
+                                  
+
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
                                     Status = (string)reader["Status"],
                                     UserID = (string)reader["UserID"],
-                                    TipoCambio = (decimal)reader["TipoCambio"],
+
+                                    TipoCambio = reader.GetDecimal(reader.GetOrdinal("TipoCambio")),
+
                                     IDUsoCFDI = (int)reader["IDUsoCFDI"],
                                     Entregaren = (string)reader["Entregaren"],
                                     Ticket = (string)reader["Ticket"]
@@ -256,7 +263,7 @@ namespace AQUA_CORE.Servicios
             return encordencompraDetalle;
         }
 
-        public async Task CancelarAsync(string id)
+        public async Task CancelarAsync(int id)
         {
             try
             {
@@ -323,14 +330,14 @@ namespace AQUA_CORE.Servicios
                                     Proveedor = (string)reader["Proveedor"],
                                     FormaPago = (string)reader["FormaPago"],
                                     Observacion = (string)reader["Observacion"],
-                                    Subtotal = (decimal)reader["Subtotal"],
-                                    IVA = (decimal)reader["IVA"],
-                                    Total = (decimal)reader["Total"],
+                                    Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.GetDecimal(reader.GetOrdinal("Total")),
                                     MetodoPago = (string)reader["MetodoPago"],
                                     CondicionesPago = (string)reader["CondicionesPago"],
                                     Status = (string)reader["Status"],
                                     Usuario = (string)reader["Usuario"],
-                                    TipoCambio = (decimal)reader["TipoCambio"],
+                                    TipoCambio = reader.GetDecimal(reader.GetOrdinal("TipoCambio")),
                                     UsoCFDI = (string)reader["UsoCFDI"],
                                     Entregaren = (string)reader["entregaren"],
                                     Ticket = (string)reader["ticket"]
