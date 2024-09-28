@@ -1,0 +1,126 @@
+﻿
+<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    @model AQUA_CORE.Models.Compras.encrecepcion
+
+    @{
+        ViewData["Title"] = "Crear";
+        Layout = "~/Views/shared/Catalogos.cshtml";
+    }
+    
+    <div class="card-mt">
+        <div class="card-header">Nueva Recepción</div>
+        <div class="card-body">
+
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="Crear">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+              
+                <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Fecha" class="control-label">Fecha</label>
+                            <input asp-for="Fecha" class="form-control" placeholder="Ingresar la Fecha" />
+                            <span asp-validation-for="Fecha" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Observacion" class="control-label">Observacion</label>
+                            <input asp-for="Observacion" class="form-control" placeholder="Ingresar Observacion" />
+                            <span asp-validation-for="Observacion" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Usuario" class="control-label">Usuario</label>
+                            <input asp-for="Usuario" class="form-control" placeholder="Ingresa Usuario" />
+                            <span asp-validation-for="Usuario" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="DocumentoFactura" class="control-label">Documento Factura</label>
+                            <input asp-for="DocumentoFactura" class="form-control" placeholder="Ingresar Documento Factura" />
+                            <span asp-validation-for="DocumentoFactura" class="text-danger"></span>
+                </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Subtotal" class="control-label">Subtotal</label>
+                            <input asp-for="Subtotal" class="form-control" placeholder="Ingresar Subtotal" />
+                            <span asp-validation-for="Subtotal" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="IVA" class="control-label">IVA</label>
+                            <input asp-for="IVA" class="form-control" placeholder="Ingresar IVA" />
+                            <span asp-validation-for="IVA" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Total" class="control-label">Total</label>
+                            <input asp-for="Total" class="form-control" placeholder="Ingresar Total" />
+                            <span asp-validation-for="Total" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="IDProveedor" class="control-label">Proveedor</label>
+                            <input asp-for="IDProveedor" class="form-control" placeholder="Ingresar Proveedor" />
+                            <span asp-validation-for="IDProveedor" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="IDMetodoPago" class="control-label">MetodoPago</label>
+                            <input asp-for="IDMetodoPago" class="form-control" placeholder="Ingresar MetodoPago" />
+                            <span asp-validation-for="IDMetodoPago" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="IDFormaPago" class="control-label">Forma Pago</label>
+                            <input asp-for="IDFormaPago" class="form-control" placeholder="Ingresar Forma Pago" />
+                            <span asp-validation-for="IDFormaPago" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="IDCondicionesPago" class="control-label">Condiciones Pago</label>
+                            <input asp-for="IDCondicionesPago" class="form-control" placeholder="Ingresar Condiciones Pago" />
+                            <span asp-validation-for="IDCondicionesPago" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="IDUsoCFDI" class="control-label">Uso CFDI</label>
+                            <input asp-for="IDUsoCFDI" class="form-control" placeholder="Ingresar Uso CFDI" />
+                            <span asp-validation-for="IDUsoCFDI" class="text-danger"></span>
+                        </div>
+
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Status" class="control-label">Status</label>
+                            <input asp-for="Status" class="form-control" placeholder="Ingresar Status" />
+                            <span asp-validation-for="Status" class="text-danger"></span>
+                        </div>
+
+                <br>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Crear" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+             <partial name="_ValidationScriptsPartial" />
+             /*se hace uso de la librería JQuery*/
+        }
+    }

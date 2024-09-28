@@ -17,7 +17,7 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(detrecepcion objAlgoritmos);
         Task<IEnumerable<detrecepcion>> ObtenerListado();
 
-        Task<detrecepcion> ObtenerDetalleAsync(string idAlgoritmos);
+        Task<detrecepcion> ObtenerDetalleAsync(int id);
         Task CancelarAsync(int id);
 
 
@@ -134,7 +134,7 @@ namespace AQUA_CORE.Servicios
 
       
 
-        public async Task<detrecepcion> ObtenerDetalleAsync(string idAlgoritmo)
+        public async Task<detrecepcion> ObtenerDetalleAsync(int id)
         {
             detrecepcion Detalle = null;
 
@@ -148,7 +148,7 @@ namespace AQUA_CORE.Servicios
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@Value1", idAlgoritmo);
+                        selectCommand.Parameters.AddWithValue("@Value1", id);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
