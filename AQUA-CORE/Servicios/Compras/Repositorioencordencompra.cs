@@ -26,7 +26,7 @@ namespace AQUA_CORE.Servicios.Compras
 
         Task<IEnumerable<vdetordencompra>> VObtenerDetalleAsync(int id);
 
-        Task CancelarAsync(string id);
+        Task CancelarAsync(int id);
 
       
 
@@ -74,8 +74,9 @@ namespace AQUA_CORE.Servicios.Compras
                                     IDFormaPago = (int)reader["IDFormaPago"],
                                     IDMoneda = (int)reader["IDMoneda"],
                                     Observacion = (string)reader["Observacion"],
-                                    Subtotal = (int)reader["Subtotal"],
-                                    IVA = (int)reader["IVA"],
+                                    Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.GetDecimal(reader.GetOrdinal("Total")),
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
                                     Status = (string)reader["Status"],
@@ -262,7 +263,7 @@ namespace AQUA_CORE.Servicios.Compras
             return encordencompraDetalle;
         }
 
-        public async Task CancelarAsync(string id)
+        public async Task CancelarAsync(int id)
         {
             try
             {
@@ -329,14 +330,14 @@ namespace AQUA_CORE.Servicios.Compras
                                     Proveedor = (string)reader["Proveedor"],
                                     FormaPago = (string)reader["FormaPago"],
                                     Observacion = (string)reader["Observacion"],
-                                    Subtotal = (decimal)reader["Subtotal"],
-                                    IVA = (decimal)reader["IVA"],
-                                    Total = (decimal)reader["Total"],
+                                    Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.GetDecimal(reader.GetOrdinal("Total")),
                                     MetodoPago = (string)reader["MetodoPago"],
                                     CondicionesPago = (string)reader["CondicionesPago"],
                                     Status = (string)reader["Status"],
                                     Usuario = (string)reader["Usuario"],
-                                    TipoCambio = (decimal)reader["TipoCambio"],
+                                    TipoCambio = reader.GetDecimal(reader.GetOrdinal("TipoCambio")),
                                     UsoCFDI = (string)reader["UsoCFDI"],
                                     Entregaren = (string)reader["entregaren"],
                                     Ticket = (string)reader["ticket"]

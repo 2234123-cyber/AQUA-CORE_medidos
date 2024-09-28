@@ -77,77 +77,6 @@ namespace AQUA_CORE.Controllers
             _repositorioElementosOC = repositorioElementosOC;
         }
 
-        //    public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, string searchSerie, string searchFecha, string searchStatus, int page = 1, int pageSize = 10)
-        //    {
-        //        // Obtención del listado
-        //        var listadoRegion = await _repositorioencordencompra.ObtenerListadoV();
-
-        //        // Filtros de búsqueda
-        //        if (!string.IsNullOrEmpty(searchString)) // Filtrar por número de orden
-        //        {
-        //            listadoRegion = listadoRegion.Where(e => e.Numero.ToString().Contains(searchString)).ToList();
-        //        }
-
-        //        if (!string.IsNullOrEmpty(searchSerie)) // Filtrar por serie
-        //        {
-        //            listadoRegion = listadoRegion.Where(e => e.Serie.Contains(searchSerie)).ToList();
-        //        }
-
-        //        if (!string.IsNullOrEmpty(searchFecha) && DateTime.TryParse(searchFecha, out DateTime fecha)) // Filtrar por fecha
-        //        {
-        //            listadoRegion = listadoRegion.Where(e => e.Fecha.Date == fecha.Date).ToList();
-        //        }
-        //        ViewData["CurrentStatus"] = searchStatus;
-
-        //        var statusList = new List<SelectListItem>
-        //{
-        //    new SelectListItem { Value = "Activo", Text = "Activo" },
-        //    new SelectListItem { Value = "Inactivo", Text = "Inactivo" },
-        //    new SelectListItem { Value = "Cancelado", Text = "Cancelado" },
-        //    new SelectListItem { Value = "Finalizado", Text = "Finalizado" }
-        //};
-        //        //if (!string.IsNullOrEmpty(searchStatus)) // Filtrar por estado (status)
-        //        //{
-        //        //    listadoRegion = listadoRegion.Where(e => e.Status.Contains(searchStatus)).ToList();
-        //        //}
-        //        if (!string.IsNullOrEmpty(searchStatus))
-        //        {
-        //            statusList.FirstOrDefault(x => x.Value == searchStatus).Selected = true;
-        //        }
-        //        // Ordenamiento (ejemplo por número de orden, se puede modificar según necesidades)
-        //        switch (sortOrder)
-        //        {
-        //            case "order_desc":
-        //                listadoRegion = listadoRegion.OrderByDescending(e => e.Numero).ToList();
-        //                break;
-        //            case "date_desc":
-        //                listadoRegion = listadoRegion.OrderByDescending(e => e.Fecha).ToList();
-        //                break;
-        //            case "status_desc":
-        //                listadoRegion = listadoRegion.OrderByDescending(e => e.Status).ToList();
-        //                break;
-        //            default:
-        //                listadoRegion = listadoRegion.OrderBy(e => e.Numero).ToList(); // Orden ascendente por defecto
-        //                break;
-        //        }
-
-        //        // Paginación
-        //        var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
-
-        //        // Total de elementos para la paginación
-        //        int count = listadoRegion.Count();
-        //        ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
-        //        ViewBag.CurrentPage = page;
-
-        //        // Pasar los filtros actuales para mantenerlos en la vista
-        //        ViewBag.CurrentFilter = searchString;
-        //        ViewBag.CurrentSerie = searchSerie;
-        //        ViewBag.CurrentFecha = searchFecha;
-        //        ViewBag.CurrentStatus = searchStatus;
-
-        //        return View(ElementosPag);
-        //    }
-
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, string searchSerie, string searchFecha, string searchStatus, int page = 1, int pageSize = 10)
         {
             // Obtención del listado
@@ -1037,7 +966,7 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        public async Task<IActionResult> Cancelar(string id)
+        public async Task<IActionResult> Cancelar(int id)
         {
             if (id == null)
             {
@@ -1066,7 +995,7 @@ namespace AQUA_CORE.Controllers
 
         [HttpPost, ActionName("Cancelar")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ConfirmarCancelacion(string id)
+        public async Task<IActionResult> ConfirmarCancelacion(int id)
         {
             if (id == null)
             {

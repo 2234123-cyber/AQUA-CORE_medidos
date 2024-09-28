@@ -394,17 +394,89 @@ namespace AQUA_CORE.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ConfirmarCancelacion(int id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            
 
             try
             {
-                var ordenCompra = await _repositoriorequisicion.ObtenerDetalle(id);
-                if (ordenCompra == null)
+                var requi = await _repositoriorequisicion.ObtenerDetalle(id);
+                if (requi == null)
                 {
                     return NotFound();
+                }
+                var detrequi = await _repositoriodetrequisicion.ObtenerListado(id);
+                foreach (Detrequisicion d in detrequi)
+                {
+                    try
+                    {
+                        if (concepto.CtrlInventario)
+                        {
+                            var rutaDetalle = await _repositoriodetrequisicion.ObtenerListado(nuevoRegistro);
+
+                            foreach (Detrequisicion d in rutaDetalle)
+                            {
+                                decimal existencia = 0;
+                                var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(c.IDConcepto, 1);
+                                //crear o editar el Inventario
+                                try
+                                {
+                                    if (inventario != null) // modificar inventario
+                                    {
+                                        existencia = (inventario.Existencia - inventario.Apartado);
+
+                                        //inventario.PorLlegar = inventario.PorLlegar + d.Cantidad;
+                                        //await _repositorioInventario.Actualizar(inventario);
+
+
+                                    }
+                                    else//crear inventario
+                                    {
+                                        InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
+                                        {
+
+                                            IDConcepto = d.IDConcepto,
+                                            IDAlmacen = 1,
+                                            Existencia = 0,
+                                            PorLlegar = 0,
+                                            Apartado = 0,
+                                            Disponible = 0
+                                        };
+
+                                        await _repositorioInventario.Agregar(inventarioAlmacen);
+                                    }
+                                }
+                                catch (Exception er)
+                                {
+
+                                }
+
+                                MovimientosKardex movimientos = new MovimientosKardex
+                                {
+
+                                    Fecha = DateTime.Now,
+                                    IDConcepto = d.IDConcepto,
+                                    Accion = "Creación Requisición",
+                                    cantidad = d.Cantidad,
+                                    Documento = "Requisición",
+                                    NoDocumento = nuevoRegistro,
+                                    Lote = "",
+                                    IDAlmacen = 1,
+                                    TipoOperacion = "N/A",
+                                    acumulado = existencia,
+                                    observacion = "",
+                                    Usuario = userId
+
+                                };
+
+                                //listaresultado.Add(elementoSelect);
+                                await _repositorioKardex.CrearAsync(movimientos);
+                            }
+                        }
+
+                    }
+                    catch (Exception e)
+                    {
+
+                    }
                 }
 
                 await _repositoriorequisicion.CancelarAsync(id);
