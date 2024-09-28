@@ -80,7 +80,7 @@ namespace AQUA_CORE.Controllers.Compras
         }
 
        
-        public async Task<IActionResult> Detalles(string id)
+        public async Task<IActionResult> Detalles(int id)
         {
             if (id == null)
             {
