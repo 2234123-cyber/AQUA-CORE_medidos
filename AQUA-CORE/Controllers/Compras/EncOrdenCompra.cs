@@ -49,12 +49,12 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioInventario _repositorioInventario;
         private readonly IRepositorioMovimientosKardex _repositorioKardex;
         private readonly IRepositorioFolioCompras _repositorioFolioCompras;
-
+        private readonly IRepositorioElementosOC _repositorioElementosOC;
 
         public EncOrdenCompraController(IRepositorioProveedores RepositorioProveedor, IRepositorioencordencompra Repositorioencordencompra, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion Repositoriodetrequisicion,
             IRepositorioCarritoC RepositorioCarritoC, IRepositoriodetordencompra Repositoriodetordencompra, 
             IRepositorioProveedores repositorioProveedores, IRepositorioMetodoPago RepositorioMetodoPago,
-            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioResumenT repositorioTotales, IRepositorioConceptos repositorioConceptos, IRepositorioCarritoRequi repositorioCarritoR, IRepositorioInventario repositorioInventario, IRepositorioMovimientosKardex movimientosKardex, IRepositorioFolioCompras repositorioFolioCompras)
+            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioResumenT repositorioTotales, IRepositorioConceptos repositorioConceptos, IRepositorioCarritoRequi repositorioCarritoR, IRepositorioInventario repositorioInventario, IRepositorioMovimientosKardex movimientosKardex, IRepositorioFolioCompras repositorioFolioCompras, IRepositorioElementosOC repositorioElementosOC)
         {
 
             this._repositorioInventario = repositorioInventario;
@@ -74,6 +74,7 @@ namespace AQUA_CORE.Controllers
             _repositorioConceptos = repositorioConceptos;
             _repositorioCarritoR = repositorioCarritoR;
             _repositorioFolioCompras = repositorioFolioCompras;
+            _repositorioElementosOC = repositorioElementosOC;
         }
 
         //    public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, string searchSerie, string searchFecha, string searchStatus, int page = 1, int pageSize = 10)
@@ -764,7 +765,15 @@ namespace AQUA_CORE.Controllers
 
                         foreach (var item in detorden)
                         {
-
+                            var detrequi = await _repositoriodetrequisicion.ObtenerDetalleAsync(item.IDDetExterna);
+                            elementosoc elementosoc = new elementosoc
+                            {
+                                iddetordencompra=item.IDDetOrdenCompra,
+                                iddetrequisicion=item.IDDetExterna,
+                                idordencompra=item.IDOrdenCompra,
+                                idrequisicion=detrequi.IDRequisicion
+                            };
+                            await _repositorioElementosOC.CrearAsync(elementosoc);
                         }
                     }
                     catch (Exception )

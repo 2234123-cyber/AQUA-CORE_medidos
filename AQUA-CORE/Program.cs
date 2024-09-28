@@ -80,6 +80,7 @@ builder.Services.AddTransient<IRepositorioResumenT, RepositorioResumenTotales>()
 builder.Services.AddTransient<IRepositorioInventario, RepositorioInventario>();
 builder.Services.AddTransient<IRepositorioMovimientosKardex, RepositorioMovimientosKardex>();
 builder.Services.AddTransient<IRepositorioCarritoRequi, RepositorioCarritoRequi>();
+builder.Services.AddTransient<IRepositorioElementosOC, RepositorioElementosOC>();
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>

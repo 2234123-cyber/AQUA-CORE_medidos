@@ -1,10 +1,13 @@
-﻿<div style="margin-left:10px;margin-right:10px">
+﻿@using AQUA_CORE.Servicios.Compras;
+<div style="margin-left:10px;margin-right:10px">
 
     @model IEnumerable<AQUA_CORE.Models.Compras.VEncrequisicion>
-
+    @inject IRepositorioElementosOC _repositorioElementosOC
+    @inject IRepositorioencordencompra _repositorioOC  
     @{
         ViewData["Title"] = "Index";
         Layout = "~/Views/shared/_LayoutCompras.cshtml";
+   
     }
 
     <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
@@ -113,6 +116,45 @@
                                         </td>
                                         <td>
                                            @* Rastrear docSig *@
+
+                                            @{
+                                                string OrdenC = "";
+                                                int idorden = 0;
+                                                try
+                                                {
+                                                    var DocSig = await _repositorioElementosOC.DocSiguienteRequi(item.IDRequisicion);
+                                                    var oc = DocSig.FirstOrDefault();
+                                                    if(oc!=null)
+                                                    {
+                                                        idorden = oc.idordencompra;
+                                                        try
+                                                        {
+                                                            var docorden = await _repositorioOC.ObtenerDetalleAsync(idorden);
+                                                            OrdenC = docorden.Serie + " " + docorden.Numero;
+
+                                                        }
+                                                        catch (Exception er)
+                                                        {
+
+                                                        }
+                                                    }
+
+                                                   
+                                                      
+                                                }
+                                                catch (Exception e)
+                                                {
+
+                                                }
+                                                if (OrdenC!="")
+                                                {
+                                                    <strong>O.Compra   @OrdenC</strong>
+                                                  
+                                                }
+                                               
+                                           }
+                                           
+                                           
                                         </td>
 
                                          <td style="margin-bottom: 15px;">
@@ -125,7 +167,7 @@
                                                     <a asp-action="CrearOC" asp-controller="EncOrdenCompra" asp-route-id="@item.IDRequisicion" class="btn btn-outline-info" margin-right: 30px;>Crear OC</a>
 
                                                 }
-                                                if (item.Status != "Finalizado")
+                                                if (item.Status != "Finalizado" && item.Status!="Cancelado")
                                                 {
 
                                                     <a asp-action="Cancelar" asp-route-id="@item.IDRequisicion" class="btn btn-outline-danger" margin-right: 30px;>Cancelar</a>

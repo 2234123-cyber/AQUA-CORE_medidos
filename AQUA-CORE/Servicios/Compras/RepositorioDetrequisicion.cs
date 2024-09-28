@@ -174,7 +174,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM detrequisicion WHERE clave = @Value1";
+                    string selectQuery = "SELECT * FROM detrequisicion WHERE iddetrequisicion = @Value1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
