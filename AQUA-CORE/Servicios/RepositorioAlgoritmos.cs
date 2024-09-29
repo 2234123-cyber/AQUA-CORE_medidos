@@ -47,7 +47,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM ALGORITMOS"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM algoritmos"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {

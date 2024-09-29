@@ -48,9 +48,6 @@
 
 
 </head>
-@inject UserManager<AQUA_CORE.Models.Administracion.UsuarioCore> UserManager
-@inject SignInManager<AQUA_CORE.Models.Administracion.UsuarioCore> SignInManager
-
 
     <div class="d-flex h-100 mx-auto flex-column" style="width:100%">
         <header>
@@ -119,31 +116,35 @@
         <section class="experiencia" id="experiencia" style="margin-bottom:80px">
         <h1>Menu</h1>
             <div class="contcarde">
-                <div class="cardexp">
+            <div class="cardexp">
+               
+                <img src="~/imagenes/solicitud1.png" alt="Solicitudes de servicio de agua" class="card-img-top" style="width:100%; height:auto; color:aliceblue">
+                <div class="bar"></div>
                     <h3>Solicitudes</h3>
-                    <div class="bar"></div>
-                    <p>VIGMA CONSULTORES</p>
-                    <time>2016 - Actualmente</time>
+                <div class="bar"></div>
+                   
                 <a asp-controller="Solicitudes" asp-action="Index" asp-route-id="" class="custom-btn btn-10"> Entrar</a>
                 </div>
                 <div class="cardexp">
+                <img src="~/imagenes/Padron.png" alt="Aqui podras realizar las operaciones mas comunes del padron de usuarios" class="card-img-top" style="width:100%; height:auto; color:aliceblue">
+                <div class="bar"></div>
                     <h3>Padron de usuarios</h3>
                     <div class="bar"></div>
-                    <p>Aqui podras realizar las operaciones mas comunes del padron de usuarios</p>
+                    <p></p>
                     <a asp-controller="Padron" asp-action="Index" asp-route-id="" class="custom-btn btn-10"> Entrar</a>
                 </div>
                 <div class="cardexp">
                     <h3>Facturación</h3>
                     <div class="bar"></div>
                     <p>Capura lecturas, Calculo de consumo, Estadisticas, Saldo</p>
-                    <time>10/2019 - 08/2020</time>
+                    
                 <a asp-controller="Facturación" asp-action="Index" asp-route-id="" class="custom-btn btn-10"> Entrar</a>
                 </div>
                 <div class="cardexp">
                     <h3>Cobranza</h3>
                     <div class="bar"></div>
                     <p>Emite avisos, Estadisticas, Multas, Cargos, Cortes del dia, y mas..</p>
-                    <time>15/02/2016 - 15/08/2016</time>
+                    
                 <a asp-controller="Cobranza" asp-action="Index" asp-route-id="" class="custom-btn btn-10"> Entrar</a>
 
                     </div>
@@ -158,31 +159,29 @@
                 <div class="cardexp">
                     <h3>Caja</h3>
                     <div class="bar"></div>
-                    <p>La Nota Hidalguense</p>
-                    <time>02/2020 - 09/2021</time>
+                    <p>Verifica Cortes y Estadisticas</p>
+                <a asp-controller="Cajas" asp-action="Index" asp-route-id="" class="custom-btn btn-10"> Entrar</a>
                 </div>
                 <div class="cardexp">
                     <h3>Servicios</h3>
                     <div class="bar"></div>
-                    <p>Farmacia Pacifico</p>
-                    <time>10/2019 - 08/2020</time>
+                    <p>Ordenes de Servicio</p>
+                   
                 </div>
                 <div class="cardexp">
-                    <h3>ALmacenes</h3>
-                   
-                <a asp-controller="Almacenes" asp-action="Index" asp-route-id="" class="custom-btn btn-10"> Entrar</a>
-                </div>
-            <div class="cardexp">
-                <h3>Ariculos</h3>
+                <img src="~/imagenes/almacen.png" alt="Solicitudes de servicio de agua" class="card-img-top" style="width:100%; height:auto; color:aliceblue">
                 <div class="bar"></div>
-                <p>VIGMA CONSULTORES</p>
-                <time>2016 - Actualmente</time>
-            </div>
+                    <h3>ALmacenes</h3>
+                <div class="bar"></div>
+               
+                <a asp-controller="Almacenes" asp-action="Inventario" asp-route-id="" class="custom-btn btn-10"> Entrar</a>
+                </div>
+          
             <div class="cardexp">
                 <h3>Mapa</h3>
                 <div class="bar"></div>
-                <p>La Nota Hidalguense</p>
-                <time>02/2020 - 09/2021</time>
+                <p>Verifica ubicaciones</p>
+                
             </div>
            
                 
@@ -199,26 +198,25 @@
                   @*   <p>Biblioteca de la presidencia de Santiago Tulantepec de Lugo, Hgo</p> *@
                 </div>
 
-                <div class="cardexp">
-                    <h3>Inventario</h3>
-                    <div class="bar"></div>
-                    <br />
-                    <a asp-controller="InventarioAlmacen" asp-action="Index" asp-route-id="" class="custom-btn btn-10"> Entrar</a>
-                   
-                </div>
+               
           
-                <div class="cardexp">
-                    <h3>Administracion del sistema</h3>
-                    <div class="bar"></div>
-                    <p>VIGMA CONSULTORES</p>
-                    <time>2016 - Actualmente</time>
-                </div>
                 <div class="cardexp">
                     <h3>Pago en Linea</h3>
                     <div class="bar"></div>
                     <p>La Nota Hidalguense</p>
                     <time>02/2020 - 09/2021</time>
                 </div>
+
+             
+            <div class="cardexp">
+                <img src="~/imagenes/Managament.png" alt="Administracion" class="card-img-top" style="width:100%; height:auto; color:aliceblue">
+                <div class="bar"></div>
+                <h5>Administración </h5>
+                <div class="bar"></div>
+                <p>Configuracion de la entidad</p>
+              
+                <a asp-controller="Administracion" asp-action="Index" asp-route-id="" class="custom-btn btn-10"> Entrar</a>
+            </div>
             </div>
         </section>
 

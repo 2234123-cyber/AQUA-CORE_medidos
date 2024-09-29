@@ -40,6 +40,7 @@
 
   <ItemGroup>
     <Content Remove="wwwroot\Estilos.rar" />
+    <Content Remove="wwwroot\imagenes\Solicitud1.cpt" />
   </ItemGroup>
 
   <ItemGroup>

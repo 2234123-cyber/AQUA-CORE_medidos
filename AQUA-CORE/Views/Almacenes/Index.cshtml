@@ -2,7 +2,7 @@
 
     @{
         ViewData["Title"] = "Index";
-        Layout = "~/Views/shared/_LayoutAlmacenes.cshtml";
+        Layout = "~/Views/shared/Almacenes.cshtml";
     }
     @model IEnumerable<AQUA_CORE.Models.CAlmacenes>
     <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
@@ -28,7 +28,7 @@
                             @foreach (var item in Model)
                             {
                                 <tr>
-                                   @*  <td>
+                                     <td>
                                         @Html.DisplayFor(modelItem => item.Nombre_almacen)
                                     </td>
                                     <td>
@@ -38,7 +38,7 @@
                                         <a asp-action="Edit" asp-route-id="@item.IDAlmacenes" class="btn btn-outline-primary btn-sm">Editar</a> |
                                         <a asp-action="Details" asp-route-id="@item.IDAlmacenes" class="btn btn-outline-secondary btn-sm">Detalles</a> |
                                         <a asp-action="Delete" asp-route-id="@item.IDAlmacenes" class="btn btn-outline-danger btn-sm">Eliminar</a>
-                                    </td> *@
+                                    </td> 
                                 </tr>
                             }
                         </tbody>

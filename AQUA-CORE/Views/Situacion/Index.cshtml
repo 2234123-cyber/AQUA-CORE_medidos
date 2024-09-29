@@ -21,6 +21,10 @@
                 <table class="table-vigma" width: 100%;>
         <thead class="table-dark" width: 100%;>
             <tr>
+
+                            <th scope="col" style="margin-bottom: 15px;">
+                              Letra de  Situación
+                            </th>
                 <th scope="col" style="margin-bottom: 15px;">
                     Situación
                 </th>
@@ -41,6 +45,9 @@
             @foreach (var item in Model)
             {
                 <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Letra)
+                                </td>
                     <td>
                         @Html.DisplayFor(modelItem => item.Situacion)
                     </td>

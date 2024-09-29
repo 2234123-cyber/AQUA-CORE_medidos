@@ -20,6 +20,27 @@ namespace AQUA_CORE.Controllers.Almacenes
             _datosEmpresaService = datosEmpresaService; 
         }
 
+        public async Task<IActionResult> Inventario(int? page)
+        {
+            var almacenes = await _repositorioCAlmacenes.ObtenerListado();
+
+            int pageSize = 10; // Número de elementos por página
+            int pageNumber = page ?? 1; // Número de página actual, por defecto la primera
+
+            var pagedAlmacenes = almacenes
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            ViewBag.CurrentPage = pageNumber;
+            ViewBag.TotalPages = (int)Math.Ceiling(almacenes.Count() / (double)pageSize);
+
+            return View(pagedAlmacenes);
+        }
+
+
+
+
         public async Task<IActionResult> Index(int? page)
         {
             var almacenes = await _repositorioCAlmacenes.ObtenerListado();

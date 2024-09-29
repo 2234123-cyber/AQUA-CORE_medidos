@@ -45,7 +45,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM  situacion"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM  situacion order by letra"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -59,6 +59,7 @@ namespace AQUA_CORE.Servicios
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
                                     Clave = (int)reader["Clave"],
+                                    Letra = (string)reader["Letra"],
                                     Situacion = (string)reader["Situacion"],
                                     Algoritmo = (int)reader["Algoritmo"],
                                     Tipo = Enum.Parse<TipoEnum>(reader["Tipo"].ToString())
@@ -87,7 +88,7 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO situacion (Situacion, Algoritmo,Tipo) VALUES (@Value2, @Value3,@Value4 )";
+                string insertQuery = "INSERT INTO situacion (Situacion, Letra, Algoritmo,Tipo) VALUES (@Value2, @Value3,@Value4,@Value5  )";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -96,6 +97,7 @@ namespace AQUA_CORE.Servicios
                     insertCommand.Parameters.AddWithValue("@Value2", objComunidades.Situacion);
                     insertCommand.Parameters.AddWithValue("@Value3", objComunidades.Algoritmo);
                     insertCommand.Parameters.AddWithValue("@Value4", objComunidades.Tipo);
+                    insertCommand.Parameters.AddWithValue("@Value5", objComunidades.Letra);
 
                     await insertCommand.ExecuteNonQueryAsync();
                 }
@@ -110,7 +112,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE  situacion SET Situacion = @Value2, Algoritmo = @Value3, Tipo = @Value4 WHERE Clave = @Value1";
+                    string updateQuery = "UPDATE  situacion SET Situacion = @Value2, Algoritmo = @Value3, Tipo = @Value4, Letra= @Value5 WHERE Clave = @Value1";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -120,7 +122,7 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@Value2", objComunidades.Situacion);
                         updateCommand.Parameters.AddWithValue("@Value3", objComunidades.Algoritmo);
                         updateCommand.Parameters.AddWithValue("@Value4", objComunidades.Tipo);
-
+                        updateCommand.Parameters.AddWithValue("@Value5", objComunidades.Letra);
 
 
                         await updateCommand.ExecuteNonQueryAsync();
@@ -157,6 +159,7 @@ namespace AQUA_CORE.Servicios
 
                                 {                           
                                     Clave = (int)reader["Clave"],
+                                    Letra = (string)reader["Letra"],
                                     Situacion = (string)reader["Situacion"],
                                     Algoritmo = (int)reader["Algoritmo"],
                                     Tipo = Enum.Parse<TipoEnum>(reader["Tipo"].ToString())
@@ -267,7 +270,7 @@ namespace AQUA_CORE.Servicios
                     int row = 6;
                     foreach (var situacion in situaciones)
                     {
-                        worksheet.Cells[row, 1].Value = situacion.Clave;
+                        worksheet.Cells[row, 1].Value = situacion.Letra;
                         worksheet.Cells[row, 2].Value = situacion.Situacion;
                         worksheet.Cells[row, 3].Value = situacion.Algoritmo;
                         worksheet.Cells[row, 4].Value = situacion.Tipo;

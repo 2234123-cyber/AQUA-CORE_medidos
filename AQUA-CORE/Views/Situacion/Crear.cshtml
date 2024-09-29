@@ -18,7 +18,15 @@
         <div class="col-md-4">
             <form asp-action="Crear">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-               
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Letra" class="control-label">Descripción de la Situación</label>
+                            <input asp-for="Letra" class="form-control" placeholder="Ingresar la clave  de la situación" />
+                            <span asp-validation-for="Letra" class="text-danger"></span>
+                        </div>
+
+
 
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Situacion" class="control-label">Descripción de la Situación</label>
