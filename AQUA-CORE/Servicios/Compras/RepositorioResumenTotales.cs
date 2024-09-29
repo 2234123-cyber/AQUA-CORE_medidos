@@ -9,6 +9,7 @@ namespace AQUA_CORE.Servicios.Compras
         
         Task<List<ResumenT>> ObtenerTotalesCarrito(string usuario);
         Task<List<ResumenT>> ObtenerTotalesCarritoR(string usuario);
+        Task<List<ResumenT>> ObtenerTotalesRequi(int idrequi );
     }
     public class RepositorioResumenTotales : IRepositorioResumenT
     {
@@ -17,6 +18,46 @@ namespace AQUA_CORE.Servicios.Compras
         public RepositorioResumenTotales(IConfiguration configuration)
         {
             connectionString = configuration.GetConnectionString("ConexionMySql");
+        }
+        public async Task<List<ResumenT>> ObtenerTotalesRequi(int idrequi)
+        {
+            List<ResumenT> resumenes = new List<ResumenT>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "select subtotal, iva, total from encrequisicion where idrequisicion=" + idrequi;
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@id", idrequi);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                var resumenT = new ResumenT
+                                {
+                                    Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.GetDecimal(reader.GetOrdinal("Total"))
+                                };
+
+                                resumenes.Add(resumenT);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener totales del carrito: {ex.Message}");
+            }
+
+            return resumenes;
         }
 
         public async Task<List<ResumenT>> ObtenerTotalesCarrito(string id)

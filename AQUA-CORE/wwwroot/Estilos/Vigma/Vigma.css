@@ -2404,3 +2404,31 @@ button {
 .sombra {
     box-shadow: var(--shadow-sm)
 }
+
+.tdStatus-danger {
+    background-color: #f8d7da; /* Color de fondo rojo claro */
+    color: #721c24; /* Color del texto */
+}
+
+/* Color para celdas con estado Finalizado */
+.tdStatus-primary {
+    background-color: #cce5ff; /* Color de fondo azul claro */
+    color: #004085; /* Color del texto */
+}
+
+/* Color para celdas con estado Activo */
+.tdStatus-success {
+    background-color: #d4edda; /* Color de fondo verde claro */
+    color: #155724; /* Color del texto */
+}
+
+/* Estilo por defecto */
+.tdStatus-default {
+    background-color: #ffffff; /* Blanco por defecto */
+    color: #000000; /* Texto negro */
+}
+
+.tdTablaFechas-default {
+    background-color: #aee8e1ff; /* Blanco por defecto */
+    color: #000000; /* Texto negro */
+}

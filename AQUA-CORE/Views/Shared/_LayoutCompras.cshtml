@@ -51,7 +51,7 @@
 
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" asp-controller="Proveedores" asp-action="Index" role="button">
-                                Inventario
+                                Proveedores
                             </a>
                         </li>
 
@@ -75,14 +75,15 @@
                         </li>
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" asp-controller="EncOrdenCompra" asp-action="Index" role="button" >
+                            <a class="nav-link dropdown-toggle" asp-controller="EncOrdenCompra" asp-action="Index" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            
                                 Orden Compra
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                                 <li><a class="dropdown-item" asp-controller="EncOrdenCompra" asp-action="Index">Ordenes de compra</a></li>
 
                                 <li><a class="dropdown-item" asp-controller="EncOrdenCompra" asp-action="CrearOCV">Crear OC</a></li>
-                               
+                              
                             </ul>
                         </li>
 

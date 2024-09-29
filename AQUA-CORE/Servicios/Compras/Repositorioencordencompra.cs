@@ -10,7 +10,7 @@ using OfficeOpenXml.Style;
 using Document = iText.Layout.Document;
 
 
-namespace AQUA_CORE.Servicios
+namespace AQUA_CORE.Servicios.Compras
 {
 
     public interface IRepositorioencordencompra
@@ -19,14 +19,14 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<encordencompra>> ObtenerListado();
         Task<IEnumerable<Vencordencompra>> ObtenerListadoV();
         Task ModificarAsync(encordencompra objencordencompra);
-        Task<encordencompra> ObtenerDetalleAsync(string idencordencompra);
+        Task<encordencompra> ObtenerDetalleAsync(int idencordencompra);
 
         Task<encordencompra> ObtenerDetalle(int id);
         Task<Vencordencompra> VObtenerDetalle(int id);
 
-        Task<IEnumerable<VDetrequisicion>> VObtenerDetalleAsync(int id);
+        Task<IEnumerable<vdetordencompra>> VObtenerDetalleAsync(int id);
 
-        Task EliminarAsync(string id);
+        Task CancelarAsync(int id);
 
       
 
@@ -74,8 +74,9 @@ namespace AQUA_CORE.Servicios
                                     IDFormaPago = (int)reader["IDFormaPago"],
                                     IDMoneda = (int)reader["IDMoneda"],
                                     Observacion = (string)reader["Observacion"],
-                                    Subtotal = (int)reader["Subtotal"],
-                                    IVA = (int)reader["IVA"],
+                                    Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.GetDecimal(reader.GetOrdinal("Total")),
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
                                     Status = (string)reader["Status"],
@@ -199,7 +200,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<encordencompra> ObtenerDetalleAsync(string idencordencompra)
+        public async Task<encordencompra> ObtenerDetalleAsync(int idencordencompra)
         {
             encordencompra encordencompraDetalle = null;
 
@@ -231,13 +232,20 @@ namespace AQUA_CORE.Servicios
                                     IDFormaPago = (int)reader["IDFormaPago"],
                                     IDMoneda = (int)reader["IDMoneda"],
                                     Observacion = (string)reader["Observacion"],
-                                    Subtotal = (int)reader["Subtotal"],
-                                    IVA = (int)reader["IVA"],
+
+                                    Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.GetDecimal(reader.GetOrdinal("Total")),
+
+                                  
+
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
                                     Status = (string)reader["Status"],
                                     UserID = (string)reader["UserID"],
-                                    TipoCambio = (int)reader["TipoCambio"],
+
+                                    TipoCambio = reader.GetDecimal(reader.GetOrdinal("TipoCambio")),
+
                                     IDUsoCFDI = (int)reader["IDUsoCFDI"],
                                     Entregaren = (string)reader["Entregaren"],
                                     Ticket = (string)reader["Ticket"]
@@ -255,7 +263,7 @@ namespace AQUA_CORE.Servicios
             return encordencompraDetalle;
         }
 
-        public async Task EliminarAsync(string id)
+        public async Task CancelarAsync(int id)
         {
             try
             {
@@ -263,30 +271,31 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM encordencompra WHERE IDOrdenCompra = @Value1";
-                    //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
+                
+                    string updateQuery = "UPDATE encordencompra SET Status = @Status WHERE IDOrdenCompra = @IDOrdenCompra";
 
-                    using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                        deleteCommand.Parameters.AddWithValue("@Value1", id);
-                        //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
-                        await deleteCommand.ExecuteNonQueryAsync();
+                        updateCommand.Parameters.AddWithValue("@Status", "Cancelado"); // Cambia este valor según el campo que tengas
+                        updateCommand.Parameters.AddWithValue("@IDOrdenCompra", id);
+                        await updateCommand.ExecuteNonQueryAsync();
                     }
                 }
             }
             catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
             {
-                Console.WriteLine($"El sector con la clave '{id}' no existe.");
+                Console.WriteLine($"La orden de compra con la clave '{id}' no existe.");
             }
             catch (MySqlException ex)
             {
-                Console.WriteLine($"Error al eliminar el sector: {ex.Message}");
+                Console.WriteLine($"Error al cancelar la orden de compra: {ex.Message}");
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
+                Console.WriteLine($"Error inesperado al cancelar la orden de compra: {ex.Message}");
             }
         }
+
 
 
         public async Task<IEnumerable<Vencordencompra>> ObtenerListadoV()
@@ -300,7 +309,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vencordencompra"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM vencordencompra order by numero desc"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -321,14 +330,14 @@ namespace AQUA_CORE.Servicios
                                     Proveedor = (string)reader["Proveedor"],
                                     FormaPago = (string)reader["FormaPago"],
                                     Observacion = (string)reader["Observacion"],
-                                    Subtotal = (decimal)reader["Subtotal"],
-                                    IVA = (decimal)reader["IVA"],
-                                    Total = (decimal)reader["Total"],
+                                    Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.GetDecimal(reader.GetOrdinal("Total")),
                                     MetodoPago = (string)reader["MetodoPago"],
                                     CondicionesPago = (string)reader["CondicionesPago"],
                                     Status = (string)reader["Status"],
                                     Usuario = (string)reader["Usuario"],
-                                    TipoCambio = (decimal)reader["TipoCambio"],
+                                    TipoCambio = reader.GetDecimal(reader.GetOrdinal("TipoCambio")),
                                     UsoCFDI = (string)reader["UsoCFDI"],
                                     Entregaren = (string)reader["entregaren"],
                                     Ticket = (string)reader["ticket"]
@@ -471,29 +480,29 @@ namespace AQUA_CORE.Servicios
 
 
 
-        public async Task<IEnumerable<VDetrequisicion>> VObtenerDetalleAsync(int id)
+        public async Task<IEnumerable<vdetordencompra>> VObtenerDetalleAsync(int id)
         {
-            List<VDetrequisicion> listado = new List<VDetrequisicion>();
+            List<vdetordencompra> listado = new List<vdetordencompra>();
 
 
             try
             {
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
-                {
+                {   
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vdetrequisicion WHERE idrequisicion =" + id;
+                    string selectQuery = "SELECT * FROM vdetordencompra WHERE IDORDENCOMPRA =" + id;
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
                             while (await reader.ReadAsync())
                             {
-                                VDetrequisicion objCarritoC = new VDetrequisicion
+                                vdetordencompra objCarritoC = new vdetordencompra
 
                                 {
-                                    IDDetRequisicion = (int)reader["IDDetRequisicion"],
-                                    IDRequisicion = (int)reader["IDRequisicion"],
+                                    IDDetOrdencompra = (int)reader["IDDetOrdencompra"],
+                                    IDOrdencompra = (int)reader["IDOrdencompra"],
                                     Concepto = (string)reader["Concepto"],
                                     Cantidad = reader.GetDecimal(reader.GetOrdinal("cantidad")),
                                     Costo = reader.GetDecimal(reader.GetOrdinal("Costo")),

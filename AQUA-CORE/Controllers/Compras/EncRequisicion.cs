@@ -67,65 +67,7 @@ namespace AQUA_CORE.Controllers
             _repositorioKardex = repositorioKardex;
         }
 
-        //public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
-        //{
-        //    //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
-        //    var listadoRegion = await _repositoriorequisicion.ObtenerListadoV();
-
-        //    var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
-
-
-        //    //Paginación
-        //    // DROPDOWNLIST FOR UPDATING PAGE SIZE
-        //    int count = listadoRegion.OrderBy(e => e.IDRequisicion).Count(); // Total number of elements
-
-
-        //    ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
-        //    ViewBag.CurrentPage = page;
-
-        //    return View(ElementosPag);
-
-        //}
-        //public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
-        //{
-        //    // Si la cadena de búsqueda es nula, utilizamos la búsqueda actual
-        //    if (searchString != null)
-        //    {
-        //        page = 1;
-        //    }
-        //    else
-        //    {
-        //        searchString = currentFilter;
-        //    }
-
-        //    // Almacenamos el filtro actual en ViewBag para que se mantenga en las siguientes páginas
-        //    ViewBag.CurrentFilter = searchString;
-
-        //    // Obtenemos la lista completa desde el repositorio
-        //    var listadoRegion = await _repositoriorequisicion.ObtenerListadoV();
-
-        //    // Filtramos los resultados por el número de requisición (u otra columna relevante)
-        //    if (!String.IsNullOrEmpty(searchString))
-        //    {
-        //        listadoRegion = listadoRegion.Where(r => r.IDRequisicion.ToString().Contains(searchString)).ToList();
-        //    }
-
-        //    // Ordenamos si es necesario (esto depende del valor de sortOrder si lo implementas)
-        //    // listadoRegion = SortByOrder(listadoRegion, sortOrder);
-
-        //    // Contamos el número total de elementos después del filtro
-        //    int count = listadoRegion.Count();
-
-        //    // Paginamos los resultados filtrados
-        //    var elementosPaginados = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize).ToList();
-
-        //    // Calculamos el número total de páginas
-        //    ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
-        //    ViewBag.CurrentPage = page;
-
-        //    return View(elementosPaginados);
-        //}
-
+        
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, string searchFecha, string searchStatus, int page = 1, int pageSize = 10)
         {
             // Si hay nueva búsqueda, reiniciar a la página 1
@@ -160,7 +102,7 @@ namespace AQUA_CORE.Controllers
             var statusList = new List<SelectListItem>
     {
         new SelectListItem { Value = "Activo", Text = "Activo" },
-        new SelectListItem { Value = "Inactivo", Text = "Inactivo" },
+      
         new SelectListItem { Value = "Cancelado", Text = "Cancelado" },
         new SelectListItem { Value = "Finalizado", Text = "Finalizado" }
     };
@@ -228,6 +170,8 @@ namespace AQUA_CORE.Controllers
         [HttpPost]
         public async Task<IActionResult> Crear(Encrequisicion modeloEncrequisicion )
         {
+            int IDAlmacen = 1;//por defecto
+
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var proveedor = await _repositorioProveedor.ObtenerDetalleAsync(modeloEncrequisicion.IDProveedor);
 
@@ -285,7 +229,7 @@ namespace AQUA_CORE.Controllers
                             ImporteIVA = IVA,
                             ImporteTotal = importeT,
                             Nota = c.Nota,
-                            IDAlmacen = 1,
+                            IDAlmacen = IDAlmacen,
                             Suministro = 0,
                             Status = "Activo",
                            
@@ -306,16 +250,15 @@ namespace AQUA_CORE.Controllers
                                 foreach (Detrequisicion d in rutaDetalle)
                                 {
                                     decimal existencia = 0;
-                                    var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(c.IDConcepto, 1);
+                                    var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(c.IDConcepto, d.IDAlmacen);
                                     //crear o editar el Inventario
                                     try
                                     {
                                         if (inventario != null) // modificar inventario
                                         {
-                                            existencia = (inventario.Existencia - inventario.Apartado);
+                                            existencia = inventario.Existencia;
 
-                                            inventario.PorLlegar = inventario.PorLlegar + d.Cantidad;
-                                            await _repositorioInventario.Actualizar(inventario);
+                                            
 
                                            
                                         }
@@ -325,9 +268,9 @@ namespace AQUA_CORE.Controllers
                                             {
 
                                                 IDConcepto = d.IDConcepto,
-                                                IDAlmacen = 1,
+                                                IDAlmacen = d.IDAlmacen,
                                                 Existencia = 0,
-                                                PorLlegar = d.Cantidad,
+                                                PorLlegar = 0,
                                                 Apartado = 0,
                                                 Disponible = 0
                                             };
@@ -350,7 +293,7 @@ namespace AQUA_CORE.Controllers
                                         Documento = "Requisición",
                                         NoDocumento = nuevoRegistro,
                                         Lote = "",
-                                        IDAlmacen = 1,
+                                        IDAlmacen = d.IDAlmacen,
                                         TipoOperacion = "N/A",
                                         acumulado = existencia,
                                         observacion = "",
@@ -414,13 +357,162 @@ namespace AQUA_CORE.Controllers
 
             var rutaDetalle = await _repositoriorequisicion.VObtenerDetalleAsync(id);
             ViewBag.DetRequi = rutaDetalle;
-
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var totales = await _repositorioTotales.ObtenerTotalesRequi(id);
+            ViewBag.sumatoria = totales;
 
             return View(enc);
         }
 
+        public async Task<IActionResult> Cancelar(int id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                var ordenCompra = await _repositoriorequisicion.ObtenerDetalle(id);
+                if (ordenCompra == null)
+                {
+                    return NotFound();
+                }
+
+                // Aquí se establece si la orden está cancelada o no
+                ViewBag.IsCancelled = ordenCompra.Status == "Cancelado";
+
+                return View(ordenCompra);
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al intentar cargar la orden de compra para cancelación: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+        [HttpPost, ActionName("Cancelar")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ConfirmarCancelacion(int id)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
 
+            try
+            {
+                var requi = await _repositoriorequisicion.ObtenerDetalle(id);
+                if (requi == null)
+                {
+                    return NotFound();
+                }
+                var detrequi = await _repositoriodetrequisicion.ObtenerListado(id);
+                foreach (Detrequisicion d in detrequi)
+                {
+                    var concepto = await _repositorioConceptos.ObtenerDetalleAsync(d.IDConcepto);
+                    try
+                    {
+                        if (concepto.CtrlInventario)
+                        {
+                         
+                          
+                                decimal existencia = 0;
+                                var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(d.IDConcepto, d.IDAlmacen);
+                                //crear o editar el Inventario
+                                try
+                                {
+                                    if (inventario == null) // modificar inventario
+                                    {
+                                      
+                                        InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
+                                        {
+
+                                            IDConcepto = d.IDConcepto,
+                                            IDAlmacen = d.IDAlmacen,
+                                            Existencia = 0,
+                                            PorLlegar = 0,
+                                            Apartado = 0,
+                                            Disponible = 0
+                                        };
+
+                                        await _repositorioInventario.Agregar(inventarioAlmacen);
+                                }
+                                else
+                                {
+                                    existencia = inventario.Existencia;
+                                }
+                                }
+                                catch (Exception er)
+                                {
+
+                                }
+
+                                MovimientosKardex movimientos = new MovimientosKardex
+                                {
+
+                                    Fecha = DateTime.Now,
+                                    IDConcepto = d.IDConcepto,
+                                    Accion = "Cancelación Requisición",
+                                    cantidad = d.Cantidad,
+                                    Documento = "Requisición",
+                                    NoDocumento = d.IDRequisicion,
+                                    Lote = "",
+                                    IDAlmacen = d.IDAlmacen,
+                                    TipoOperacion = "N/A",
+                                    acumulado = existencia,
+                                    observacion = "",
+                                    Usuario = userId
+
+                                };
+
+                                //listaresultado.Add(elementoSelect);
+                                await _repositorioKardex.CrearAsync(movimientos);
+                            
+                        }
+
+                    }
+                    catch (Exception e)
+                    {
+
+                    }
+                }
+
+                await _repositoriorequisicion.CancelarAsync(id);
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al cancelar la requisición: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> Edititem(int id, decimal cantidad, string nota, decimal precio)
+        {
+            if (nota == null)
+            {
+                nota = "";
+            }
+            var carrito = await _repositorioCarritoC.ObtenerDetalleAsync(id);
+            carrito.Precio = precio;
+            carrito.Cantidad = cantidad;
+            carrito.Nota = nota;
+
+            try
+            {
+                // Registro de los valores recibidos
+
+                await _repositorioCarritoC.ModificarAsync(carrito);
+                return Json(new { success = true });
+            }
+            catch (Exception ex)
+            {
+                // Devolver el código de error y mensaje de excepción
+                return StatusCode(500, new { success = false, message = ex.Message });
+            }
+        }
 
 
 

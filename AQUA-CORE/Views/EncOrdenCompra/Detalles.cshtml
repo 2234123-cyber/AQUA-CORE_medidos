@@ -27,6 +27,9 @@
 
                         <dt><strong>Uso CFDI</strong></dt>
                         <dd>@Model.UsoCFDI</dd>
+
+                        <dt><strong>Entregaren</strong></dt>
+                        <dd>@Model.Entregaren</dd>
                     </dl>
                 </div>
 
@@ -90,36 +93,63 @@
             </table>
         </div>
 
-        <div class="table-responsive">
+        <br>
+
+
+        <div class="table-responsive vigma-container">
             <table class="table-vigma" width: 100%;>
                 <thead class="table-dark" width: 100%;>
                     <tr>
-
-                        <th>Subtotal</th>
-                        <th>IVA</th>
-                        <th>Total</th>
-
+                        <th>
+                            Subtotal
+                        </th>
+                        <th>
+                            IVA
+                        </th>
+                        <th>
+                            Total
+                        </th>
                     </tr>
                 </thead>
-                @* @foreach (var itemresumen in ViewBag.sumatoria)
-                {
-                <tr>
-                <td>@itemresumen.MonedaOrigen</td>
-                <td>@string.Format("{0:C}", itemresumen.Subtotal)</td>
-                <td>@string.Format("{0:C}", itemresumen.IVA)</td>
-                <td>@string.Format("{0:C}", itemresumen.Total)</td>
-                <td>@string.Format("{0:C}", itemresumen.TotalenPesos)</td>
-                </tr>
-                } *@
+                <tbody>
+                    @foreach (var itemresumen in ViewBag.sumatoria)
+                    {
+
+                        <tr>
+
+                            <td class="col-lg-1">
+
+                                @String.Format("{0:C}", itemresumen.Subtotal)
+                            </td>
+                            <td class="col-lg-1">
+                                @String.Format("{0:C}", itemresumen.IVA)
+
+                            </td>
+                            <td class="col-lg-1">
+                                @String.Format("{0:C}", itemresumen.Total)
+
+                            </td>
+                            @*<td class="col-lg-1">
+                        @String.Format("{0:C}", itemresumen.TotalenPesos)
+                        </td>*@
+
+                        </tr>
+                    }
+                </tbody>
+
+
             </table>
+
+            <h5 align="right">Elaboró: @Model.Usuario</h5>
+            <p>
+                <a asp-action="Index" asp-controller="EncOrdenCompra" class="btn btn-outline-primary">
+                    <span class="fa fa-arrow-left fa-3x" aria-hidden="true" title="Regresar"></span>
+                </a>
+            </p>
+
         </div>
 
-        <h5 align="right">Elaboró: @Model.Usuario</h5>
-        <p>
-            <a asp-action="Index" asp-controller="EncOrdenCompra" class="btn btn-outline-primary">
-                <span class="fa fa-arrow-left fa-3x" aria-hidden="true" title="Regresar"></span>
-            </a>
-        </p>
+        
 
     </div>
 </div>

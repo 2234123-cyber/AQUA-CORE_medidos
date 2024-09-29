@@ -87,9 +87,9 @@ namespace AQUA_CORE.Models
         [Key]
 
 
-        public int IDDetRequisicion { get; set; }
+        public int IDDetOrdencompra { get; set; }
 
-        public int IDRequisicion { get; set; }
+        public int IDOrdencompra { get; set; }
 
 
         public string Concepto { get; set; }
@@ -131,4 +131,16 @@ namespace AQUA_CORE.Models
 
 
     }
-}
+
+    public class elementosoc
+    {
+        [Key]
+
+        
+        public int id { get; set; }
+        public int iddetrequisicion { get; set; }
+        public int idrequisicion { get; set; }
+        public int iddetordencompra { get; set; }
+        public int idordencompra { get; set; }
+    }
+    }

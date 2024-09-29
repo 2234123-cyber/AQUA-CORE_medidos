@@ -111,6 +111,7 @@ namespace AQUA_CORE.Models.Compras
 
         public int idcarrito { get; set; }
 
+        public int idrequisicion { get; set; }
 
         public string concepto { get; set; }
 
