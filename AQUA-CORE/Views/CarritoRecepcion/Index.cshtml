@@ -1,6 +1,6 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
 
-    @model IEnumerable<AQUA_CORE.Models.Algoritmos>
+    @model IEnumerable<AQUA_CORE.Models.Compras.carritorecepcion>
 
     @{
         ViewData["Title"] = "Index";
@@ -11,34 +11,52 @@
 
     <div class="table-vigma-container">
     <div class="card-mt">
-        <div class="card-header">Algoritmo</div>
+        <div class="card-header">Carrito Recepción</div>
         <div class="card-body">
-
+@* 
             <p>
                 <a asp-action="Crear" class="btn btn-outline-primary">Crear Nuevo Algoritmo</a>
                     <a asp-action="GenerarReportePDFAlgoritmos" class="btn btn-outline-warning">Generar Reporte PDF</a>
 
                     <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
 
-            </p>
+            </p> *@
+
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
                     <thead class="table-dark" width: 100%;>
                         <tr>
                             
                             <th scope="col" style="margin-bottom: 15px;">
-                                Descripción
+                                    ID Orden Compra
                             </th>
                             <th scope="col" style="margin-bottom: 15px;">
-                                Acción
+                                    ID Concepto
                             </th>
                             <th scope="col" style="margin-bottom: 15px;">
-                                Numero de meses
+                                    Cantidad
                             </th>
                             <th scope="col" style="margin-bottom: 15px;">
-                                Estado
+                                    Costo
                             </th>
 
+
+                            <th scope="col" style="margin-bottom: 15px;">
+                                    Importe
+                            </th>
+
+                            <th scope="col" style="margin-bottom: 15px;">
+                                    Nota
+                            </th>
+
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    Usuario
+                                </th>
+
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    ID Det Externa
+                                </th>
+ 
                                 <th></th>
  
                         </tr>
@@ -49,23 +67,40 @@
                             <tr>
                               
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.Descrip)
+                                        @Html.DisplayFor(modelItem => item.IDOrdenC)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.Accion)
+                                        @Html.DisplayFor(modelItem => item.IDConcepto)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.nodemeses)
+                                        @Html.DisplayFor(modelItem => item.Cantidad)
                                 </td>
 
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.cambiarestadoa)
+                                        @Html.DisplayFor(modelItem => item.Costo)
                                 </td>
+
+                                     <td>
+                                        @Html.DisplayFor(modelItem => item.Importe)
+                                </td>
+
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Nota)
+                                    </td>
+
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Usuario)
+                                    </td>
+
+
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.IDDetExterna)
+                                    </td>
 
                                 <td style="margin-bottom: 15px;">
-                                    <a asp-action="Editar" asp-route-id="@item.clave" class="btn btn-outline-primary">Editar</a> |
-                                    <a asp-action="Detalles" asp-route-id="@item.clave" class="btn btn-outline-secondary">Detalles</a> |
-                                    <a asp-action="Eliminar" asp-route-id="@item.clave" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                                        <a asp-action="Editar" asp-route-id="@item.IDCarrito" class="btn btn-outline-primary">Editar</a> |
+                                        <a asp-action="Detalles" asp-route-id="@item.IDCarrito" class="btn btn-outline-secondary">Detalles</a> |
+                                        <a asp-action="Eliminar" asp-route-id="@item.IDCarrito" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                                 </td>
 
                             </tr>

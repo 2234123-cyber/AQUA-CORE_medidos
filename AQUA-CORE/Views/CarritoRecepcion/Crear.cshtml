@@ -3,7 +3,7 @@
 
     <link rel="stylesheet" href="~/css/estilo.css">
 
-    @model AQUA_CORE.Models.Algoritmos
+    @model AQUA_CORE.Models.Compras.carritorecepcion
 
     @{
         ViewData["Title"] = "Crear";
@@ -21,26 +21,50 @@
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
               
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Descrip" class="control-label">Descripción</label>
-                    <input asp-for="Descrip" class="form-control" placeholder="Ingresar la descripción" />
-                    <span asp-validation-for="Descrip" class="text-danger"></span>
+                            <label asp-for="IDOrdenC" class="control-label">ID Orden Compra</label>
+                            <input asp-for="IDOrdenC" class="form-control" placeholder="Ingresar ID Orden Compra" />
+                            <span asp-validation-for="IDOrdenC" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Accion" class="control-label">Acción</label>
-                    <input asp-for="Accion" class="form-control" placeholder="Ingresar la Acción" />
-                    <span asp-validation-for="Accion" class="text-danger"></span>
+                            <label asp-for="IDConcepto" class="control-label">ID Concepto</label>
+                            <input asp-for="IDConcepto" class="form-control" placeholder="Ingresar ID Concepto" />
+                            <span asp-validation-for="IDConcepto" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="nodemeses" class="control-label">Número de Meses</label>
-                    <input asp-for="nodemeses" class="form-control" placeholder="Ingresar el número de meses" />
-                    <span asp-validation-for="nodemeses" class="text-danger"></span>
+                            <label asp-for="Cantidad" class="control-label">Cantidad</label>
+                            <input asp-for="Cantidad" class="form-control" placeholder="Ingresar Cantidad" />
+                            <span asp-validation-for="Cantidad" class="text-danger"></span>
                 </div>
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="cambiarestadoa" class="control-label">Cambiar de Estado</label>
-                    <input asp-for="cambiarestadoa" class="form-control" placeholder="Ingresar el Cambio de Estado" />
-                    <span asp-validation-for="cambiarestadoa" class="text-danger"></span>
+                            <label asp-for="Costo" class="control-label">Costo</label>
+                            <input asp-for="Costo" class="form-control" placeholder="Ingresar el Costo" />
+                            <span asp-validation-for="Costo" class="text-danger"></span>
                 </div>
 
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Importe" class="control-label">Importe</label>
+                            <input asp-for="Importe" class="form-control" placeholder="Ingresar el Importe" />
+                            <span asp-validation-for="Importe" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Nota" class="control-label">Nota</label>
+                            <input asp-for="Nota" class="form-control" placeholder="Ingresar Nota" />
+                            <span asp-validation-for="Nota" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Usuario" class="control-label">Usuario</label>
+                            <input asp-for="Usuario" class="form-control" placeholder="Ingresar Usuario" />
+                            <span asp-validation-for="Usuario" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="IDDetExterna" class="control-label">ID DetExterna</label>
+                            <input asp-for="IDDetExterna" class="form-control" placeholder="Ingresar ID DetExterna" />
+                            <span asp-validation-for="IDDetExterna" class="text-danger"></span>
+                        </div>
                 <br>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <input type="submit" value="Crear" class="btn btn-primary" /> |
