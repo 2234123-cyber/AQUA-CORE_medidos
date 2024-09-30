@@ -1,0 +1,181 @@
+﻿<link rel="stylesheet" href="~/css/estilo.css">
+<link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+
+@model AQUA_CORE.Models.Solicitud.Solicitud
+
+@{
+    ViewData["Title"] = "Detalles de la Solicitud";
+    Layout = "~/Views/Shared/_LayoutSolicitudes.cshtml"; // Cambia al layout adecuado para solicitudes
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-4">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Datos de la Solicitud</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Solicitado Por:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @Model.SolicitadoPor
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Nombre Propietario:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @Model.NombrePropietario
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>RFC:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @Model.RFC
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Regimen Fiscal:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @ViewBag.RegimenFiscal
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Teléfono 1:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @Model.Telefonouno
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Teléfono 2:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @Model.Telefonodos
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="card shadow">
+                <div class="card-header bg-secondary text-white">
+                    <h4 class="mb-0">Datos de Pago</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Forma de Pago:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @ViewBag.formapago
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Método de Pago:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @ViewBag.metododepago
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Moneda:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @ViewBag.moneda
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Condiciones de Pago:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @ViewBag.condicionesdepago
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>IVA:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @ViewBag.IVA
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Dirección</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Calle y Número:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @Model.Calle @Model.NoExt @Model.NoInt
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Colonia:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @ViewBag.colonia
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Municipio:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @ViewBag.municipio
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Código Postal:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @Model.CP
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>Estado:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @ViewBag.estados
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>País:</strong>
+                        </div>
+                        <div class="col-md-8">
+                            @ViewBag.pais
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

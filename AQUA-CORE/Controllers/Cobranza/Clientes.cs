@@ -210,7 +210,6 @@ namespace AQUA_CORE.Controllers.Cobranza
         {
             var clienteDetalle = await _repositorioCliente.ObtenerDetalleAsync(id);
 
-
             var metododepago = await _repositorioMetodoPago.ObtenerDetalleAsync(clienteDetalle.IDMetodoPago);
             var formadepago = await _repositorioFormaPago.ObtenerDetalleAsync(clienteDetalle.IDFormaPago);
             var regimenfiscal = await _repositorioRegimenFiscal.ObtenerDetalleAsync(clienteDetalle.IDRegimenFiscal);
