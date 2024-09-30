@@ -142,7 +142,7 @@ namespace AQUA_CORE.Servicios
 
                     case nameof(CGiro):
                         AddTituloContent(document, "Listado de Giro");
-                        AddGiroContent(document, data.Cast<CGiro>().ToList());
+                        AddGiroContent(document, data.Cast<VCGiro>().ToList());
                         break;
 
                     case nameof(CTipoUsuario):
@@ -1081,7 +1081,7 @@ namespace AQUA_CORE.Servicios
       
 
 
-        private void AddGiroContent(Document document, List<CGiro> giroList)
+        private void AddGiroContent(Document document, List<VCGiro> giroList)
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
@@ -1114,7 +1114,7 @@ namespace AQUA_CORE.Servicios
                 table.AddCell(new Cell().Add(new Paragraph(giro.codgir).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(giro.Descripcion).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(giro.N_Usuarios.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(giro.pro_anual.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+               
 
             }
 

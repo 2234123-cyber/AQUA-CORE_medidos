@@ -31,9 +31,7 @@
                 <th scope="col" class="th-mb">
                     <span>Numero de Usuarios</span>
             </th>
-                <th scope="col" class="th-mb">
-                    <span>Promedio Anual</span>
-            </th>
+               
             <th></th>
         </tr>
     </thead>
@@ -46,12 +44,8 @@
             <td>
                 @Html.DisplayFor(modelItem => item.Descripcion)
             </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.N_Usuarios)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.pro_anual)
-            </td>
+          
+           
                     <td class="th-mb">
                         <a asp-action="Edit" asp-route-id="@item.IDCodGir" class="btn btn-outline-primary">Editar</a> |
                         <a asp-action="Details" asp-route-id="@item.IDCodGir" class="btn btn-outline-secondary">Detalles</a> |
