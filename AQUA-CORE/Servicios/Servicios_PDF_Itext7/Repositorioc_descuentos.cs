@@ -188,5 +188,9 @@ namespace AQUA_CORE.Repositories
             catch (Exception ex)
             {
                 Console.WriteLine($"Error al eliminar descuento: {ex.Message}");
+            }
+        }
+    }
+}
 
 

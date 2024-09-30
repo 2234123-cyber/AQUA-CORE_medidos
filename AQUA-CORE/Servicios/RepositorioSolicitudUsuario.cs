@@ -17,10 +17,10 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(Solicitud solicitud);
         Task<IEnumerable<Solicitud>> ObtenerListado();
         Task<IEnumerable<vsolicitudusuario>> ObtenerListadov();
-        Task<Solicitud> ObtenerDetalleAsync(int idSolicitud);
+        Task<Solicitud> ObtenerDetalleAsync(int IDSolicitud);
         Task ModificarAsync(Solicitud solicitud);
-        Task EliminarAsync(int idSolicitud);
-        Task<IEnumerable<SelectListItem>> ObtenerComboSolicitudesAsync(int idSolicitud);
+        Task EliminarAsync(int IDSolicitud);
+        Task<IEnumerable<SelectListItem>> ObtenerComboSolicitudesAsync(int IDSolicitud);
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Solicitud> solicitudes, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -109,8 +109,8 @@ namespace AQUA_CORE.Servicios
                                 Solicitud solicitud = new Solicitud
                                 {
                                     IDSolicitud = (int)reader["IDSolicitud"],
-                                    SolicitadoPor = (string)reader["SolicitadoPor"],
-                                    Parentesco = reader["Parentesco"] as string,
+                                    solicitadopor = (string)reader["SolicitadoPor"],
+                                    parentesco = reader["Parentesco"] as string,
                                     IDComunidad = (int)reader["IDComunidad"],
                                     IDEstadoPredio = (int)reader["IDEstadoPredio"],
                                     IDTipoUsuario = (int)reader["IDTipoUsuario"],
@@ -136,7 +136,7 @@ namespace AQUA_CORE.Servicios
                                     Telefonodos = reader["Telefonodos"] as string,
                                     RFC = reader["RFC"] as string,
                                     IDTipoIVA = (int)reader["IDTipoIVA"],
-                                    CuentaContable = reader["CuentaContable"] as string,
+                                    cuentaContable = reader["CuentaContable"] as string,
                                     IDUsoCFDI = (int)reader["IDUsoCFDI"]
                                 };
 
@@ -247,8 +247,8 @@ namespace AQUA_CORE.Servicios
                                 solicitudDetalle = new Solicitud
                                 {
                                     IDSolicitud = (int)reader["IDSolicitud"],
-                                    SolicitadoPor = (string)reader["SolicitadoPor"],
-                                    Parentesco = reader["Parentesco"] as string,
+                                    solicitadopor = (string)reader["SolicitadoPor"],
+                                    parentesco = reader["Parentesco"] as string,
                                     IDComunidad = (int)reader["IDComunidad"],
                                     IDEstadoPredio = (int)reader["IDEstadoPredio"],
                                     IDTipoUsuario = (int)reader["IDTipoUsuario"],
@@ -275,7 +275,7 @@ namespace AQUA_CORE.Servicios
                                     Telefonodos = reader["Telefonodos"] as string,
                                     RFC = reader["RFC"] as string,
                                     IDTipoIVA = (int)reader["IDTipoIVA"],
-                                    CuentaContable = reader["CuentaContable"] as string,
+                                    cuentaContable = reader["CuentaContable"] as string,
                                     IDUsoCFDI = (int)reader["IDUsoCFDI"]
                                 };
                             }
@@ -304,8 +304,8 @@ namespace AQUA_CORE.Servicios
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
-                        insertCommand.Parameters.AddWithValue("@SolicitadoPor", solicitud.SolicitadoPor);
-                        insertCommand.Parameters.AddWithValue("@Parentesco", solicitud.Parentesco);
+                        insertCommand.Parameters.AddWithValue("@SolicitadoPor", solicitud.solicitadopor);
+                        insertCommand.Parameters.AddWithValue("@Parentesco", solicitud.parentesco);
                         insertCommand.Parameters.AddWithValue("@IDComunidad", solicitud.IDComunidad);
                         insertCommand.Parameters.AddWithValue("@IDEstadoPredio", solicitud.IDEstadoPredio);
                         insertCommand.Parameters.AddWithValue("@IDTipoUsuario", solicitud.IDTipoUsuario);
@@ -331,7 +331,7 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@Telefonodos", solicitud.Telefonodos);
                         insertCommand.Parameters.AddWithValue("@RFC", solicitud.RFC);
                         insertCommand.Parameters.AddWithValue("@IDTipoIVA", solicitud.IDTipoIVA);
-                        insertCommand.Parameters.AddWithValue("@CuentaContable", solicitud.CuentaContable);
+                        insertCommand.Parameters.AddWithValue("@CuentaContable", solicitud.cuentaContable);
                         insertCommand.Parameters.AddWithValue("@IDUsoCFDI", solicitud.IDUsoCFDI);
 
                         await insertCommand.ExecuteNonQueryAsync();
@@ -358,8 +358,8 @@ namespace AQUA_CORE.Servicios
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
                         updateCommand.Parameters.AddWithValue("@IDSolicitud", solicitud.IDSolicitud);
-                        updateCommand.Parameters.AddWithValue("@SolicitadoPor", solicitud.SolicitadoPor);
-                        updateCommand.Parameters.AddWithValue("@Parentesco", solicitud.Parentesco);
+                        updateCommand.Parameters.AddWithValue("@SolicitadoPor", solicitud.solicitadopor);
+                        updateCommand.Parameters.AddWithValue("@Parentesco", solicitud.parentesco);
                         updateCommand.Parameters.AddWithValue("@IDComunidad", solicitud.IDComunidad);
                         updateCommand.Parameters.AddWithValue("@IDEstadoPredio", solicitud.IDEstadoPredio);
                         updateCommand.Parameters.AddWithValue("@IDTipoUsuario", solicitud.IDTipoUsuario);
@@ -385,7 +385,7 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@Telefonodos", solicitud.Telefonodos);
                         updateCommand.Parameters.AddWithValue("@RFC", solicitud.RFC);
                         updateCommand.Parameters.AddWithValue("@IDTipoIVA", solicitud.IDTipoIVA);
-                        updateCommand.Parameters.AddWithValue("@CuentaContable", solicitud.CuentaContable);
+                        updateCommand.Parameters.AddWithValue("@CuentaContable", solicitud.cuentaContable);
                         updateCommand.Parameters.AddWithValue("@IDUsoCFDI", solicitud.IDUsoCFDI);
 
                         await updateCommand.ExecuteNonQueryAsync();
@@ -522,7 +522,7 @@ namespace AQUA_CORE.Servicios
                     foreach (var solicitud in solicitudes)
                     {
                         worksheet.Cells[row, 1].Value = solicitud.IDSolicitud;
-                        worksheet.Cells[row, 2].Value = solicitud.SolicitadoPor;
+                        worksheet.Cells[row, 2].Value = solicitud.solicitadopor;
                         worksheet.Cells[row, 3].Value = solicitud.RFC;
                         worksheet.Cells[row, 4].Value = solicitud.Calle;
                         worksheet.Cells[row, 5].Value = solicitud.IDColonia;

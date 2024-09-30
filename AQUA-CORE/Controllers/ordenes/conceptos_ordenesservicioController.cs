@@ -50,10 +50,10 @@ namespace AQUA_CORE.Controllers.ordenes
                 if (ModelState.IsValid)
                 {
                     var nuevoId = await _repositorioConceptos.CrearAsync(concepto);
-                    if (nuevoId.HasValue)
-                    {
-                        return RedirectToAction(nameof(Index));
-                    }
+                    //if (nuevoId.HasValue)
+                    //{
+                    //    return RedirectToAction(nameof(Index));
+                    //}
                     ModelState.AddModelError("", "Error al crear el concepto.");
                 }
                 return View(concepto);

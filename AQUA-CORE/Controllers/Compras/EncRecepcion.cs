@@ -22,6 +22,9 @@ using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using AQUA_CORE.Models.Compras;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using AQUA_CORE.Servicios.Compras;
+using System.Security.Claims;
 
 namespace AQUA_CORE.Controllers.Compras
 {
@@ -29,11 +32,19 @@ namespace AQUA_CORE.Controllers.Compras
     {
 
         private readonly IRepositorioEncrecepcion _repositorioEncrecepcion;
+        private readonly IRepositorioencordencompra _repositorioencordencompra;
+        private readonly IRepositorioProveedores _repositorioProveedores;
+        private readonly IRepositorioMetodoPago _repositorioMetodoPago;
+        private readonly IRepositorioCondicionesPago _repositorioCondicionesPago;
+        private readonly IRepositorioFormaPago _repositorioFormaPago;
+        private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
+        private readonly IRepositoriodetordencompra _repositoriodetordencompra;
 
-        public EncRecepcion(IRepositorioEncrecepcion RepositorioEncrecepcion)
+        public EncRecepcion(IRepositorioEncrecepcion RepositorioEncrecepcion, IRepositorioencordencompra repositorioencordencompra)
         {
 
             this._repositorioEncrecepcion = RepositorioEncrecepcion;
+            _repositorioencordencompra = repositorioencordencompra;
 
         }
 
@@ -57,10 +68,52 @@ namespace AQUA_CORE.Controllers.Compras
 
         }
 
-        public async Task<IActionResult> Crear()
+        public async Task<IActionResult> Crear(int IDOrdenCompra)
         {
 
-            return View();
+            var oc = await _repositorioencordencompra.ObtenerDetalle(IDOrdenCompra);
+            encrecepcion re = new encrecepcion();
+            re.Fecha = DateTime.Now;
+            re.IDProveedor= oc.IDProveedor;
+            re.IDMetodoPago= oc.IDMetodoPago;
+            re.IDFormaPago= oc.IDFormaPago;
+            re.IDCondicionesPago= oc.IDCondicionesPago;
+            re.IDUsoCFDI = oc.IDUsoCFDI;
+
+            var proveedores = await _repositorioProveedores.ObtenerListado();
+            ViewBag.IDProveedores = proveedores;
+
+
+            var listaestausoCFDI = await _repositorioUsoCFDI.ObtenerListado();
+            ViewBag.IDUsoCFDI = listaestausoCFDI;
+
+            var listaMetodoPago = await _repositorioMetodoPago.ObtenerListado();
+            ViewBag.IDMetodoPago = listaMetodoPago;
+
+            var listaformapago = await _repositorioFormaPago.ObtenerListado();
+            ViewBag.IDFormaPago = listaformapago;
+
+            var listacondicionespago = await _repositorioCondicionesPago.ObtenerListado();
+            ViewBag.IDCondicionesPago = listacondicionespago;
+
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var detalleOC = await _repositoriodetordencompra.ObtenerListado(oc.IDOrdenCompra);
+
+            //foreach (detordencompra d in detalleOC)
+            //{
+            //    var rutaDetalleC = await _repositorioCarritoR.ObtenerDetalleCarritoR(userId, d.IDDetRequisicion);
+
+            //    if (rutaDetalleC == null)
+            //    {
+            //        CarritoRequi carrito = new CarritoRequi
+            //        {
+
+            //        }
+            //    }
+            //}
+
+            return View(re);
         }
 
 

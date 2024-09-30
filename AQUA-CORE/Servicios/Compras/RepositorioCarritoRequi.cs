@@ -400,7 +400,7 @@ namespace AQUA_CORE.Servicios.Compras
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM carritorequi WHERE usuario ='@Value1'";
+                    string deleteQuery = "DELETE FROM carritorequi WHERE usuario =@Value1";
                     //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
