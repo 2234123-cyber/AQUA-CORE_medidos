@@ -1,0 +1,64 @@
+﻿
+<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    @model AQUA_CORE.Models.Algoritmos
+
+    @{
+        ViewData["Title"] = "Crear";
+        Layout = "~/Views/shared/Catalogos.cshtml";
+    }
+    
+    <div class="card-mt">
+        <div class="card-header">Crear Nueva Ruta</div>
+        <div class="card-body">
+
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="Crear">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+              
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Descrip" class="control-label">Descripción</label>
+                    <input asp-for="Descrip" class="form-control" placeholder="Ingresar la descripción" />
+                    <span asp-validation-for="Descrip" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Accion" class="control-label">Acción</label>
+                    <input asp-for="Accion" class="form-control" placeholder="Ingresar la Acción" />
+                    <span asp-validation-for="Accion" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="nodemeses" class="control-label">Número de Meses</label>
+                    <input asp-for="nodemeses" class="form-control" placeholder="Ingresar el número de meses" />
+                    <span asp-validation-for="nodemeses" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="cambiarestadoa" class="control-label">Cambiar de Estado</label>
+                    <input asp-for="cambiarestadoa" class="form-control" placeholder="Ingresar el Cambio de Estado" />
+                    <span asp-validation-for="cambiarestadoa" class="text-danger"></span>
+                </div>
+
+                <br>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Crear" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+             <partial name="_ValidationScriptsPartial" />
+             /*se hace uso de la librería JQuery*/
+        }
+    }
