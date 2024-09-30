@@ -185,15 +185,22 @@
 
 
                             <td>
-                                <!-- editar -->
-                                <a asp-action="Editar" asp-controller="GetConceptos" asp-route-id="@item.idcarrito" class="btn btn-sm btn-outline-primary" title="Editar">
-                                    <i class="fas fa-edit"></i>
-                                </a>
 
-                                <a class="edit" onclick="ActualizarCarrito(@item.idcarrito,@contador )">
-                                    <i class="fa fa-save" style="font-size: 15px;"></i>
+                                <a class="edit" onclick="ActualizarCarrito(@item.idcarrito,@contador)" title="Guardar Modificacón">
+                                    <i class="fa fa-save"></i>
 
                                 </a>
+
+                              @*   @foreach (var item in Model.CarritoRequi) // 'Model' contiene la lista de CarritoRequi
+                                {
+                                    <li id="registro_@item.IDCarrito">
+                                        // Usa 'item' para acceder a las propiedades
+                                        <button onclick="eliminar(@item.IDCarrito)" class="btn btn-danger btn-sm" title="Eliminar">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </li>
+                                } *@
+
 
                             </td>
 
@@ -300,3 +307,29 @@
         });
     }
 </script>
+
+
+<script>
+    function eliminar(id) {
+
+        $.ajax({
+            url: '@Url.Action("ConfirmarEliminacion", "EncOrdenCompra")',
+            type: 'POST',
+            data: { id: id },
+            success: function (result) {
+                if (result.success) {
+    @*  alert(result.message); *@
+                        // Actualiza la vista, eliminar la fila de una tabla
+                        $("#sector_" + id).remove();
+                } else {
+                    alert(result.message);
+                }
+            },
+            error: function () {
+                alert("Error al procesar la solicitud.");
+            }
+        });
+
+    }
+</script>
+

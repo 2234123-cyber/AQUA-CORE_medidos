@@ -33,6 +33,56 @@ namespace AQUA_CORE.Servicios.Compras
 
 
 
+        //public async Task<IEnumerable<MovimientosKardex>> ObtenerListado(int idConcepto, int idAlmacen)
+        //{
+        //    List<MovimientosKardex> listado = new List<MovimientosKardex>();
+        //    try
+        //    {
+        //        using (MySqlConnection connection = new MySqlConnection(connectionString))
+        //        {
+        //            await connection.OpenAsync();
+        //            string selectQuery = "SELECT * FROM movimientoskardex WHERE IDConcepto = @idConcepto AND IDAlmacen = @idAlmacen";
+        //            using (var selectCommand = new MySqlCommand(selectQuery, connection))
+        //            {
+        //                selectCommand.Parameters.AddWithValue("@idConcepto", idConcepto);
+        //                selectCommand.Parameters.AddWithValue("@idAlmacen", idAlmacen);
+
+        //                using (var reader = await selectCommand.ExecuteReaderAsync())
+        //                {
+        //                    while (await reader.ReadAsync())
+        //                    {
+        //                        MovimientosKardex objMovimientosKardex = new MovimientosKardex
+        //                        {
+        //                            IDMovimiento = (int)reader["IDMovimiento"],
+        //                            Fecha = (DateTime)reader["Fecha"],
+        //                            IDConcepto = (int)reader["IDConcepto"],
+        //                            Accion = (string)reader["Accion"],
+        //                            cantidad = (decimal)reader["cantidad"],
+        //                            Documento = (string)reader["Documento"],
+        //                            NoDocumento = (int)reader["NoDocumento"],
+        //                            Lote = (string)reader["Lote"],
+        //                            IDAlmacen = (int)reader["IDAlmacen"],
+        //                            TipoOperacion = (string)reader["TipoOperacion"],
+        //                            acumulado = (decimal)reader["acumulado"],
+        //                            observacion = (string)reader["observacion"],
+        //                            Usuario = (string)reader["Usuario"]
+        //                        };
+        //                        listado.Add(objMovimientosKardex);
+        //                    }
+        //                }
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+        //    }
+        //    return listado;
+        //}
+
+
+
+
         public async Task<IEnumerable<MovimientosKardex>> ObtenerListado(int idConcepto, int idAlmacen)
         {
             List<MovimientosKardex> listado = new List<MovimientosKardex>();
@@ -41,7 +91,15 @@ namespace AQUA_CORE.Servicios.Compras
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string selectQuery = "SELECT * FROM movimientoskardex WHERE IDConcepto = @idConcepto AND IDAlmacen = @idAlmacen";
+
+                    string selectQuery = @"
+                    SELECT mk.*, c.Descripcion AS DescripcionConcepto, a.Nombre_almacen AS NombreAlmacen
+                    FROM movimientoskardex mk
+                    JOIN conceptoscxc c ON mk.IDConcepto = c.Id_Concepto
+                    JOIN c_almacenes a ON mk.IDAlmacen = a.IDAlmacenes
+                    WHERE mk.IDConcepto = @idConcepto
+                    AND mk.IDAlmacen = @idAlmacen";
+
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
                         selectCommand.Parameters.AddWithValue("@idConcepto", idConcepto);
@@ -65,7 +123,9 @@ namespace AQUA_CORE.Servicios.Compras
                                     TipoOperacion = (string)reader["TipoOperacion"],
                                     acumulado = (decimal)reader["acumulado"],
                                     observacion = (string)reader["observacion"],
-                                    Usuario = (string)reader["Usuario"]
+                                    Usuario = (string)reader["Usuario"],
+                                    DescripcionConcepto = (string)reader["DescripcionConcepto"], // atributo consulta
+                                    NombreAlmacen = (string)reader["NombreAlmacen"] // atributo consulta
                                 };
                                 listado.Add(objMovimientosKardex);
                             }
@@ -79,6 +139,7 @@ namespace AQUA_CORE.Servicios.Compras
             }
             return listado;
         }
+
 
 
 

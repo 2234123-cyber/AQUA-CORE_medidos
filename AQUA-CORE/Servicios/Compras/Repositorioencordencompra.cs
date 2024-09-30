@@ -24,11 +24,16 @@ namespace AQUA_CORE.Servicios.Compras
         Task<encordencompra> ObtenerDetalle(int id);
         Task<Vencordencompra> VObtenerDetalle(int id);
 
+        Task<CarritoRequi> VObtenerDetalles(int id);
+
         Task<IEnumerable<vdetordencompra>> VObtenerDetalleAsync(int id);
 
         Task CancelarAsync(int id);
+        Task EliminarAsync(int id);
 
-      
+        Task AutorizarOrdenCompraAsync(int id);
+
+        Task<encordencompra> ObtenerOrdenPorIdAsync(int id);
 
     }
 
@@ -533,6 +538,164 @@ namespace AQUA_CORE.Servicios.Compras
             }
 
             return listado;
+        }
+
+
+
+
+        public async Task<CarritoRequi> VObtenerDetalles(int id)
+        {
+            CarritoRequi encrequi = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM carritorequi WHERE IDCarrito = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                encrequi = new CarritoRequi
+
+                                {
+                                    IDCarrito = (int)reader["IDCarrito"],
+                                    IDRequisicion = (int)reader["IDRequisicion"],
+                                    IDConcepto = (int)reader["IDConcepto"],
+                                    Cantidad = (decimal)reader["Cantidad"],
+                                    Costo = (decimal)reader["Costo"],
+                                    Importe = (decimal)reader["Importe"],
+                                    Nota = (string)reader["Nota"],
+                                    Usuario = (string)reader["Usuario"],
+                                    IDDetExterna = (int)reader["IDDetExterna"]
+                                    
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return encrequi;
+        }
+
+
+        public async Task EliminarAsync(int id)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string deleteQuery = "DELETE FROM carritorequi WHERE IDCarrito = @Value1";
+                    //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
+
+                    using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
+                    {
+                        deleteCommand.Parameters.AddWithValue("@Value1", id);
+                        //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
+                        await deleteCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
+            {
+                Console.WriteLine($"El sector con la clave '{id}' no existe.");
+            }
+            catch (MySqlException ex)
+            {
+                Console.WriteLine($"Error al eliminar el sector: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
+            }
+        }
+
+
+
+
+        public async Task AutorizarOrdenCompraAsync(int id)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    // Actualiza el estado de la orden de compra
+                    string updateEncOrdenQuery = "UPDATE encordencompra SET Status = 'Autorizado' WHERE IDOrdenCompra = @IDOrdenCompra";
+                    using (var updateEncOrdenCommand = new MySqlCommand(updateEncOrdenQuery, connection))
+                    {
+                        updateEncOrdenCommand.Parameters.AddWithValue("@IDOrdenCompra", id);
+                        await updateEncOrdenCommand.ExecuteNonQueryAsync();
+                    }
+
+                    // Actualiza el estado de los detalles de la orden
+                    string updateDetOrdenQuery = "UPDATE detordencompra SET Status = 'Autorizado' WHERE IDOrdenCompra = @IDOrdenCompra"; // Asegúrate de que esto coincida con la clave foránea
+                    using (var updateDetOrdenCommand = new MySqlCommand(updateDetOrdenQuery, connection))
+                    {
+                        updateDetOrdenCommand.Parameters.AddWithValue("@IDOrdenCompra", id);
+                        await updateDetOrdenCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al autorizar la orden de compra: {ex.Message}");
+            }
+        }
+
+
+
+        public async Task<encordencompra> ObtenerOrdenPorIdAsync(int id)
+        {
+            encordencompra orden = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM encordencompra WHERE IDOrdenCompra = @IDOrdenCompra";
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@IDOrdenCompra", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                orden = new encordencompra
+                                {
+                                    IDOrdenCompra = (int)reader["IDOrdenCompra"]
+                                    // Mapea las demás propiedades
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener la orden de compra: {ex.Message}");
+            }
+
+            return orden;
         }
 
 

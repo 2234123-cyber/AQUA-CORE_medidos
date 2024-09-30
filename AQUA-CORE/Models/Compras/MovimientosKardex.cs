@@ -81,5 +81,10 @@ namespace AQUA_CORE.Models
         [Required(ErrorMessage = "El campo Usuario es requerido")]
         public String Usuario { get; set; }
 
+
+        // se añade nuevas atributos para almacenarlas y luego mostrarlas
+        public string DescripcionConcepto { get; set; }
+        public string NombreAlmacen { get; set; }
+
     }
 }

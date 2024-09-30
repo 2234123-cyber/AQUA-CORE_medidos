@@ -47,15 +47,15 @@ namespace AQUA_CORE.Controllers.Almacenes
         {
             try
             {
-
+                // Obtener listado de movimientos, que ahora incluye desConcepto y nombreAlmacen
                 var listadoMovimientos = await _repositorioMovimientosKardex.ObtenerListado(idConcepto, idAlmacen);
 
-                //obtener la descripcion del almacen
-                //obtener la descripcion del concepto
-
-             
-                ViewBag.Concepto = idConcepto;
-                ViewBag.Almacen = idAlmacen;
+                // Obtener la primera descripción del concepto y del almacén
+                if (listadoMovimientos.Any())
+                {
+                    ViewBag.Concepto = listadoMovimientos.First().DescripcionConcepto;
+                    ViewBag.Almacen = listadoMovimientos.First().NombreAlmacen;
+                }
 
                 return View(listadoMovimientos);
             }
@@ -65,6 +65,7 @@ namespace AQUA_CORE.Controllers.Almacenes
                 Console.WriteLine($"Error al obtener movimientos del Kardex: {ex.Message}");
                 return View("Error");
             }
+
         }
 
 
