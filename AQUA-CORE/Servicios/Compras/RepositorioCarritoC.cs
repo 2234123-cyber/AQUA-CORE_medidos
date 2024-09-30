@@ -22,7 +22,7 @@ namespace AQUA_CORE.Servicios.Compras
         Task ModificarAsync(CarritoC objCarritoC);
         Task<CarritoC> ObtenerDetalleAsync(int id);
         Task EliminarAsync(int id);
-
+        
 
 
     }
@@ -375,7 +375,7 @@ namespace AQUA_CORE.Servicios.Compras
         }
 
 
-
+       
 
 
     }

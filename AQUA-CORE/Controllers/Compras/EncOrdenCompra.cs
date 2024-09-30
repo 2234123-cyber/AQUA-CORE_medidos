@@ -27,6 +27,7 @@ using System.Security.Claims;
 using AQUA_CORE.Servicios.Compras;
 using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 using AQUA_CORE.Servicios.Inventario;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace AQUA_CORE.Controllers
 {
@@ -743,77 +744,134 @@ namespace AQUA_CORE.Controllers
 
 
         //CREAR OC DESDE  VARIAS REQUI
-        public async Task<IActionResult> CrearOCV(int IDRequisicion)
+        public async Task<IActionResult> CrearOCV(int IDRequisicion=0)
         {
-            var enc = await _repositoriorequisicion.ObtenerDetalle(IDRequisicion);
-            var proveedor = await _repositorioProveedor.ObtenerDetalleAsync(enc.IDProveedor);
-
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            bool existeR = false;
+            var carritoR = await _repositorioCarritoR.ObtenerListado(userId);
+            foreach (CarritoRequi c in carritoR)
+            {
+                if (c.IDRequisicion == IDRequisicion)
+                {
+                    existeR = true;
+                }
+            }
+          
+            ViewBag.Cuenta = carritoR.Count();
+            if (IDRequisicion!=0)
+            {
+               
 
-            // Obtener los conceptos desde el repositorio de carrito
-            var conceptosCarrito = await _repositorioCarritoC.ObtenerListadoV(userId);
-            ViewBag.Carrito = conceptosCarrito;
-            IEnumerable<SelectListItem> listado = await _repositorioProveedores.GetComboProveedores(enc.IDProveedor);
-            ViewBag.Proveedores = listado;
-            ViewData["Proveedores"] = listado;
+                //generar condicion de que si es distinto proveedor no dejar ingresar
 
-            IEnumerable<SelectListItem> listadoMP = await _repositorioMetodoPago.getcombo(proveedor.IDMetodoPago);
-            ViewBag.Metodopago = listadoMP;
+                var enc = await _repositoriorequisicion.ObtenerDetalle(IDRequisicion);
 
-            IEnumerable<SelectListItem> listadoCP = await _repositorioCondicionesPago.GetCombo(proveedor.IDCondicionesPago);
-            ViewBag.CondicionesPago = listadoCP;
+                var proveedor = await _repositorioProveedor.ObtenerDetalleAsync(enc.IDProveedor);
 
-            IEnumerable<SelectListItem> listadoFP = await _repositorioFormaPago.getcombo(proveedor.IDFormaPago);
-            ViewBag.FormaPago = listadoFP;
+                IEnumerable<SelectListItem> listado = await _repositorioProveedores.GetComboProveedores(enc.IDProveedor);
+                ViewBag.Proveedores = listado;
+                ViewData["Proveedores"] = listado;
+                IEnumerable<SelectListItem> listadoMP = await _repositorioMetodoPago.getcombo(proveedor.IDMetodoPago);
+                ViewBag.Metodopago = listadoMP;
 
-            IEnumerable<SelectListItem> listadoUCFDI = await _repositorioUsoCFDI.getcombo(proveedor.IDUsoCFDI);
-            ViewBag.UsoCFDI = listadoUCFDI;
+                IEnumerable<SelectListItem> listadoCP = await _repositorioCondicionesPago.GetCombo(proveedor.IDCondicionesPago);
 
-            ///
-            //var rutaDetalle = await _repositoriodetrequisicion.ObtenerListado(enc.IDRequisicion);
-            //try
-            //{
+                ViewBag.CondicionesPago = listadoCP;
 
-            //    List<CarritoRequi> listaresultado = new List<CarritoRequi>();
+                IEnumerable<SelectListItem> listadoFP = await _repositorioFormaPago.getcombo(proveedor.IDFormaPago);
+                ViewBag.FormaPago = listadoFP;
 
+                IEnumerable<SelectListItem> listadoUCFDI = await _repositorioUsoCFDI.getcombo(proveedor.IDUsoCFDI);
+                ViewBag.UsoCFDI = listadoUCFDI;
 
-            //    decimal sumaimporte = 0;
-            //    foreach (Detrequisicion c in rutaDetalle)
-            //    {
+                encordencompra orden = new encordencompra();
+                orden.Fecha = DateTime.Now;
+                orden.Observacion = "";
+                orden.IDProveedor = enc.IDProveedor;
+                orden.IDMetodoPago = enc.IDMetodoPago;
+                orden.IDFormaPago = enc.IDFormaPago;
+                orden.IDCondicionesPago = enc.IDCondicionesPago;
+                orden.IDUsoCFDI = enc.IDUsoCFDI;
 
-            //        CarritoRequi elementoSelect = new CarritoRequi
-            //        {
+                var detalleRequi = await _repositoriodetrequisicion.ObtenerListado(IDRequisicion);
 
-            //            //IDRequisicion = nuevoRegistro,
-            //            //IDConcepto = c.IDConcepto,
-            //            //Cantidad = c.Cantidad,
-            //            //Costo = c.Precio,
-            //            //Descuento = 0,
-            //            //Importe = (c.Cantidad * c.Precio),
-            //            //IVA = false,
-            //            //ImporteIVA = 0,
-            //            //ImporteTotal = (c.Cantidad * c.Precio),
-            //            //Nota = c.Nota,
-            //            //IDRubro = 0,
-            //            //Suministro = 0,
-            //            //Status = "Activo",
-            //            //Rubro = " "
+                foreach (Detrequisicion d in detalleRequi)
+                {
+                    var rutaDetalleC = await _repositorioCarritoR.ObtenerDetalleCarritoR(userId, d.IDDetRequisicion);
 
-            //        };
+                    if (rutaDetalleC == null)
+                    {
+                        CarritoRequi carrito = new CarritoRequi
+                        {
 
-            //        //listaresultado.Add(elementoSelect);
-            //        //await _repositorioDetrequisicion.CrearAsync(elementoSelect);
+                            IDRequisicion = d.IDRequisicion,
+                            IDConcepto = d.IDConcepto,
+                            Cantidad = d.Cantidad,
+                            Costo = d.Costo,
+                            Importe = (d.Cantidad * d.Importe),
+                            Nota = d.Nota,
+                            Usuario = userId,
+                            IDDetExterna = d.IDDetRequisicion
+                        };
 
+                        if (!existeR)
+                        {
+                            await _repositorioCarritoR.CrearAsync(carrito);
 
-            //    }
+                        }
 
-            //}
-            //catch (Exception e)
-            //{
+                    }
 
-            //}
+                }
+                var conceptosCarrito = await _repositorioCarritoR.ObtenerListadoV(userId);
+                ViewBag.Carrito = conceptosCarrito;
 
-            return View();
+                var totales = await _repositorioTotales.ObtenerTotalesCarritoR(userId);
+                ViewBag.sumatoria = totales;
+
+                return View(orden);
+
+            }
+            else
+            {
+
+                //eliminar datos carrito
+                await _repositorioCarritoR.EliminarPartidas(userId);
+
+              
+
+                IEnumerable<SelectListItem> listado = await _repositorioProveedores.GetComboProveedores();
+                ViewBag.Proveedores = listado;
+                ViewData["Proveedores"] = listado;
+
+                IEnumerable<CMetodopago> listadoMP = await _repositorioMetodoPago.ObtenerListado();
+                ViewBag.Metodopago = listadoMP;
+
+                IEnumerable<CCondicionesPago> listadoCP = await _repositorioCondicionesPago.ObtenerListado();
+
+                ViewBag.CondicionesPago = listadoCP;
+
+                IEnumerable<CFormapago> listadoFP = await _repositorioFormaPago.ObtenerListado();
+                ViewBag.FormaPago = listadoFP;
+
+                IEnumerable<CUsocfdi> listadoUCFDI = await _repositorioUsoCFDI.ObtenerListado();
+                ViewBag.UsoCFDI = listadoUCFDI;
+
+                encordencompra orden = new encordencompra();
+                orden.Fecha = DateTime.Now;
+                orden.Observacion = "";
+
+                var conceptosCarrito = await _repositorioCarritoR.ObtenerListadoV(userId);
+                ViewBag.Carrito = conceptosCarrito;
+
+                var totales = await _repositorioTotales.ObtenerTotalesCarritoR(userId);
+                ViewBag.sumatoria = totales;
+
+                return View(orden);
+            }
+           
+
+           
         }
 
 

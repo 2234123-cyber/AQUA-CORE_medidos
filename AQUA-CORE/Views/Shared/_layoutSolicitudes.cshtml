@@ -39,8 +39,10 @@
 
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Index")">Solicitudes</a>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" asp-controller="SolicitudesController" asp-action="Index" role="button">
+                                Solicitudes
+                            </a>
                         </li>
 
                         <li class="nav-item dropdown">
@@ -48,10 +50,10 @@
                                 Reportes
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">creados</a></li>
-                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Autorizados</a></li>
-                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Contratos</a></li>
-                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Rechazados</a></li>
+                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Creadas</a></li>
+                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Autorizadas</a></li>
+                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Contratatadass</a></li>
+                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Rechazadas</a></li>
 
                             </ul>
                         </li>

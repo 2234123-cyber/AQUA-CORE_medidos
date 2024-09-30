@@ -18,9 +18,23 @@ public partial class CGiro
     [Required(ErrorMessage = "El campo Descripción es requerido")]
     public string Descripcion { get; set; } = null!;
 
-    [Required(ErrorMessage = "El campo Número de Usuarios es requerido")]
-    public decimal N_Usuarios { get; set; }
-
-    [Required(ErrorMessage = "El campo Promedio Anual es requerido")]
-    public decimal pro_anual { get; set; }
 }
+public partial class VCGiro: CGiro
+{
+    private Int64? n_Usuario;
+
+    public Int64 N_Usuarios
+    {
+        get
+        {
+            // Si n_Usuario es nulo o menor que 0, retornar 0
+            return n_Usuario.HasValue && n_Usuario >= 0 ? n_Usuario.Value : 0;
+        }
+        set
+        {
+            // Asignar el valor proporcionado
+            n_Usuario = value;
+        }
+    }
+}
+

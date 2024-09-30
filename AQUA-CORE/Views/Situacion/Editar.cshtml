@@ -19,12 +19,18 @@
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <input type="hidden" asp-for="Clave" />
 
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Situacion" class="control-label">Situación</label>
-                    <input asp-for="Situacion" class="form-control" />
-                    <p class="help-block">Editar la descripción de la situación</p>
-                    <span asp-validation-for="Situacion" class="text-danger"></span>
-                </div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Letra" class="control-label">Clave de la Situación</label>
+                            <input asp-for="Letra" class="form-control"  />
+                            <span asp-validation-for="Letra" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Situacion" class="control-label">Situación</label>
+                            <input asp-for="Situacion" class="form-control" />
+                            <span asp-validation-for="Situacion" class="text-danger"></span>
+                        </div>
 
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Algoritmo" class="control-label">Algoritmo</label>

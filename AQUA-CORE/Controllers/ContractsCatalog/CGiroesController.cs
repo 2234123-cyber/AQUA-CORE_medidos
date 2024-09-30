@@ -190,7 +190,7 @@ namespace AQUA_CORE.Controllers
             try
             {
                 var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
-                var giroVista = await _repositoriogiro.ObtenerListado();
+                var giroVista = await _repositoriogiro.ObtenerListadov();
                 var stream = await _repositoriogiro.GenerarCatalogoExcelAsync(giroVista, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_giro.xlsx");

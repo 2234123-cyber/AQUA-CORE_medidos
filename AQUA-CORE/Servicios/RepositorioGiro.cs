@@ -16,13 +16,15 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(CGiro objGiro);
         Task<IEnumerable<CGiro>> ObtenerListado();
 
+        Task<IEnumerable<VCGiro>> ObtenerListadov();
+
         Task<IEnumerable<SelectListItem>> getcombo(int id);
         Task<CGiro> VerificarExistenciaAsync(string codgir);
         Task ModificarAsync(CGiro objGiro);
         Task<CGiro> ObtenerDetalleAsync(int idGiro);
         Task EliminarAsync(int idGiro);
 
-        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CGiro> giros, string nombreEmpresa);
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VCGiro> giros, string nombreEmpresa);
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -49,7 +51,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM  c_giro"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM  c_giro order by Descripcion"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -64,9 +66,55 @@ namespace AQUA_CORE.Servicios
 
                                     IDCodGir = (int)reader["IDCodGir"],
                                     codgir = (string)reader["codgir"],
+                                    Descripcion = (string)reader["Descripcion"]
+                                
+
+                                };
+
+                                listado.Add(objGiro);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        public async Task<IEnumerable<VCGiro>> ObtenerListadov()
+        {
+            List<VCGiro> listado = new List<VCGiro>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM  vgiro"; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                VCGiro objGiro = new VCGiro
+
+                                {
+                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                    IDCodGir = (int)reader["IDCodGir"],
+                                    codgir = (string)reader["codgir"],
                                     Descripcion = (string)reader["Descripcion"],
-                                    N_Usuarios = (decimal)reader["N_Usuarios"],
-                                    pro_anual = (decimal)reader["pro_anual"]
+                                    N_Usuarios = (Int64)reader["N_Usuarios"]
 
                                 };
 
@@ -144,7 +192,7 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO c_giro (codgir, Descripcion,N_Usuarios,pro_anual) VALUES (@Value2, @Value3, @Value4, @Value5)";
+                string insertQuery = "INSERT INTO c_giro (codgir, Descripcion) VALUES (@Value2, @Value3)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -152,8 +200,7 @@ namespace AQUA_CORE.Servicios
                     //Reemplazar con el modelo recibido de acuerdo al caso
                     insertCommand.Parameters.AddWithValue("@Value2", objGiro.codgir);
                     insertCommand.Parameters.AddWithValue("@Value3", objGiro.Descripcion);
-                    insertCommand.Parameters.AddWithValue("@Value4", objGiro.N_Usuarios);
-                    insertCommand.Parameters.AddWithValue("@Value5", objGiro.pro_anual);
+                 
 
                     await insertCommand.ExecuteNonQueryAsync();
                 }
@@ -182,9 +229,8 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDCodGir = (int)reader["IDCodGir"],
                                     codgir = (string)reader["codgir"],
-                                    Descripcion = (string)reader["Descripcion"],
-                                    N_Usuarios = (decimal)reader["N_Usuarios"],
-                                    pro_anual = (decimal)reader["pro_anual"]
+                                    Descripcion = (string)reader["Descripcion"]
+                                   
                                 };
                             }
                         }
@@ -207,7 +253,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE  c_giro SET codgir = @Value2, Descripcion = @Value3, N_Usuarios = @Value4, pro_anual = @Value5 WHERE IDCodGir = @Value1";
+                    string updateQuery = "UPDATE  c_giro SET codgir = @Value2, Descripcion = @Value3, N_Usuarios = @Value4 WHERE IDCodGir = @Value1";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -216,8 +262,7 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@Value1", objGiro.IDCodGir);
                         updateCommand.Parameters.AddWithValue("@Value2", objGiro.codgir);
                         updateCommand.Parameters.AddWithValue("@Value3", objGiro.Descripcion);
-                        updateCommand.Parameters.AddWithValue("@Value4", objGiro.N_Usuarios);
-                        updateCommand.Parameters.AddWithValue("@Value5", objGiro.pro_anual);
+                       
 
 
 
@@ -258,9 +303,8 @@ namespace AQUA_CORE.Servicios
 
                                     IDCodGir = (int)reader["IDCodGir"],
                                     codgir = (string)reader["codgir"],
-                                    Descripcion = (string)reader["Descripcion"],
-                                    N_Usuarios = (decimal)reader["N_Usuarios"],
-                                    pro_anual = (decimal)reader["pro_anual"]
+                                    Descripcion = (string)reader["Descripcion"]
+                                  
 
 
                                 };
@@ -314,7 +358,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CGiro> giros, string nombreEmpresa)
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VCGiro> giros, string nombreEmpresa)
         {
             try
             {
@@ -356,7 +400,7 @@ namespace AQUA_CORE.Servicios
                     worksheet.Cells[5, 2].Value = "Código de Giro";
                     worksheet.Cells[5, 3].Value = "Descripción";
                     worksheet.Cells[5, 4].Value = "Número de usuarios";
-                    worksheet.Cells[5, 5].Value = "Promedio Anual";
+
 
                     // Establecer estilo para el encabezado
                     using (var range = worksheet.Cells["A5:E5"])
@@ -377,7 +421,7 @@ namespace AQUA_CORE.Servicios
                         worksheet.Cells[row, 2].Value = giro.codgir;
                         worksheet.Cells[row, 3].Value = giro.Descripcion;
                         worksheet.Cells[row, 4].Value = giro.N_Usuarios;
-                        worksheet.Cells[row, 5].Value = giro.pro_anual;
+                        
 
                         row++;
                     }

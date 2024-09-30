@@ -25,7 +25,7 @@
     <div class="wrapper">
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark justify-content-center">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-controller="Catalogos" asp-action="Calles">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Menu">
                     <img src="~/imagenes/Fulllogo_dark.jpg" alt="Logo" width="110" height="80">
                 </a>
             </div>
@@ -37,18 +37,7 @@
                 </button>
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" asp-controller="Catalogos" asp-action="Calles" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Solicitudes
-                            </a>
-                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Lista de solicitudes</a></li>
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Crear una solicitud</a></li>
-
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Resumen de solicitudes</a></li>
-                                <li><a class="dropdown-item" asp-controller="Catalogos" asp-action="Calles">Excel de solicitudes</a></li>
-                            </ul>
-                        </li>
+                        
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" asp-controller="Catalogos" asp-action="Calles" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 Padron de usuarios
@@ -65,8 +54,10 @@
                                
                             </ul>
                         </li>
-                       
 
+                        <a class="nav-link " asp-controller="Padron" asp-action="DashBoard" id="navbarDropdown" role="button"  >
+                            DashBoard
+                        </a>
                     </ul>
                 </div>
             </div>
