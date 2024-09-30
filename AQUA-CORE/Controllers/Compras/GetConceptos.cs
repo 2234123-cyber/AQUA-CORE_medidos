@@ -232,40 +232,12 @@ namespace AQUA_CORE.Controllers
 
 
 
-        public async Task<IActionResult> Eliminar(int id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            try
-            {
-                var sector = await _repositorioCarritoC.ObtenerDetalleAsync(id);
-                if (sector == null)
-                {
-                    return NotFound();
-                }
-
-                var concepto = await _repositorioConceptos.ObtenerDetalleAsync(sector.IDConcepto);
-                ViewBag.Concepto = concepto.Descripcion;
-                return View(sector);
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al intentar cargar el sector para eliminación: {ex.Message}";
-                return View("Error");
-            }
-        }
-
-
-        [HttpPost, ActionName("Eliminar")]
-        [ValidateAntiForgeryToken]
+        [HttpPost]
         public async Task<IActionResult> ConfirmarEliminacion(int id)
         {
-            if (id == null)
+            if (id == 0) // id == 0 ya que id es de tipo int
             {
-                return NotFound();
+                return Json(new { success = false, message = "El ID no es válido." });
             }
 
             try
@@ -273,18 +245,18 @@ namespace AQUA_CORE.Controllers
                 var sector = await _repositorioCarritoC.ObtenerDetalleAsync(id);
                 if (sector == null)
                 {
-                    return NotFound();
+                    return Json(new { success = false, message = "El sector no existe." });
                 }
 
                 await _repositorioCarritoC.EliminarAsync(id);
-                return RedirectToAction(nameof(CarritoC));
+                return Json(new { success = true, message = "El sector ha sido eliminado exitosamente." });
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al eliminar el sector: {ex.Message}";
-                return View("Error");
+                return Json(new { success = false, message = $"Error al eliminar el sector: {ex.Message}" });
             }
         }
+
 
         [HttpPost]
         public async Task<IActionResult> Edititem (int id, decimal cantidad, string nota, decimal precio)

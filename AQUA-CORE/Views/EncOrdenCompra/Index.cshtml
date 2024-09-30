@@ -157,20 +157,27 @@
                                         @* documento siguiente *@
                                     </td>
                                     <td>
+                                        
                                         <a asp-action="Detalles" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-secondary">
                                             <i class="fas fa-info-circle"></i> Detalles
                                         </a>
                                         @{
                                             if (item.Status == "Inactivo")
                                             {
-                                                <a asp-action="Autorizar" asp-controller="EncOrdenCompra" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-success">
-                                                    <i class="fa fa-chek"></i> Autorizar
-                                                </a>
+                                                <form asp-action="Autorizar"
+                                                      asp-controller="EncOrdenCompra"
+                                                      asp-route-id="@item.IDOrdenCompra"
+                                                      method="post" class="d-inline-block">
+                                                      
+                                                    <button type="submit" class="btn btn-outline-success">
+                                                        <i class="fas fa-check-circle me-1"></i> Autorizar Orden
+                                                    </button>
+                                                </form>
                                             }
                                             if(item.Status=="Autorizado")
                                             {
-                                                <a asp-action="Crear" asp-controller="EncRecepcion" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-warning">
-                                                    <i class="fas fa-box-open"></i> Crear Recepción
+                                                <a asp-action="Crear" asp-controller="EncRecepcion" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-success">
+                                                    <i class="fas fa-plus-circle me-1"></i> Crear Recepción
                                                 </a>
                                             }
                                             if (item.Status != "Cancelado" && item.Status!="Finalizado")
@@ -180,10 +187,7 @@
                                                 </a>
                                             }
                                         }
-                                       
-                                        
-                                      
-
+                                                                                                          
                                        
                                     </td>
                                 </tr>
@@ -238,4 +242,23 @@
             window.location.href = "@Url.Action("Index")" + "?page=" + page;
         }
     });
+</script>
+
+
+<script>
+    function autorizarOrden(idOrdenCompra) {
+      
+            $.ajax({
+                url: '/EncOrdenCompra/Autorizar/' + idOrdenCompra,
+                type: 'POST',
+                success: function (result) {
+                    alert('Orden autorizada exitosamente.');
+                    location.reload(); // Actualiza la página después de la autorización
+                },
+                error: function (xhr, status, error) {
+                    alert('Hubo un error al autorizar la orden.');
+                }
+            });
+        
+    }
 </script>

@@ -41,7 +41,7 @@ namespace AQUA_CORE.Models.Compras
 
 
 
-        public string Observacion { get; set; }
+        public string? Observacion { get; set; }
 
 
 

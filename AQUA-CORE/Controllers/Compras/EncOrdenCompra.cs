@@ -1150,6 +1150,57 @@ namespace AQUA_CORE.Controllers
         }
 
 
+        [HttpPost]
+        public async Task<IActionResult> ConfirmarEliminacion(int id)
+        {
+            if (id == 0)
+            {
+                return Json(new { success = false, message = "El ID no es válido." });
+            }
+
+            try
+            {
+               
+                var registro = await _repositorioencordencompra.VObtenerDetalles(id); 
+                if (registro == null)
+                {
+                    return Json(new { success = false, message = "El registro no existe." });
+                }
+
+                await _repositorioencordencompra.EliminarAsync(id); 
+                return Json(new { success = true, message = "El registro ha sido eliminado exitosamente." });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = $"Error al eliminar el registro: {ex.Message}" });
+            }
+        }
+
+
+
+
+        [HttpPost("autorizar/{id}")]
+        public async Task<IActionResult> Autorizar(int id)
+        {
+            try
+            {
+                var orden = await _repositorioencordencompra.ObtenerOrdenPorIdAsync(id);
+                if (orden == null)
+                {
+                    return NotFound("Orden de compra no encontrada.");
+                }
+
+                await _repositorioencordencompra.AutorizarOrdenCompraAsync(id);
+                return RedirectToAction("Index"); 
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                ModelState.AddModelError("", $"Error al autorizar la orden de compra: {ex.Message}");
+                return View("Error");
+            }
+        }
+
     }
 
 }

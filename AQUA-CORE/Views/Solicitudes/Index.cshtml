@@ -1,8 +1,104 @@
-﻿
+﻿@model IEnumerable<AQUA_CORE.Models.Solicitud.vsolicitudusuario>
+
 @{
-    ViewData["Title"] = "Index";
-    Layout = "~/Views/Shared/_layoutSolicitudes.cshtml";
+    ViewBag.Title = "Listado de Solicitudes";
+    Layout = "_LayoutSolicitudes"; // Asegúrate de tener un Layout adecuado para solicitudes
 }
 
-<h1>Index</h1>
+<div class="table-vigma-container">
+    <div class="card-mt">
+        <div class="card-header">Solicitudes</div>
+        <div class="card-body">
+            <p>
+                <a asp-action="Create" class="btn btn-outline-primary">Agregar Solicitud</a>
+                <a asp-action="GenerarReportePDFSolicitudes" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
+                <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
+            </p>
 
+            <div class="vigma-container">
+                <table class="table-vigma" style="width: 100%;">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">Solicitado Por</th>
+                            <th scope="col">Nombre Propietario</th>
+                            <th scope="col">RFC</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Fecha</th>
+                            <th scope="col">Estatus</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => item.SolicitadoPor)</td>
+                                <td>@Html.DisplayFor(modelItem => item.NombrePropietario)</td>
+                                <td>@Html.DisplayFor(modelItem => item.RFC)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Estado)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Fecha)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Status)</td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@item.IDSolicitud" class="btn btn-outline-primary">Editar</a> |
+                                    <a asp-action="Details" asp-route-id="@item.IDSolicitud" class="btn btn-outline-secondary">Detalles</a>
+                                    @if (item.Status == "Activo")
+                                    {
+                                        <a asp-action="Suspender" asp-route-id="@item.IDSolicitud" class="btn btn-danger">Suspender</a>
+                                    }
+                                    @if (item.Status == "Suspendido")
+                                    {
+                                        <a asp-action="Activar" asp-route-id="@item.IDSolicitud" class="btn btn-success">Activar</a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Paginación -->
+<nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center">
+        @if (ViewBag.TotalPages > 1)
+        {
+            @if (ViewBag.CurrentPage > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1 })" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+            }
+
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
+                    <a class="page-link" href="@Url.Action("Index", new { page = i })">@i</a>
+                </li>
+            }
+
+            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1 })" aria-label="Next">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+            }
+        }
+    </ul>
+</nav>
+
+<script>
+    // Manejar clics en los enlaces de paginación
+    document.querySelectorAll('.pagination .page-link').forEach(link => {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            var href = this.getAttribute('href');
+            window.location.href = href;
+        });
+    });
+</script>
