@@ -37,7 +37,7 @@
 
 
                                 <div class="row">
-                                    <div class="col-md-6 mb-6">
+                                    <div class="col-md-4 mb-4">
                                         <label asp-for="IDTipoUsuario" class="form-label"></label>
                                         <select asp-for="IDTipoUsuario" class="form-select" name="IDTipoUsuario">
                                             <option value="">Seleccione un tipo de usuario</option>
@@ -52,10 +52,35 @@
                                         </select>
                                         <span asp-validation-for="IDTipoUsuario" class="text-danger"></span>
                                     </div>
-                                    <div class="col-md-6 mb-6">
+                                    <div class="col-md-4 mb-4">
                                         <label asp-for="IDTipoContrato" class="form-label"></label>
-                                        <input asp-for="IDTipoContrato" name="IDTipoContrato" id="IDTipoContrato" class="form-control" />
+                                        <select asp-for="IDTipoContrato" class="form-select" name="IDTipoContrato">
+                                            <option value="">Seleccione un tipo de contrato</option>
+
+                                            @if (ViewBag.IDTipoContrato != null)
+                                            {
+                                                foreach (AQUA_CORE.Models.CTipocontrato item in ViewBag.IDTipoContrato)
+                                                {
+                                                    <option value="@item.IDTipoContrato">@item.Descripcion</option>
+                                                }
+                                            }
+                                        </select>
                                         <span asp-validation-for="IDTipoContrato" class="text-danger"></span>
+                                    </div>
+                                    <div class="col-md-4 mb-4">
+                                        <label asp-for="IDEstadoPredio" class="form-label"></label>
+                                        <select asp-for="IDEstadoPredio" class="form-select" name="IDEstadoPredio">
+                                            <option value="">Seleccione un tipo de estado predio</option>
+
+                                            @if (ViewBag.IDEstadoPredio != null)
+                                            {
+                                                foreach (AQUA_CORE.Models.CEstadopredio item in ViewBag.IDEstadoPredio)
+                                                {
+                                                    <option value="@item.idEstado_Predio">@item.Descripcion</option>
+                                                }
+                                            }
+                                        </select>
+                                        <span asp-validation-for="IDEstadoPredio" class="text-danger"></span>
                                     </div>
                                 </div>
 
@@ -121,9 +146,14 @@
                                     </div>
                                 </div>
 
+                                <div class="mb-3">
+                                    <label asp-for="Referencias" class="form-label"></label>
+                                    <input asp-for="Referencias" name="Referencias" id="Referencias" class="form-control" />
+                                    <span asp-validation-for="Referencias" class="text-danger"></span>
+                                </div>
                                 <!-- Colonia, Municipio -->
                                 <div class="row">
-                                    <div class="col-md-6 mb-6">
+                                    <div class="col-md-4 mb-4">
                                         <label asp-for="IDColonia" class="form-label"></label>
                                         <select asp-for="IDColonia" class="form-select" name="IDColonia">
                                             <option value="">Seleccione una colonia</option>
@@ -139,7 +169,25 @@
                                         </select>
                                         <span asp-validation-for="IDColonia" class="text-danger"></span>
                                     </div>
-                                    <div class="col-md-6 mb-6">
+
+                                    <div class="col-md-4 mb-4">
+                                        <label asp-for="IDComunidad" class="form-label"></label>
+                                        <select asp-for="IDComunidad" class="form-select" name="IDComunidad">
+                                            <option value="">Seleccione una comunidad</option>
+
+                                            @if (ViewBag.IDComunidad != null)
+                                            {
+                                                foreach (AQUA_CORE.Models.CComunidades item in ViewBag.IDComunidad)
+                                                {
+                                                    <option value="@item.id_comunidad">@item.comunidad</option>
+                                                }
+                                            }
+
+                                        </select>
+                                        <span asp-validation-for="IDComunidad" class="text-danger"></span>
+                                    </div>
+
+                                    <div class="col-md-4 mb-4">
                                         <label asp-for="IDMunicipio" class="form-label"></label>
                                         <select asp-for="IDMunicipio" class="form-select" name="IDMunicipio">
                                             <option value="">Seleccione un municipio</option>

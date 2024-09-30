@@ -29,12 +29,14 @@ namespace AQUA_CORE.Controllers.Solicitudes
         private readonly IRepositorioColonias _repositorioColonias;
         private readonly IRepositorioMunicipio _repositorioMunicipio;
         private readonly IRepositorioTipoUsuario _repositoriotipousuario;
-
+        private readonly IRepositorioTipoContrato _repositoriotipocontrato;
+        private readonly IRepositorioComunidades _repositoriocomunidades;
+        private readonly IRepositorioEstadopredio _repositorioestadoredio;
         public SolicitudesController(IRepositorioSolicitudUsuario repositorioSolicitud, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService,
             IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago,
             IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
             IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioColonias repositorioColonias,
-            IRepositorioMunicipio repositorioMunicipio, IRepositorioTipoUsuario repositoriotipousuario)
+            IRepositorioMunicipio repositorioMunicipio, IRepositorioTipoUsuario repositoriotipousuario, IRepositorioTipoContrato repositoriotipocontrato, IRepositorioComunidades repositoriocomunidades, IRepositorioEstadopredio repositorioestadoredio)
         {
             _repositorioSolicitud = repositorioSolicitud;
             _datosEmpresaService = datosEmpresaService;
@@ -52,6 +54,9 @@ namespace AQUA_CORE.Controllers.Solicitudes
             _repositorioColonias = repositorioColonias;
             _repositorioMunicipio = repositorioMunicipio;
             _repositoriotipousuario = repositoriotipousuario;
+            _repositoriotipocontrato = repositoriotipocontrato;
+            _repositoriocomunidades = repositoriocomunidades;
+            _repositorioestadoredio = repositorioestadoredio;
         }
 
         public async Task<IActionResult> Index(int? page)
@@ -108,9 +113,17 @@ namespace AQUA_CORE.Controllers.Solicitudes
             var municipio = await _repositorioMunicipio.ObtenerListado();
             ViewBag.IDMunicipio = municipio;
 
-            var usuario = await _repositoriousuario.ObtenerListadoUsuarios();
+            var usuario = await _repositoriotipousuario.ObtenerListado();
             ViewBag.IDTipoUsuario = usuario;
 
+            var contrato = await _repositoriotipocontrato.ObtenerListado();
+            ViewBag.IDTipoContrato = contrato;
+
+            var comunidades = await _repositoriocomunidades.ObtenerListado();
+            ViewBag.IDComunidad = comunidades;
+
+            var estadopredio = await _repositorioestadoredio.ObtenerListado();
+            ViewBag.IDEstadoPredio = estadopredio;
 
             return View();
         }
@@ -160,7 +173,10 @@ namespace AQUA_CORE.Controllers.Solicitudes
             ViewBag.IDUsoCFDI = await _repositorioUsoCFDI.ObtenerListado();
             ViewBag.IDColonia = await _repositorioColonias.ObtenerListado();
             ViewBag.IDMunicipio = await _repositorioMunicipio.ObtenerListado();
-
+            ViewBag.IDTipoUsuario = await _repositoriotipousuario.ObtenerListado();
+            ViewBag.IDTipoContrato = await _repositoriotipocontrato.ObtenerListado();
+            ViewBag.IDComunidad = await _repositoriocomunidades.ObtenerListado();
+            ViewBag.IDEstadoPredio = await _repositorioestadoredio.ObtenerListado();
             return View(solicitud);
         }
 
@@ -192,6 +208,10 @@ namespace AQUA_CORE.Controllers.Solicitudes
             var pais = await _repositorioPaises.ObtenerDetalleAsync(solicitud.IDPais);
             var colonia = await _repositorioColonias.ObtenerDetalleAsync(solicitud.IDColonia);
             var municipio = await _repositorioMunicipio.ObtenerDetalleAsync(solicitud.IDMunicipio);
+            var tipousuario = await _repositoriotipousuario.ObtenerDetalleAsync(solicitud.IDTipoUsuario);
+            var tipocontrato = await _repositoriotipocontrato.ObtenerDetalleAsync(solicitud.IDTipoContrato);
+            var comunidad = await _repositoriocomunidades.ObtenerDetalleAsync(solicitud.IDComunidad);
+            var estadopredio = await _repositorioestadoredio.ObtenerDetalleAsync(solicitud.IDEstadoPredio);
 
 
             ViewBag.metododepago = metododepago.Descripcion;
@@ -204,7 +224,10 @@ namespace AQUA_CORE.Controllers.Solicitudes
             ViewBag.pais = pais.Pais;
             ViewBag.colonia = colonia.NomAsentamiento;
             ViewBag.municipio = municipio.Descripcion;
-
+            ViewBag.tipousuario = tipousuario.Descripcion;
+            ViewBag.tipocontrato = tipocontrato.Descripcion;
+            ViewBag.comunidad = comunidad.comunidad;
+            ViewBag.estadopredio = estadopredio.Descripcion;
 
 
             if (solicitud == null)
