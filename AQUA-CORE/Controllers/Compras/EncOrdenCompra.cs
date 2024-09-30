@@ -1150,31 +1150,30 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        [HttpPost]
-        public async Task<IActionResult> ConfirmarEliminacion(int id)
-        {
-            if (id == 0)
-            {
-                return Json(new { success = false, message = "El ID no es válido." });
-            }
+        //[HttpPost]
+        //public async Task<IActionResult> ConfirmarEliminacion(int id)
+        //{
+        //    if (id == 0) // id == 0 ya que id es de tipo int
+        //    {
+        //        return Json(new { success = false, message = "El ID no es válido." });
+        //    }
 
-            try
-            {
-               
-                var registro = await _repositorioencordencompra.VObtenerDetalles(id); 
-                if (registro == null)
-                {
-                    return Json(new { success = false, message = "El registro no existe." });
-                }
+        //    try
+        //    {
+        //        var sector = await _repositorioencordencompra.ObtenerDetalles(id);
+        //        if (sector == null)
+        //        {
+        //            return Json(new { success = false, message = "El sector no existe." });
+        //        }
 
-                await _repositorioencordencompra.EliminarAsync(id); 
-                return Json(new { success = true, message = "El registro ha sido eliminado exitosamente." });
-            }
-            catch (Exception ex)
-            {
-                return Json(new { success = false, message = $"Error al eliminar el registro: {ex.Message}" });
-            }
-        }
+        //        await _repositorioencordencompra.EliminarAsync(id);
+        //        return Json(new { success = true, message = "El sector ha sido eliminado exitosamente." });
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return Json(new { success = false, message = $"Error al eliminar el sector: {ex.Message}" });
+        //    }
+        //}
 
 
 
