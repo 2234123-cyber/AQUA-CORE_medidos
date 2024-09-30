@@ -1,4 +1,5 @@
 ﻿using AQUA_CORE.Models;
+using AQUA_CORE.Models.Compras;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using MySqlConnector;
@@ -13,7 +14,8 @@ namespace AQUA_CORE.Servicios
 
     public interface IRepositoriodetordencompra
     {
-        Task CrearAsync(detordencompra objdetordencompra);
+        Task<int> CrearAsync(detordencompra objencordencompra);
+        //Task CrearAsync(detordencompra objdetordencompra);
         Task<IEnumerable<detordencompra>> ObtenerListado(int id);
         
         Task ModificarAsync(detordencompra objdetordencompra);
@@ -92,13 +94,15 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
-        public async Task CrearAsync(detordencompra objdetordencompra)
+        public async Task<int> CrearAsync(detordencompra objdetordencompra)
         {
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO detordencompra ( IDOrdenCompra, IDConcepto, Cantidad, Costo,CantidadPedida,Descuento,Importe,IVA,ImporteIva,ImporteTotal,Nota,Suministro,Status,IDDetExterna,IDAlmacen) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14,@Value15,@Value16)";
+                string insertQuery = "INSERT INTO detordencompra ( IDOrdenCompra, IDConcepto, Cantidad, Costo,CantidadPedida,Descuento,Importe,IVA,ImporteIva,ImporteTotal,Nota,Suministro,Status,IDDetExterna,IDAlmacen) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14,@Value15,@Value16)" +
+                    "   SELECT LAST_INSERT_ID();"
+                    ;
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -121,7 +125,10 @@ namespace AQUA_CORE.Servicios
                     insertCommand.Parameters.AddWithValue("@Value15", objdetordencompra.IDDetExterna);
                     insertCommand.Parameters.AddWithValue("@Value16", objdetordencompra.IDAlmacen);
 
-                    await insertCommand.ExecuteNonQueryAsync();
+                    //await insertCommand.ExecuteNonQueryAsync();
+                    var IDDetOrdenCompra = Convert.ToInt32(await insertCommand.ExecuteScalarAsync());
+                    return IDDetOrdenCompra;
+
                 }
 
 
