@@ -77,10 +77,7 @@
 
   <ItemGroup>
     <Folder Include="Controllers\CatalogoCompras\" />
-    <Folder Include="Controllers\Caja\" />
-    <Folder Include="Controllers\ordenes\" />
     <Folder Include="Models\Agua\" />
-    <Folder Include="Models\ordenes\" />
     <Folder Include="Servicios\caja\" />
     <Folder Include="Servicios\Agua\" />
     <Folder Include="Servicios\ordenes\" />
