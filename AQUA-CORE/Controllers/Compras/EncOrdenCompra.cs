@@ -1200,6 +1200,29 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+
+        public async Task<IActionResult> Crear()
+        {
+
+            return View();
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> Crear(CarritoRequi modeloCarritoRequi)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(modeloCarritoRequi);
+            }
+
+            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+            /*await*/
+            _repositorioCarritoR.CrearAsync(modeloCarritoRequi);
+
+            return RedirectToAction("Index");
+        }
+
     }
 
 }
