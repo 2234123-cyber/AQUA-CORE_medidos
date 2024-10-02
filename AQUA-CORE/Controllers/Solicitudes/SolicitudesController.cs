@@ -213,6 +213,48 @@ namespace AQUA_CORE.Controllers.Solicitudes
             return RedirectToAction(nameof(Index));
         }
 
+
+        public async Task<IActionResult> AsignarUbicacion(int id)
+        {
+            var solicitud = await _repositorioSolicitud.ObtenerDetalleAsync(id);
+
+            
+            return View(solicitud);
+        }
+
+        // POST: Solicitudes/Edit/5
+        [HttpPost]
+        public async Task<IActionResult> AsignarUbicacion(int id, Solicitud solicitud)
+        {
+
+            if (solicitud.cuentaContable == "")
+            {
+                solicitud.cuentaContable = "?";
+            }
+            if (solicitud.Telefonouno == null)
+            {
+                solicitud.Telefonouno = "";
+            }
+            if (solicitud.Telefonodos == null)
+            {
+                solicitud.Telefonodos = "";
+            }
+
+            if (solicitud.NoInt == null)
+            {
+                solicitud.NoInt = "";
+            }
+
+
+            if (!ModelState.IsValid)
+            {
+                return View(solicitud);
+            }
+
+            await _repositorioSolicitud.ModificarAsync(solicitud);
+            return RedirectToAction(nameof(Index));
+        }
+
         // GET: Solicitudes/Details/5
         public async Task<IActionResult> Details(int id)
         {

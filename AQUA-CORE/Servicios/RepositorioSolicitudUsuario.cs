@@ -27,6 +27,8 @@ namespace AQUA_CORE.Servicios
         Task<bool> Suspender(int IDProveedor);
 
         Task<bool> Activar(int IDProveedor);
+
+        Task AsignarUbicacionAsync(Solicitud solicitud)
     }
 
     public class RepositorioSolicitudUsuario : IRepositorioSolicitudUsuario
@@ -49,7 +51,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE solicitudusuario SET Status = 'Suspendido' WHERE IDSolicitud = @IDSolicitud";
+                    string updateQuery = @"UPDATE solicitudusuario SET Status = 'Rechazado' WHERE IDSolicitud = @IDSolicitud";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
@@ -74,7 +76,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE solicitudusuario SET Status = 'Activo' WHERE IDSolicitud = @IDSolicitud";
+                    string updateQuery = @"UPDATE solicitudusuario SET Status = 'Autorizado' WHERE IDSolicitud = @IDSolicitud";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
@@ -302,6 +304,10 @@ namespace AQUA_CORE.Servicios
                     string insertQuery = @"INSERT INTO solicitudusuario (SolicitadoPor, Parentesco, IDComunidad, IDEstadoPredio, IDTipoUsuario, IDTipoContrato, Referencias, Fecha, IDRegimenFiscal, NombrePropietario, Calle, NoExt, NoInt, IDColonia, IDMunicipio, CP, IDEstado, IDPais, IDMoneda, IDFormaPago, IDMetodoPago, Status, IDCondicionesPago, Telefonouno, Telefonodos, RFC, IDTipoIVA, CuentaContable, IDUsoCFDI) 
                                            VALUES (@SolicitadoPor, @Parentesco, @IDComunidad, @IDEstadoPredio, @IDTipoUsuario, @IDTipoContrato, @Referencias, @Fecha, @IDRegimenFiscal, @NombrePropietario, @Calle, @NoExt, @NoInt, @IDColonia, @IDMunicipio, @CP, @IDEstado, @IDPais, @IDMoneda, @IDFormaPago, @IDMetodoPago, @Status, @IDCondicionesPago, @Telefonouno, @Telefonodos, @RFC, @IDTipoIVA, @CuentaContable, @IDUsoCFDI)";
 
+                    solicitud.Fecha= DateTime.Now;
+                    string cadenafecha = solicitud.Fecha.Year.ToString()+"/"+ solicitud.Fecha.Month.ToString() +"/" + solicitud.Fecha.Day.ToString(); 
+
+
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
                         insertCommand.Parameters.AddWithValue("@SolicitadoPor", solicitud.solicitadopor);
@@ -311,7 +317,7 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@IDTipoUsuario", solicitud.IDTipoUsuario);
                         insertCommand.Parameters.AddWithValue("@IDTipoContrato", solicitud.IDTipoContrato);
                         insertCommand.Parameters.AddWithValue("@Referencias", solicitud.Referencias);
-                        insertCommand.Parameters.AddWithValue("@Fecha", solicitud.Fecha);
+                        insertCommand.Parameters.AddWithValue("@Fecha", cadenafecha);
                         insertCommand.Parameters.AddWithValue("@IDRegimenFiscal", solicitud.IDRegimenFiscal);
                         insertCommand.Parameters.AddWithValue("@NombrePropietario", solicitud.NombrePropietario);
                         insertCommand.Parameters.AddWithValue("@Calle", solicitud.Calle);
@@ -387,6 +393,38 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@IDTipoIVA", solicitud.IDTipoIVA);
                         updateCommand.Parameters.AddWithValue("@CuentaContable", solicitud.cuentaContable);
                         updateCommand.Parameters.AddWithValue("@IDUsoCFDI", solicitud.IDUsoCFDI);
+
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al modificar solicitud: {ex.Message}");
+            }
+        }
+
+        public async Task AsignarUbicacionAsync(Solicitud solicitud)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = @"UPDATE solicitudusuario SET IDRegion = @IDRegion, IDRuta = @IDruta 
+                                       WHERE IDSolicitud = @IDSolicitud";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@IDSolicitud", solicitud.IDSolicitud);
+                        updateCommand.Parameters.AddWithValue("@SolicitadoPor", solicitud.solicitadopor);
+                        updateCommand.Parameters.AddWithValue("@Parentesco", solicitud.parentesco);
+                        updateCommand.Parameters.AddWithValue("@IDComunidad", solicitud.IDComunidad);
+                        updateCommand.Parameters.AddWithValue("@IDEstadoPredio", solicitud.IDEstadoPredio);
+                        updateCommand.Parameters.AddWithValue("@IDTipoUsuario", solicitud.IDTipoUsuario);
+                        updateCommand.Parameters.AddWithValue("@IDTipoContrato", solicitud.IDTipoContrato);
+                        
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
