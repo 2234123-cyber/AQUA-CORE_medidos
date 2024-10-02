@@ -1,6 +1,7 @@
 using AQUA_CORE;
 using AQUA_CORE.Models;
 using AQUA_CORE.Models.Administracion;
+using AQUA_CORE.Repositories;
 using AQUA_CORE.Servicios;
 using AQUA_CORE.Servicios.Administracion;
 using AQUA_CORE.Servicios.Compras;
@@ -87,6 +88,7 @@ builder.Services.AddTransient<IRepositorioEncrecepcion, RepositorioEncrecepcion>
 builder.Services.AddTransient<IRepositorioDetrecepcion, RepositorioDetrecepcion>();
 builder.Services.AddTransient<IRepositorioEncdevolucion, RepositorioEncdevolucion>();
 builder.Services.AddTransient<IRepositorioSolicitudUsuario, RepositorioSolicitudUsuario>();
+builder.Services.AddTransient<IRepositorioFormaServicio, RepositorioFormaServicio>();
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
