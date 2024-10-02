@@ -15,6 +15,7 @@ using iText.Kernel.Events;
 using iText.Kernel.Geom;
 using AQUA_CORE.Controllers;
 using AQUA_CORE.Models.Clientes;
+using AQUA_CORE.Models.Solicitud;
 
 namespace AQUA_CORE.Servicios
 {
@@ -252,6 +253,11 @@ namespace AQUA_CORE.Servicios
                         AddClientesContent(document, data.Cast<Cliente>().ToList());
                         break;
 
+                    case nameof(Solicitud):
+                        AddTituloContent(document, "Listado de Solicitudes");
+                        AddSolicitudContent(document, data.Cast<Solicitud>().ToList());
+                        break;
+                        
                     default:
                         throw new ArgumentException("Tipo de datos no soportado");
                 }
@@ -2186,6 +2192,60 @@ namespace AQUA_CORE.Servicios
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDUsoCFDI.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
 
 
+
+            }
+
+            document.Add(table);
+
+        }
+
+
+        private void AddSolicitudContent(Document document, List<Solicitud> SolicitudList)
+        {
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize8 = 8;
+            float fontSize7 = 7;
+
+            // Espacio para evitar superposición
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+
+
+            // Crear una tabla con tres columnas
+            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 3, 3, 4, 3, 3}))
+                .SetMarginLeft(10)
+                .SetMarginRight(10)
+                        .UseAllAvailableWidth();
+            // Encabezados
+            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+                                        .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+
+
+            // Agregar los encabezados de está tabla en particular
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("SOLICITADO POR")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NOMBRE PROPIETARIO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("RFC")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("ESTADO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("FECHA")));
+            
+            
+            
+
+            // Añadir las filas con los datos de la lista
+            foreach (var Tarifa in SolicitudList)
+            {
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.solicitadopor.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.NombrePropietario.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.RFC.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDEstado.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Fecha.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
 
             }
 

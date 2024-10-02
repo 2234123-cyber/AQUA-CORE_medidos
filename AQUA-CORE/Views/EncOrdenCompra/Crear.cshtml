@@ -191,15 +191,9 @@
 
                                 </a>
 
-                              @*   @foreach (var item in Model.CarritoRequi) // 'Model' contiene la lista de CarritoRequi
-                                {
-                                    <li id="registro_@item.IDCarrito">
-                                        // Usa 'item' para acceder a las propiedades
-                                        <button onclick="eliminar(@item.IDCarrito)" class="btn btn-danger btn-sm" title="Eliminar">
-                                            <i class="fa fa-trash"></i>
-                                        </button>
-                                    </li>
-                                } *@
+                                <button onclick="eliminar(@item.idcarrito)" class="btn btn-danger btn-sm" title="Eliminar">
+                                    <i class="fa fa-trash"></i>
+                                </button>
 
 
                             </td>
@@ -332,4 +326,3 @@
 
     }
 </script>
-

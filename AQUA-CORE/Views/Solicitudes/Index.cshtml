@@ -19,11 +19,15 @@
                 <table class="table-vigma" style="width: 100%;">
                     <thead class="table-dark">
                         <tr>
-                            <th scope="col">Solicitado Por</th>
+                            <th scope="col">NO</th>
+                            <th scope="col">Fecha</th>
                             <th scope="col">Nombre Propietario</th>
+                            <th scope="col">Direccion</th>
+
+
                             <th scope="col">RFC</th>
                             <th scope="col">Estado</th>
-                            <th scope="col">Fecha</th>
+                            
                             <th scope="col">Estatus</th>
                             <th>Acciones</th>
                         </tr>
@@ -32,23 +36,24 @@
                         @foreach (var item in Model)
                         {
                             <tr>
-                                <td>@Html.DisplayFor(modelItem => item.SolicitadoPor)</td>
+                                <td>@Html.DisplayFor(modelItem => item.IDSolicitud)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Fecha)</td>
                                 <td>@Html.DisplayFor(modelItem => item.NombrePropietario)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Calle ) @Html.DisplayFor(modelItem => item.NoExt ) @Html.DisplayFor(modelItem => item.NoInt )  </td>
+                            
                                 <td>@Html.DisplayFor(modelItem => item.RFC)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Estado)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Fecha)</td>
+                              
                                 <td>@Html.DisplayFor(modelItem => item.Status)</td>
                                 <td>
                                     <a asp-action="Edit" asp-route-id="@item.IDSolicitud" class="btn btn-outline-primary">Editar</a> |
                                     <a asp-action="Details" asp-route-id="@item.IDSolicitud" class="btn btn-outline-secondary">Detalles</a>
                                     @if (item.Status == "Activo")
                                     {
-                                        <a asp-action="Suspender" asp-route-id="@item.IDSolicitud" class="btn btn-danger">Suspender</a>
+                                        <a asp-action="Suspender" asp-route-id="@item.IDSolicitud" class="btn btn-danger">Rechazar</a>
+                                        <a asp-action="Activar" asp-route-id="@item.IDSolicitud" class="btn btn-success">Autorizar</a>
                                     }
-                                    @if (item.Status == "Suspendido")
-                                    {
-                                        <a asp-action="Activar" asp-route-id="@item.IDSolicitud" class="btn btn-success">Activar</a>
-                                    }
+                                  
                                 </td>
                             </tr>
                         }

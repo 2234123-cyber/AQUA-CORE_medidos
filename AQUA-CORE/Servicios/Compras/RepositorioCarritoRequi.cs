@@ -1,4 +1,6 @@
-﻿using AQUA_CORE.Models.Compras;
+﻿
+using AQUA_CORE.Models;
+using AQUA_CORE.Models.Compras;
 using Microsoft.Extensions.Hosting;
 using MySql.Data.MySqlClient;
 using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
@@ -8,6 +10,8 @@ namespace AQUA_CORE.Servicios.Compras
     public interface IRepositorioCarritoRequi
     {
         Task CrearAsync(CarritoRequi objCarritoC);
+
+        Task CrearRequi(CarritoRequi objCarritoC);
         Task<CarritoRequi> ObtenerDetalleAsync(int id);
 
         Task<CarritoRequi> ObtenerDetalleCarritoR(string usuario, int iddetexterna);
@@ -202,6 +206,40 @@ namespace AQUA_CORE.Servicios.Compras
 
             }
         }
+
+
+        public async Task CrearRequi(CarritoRequi objCarritoC)
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                string insertQuery = "INSERT INTO carritorequi ( IDRequisicion, Usuario, IDConcepto, Cantidad,Costo,Nota,Importe,IDDetExterna) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9)";
+                // Agregar @values según sea el caso
+
+                using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                {
+                    //Reemplazar con el modelo recibido de acuerdo al caso
+
+                    insertCommand.Parameters.AddWithValue("@Value2", objCarritoC.IDRequisicion);
+                    insertCommand.Parameters.AddWithValue("@Value3", objCarritoC.Usuario);
+                    insertCommand.Parameters.AddWithValue("@Value4", objCarritoC.IDConcepto);
+                    insertCommand.Parameters.AddWithValue("@Value5", objCarritoC.Cantidad);
+                    insertCommand.Parameters.AddWithValue("@Value6", objCarritoC.Costo);
+                    insertCommand.Parameters.AddWithValue("@Value7", objCarritoC.Nota);
+                    insertCommand.Parameters.AddWithValue("@Value8", objCarritoC.Importe);
+                    insertCommand.Parameters.AddWithValue("@Value9", objCarritoC.IDDetExterna);
+                    await insertCommand.ExecuteNonQueryAsync();
+                }
+
+
+            }
+
+        }
+
+
+
+
         public async Task<CarritoRequi> ObtenerDetalleCarritoR(string usuario, int iddetexterna)
         {
             CarritoRequi CarritoCDetalle = null;
@@ -362,7 +400,7 @@ namespace AQUA_CORE.Servicios.Compras
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM carritorequi WHERE usuario ='@Value1'";
+                    string deleteQuery = "DELETE FROM carritorequi WHERE usuario =@Value1";
                     //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))

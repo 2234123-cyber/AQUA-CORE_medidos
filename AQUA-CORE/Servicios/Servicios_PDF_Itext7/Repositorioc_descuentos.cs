@@ -177,17 +177,21 @@
 //                {
 //                    await connection.OpenAsync();
 
-//                    var query = "DELETE FROM descuentos WHERE idDescuento = @ID";
-//                    using (var command = new MySqlCommand(query, connection))
-//                    {
-//                        command.Parameters.AddWithValue("@ID", id);
-//                        await command.ExecuteNonQueryAsync();
-//                    }
-//                }
-//            }
-//            catch (Exception ex)
-//            {
-//                Console.WriteLine($"Error al eliminar descuento: {ex.Message}");
+                    var query = "DELETE FROM descuentos WHERE idDescuento = @ID";
+                    using (var command = new MySqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@ID", id);
+                        await command.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al eliminar descuento: {ex.Message}");
+            }
+        }
+    }
+}
 
 //            }
 //        }

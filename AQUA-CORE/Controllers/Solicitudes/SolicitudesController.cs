@@ -134,9 +134,9 @@ namespace AQUA_CORE.Controllers.Solicitudes
         {
 
             solicitud.Status = "Activo";
-            if (solicitud.CuentaContable == "")
+            if (solicitud.cuentaContable == "")
             {
-                solicitud.CuentaContable = "?";
+                solicitud.cuentaContable = "?";
             }
             if (solicitud.Telefonouno == null)
             {
@@ -184,6 +184,68 @@ namespace AQUA_CORE.Controllers.Solicitudes
         [HttpPost]
         public async Task<IActionResult> Edit(int id, Solicitud solicitud)
         {
+
+            if (solicitud.cuentaContable == "")
+            {
+                solicitud.cuentaContable = "?";
+            }
+            if (solicitud.Telefonouno == null)
+            {
+                solicitud.Telefonouno = "";
+            }
+            if (solicitud.Telefonodos == null)
+            {
+                solicitud.Telefonodos = "";
+            }
+
+            if (solicitud.NoInt == null)
+            {
+                solicitud.NoInt = "";
+            }
+
+
+            if (!ModelState.IsValid)
+            {
+                return View(solicitud);
+            }
+
+            await _repositorioSolicitud.ModificarAsync(solicitud);
+            return RedirectToAction(nameof(Index));
+        }
+
+
+        public async Task<IActionResult> AsignarUbicacion(int id)
+        {
+            var solicitud = await _repositorioSolicitud.ObtenerDetalleAsync(id);
+
+            
+            return View(solicitud);
+        }
+
+        // POST: Solicitudes/Edit/5
+        [HttpPost]
+        public async Task<IActionResult> AsignarUbicacion(int id, Solicitud solicitud)
+        {
+
+            if (solicitud.cuentaContable == "")
+            {
+                solicitud.cuentaContable = "?";
+            }
+            if (solicitud.Telefonouno == null)
+            {
+                solicitud.Telefonouno = "";
+            }
+            if (solicitud.Telefonodos == null)
+            {
+                solicitud.Telefonodos = "";
+            }
+
+            if (solicitud.NoInt == null)
+            {
+                solicitud.NoInt = "";
+            }
+
+
             if (!ModelState.IsValid)
             {
                 return View(solicitud);
@@ -269,14 +331,19 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
         public async Task<IActionResult> GenerarReportePDFSolicitudes()
         {
-            IEnumerable<Solicitud> solicitudes = await _repositorioSolicitud.ObtenerListado();
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(solicitudes.ToList());
+            // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
+            IEnumerable<Solicitud> enumerableAlgoritmos = await _repositorioSolicitud.ObtenerListado();
+            List<Solicitud> listadoAlgoritmos = enumerableAlgoritmos.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoAlgoritmos);
 
             if (pdfBytes == null || pdfBytes.Length == 0)
             {
                 return NotFound("No se pudo generar el reporte PDF.");
             }
 
+            // Retornar el PDF
             return File(pdfBytes, "application/pdf", "ReporteSolicitudes.pdf");
         }
 

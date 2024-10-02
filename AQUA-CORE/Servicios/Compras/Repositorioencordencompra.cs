@@ -600,7 +600,7 @@ namespace AQUA_CORE.Servicios.Compras
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM carritorequi WHERE IDCarrito = @Value1";
+                    string deleteQuery = "DELETE FROM encordencompra WHERE IDCarrito = @Value1";
                     //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
@@ -624,6 +624,8 @@ namespace AQUA_CORE.Servicios.Compras
                 Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
             }
         }
+
+
 
 
 

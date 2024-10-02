@@ -188,6 +188,10 @@
                                     <i class="fa fa-save" style="font-size: 15px;"></i>
 
                                 </a>
+
+                                <button onclick="eliminar(@item.idcarrito)" class="btn btn-danger btn-sm" title="Eliminar">
+                                    <i class="fa fa-trash"></i>
+                                </button>
                             </td>
 
                         </tr>
@@ -293,3 +297,26 @@
 </script>
 
 
+<script>
+    function eliminar(id) {
+
+        $.ajax({
+            url: '@Url.Action("ConfirmarEliminacion", "GetConceptos")',
+            type: 'POST',
+            data: { id: id },
+            success: function (result) {
+                if (result.success) {
+    @*  alert(result.message); *@
+                        // Actualiza la vista, eliminar la fila de una tabla
+                        $("#sector_" + id).remove();
+                } else {
+                    alert(result.message);
+                }
+            },
+            error: function () {
+                alert("Error al procesar la solicitud.");
+            }
+        });
+
+    }
+</script>

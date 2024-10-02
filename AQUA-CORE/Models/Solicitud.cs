@@ -10,11 +10,11 @@ namespace AQUA_CORE.Models.Solicitud
         [Required]
         [StringLength(100)]
         [Display(Name = "Solicitado por")]
-        public string SolicitadoPor { get; set; }
+        public string solicitadopor { get; set; }
 
         [StringLength(50)]
         [Display(Name = "Parentesco")]
-        public string Parentesco { get; set; }
+        public string parentesco { get; set; }
 
         [Required]
         [Display(Name = "Comunidad")]
@@ -117,7 +117,7 @@ namespace AQUA_CORE.Models.Solicitud
 
         [StringLength(50)]
         [Display(Name = "Cuenta Contable")]
-        public string CuentaContable { get; set; }
+        public string cuentaContable { get; set; }
 
         [Required]
         [Display(Name = "Uso CFDI")]

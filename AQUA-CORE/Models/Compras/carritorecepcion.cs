@@ -1,0 +1,54 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+
+namespace AQUA_CORE.Models.Compras
+{
+    public class carritorecepcion
+    {
+        [Key]
+
+        [Required(ErrorMessage = "El campo IDCarrito es requerido")]
+        public int IDCarrito { get; set; }
+
+
+        [Display(Name = "ID Orden Compra")]
+        [Required(ErrorMessage = "El campo IDOrdenC es requerido")]
+        public int IDOrdenC { get; set; }
+
+
+        [Display(Name = "ID Concepto")]
+        [Required(ErrorMessage = "El campo IDConcepto es requerido")]
+        public int IDConcepto { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo Cantidad es requerido")]
+        public decimal Cantidad { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo Costo es requerido")]
+        public decimal Costo { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo Importe es requerido")]
+        public decimal Importe { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo Nota es requerido")]
+        public string Nota { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo Usuario es requerido")]
+        public string Usuario { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo IDDetExterna es requerido")]
+        public int IDDetExterna { get; set; }
+    }
+}
