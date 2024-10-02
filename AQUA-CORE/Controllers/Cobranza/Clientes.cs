@@ -294,22 +294,7 @@ namespace AQUA_CORE.Controllers.Cobranza
             }
         }
 
-        public async Task<IActionResult> GenerarReportePDFClientes()
-        {
-            // Obtener el listado de clientes desde el repositorio de forma asíncrona
-            IEnumerable<Cliente> listadoClientes = await _repositorioCliente.ObtenerListado();
-
-            // Generar el reporte PDF
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoClientes.ToList());
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
-            {
-                return NotFound("No se pudo generar el reporte PDF.");
-            }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", "ReporteClientes.pdf");
-        }
+        
 
         public async Task<IActionResult> ImprimirCatalogoExcel()
         {
