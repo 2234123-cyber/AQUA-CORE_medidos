@@ -11,23 +11,18 @@
   <ItemGroup>
     <Compile Remove="Controllers\CatalogoCartaPorte\**" />
     <Compile Remove="Migrations\**" />
-    <Compile Remove="Views\NewFolder\**" />
     <Compile Remove="wwwroot\NewFolder\**" />
     <Content Remove="Controllers\CatalogoCartaPorte\**" />
     <Content Remove="Migrations\**" />
-    <Content Remove="Views\NewFolder\**" />
     <Content Remove="wwwroot\NewFolder\**" />
     <EmbeddedResource Remove="Controllers\CatalogoCartaPorte\**" />
     <EmbeddedResource Remove="Migrations\**" />
-    <EmbeddedResource Remove="Views\NewFolder\**" />
     <EmbeddedResource Remove="wwwroot\NewFolder\**" />
     <None Remove="Controllers\CatalogoCartaPorte\**" />
     <None Remove="Migrations\**" />
-    <None Remove="Views\NewFolder\**" />
     <None Remove="wwwroot\NewFolder\**" />
     <TypeScriptCompile Remove="Controllers\CatalogoCartaPorte\**" />
     <TypeScriptCompile Remove="Migrations\**" />
-    <TypeScriptCompile Remove="Views\NewFolder\**" />
   </ItemGroup>
 
   <ItemGroup>
