@@ -55,10 +55,10 @@ namespace AQUA_CORE.Servicios
                                     idDescuento = (int)reader["idDescuento"],
                                     xDescrip = reader["xDescrip"] as string,
                                     nHastaCon = (int)reader["nHastaCon"],
-                                    nPctDsct = (int)reader["nPctDsct"],
+                                    nPctDsct = (decimal)reader["nPctDsct"],
                                     nHastaCon2 = (int)reader["nHastaCon2"],
-                                    nPctDstMax = (int)reader["nPctDstMax"],
-                                    Aplicaencaja = (int)reader["Aplicaencaja"]
+                                    nPctDstMax = (decimal)reader["nPctDstMax"],
+                                    Aplicaencaja = (bool)reader["Aplicaencaja"]
                                 };
 
                                 listado.Add(objDescuento);
@@ -100,10 +100,10 @@ namespace AQUA_CORE.Servicios
                                     idDescuento = (int)reader["idDescuento"],
                                     xDescrip = reader["xDescrip"] as string,
                                     nHastaCon = (int)reader["nHastaCon"],
-                                    nPctDsct = (int)reader["nPctDsct"],
+                                    nPctDsct = (decimal)reader["nPctDsct"],
                                     nHastaCon2 = (int)reader["nHastaCon2"],
-                                    nPctDstMax = (int)reader["nPctDstMax"],
-                                    Aplicaencaja = (int)reader["Aplicaencaja"]
+                                    nPctDstMax = (decimal)reader["nPctDstMax"],
+                                    Aplicaencaja = (bool)reader["Aplicaencaja"]
                                 };
                             }
                         }

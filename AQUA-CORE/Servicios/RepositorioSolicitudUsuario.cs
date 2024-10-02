@@ -28,7 +28,7 @@ namespace AQUA_CORE.Servicios
 
         Task<bool> Activar(int IDProveedor);
 
-        Task AsignarUbicacionAsync(Solicitud solicitud)
+        Task AsignarUbicacionAsync(Solicitud solicitud);
     }
 
     public class RepositorioSolicitudUsuario : IRepositorioSolicitudUsuario

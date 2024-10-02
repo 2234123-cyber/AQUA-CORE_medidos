@@ -8,14 +8,14 @@
 
         public int nHastaCon { get; set; }
 
-        public int nPctDsct { get; set; } 
+        public decimal nPctDsct { get; set; } 
 
         public int nHastaCon2 { get; set; } 
 
-        public int nPctDstMax { get; set; }
+        public decimal nPctDstMax { get; set; }
 
 
-        public int Aplicaencaja { get; set; }
+        public bool Aplicaencaja { get; set; }
 
     }
 }
