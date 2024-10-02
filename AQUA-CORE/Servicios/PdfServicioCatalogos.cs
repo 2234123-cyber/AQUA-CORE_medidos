@@ -257,7 +257,11 @@ namespace AQUA_CORE.Servicios
                         AddTituloContent(document, "Listado de Solicitudes");
                         AddSolicitudContent(document, data.Cast<Solicitud>().ToList());
                         break;
-                        
+                    case nameof(FormaServicio):
+                        AddTituloContent(document, "Listado de forma de servicio");
+                        AddFormaservicioContent(document, data.Cast<FormaServicio>().ToList());
+                        break;
+
                     default:
                         throw new ArgumentException("Tipo de datos no soportado");
                 }
@@ -2251,8 +2255,45 @@ namespace AQUA_CORE.Servicios
 
             document.Add(table);
 
+
+
         }
 
+        private void AddFormaservicioContent(Document document, List<FormaServicio> formaservicioList)
+        {
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize9 = 9;
+            float fontSize7 = 7;
+
+            // Espacio para evitar superposición
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+
+            // Crear una tabla con tres columnas
+            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2 })).UseAllAvailableWidth();
+            // Encabezados
+            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+                                        .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+            // Agregar los encabezados de está tabla en particular
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE FORMA PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+
+            // Añadir las filas con los datos de la lista
+            foreach (var formapago in formaservicioList)
+            {
+                table.AddCell(new Cell().Add(new Paragraph(formapago.IDFormaservicio.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(formapago.Descripcion).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+
+            }
+
+            document.Add(table);
+
+        }
     }
 
 

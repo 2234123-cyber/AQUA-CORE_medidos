@@ -1,0 +1,45 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    <link rel="stylesheet" href="~/css/estilo.css">
+    @model AQUA_CORE.Models.CFormapago
+
+    @{
+        ViewData["Title"] = "Edit";
+        Layout = "~/Views/shared/Catalogos.cshtml";
+    }
+
+
+    <div class="card-mt">
+        <div class="card-header">Editar Forma de servicio</div>
+        <div class="card-body">
+            <hr />
+            <div class="row">
+                <div class="col-md-4">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+ 
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Descripcion" class="control-label">Descripción</label>
+                            <input asp-for="Descripcion" class="form-control" />
+                            <p class="help-block">Editar el ID</p>
+
+                            <span asp-validation-for="Descripcion" class="text-danger"></span>
+                        </div>
+                        +- <div class="form-group" style="margin-bottom: 15px;">
+                            <input type="submit" value="Guardar cambios" class="btn btn-primary" />
+                            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
+}
