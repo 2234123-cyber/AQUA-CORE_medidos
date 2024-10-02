@@ -92,6 +92,7 @@ builder.Services.AddTransient<IRepositorioMotivoCancelaciones, RepositorioMotivo
 builder.Services.AddTransient<IRepositorioCarritoRecepcion, RepositorioCarritoRecepcion>();
 builder.Services.AddTransient<IRepositorioc_descuentos, Repositorioc_descuentos>();
 
+
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
