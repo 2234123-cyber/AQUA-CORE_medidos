@@ -14,7 +14,6 @@
 
         public int nPctDstMax { get; set; }
 
-        public int nPctCF { get; set; }
 
         public int Aplicaencaja { get; set; }
 

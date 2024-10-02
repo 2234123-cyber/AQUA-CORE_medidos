@@ -41,29 +41,29 @@ namespace AQUA_CORE.Controllers.ordenes
         }
 
         // POST: ConceptosOrdenesServicioController/Create
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(conceptos_ordenesservicio concepto)
-        {
-            try
-            {
-                if (ModelState.IsValid)
-                {
-                    var nuevoId = await _repositorioConceptos.CrearAsync(concepto);
-                    if (nuevoId.HasValue)
-                    {
-                        return RedirectToAction(nameof(Index));
-                    }
-                    ModelState.AddModelError("", "Error al crear el concepto.");
-                }
-                return View(concepto);
-            }
-            catch (Exception ex)
-            {
-                ModelState.AddModelError("", $"Error al crear el concepto: {ex.Message}");
-                return View(concepto);
-            }
-        }
+        //[HttpPost]
+        //[ValidateAntiForgeryToken]
+        //public async Task<IActionResult> Create(conceptos_ordenesservicio concepto)
+        //{
+        //    try
+        //    {
+        //        if (ModelState.IsValid)
+        //        {
+        //            var nuevoId = await _repositorioConceptos.CrearAsync(concepto);
+        //            if (nuevoId.HasValue)
+        //            {
+        //                return RedirectToAction(nameof(Index));
+        //            }
+        //            ModelState.AddModelError("", "Error al crear el concepto.");
+        //        }
+        //        return View(concepto);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ModelState.AddModelError("", $"Error al crear el concepto: {ex.Message}");
+        //        return View(concepto);
+        //    }
+        //}
 
         // GET: ConceptosOrdenesServicioController/Edit/5
         public async Task<IActionResult> Edit(int id)

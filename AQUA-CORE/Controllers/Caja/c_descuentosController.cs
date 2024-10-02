@@ -1,5 +1,6 @@
 ﻿using AQUA_CORE.Models.caja;
 using AQUA_CORE.Repositories;
+using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -7,11 +8,11 @@ using System.Threading.Tasks;
 
 namespace AQUA_CORE.Controllers.caja
 {
-    public class DescuentosController : Controller
+    public class c_descuentosController : Controller
     {
-        private readonly IRepositorioDescuentos _repositorioDescuentos;
+        private readonly IRepositorioc_descuentos _repositorioDescuentos;
 
-        public DescuentosController(IRepositorioDescuentos repositorioDescuentos)
+        public c_descuentosController(IRepositorioc_descuentos repositorioDescuentos)
         {
             _repositorioDescuentos = repositorioDescuentos;
         }
