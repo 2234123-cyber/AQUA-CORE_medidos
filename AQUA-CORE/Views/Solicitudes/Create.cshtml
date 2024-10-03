@@ -84,12 +84,7 @@
                                     </div>
                                 </div>
 
-                                <!-- Solicitado Por -->
-                                <div class="mb-3">
-                                    <label asp-for="solicitadopor" class="form-label"></label>
-                                    <input asp-for="solicitadopor" name="SolicitadoPor" id="SolicitadoPor" class="form-control" />
-                                    <span asp-validation-for="solicitadopor" class="text-danger"></span>
-                                </div>
+                              
 
                                 <!-- Nombre del Propietario -->
                              <div class="row">
@@ -104,6 +99,14 @@
                                         <span asp-validation-for="parentesco" class="text-danger"></span>
                                 </div>
                             </div>
+
+                                <!-- Solicitado Por -->
+                                <div class="mb-3">
+                                    <label asp-for="solicitadopor" class="form-label"></label>
+                                    <input asp-for="solicitadopor" name="SolicitadoPor" id="SolicitadoPor" class="form-control" />
+                                    <span asp-validation-for="solicitadopor" class="text-danger"></span>
+                                </div>
+
                                 <!-- RFC -->
                                 <div class="mb-3">
                                     <label asp-for="RFC" class="form-label"></label>
@@ -349,6 +352,15 @@
                                             }
                                         </select>
                                         <span asp-validation-for="IDTipoIVA" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Otros campos opcionales -->
+                                <div class="row">
+                                    <div class="col-md-3 mb-2">
+                                        <label asp-for="cuentaContable" class="form-label"></label>
+                                        <input asp-for="cuentaContable" class="form-control" />
+                                        <span asp-validation-for="cuentaContable" class="text-danger"></span>
                                     </div>
                                 </div>
 

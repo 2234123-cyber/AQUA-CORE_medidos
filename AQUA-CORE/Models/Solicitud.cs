@@ -122,6 +122,23 @@ namespace AQUA_CORE.Models.Solicitud
         [Required]
         [Display(Name = "Uso CFDI")]
         public int IDUsoCFDI { get; set; }
+
+        [Display(Name = "Region")]
+        public int idregion { get; set; }
+
+        [Display(Name = "Ruta")]
+        public int id_ruta { get; set; }
+
+        [Display(Name = "Manzana")]
+        public int Manzana { get; set; }
+
+        [Display(Name = "Lote")]
+        public int Lote { get; set; }
+
+        [StringLength(255)]
+        [Display(Name = "Ubicacion")]
+        public string Ubicacion { get; set; }
+
     }
 
     public class vsolicitudusuario
@@ -320,5 +337,33 @@ namespace AQUA_CORE.Models.Solicitud
         [StringLength(50)]
         [Display(Name = "Cuenta Contable")]
         public string CuentaContable { get; set; }
+
+        [Display(Name = "Region")]
+        public int idregion { get; set; }
+
+        [StringLength(20)]
+        [Display(Name = "Region")]
+        public String Region { get; set; }
+
+
+        [Display(Name = "Ruta")]
+        public int id_ruta { get; set; }
+
+        [StringLength(20)]
+        [Display(Name = "Ruta")]
+        public String Ruta { get; set; }
+
+
+        [Display(Name = "Manzana")]
+        public int Manzana { get; set; }
+
+        [Display(Name = "Lote")]
+        public int Lote { get; set; }
+
+        [StringLength(255)]
+        [Display(Name = "Ubicacion")]
+        public string Ubicacion { get; set; }
+
+
     }
 }
