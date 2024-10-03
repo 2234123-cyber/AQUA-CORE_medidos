@@ -316,8 +316,8 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = @"INSERT INTO solicitudusuario (SolicitadoPor, Parentesco, IDComunidad, IDEstadoPredio, IDTipoUsuario, IDTipoContrato, Referencias, Fecha, IDRegimenFiscal, NombrePropietario, Calle, NoExt, NoInt, IDColonia, IDMunicipio, CP, IDEstado, IDPais, IDMoneda, IDFormaPago, IDMetodoPago, Status, IDCondicionesPago, Telefonouno, Telefonodos, RFC, IDTipoIVA, CuentaContable, IDUsoCFDI) 
-                                           VALUES (@SolicitadoPor, @Parentesco, @IDComunidad, @IDEstadoPredio, @IDTipoUsuario, @IDTipoContrato, @Referencias, @Fecha, @IDRegimenFiscal, @NombrePropietario, @Calle, @NoExt, @NoInt, @IDColonia, @IDMunicipio, @CP, @IDEstado, @IDPais, @IDMoneda, @IDFormaPago, @IDMetodoPago, @Status, @IDCondicionesPago, @Telefonouno, @Telefonodos, @RFC, @IDTipoIVA, @CuentaContable, @IDUsoCFDI)";
+                    string insertQuery = @"INSERT INTO solicitudusuario (SolicitadoPor, Parentesco, IDComunidad, IDEstadoPredio, IDTipoUsuario, IDTipoContrato, Referencias, Fecha, IDRegimenFiscal, NombrePropietario, Calle, NoExt, NoInt, IDColonia, IDMunicipio, CP, IDEstado, IDPais, IDMoneda, IDFormaPago, IDMetodoPago, Status, IDCondicionesPago, Telefonouno, Telefonodos, RFC, IDTipoIVA, CuentaContable, IDUsoCFDI,idregion,id_ruta,Manzana,Lote,Ubicacion) 
+                                           VALUES (@SolicitadoPor, @Parentesco, @IDComunidad, @IDEstadoPredio, @IDTipoUsuario, @IDTipoContrato, @Referencias, @Fecha, @IDRegimenFiscal, @NombrePropietario, @Calle, @NoExt, @NoInt, @IDColonia, @IDMunicipio, @CP, @IDEstado, @IDPais, @IDMoneda, @IDFormaPago, @IDMetodoPago, @Status, @IDCondicionesPago, @Telefonouno, @Telefonodos, @RFC, @IDTipoIVA, @CuentaContable, @IDUsoCFDI,0,0,0,0,'00-00-00')";
 
                     solicitud.Fecha= DateTime.Now;
                     string cadenafecha = solicitud.Fecha.Year.ToString()+"/"+ solicitud.Fecha.Month.ToString() +"/" + solicitud.Fecha.Day.ToString(); 

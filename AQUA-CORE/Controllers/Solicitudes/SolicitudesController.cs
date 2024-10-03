@@ -207,12 +207,23 @@ namespace AQUA_CORE.Controllers.Solicitudes
             {
                 solicitud.NoInt = "";
             }
+            ViewBag.IDRegimenFiscal = await _repositorioRegimenFiscal.ObtenerListado();
+            ViewBag.IDEstado = await _repositorioEstados.ObtenerListado();
+            ViewBag.IDMetodoPago = await _repositorioMetodoPago.ObtenerListado();
+            ViewBag.IDFormaPago = await _repositorioFormaPago.ObtenerListado();
+            ViewBag.IDCondicionesPago = await _repositorioCondicionesPago.ObtenerListado();
+            ViewBag.IDTipoIVA = await _repositorioTipoIva.ObtenerListado();
+            ViewBag.IDPais = await _repositorioPaises.ObtenerListado();
+            ViewBag.IDMoneda = await _repositorioMoneda.ObtenerListadoAsync();
+            ViewBag.IDUsoCFDI = await _repositorioUsoCFDI.ObtenerListado();
+            ViewBag.IDColonia = await _repositorioColonias.ObtenerListado();
+            ViewBag.IDMunicipio = await _repositorioMunicipio.ObtenerListado();
+            ViewBag.IDTipoUsuario = await _repositoriotipousuario.ObtenerListado();
+            ViewBag.IDTipoContrato = await _repositoriotipocontrato.ObtenerListado();
+            ViewBag.IDComunidad = await _repositoriocomunidades.ObtenerListado();
+            ViewBag.IDEstadoPredio = await _repositorioestadoredio.ObtenerListado();
 
-
-            if (!ModelState.IsValid)
-            {
-                return View(solicitud);
-            }
+           
 
             await _repositorioSolicitud.ModificarAsync(solicitud);
             return RedirectToAction(nameof(Index));
