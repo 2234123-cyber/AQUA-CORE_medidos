@@ -209,7 +209,17 @@ namespace AQUA_CORE.Servicios
                                     Telefonodos = reader["Telefonodos"] as string,
                                     RFC = reader["RFC"] as string,
                                     Tasa = reader["Tasa"] as string,
-                                    CuentaContable = reader["CuentaContable"] as string
+                                    CuentaContable = reader["CuentaContable"] as string,
+                                    Region = reader["Region"] as string,
+                                    Ruta = reader["Ruta"] as string,
+                                    Manzana = (int)reader["Manzana"],
+                                    Lote = (int)reader["Lote"],
+                                    Ubicacion = reader["Ubicacion"] as string,
+
+
+
+
+
                                 };
 
                                 listado.Add(solicitud);

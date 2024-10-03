@@ -135,7 +135,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
         // POST: Solicitudes/Create
         [HttpPost]
-        public async Task<IActionResult> Create(Solicitud solicitud)
+        public async Task<IActionResult>Create(Solicitud solicitud)
         {
 
             solicitud.Status = "Activo";

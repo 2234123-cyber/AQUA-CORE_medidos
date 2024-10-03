@@ -341,8 +341,18 @@ namespace AQUA_CORE.Models.Solicitud
         [Display(Name = "Region")]
         public int idregion { get; set; }
 
+        [StringLength(20)]
+        [Display(Name = "Region")]
+        public String Region { get; set; }
+
+
         [Display(Name = "Ruta")]
         public int id_ruta { get; set; }
+
+        [StringLength(20)]
+        [Display(Name = "Ruta")]
+        public String Ruta { get; set; }
+
 
         [Display(Name = "Manzana")]
         public int Manzana { get; set; }
@@ -353,5 +363,7 @@ namespace AQUA_CORE.Models.Solicitud
         [StringLength(255)]
         [Display(Name = "Ubicacion")]
         public string Ubicacion { get; set; }
+
+
     }
 }
