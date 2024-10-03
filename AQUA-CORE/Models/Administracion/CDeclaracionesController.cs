@@ -2,7 +2,7 @@
 using AQUA_CORE.Models;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using AQUA_CORE.Repositories;
+using AQUA_CORE.Servicios.Administracion;
 
 namespace AQUA_CORE.Controllers
 {

@@ -1,5 +1,5 @@
 ﻿using AQUA_CORE.Models;
-using AQUA_CORE.Repositories;
+
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Collections.Generic;
 using System.IO;
@@ -8,7 +8,7 @@ using MySqlConnector;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 
-namespace AQUA_CORE.Repositories
+namespace AQUA_CORE.Servicios.Administracion
 {
     public interface IDeclaracionesRepositorio
     {
