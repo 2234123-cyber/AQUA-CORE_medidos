@@ -307,7 +307,7 @@
     function eliminar(id) {
 
         $.ajax({
-            url: '@Url.Action("ConfirmarEliminacion", "EncOrdenCompra")',
+            url: '@Url.Action("Eliminar", "EncOrdenCompra")',
             type: 'POST',
             data: { id: id },
             success: function (result) {

@@ -2,6 +2,8 @@
 using AQUA_CORE.Models.Compras;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MySqlConnector;
+using OfficeOpenXml.Style;
+using OfficeOpenXml;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -25,6 +27,8 @@ namespace AQUA_CORE.Servicios.Compras
         Task<bool> Suspender(int IDProveedor);
 
         Task<bool> Activar(int IDProveedor);
+
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vproveedor> proveedor, string nombreEmpresa);
 
     }
 
@@ -459,5 +463,130 @@ namespace AQUA_CORE.Servicios.Compras
             catch (Exception ex) { Console.WriteLine(ex.ToString()); }
             return sehizo;
         }
+
+
+
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vproveedor> proveedor, string nombreEmpresa)
+        {
+            try
+            {
+                using (var package = new ExcelPackage())
+                {
+                    var worksheet = package.Workbook.Worksheets.Add("Catalogo de Proveedores");
+                    string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
+                    // Establecer el título
+                    worksheet.Cells["A1:V1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "Listado de Proveedores";
+                    worksheet.Cells["A1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1"].Style.Font.Size = 14;
+                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A1"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A1"].Style.Border.Top.Style = ExcelBorderStyle.Thin;
+                    worksheet.Cells["A1"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer la fecha
+                    worksheet.Cells["A2:V2"].Merge = true;
+                    worksheet.Cells["A2"].Value = fechaActual;
+                    worksheet.Cells["A2"].Style.Font.Bold = true;
+                    worksheet.Cells["A2"].Style.Font.Size = 10;
+                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A2"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A2"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer el nombre de la organización
+                    worksheet.Cells["A3:V3"].Merge = true;
+                    worksheet.Cells["A3"].Value = nombreEmpresa;
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.Font.Size = 10;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A3"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A3"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Encabezados de columnas
+                    worksheet.Cells[5, 1].Value = "UsoCFDI";
+                    worksheet.Cells[5, 2].Value = "Regimen Fiscal";
+                    worksheet.Cells[5, 3].Value = "Empresa";
+                    worksheet.Cells[5, 4].Value = "Colonia";
+                    worksheet.Cells[5, 5].Value = "Municipio";
+                    worksheet.Cells[5, 6].Value = "CP";
+                    worksheet.Cells[5, 7].Value = "Estado";
+                    worksheet.Cells[5, 8].Value = "Pais";
+                    worksheet.Cells[5, 9].Value = "Moneda";
+                    worksheet.Cells[5, 10].Value = "Clave Forma Pago";
+                    worksheet.Cells[5, 11].Value = "Forma Pago";
+                    worksheet.Cells[5, 12].Value = "Status";
+                    worksheet.Cells[5, 13].Value = "Clave Condiciones Pago";
+                    worksheet.Cells[5, 14].Value = "Condiciones";
+                    worksheet.Cells[5, 15].Value = "Producto";
+                    worksheet.Cells[5, 15].Value = "Servicio";
+                    worksheet.Cells[5, 17].Value = "Entrega";
+                    worksheet.Cells[5, 18].Value = "Calidad";
+                    worksheet.Cells[5, 19].Value = "Telefono uno";
+                    worksheet.Cells[5, 20].Value = "RFC";
+                    worksheet.Cells[5, 21].Value = "IDTipoIVA";
+                    worksheet.Cells[5, 22].Value = "CuentaContable";
+               
+
+                    // Establecer estilo para el encabezado
+                    using (var range = worksheet.Cells["A5:V5"])
+                    {
+                        range.Style.Font.Bold = true;
+                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                        range.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                        range.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                    }
+
+                    // se Rellena la hoja de trabajo con los datos de la vista de comunidades
+                    int row = 6;
+                    foreach (var prove in proveedor)
+                    {
+                        worksheet.Cells[row, 1].Value = prove.UsoCFDI;
+                        worksheet.Cells[row, 2].Value = prove.RegimenFiscal;
+                        worksheet.Cells[row, 3].Value = prove.Empresa;
+                        worksheet.Cells[row, 4].Value = prove.Colonia;
+                        worksheet.Cells[row, 5].Value = prove.Municipio;
+                        worksheet.Cells[row, 6].Value = prove.CP;
+                        worksheet.Cells[row, 7].Value = prove.Estado;
+                        worksheet.Cells[row, 8].Value = prove.Pais;
+                        worksheet.Cells[row, 9].Value = prove.Moneda;
+                        worksheet.Cells[row, 10].Value = prove.ClaveFormaPago;
+                        worksheet.Cells[row, 11].Value = prove.FormaPago;
+                        worksheet.Cells[row, 12].Value = prove.Status;
+                        worksheet.Cells[row, 13].Value = prove.ClaveCondicionesPago;
+                        worksheet.Cells[row, 14].Value = prove.Condiciones;
+                        worksheet.Cells[row, 15].Value = prove.Producto;
+                        worksheet.Cells[row, 16].Value = prove.Servicio;
+                        worksheet.Cells[row, 17].Value = prove.Tentrego;
+                        worksheet.Cells[row, 18].Value = prove.Calidad;
+                        worksheet.Cells[row, 19].Value = prove.Telefonouno;
+                        worksheet.Cells[row, 20].Value = prove.RFC;
+                        worksheet.Cells[row, 21].Value = prove.IDTipoIVA;
+                        worksheet.Cells[row, 22].Value = prove.CuentaContable;
+
+                        row++;
+                    }
+
+                    // Ajustar el tamaño de las columnas
+                    worksheet.Cells.AutoFitColumns();
+
+                    // Guardar el paquete Excel en un flujo de memoria
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    return stream;
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejar excepciones
+                throw new Exception("Error al generar el catálogo de Algoritmo en Excel", ex);
+            }
+        }
+
+
     }
 }

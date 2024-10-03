@@ -368,29 +368,25 @@ namespace AQUA_CORE.Servicios.Compras
                     await connection.OpenAsync();
 
                     string deleteQuery = "DELETE FROM carritorequi WHERE IDCarrito = @Value1";
-                    //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
-
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
                     {
                         deleteCommand.Parameters.AddWithValue("@Value1", id);
-                        //deleteCommand.Parameters.AddWithValue("@descripcion", descripcion);
-                        await deleteCommand.ExecuteNonQueryAsync();
+                        await deleteCommand.ExecuteNonQueryAsync(); // Ejecuta el comando de eliminación
                     }
                 }
             }
-            catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
-            {
-                Console.WriteLine($"El sector con la clave '{id}' no existe.");
-            }
             catch (MySqlException ex)
             {
-                Console.WriteLine($"Error al eliminar el sector: {ex.Message}");
+                Console.WriteLine($"Error al eliminar el carrito: {ex.Message}");
+                throw; // Lanza la excepción para manejarla en el controlador
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error inesperado al eliminar el sector: {ex.Message}");
+                Console.WriteLine($"Error inesperado: {ex.Message}");
+                throw;
             }
         }
+
 
         public async Task EliminarPartidas(string usuario)
         {
