@@ -4,7 +4,7 @@
 
     @{
         ViewData["Title"] = "Index";
-        Layout = "~/Views/shared/Catalogos.cshtml";
+        Layout = "~/Views/shared/_LayoutAdministracion.cshtml";
     }
     <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
     <div class="table-vigma-container">
@@ -37,14 +37,16 @@
                             @foreach (var item in Model)
                             {
                                 <tr>
-
                                     <td>
-                                        @Html.DisplayFor(modelItem => item.Descripcion)
+                                        @Html.DisplayFor(modelItem => item.tipo)
                                     </td>
                                     <td>
-                                        <a asp-action="Edit" asp-route-id="@item.IdDeclaraciones class="btn btn-outline-primary" margin-right: 30px;> Editar</a> |
-                                        <a asp-action="Details" asp-route-id="@item.IdDeclaraciones" class="btn btn-outline-secondary">Detalles</a> |
-                                        <a asp-action="Delete" asp-route-id="@item.IdDeclaraciones" class="btn btn-outline-danger">Eliminar</a>
+                                        @Html.DisplayFor(modelItem => item.Nombre)
+                                    </td>
+                                    <td>
+                                        <a asp-action="Edit" asp-route-id="@item.iddeclaraciones" class="btn btn-outline-primary margin-right: 30px;"> Editar</a> |
+                                        <a asp-action="Details" asp-route-id="@item.iddeclaraciones" class="btn btn-outline-secondary">Detalles</a> |
+                                        <a asp-action="Delete" asp-route-id="@item.iddeclaraciones" class="btn btn-outline-danger">Eliminar</a>
                                     </td>
                                 </tr>
                             }

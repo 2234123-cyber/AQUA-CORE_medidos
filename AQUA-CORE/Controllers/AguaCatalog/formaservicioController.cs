@@ -1,5 +1,4 @@
 ﻿using AQUA_CORE.Models;
-using AQUA_CORE.Repositories;
 using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
@@ -98,11 +97,7 @@ namespace AQUA_CORE.Controllers
                 return NotFound();
             }
 
-            if (!ModelState.IsValid)
-            {
-                return View(formaServicio);
-            }
-
+          
             try
             {
                 await _repositorioFormaServicio.ModificarAsync(formaServicio);
