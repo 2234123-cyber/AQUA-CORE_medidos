@@ -48,9 +48,9 @@ namespace AQUA_CORE.Models.Solicitud
         [Display(Name = "Nombre del Propietario")]
         public string NombrePropietario { get; set; }
 
-        [StringLength(100)]
+        [Required]
         [Display(Name = "Calle")]
-        public string Calle { get; set; }
+        public int id_calle { get; set; }
 
         [StringLength(100)]
         [Display(Name = "Número Exterior")]
@@ -206,9 +206,9 @@ namespace AQUA_CORE.Models.Solicitud
         [Display(Name = "Nombre del Propietario")]
         public string NombrePropietario { get; set; }
 
-        [StringLength(100)]
+        [Required]
         [Display(Name = "Calle")]
-        public string Calle { get; set; }
+        public int id_calle { get; set; }
 
         [StringLength(100)]
         [Display(Name = "Número Exterior")]
