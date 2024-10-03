@@ -76,8 +76,8 @@
   <ItemGroup>
     <Folder Include="Controllers\CatalogoCompras\" />
     <Folder Include="Models\Agua\" />
-    <Folder Include="Servicios\caja\" />
     <Folder Include="Servicios\Agua\" />
+    <Folder Include="Servicios\caja\" />
     <Folder Include="Servicios\ordenes\" />
     <Folder Include="wwwroot\Estilos\Vigma\NewFolder\" />
   </ItemGroup>

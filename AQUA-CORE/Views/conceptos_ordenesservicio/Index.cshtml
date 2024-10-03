@@ -1,21 +1,21 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
 
-    @model IEnumerable<AQUA_CORE.Models.caja.c_descuentos>
+    @model IEnumerable<AQUA_CORE.Models.ordenes.conceptos_ordenesservicio>
 
     @{
         ViewData["Title"] = "Index";
-        Layout = "~/Views/shared/_layoutCaja.cshtml";
+        Layout = "~/Views/shared/Catalogos.cshtml";
     }
 
     <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
 
     <div class="table-vigma-container">
     <div class="card-mt">
-        <div class="card-header">Descuentos</div>
+        <div class="card-header">Ordenes de Servicio</div>
         <div class="card-body">
 
             <p>
-                <a asp-action="create" class="btn btn-outline-primary">Crear Nuevo Descuento</a>
+                <a asp-action="create" class="btn btn-outline-primary">Crear una nueva orden de servicio</a>
                    @*  <a asp-action="GenerarReportePDFAlgoritmos" class="btn btn-outline-warning">Generar Reporte PDF</a>
 
                     <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a> *@
@@ -30,20 +30,20 @@
                                 Descripción
                             </th>
                             <th scope="col" style="margin-bottom: 15px;">
-                                Desde que Consumo
+                                Numero de Departamento
                             </th>
                             <th scope="col" style="margin-bottom: 15px;">
-                                Porcentaje de Descuento
+                                Numero de departamento
                             </th>
                             <th scope="col" style="margin-bottom: 15px;">
-                                Hasta que Consumo
+                               Dias Normales
                             </th>
                              <th scope="col" style="margin-bottom: 15px;">
-                                Porcentaje Máximo
+                               Dias Urgentes
                             </th>
 
                              <th scope="col" style="margin-bottom: 15px;">
-                                Aplica en Caja
+                                En la Web
                             </th>
 
                                 <th></th>
@@ -56,32 +56,32 @@
                             <tr>
                               
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.xDescrip)
+                                        @Html.DisplayFor(modelItem => item.Descripcion)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.nHastaCon)
+                                        @Html.DisplayFor(modelItem => item.IDDepartamento)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.nPctDsct)
+                                        @Html.DisplayFor(modelItem => item.IDDireccion)
                                 </td>
 
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.nHastaCon2)
+                                        @Html.DisplayFor(modelItem => item.Dias_normal)
                                 </td>
                                 
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.nPctDstMax)
+                                        @Html.DisplayFor(modelItem => item.Dias_urgue)
                                 </td>
                               
 
                                  <td>
-                                    @Html.DisplayFor(modelItem => item.Aplicaencaja)
+                                        @Html.DisplayFor(modelItem => item.EN_WEB)
                                 </td> 
 
                                 <td style="margin-bottom: 15px;">
-                                    <a asp-action="Editar" asp-route-id="@item.idDescuento" class="btn btn-outline-primary">Editar</a> |
-                                    <a asp-action="Detalles" asp-route-id="@item.idDescuento" class="btn btn-outline-secondary">Detalles</a> |
-                                    <a asp-action="Eliminar" asp-route-id="@item.idDescuento" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                                    <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-outline-primary">Editar</a> |
+                                        <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-outline-secondary">Detalles</a> |
+                                    <a asp-action="Delete" asp-route-id="@item.ID" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                                 </td>
 
                             </tr>

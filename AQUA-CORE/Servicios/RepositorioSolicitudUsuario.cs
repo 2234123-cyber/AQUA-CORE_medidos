@@ -209,7 +209,17 @@ namespace AQUA_CORE.Servicios
                                     Telefonodos = reader["Telefonodos"] as string,
                                     RFC = reader["RFC"] as string,
                                     Tasa = reader["Tasa"] as string,
-                                    CuentaContable = reader["CuentaContable"] as string
+                                    CuentaContable = reader["CuentaContable"] as string,
+                                    Region = reader["Region"] as string,
+                                    Ruta = reader["Ruta"] as string,
+                                    Manzana = (int)reader["Manzana"],
+                                    Lote = (int)reader["Lote"],
+                                    Ubicacion = reader["Ubicacion"] as string,
+
+
+
+
+
                                 };
 
                                 listado.Add(solicitud);
@@ -270,7 +280,6 @@ namespace AQUA_CORE.Servicios
                                     IDMoneda = (int)reader["IDMoneda"],
                                     IDFormaPago = (int)reader["IDFormaPago"],
                                     IDMetodoPago = (int)reader["IDMetodoPago"],
-
                                     Status = reader["Status"] as string,
                                     IDCondicionesPago = (int)reader["IDCondicionesPago"],
                                     Telefonouno = reader["Telefonouno"] as string,
@@ -278,7 +287,13 @@ namespace AQUA_CORE.Servicios
                                     RFC = reader["RFC"] as string,
                                     IDTipoIVA = (int)reader["IDTipoIVA"],
                                     cuentaContable = reader["CuentaContable"] as string,
-                                    IDUsoCFDI = (int)reader["IDUsoCFDI"]
+                                    IDUsoCFDI = (int)reader["IDUsoCFDI"],
+                                    idregion = (int)reader["idregion"],
+                                    id_ruta = (int)reader["id_ruta"],
+                                    Manzana = (int)reader["Manzana"],
+                                    Lote = (int)reader["Lote"],
+                                    Ubicacion = reader["Ubicacion"] as string,
+
                                 };
                             }
                         }
@@ -394,6 +409,8 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@CuentaContable", solicitud.cuentaContable);
                         updateCommand.Parameters.AddWithValue("@IDUsoCFDI", solicitud.IDUsoCFDI);
 
+
+
                         await updateCommand.ExecuteNonQueryAsync();
                     }
                 }
@@ -404,6 +421,7 @@ namespace AQUA_CORE.Servicios
             }
         }
 
+        ///----------------------------------------------------------------------------------------------
         public async Task AsignarUbicacionAsync(Solicitud solicitud)
         {
             try
@@ -412,18 +430,17 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE solicitudusuario SET IDRegion = @IDRegion, IDRuta = @IDruta 
-                                       WHERE IDSolicitud = @IDSolicitud";
+                    string updateQuery = @"UPDATE solicitudusuario SET  idregion = @idregion, id_ruta = @id_ruta, Manzana = @Manzana,
+                                      Lote = @Lote, Ubicacion =@Ubicacion WHERE IDSolicitud = @IDSolicitud";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
                         updateCommand.Parameters.AddWithValue("@IDSolicitud", solicitud.IDSolicitud);
-                        updateCommand.Parameters.AddWithValue("@SolicitadoPor", solicitud.solicitadopor);
-                        updateCommand.Parameters.AddWithValue("@Parentesco", solicitud.parentesco);
-                        updateCommand.Parameters.AddWithValue("@IDComunidad", solicitud.IDComunidad);
-                        updateCommand.Parameters.AddWithValue("@IDEstadoPredio", solicitud.IDEstadoPredio);
-                        updateCommand.Parameters.AddWithValue("@IDTipoUsuario", solicitud.IDTipoUsuario);
-                        updateCommand.Parameters.AddWithValue("@IDTipoContrato", solicitud.IDTipoContrato);
+                        updateCommand.Parameters.AddWithValue("@idregion", solicitud.idregion);
+                        updateCommand.Parameters.AddWithValue("@id_ruta", solicitud.id_ruta);
+                        updateCommand.Parameters.AddWithValue("@Manzana", solicitud.Manzana);
+                        updateCommand.Parameters.AddWithValue("@Lote", solicitud.Lote);
+                        updateCommand.Parameters.AddWithValue("@Ubicacion", solicitud.Ubicacion);
                         
 
                         await updateCommand.ExecuteNonQueryAsync();

@@ -21,12 +21,14 @@ namespace AQUA_CORE.Controllers.Compras
         private readonly IRepositorioMoneda _repositorioMoneda;
         private readonly IRepositorioUsuarios _repositoriousuario;
         private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
-
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
         public ProveedoresController(IRepositorioProveedores repositorioProveedor, 
             IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago,
             IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva, 
-            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI)
+            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI, 
+            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService)
         {
             _repositorioProveedor = repositorioProveedor;
             _repositorioRegimenFiscal = repositorioRegimenFiscal;
@@ -39,6 +41,8 @@ namespace AQUA_CORE.Controllers.Compras
             _repositorioMoneda = repositorioMoneda;
             _repositoriousuario = repositorioUsuarios;
             _repositorioUsoCFDI = repositorioUsoCFDI;
+            this._datosEmpresaService = repositorioEmpresa;
+            _pdfService = pdfService;
         }
 
         // GET: Proveedores
@@ -300,6 +304,49 @@ namespace AQUA_CORE.Controllers.Compras
                 return StatusCode(500, $"Error interno del servidor: {ex.Message}");
             }
         }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFProveedor()
+        {
+            // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
+            IEnumerable<vproveedor> enumerableProveedor = await _repositorioProveedor.ObtenerListadov();
+            List<vproveedor> listadoProveedor = enumerableProveedor.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoProveedor);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteProveedor.pdf");
+        }
+
+
+
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+                var proveedorVista = await _repositorioProveedor.ObtenerListadov();
+                var stream = await _repositorioProveedor.GenerarCatalogoExcelAsync(proveedorVista, datosEmpresa.NombreEmpresa);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_proveedor.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Proveedor en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
+
 
     }
 }

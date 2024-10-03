@@ -9,12 +9,24 @@
 <div class="table-vigma-container">
 <div class="card-mt">
         
-            <div class="card-header">Proveedores</div>
+        <div class="card-header">Proveedores</div>
           <div class="card-body">
-            <p>
-                <a asp-action="Create" class="btn btn-outline-primary">Agregar proveedores</a>
-            </p>
+            <div class="mt-3">
 
+                <a asp-action="Create" class="btn btn-primary btn-lg text-white">
+                    <i class="fas fa-plus-circle"></i> Agregar Proveedores
+                </a>
+                
+                <a asp-action="GenerarReportePDFProveedor" class="btn btn-danger btn-lg text-white">
+                    <i class="fas fa-file-pdf"></i> Generar Reporte PDF
+                </a>
+
+                <a asp-action="ImprimirCatalogoExcel" class="btn btn-success btn-lg text-white">
+                    <i class="fas fa-file-excel"></i> Imprimir Catálogo Excel
+                </a>
+            </div>
+
+            <br />
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
                     <thead class="table-dark" width: 100%;>
@@ -74,18 +86,30 @@
                                     @Html.DisplayFor(modelItem => item.ClaveMetodoPago)
                                 </td>
 
-                                <td>
-                                    <a asp-action="Edit" asp-route-id="@item.IDProveedor"  class="btn btn-outline-primary">Editar</a> |
-                                    <a asp-action="Details" asp-route-id="@item.IDProveedor" class="btn btn-outline-secondary">Detalles</a>
+                                <td class="d-flex gap-2">
+                                    <a asp-action="Edit" asp-route-id="@item.IDProveedor" class="btn btn-outline-primary d-flex align-items-center">
+                                        <i class="fas fa-edit me-1"></i> Editar
+                                    </a>
+
+                                    <a asp-action="Details" asp-route-id="@item.IDProveedor" class="btn btn-outline-secondary d-flex align-items-center">
+                                        <i class="fas fa-info-circle me-1"></i> Detalles
+                                    </a>
+
                                     @if (item.Status == "Activo")
                                     {
-                                        <a asp-action="Suspender" asp-route-id="@item.IDProveedor" class="btn btn-danger">Suspender</a>
+                                        <a asp-action="Suspender" asp-route-id="@item.IDProveedor" class="btn btn-danger d-flex align-items-center">
+                                            <i class="fas fa-ban me-1"></i> Suspender
+                                        </a>
                                     }
+
                                     @if (item.Status == "Suspendido")
                                     {
-                                        <a asp-action="Activar" asp-route-id="@item.IDProveedor" class="btn btn-success">Activar</a>
+                                        <a asp-action="Activar" asp-route-id="@item.IDProveedor" class="btn btn-success d-flex align-items-center">
+                                            <i class="fas fa-check me-1"></i> Activar
+                                        </a>
                                     }
                                 </td>
+
                             </tr>
                         }
                     </tbody>
