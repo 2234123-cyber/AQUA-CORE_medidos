@@ -6,58 +6,71 @@ using AQUA_CORE.Repositories;
 
 namespace AQUA_CORE.Controllers
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class DeclaracionesController : ControllerBase
+    public class DeclaracionesController : Controller
     {
-        private readonly IDeclaracionesRepository repositorioDeclaraciones;
+        private readonly IDeclaracionesRepositorio _repositorioDeclaraciones;
 
         // Constructor que inyecta el repositorio de declaraciones
-        public DeclaracionesController(IDeclaracionesRepository repositorioDeclaraciones)
+        public DeclaracionesController(IDeclaracionesRepositorio repositorioDeclaraciones)
         {
-            repositorioDeclaraciones = repositorioDeclaraciones;
+            _repositorioDeclaraciones = repositorioDeclaraciones;
         }
 
         // Método para obtener el listado de declaraciones
-        [HttpGet]
-        public async Task<ActionResult<IEnumerable<Declaraciones>>> ObtenerListado()
+        public async Task<IActionResult> Index()
         {
-            var declaraciones = await  repositorioDeclaraciones.ObtenerListado();
-            return Ok(declaraciones);
+            var declaraciones = await _repositorioDeclaraciones.ObtenerListadoAsync();
+            return View(declaraciones);
         }
 
         // Método para obtener una declaración por ID
-        [HttpGet("{id}")]
-        public async Task<ActionResult<Declaraciones>> ObtenerPorId(int id)
+        public async Task<IActionResult> Detalle(int id)
         {
-            var declaracion = await repositorioDeclaraciones.ObtenerPorId(id);
+            var declaracion = await _repositorioDeclaraciones.ObtenerDetalleAsync(id);
             if (declaracion == null)
             {
                 return NotFound();
             }
-            return Ok(declaracion);
+            return View(declaracion);
         }
 
         // Método para agregar una nueva declaración
+        [HttpGet]
+        public IActionResult Agregar()
+        {
+            return View();
+        }
+
         [HttpPost]
-        public async Task<ActionResult> Agregar([FromBody] Declaraciones declaracion)
+        public async Task<IActionResult> Agregar(Declaraciones declaracion)
         {
             if (!ModelState.IsValid)
             {
-                return BadRequest(ModelState);
+                return View(declaracion);
             }
 
-            await repositorioDeclaraciones.Agregar(declaracion);
-            return CreatedAtAction(nameof(ObtenerPorId), new { id = declaracion.IdDeclaraciones }, declaracion);
+            await _repositorioDeclaraciones.CrearAsync(declaracion);
+            return RedirectToAction(nameof(Index));
         }
 
         // Método para actualizar una declaración existente
-        [HttpPut("{id}")]
-        public async Task<ActionResult> Actualizar(int id, [FromBody] Declaraciones declaracion)
+        [HttpGet("{id}")]
+        public async Task<IActionResult> Editar(int id)
+        {
+            var declaracion = await _repositorioDeclaraciones.ObtenerDetalleAsync(id);
+            if (declaracion == null)
+            {
+                return NotFound();
+            }
+            return View(declaracion);
+        }
+
+        [HttpPost("{id}")]
+        public async Task<IActionResult> Editar(int id, Declaraciones declaracion)
         {
             if (!ModelState.IsValid)
             {
-                return BadRequest(ModelState);
+                return View(declaracion);
             }
 
             if (id != declaracion.IdDeclaraciones)
@@ -65,14 +78,8 @@ namespace AQUA_CORE.Controllers
                 return BadRequest("El ID en la URL y en el cuerpo no coinciden.");
             }
 
-            var existe = await repositorioDeclaraciones.ObtenerPorId(id);
-            if (existe == null)
-            {
-                return NotFound();
-            }
-
-            await repositorioDeclaraciones.Actualizar(declaracion);
-            return NoContent();
+            await _repositorioDeclaraciones.ModificarAsync(declaracion);
+            return RedirectToAction(nameof(Index));
         }
     }
 }

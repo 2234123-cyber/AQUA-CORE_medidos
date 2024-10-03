@@ -1,41 +1,17 @@
-﻿using System;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace AQUA_CORE.Models
 {
-    public enum TipoDeclaraciones
-    {
-        Menu,
-        Boton,
-        SubMenu
-    }
-
     public class Declaraciones
     {
-        [Display(Name = "ID")]
+        [Display(Name = "id de la declaracion")]
         public int IdDeclaraciones { get; set; }
 
-        [Display(Name = "Tipo")]
-        public TipoDeclaraciones Tipo { get; set; }
+        [Display(Name = "tipo de declaracion")]
+        public string tipo { get; set; }
 
-        [Display(Name = "Nombre")]
-        public string Nombre { get; set; }
-
-        // Constructor por defecto
-        public Declaraciones() { }
-
-        // Constructor con parámetros
-        public Declaraciones(int idDeclaraciones, TipoDeclaraciones tipo, string nombre)
-        {
-            IdDeclaraciones = idDeclaraciones;
-            Tipo = tipo;
-            Nombre = nombre;
-        }
-
-     
-        public override string ToString()
-        {
-            return $"ID: {IdDeclaraciones}, Tipo: {Tipo}, Nombre: {Nombre}";
-        }
+        [Display(Name = "Descripción de la declaracion")]
+        public string Descripcion { get; set; }
+        
     }
 }
