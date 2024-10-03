@@ -1,0 +1,75 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+    @model AQUA_CORE.Models.ordenes.conceptos_ordenesservicio
+
+    @{
+        ViewData["Title"] = "Edit";
+        Layout = "~/Views/shared/ordenescervicio.cshtml";
+    }
+
+    <div class="card-mt">
+        <div class="card-header">Editar Ordenes de Servicio</div>
+        <div class="card-body">
+
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="ID" />
+               
+                <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Descripcion" class="control-label">Descripción</label>
+                            <input asp-for="Descripcion" class="form-control" />
+                    <p class="help-block">Editar la Descripcion</p>
+                            <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="IDDepartamento" class="control-label">Numero de Departamento</label>
+                            <input asp-for="IDDepartamento" class="form-control" />
+                    <p class="help-block">Editar Desde que Consumo</p>
+                            <span asp-validation-for="IDDepartamento" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="IDDireccion" class="control-label">Direccion</label>
+                            <input asp-for="IDDireccion" class="form-control" />
+                    <p class="help-block">Editar el porcentaje de Descuento</p>
+                            <span asp-validation-for="IDDireccion" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Dias_normal" class="control-label">Hasta que Consumo</label>
+                            <input asp-for="Dias_normal" class="form-control" />
+                    <p class="help-block">Editar Hasta que Consumo </p>
+                            <span asp-validation-for="Dias_normal" class="text-danger"></span>
+                </div>
+                 <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Dias_urgue" class="control-label">Porcentaje de Descuento Maximo</label>
+                            <input asp-for="Dias_urgue" class="form-control" />
+                    <p class="help-block">Editar Porcentaje de Descuento Maximo </p>
+                            <span asp-validation-for="Dias_urgue" class="text-danger"></span>
+                </div>
+                 <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="EN_WEB" class="control-label">Aplicar en Caja</label>
+                            <input asp-for="EN_WEB" class="form-control" />
+                    <p class="help-block">Editar Aplicar en Caja </p>
+                            <span asp-validation-for="EN_WEB" class="text-danger"></span>
+                </div>
+                <br />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Guardar" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+            </form>
+        </div>
+    </div>
+        </div>
+        </div>
+</div>
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+            /*se hace uso de la librería JQuery*/
+        }
+    }
+

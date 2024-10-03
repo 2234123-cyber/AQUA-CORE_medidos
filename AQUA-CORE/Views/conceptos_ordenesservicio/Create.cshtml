@@ -1,0 +1,75 @@
+﻿
+<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    @model AQUA_CORE.Models.ordenes.conceptos_ordenesservicio
+
+    @{
+        ViewData["Title"] = "Create";
+        Layout = "~/Views/shared/catalogos.cshtml";
+    }
+    
+    <div class="card-mt">
+        <div class="card-header">Crear Nuevo Conceptos Servicios</div>
+        <div class="card-body">
+
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+              
+                <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for=" Descripcion" class="control-label">Descripcion</label>
+                            <input asp-for=" Descripcion" class="form-control" placeholder="Ingresar la Descripción" />
+                            <span asp-validation-for=" Descripcion" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="IDDepartamento" class="control-label"> departamento</label>
+                            <input asp-for="IDDepartamento" class="form-control" placeholder="Ingresar numero de departamento" />
+                            <span asp-validation-for="IDDepartamento" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="IDDireccion" class="control-label">Direccion</label>
+                            <input asp-for="IDDireccion" class="form-control" placeholder="Ingresar la direccion" />
+                            <span asp-validation-for="IDDireccion" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Dias_normal" class="control-label">Dia Normal</label>
+                            <input asp-for="Dias_normal" class="form-control" placeholder="Ingresar el Dia" />
+                            <span asp-validation-for="Dias_normal" class="text-danger"></span>
+                </div>
+                 <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Dias_urgue" class="control-label">Dias Urgentes</label>
+                            <input asp-for="Dias_urgue" class="form-control" placeholder="Ingresar Dias Urgentes"/>
+                            <span asp-validation-for="Dias_urgue" class="text-danger"></span>
+                </div>
+               
+                 <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="EN_WEB" class="control-label">Aplica en caja</label>
+                            <input asp-for="EN_WEB" class="form-control" placeholder="Ingresar Aplica en caja" />
+                            <span asp-validation-for="EN_WEB" class="text-danger"></span>
+                </div>
+
+                <br>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Crear" class="btn btn-primary" /> |
+                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+             <partial name="_ValidationScriptsPartial" />
+             /*se hace uso de la librería JQuery*/
+        }
+    }

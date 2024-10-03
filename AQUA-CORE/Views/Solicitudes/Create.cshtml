@@ -84,12 +84,7 @@
                                     </div>
                                 </div>
 
-                                <!-- Solicitado Por -->
-                                <div class="mb-3">
-                                    <label asp-for="solicitadopor" class="form-label"></label>
-                                    <input asp-for="solicitadopor" name="SolicitadoPor" id="SolicitadoPor" class="form-control" />
-                                    <span asp-validation-for="solicitadopor" class="text-danger"></span>
-                                </div>
+                              
 
                                 <!-- Nombre del Propietario -->
                              <div class="row">
@@ -104,6 +99,14 @@
                                         <span asp-validation-for="parentesco" class="text-danger"></span>
                                 </div>
                             </div>
+
+                                <!-- Solicitado Por -->
+                                <div class="mb-3">
+                                    <label asp-for="solicitadopor" class="form-label"></label>
+                                    <input asp-for="solicitadopor" name="SolicitadoPor" id="SolicitadoPor" class="form-control" />
+                                    <span asp-validation-for="solicitadopor" class="text-danger"></span>
+                                </div>
+
                                 <!-- RFC -->
                                 <div class="mb-3">
                                     <label asp-for="RFC" class="form-label"></label>
@@ -130,9 +133,20 @@
                                 <!-- Dirección: Calle, NoExt, NoInt -->
                                 <div class="row">
                                     <div class="col-md-4 mb-4">
-                                        <label asp-for="Calle" class="form-label"></label>
-                                        <input asp-for="Calle" class="form-control" />
-                                        <span asp-validation-for="Calle" class="text-danger"></span>
+                                        <label asp-for="id_calle" class="form-label"></label>
+                                        <select asp-for="id_calle" class="form-select" name="id_calle">
+                                            <option value="">Seleccione una calle</option>
+
+                                            @if (ViewBag.id_calle != null)
+                                            {
+                                                foreach (AQUA_CORE.Models.CCalle item in ViewBag.id_calle)
+                                                {
+                                                    <option value="@item.id">@item.Nombre</option>
+                                                }
+                                            }
+
+                                        </select>
+                                        <span asp-validation-for="id_calle" class="text-danger"></span>
                                     </div>
                                     <div class="col-md-4 mb-4">
                                         <label asp-for="NoExt" class="form-label"></label>
@@ -349,6 +363,15 @@
                                             }
                                         </select>
                                         <span asp-validation-for="IDTipoIVA" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Otros campos opcionales -->
+                                <div class="row">
+                                    <div class="col-md-3 mb-2">
+                                        <label asp-for="cuentaContable" class="form-label"></label>
+                                        <input asp-for="cuentaContable" class="form-control" />
+                                        <span asp-validation-for="cuentaContable" class="text-danger"></span>
                                     </div>
                                 </div>
 

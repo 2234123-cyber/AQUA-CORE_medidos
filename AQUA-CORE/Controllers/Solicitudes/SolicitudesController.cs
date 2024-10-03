@@ -32,11 +32,16 @@ namespace AQUA_CORE.Controllers.Solicitudes
         private readonly IRepositorioTipoContrato _repositoriotipocontrato;
         private readonly IRepositorioComunidades _repositoriocomunidades;
         private readonly IRepositorioEstadopredio _repositorioestadoredio;
+        private readonly IRepositorioRegion _repositorioregion;
+        private readonly IRepositorioRutas _repositoriorutas;
+        private readonly IRepositorioCalle _repositoriocalle;
+
         public SolicitudesController(IRepositorioSolicitudUsuario repositorioSolicitud, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService,
             IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago,
             IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
             IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioColonias repositorioColonias,
-            IRepositorioMunicipio repositorioMunicipio, IRepositorioTipoUsuario repositoriotipousuario, IRepositorioTipoContrato repositoriotipocontrato, IRepositorioComunidades repositoriocomunidades, IRepositorioEstadopredio repositorioestadoredio)
+            IRepositorioMunicipio repositorioMunicipio, IRepositorioTipoUsuario repositoriotipousuario, IRepositorioTipoContrato repositoriotipocontrato, IRepositorioComunidades repositoriocomunidades, IRepositorioEstadopredio repositorioestadoredio,
+            IRepositorioRegion repositorioregion, IRepositorioRutas repositoriorutas, IRepositorioCalle repositoriocalle)
         {
             _repositorioSolicitud = repositorioSolicitud;
             _datosEmpresaService = datosEmpresaService;
@@ -57,6 +62,9 @@ namespace AQUA_CORE.Controllers.Solicitudes
             _repositoriotipocontrato = repositoriotipocontrato;
             _repositoriocomunidades = repositoriocomunidades;
             _repositorioestadoredio = repositorioestadoredio;
+            _repositorioregion = repositorioregion;
+            _repositoriorutas = repositoriorutas;
+            _repositoriocalle = repositoriocalle;
         }
 
         public async Task<IActionResult> Index(int? page)
@@ -125,12 +133,15 @@ namespace AQUA_CORE.Controllers.Solicitudes
             var estadopredio = await _repositorioestadoredio.ObtenerListado();
             ViewBag.IDEstadoPredio = estadopredio;
 
+            var calle = await _repositoriocalle.ObtenerListado();
+            ViewBag.id_calle = calle;
+
             return View();
         }
 
         // POST: Solicitudes/Create
         [HttpPost]
-        public async Task<IActionResult> Create(Solicitud solicitud)
+        public async Task<IActionResult>Create(Solicitud solicitud)
         {
 
             solicitud.Status = "Activo";
@@ -177,6 +188,9 @@ namespace AQUA_CORE.Controllers.Solicitudes
             ViewBag.IDTipoContrato = await _repositoriotipocontrato.ObtenerListado();
             ViewBag.IDComunidad = await _repositoriocomunidades.ObtenerListado();
             ViewBag.IDEstadoPredio = await _repositorioestadoredio.ObtenerListado();
+            ViewBag.id_calle = await _repositoriocalle.ObtenerListado();
+
+
             return View(solicitud);
         }
 
@@ -213,6 +227,32 @@ namespace AQUA_CORE.Controllers.Solicitudes
             return RedirectToAction(nameof(Index));
         }
 
+
+        public async Task<IActionResult> AsignarUbicacion(int id)
+        {
+            var solicitud = await _repositorioSolicitud.ObtenerDetalleAsync(id);
+
+            if (solicitud == null)
+            {
+                return NotFound();
+            }
+
+            ViewBag.idregion = await _repositorioregion.ObtenerListado();
+            ViewBag.id_ruta = await _repositoriorutas.ObtenerListado();
+          
+            return View(solicitud);
+        }
+
+        // POST: Solicitudes/Edit/5
+        [HttpPost]
+        public async Task<IActionResult> AsignarUbicacion(int id, Solicitud solicitud)
+        {
+
+
+            await _repositorioSolicitud.AsignarUbicacionAsync(solicitud);
+            return RedirectToAction("Index");
+        }
+
         // GET: Solicitudes/Details/5
         public async Task<IActionResult> Details(int id)
         {
@@ -232,6 +272,8 @@ namespace AQUA_CORE.Controllers.Solicitudes
             var tipocontrato = await _repositoriotipocontrato.ObtenerDetalleAsync(solicitud.IDTipoContrato);
             var comunidad = await _repositoriocomunidades.ObtenerDetalleAsync(solicitud.IDComunidad);
             var estadopredio = await _repositorioestadoredio.ObtenerDetalleAsync(solicitud.IDEstadoPredio);
+            var region = await _repositorioregion.ObtenerDetalleAsync(solicitud.idregion);
+            var ruta = await _repositoriorutas.ObtenerDetalleAsync(solicitud.id_ruta);
 
 
             ViewBag.metododepago = metododepago.Descripcion;
@@ -248,6 +290,8 @@ namespace AQUA_CORE.Controllers.Solicitudes
             ViewBag.tipocontrato = tipocontrato.Descripcion;
             ViewBag.comunidad = comunidad.comunidad;
             ViewBag.estadopredio = estadopredio.Descripcion;
+            ViewBag.region = region.Region;
+            ViewBag.ruta = ruta.Ruta;
 
 
             if (solicitud == null)

@@ -1,6 +1,7 @@
 using AQUA_CORE;
 using AQUA_CORE.Models;
 using AQUA_CORE.Models.Administracion;
+using AQUA_CORE.Controllers;
 using AQUA_CORE.Servicios;
 using AQUA_CORE.Servicios.Administracion;
 using AQUA_CORE.Servicios.Compras;
@@ -89,6 +90,9 @@ builder.Services.AddTransient<IRepositorioDetrecepcion, RepositorioDetrecepcion>
 builder.Services.AddTransient<IRepositorioSolicitudUsuario, RepositorioSolicitudUsuario>();
 builder.Services.AddTransient<IRepositorioMotivoCancelaciones, RepositorioMotivoCancelaciones>();
 builder.Services.AddTransient<IRepositorioCarritoRecepcion, RepositorioCarritoRecepcion>();
+builder.Services.AddTransient<IRepositorioc_descuentos, Repositorioc_descuentos>();
+builder.Services.AddTransient<IRepositorioFormaServicio, RepositorioServicio>();
+builder.Services.AddTransient<IDeclaracionesRepositorio, RepositorioDeclaraciones>();
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -159,9 +163,13 @@ using (var scope = app.Services.CreateScope())
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+app.MapControllerRoute(
+    name: "Administracion",
+    pattern: "{controller=Administracion}/{action=Index}");
 
 
- IWebHostEnvironment env = app.Environment;
+
+IWebHostEnvironment env = app.Environment;
 Rotativa.AspNetCore.RotativaConfiguration.Setup(env.WebRootPath, "../Rotativa/Windows");
 app.Run();
 

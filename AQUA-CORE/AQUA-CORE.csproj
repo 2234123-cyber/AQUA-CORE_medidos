@@ -11,30 +11,28 @@
   <ItemGroup>
     <Compile Remove="Controllers\CatalogoCartaPorte\**" />
     <Compile Remove="Migrations\**" />
-    <Compile Remove="Views\NewFolder\**" />
+    <Compile Remove="Views\NewFolder1\**" />
     <Compile Remove="wwwroot\NewFolder\**" />
     <Content Remove="Controllers\CatalogoCartaPorte\**" />
     <Content Remove="Migrations\**" />
-    <Content Remove="Views\NewFolder\**" />
+    <Content Remove="Views\NewFolder1\**" />
     <Content Remove="wwwroot\NewFolder\**" />
     <EmbeddedResource Remove="Controllers\CatalogoCartaPorte\**" />
     <EmbeddedResource Remove="Migrations\**" />
-    <EmbeddedResource Remove="Views\NewFolder\**" />
+    <EmbeddedResource Remove="Views\NewFolder1\**" />
     <EmbeddedResource Remove="wwwroot\NewFolder\**" />
     <None Remove="Controllers\CatalogoCartaPorte\**" />
     <None Remove="Migrations\**" />
-    <None Remove="Views\NewFolder\**" />
+    <None Remove="Views\NewFolder1\**" />
     <None Remove="wwwroot\NewFolder\**" />
     <TypeScriptCompile Remove="Controllers\CatalogoCartaPorte\**" />
     <TypeScriptCompile Remove="Migrations\**" />
-    <TypeScriptCompile Remove="Views\NewFolder\**" />
+    <TypeScriptCompile Remove="Views\NewFolder1\**" />
   </ItemGroup>
 
   <ItemGroup>
     <Compile Remove="Servicios\Class.cs" />
     <Compile Remove="Views\CComunidades.cs" />
-    <Compile Remove="Views\NewFolder1\Class.cs" />
-    <Compile Remove="Views\NewFolder1\Index.cs" />
 
   </ItemGroup>
 
@@ -78,10 +76,9 @@
   <ItemGroup>
     <Folder Include="Controllers\CatalogoCompras\" />
     <Folder Include="Models\Agua\" />
-    <Folder Include="Servicios\caja\" />
     <Folder Include="Servicios\Agua\" />
+    <Folder Include="Servicios\caja\" />
     <Folder Include="Servicios\ordenes\" />
-    <Folder Include="Views\NewFolder1\" />
     <Folder Include="wwwroot\Estilos\Vigma\NewFolder\" />
   </ItemGroup>
 </Project>

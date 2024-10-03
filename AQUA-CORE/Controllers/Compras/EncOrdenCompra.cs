@@ -37,7 +37,7 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioEncrequisicion _repositoriorequisicion;
         private readonly IRepositorioDetrequisicion _repositoriodetrequisicion;
         private readonly IRepositorioencordencompra _repositorioencordencompra;
-        private readonly IRepositorioCarritoC _repositorioCarritoC;
+        private readonly IRepositorioCarritoC _repositorioCarritoC; 
         private readonly IRepositoriodetordencompra _repositoriodetordencompra;
         private readonly IRepositorioProveedores _repositorioProveedores;
         private readonly IRepositorioMetodoPago _repositorioMetodoPago;
@@ -1070,6 +1070,64 @@ namespace AQUA_CORE.Controllers
         }
 
 
+        [HttpPost]
+        public async Task<IActionResult> Eliminar(int id)
+        {
+            if (id == 0)
+            {
+                return Json(new { success = false, message = "El ID no es válido." });
+            }
+
+            try
+            {
+                // Obtenemos el detalle del carrito basado en el ID
+                var carrito = await _repositorioCarritoC.ObtenerDetalleAsync(id);
+                if (carrito == null)
+                {
+                    return Json(new { success = false, message = "El carrito no existe." });
+                }
+
+                // Eliminamos el carrito
+                await _repositorioCarritoC.EliminarAsync(id);
+
+                return Json(new { success = true, message = "El carrito ha sido eliminado exitosamente." });
+            }
+            catch (Exception ex)
+            {
+             
+                return Json(new { success = false, message = $"Error al eliminar el carrito: {ex.Message}" });
+            }
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> ConfirmarEliminacion(int id)
+        {
+            if (id == 0)
+            {
+                return Json(new { success = false, message = "El ID no es válido." });
+            }
+
+            try
+            {
+                // Obtenemos el detalle del carrito basado en el ID
+                var carrito = await _repositorioCarritoR.ObtenerDetalleAsync(id);
+                if (carrito == null)
+                {
+                    return Json(new { success = false, message = "El carrito no existe." });
+                }
+
+                // Eliminamos el carrito
+                await _repositorioCarritoR.EliminarAsync(id);
+
+                return Json(new { success = true, message = "El carrito ha sido eliminado exitosamente." });
+            }
+            catch (Exception ex)
+            {
+                
+                return Json(new { success = false, message = $"Error al eliminar el carrito: {ex.Message}" });
+            }
+        }
 
         public async Task<IActionResult> Cancelar(int id)
         {
@@ -1196,30 +1254,7 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        //[HttpPost]
-        //public async Task<IActionResult> ConfirmarEliminacion(int id)
-        //{
-        //    if (id == 0) // id == 0 ya que id es de tipo int
-        //    {
-        //        return Json(new { success = false, message = "El ID no es válido." });
-        //    }
 
-        //    try
-        //    {
-        //        var sector = await _repositorioencordencompra.ObtenerDetalles(id);
-        //        if (sector == null)
-        //        {
-        //            return Json(new { success = false, message = "El sector no existe." });
-        //        }
-
-        //        await _repositorioencordencompra.EliminarAsync(id);
-        //        return Json(new { success = true, message = "El sector ha sido eliminado exitosamente." });
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        return Json(new { success = false, message = $"Error al eliminar el sector: {ex.Message}" });
-        //    }
-        //}
 
 
 
@@ -1247,7 +1282,7 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        public async Task<IActionResult> Crear()
+        public async Task<IActionResult> CrearRequi()
         {
 
             return View();
@@ -1255,7 +1290,7 @@ namespace AQUA_CORE.Controllers
 
 
         [HttpPost]
-        public async Task<IActionResult> Crear(CarritoRequi modeloCarritoRequi)
+        public async Task<IActionResult> CrearRequi(CarritoRequi modeloCarritoRequi)
         {
             if (!ModelState.IsValid)
             {

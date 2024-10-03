@@ -10,172 +10,145 @@
 
 <div class="container mt-5">
     <div class="row">
-        <div class="col-4">
+        <!-- Card 1: Datos de la Solicitud -->
+        <div class="col-md-6 col-12 mb-4">
             <div class="card shadow">
                 <div class="card-header bg-primary text-white">
                     <h4 class="mb-0">Datos de la Solicitud</h4>
                 </div>
                 <div class="card-body">
+                    <!-- Contenido de la tarjeta 1 -->
                     <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Solicitado Por:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @Model.solicitadopor
-                        </div>
+                        <div class="col-md-4"><strong>Solicitado Por:</strong></div>
+                        <div class="col-md-8">@Model.solicitadopor</div>
                     </div>
                     <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Nombre Propietario:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @Model.NombrePropietario
-                        </div>
+                        <div class="col-md-4"><strong>Nombre Propietario:</strong></div>
+                        <div class="col-md-8">@Model.NombrePropietario</div>
                     </div>
                     <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>RFC:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @Model.RFC
-                        </div>
+                        <div class="col-md-4"><strong>RFC:</strong></div>
+                        <div class="col-md-8">@Model.RFC</div>
                     </div>
                     <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Regimen Fiscal:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @ViewBag.RegimenFiscal
-                        </div>
+                        <div class="col-md-4"><strong>Regimen Fiscal:</strong></div>
+                        <div class="col-md-8">@ViewBag.RegimenFiscal</div>
                     </div>
                     <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Teléfono 1:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @Model.Telefonouno
-                        </div>
+                        <div class="col-md-4"><strong>Teléfono 1:</strong></div>
+                        <div class="col-md-8">@Model.Telefonouno</div>
                     </div>
                     <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Teléfono 2:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @Model.Telefonodos
-                        </div>
+                        <div class="col-md-4"><strong>Teléfono 2:</strong></div>
+                        <div class="col-md-8">@Model.Telefonodos</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-6">
+        <!-- Card 2: Datos de Pago -->
+        <div class="col-md-6 col-12 mb-4">
             <div class="card shadow">
                 <div class="card-header bg-secondary text-white">
                     <h4 class="mb-0">Datos de Pago</h4>
                 </div>
                 <div class="card-body">
+                    <!-- Contenido de la tarjeta 2 -->
                     <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Forma de Pago:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @ViewBag.formapago
-                        </div>
+                        <div class="col-md-4"><strong>Forma de Pago:</strong></div>
+                        <div class="col-md-8">@ViewBag.formapago</div>
                     </div>
                     <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Método de Pago:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @ViewBag.metododepago
-                        </div>
+                        <div class="col-md-4"><strong>Método de Pago:</strong></div>
+                        <div class="col-md-8">@ViewBag.metododepago</div>
                     </div>
                     <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Moneda:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @ViewBag.moneda
-                        </div>
+                        <div class="col-md-4"><strong>Moneda:</strong></div>
+                        <div class="col-md-8">@ViewBag.moneda</div>
                     </div>
                     <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Condiciones de Pago:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @ViewBag.condicionesdepago
-                        </div>
+                        <div class="col-md-4"><strong>Condiciones de Pago:</strong></div>
+                        <div class="col-md-8">@ViewBag.condicionesdepago</div>
                     </div>
                     <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>IVA:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @ViewBag.IVA
-                        </div>
+                        <div class="col-md-4"><strong>IVA:</strong></div>
+                        <div class="col-md-8">@ViewBag.IVA</div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="row mt-4">
-        <div class="col-12">
+       
+
+        <!-- Card 4: Dirección -->
+        <div class="col-md-6 col-12 mb-4">
             <div class="card shadow">
                 <div class="card-header bg-dark text-white">
                     <h4 class="mb-0">Dirección</h4>
                 </div>
                 <div class="card-body">
+                    <!-- Contenido de la tarjeta 4 -->
                     <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Calle y Número:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @Model.Calle @Model.NoExt @Model.NoInt
-                        </div>
+                        <div class="col-md-4"><strong>Calle:</strong></div>
+                        <div class="col-md-8">@ViewBag.calle</div>
                     </div>
                     <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Colonia:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @ViewBag.colonia
-                        </div>
+                        <div class="col-md-4"><strong>Colonia:</strong></div>
+                        <div class="col-md-8">@ViewBag.colonia</div>
                     </div>
                     <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Municipio:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @ViewBag.municipio
-                        </div>
+                        <div class="col-md-4"><strong>Municipio:</strong></div>
+                        <div class="col-md-8">@ViewBag.municipio</div>
                     </div>
                     <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Código Postal:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @Model.CP
-                        </div>
+                        <div class="col-md-4"><strong>Código Postal:</strong></div>
+                        <div class="col-md-8">@Model.CP</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Estado:</strong></div>
+                        <div class="col-md-8">@ViewBag.estados</div>
                     </div>
                     <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Estado:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @ViewBag.estados
-                        </div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>País:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @ViewBag.pais
-                        </div>
+                        <div class="col-md-4"><strong>País:</strong></div>
+                        <div class="col-md-8">@ViewBag.pais</div>
                     </div>
                 </div>
             </div>
         </div>
+
+        <!-- Card 3: Datos de Ubicación -->
+        <div class="col-md-6 col-12 mb-4">
+            <div class="card shadow">
+                <div class="card-header bg-secondary text-white">
+                    <h4 class="mb-0">Datos de Ubicacion</h4>
+                </div>
+                <div class="card-body">
+                    <!-- Contenido de la tarjeta 3 -->
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Region:</strong></div>
+                        <div class="col-md-8">@ViewBag.region</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Ruta:</strong></div>
+                        <div class="col-md-8">@ViewBag.ruta</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Manzana:</strong></div>
+                        <div class="col-md-8">@Model.Manzana</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Lote:</strong></div>
+                        <div class="col-md-8">@Model.Lote</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Ubicacion:</strong></div>
+                        <div class="col-md-8">@Model.Ubicacion</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
 </div>
+
