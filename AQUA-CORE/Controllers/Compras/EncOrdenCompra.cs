@@ -817,7 +817,7 @@ namespace AQUA_CORE.Controllers
 
                         if (!existeR)
                         {
-                            await _repositorioCarritoR.CrearAsync(carrito);
+                            await _repositorioCarritoR.CrearRequi(carrito);
 
                         }
 
