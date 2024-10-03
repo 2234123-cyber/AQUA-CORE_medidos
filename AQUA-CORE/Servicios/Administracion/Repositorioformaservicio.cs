@@ -139,7 +139,7 @@ namespace AQUA_CORE.Servicios
         {
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
-            string updateQuery = "UPDATE c_formaservicio SET  Descripcion = @Descripcion, IDFormaservicio = @IDFormaservicio";
+            string updateQuery = "UPDATE c_formaservicio SET  Descripcion = @Descripcion where IDFormaservicio = @Id";
 
             using var updateCommand = new MySqlCommand(updateQuery, connection);
             updateCommand.Parameters.AddWithValue("@Id", formaServicio.IDFormaservicio);
@@ -186,7 +186,7 @@ namespace AQUA_CORE.Servicios
             {
                 using var connection = new MySqlConnection(connectionString);
                 await connection.OpenAsync();
-                string deleteQuery = "DELETE FROM c_servicios WHERE IDFormaservicio = @IDFormaservicio";
+                string deleteQuery = "DELETE FROM c_formaservicio WHERE IDFormaservicio = @IDFormaservicio";
 
                 using var deleteCommand = new MySqlCommand(deleteQuery, connection);
                 deleteCommand.Parameters.AddWithValue("@IDFormaservicio", IDFormaservicio);

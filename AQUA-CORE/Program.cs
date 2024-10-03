@@ -164,9 +164,13 @@ using (var scope = app.Services.CreateScope())
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+app.MapControllerRoute(
+    name: "Administracion",
+    pattern: "{controller=Administracion}/{action=Index}");
 
 
- IWebHostEnvironment env = app.Environment;
+
+IWebHostEnvironment env = app.Environment;
 Rotativa.AspNetCore.RotativaConfiguration.Setup(env.WebRootPath, "../Rotativa/Windows");
 app.Run();
 

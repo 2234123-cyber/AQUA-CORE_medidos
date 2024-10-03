@@ -21,18 +21,15 @@
 
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="tipo" class="control-label"> tipo</label>
-                            <input asp-for="tipo" class="form-control" placeholder="Ingresa el tipo de declaracion" />
+                            <input asp-for="tipo" class="form-control" placeholder="Ingresa el tipo de elemento" />
                             <span asp-validation-for="tipo" class="text-danger"></span>
                         </div>
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <input type="submit" value="Agregar" class="btn btn-primary" /> |
-                            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
-                        </div>
+                        
 
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Descripcion" class="control-label"> Descripción</label>
-                            <input asp-for="Descripcion" class="form-control" placeholder="Ingresar la descripcion de la forma de la forma de declaracion" />
-                            <span asp-validation-for="Descripcion" class="text-danger"></span>
+                            <label asp-for="Nombre" class="control-label"> Descripción</label>
+                            <input asp-for="Nombre" class="form-control" placeholder="Ingresar el Nombre del menu" />
+                            <span asp-validation-for="Nombre" class="text-danger"></span>
                         </div>
                         <div class="form-group" style="margin-bottom: 15px;">
                             <input type="submit" value="Agregar" class="btn btn-primary" /> |
