@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using MySqlConnector;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
-
 namespace AQUA_CORE.Servicios
 {
 
