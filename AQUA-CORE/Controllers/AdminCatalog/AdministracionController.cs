@@ -6,11 +6,12 @@ namespace AQUA_CORE.Controllers.AdminCatalog
     public class AdministracionController : Controller
     {
         // GET: AdministracionController
-        public ActionResult Index()
+        [HttpGet]
+        public IActionResult Index()
         {
             return View();
         }
 
-     
+
     }
 }

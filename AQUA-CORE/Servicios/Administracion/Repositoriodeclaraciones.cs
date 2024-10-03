@@ -1,5 +1,5 @@
 ﻿using AQUA_CORE.Models;
-using AQUA_CORE.Repositories;
+
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Collections.Generic;
 using System.IO;
@@ -8,7 +8,7 @@ using MySqlConnector;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 
-namespace AQUA_CORE.Repositories
+namespace AQUA_CORE.Servicios.Administracion
 {
     public interface IDeclaracionesRepositorio
     {
@@ -49,9 +49,9 @@ namespace AQUA_CORE.Repositories
                         {
                             var declaracion = new Declaraciones
                             {
-                                IdDeclaraciones = reader.GetInt32("IdDeclaraciones"),
+                                iddeclaraciones = reader.GetInt32("iddeclaraciones"),
                                 tipo = reader.GetString("tipo"),
-                                Descripcion = reader.GetString("Descripcion")
+                                Nombre = reader.GetString("Nombre")
                             };
                             listado.Add(declaracion);
                         }
@@ -70,10 +70,10 @@ namespace AQUA_CORE.Repositories
         {
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
-            string insertQuery = "SELECT * FROM c_formaservicio order by descripcion";
+            string insertQuery = "INSERT declaraciones (tipo,Nombre) values (@tipo,@Nombre)";
 
             using var insertCommand = new MySqlCommand(insertQuery, connection);
-            insertCommand.Parameters.AddWithValue("@Descripcion", declaracion.Descripcion);
+            insertCommand.Parameters.AddWithValue("@Nombre", declaracion.Nombre);
             insertCommand.Parameters.AddWithValue("@tipo", declaracion.tipo);
 
             await insertCommand.ExecuteNonQueryAsync();
@@ -83,12 +83,12 @@ namespace AQUA_CORE.Repositories
         {
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
-            string updateQuery = "UPDATE declaraciones SET Descripcion = @Descripcion, tipo = @tipo WHERE IdDeclaraciones = @IdDeclaraciones";
+            string updateQuery = "UPDATE declaraciones SET Nombre = @Nombre, tipo = @tipo WHERE IdDeclaraciones = @IdDeclaraciones";
 
             using var updateCommand = new MySqlCommand(updateQuery, connection);
-            updateCommand.Parameters.AddWithValue("@IdDeclaraciones", declaracion.IdDeclaraciones);
+            updateCommand.Parameters.AddWithValue("@IdDeclaraciones", declaracion.iddeclaraciones);
             updateCommand.Parameters.AddWithValue("@tipo", declaracion.tipo);
-            updateCommand.Parameters.AddWithValue("@Descripcion", declaracion.Descripcion);
+            updateCommand.Parameters.AddWithValue("@Nombre", declaracion.Nombre);
 
             await updateCommand.ExecuteNonQueryAsync();
         }
@@ -111,9 +111,9 @@ namespace AQUA_CORE.Repositories
                 {
                     declaracionDetalle = new Declaraciones
                     {
-                        IdDeclaraciones = reader.GetInt32("IdDeclaraciones"),
+                        iddeclaraciones = reader.GetInt32("iddeclaraciones"),
                         tipo = reader.GetString("tipo"),
-                        Descripcion = reader.GetString("Descripcion")
+                        Nombre = reader.GetString("Nombre")
                     };
                 }
             }
@@ -155,7 +155,7 @@ namespace AQUA_CORE.Repositories
                 worksheet.Cells["A1"].Style.Font.Bold = true;
                 worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
 
-                worksheet.Cells[5, 1].Value = "IdDeclaraciones";
+                worksheet.Cells[5, 1].Value = "ID";
                 worksheet.Cells[5, 2].Value = "Tipo";
                 worksheet.Cells[5, 3].Value = "Descripción";
 
@@ -165,9 +165,9 @@ namespace AQUA_CORE.Repositories
                 int row = 6;
                 foreach (var declaracion in declaraciones)
                 {
-                    worksheet.Cells[row, 1].Value = declaracion.IdDeclaraciones;
+                    worksheet.Cells[row, 1].Value = declaracion.iddeclaraciones;
                     worksheet.Cells[row, 2].Value = declaracion.tipo;
-                    worksheet.Cells[row, 3].Value = declaracion.Descripcion;
+                    worksheet.Cells[row, 3].Value = declaracion.Nombre;
                     row++;
                 }
 

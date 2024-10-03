@@ -2,7 +2,8 @@
 using AQUA_CORE.Models;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using AQUA_CORE.Repositories;
+
+using AQUA_CORE.Servicios.Administracion;
 
 namespace AQUA_CORE.Controllers
 {
@@ -17,14 +18,25 @@ namespace AQUA_CORE.Controllers
         }
 
         // Método para obtener el listado de declaraciones
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
             var declaraciones = await _repositorioDeclaraciones.ObtenerListadoAsync();
-            return View(declaraciones);
+            var ElementosPag = declaraciones.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+            //Paginación
+            // DROPDOWNLIST FOR UPDATING PAGE SIZE
+            int count = declaraciones.OrderBy(e => e.tipo).ThenBy(s=>s.Nombre).Count(); // Total number of elements
+
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+
+            return View(ElementosPag);
         }
 
         // Método para obtener una declaración por ID
-        public async Task<IActionResult> Detalle(int id)
+        public async Task<IActionResult> Details(int id)
         {
             var declaracion = await _repositorioDeclaraciones.ObtenerDetalleAsync(id);
             if (declaracion == null)
@@ -55,7 +67,7 @@ namespace AQUA_CORE.Controllers
 
         // Método para actualizar una declaración existente
         [HttpGet("{id}")]
-        public async Task<IActionResult> Editar(int id)
+        public async Task<IActionResult> Edit(int id)
         {
             var declaracion = await _repositorioDeclaraciones.ObtenerDetalleAsync(id);
             if (declaracion == null)
@@ -66,14 +78,14 @@ namespace AQUA_CORE.Controllers
         }
 
         [HttpPost("{id}")]
-        public async Task<IActionResult> Editar(int id, Declaraciones declaracion)
+        public async Task<IActionResult> Edit(int id, Declaraciones declaracion)
         {
             if (!ModelState.IsValid)
             {
                 return View(declaracion);
             }
 
-            if (id != declaracion.IdDeclaraciones)
+            if (id != declaracion.iddeclaraciones)
             {
                 return BadRequest("El ID en la URL y en el cuerpo no coinciden.");
             }

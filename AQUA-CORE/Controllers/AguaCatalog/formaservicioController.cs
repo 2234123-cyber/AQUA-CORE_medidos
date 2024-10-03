@@ -98,11 +98,7 @@ namespace AQUA_CORE.Controllers
                 return NotFound();
             }
 
-            if (!ModelState.IsValid)
-            {
-                return View(formaServicio);
-            }
-
+          
             try
             {
                 await _repositorioFormaServicio.ModificarAsync(formaServicio);

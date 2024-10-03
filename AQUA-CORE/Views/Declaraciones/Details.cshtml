@@ -23,12 +23,12 @@
                         Descripcion
                     </dt>
                     <dd class="col-sm-10">
-                        @Html.DisplayFor(model => model.Descripcion)
+                        @Html.DisplayFor(model => model.Nombre)
                     </dd>
                 </dl>
             </div>
             <div style="margin-bottom: 15px;">
-                <a asp-action="Edit" asp-route-id="@Model.IdDeclaraciones" class="btn btn-primary">Editar</a> |
+                <a asp-action="Edit" asp-route-id="@Model.iddeclaraciones" class="btn btn-primary">Editar</a> |
                 <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
             </div>
         </div>
