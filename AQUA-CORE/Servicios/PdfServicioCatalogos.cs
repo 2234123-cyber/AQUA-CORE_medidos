@@ -17,6 +17,7 @@ using AQUA_CORE.Controllers;
 using AQUA_CORE.Models.Clientes;
 using AQUA_CORE.Models.Solicitud;
 using AQUA_CORE.Models.Compras;
+using Microsoft.AspNetCore.Components;
 using OfficeOpenXml;
 
 namespace AQUA_CORE.Servicios
@@ -24,13 +25,41 @@ namespace AQUA_CORE.Servicios
     public class PdfServicioCatalogos : IPdfServicioCatalogo
     {
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IRepositorioEstados repositorioEstados;
+        private readonly IRepositorioCalle repositorioCalle;
+        private readonly IPdfServicioCatalogo _pdfService;
+        private readonly IRepositorioRegimenFiscal _repositorioRegimenFiscal;
+       
+        private readonly IRepositorioMetodoPago _repositorioMetodoPago;
+        private readonly IRepositorioFormaPago _repositorioFormaPago;
+        private readonly IRepositorioCondicionesPago _repositorioCondicionesPago;
+        private readonly IRepositorioTipoIvas _repositorioTipoIva;
+        private readonly IRepositorioPaises _repositorioPaises;
+        private readonly IRepositorioMoneda _repositorioMoneda;
+        private readonly IRepositorioUsuarios _repositoriousuario;
+        private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
 
-        public PdfServicioCatalogos(IRespositorioDatosEmpresa repositorioEmpresa)
+
+
+        public PdfServicioCatalogos(IRespositorioDatosEmpresa repositorioEmpresa, IRepositorioEstados repositorioEstados, IRepositorioCalle repositorioCalle, IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioMetodoPago repositorioMetodoPago,
+            IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
+            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI)
         {
 
 
             this._datosEmpresaService = repositorioEmpresa;
-
+            this.repositorioEstados = repositorioEstados;
+            this.repositorioCalle = repositorioCalle;
+            _repositorioRegimenFiscal = repositorioRegimenFiscal;
+   
+            _repositorioMetodoPago = repositorioMetodoPago;
+            _repositorioFormaPago = repositorioFormaPago;
+            _repositorioCondicionesPago = repositorioCondicionesPago;
+            _repositorioTipoIva = repositorioTipoIva;
+            _repositorioPaises = repositorioPaises;
+            _repositorioMoneda = repositorioMoneda;
+            _repositoriousuario = repositorioUsuarios;
+            _repositorioUsoCFDI = repositorioUsoCFDI;
         }
 
 
@@ -252,12 +281,12 @@ namespace AQUA_CORE.Servicios
 
                     case nameof(Cliente):
                         AddTituloContent(document, "Listado de Clientes");
-                        AddClientesContent(document, data.Cast<Cliente>().ToList());
+                        await AddClientesContent(document, data.Cast<Cliente>().ToList());
                         break;
 
                     case nameof(Solicitud):
                         AddTituloContent(document, "Listado de Solicitudes");
-                        AddSolicitudContent(document, data.Cast<Solicitud>().ToList());
+                        await AddSolicitudContentAsync(document, data.Cast<Solicitud>().ToList());
                         break;
 
 
@@ -2153,7 +2182,9 @@ namespace AQUA_CORE.Servicios
 
         }
 
-        private void AddClientesContent(Document document, List<Cliente> ClientesList)
+        private async 
+        Task
+AddClientesContent(Document document, List<Cliente> ClientesList)
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
@@ -2171,7 +2202,7 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2 }))
+            Table table = new Table(UnitValue.CreatePointArray(new float[] { 120,120,80,80,80,100,80}))
                 .SetMarginLeft(10)
                 .SetMarginRight(10)
                         .UseAllAvailableWidth();
@@ -2182,63 +2213,57 @@ namespace AQUA_CORE.Servicios
 
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("REGIMEN FISCAL")));
+          
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("EMPRESA")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("CALLE")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NOEXT")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NOINT")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("COLONIA")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("MUNICIPIO")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("CP")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("ESTADO")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("PAIS")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("MONEDA")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("FORMA PAGO")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("METODO PAGO")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("STATUS")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("CONDICIONES PAGO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("DIRECCION")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("RFC")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("TELEFONO UNO")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("TELEFONO DOS")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("RFC")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("TIPO IVA")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("CUENTA CONTABLE")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("USO CFDI")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("PAGO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("STATUS")));
+
+
 
             // Añadir las filas con los datos de la lista
-            foreach (var Tarifa in ClientesList)
+            foreach (var clientes in ClientesList)
             {
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDRegimenFiscal.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Empresa).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Calle).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.NoExt).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.NoInt).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Colonia).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Municipio).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.CP).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDEstado.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDPais.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDMoneda.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDFormaPago.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDMetodoPago.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Status).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDCondicionesPago.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Telefonodos.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Telefonodos.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.RFC.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDTipoIVA.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.cuentaContable).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDUsoCFDI.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                var regimen = await _repositorioRegimenFiscal.ObtenerDetalleAsync(clientes.IDRegimenFiscal);
+                var moneda = await _repositorioMoneda.ObtenerDetalleAsync(clientes.IDMoneda);
+                var condicionesdepago = await _repositorioCondicionesPago.ObtenerDetalleAsync(clientes.IDCondicionesPago);
+                var IVA = await _repositorioTipoIva.ObtenerDetalleAsync(clientes.IDTipoIVA);
+                var pais = await _repositorioPaises.ObtenerDetalleAsync(clientes.IDPais);
+                var uso = await _repositorioUsoCFDI.ObtenerDetalleAsync(clientes.IDUsoCFDI);
+                var metododepago = await _repositorioMetodoPago.ObtenerDetalleAsync(clientes.IDMetodoPago);
+                var formadepago = await _repositorioFormaPago.ObtenerDetalleAsync(clientes.IDFormaPago);
 
+                table.AddCell(new Cell().Add(new Paragraph(clientes.Empresa +"\n"+ "Regimen: " + regimen.ClaveRegimenFiscal.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(clientes.Calle +"\n"+ clientes.NoExt +" " + clientes.NoInt + "\n"+ clientes.Colonia+"\n"+ clientes.Municipio ).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+
+
+                table.AddCell(new Cell().Add(new Paragraph(clientes.RFC.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(clientes.Telefonouno.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(clientes.Telefonodos.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+
+
+
+
+                table.AddCell(new Cell().Add(new Paragraph(moneda.ClaveMoneda + "\nForma:"+ formadepago.ClaveFormaPago+ "\nMetodo:"+ metododepago.ClaveMetodoPago + "\n"+condicionesdepago.Descripcion+"\nUso:"+uso.ClaveCFDI).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                
+                table.AddCell(new Cell().Add(new Paragraph(clientes.Status).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                
+             
+                
 
 
             }
 
             document.Add(table);
+           
 
         }
 
 
-        private void AddSolicitudContent(Document document, List<Solicitud> SolicitudList)
+        private async Task AddSolicitudContentAsync(Document document, List<Solicitud> SolicitudList)
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
@@ -2256,10 +2281,11 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 3, 3, 4, 3, 3}))
-                .SetMarginLeft(10)
-                .SetMarginRight(10)
-                        .UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePointArray(new float[] { 40, 60, 150, 150, 70, 70, 70}))
+    .SetMarginLeft(10)
+    .SetMarginRight(10)
+    .UseAllAvailableWidth();
+
             // Encabezados
             Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
@@ -2267,24 +2293,31 @@ namespace AQUA_CORE.Servicios
 
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("SOLICITADO POR")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("FECHA")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NOMBRE PROPIETARIO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("DIRECCION")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("RFC")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("ESTADO")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("FECHA")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("STATUS")));
             
             
             
 
             // Añadir las filas con los datos de la lista
-            foreach (var Tarifa in SolicitudList)
+            foreach (var solicitud in SolicitudList)
             {
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.solicitadopor.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.NombrePropietario.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.RFC.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDEstado.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Fecha.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-
+                table.AddCell(new Cell().Add(new Paragraph(solicitud.IDSolicitud.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(solicitud.Fecha.ToShortDateString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(solicitud.NombrePropietario.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                var calle = await repositorioCalle.ObtenerDetalleAsync(solicitud.id_calle);
+                table.AddCell(new Cell().Add(new Paragraph($"{calle.Nombre} / {solicitud.NoExt} / {solicitud.NoInt}").SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(solicitud.RFC.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                var estados = await repositorioEstados.ObtenerDetalleAsync(solicitud.IDEstado);
+                table.AddCell(new Cell().Add(new Paragraph(estados.Estado).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(solicitud.Status.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+             
+                table.StartNewRow();
             }
 
             document.Add(table);
