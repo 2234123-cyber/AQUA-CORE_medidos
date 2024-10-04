@@ -308,6 +308,7 @@ namespace AQUA_CORE.Servicios
             return solicitudDetalle;
         }
 
+
         public async Task CrearAsync(Solicitud solicitud)
         {
             try
@@ -316,8 +317,8 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = @"INSERT INTO solicitudusuario (SolicitadoPor, Parentesco, IDComunidad, IDEstadoPredio, IDTipoUsuario, IDTipoContrato, Referencias, Fecha, IDRegimenFiscal, NombrePropietario, id_calle, NoExt, NoInt, IDColonia, IDMunicipio, CP, IDEstado, IDPais, IDMoneda, IDFormaPago, IDMetodoPago, Status, IDCondicionesPago, Telefonouno, Telefonodos, RFC, IDTipoIVA, CuentaContable, IDUsoCFDI) 
-                                           VALUES (@SolicitadoPor, @Parentesco, @IDComunidad, @IDEstadoPredio, @IDTipoUsuario, @IDTipoContrato, @Referencias, @Fecha, @IDRegimenFiscal, @NombrePropietario, @id_calle, @NoExt, @NoInt, @IDColonia, @IDMunicipio, @CP, @IDEstado, @IDPais, @IDMoneda, @IDFormaPago, @IDMetodoPago, @Status, @IDCondicionesPago, @Telefonouno, @Telefonodos, @RFC, @IDTipoIVA, @CuentaContable, @IDUsoCFDI)";
+                    string insertQuery = @"INSERT INTO solicitudusuario (SolicitadoPor, Parentesco, IDComunidad, IDEstadoPredio, IDTipoUsuario, IDTipoContrato, Referencias, Fecha, IDRegimenFiscal, NombrePropietario, id_calle, NoExt, NoInt, IDColonia, IDMunicipio, CP, IDEstado, IDPais, IDMoneda, IDFormaPago, IDMetodoPago, Status, IDCondicionesPago, Telefonouno, Telefonodos, RFC, IDTipoIVA, CuentaContable, IDUsoCFDI, idregion, id_ruta, Manzana, Lote, Ubicacion) 
+                                 VALUES (@SolicitadoPor, @Parentesco, @IDComunidad, @IDEstadoPredio, @IDTipoUsuario, @IDTipoContrato, @Referencias, @Fecha, @IDRegimenFiscal, @NombrePropietario, @id_calle, @NoExt, @NoInt, @IDColonia, @IDMunicipio, @CP, @IDEstado, @IDPais, @IDMoneda, @IDFormaPago, @IDMetodoPago, @Status, @IDCondicionesPago, @Telefonouno, @Telefonodos, @RFC, @IDTipoIVA, @CuentaContable, @IDUsoCFDI, @idregion, @id_ruta, @Manzana, @Lote, @Ubicacion)";
 
                     solicitud.Fecha= DateTime.Now;
                     string cadenafecha = solicitud.Fecha.Year.ToString()+"/"+ solicitud.Fecha.Month.ToString() +"/" + solicitud.Fecha.Day.ToString(); 
@@ -335,7 +336,7 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@Fecha", cadenafecha);
                         insertCommand.Parameters.AddWithValue("@IDRegimenFiscal", solicitud.IDRegimenFiscal);
                         insertCommand.Parameters.AddWithValue("@NombrePropietario", solicitud.NombrePropietario);
-                        insertCommand.Parameters.AddWithValue("@Calle", solicitud.id_calle);
+                        insertCommand.Parameters.AddWithValue("@id_calle", solicitud.id_calle);
                         insertCommand.Parameters.AddWithValue("@NoExt", solicitud.NoExt);
                         insertCommand.Parameters.AddWithValue("@NoInt", solicitud.NoInt);
                         insertCommand.Parameters.AddWithValue("@IDColonia", solicitud.IDColonia);
@@ -354,6 +355,12 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@IDTipoIVA", solicitud.IDTipoIVA);
                         insertCommand.Parameters.AddWithValue("@CuentaContable", solicitud.cuentaContable);
                         insertCommand.Parameters.AddWithValue("@IDUsoCFDI", solicitud.IDUsoCFDI);
+
+                        insertCommand.Parameters.AddWithValue("@idregion", 0);  // Valor por defecto para idregion
+                        insertCommand.Parameters.AddWithValue("@id_ruta", 0);  // Valor por defecto para id_ruta
+                        insertCommand.Parameters.AddWithValue("@Manzana", "Desconocido");  // Valor por defecto para Manzana
+                        insertCommand.Parameters.AddWithValue("@Lote", "Desconocido");  // Valor por defecto para Lote
+                        insertCommand.Parameters.AddWithValue("@Ubicacion", "Desconocido");
 
                         await insertCommand.ExecuteNonQueryAsync();
                     }
