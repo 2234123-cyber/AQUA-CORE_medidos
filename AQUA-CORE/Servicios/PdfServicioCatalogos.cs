@@ -303,15 +303,14 @@ namespace AQUA_CORE.Servicios
                         // Generar el listado de requisiciones
                         var requisicionList = data.Cast<VEncrequisicion>().ToList();
 
-                        // Suponiendo que quieres recorrer la lista de requisiciones
+                        
                         foreach (var requisicion in requisicionList)
                         {
-                            // Agregar el encabezado de la requisición
+                            // Agrega el encabezado de la requisición
                             AddEncabezadoRequiContent(document, requisicion);
-
-                            // Agregar detalles de la requisición (MONEDA, USO CFDI, etc.)
+                            // Agrega detalles de la requisición
                             AddRequisicionContent(document, requisicion);
-
+                            //agrego total
                             AddTotalesContent(document, requisicion);
 
 
