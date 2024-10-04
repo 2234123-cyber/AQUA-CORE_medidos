@@ -210,8 +210,7 @@ namespace AQUA_CORE.Controllers.Cobranza
         {
             var clienteDetalle = await _repositorioCliente.ObtenerDetalleAsync(id);
 
-            var metododepago = await _repositorioMetodoPago.ObtenerDetalleAsync(clienteDetalle.IDMetodoPago);
-            var formadepago = await _repositorioFormaPago.ObtenerDetalleAsync(clienteDetalle.IDFormaPago);
+            
             var regimenfiscal = await _repositorioRegimenFiscal.ObtenerDetalleAsync(clienteDetalle.IDRegimenFiscal);
             var estados = await _repositorioEstados.ObtenerDetalleAsync(clienteDetalle.IDEstado);
             var moneda = await _repositorioMoneda.ObtenerDetalleAsync(clienteDetalle.IDMoneda);
@@ -219,7 +218,8 @@ namespace AQUA_CORE.Controllers.Cobranza
             var IVA = await _repositorioTipoIva.ObtenerDetalleAsync(clienteDetalle.IDTipoIVA);
             var pais = await _repositorioPaises.ObtenerDetalleAsync(clienteDetalle.IDPais);
 
-
+            var metododepago = await _repositorioMetodoPago.ObtenerDetalleAsync(clienteDetalle.IDMetodoPago);
+            var formadepago = await _repositorioFormaPago.ObtenerDetalleAsync(clienteDetalle.IDFormaPago);
 
             ViewBag.metododepago = metododepago.Descripcion;
             ViewBag.formapago = formadepago.Descripcion;

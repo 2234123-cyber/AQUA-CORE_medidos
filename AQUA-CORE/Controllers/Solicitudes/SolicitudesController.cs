@@ -158,6 +158,16 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 solicitud.Telefonodos = "";
             }
 
+            if (solicitud.solicitadopor == null)
+            {
+                solicitud.solicitadopor = "";
+            }
+
+            if (solicitud.parentesco == null)
+            {
+                solicitud.parentesco = "";
+            }
+
             await _repositorioSolicitud.CrearAsync(solicitud);
 
             return RedirectToAction("Index");
@@ -216,6 +226,17 @@ namespace AQUA_CORE.Controllers.Solicitudes
             {
                 solicitud.NoInt = "";
             }
+
+            if (solicitud.solicitadopor == null)
+            {
+                solicitud.solicitadopor = "";
+            }
+
+            if (solicitud.parentesco == null)
+            {
+                solicitud.parentesco = "";
+            }
+
             ViewBag.IDRegimenFiscal = await _repositorioRegimenFiscal.ObtenerListado();
             ViewBag.IDEstado = await _repositorioEstados.ObtenerListado();
             ViewBag.IDMetodoPago = await _repositorioMetodoPago.ObtenerListado();
@@ -303,8 +324,24 @@ namespace AQUA_CORE.Controllers.Solicitudes
             ViewBag.tipocontrato = tipocontrato.Descripcion;
             ViewBag.comunidad = comunidad.comunidad;
             ViewBag.estadopredio = estadopredio.Descripcion;
-            ViewBag.Region = Region.Region;
-            ViewBag.Ruta = Ruta.Ruta;
+            if (Region==null)
+            {
+                ViewBag.Region = "";
+            }
+            else
+            {
+                ViewBag.Region = Region.Region;
+            }
+            if (Ruta == null)
+            {
+                ViewBag.Ruta = "";
+            }
+            else
+            {
+                ViewBag.Ruta = Region.Region;
+            }
+
+     
             ViewBag.calle = calle.Nombre;
             ViewData["calle2"] = calle.Nombre;
 
