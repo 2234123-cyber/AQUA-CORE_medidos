@@ -121,7 +121,15 @@
         <div class="col-md-6 col-12 mb-4">
             <div class="card shadow">
                 <div class="card-header bg-secondary text-white">
-                    <h4 class="mb-0">Datos de Ubicacion</h4>
+                    @if (ViewBag.Region=="")
+                    {
+                        <h4 class="mb-0" style="background-color:red">Sin ubicar</h4>
+                    }
+                    else
+                    {
+                        <h4 class="mb-0">Datos de Ubicacion</h4>
+                    }
+                    
                 </div>
                 <div class="card-body">
                     <!-- Contenido de la tarjeta 3 -->

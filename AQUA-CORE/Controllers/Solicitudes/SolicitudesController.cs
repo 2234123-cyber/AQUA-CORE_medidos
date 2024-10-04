@@ -158,6 +158,16 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 solicitud.Telefonodos = "";
             }
 
+            if (solicitud.solicitadopor == null)
+            {
+                solicitud.solicitadopor = "";
+            }
+
+            if (solicitud.parentesco == null)
+            {
+                solicitud.parentesco = "";
+            }
+
             await _repositorioSolicitud.CrearAsync(solicitud);
 
             return RedirectToAction("Index");
@@ -217,11 +227,33 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 solicitud.NoInt = "";
             }
 
-
-            if (!ModelState.IsValid)
+            if (solicitud.solicitadopor == null)
             {
-                return View(solicitud);
+                solicitud.solicitadopor = "";
             }
+
+            if (solicitud.parentesco == null)
+            {
+                solicitud.parentesco = "";
+            }
+
+            ViewBag.IDRegimenFiscal = await _repositorioRegimenFiscal.ObtenerListado();
+            ViewBag.IDEstado = await _repositorioEstados.ObtenerListado();
+            ViewBag.IDMetodoPago = await _repositorioMetodoPago.ObtenerListado();
+            ViewBag.IDFormaPago = await _repositorioFormaPago.ObtenerListado();
+            ViewBag.IDCondicionesPago = await _repositorioCondicionesPago.ObtenerListado();
+            ViewBag.IDTipoIVA = await _repositorioTipoIva.ObtenerListado();
+            ViewBag.IDPais = await _repositorioPaises.ObtenerListado();
+            ViewBag.IDMoneda = await _repositorioMoneda.ObtenerListadoAsync();
+            ViewBag.IDUsoCFDI = await _repositorioUsoCFDI.ObtenerListado();
+            ViewBag.IDColonia = await _repositorioColonias.ObtenerListado();
+            ViewBag.IDMunicipio = await _repositorioMunicipio.ObtenerListado();
+            ViewBag.IDTipoUsuario = await _repositoriotipousuario.ObtenerListado();
+            ViewBag.IDTipoContrato = await _repositoriotipocontrato.ObtenerListado();
+            ViewBag.IDComunidad = await _repositoriocomunidades.ObtenerListado();
+            ViewBag.IDEstadoPredio = await _repositorioestadoredio.ObtenerListado();
+
+           
 
             await _repositorioSolicitud.ModificarAsync(solicitud);
             return RedirectToAction(nameof(Index));
@@ -292,8 +324,24 @@ namespace AQUA_CORE.Controllers.Solicitudes
             ViewBag.tipocontrato = tipocontrato.Descripcion;
             ViewBag.comunidad = comunidad.comunidad;
             ViewBag.estadopredio = estadopredio.Descripcion;
-            ViewBag.Region = Region.Region;
-            ViewBag.Ruta = Ruta.Ruta;
+            if (Region==null)
+            {
+                ViewBag.Region = "";
+            }
+            else
+            {
+                ViewBag.Region = Region.Region;
+            }
+            if (Ruta == null)
+            {
+                ViewBag.Ruta = "";
+            }
+            else
+            {
+                ViewBag.Ruta = Region.Region;
+            }
+
+     
             ViewBag.calle = calle.Nombre;
             ViewData["calle2"] = calle.Nombre;
 
