@@ -34,12 +34,14 @@ namespace AQUA_CORE.Controllers.Solicitudes
         private readonly IRepositorioEstadopredio _repositorioestadoredio;
         private readonly IRepositorioRegion _repositorioregion;
         private readonly IRepositorioRutas _repositoriorutas;
+        private readonly IRepositorioCalle _repositoriocalle;
+
         public SolicitudesController(IRepositorioSolicitudUsuario repositorioSolicitud, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService,
             IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago,
             IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
             IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioColonias repositorioColonias,
             IRepositorioMunicipio repositorioMunicipio, IRepositorioTipoUsuario repositoriotipousuario, IRepositorioTipoContrato repositoriotipocontrato, IRepositorioComunidades repositoriocomunidades, IRepositorioEstadopredio repositorioestadoredio,
-            IRepositorioRegion repositorioregion, IRepositorioRutas repositoriorutas)
+            IRepositorioRegion repositorioregion, IRepositorioRutas repositoriorutas, IRepositorioCalle repositoriocalle)
         {
             _repositorioSolicitud = repositorioSolicitud;
             _datosEmpresaService = datosEmpresaService;
@@ -62,6 +64,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
             _repositorioestadoredio = repositorioestadoredio;
             _repositorioregion = repositorioregion;
             _repositoriorutas = repositoriorutas;
+            _repositoriocalle = repositoriocalle;
         }
 
         public async Task<IActionResult> Index(int? page)
@@ -130,6 +133,9 @@ namespace AQUA_CORE.Controllers.Solicitudes
             var estadopredio = await _repositorioestadoredio.ObtenerListado();
             ViewBag.IDEstadoPredio = estadopredio;
 
+            var calle = await _repositoriocalle.ObtenerListado();
+            ViewBag.id_calle = calle;
+
             return View();
         }
 
@@ -182,6 +188,9 @@ namespace AQUA_CORE.Controllers.Solicitudes
             ViewBag.IDTipoContrato = await _repositoriotipocontrato.ObtenerListado();
             ViewBag.IDComunidad = await _repositoriocomunidades.ObtenerListado();
             ViewBag.IDEstadoPredio = await _repositorioestadoredio.ObtenerListado();
+            ViewBag.id_calle = await _repositoriocalle.ObtenerListado();
+
+
             return View(solicitud);
         }
 
@@ -274,8 +283,10 @@ namespace AQUA_CORE.Controllers.Solicitudes
             var tipocontrato = await _repositoriotipocontrato.ObtenerDetalleAsync(solicitud.IDTipoContrato);
             var comunidad = await _repositoriocomunidades.ObtenerDetalleAsync(solicitud.IDComunidad);
             var estadopredio = await _repositorioestadoredio.ObtenerDetalleAsync(solicitud.IDEstadoPredio);
-            var region = await _repositorioregion.ObtenerDetalleAsync(solicitud.idregion);
-            var ruta = await _repositoriorutas.ObtenerDetalleAsync(solicitud.id_ruta);
+            var Region = await _repositorioregion.ObtenerDetalleAsync(solicitud.idregion);
+            var Ruta = await _repositoriorutas.ObtenerDetalleAsync(solicitud.id_ruta);
+            var calle = await _repositoriocalle.ObtenerDetalleAsync(solicitud.id_calle);
+
 
 
             ViewBag.metododepago = metododepago.Descripcion;
@@ -292,9 +303,10 @@ namespace AQUA_CORE.Controllers.Solicitudes
             ViewBag.tipocontrato = tipocontrato.Descripcion;
             ViewBag.comunidad = comunidad.comunidad;
             ViewBag.estadopredio = estadopredio.Descripcion;
-            ViewBag.region = region.Region;
-            ViewBag.ruta = ruta.Ruta;
-
+            ViewBag.Region = Region.Region;
+            ViewBag.Ruta = Ruta.Ruta;
+            ViewBag.calle = calle.Nombre;
+            ViewData["calle2"] = calle.Nombre;
 
             if (solicitud == null)
             {

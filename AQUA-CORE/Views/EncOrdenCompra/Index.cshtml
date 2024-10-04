@@ -15,6 +15,18 @@
             <div class="card-header">Orden Compra</div>
             <div class="card-body">
 
+                <div class="mt-3">
+
+                    <a asp-action="GenerarReportePDFOrdenCompra" class="btn btn-danger btn-lg text-white">
+                        <i class="fas fa-file-pdf"></i> Generar Reporte PDF
+                    </a>
+
+                    <a asp-action="ImprimirCatalogoExcel" class="btn btn-success btn-lg text-white">
+                        <i class="fas fa-file-excel"></i> Imprimir Catálogo Excel
+                    </a>
+                </div>
+
+                <br />
                 <!-- Formulario para los filtros de búsqueda -->
                 @using (Html.BeginForm("Index", "Encordencompra", FormMethod.Get))
                 {

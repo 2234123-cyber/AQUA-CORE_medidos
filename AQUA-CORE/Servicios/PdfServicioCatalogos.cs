@@ -2225,7 +2225,7 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 3, 3, 4, 3, 3}))
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 5, 7, 4, 5, 3, 3, 4}))
                 .SetMarginLeft(10)
                 .SetMarginRight(10)
                         .UseAllAvailableWidth();
@@ -2236,11 +2236,13 @@ namespace AQUA_CORE.Servicios
 
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("SOLICITADO POR")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("FECHA")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NOMBRE PROPIETARIO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("DIRECCION")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("RFC")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("ESTADO")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("FECHA")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("STATUS")));
             
             
             
@@ -2248,11 +2250,13 @@ namespace AQUA_CORE.Servicios
             // Añadir las filas con los datos de la lista
             foreach (var Tarifa in SolicitudList)
             {
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.solicitadopor.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDSolicitud.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Fecha.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.NombrePropietario.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph($"{Tarifa.id_calle} / {Tarifa.NoExt} / {Tarifa.NoInt}").SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.RFC.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.IDEstado.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Fecha.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.Status.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
 
             }
 
