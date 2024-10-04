@@ -272,8 +272,10 @@ namespace AQUA_CORE.Controllers.Solicitudes
             var tipocontrato = await _repositoriotipocontrato.ObtenerDetalleAsync(solicitud.IDTipoContrato);
             var comunidad = await _repositoriocomunidades.ObtenerDetalleAsync(solicitud.IDComunidad);
             var estadopredio = await _repositorioestadoredio.ObtenerDetalleAsync(solicitud.IDEstadoPredio);
-            var region = await _repositorioregion.ObtenerDetalleAsync(solicitud.idregion);
-            var ruta = await _repositoriorutas.ObtenerDetalleAsync(solicitud.id_ruta);
+            var Region = await _repositorioregion.ObtenerDetalleAsync(solicitud.idregion);
+            var Ruta = await _repositoriorutas.ObtenerDetalleAsync(solicitud.id_ruta);
+            var calle = await _repositoriocalle.ObtenerDetalleAsync(solicitud.id_calle);
+
 
 
             ViewBag.metododepago = metododepago.Descripcion;
@@ -290,9 +292,10 @@ namespace AQUA_CORE.Controllers.Solicitudes
             ViewBag.tipocontrato = tipocontrato.Descripcion;
             ViewBag.comunidad = comunidad.comunidad;
             ViewBag.estadopredio = estadopredio.Descripcion;
-            ViewBag.region = region.Region;
-            ViewBag.ruta = ruta.Ruta;
-
+            ViewBag.Region = Region.Region;
+            ViewBag.Ruta = Ruta.Ruta;
+            ViewBag.calle = calle.Nombre;
+            ViewData["calle2"] = calle.Nombre;
 
             if (solicitud == null)
             {
