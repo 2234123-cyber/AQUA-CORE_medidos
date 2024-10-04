@@ -17,6 +17,7 @@ using AQUA_CORE.Controllers;
 using AQUA_CORE.Models.Clientes;
 using AQUA_CORE.Models.Solicitud;
 using AQUA_CORE.Models.Compras;
+using OfficeOpenXml;
 
 namespace AQUA_CORE.Servicios
 {
@@ -264,6 +265,36 @@ namespace AQUA_CORE.Servicios
                         AddTituloContent(document, "Listado de Proveedor");
                         AddProveedoresContent(document, data.Cast<vproveedor>().ToList());
                         break;
+
+
+                    case nameof(VEncrequisicion):
+                        // Agregar título del reporte
+                        AddTituloContent(document, "Listado de Requisición");
+
+                        // Generar el listado de requisiciones
+                        var requisicionList = data.Cast<VEncrequisicion>().ToList();
+
+                        // Suponiendo que quieres recorrer la lista de requisiciones
+                        foreach (var requisicion in requisicionList)
+                        {
+                            // Agregar el encabezado de la requisición
+                            AddEncabezadoRequiContent(document, requisicion);
+
+                            // Agregar detalles de la requisición (MONEDA, USO CFDI, etc.)
+                            AddRequisicionContent(document, requisicion);
+
+                            AddTotalesContent(document, requisicion);
+
+
+                        }
+                        break;
+
+
+                    case nameof(VCarritoC):
+                        AddTituloContent(document, "Listado de Requisicion");
+                        AddDetallesRequisicionContent(document, data.Cast<VCarritoC>().ToList());
+                    break;
+
 
                     default:
                         throw new ArgumentException("Tipo de datos no soportado");
@@ -2317,14 +2348,139 @@ namespace AQUA_CORE.Servicios
 
 
             }
-
-
-
             document.Add(table);
-
-
-
         }
+
+
+        private void AddEncabezadoRequiContent(Document document, VEncrequisicion requisicion)
+        {
+            // Crear una tabla para el encabezado
+            Table headerTable = new Table(UnitValue.CreatePercentArray(new float[] { 3, 2 })).UseAllAvailableWidth();
+
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+
+            // Espacio para evitar superposición
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+
+            // Celda para la información de la requisición
+            Cell infoCell = new Cell()
+                .Add(new Paragraph("REQUISICIÓN NÚM: " + requisicion.IDRequisicion).SetFontSize(12).SetBold())
+                .Add(new Paragraph("Fecha: " + requisicion.Fecha.ToShortDateString()).SetFontSize(10))
+                .Add(new Paragraph("Fecha en la que se requiere: " + requisicion.FechaRequiere.ToShortDateString()).SetFontSize(10))
+                .Add(new Paragraph("PROVEEDOR: " + requisicion.Proveedor).SetFontSize(10).SetBold())
+                .SetBorder(Border.NO_BORDER);
+
+            headerTable.AddCell(infoCell);
+
+            // Añadir la tabla del encabezado al documento
+            document.Add(headerTable);
+
+            // Línea separadora
+            document.Add(new Paragraph("\n"));
+        }
+
+
+
+
+
+
+
+        private void AddRequisicionContent(Document document, VEncrequisicion requisicion)
+        {
+            // Definir la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize9 = 9;
+            float fontSize7 = 7;
+
+            // Crear una tabla con las columnas necesarias
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1, 1, 1 })).UseAllAvailableWidth();
+            // Encabezados
+            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+                                        .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+
+            // Primera fila de la tabla (Encabezados)
+            table.AddHeaderCell(new Cell().Add(new Paragraph("USO DE CFDI").SetFont(font).SetFontSize(fontSize9).SetBold()));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("MÉTODO DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold()));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CONDICIONES DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold()));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("FORMA DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold()));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("TIPO DE CAMBIO").SetFont(font).SetFontSize(fontSize9).SetBold()));
+
+            // Segunda fila con los valores de la requisición
+            table.AddCell(new Cell().Add(new Paragraph(requisicion.UsoCFDI).SetFont(font).SetFontSize(fontSize7)));
+            table.AddCell(new Cell().Add(new Paragraph(requisicion.MetodoPago).SetFont(font).SetFontSize(fontSize7)));
+            table.AddCell(new Cell().Add(new Paragraph(requisicion.CondicionesPago).SetFont(font).SetFontSize(fontSize7)));
+            table.AddCell(new Cell().Add(new Paragraph(requisicion.FormaPago).SetFont(font).SetFontSize(fontSize7)));
+            table.AddCell(new Cell().Add(new Paragraph(requisicion.TipoCambio.ToString()).SetFont(font).SetFontSize(fontSize7)));
+
+            // Añadir la tabla al documento
+            document.Add(table);
+        }
+
+
+
+        private void AddDetallesRequisicionContent(Document document, List<VCarritoC> detallesList)
+        {
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize9 = 9;
+            float fontSize7 = 7;
+
+            // Crear la tabla de detalles
+            Table detailsTable = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1, 1,1 })).UseAllAvailableWidth();
+            // Encabezados
+            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+                                        .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+            // Agregar encabezados
+            detailsTable.AddHeaderCell(new Cell().Add(new Paragraph("CONCEPTO").SetFont(font).SetBold()));
+            detailsTable.AddHeaderCell(new Cell().Add(new Paragraph("NOTA").SetFont(font).SetBold()));
+            detailsTable.AddHeaderCell(new Cell().Add(new Paragraph("CANTIDAD").SetFont(font).SetBold()));
+            detailsTable.AddHeaderCell(new Cell().Add(new Paragraph("PRECIO").SetFont(font).SetBold()));
+            detailsTable.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE").SetFont(font).SetBold()));
+
+            // Agregar filas con los detalles de cada producto
+            foreach (var detalle in detallesList)
+            {
+                detailsTable.AddCell(new Cell().Add(new Paragraph(detalle.concepto.ToString()).SetFont(font).SetFontSize(fontSize7)));
+                detailsTable.AddCell(new Cell().Add(new Paragraph(detalle.nota).SetFont(font).SetFontSize(fontSize7)));
+                detailsTable.AddCell(new Cell().Add(new Paragraph(detalle.cantidad.ToString("C")).SetFont(font).SetFontSize(fontSize7)));
+                detailsTable.AddCell(new Cell().Add(new Paragraph(detalle.precio.ToString("C")).SetFont(font).SetFontSize(fontSize7)));
+                detailsTable.AddCell(new Cell().Add(new Paragraph(detalle.importe.ToString("C")).SetFont(font).SetFontSize(fontSize7)));
+            }
+
+            // Añadir la tabla al documento
+            document.Add(detailsTable);
+        }
+
+
+        private void AddTotalesContent(Document document, VEncrequisicion requisicion)
+        {
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize9 = 9;
+
+            // Espacio para evitar superposición con el contenido anterior
+            document.Add(new Paragraph("\n").SetFontSize(12));
+
+            // Párrafo para el Subtotal
+            Paragraph subtotalParagraph = new Paragraph("Subtotal: " + requisicion.Subtotal.ToString("C")).SetFont(font).SetFontSize(fontSize9)
+                .SetTextAlignment(TextAlignment.RIGHT) // Alineado a la derecha
+                .SetBold();
+            document.Add(subtotalParagraph);
+
+           
+            Paragraph ivaParagraph = new Paragraph("IVA: " + requisicion.IVA.ToString("C")).SetFont(font).SetFontSize(fontSize9).SetTextAlignment(TextAlignment.RIGHT).SetBold();
+            document.Add(ivaParagraph);
+
+         
+            Paragraph totalParagraph = new Paragraph("Total: " + requisicion.Total.ToString("C")).SetFont(font).SetFontSize(fontSize9).SetTextAlignment(TextAlignment.RIGHT).SetBold();
+            document.Add(totalParagraph);
+
+            // Espacio adicional al final
+            document.Add(new Paragraph("\n").SetFontSize(12));
+        }
+
 
 
     }

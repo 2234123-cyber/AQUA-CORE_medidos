@@ -45,11 +45,15 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioResumenT _repositorioTotales;
         private readonly IRepositorioInventario _repositorioInventario;
         private readonly IRepositorioMovimientosKardex _repositorioKardex;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
 
         public EncRequisicionController(IRepositorioProveedores repositorioProveedor, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion repositorioDetrequisicion,
             IRepositorioCarritoC RepositorioCarritoC, IRepositorioProveedores RepositorioProveedores, IRepositorioMetodoPago RepositorioMetodoPago,
-            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioConceptos repositorioConceptos, IRepositorioDetrequisicion repositoriodetrequisicion, IRepositorioResumenT repositorioTotales, IRepositorioInventario RepositorioInventario, IRepositorioMovimientosKardex repositorioKardex)
+            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioConceptos repositorioConceptos, 
+            IRepositorioDetrequisicion repositoriodetrequisicion, IRepositorioResumenT repositorioTotales, IRepositorioInventario RepositorioInventario, IRepositorioMovimientosKardex repositorioKardex,
+            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService)
         {
             _repositorioInventario = RepositorioInventario;
             _repositorioProveedor = repositorioProveedor;
@@ -65,6 +69,8 @@ namespace AQUA_CORE.Controllers
             _repositoriodetrequisicion = repositoriodetrequisicion;
             _repositorioTotales = repositorioTotales;
             _repositorioKardex = repositorioKardex;
+            this._datosEmpresaService = repositorioEmpresa;
+            _pdfService = pdfService;
         }
 
         
@@ -515,6 +521,51 @@ namespace AQUA_CORE.Controllers
         }
 
 
+
+
+        public async Task<IActionResult> GenerarReportePDFRequisicion()
+        {
+            IEnumerable<VEncrequisicion> enumerableRequisicion = await _repositoriorequisicion.ObtenerListadoV();
+            List<VEncrequisicion> listadoRequi = enumerableRequisicion.ToList();
+
+            
+            //IEnumerable<VCarritoC> enumerable = await _repositorioCarritoC.ObtenerListadoV();
+            //List<VCarritoC> listado = enumerable.ToList();
+
+            // Generar el reporte PDF (puedes pasar datos de ambos repositorios si es necesario)
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoRequi);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteRequisicion.pdf");
+        }
+
+
+
+
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+                var requisicionVista = await _repositoriorequisicion.ObtenerListadoV();
+                var stream = await _repositoriorequisicion.GenerarCatalogoExcelAsync(requisicionVista, datosEmpresa.NombreEmpresa);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_requisicion.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Requisición en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
 
     }
 
