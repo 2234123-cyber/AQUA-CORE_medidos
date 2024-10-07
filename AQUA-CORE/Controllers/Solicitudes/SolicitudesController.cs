@@ -41,7 +41,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
             IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
             IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioColonias repositorioColonias,
             IRepositorioMunicipio repositorioMunicipio, IRepositorioTipoUsuario repositoriotipousuario, IRepositorioTipoContrato repositoriotipocontrato, IRepositorioComunidades repositoriocomunidades, IRepositorioEstadopredio repositorioestadoredio,
-            IRepositorioRegion repositorioregion, IRepositorioRutas repositoriorutas, IRepositorioCalle repositoriocalle)
+            IRepositorioRegion repositorioregion, IRepositorioRutas repositoriorutas, IRepositorioCalle repositoriocalle) 
         {
             _repositorioSolicitud = repositorioSolicitud;
             _datosEmpresaService = datosEmpresaService;
@@ -67,6 +67,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
             _repositoriocalle = repositoriocalle;
         }
 
+        [HttpGet]
         public async Task<IActionResult> Index(int? page)
         {
             var solicitudes = await _repositorioSolicitud.ObtenerListadov();

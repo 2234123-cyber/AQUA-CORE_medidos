@@ -1,22 +1,11 @@
-﻿@using Microsoft.AspNetCore.Identity;
-
-
-
-@inject UserManager<AQUA_CORE.Models.Administracion.UsuarioCore> UserManager
-@inject SignInManager<AQUA_CORE.Models.Administracion.UsuarioCore> SignInManager
-
-@{
-    var usuario = await UserManager.GetUserAsync(User); // Obtiene el usuario autenticado
-
-}
-
-
-@{
+﻿@{
     ViewData["Title"] = "Inicio";
     Layout = "~/Views/Shared/vacio.cshtml";
 
-    
+
 }
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -123,7 +112,8 @@
                     <h3>Solicitudes</h3>
                 <div class="bar"></div>
                    
-                <a asp-controller="Solicitudes" asp-action="Index" asp-route-id="" class="custom-btn btn-10"> Entrar</a>
+                @*<a asp-controller="Solicitudes" asp-action="Index"  class="custom-btn btn-10"> class="custom-btn btn-10"</a>*@
+                <a href="~/Solicitudes/Index" class="custom-btn btn-10">Entrar</a>
                 </div>
                 <div class="cardexp">
                 <img src="~/imagenes/Padron.png" alt="Aqui podras realizar las operaciones mas comunes del padron de usuarios" class="card-img-top" style="width:100%; height:auto; color:aliceblue">
@@ -131,7 +121,7 @@
                     <h3>Padron de usuarios</h3>
                     <div class="bar"></div>
                     <p></p>
-                    <a asp-controller="Padron" asp-action="Index" asp-route-id="" class="custom-btn btn-10"> Entrar</a>
+                    <a asp-controller="Padron" asp-action="Index"  class="custom-btn btn-10"> Entrar</a>
                 </div>
                 <div class="cardexp">
                     <h3>Facturación</h3>
@@ -215,7 +205,7 @@
                 <div class="bar"></div>
                 <p>Configuracion de la entidad</p>
 
-                <a asp-controller="Administracion" asp-action="Index" asp-route-id="" class="custom-btn btn-10"> Entrar</a>
+                <a asp-controller="Administracion" asp-action="Index"  class="custom-btn btn-10"> Entrar</a>
             </div>
             </div>
         </section>
