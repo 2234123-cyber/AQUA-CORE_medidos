@@ -21,23 +21,6 @@ namespace AQUA_CORE.Controllers.ordenes
             _datosEmpresaService = datosEmpresaService;
         }
 
-            public async Task<IActionResult> Inventario(int? page)
-            {
-                var direcciones = await _repositorioc_direccion.ObtenerListado();
-
-                int pageSize = 10; // Número de elementos por página
-                int pageNumber = page ?? 1; // Número de página actual, por defecto la primera
-
-                var pagedAlmacenes = direcciones
-                    .Skip((pageNumber - 1) * pageSize)
-                    .Take(pageSize)
-                    .ToList();
-
-                ViewBag.CurrentPage = pageNumber;
-                ViewBag.TotalPages = (int)Math.Ceiling(direcciones.Count() / (double)pageSize);
-
-                return View(pagedAlmacenes);
-            }
 
 
 
@@ -49,7 +32,7 @@ namespace AQUA_CORE.Controllers.ordenes
                 int pageSize = 10; // Número de elementos por página
                 int pageNumber = page ?? 1; // Número de página actual, por defecto la primera
 
-                var pagedAlmacenes = direcciones
+                var pageddirecciones = direcciones
                     .Skip((pageNumber - 1) * pageSize)
                     .Take(pageSize)
                     .ToList();
@@ -57,7 +40,7 @@ namespace AQUA_CORE.Controllers.ordenes
                 ViewBag.CurrentPage = pageNumber;
                 ViewBag.TotalPages = (int)Math.Ceiling(direcciones.Count() / (double)pageSize);
 
-                return View(pagedAlmacenes);
+                return View(pageddirecciones);
             }
 
             // GET: Almacenes/Create

@@ -4,7 +4,7 @@
 
     @{
         ViewData["Title"] = "Index";
-        Layout = "~/Views/shared/cshtml";
+        Layout = "~/Views/shared/catalogos.cshtml";
     }
 
     <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
@@ -114,29 +114,4 @@
             window.location.href = "@Url.Action("Index")" + "?page=" + page;
         }
     });
-</script>
-
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script>
-    function generarReporteAlgoritmos() {
-        // Serializar el modelo a JSON
-        var model = @Html.Raw(Json.Serialize(Model));
-
-        $.ajax({
-            url: '@Url.Action("GenerarReporteAlgortimos", "Reporte")',
-            type: 'POST',
-            contentType: 'application/json',
-            data: JSON.stringify({ model: model }),
-            success: function (response) {
-                var blob = new Blob([response], { type: 'application/pdf' });
-                var link = document.createElement('a');
-                link.href = window.URL.createObjectURL(blob);
-                link.download = 'ReporteAlgoritmos.pdf';
-                link.click();
-            },
-            error: function (xhr, status, error) {
-                console.error(error);
-            }
-        });
-    }
 </script>
