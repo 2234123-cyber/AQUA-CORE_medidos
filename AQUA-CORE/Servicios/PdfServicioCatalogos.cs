@@ -2,8 +2,7 @@
 using iText.Layout;
 using iText.Layout.Element;
 using iText.IO.Image;
-using System;
-using System.IO;
+
 using AQUA_CORE.Models;
 using iText.Kernel.Font;
 using iText.IO.Font.Constants;
@@ -17,7 +16,7 @@ using AQUA_CORE.Controllers;
 using AQUA_CORE.Models.Clientes;
 using AQUA_CORE.Models.Solicitud;
 using AQUA_CORE.Models.Compras;
-using Microsoft.AspNetCore.Components;
+
 
 namespace AQUA_CORE.Servicios
 {
@@ -2206,11 +2205,11 @@ AddClientesContent(Document document, List<Cliente> ClientesList)
                 var formadepago = await _repositorioFormaPago.ObtenerDetalleAsync(clientes.IDFormaPago);
 
                 table.AddCell(new Cell().Add(new Paragraph(clientes.Empresa +"\n"+ "Regimen: " + regimen.ClaveRegimenFiscal.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(clientes.Calle +"\n"+ clientes.NoExt +" " + clientes.NoInt + "\n"+ clientes.Colonia+"\n"+ clientes.Municipio ).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(clientes.Calle + clientes.NoExt +" " + clientes.NoInt + "\n"+ clientes.Colonia+"\n"+ clientes.Municipio ).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
 
 
                 table.AddCell(new Cell().Add(new Paragraph(clientes.RFC.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(clientes.Telefonouno.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(clientes.Telefonouno .ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(clientes.Telefonodos.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
 
 
