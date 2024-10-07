@@ -1,4 +1,4 @@
-﻿//REPOSITORIO ALMACENES
+﻿
 using AQUA_CORE.Models;
 using MySqlConnector;
 using Microsoft.AspNetCore.Mvc.Rendering;
