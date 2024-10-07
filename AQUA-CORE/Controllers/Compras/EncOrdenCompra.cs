@@ -51,11 +51,16 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioMovimientosKardex _repositorioKardex;
         private readonly IRepositorioFolioCompras _repositorioFolioCompras;
         private readonly IRepositorioElementosOC _repositorioElementosOC;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
         public EncOrdenCompraController(IRepositorioProveedores RepositorioProveedor, IRepositorioencordencompra Repositorioencordencompra, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion Repositoriodetrequisicion,
             IRepositorioCarritoC RepositorioCarritoC, IRepositoriodetordencompra Repositoriodetordencompra, 
             IRepositorioProveedores repositorioProveedores, IRepositorioMetodoPago RepositorioMetodoPago,
-            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioResumenT repositorioTotales, IRepositorioConceptos repositorioConceptos, IRepositorioCarritoRequi repositorioCarritoR, IRepositorioInventario repositorioInventario, IRepositorioMovimientosKardex movimientosKardex, IRepositorioFolioCompras repositorioFolioCompras, IRepositorioElementosOC repositorioElementosOC)
+            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioResumenT repositorioTotales, 
+            IRepositorioConceptos repositorioConceptos, IRepositorioCarritoRequi repositorioCarritoR, IRepositorioInventario repositorioInventario, IRepositorioMovimientosKardex movimientosKardex, 
+            IRepositorioFolioCompras repositorioFolioCompras, IRepositorioElementosOC repositorioElementosOC,
+            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService)
         {
 
             this._repositorioInventario = repositorioInventario;
@@ -76,6 +81,8 @@ namespace AQUA_CORE.Controllers
             _repositorioCarritoR = repositorioCarritoR;
             _repositorioFolioCompras = repositorioFolioCompras;
             _repositorioElementosOC = repositorioElementosOC;
+            this._datosEmpresaService = repositorioEmpresa;
+            _pdfService = pdfService;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, string searchSerie, string searchFecha, string searchStatus, int page = 1, int pageSize = 10)
@@ -1303,6 +1310,67 @@ namespace AQUA_CORE.Controllers
 
             return RedirectToAction("Index");
         }
+
+
+
+
+
+
+        public async Task<IActionResult> GenerarReportePDFOrdenCompra(int id)
+        {
+            // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
+            IEnumerable<Vencordencompra> enumerableCompra = await _repositorioencordencompra.ObtenerListadoV();
+            List<Vencordencompra> listadoCompra = enumerableCompra
+                .Where(r => r.IDOrdenCompra == id)  // Filtrar por el ID de la requisición
+                .ToList();
+            if (listadoCompra == null || !listadoCompra.Any())
+            {
+                return NotFound($"No se encontró la Orden Compra con ID {id}");
+            }
+
+            // Obtener los detalles específicos de la Orden Compra actual (ID)
+            IEnumerable<vdetordencompra> enumerableDetalles = await _repositorioencordencompra.VObtenerDetalleAsync(id);
+            List<vdetordencompra> detallesCompra = enumerableDetalles.ToList();
+
+            if (detallesCompra == null || !detallesCompra.Any())
+            {
+                return NotFound($"No se encontraron detalles para la Orden Compra con ID {id}");
+            }
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfOrdenCompra(listadoCompra, detallesCompra);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteOrdenCompra.pdf");
+        }
+
+
+
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+                var compraVista = await _repositorioencordencompra.ObtenerListadoV();
+                var stream = await _repositorioencordencompra.GenerarCatalogoExcelAsync(compraVista, datosEmpresa.NombreEmpresa);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_OrdenCompra.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Orden Compra en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
+
 
     }
 

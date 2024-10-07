@@ -27,7 +27,7 @@
 
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark justify-content-center">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-controller="Home" asp-action="Menu">
+                <a class="navbar-brand" asp-controller="Catalogos" asp-action="Direcciones">
                     <img src="~/imagenes/Fulllogo_dark.jpg" alt="Logo" width="110" height="80">
                 </a>
             </div>
@@ -41,29 +41,25 @@
 
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" asp-controller="c_descuentos" asp-action="Index" role="button">
-                                Descuentos
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("#")">Captura inventario inicial</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link dropdown-toggle" asp-controller="Direccion" asp-action="Index" role="button">
+                                Inventario
                             </a>
                         </li>
-
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("corte de dia  ")">corte del dia </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("corte desglosado")">corte desglosado</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("corte de conceptos ")">corte de conceptos </a>
+                            <a class="nav-link" href="@Url.Action("#")">Movimiento interalmacenes </a>
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="@Url.Action("corte por rubros")">corte por rubros</a>
+                            <a class="nav-link" href="@Url.Action("#")">Ajustes de almacén</a>
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="@Url.Action("reconeccines  ")">Reconexiones </a>
+                            <a class="nav-link" href="@Url.Action("#")">Crear vale de salida </a>
                         </li>
                         <li class="nav-item ">
-                            <a class="nav-link" href="@Url.Action("Dashboard ")">Dashboard</a>
+                            <a class="nav-link" href="@Url.Action("#")">Generar historial</a>
                         </li>
                     </ul>
                 </div>
@@ -85,9 +81,9 @@
 
             <div class="row">
                 <div class="col-lg-8">
-                    <div id="morris-area-chart"></div>
-                    <div id="morris-bar-chart"></div>
-                    <div id="morris-donut-chart"></div>
+                    <div ID="morris-area-chart"></div>
+                    <div ID="morris-bar-chart"></div>
+                    <div ID="morris-donut-chart"></div>
                     <!-- .panel-heading -->
                 </div>
                 <!-- /.col-lg-8 -->

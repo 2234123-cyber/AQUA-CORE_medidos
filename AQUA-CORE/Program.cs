@@ -6,6 +6,7 @@ using AQUA_CORE.Servicios;
 using AQUA_CORE.Servicios.Administracion;
 using AQUA_CORE.Servicios.Compras;
 using AQUA_CORE.Servicios.Inventario;
+
 using AQUA_CORE.Servicios.Servicios_PDF_Itext7;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -93,6 +94,7 @@ builder.Services.AddTransient<IRepositorioCarritoRecepcion, RepositorioCarritoRe
 builder.Services.AddTransient<IRepositorioc_descuentos, Repositorioc_descuentos>();
 builder.Services.AddTransient<IRepositorioFormaServicio, RepositorioServicio>();
 builder.Services.AddTransient<IDeclaracionesRepositorio, RepositorioDeclaraciones>();
+builder.Services.AddTransient<IRepositorioc_direccion, Repositorioc_direccion>();
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -163,9 +165,12 @@ using (var scope = app.Services.CreateScope())
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
+
 app.MapControllerRoute(
     name: "Administracion",
     pattern: "{controller=Administracion}/{action=Index}");
+
 
 
 
