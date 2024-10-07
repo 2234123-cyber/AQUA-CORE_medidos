@@ -133,9 +133,20 @@
                                 <!-- Dirección: Calle, NoExt, NoInt -->
                                 <div class="row">
                                     <div class="col-md-4 mb-4">
-                                        <label asp-for="Calle" class="form-label"></label>
-                                        <input asp-for="Calle" class="form-control" />
-                                        <span asp-validation-for="Calle" class="text-danger"></span>
+                                        <label asp-for="id_calle" class="form-label"></label>
+                                        <select asp-for="id_calle" class="form-select" name="id_calle">
+                                            <option value="">Seleccione una calle</option>
+
+                                            @if (ViewBag.id_calle != null)
+                                            {
+                                                foreach (AQUA_CORE.Models.CCalle item in ViewBag.id_calle)
+                                                {
+                                                    <option value="@item.id">@item.Nombre</option>
+                                                }
+                                            }
+
+                                        </select>
+                                        <span asp-validation-for="id_calle" class="text-danger"></span>
                                     </div>
                                     <div class="col-md-4 mb-4">
                                         <label asp-for="NoExt" class="form-label"></label>
@@ -365,9 +376,9 @@
                                 </div>
 
                                 <!-- Botones -->
-                                <div class="d-flex justify-content-between">
-                                    <button type="submit" class="btn btn-primary">Guardar</button>
-                                </div>
+                                <div class="form-group" style="margin-bottom: 15px;">
+                                    <input type="submit" value="Agregar" class="btn btn-primary" /> |
+                                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
                             </div>
                         </div>
                     </form>

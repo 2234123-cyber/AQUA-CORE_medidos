@@ -35,6 +35,9 @@ namespace AQUA_CORE.Servicios.Compras
 
         Task<encordencompra> ObtenerOrdenPorIdAsync(int id);
 
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Vencordencompra> encordencompra, string nombreEmpresa);
+
+
     }
 
     public class Repositorioencordencompra : IRepositorioencordencompra
@@ -700,6 +703,124 @@ namespace AQUA_CORE.Servicios.Compras
             return orden;
         }
 
+
+
+
+
+
+
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Vencordencompra> encordencompra, string nombreEmpresa)
+        {
+            try
+            {
+                using (var package = new ExcelPackage())
+                {
+                    var worksheet = package.Workbook.Worksheets.Add("Catalogo Orden de Compra");
+                    string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
+                    // Establecer el título
+                    worksheet.Cells["A1:R1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "Listado Orden de Compra";
+                    worksheet.Cells["A1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1"].Style.Font.Size = 14;
+                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A1"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A1"].Style.Border.Top.Style = ExcelBorderStyle.Thin;
+                    worksheet.Cells["A1"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer la fecha
+                    worksheet.Cells["A2:R2"].Merge = true;
+                    worksheet.Cells["A2"].Value = fechaActual;
+                    worksheet.Cells["A2"].Style.Font.Bold = true;
+                    worksheet.Cells["A2"].Style.Font.Size = 10;
+                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A2"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A2"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer el nombre de la organización
+                    worksheet.Cells["A3:R3"].Merge = true;
+                    worksheet.Cells["A3"].Value = nombreEmpresa;
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.Font.Size = 10;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A3"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A3"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Encabezados de columnas
+                    worksheet.Cells[5, 1].Value = "Fecha";
+                    worksheet.Cells[5, 2].Value = "FechaRequiere";
+                    worksheet.Cells[5, 3].Value = "Proveedor";
+                    worksheet.Cells[5, 4].Value = "FormaPago";
+                    worksheet.Cells[5, 5].Value = "Observacion";
+                    worksheet.Cells[5, 6].Value = "Subtotal";
+                    worksheet.Cells[5, 7].Value = "IVA";
+                    worksheet.Cells[5, 8].Value = "Total";
+                    worksheet.Cells[5, 9].Value = "MetodoPago";
+                    worksheet.Cells[5, 10].Value = "CondicionesPago";
+                    worksheet.Cells[5, 11].Value = "Serie";
+                    worksheet.Cells[5, 12].Value = "Numero";
+                    worksheet.Cells[5, 13].Value = "Status";
+                    worksheet.Cells[5, 14].Value = "Usuario";
+                    worksheet.Cells[5, 15].Value = "TipoCambio";
+                    worksheet.Cells[5, 16].Value = "UsoCFDI";
+                    worksheet.Cells[5, 17].Value = "Entregaren";
+                    worksheet.Cells[5, 18].Value = "Ticket";
+
+
+                    // Establecer estilo para el encabezado
+                    using (var range = worksheet.Cells["A5:R5"])
+                    {
+                        range.Style.Font.Bold = true;
+                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                        range.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                        range.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                    }
+
+                    // se Rellena la hoja de trabajo con los datos de la vista de comunidades
+                    int row = 6;
+                    foreach (var orden in encordencompra)
+                    {
+                        worksheet.Cells[row, 1].Value = orden.Fecha.ToString("yyyy-MM-dd"); ;
+                        worksheet.Cells[row, 2].Value = orden.FechaRequiere.ToString("yyyy-MM-dd"); ;
+                        worksheet.Cells[row, 3].Value = orden.Proveedor;
+                        worksheet.Cells[row, 4].Value = orden.FormaPago;
+                        worksheet.Cells[row, 5].Value = orden.Observacion;
+                        worksheet.Cells[row, 6].Value = orden.Subtotal;
+                        worksheet.Cells[row, 7].Value = orden.IVA;
+                        worksheet.Cells[row, 8].Value = orden.Total;
+                        worksheet.Cells[row, 9].Value = orden.MetodoPago;
+                        worksheet.Cells[row, 10].Value = orden.CondicionesPago;
+                        worksheet.Cells[row, 11].Value = orden.Serie;
+                        worksheet.Cells[row, 12].Value = orden.Numero;
+                        worksheet.Cells[row, 13].Value = orden.Status;
+                        worksheet.Cells[row, 14].Value = orden.Usuario;
+                        worksheet.Cells[row, 15].Value = orden.TipoCambio;
+                        worksheet.Cells[row, 16].Value = orden.UsoCFDI;
+                        worksheet.Cells[row, 17].Value = orden.Entregaren;
+                        worksheet.Cells[row, 18].Value = orden.Ticket;
+
+                        row++;
+                    }
+
+                    // Ajustar el tamaño de las columnas
+                    worksheet.Cells.AutoFitColumns();
+
+                    // Guardar el paquete Excel en un flujo de memoria
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    return stream;
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejar excepciones
+                throw new Exception("Error al generar el catálogo de Orden Compra en Excel", ex);
+            }
+        }
 
     }
 

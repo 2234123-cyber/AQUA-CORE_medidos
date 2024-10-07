@@ -25,6 +25,8 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<VDetrequisicion>> VObtenerDetalleAsync(int id);
         Task CancelarAsync(int id);
 
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VEncrequisicion> Encrequisicion, string nombreEmpresa);
+
     }
 
     public class RepositorioEncrequisicion : IRepositorioEncrequisicion
@@ -432,6 +434,117 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex)
             {
                 Console.WriteLine($"Error inesperado al cancelar la orden de compra: {ex.Message}");
+            }
+        }
+
+
+
+
+
+
+
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VEncrequisicion> Encrequisicion, string nombreEmpresa)
+        {
+            try
+            {
+                using (var package = new ExcelPackage())
+                {
+                    var worksheet = package.Workbook.Worksheets.Add("Catalogo de Requisición");
+                    string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
+                    // Establecer el título
+                    worksheet.Cells["A1:N1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "Listado de Requisición";
+                    worksheet.Cells["A1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1"].Style.Font.Size = 14;
+                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A1"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A1"].Style.Border.Top.Style = ExcelBorderStyle.Thin;
+                    worksheet.Cells["A1"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer la fecha
+                    worksheet.Cells["A2:N2"].Merge = true;
+                    worksheet.Cells["A2"].Value = fechaActual;
+                    worksheet.Cells["A2"].Style.Font.Bold = true;
+                    worksheet.Cells["A2"].Style.Font.Size = 10;
+                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A2"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A2"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer el nombre de la organización
+                    worksheet.Cells["A3:N3"].Merge = true;
+                    worksheet.Cells["A3"].Value = nombreEmpresa;
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.Font.Size = 10;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A3"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A3"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Encabezados de columnas
+                    worksheet.Cells[5, 1].Value = "Fecha";
+                    worksheet.Cells[5, 2].Value = "FechaRequiere";
+                    worksheet.Cells[5, 3].Value = "Proveedor";
+                    worksheet.Cells[5, 4].Value = "FormaPago";
+                    worksheet.Cells[5, 5].Value = "Observacion";
+                    worksheet.Cells[5, 6].Value = "Subtotal";
+                    worksheet.Cells[5, 7].Value = "IVA";
+                    worksheet.Cells[5, 8].Value = "Total";
+                    worksheet.Cells[5, 9].Value = "MetodoPago";
+                    worksheet.Cells[5, 10].Value = "CondicionesPago";
+                    worksheet.Cells[5, 11].Value = "Status";
+                    worksheet.Cells[5, 12].Value = "Usuario";
+                    worksheet.Cells[5, 13].Value = "TipoCambio";
+                    worksheet.Cells[5, 14].Value = "UsoCFDI";
+                   
+
+                    // Establecer estilo para el encabezado
+                    using (var range = worksheet.Cells["A5:N5"])
+                    {
+                        range.Style.Font.Bold = true;
+                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                        range.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                        range.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                    }
+
+                    // se Rellena la hoja de trabajo con los datos de la vista de comunidades
+                    int row = 6;
+                    foreach (var requi in Encrequisicion)
+                    {
+                        worksheet.Cells[row, 1].Value = requi.Fecha.ToString("yyyy-MM-dd"); ;
+                        worksheet.Cells[row, 2].Value = requi.FechaRequiere.ToString("yyyy-MM-dd"); ;
+                        worksheet.Cells[row, 3].Value = requi.Proveedor;
+                        worksheet.Cells[row, 4].Value = requi.FormaPago;
+                        worksheet.Cells[row, 5].Value = requi.Observacion;
+                        worksheet.Cells[row, 6].Value = requi.Subtotal;
+                        worksheet.Cells[row, 7].Value = requi.IVA;
+                        worksheet.Cells[row, 8].Value = requi.Total;
+                        worksheet.Cells[row, 9].Value = requi.MetodoPago;
+                        worksheet.Cells[row, 10].Value = requi.CondicionesPago;
+                        worksheet.Cells[row, 11].Value = requi.Status;
+                        worksheet.Cells[row, 12].Value = requi.Usuario;
+                        worksheet.Cells[row, 13].Value = requi.TipoCambio;
+                        worksheet.Cells[row, 14].Value = requi.UsoCFDI;
+
+                        row++;
+                    }
+
+                    // Ajustar el tamaño de las columnas
+                    worksheet.Cells.AutoFitColumns();
+
+                    // Guardar el paquete Excel en un flujo de memoria
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    return stream;
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejar excepciones
+                throw new Exception("Error al generar el catálogo de Requisiciones en Excel", ex);
             }
         }
 

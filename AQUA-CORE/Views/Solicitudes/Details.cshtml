@@ -89,8 +89,8 @@
                 <div class="card-body">
                     <!-- Contenido de la tarjeta 4 -->
                     <div class="row mb-3">
-                        <div class="col-md-4"><strong>Calle y Número:</strong></div>
-                        <div class="col-md-8">@Model.Calle @Model.NoExt @Model.NoInt</div>
+                        <div class="col-md-4"><strong>Calle:</strong></div>
+                         <div class="col-md-8">@ViewData["calle2"]</div>
                     </div>
                     <div class="row mb-3">
                         <div class="col-md-4"><strong>Colonia:</strong></div>
@@ -121,7 +121,15 @@
         <div class="col-md-6 col-12 mb-4">
             <div class="card shadow">
                 <div class="card-header bg-secondary text-white">
-                    <h4 class="mb-0">Datos de Ubicacion</h4>
+                    @if (ViewBag.Region=="")
+                    {
+                        <h4 class="mb-0" style="background-color:red">Sin ubicar</h4>
+                    }
+                    else
+                    {
+                        <h4 class="mb-0">Datos de Ubicacion</h4>
+                    }
+                    
                 </div>
                 <div class="card-body">
                     <!-- Contenido de la tarjeta 3 -->

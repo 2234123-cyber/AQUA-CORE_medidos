@@ -19,6 +19,8 @@ namespace AQUA_CORE.Servicios.Compras
         Task<IEnumerable<SelectListItem>> getcombo(int id);
         Task<IEnumerable<VCarritoC>> ObtenerListadoV(string usuario);
 
+        Task<IEnumerable<VCarritoC>> ListadoV();
+
         Task ModificarAsync(CarritoC objCarritoC);
         Task<CarritoC> ObtenerDetalleAsync(int id);
         Task EliminarAsync(int id);
@@ -192,6 +194,58 @@ namespace AQUA_CORE.Servicios.Compras
         }
 
 
+        public async Task<IEnumerable<VCarritoC>> ListadoV()
+        {
+            List<VCarritoC> listado = new List<VCarritoC>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vcarritoc" ;
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                VCarritoC objConceptos = new VCarritoC
+
+                                {
+                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                    idcarrito = (int)reader["idcarrito"],
+                                    concepto = (string)reader["concepto"],
+                                    usuario = (string)reader["usuario"],
+                                    unidad = (string)reader["unidad"],
+                                    cantidad = reader.GetDecimal(reader.GetOrdinal("cantidad")),
+                                    precio = reader.GetDecimal(reader.GetOrdinal("precio")),
+                                    nota = (string)reader["nota"],
+                                    idproveedor = (int)reader["idproveedor"],
+                                    importe = reader.GetDecimal(reader.GetOrdinal("importe"))
+
+
+                                };
+
+                                listado.Add(objConceptos);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
 
 
         public async Task CrearAsync(CarritoC objCarritoC)
