@@ -22,13 +22,13 @@ namespace AQUA_CORE.Controllers.Compras
         private readonly IRepositorioUsuarios _repositoriousuario;
         private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
-        private readonly IPdfServicioCatalogo _pdfService;
+        private readonly IPdfServicioCompras _pdfService;
 
         public ProveedoresController(IRepositorioProveedores repositorioProveedor, 
             IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago,
             IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva, 
             IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI, 
-            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService)
+            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCompras pdfService, IRespositorioDatosEmpresa datosEmpresaService)
         {
             _repositorioProveedor = repositorioProveedor;
             _repositorioRegimenFiscal = repositorioRegimenFiscal;
