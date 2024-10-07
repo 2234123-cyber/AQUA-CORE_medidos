@@ -26,6 +26,7 @@ using AQUA_CORE.Servicios.Compras;
 using System.Security.Claims;
 using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 using AQUA_CORE.Servicios.Inventario;
+using AQUA_CORE.Models.Padron;
 
 namespace AQUA_CORE.Controllers
 {
@@ -523,17 +524,30 @@ namespace AQUA_CORE.Controllers
 
 
 
-        public async Task<IActionResult> GenerarReportePDFRequisicion()
+        public async Task<IActionResult> GenerarReportePDFRequisicion(int id)
         {
+            // Obtener la requisición específica (solo la que corresponde al ID)
             IEnumerable<VEncrequisicion> enumerableRequisicion = await _repositoriorequisicion.ObtenerListadoV();
-            List<VEncrequisicion> listadoRequi = enumerableRequisicion.ToList();
+            List<VEncrequisicion> listadoRequi = enumerableRequisicion
+                .Where(r => r.IDRequisicion == id)  // Filtrar por el ID de la requisición
+                .ToList();
 
-            
-            //IEnumerable<VCarritoC> enumerable = await _repositorioCarritoC.ObtenerListadoV();
-            //List<VCarritoC> listado = enumerable.ToList();
+            if (listadoRequi == null || !listadoRequi.Any())
+            {
+                return NotFound($"No se encontró la requisición con ID {id}");
+            }
 
-            // Generar el reporte PDF (puedes pasar datos de ambos repositorios si es necesario)
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoRequi);
+            // Obtener los detalles específicos de la requisición actual (ID)
+            IEnumerable<VDetrequisicion> enumerableDetalles = await _repositoriorequisicion.VObtenerDetalleAsync(id);
+            List<VDetrequisicion> detallesRequisicion = enumerableDetalles.ToList();
+
+            if (detallesRequisicion == null || !detallesRequisicion.Any())
+            {
+                return NotFound($"No se encontraron detalles para la requisición con ID {id}");
+            }
+
+            // Generar el PDF solo con la requisición y sus detalles
+            byte[] pdfBytes = await _pdfService.CreatePdfRequi(listadoRequi, detallesRequisicion);
 
             if (pdfBytes == null || pdfBytes.Length == 0)
             {
@@ -543,6 +557,7 @@ namespace AQUA_CORE.Controllers
             // Retornar el PDF
             return File(pdfBytes, "application/pdf", "ReporteRequisicion.pdf");
         }
+
 
 
 

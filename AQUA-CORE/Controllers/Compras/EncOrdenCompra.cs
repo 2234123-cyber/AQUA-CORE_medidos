@@ -1316,14 +1316,29 @@ namespace AQUA_CORE.Controllers
 
 
 
-        public async Task<IActionResult> GenerarReportePDFOrdenCompra()
+        public async Task<IActionResult> GenerarReportePDFOrdenCompra(int id)
         {
             // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
             IEnumerable<Vencordencompra> enumerableCompra = await _repositorioencordencompra.ObtenerListadoV();
-            List<Vencordencompra> listadoCompra = enumerableCompra.ToList();
+            List<Vencordencompra> listadoCompra = enumerableCompra
+                .Where(r => r.IDOrdenCompra == id)  // Filtrar por el ID de la requisición
+                .ToList();
+            if (listadoCompra == null || !listadoCompra.Any())
+            {
+                return NotFound($"No se encontró la Orden Compra con ID {id}");
+            }
+
+            // Obtener los detalles específicos de la Orden Compra actual (ID)
+            IEnumerable<vdetordencompra> enumerableDetalles = await _repositorioencordencompra.VObtenerDetalleAsync(id);
+            List<vdetordencompra> detallesCompra = enumerableDetalles.ToList();
+
+            if (detallesCompra == null || !detallesCompra.Any())
+            {
+                return NotFound($"No se encontraron detalles para la Orden Compra con ID {id}");
+            }
 
             // Generar el reporte PDF
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoCompra);
+            byte[] pdfBytes = await _pdfService.CreatePdfOrdenCompra(listadoCompra, detallesCompra);
 
             if (pdfBytes == null || pdfBytes.Length == 0)
             {
