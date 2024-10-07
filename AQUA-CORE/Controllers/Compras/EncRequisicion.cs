@@ -26,6 +26,7 @@ using AQUA_CORE.Servicios.Compras;
 using System.Security.Claims;
 using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 using AQUA_CORE.Servicios.Inventario;
+using AQUA_CORE.Models.Padron;
 
 namespace AQUA_CORE.Controllers
 {
@@ -45,11 +46,15 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioResumenT _repositorioTotales;
         private readonly IRepositorioInventario _repositorioInventario;
         private readonly IRepositorioMovimientosKardex _repositorioKardex;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
 
         public EncRequisicionController(IRepositorioProveedores repositorioProveedor, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion repositorioDetrequisicion,
             IRepositorioCarritoC RepositorioCarritoC, IRepositorioProveedores RepositorioProveedores, IRepositorioMetodoPago RepositorioMetodoPago,
-            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioConceptos repositorioConceptos, IRepositorioDetrequisicion repositoriodetrequisicion, IRepositorioResumenT repositorioTotales, IRepositorioInventario RepositorioInventario, IRepositorioMovimientosKardex repositorioKardex)
+            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioConceptos repositorioConceptos, 
+            IRepositorioDetrequisicion repositoriodetrequisicion, IRepositorioResumenT repositorioTotales, IRepositorioInventario RepositorioInventario, IRepositorioMovimientosKardex repositorioKardex,
+            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService)
         {
             _repositorioInventario = RepositorioInventario;
             _repositorioProveedor = repositorioProveedor;
@@ -65,6 +70,8 @@ namespace AQUA_CORE.Controllers
             _repositoriodetrequisicion = repositoriodetrequisicion;
             _repositorioTotales = repositorioTotales;
             _repositorioKardex = repositorioKardex;
+            this._datosEmpresaService = repositorioEmpresa;
+            _pdfService = pdfService;
         }
 
         
@@ -515,6 +522,65 @@ namespace AQUA_CORE.Controllers
         }
 
 
+
+
+        public async Task<IActionResult> GenerarReportePDFRequisicion(int id)
+        {
+            // Obtener la requisición específica (solo la que corresponde al ID)
+            IEnumerable<VEncrequisicion> enumerableRequisicion = await _repositoriorequisicion.ObtenerListadoV();
+            List<VEncrequisicion> listadoRequi = enumerableRequisicion
+                .Where(r => r.IDRequisicion == id)  // Filtrar por el ID de la requisición
+                .ToList();
+
+            if (listadoRequi == null || !listadoRequi.Any())
+            {
+                return NotFound($"No se encontró la requisición con ID {id}");
+            }
+
+            // Obtener los detalles específicos de la requisición actual (ID)
+            IEnumerable<VDetrequisicion> enumerableDetalles = await _repositoriorequisicion.VObtenerDetalleAsync(id);
+            List<VDetrequisicion> detallesRequisicion = enumerableDetalles.ToList();
+
+            if (detallesRequisicion == null || !detallesRequisicion.Any())
+            {
+                return NotFound($"No se encontraron detalles para la requisición con ID {id}");
+            }
+
+            // Generar el PDF solo con la requisición y sus detalles
+            byte[] pdfBytes = await _pdfService.CreatePdfRequi(listadoRequi, detallesRequisicion);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteRequisicion.pdf");
+        }
+
+
+
+
+
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+                var requisicionVista = await _repositoriorequisicion.ObtenerListadoV();
+                var stream = await _repositoriorequisicion.GenerarCatalogoExcelAsync(requisicionVista, datosEmpresa.NombreEmpresa);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_requisicion.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Requisición en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
 
     }
 

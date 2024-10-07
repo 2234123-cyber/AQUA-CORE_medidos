@@ -16,7 +16,8 @@ using AQUA_CORE.Controllers;
 using AQUA_CORE.Models.Clientes;
 using AQUA_CORE.Models.Solicitud;
 using AQUA_CORE.Models.Compras;
-
+using Microsoft.AspNetCore.Components;
+using OfficeOpenXml;
 
 namespace AQUA_CORE.Servicios
 {
@@ -292,6 +293,7 @@ namespace AQUA_CORE.Servicios
                         AddTituloContent(document, "Listado de Proveedor");
                         AddProveedoresContent(document, data.Cast<vproveedor>().ToList());
                         break;
+                  
 
                     default:
                         throw new ArgumentException("Tipo de datos no soportado");
@@ -304,6 +306,87 @@ namespace AQUA_CORE.Servicios
                 return ms.ToArray();
             }
         }
+
+
+        public async Task<byte[]> CreatePdfRequi(List<VEncrequisicion> requisiciones, List<VDetrequisicion> detrequi)
+        {
+            using (MemoryStream ms = new MemoryStream())
+            {
+                PdfWriter writer = new PdfWriter(ms);
+                PdfDocument pdf = new PdfDocument(writer);
+                Document document = new Document(pdf, iText.Kernel.Geom.PageSize.LETTER);
+
+                document.SetMargins(50, 50, 70, 50);
+                PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+                await AgregarLogoAsync(document);
+                await AddEncabezadoEmpresaContent(document);
+                AddTituloContent(document, "Listado de Requisición");
+
+                foreach (var requisicion in requisiciones)
+                {
+                    // Agregar encabezado y contenido de la requisición
+                    AddEncabezadoRequiContent(document, requisicion);
+                    AddRequisicionContent(document, requisicion);
+
+                    // Separador
+                    document.Add(new Paragraph("\n"));
+
+                    // Filtrar los detalles correspondientes a esta requisición
+                    var detallesFiltrados = detrequi.Where(d => d.IDRequisicion == requisicion.IDRequisicion).ToList();
+
+                    // Agregar los detalles de la requisición
+                    AddDetallesRequisicionContent(document, detallesFiltrados);
+
+                    // Agregar totales de la requisición
+                    AddTotalesContent(document, requisicion);
+                }
+
+                pdf.AddEventHandler(PdfDocumentEvent.END_PAGE, new FooterEventHandler(document, font, 10));
+                document.Close();
+                return ms.ToArray();
+            }
+        }
+
+        public async Task<byte[]> CreatePdfOrdenCompra(List<Vencordencompra> compras, List<vdetordencompra> detcompra)
+        {
+            using (MemoryStream ms = new MemoryStream())
+            {
+                PdfWriter writer = new PdfWriter(ms);
+                PdfDocument pdf = new PdfDocument(writer);
+                Document document = new Document(pdf, iText.Kernel.Geom.PageSize.LETTER);
+
+                document.SetMargins(50, 50, 70, 50);
+                PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+                await AgregarLogoAsync(document);
+                await AddEncabezadoEmpresaContent(document);
+                AddTituloContent(document, "Listado de Orden Compra");
+
+                foreach (var compra in compras)
+                {
+                    // Agregar encabezado y contenido de la requisición
+                    AddEncabezadoCompraContent(document, compra);
+                    AddCompraContent(document, compra);
+
+                    // Separador
+                    document.Add(new Paragraph("\n"));
+
+                    // Filtrar los detalles correspondientes a esta requisición
+                    var detallesFiltrados = detcompra.Where(d => d.IDOrdencompra == compra.IDOrdenCompra).ToList();
+
+                    // Agregar los detalles de la requisición
+                    AddDetallesCompraContent(document, detallesFiltrados);
+
+                    // Agregar totales de la requisición
+                    AddTotalesContent(document, compra);
+                }
+
+                pdf.AddEventHandler(PdfDocumentEvent.END_PAGE, new FooterEventHandler(document, font, 10));
+                document.Close();
+                return ms.ToArray();
+            }
+        }
+
+
 
         private async Task AgregarLogoAsync(Document document)
         {
@@ -1843,30 +1926,11 @@ namespace AQUA_CORE.Servicios
             // Agregar los encabezados de está tabla en particular
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("DESCRIPCION TARIFA")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("CONSUMO MINIMO")));
-            //table.AddHeaderCell(new Cell().Add(new Paragraph("MEDIDO").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            //table.AddHeaderCell(new Cell().Add(new Paragraph("MEMORIA").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            //table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("RECARGOS")));
-            //table.AddHeaderCell(new Cell().Add(new Paragraph("PORCENTAJE RECARGO").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("TIPO USUARIO")));
-            //table.AddHeaderCell(new Cell().Add(new Paragraph("ALERTA CAPTURA").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            //table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("ALCANTARILLADO")));
-            //table.AddHeaderCell(new Cell().Add(new Paragraph("ALCANTARILLADO PORCENTAJE").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            //table.AddHeaderCell(new Cell().Add(new Paragraph("PORCENTAJE ALCANTARILLADO").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            //table.AddHeaderCell(new Cell().Add(new Paragraph("ALCANTARILLADO POR CUOTA").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            //table.AddHeaderCell(new Cell().Add(new Paragraph("ALCANTARILLADO CUOTA").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            //table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("SANEAMIENTO")));
-            //table.AddHeaderCell(new Cell().Add(new Paragraph("SANEAMIENTO POR POCERNTAJE").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            //table.AddHeaderCell(new Cell().Add(new Paragraph("PORCENTAJE SANEAMIENTO").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            //table.AddHeaderCell(new Cell().Add(new Paragraph("SANEAMIENTO POR CUOTA").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            //table.AddHeaderCell(new Cell().Add(new Paragraph("SANEAMIENTO CUOTA").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("RECARGOS CONSUMO")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("RECARGOS TODO")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("IVA")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("PORCENTAJE IVA")));
-            //table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("IVA CONSUMO")));
-            //table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("IVA ALCANTARILLADO")));
-            //table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("IVA SANEAMIENTO")));
-            //table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("IVA RECARGO")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("UMA AGUA")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("UMA DRENAJE")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("UMA SANEAMIENTO")));
@@ -1876,30 +1940,11 @@ namespace AQUA_CORE.Servicios
             {
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.descripcion_Tarifa).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.consumo_minimo.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.medido.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.Memoria.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.recargos.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.Porcentaje_Recargo.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.Tipo_Usuario).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.Alerta_Captura.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.alcantarillado.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.alcantarillado_pporcentaje.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.Porcentaje_Alcantarillado.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.alcantarillado_porcuota.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.alcantarillado_cuota.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.saneamiento.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.saneamiento_pporcentaje.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.Porcentaje_Saneamiento.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.saneamiento_pcuota.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.saneamiento_cuota.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.recargos_consumo.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.recargos_todo.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.IVA.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.Porcentaje_Iva.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.iva_consumo.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.iva_alcantarillado.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.iva_saneamiento.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                //table.AddCell(new Cell().Add(new Paragraph(Tarifa.iva_recargo.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.v_uma_agua.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.v_uma_drenaje.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.v_uma_saneamiento.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
@@ -2308,9 +2353,6 @@ AddClientesContent(Document document, List<Cliente> ClientesList)
             document.Add(new Paragraph("\n").SetFontSize(12));
             document.Add(new Paragraph("\n").SetFontSize(12));
 
-
-            // Crear una tabla con tres columnas
-            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 3, 2, 2,2,2,2,2,2,2,2,2,2,2 })).UseAllAvailableWidth();
             // Encabezados
             Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
@@ -2349,15 +2391,283 @@ AddClientesContent(Document document, List<Cliente> ClientesList)
 
 
             }
-
-
-
             document.Add(table);
+        }
 
 
+        private void AddEncabezadoRequiContent(Document document, VEncrequisicion requisicion)
+        {
+            // Crear una tabla para el encabezado
+            Table headerTable = new Table(UnitValue.CreatePercentArray(new float[] { 3, 2 })).UseAllAvailableWidth();
+
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+
+            // Espacio para evitar superposición
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+
+
+            // Celda para la información de la requisición
+            Cell infoCell = new Cell()
+                .Add(new Paragraph("REQUISICIÓN NÚM: " + requisicion.IDRequisicion).SetFontSize(12).SetBold())
+                .Add(new Paragraph("Fecha: " + requisicion.Fecha.ToShortDateString()).SetFontSize(10))
+                .Add(new Paragraph("Fecha en la que se requiere: " + requisicion.FechaRequiere.ToShortDateString()).SetFontSize(10))
+                .Add(new Paragraph("PROVEEDOR: " + requisicion.Proveedor).SetFontSize(10).SetBold())
+                .SetBorder(Border.NO_BORDER);
+
+            headerTable.AddCell(infoCell);
+
+            // Añadir la tabla del encabezado al documento
+            document.Add(headerTable);
+
+            // Línea separadora
+            document.Add(new Paragraph("\n"));
+        }
+
+
+
+
+        private void AddRequisicionContent(Document document, VEncrequisicion requisicion)
+        {
+            // Definir la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize9 = 9;
+            float fontSize7 = 7;
+
+            // Crear una tabla con las columnas necesarias
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 3, 2, 2 })).UseAllAvailableWidth();
+            // Encabezados
+            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+                                        .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+
+            // Primera fila de la tabla (Encabezados)
+            table.AddHeaderCell(new Cell().Add(new Paragraph("USO DE CFDI").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("MÉTODO DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CONDICIONES DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("FORMA DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("TIPO DE CAMBIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+
+            // Segunda fila con los valores de la requisición
+            table.AddCell(new Cell().Add(new Paragraph(requisicion.UsoCFDI).SetFont(font).SetFontSize(fontSize7)));
+            table.AddCell(new Cell().Add(new Paragraph(requisicion.MetodoPago).SetFont(font).SetFontSize(fontSize7)));
+            table.AddCell(new Cell().Add(new Paragraph(requisicion.CondicionesPago).SetFont(font).SetFontSize(fontSize7)));
+            table.AddCell(new Cell().Add(new Paragraph(requisicion.FormaPago).SetFont(font).SetFontSize(fontSize7)));
+            table.AddCell(new Cell().Add(new Paragraph(requisicion.TipoCambio.ToString()).SetFont(font).SetFontSize(fontSize7)));
+
+            // Añadir la tabla al documento
+            document.Add(table);
+        }
+
+
+
+        private void AddDetallesRequisicionContent(Document document, List<VDetrequisicion> detrequiList)
+        {
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize9 = 9;
+            float fontSize7 = 7;
+
+            // Crear una tabla con las columnas necesarias
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1, 1, 1,1,1 })).UseAllAvailableWidth();
+            // Encabezados
+            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+                                        .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+            // Agregar encabezados
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CONCEPTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("NOTA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CANTIDAD").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("PRECIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE IVA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE TOTAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+
+            foreach (var detrequi in detrequiList)
+            {
+                table.AddCell(new Cell().Add(new Paragraph(detrequi.Concepto.ToString()).SetFont(font).SetFontSize(fontSize7)));
+                table.AddCell(new Cell().Add(new Paragraph(detrequi.Nota).SetFont(font).SetFontSize(fontSize7)));
+                table.AddCell(new Cell().Add(new Paragraph(detrequi.Cantidad.ToString()).SetFont(font).SetFontSize(fontSize7)));
+                table.AddCell(new Cell().Add(new Paragraph(detrequi.Costo.ToString()).SetFont(font).SetFontSize(fontSize7)));
+                table.AddCell(new Cell().Add(new Paragraph(detrequi.Importe.ToString()).SetFont(font).SetFontSize(fontSize7)));
+                table.AddCell(new Cell().Add(new Paragraph(detrequi.ImporteIVA.ToString()).SetFont(font).SetFontSize(fontSize7)));
+                table.AddCell(new Cell().Add(new Paragraph(detrequi.ImporteTotal.ToString()).SetFont(font).SetFontSize(fontSize7)));
+
+            }
+            // Añadir la tabla al documento
+            document.Add(table);
 
         }
 
+
+        private void AddTotalesContent(Document document, VEncrequisicion requisicion)
+        {
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize9 = 9;
+
+            // Espacio para evitar superposición con el contenido anterior
+            document.Add(new Paragraph("\n").SetFontSize(12));
+
+            // Párrafo para el Subtotal
+            Paragraph subtotalParagraph = new Paragraph("Subtotal: " + requisicion.Subtotal.ToString("C")).SetFont(font).SetFontSize(fontSize9)
+                .SetTextAlignment(TextAlignment.RIGHT) // Alineado a la derecha
+                .SetBold();
+            document.Add(subtotalParagraph);
+
+           
+            Paragraph ivaParagraph = new Paragraph("IVA: " + requisicion.IVA.ToString("C")).SetFont(font).SetFontSize(fontSize9).SetTextAlignment(TextAlignment.RIGHT).SetBold();
+            document.Add(ivaParagraph);
+
+         
+            Paragraph totalParagraph = new Paragraph("Total: " + requisicion.Total.ToString("C")).SetFont(font).SetFontSize(fontSize9).SetTextAlignment(TextAlignment.RIGHT).SetBold();
+            document.Add(totalParagraph);
+
+            // Espacio adicional al final
+            document.Add(new Paragraph("\n").SetFontSize(12));
+        }
+
+
+
+
+
+
+
+
+        private void AddEncabezadoCompraContent(Document document, Vencordencompra compra)
+        {
+            // Crear una tabla para el encabezado
+            Table headerTable = new Table(UnitValue.CreatePercentArray(new float[] { 3, 2 })).UseAllAvailableWidth();
+
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+
+            // Espacio para evitar superposición
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+
+
+            // Celda para la información de la requisición
+            Cell infoCell = new Cell()
+                .Add(new Paragraph("ORDEN DE COMPRA NÚM: " + compra.IDOrdenCompra).SetFontSize(10).SetBold())
+                .Add(new Paragraph("FECHA: " + compra.Fecha.ToShortDateString()).SetFontSize(8))
+                .Add(new Paragraph("FECHA EN LA QUE SE REQUIERE: " + compra.FechaRequiere.ToShortDateString()).SetFontSize(8))
+                .Add(new Paragraph("PROVEEDOR: " + compra.Proveedor).SetFontSize(8).SetBold())
+                .Add(new Paragraph("Entregar en: " + compra.Entregaren).SetFontSize(8))
+                .SetBorder(Border.NO_BORDER);
+
+            headerTable.AddCell(infoCell);
+
+            // Añadir la tabla del encabezado al documento
+            document.Add(headerTable);
+
+            // Línea separadora
+            document.Add(new Paragraph("\n"));
+        }
+
+
+
+
+        private void AddCompraContent(Document document, Vencordencompra compra)
+        {
+            // Definir la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize9 = 9;
+            float fontSize7 = 7;
+
+            // Crear una tabla con las columnas necesarias
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 3, 2, 2 })).UseAllAvailableWidth();
+            // Encabezados
+            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+                                        .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+
+            // Primera fila de la tabla (Encabezados)
+            table.AddHeaderCell(new Cell().Add(new Paragraph("USO DE CFDI").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("MÉTODO DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CONDICIONES DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("FORMA DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("TIPO DE CAMBIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+
+            // Segunda fila con los valores de la requisición
+            table.AddCell(new Cell().Add(new Paragraph(compra.UsoCFDI).SetFont(font).SetFontSize(fontSize7)));
+            table.AddCell(new Cell().Add(new Paragraph(compra.MetodoPago).SetFont(font).SetFontSize(fontSize7)));
+            table.AddCell(new Cell().Add(new Paragraph(compra.CondicionesPago).SetFont(font).SetFontSize(fontSize7)));
+            table.AddCell(new Cell().Add(new Paragraph(compra.FormaPago).SetFont(font).SetFontSize(fontSize7)));
+            table.AddCell(new Cell().Add(new Paragraph(compra.TipoCambio.ToString()).SetFont(font).SetFontSize(fontSize7)));
+
+            // Añadir la tabla al documento
+            document.Add(table);
+        }
+
+
+
+        private void AddDetallesCompraContent(Document document, List<vdetordencompra> detcompraList)
+        {
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize9 = 9;
+            float fontSize7 = 7;
+
+            // Crear una tabla con las columnas necesarias
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1, 1, 1, 1, 1 })).UseAllAvailableWidth();
+            // Encabezados
+            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+                                        .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+            // Agregar encabezados
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CONCEPTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("NOTA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CANTIDAD").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("PRECIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE IVA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE TOTAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+
+            foreach (var detcompra in detcompraList)
+            {
+                table.AddCell(new Cell().Add(new Paragraph(detcompra.Concepto.ToString()).SetFont(font).SetFontSize(fontSize7)));
+                table.AddCell(new Cell().Add(new Paragraph(detcompra.Nota).SetFont(font).SetFontSize(fontSize7)));
+                table.AddCell(new Cell().Add(new Paragraph(detcompra.Cantidad.ToString()).SetFont(font).SetFontSize(fontSize7)));
+                table.AddCell(new Cell().Add(new Paragraph(detcompra.Costo.ToString()).SetFont(font).SetFontSize(fontSize7)));
+                table.AddCell(new Cell().Add(new Paragraph(detcompra.Importe.ToString()).SetFont(font).SetFontSize(fontSize7)));
+                table.AddCell(new Cell().Add(new Paragraph(detcompra.ImporteIVA.ToString()).SetFont(font).SetFontSize(fontSize7)));
+                table.AddCell(new Cell().Add(new Paragraph(detcompra.ImporteTotal.ToString()).SetFont(font).SetFontSize(fontSize7)));
+
+            }
+            // Añadir la tabla al documento
+            document.Add(table);
+
+        }
+
+
+        private void AddTotalesContent(Document document, Vencordencompra compra)
+        {
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize9 = 9;
+
+            // Espacio para evitar superposición con el contenido anterior
+            document.Add(new Paragraph("\n").SetFontSize(12));
+
+            // Párrafo para el Subtotal
+            Paragraph subtotalParagraph = new Paragraph("Subtotal: " + compra.Subtotal.ToString("C")).SetFont(font).SetFontSize(fontSize9)
+                .SetTextAlignment(TextAlignment.RIGHT) // Alineado a la derecha
+                .SetBold();
+            document.Add(subtotalParagraph);
+
+
+            Paragraph ivaParagraph = new Paragraph("IVA: " + compra.IVA.ToString("C")).SetFont(font).SetFontSize(fontSize9).SetTextAlignment(TextAlignment.RIGHT).SetBold();
+            document.Add(ivaParagraph);
+
+
+            Paragraph totalParagraph = new Paragraph("Total: " + compra.Total.ToString("C")).SetFont(font).SetFontSize(fontSize9).SetTextAlignment(TextAlignment.RIGHT).SetBold();
+            document.Add(totalParagraph);
+
+            // Espacio adicional al final
+            document.Add(new Paragraph("\n").SetFontSize(12));
+        }
 
     }
 

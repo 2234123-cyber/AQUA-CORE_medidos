@@ -19,10 +19,7 @@
 
                 <div class="mt-3">
 
-                    <a asp-action="GenerarReportePDFRequisicion" class="btn btn-danger btn-lg text-white">
-                        <i class="fas fa-file-pdf"></i> Generar Reporte PDF
-                    </a>
-
+                  
                     <a asp-action="ImprimirCatalogoExcel" class="btn btn-success btn-lg text-white">
                         <i class="fas fa-file-excel"></i> Imprimir Catálogo Excel
                     </a>
@@ -235,7 +232,12 @@
                                                     </a>
                                                 }
                                             }
-                                            </td>
+
+                                             <a asp-action="GenerarReportePDFRequisicion" asp-route-id="@item.IDRequisicion" class="btn btn-danger">
+                                                <i class="fas fa-file-pdf"></i> 
+                                            </a>
+
+                                         </td>
 
                                           
 
