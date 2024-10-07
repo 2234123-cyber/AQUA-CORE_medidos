@@ -5,7 +5,7 @@ namespace AQUA_CORE.Models;
 
 public partial class Ordenestrabajo
 {
-    public int Id { get; set; }
+    public int id { get; set; }
 
     public int NoOrden { get; set; }
 
@@ -21,27 +21,27 @@ public partial class Ordenestrabajo
 
     public string? Municipio { get; set; }
 
-    public int? IdBrigada { get; set; }
+    public int? id_brigada { get; set; }
 
     public string? Tarea { get; set; }
 
-    public int? IdProblema { get; set; }
+    public int? idProblema { get; set; }
 
-    public int? IdFuente { get; set; }
+    public int? id_fuente { get; set; }
 
-    public int? IdUbmedidor { get; set; }
+    public int? id_ubmedidor { get; set; }
 
-    public int? IdMaterialcalle { get; set; }
+    public int? id_materialcalle { get; set; }
 
-    public int? IdMaterialbanqueta { get; set; }
+    public int? id_materialbanqueta { get; set; }
 
-    public int? IdMaterialtoma { get; set; }
+    public int? id_materialtoma { get; set; }
 
-    public int? IdDepartamento { get; set; }
+    public int? id_departamento { get; set; }
 
-    public int? IdMarcamedidor { get; set; }
+    public int? id_marcamedidor { get; set; }
 
-    public string? UltFechapago { get; set; }
+    public string? ultFechapago { get; set; }
 
     public decimal? MontodeudaActual { get; set; }
 
@@ -49,9 +49,13 @@ public partial class Ordenestrabajo
 
     public string? Observacion { get; set; }
 
-    public DateOnly? Fecha { get; set; }
+    public DateTime? Fecha { get; set; }
 
-    public DateOnly? FechaEjecucion { get; set; }
+    public DateTime? FechaEjecucion { get; set; }
 
     public ulong? Esfactibilidad { get; set; }
+}
+public partial class vordenestrabajo{
+
+
 }
