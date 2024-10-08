@@ -52,7 +52,7 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioFolioCompras _repositorioFolioCompras;
         private readonly IRepositorioElementosOC _repositorioElementosOC;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
-        private readonly IPdfServicioCatalogo _pdfService;
+        private readonly IPdfServicioCompras _pdfService;
 
         public EncOrdenCompraController(IRepositorioProveedores RepositorioProveedor, IRepositorioencordencompra Repositorioencordencompra, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion Repositoriodetrequisicion,
             IRepositorioCarritoC RepositorioCarritoC, IRepositoriodetordencompra Repositoriodetordencompra, 
@@ -60,7 +60,7 @@ namespace AQUA_CORE.Controllers
             IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioResumenT repositorioTotales, 
             IRepositorioConceptos repositorioConceptos, IRepositorioCarritoRequi repositorioCarritoR, IRepositorioInventario repositorioInventario, IRepositorioMovimientosKardex movimientosKardex, 
             IRepositorioFolioCompras repositorioFolioCompras, IRepositorioElementosOC repositorioElementosOC,
-            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService)
+            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCompras pdfService, IRespositorioDatosEmpresa datosEmpresaService)
         {
 
             this._repositorioInventario = repositorioInventario;
