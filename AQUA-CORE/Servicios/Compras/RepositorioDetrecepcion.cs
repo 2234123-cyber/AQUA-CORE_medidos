@@ -15,7 +15,7 @@ namespace AQUA_CORE.Servicios
     public interface IRepositorioDetrecepcion
     {
         Task CrearAsync(detrecepcion objAlgoritmos);
-        Task<IEnumerable<detrecepcion>> ObtenerListado();
+        Task<IEnumerable<detrecepcion>> ObtenerListado(int id);
 
         Task<detrecepcion> ObtenerDetalleAsync(int id);
         Task CancelarAsync(int id);
@@ -32,7 +32,7 @@ namespace AQUA_CORE.Servicios
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
 
-        public async Task<IEnumerable<detrecepcion>> ObtenerListado()
+        public async Task<IEnumerable<detrecepcion>> ObtenerListado(int id)
         {
             List<detrecepcion> listado = new List<detrecepcion>();
 
@@ -43,7 +43,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM detrecepcion"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM detrecepcion where idrecepcion=" + id; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
