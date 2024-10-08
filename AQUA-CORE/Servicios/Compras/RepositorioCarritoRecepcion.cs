@@ -17,9 +17,13 @@ namespace AQUA_CORE.Servicios.Compras
         Task CrearAsync(carritorecepcion objcarritorecepcion);
         Task<IEnumerable<carritorecepcion>> ObtenerListado();
 
+        Task<IEnumerable<carritorecepcion>> ObtenerListado(string usuario);
 
+        Task<IEnumerable<vcarritorecepcion>> ObtenerListadoV(string usuario);
 
+        Task EliminarAsync(int id);
 
+        Task<carritorecepcion> ObtenerDetalleCarritoRe(string usuario, int iddetexterna);
     }
 
     public class RepositorioCarritoRecepcion : IRepositorioCarritoRecepcion
@@ -63,7 +67,7 @@ namespace AQUA_CORE.Servicios.Compras
                                     Importe = (decimal)reader["Importe"],
                                     Nota = (string)reader["Nota"],
                                     Usuario = (string)reader["Usuario"],
-                                    IDDetExterna = (int)reader["IDDetExterna"],
+                                    IDDetExterna = (int)reader["IDDetExterna"]
                                     
 
                                 };
@@ -115,6 +119,194 @@ namespace AQUA_CORE.Servicios.Compras
 
         }
 
+
+
+        public async Task<IEnumerable<carritorecepcion>> ObtenerListado(string usuario)
+        {
+            List<carritorecepcion> listado = new List<carritorecepcion>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM carritorecepcion where usuario='" + usuario + "'"; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                carritorecepcion objConceptos = new carritorecepcion
+
+                                {
+                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                    IDCarrito = (int)reader["IDCarrito"],
+                                    IDOrdenC = (int)reader["IDOrdenC"],
+                                    IDConcepto = (int)reader["IDConcepto"],
+                                    Cantidad = (decimal)reader["Cantidad"],
+                                    Costo = (decimal)reader["Costo"],
+                                    Importe = (decimal)reader["Importe"],
+                                    Nota = (string)reader["Nota"],
+                                    Usuario = (string)reader["Usuario"],
+                                    IDDetExterna = (int)reader["IDDetExterna"],
+
+                                };
+
+                                listado.Add(objConceptos);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+
+
+
+        public async Task<IEnumerable<vcarritorecepcion>> ObtenerListadoV(string usuario)
+        {
+            List<vcarritorecepcion> listado = new List<vcarritorecepcion>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vcarritorecepcion where usuario='" + usuario + "'"; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                vcarritorecepcion objConceptos = new vcarritorecepcion
+
+                                {
+                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                    idcarrito = (int)reader["idcarrito"],
+                                    idordenc = (int)reader["idordenc"],
+                                    concepto = (string)reader["concepto"],
+                                    usuario = (string)reader["usuario"],
+                                    importe = reader.GetDecimal(reader.GetOrdinal("importe")),
+                                    cantidad = reader.GetDecimal(reader.GetOrdinal("cantidad")),
+                                    costo = reader.GetDecimal(reader.GetOrdinal("Costo")),
+                                    nota = (string)reader["nota"]
+
+
+
+                                };
+
+                                listado.Add(objConceptos);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+
+
+        public async Task EliminarAsync(int id)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string deleteQuery = "DELETE FROM carritorecepcion WHERE IDCarrito = @Value1";
+                    using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
+                    {
+                        deleteCommand.Parameters.AddWithValue("@Value1", id);
+                        await deleteCommand.ExecuteNonQueryAsync(); // Ejecuta el comando de eliminación
+                    }
+                }
+            }
+            catch (MySqlException ex)
+            {
+                Console.WriteLine($"Error al eliminar el carrito: {ex.Message}");
+                throw; // Lanza la excepción para manejarla en el controlador
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error inesperado: {ex.Message}");
+                throw;
+            }
+        }
+
+
+
+
+        public async Task<carritorecepcion> ObtenerDetalleCarritoRe(string usuario, int iddetexterna)
+        {
+            carritorecepcion CarritoCDetalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM carritorecepcion WHERE usuario = @Value1 and iddetexterna=@Value2";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", usuario);
+                        selectCommand.Parameters.AddWithValue("@Value2", iddetexterna);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                CarritoCDetalle = new carritorecepcion
+
+                                {
+                                    IDCarrito = (int)reader["IDCarrito"],
+                                    Usuario = (string)reader["Usuario"],
+                                    IDConcepto = (int)reader["IDConcepto"],
+                                    Cantidad = reader.GetDecimal(reader.GetOrdinal("Cantidad")),
+                                    Costo = reader.GetDecimal(reader.GetOrdinal("Costo")),
+                                    Nota = (string)reader["Nota"]
+
+                                  
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return CarritoCDetalle;
+        }
 
 
 

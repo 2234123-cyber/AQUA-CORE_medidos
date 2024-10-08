@@ -218,7 +218,7 @@
                                                 
                                                 if (item.Status=="Activo")
                                                 {
-                                                <a asp-action="CrearOC" asp-controller="EncOrdenCompra" asp-route-id="@item.IDRequisicion" class="btn btn-outline-success">
+                                                     <a asp-action="CrearOC" asp-controller="EncOrdenCompra" asp-route-id="@item.IDRequisicion" class="btn btn-outline-success">
                                                         <i class="fas fa-plus-circle me-1"></i> Crear OC
                                                     </a>
 
@@ -233,7 +233,7 @@
                                                 }
                                             }
 
-                                             <a asp-action="GenerarReportePDFRequisicion" asp-route-id="@item.IDRequisicion" class="btn btn-danger">
+                                            <a asp-action="GenerarReportePDFRequisicion" asp-route-id="@item.IDRequisicion" class="btn btn-danger" title="Descargar PDF">
                                                 <i class="fas fa-file-pdf"></i> 
                                             </a>
 
