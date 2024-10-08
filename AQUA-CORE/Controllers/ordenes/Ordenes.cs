@@ -1,83 +1,230 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using AQUA_CORE.Models;
+using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
-namespace AQUA_CORE.Controllers.ordenes
+namespace AQUA_CORE.Controllers.Ordenes
 {
-    public class Ordenes : Controller
+    public class OrdenesController : Controller
     {
-        // GET: Ordenes
-        public ActionResult Index()
+        private readonly IRepositorioConceptos_ordenesservicio _repositorioConceptos_ordenesservicio;
+        private readonly IRepositorioBrigada _repositorioBrigada;
+        private readonly IRepositorioFuente _repositorioFuente;
+        private readonly IRepositorioUbicacionMedidor _repositorioMedidor;
+        private readonly IRepositorioMCalle _repositorioMaterialCalle;
+        private readonly IRepositorioBanqueta _repositorioMaterialBanqueta;
+        private readonly IRepositorioToma _repositorioMaterialToma;
+        private readonly IRepositorioDepartamentos _repositorioDepartamento;
+        private readonly IRepositorioMarcaMedidor _repositorioMarcaMedidor;
+        private readonly IRepositorioOrdenes _repositorioOrdenes;
+
+        public OrdenesController(IRepositorioBrigada repositorioBrigada,
+            IRepositorioConceptos_ordenesservicio repositorioConceptos_ordenesservicio, IRepositorioFuente repositorioFuente,
+            IRepositorioUbicacionMedidor repositorioMedidor, IRepositorioMCalle repositorioMaterialCalle,
+            IRepositorioBanqueta repositorioMaterialBanqueta, IRepositorioToma repositorioMaterialToma,
+            IRepositorioDepartamentos repositorioDepartamento, IRepositorioMarcaMedidor repositorioMarcaMedidor, IRepositorioOrdenes repositorioOrdenes)
         {
+            _repositorioBrigada = repositorioBrigada;
+            _repositorioConceptos_ordenesservicio = repositorioConceptos_ordenesservicio;
+            _repositorioFuente = repositorioFuente;
+            _repositorioMedidor = repositorioMedidor;
+            _repositorioMaterialCalle = repositorioMaterialCalle;
+            _repositorioMaterialBanqueta = repositorioMaterialBanqueta;
+            _repositorioMaterialToma = repositorioMaterialToma;
+            _repositorioDepartamento = repositorioDepartamento;
+            _repositorioMarcaMedidor = repositorioMarcaMedidor;
+            _repositorioOrdenes = repositorioOrdenes;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Index(int? page)
+        {
+            var ordenes = await _repositorioOrdenes.ObtenerListadov(); // Obtenemos las órdenes
+
+            int pageSize = 10;
+            int pageNumber = page ?? 1;
+
+            var pagedOrdenes = ordenes
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            ViewBag.CurrentPage = pageNumber;
+            ViewBag.TotalPages = (int)Math.Ceiling(ordenes.Count() / (double)pageSize);
+
+            return View(pagedOrdenes);
+        }
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> Create()
+        {
+            var brigada = await _repositorioBrigada.ObtenerListado();
+            ViewBag.brigada = brigada;
+
+            var problema = await _repositorioBrigada.ObtenerListado();
+            ViewBag.problema = problema;
+
+            var fuente = await _repositorioFuente.ObtenerListado();
+            ViewBag.fuente = fuente;
+
+            var medidor = await _repositorioMedidor.ObtenerListado();
+            ViewBag.medidor = medidor;
+
+            var calle = await _repositorioMaterialCalle.ObtenerListado();
+            ViewBag.calle = calle;
+
+            var bannqueta = await _repositorioMaterialBanqueta.ObtenerListado();
+            ViewBag.banqueta = bannqueta;
+
+            var toma = await _repositorioMaterialToma.ObtenerListado();
+            ViewBag.toma = toma;
+
+            var departamento = await _repositorioDepartamento.ObtenerListado();
+            ViewBag.departamento = departamento;
+
+            var marcamedidor = await _repositorioMarcaMedidor.ObtenerListado();
+            ViewBag.marcamedidor = marcamedidor;
+
             return View();
         }
 
-        // GET: Ordenes/Details/5
-        public ActionResult Details(int id)
-        {
-            return View();
-        }
-
-        // GET: Ordenes/Create
-        public ActionResult Create()
-        {
-            return View();
-        }
-
-        // POST: Ordenes/Create
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
+        public async Task<IActionResult> Create(Ordenestrabajo orden)
         {
-            try
+            if (ModelState.IsValid)
             {
-                return RedirectToAction(nameof(Index));
+                await _repositorioOrdenes.CrearAsync(orden); // Aquí se debería usar el repositorio adecuado para crear la orden
+                return RedirectToAction("Index");
             }
-            catch
-            {
-                return View();
-            }
+
+            // Si el modelo no es válido, volvemos a cargar las listas para el formulario
+            //ViewBag.IDBrigada = await _repositorioBrigada.ObtenerListado();
+            //ViewBag.IDConcepto = await _repositorioConceptos_ordenesservicio.ObtenerListado();
+            //ViewBag.IDFuente = await _repositorioFuente.ObtenerListado();
+            //ViewBag.IDMedidor = await _repositorioMedidor.ObtenerListado();
+            //ViewBag.IDMaterialCalle = await _repositorioMaterialCalle.ObtenerListado();
+            //ViewBag.IDMaterialBanqueta = await _repositorioMaterialBanqueta.ObtenerListado();
+            //ViewBag.IDMaterialToma = await _repositorioMaterialToma.ObtenerListado();
+            //ViewBag.IDDepartamento = await _repositorioDepartamento.ObtenerListado();
+            //ViewBag.IDMarcaMedidor = await _repositorioMarcaMedidor.ObtenerListado();
+
+            return View(orden);
         }
 
-        // GET: Ordenes/Edit/5
-        public ActionResult Edit(int id)
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id)
         {
-            return View();
+            var orden = await _repositorioOrdenes.ObtenerDetalleAsync(id); // Cambiado al repositorio adecuado
+
+            if (orden == null)
+            {
+                return NotFound();
+            }
+
+            ViewBag.brigada = await _repositorioBrigada.ObtenerListado();
+            ViewBag.problema = await _repositorioConceptos_ordenesservicio.ObtenerListado();
+            ViewBag.fuente = await _repositorioFuente.ObtenerListado();
+            ViewBag.medidor = await _repositorioMedidor.ObtenerListado();
+            ViewBag.calle = await _repositorioMaterialCalle.ObtenerListado();
+            ViewBag.banqueta = await _repositorioMaterialBanqueta.ObtenerListado();
+            ViewBag.toma = await _repositorioMaterialToma.ObtenerListado();
+            ViewBag.departamento = await _repositorioDepartamento.ObtenerListado();
+            ViewBag.marcamedidor = await _repositorioMarcaMedidor.ObtenerListado();
+
+            return View(orden);
         }
 
-        // POST: Ordenes/Edit/5
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
+        public async Task<IActionResult> Edit(int id, Ordenestrabajo orden)
         {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
+
+            // Si el modelo no es válido, volvemos a cargar las listas para el formulario
+            ViewBag.IDBrigada = await _repositorioBrigada.ObtenerListado();
+            ViewBag.IDConcepto = await _repositorioConceptos_ordenesservicio.ObtenerListado();
+            ViewBag.IDFuente = await _repositorioFuente.ObtenerListado();
+            ViewBag.IDMedidor = await _repositorioMedidor.ObtenerListado();
+            ViewBag.IDMaterialCalle = await _repositorioMaterialCalle.ObtenerListado();
+            ViewBag.IDMaterialBanqueta = await _repositorioMaterialBanqueta.ObtenerListado();
+            ViewBag.IDMaterialToma = await _repositorioMaterialToma.ObtenerListado();
+            ViewBag.IDDepartamento = await _repositorioDepartamento.ObtenerListado();
+            ViewBag.IDMarcaMedidor = await _repositorioMarcaMedidor.ObtenerListado();
+
+            await _repositorioOrdenes.ModificarAsync(orden); // Cambiado al repositorio adecuado
+            return RedirectToAction("Index");
         }
 
-        // GET: Ordenes/Delete/5
-        public ActionResult Delete(int id)
+        [HttpGet]
+        public async Task<IActionResult> Details(int id)
         {
-            return View();
+            var orden = await _repositorioOrdenes.ObtenerDetalleAsync(id);
+            // Cambiado al repositorio adecuado
+
+            int? brigada = orden.id_brigada;
+
+            string valorTexto = brigada.HasValue ? brigada.Value.ToString() : "Valor no disponible";
+
+            var problema = await _repositorioConceptos_ordenesservicio.ObtenerDetalleAsync((int)orden.idProblema);
+           
+            var fuente = await _repositorioFuente.ObtenerDetalleAsync((int)orden.id_fuente);
+
+            int? medidor = orden.id_ubmedidor;
+
+            string valorTextoo = medidor.HasValue ? medidor.Value.ToString() : "Valor no disponible";
+
+            var calle = await _repositorioMaterialCalle.ObtenerDetalleAsync((int)orden.id_materialcalle);
+
+            var banqueta = await _repositorioMaterialBanqueta.ObtenerDetalleAsync((int)orden.id_materialbanqueta);
+
+            var toma = await _repositorioMaterialToma.ObtenerDetalleAsync((int)orden.id_materialtoma);
+
+            var departamento = await _repositorioDepartamento.ObtenerDetalleAsync((int)orden.id_departamento);
+
+            var marcamedidor = await _repositorioMarcaMedidor.ObtenerDetalleAsync((int)orden.id_marcamedidor);
+
+            // Si el modelo no es válido, volvemos a cargar las listas para el formulario
+            ViewBag.brigada = brigada.HasValue;
+            ViewBag.problema = problema.Descripcion;
+            ViewBag.fuente = fuente.NOMBRE;
+            ViewBag.medidor = medidor.HasValue;
+            ViewBag.calle = calle.material;
+            ViewBag.banqueta = banqueta.material;
+            ViewBag.toma = toma.material;
+            ViewBag.departamento = departamento.NombreDepartamento;
+            ViewBag.marcamedidor = marcamedidor.descripcion;
+            return View(orden);
         }
 
-        // POST: Ordenes/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id)
         {
-            try
+            var orden = await _repositorioOrdenes.ObtenerDetalleAsync(id); // Cambiado al repositorio adecuado
+
+            if (orden == null)
             {
-                return RedirectToAction(nameof(Index));
+                return NotFound();
             }
-            catch
+
+            return View(orden);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ConfirmarEliminacion(int id)
+        {
+            var orden = await _repositorioOrdenes.ObtenerDetalleAsync(id); // Cambiado al repositorio adecuado
+
+            if (orden == null)
             {
-                return View();
+                return NotFound();
             }
+
+            await _repositorioOrdenes.EliminarAsync(id); // Cambiado al repositorio adecuado
+            return RedirectToAction(nameof(Index));
         }
     }
 }

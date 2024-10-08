@@ -16,7 +16,7 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<CUbicacionMedidor>> ObtenerListado();
         Task<IEnumerable<SelectListItem>> getcombo(int id);
         Task ModificarAsync(CUbicacionMedidor objUbicacionMedidor);
-        Task<CUbicacionMedidor> ObtenerDetalleAsync(string idUbicacionMedidor);
+        Task<CUbicacionMedidor> ObtenerDetalleAsync(String idUbicacionMedidor);
         Task EliminarAsync(string idUbicacionMedidor);
 
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CUbicacionMedidor> ubicacionMedidor, string nombreEmpresa);
