@@ -5,11 +5,11 @@ namespace AQUA_CORE.Models;
 
 public partial class Ordenestrabajo
 {
-    public int Id { get; set; }
+    public int id { get; set; }
 
     public int NoOrden { get; set; }
 
-    public string? Nombre { get; set; }
+    public string? Nombree { get; set; }
 
     public string? Direccion { get; set; }
 
@@ -21,27 +21,27 @@ public partial class Ordenestrabajo
 
     public string? Municipio { get; set; }
 
-    public int? IdBrigada { get; set; }
+    public int id_brigada { get; set; }
 
     public string? Tarea { get; set; }
 
-    public int? IdProblema { get; set; }
+    public int? idProblema { get; set; }
 
-    public int? IdFuente { get; set; }
+    public int? id_fuente { get; set; }
 
-    public int? IdUbmedidor { get; set; }
+    public int? id_ubmedidor { get; set; }
 
-    public int? IdMaterialcalle { get; set; }
+    public int? id_materialcalle { get; set; }
 
-    public int? IdMaterialbanqueta { get; set; }
+    public int? id_materialbanqueta { get; set; }
 
-    public int? IdMaterialtoma { get; set; }
+    public int? id_materialtoma { get; set; }
 
-    public int? IdDepartamento { get; set; }
+    public int? id_departamento { get; set; }
 
-    public int? IdMarcamedidor { get; set; }
+    public int? id_marcamedidor { get; set; }
 
-    public string? UltFechapago { get; set; }
+    public string? ultFechapago { get; set; }
 
     public decimal? MontodeudaActual { get; set; }
 
@@ -49,9 +49,51 @@ public partial class Ordenestrabajo
 
     public string? Observacion { get; set; }
 
-    public DateOnly? Fecha { get; set; }
+    public DateTime? Fecha { get; set; }
 
-    public DateOnly? FechaEjecucion { get; set; }
+    public DateTime? FechaEjecucion { get; set; }
 
-    public ulong? Esfactibilidad { get; set; }
+    public byte? Esfactibilidad { get; set; }  // Cambiado de ulong? a bool?
 }
+public partial class vordenestrabajo
+{
+    // Propiedades de la tabla ordenestrabajo
+    public int id { get; set; }
+    public int NoOrden { get; set; }
+    public string? Nombree { get; set; }
+    public string? Direccion { get; set; }
+    public int? Cuenta { get; set; }
+    public string? Colonia { get; set; }
+    public string? Comunidad { get; set; }
+    public string? Municipio { get; set; }
+    public int? id_brigada { get; set; }
+    public string? Tarea { get; set; }
+    public int? idProblema { get; set; }
+    public int? id_fuente { get; set; }
+    public int? id_ubmedidor { get; set; }
+    public int? id_materialcalle { get; set; }
+    public int? id_materialbanqueta { get; set; }
+    public int? id_materialtoma { get; set; }
+    public int? id_departamento { get; set; }
+    public int? id_marcamedidor { get; set; }
+    public string? ultFechapago { get; set; }
+    public decimal? MontodeudaActual { get; set; }
+    public string? Resultado { get; set; }
+    public string? Observacion { get; set; }
+    public DateTime? Fecha { get; set; }
+    public DateTime? FechaEjecucion { get; set; }
+    public byte? Esfactibilidad { get; set; }  // Cambiado de ulong? a bool?
+
+    // Propiedades relacionadas con otras tablas
+    public string? Nombre { get; set; }  // c_brigada.NOMBRE
+    public string? Concepto { get; set; }  // conceptos_ordenesservicio.Descripcion
+    public string? Nombres { get; set; }  // c_fuente.NOMBRE
+    public string? Medidor { get; set; }  // c_ub_medidor.descripcion
+    public string? Calle { get; set; }  // materialcalle.material
+    public string? Banqueta { get; set; }  // materialbanqueta.material
+    public string? Toma { get; set; }  // materialtoma.material
+    public string? Departamento { get; set; }  // c_departamentos.NombreDepartamento
+    public string? Clave_Departamento { get; set; }  // c_departamentos.Clave_Departamento
+    public string? Descripcion { get; set; }  // c_marcasmedidor.descripcion
+}
+

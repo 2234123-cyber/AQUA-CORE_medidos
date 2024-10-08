@@ -47,14 +47,14 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioInventario _repositorioInventario;
         private readonly IRepositorioMovimientosKardex _repositorioKardex;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
-        private readonly IPdfServicioCatalogo _pdfService;
+        private readonly IPdfServicioCompras _pdfService;
 
 
         public EncRequisicionController(IRepositorioProveedores repositorioProveedor, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion repositorioDetrequisicion,
             IRepositorioCarritoC RepositorioCarritoC, IRepositorioProveedores RepositorioProveedores, IRepositorioMetodoPago RepositorioMetodoPago,
             IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioConceptos repositorioConceptos, 
             IRepositorioDetrequisicion repositoriodetrequisicion, IRepositorioResumenT repositorioTotales, IRepositorioInventario RepositorioInventario, IRepositorioMovimientosKardex repositorioKardex,
-            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService)
+            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCompras pdfService, IRespositorioDatosEmpresa datosEmpresaService)
         {
             _repositorioInventario = RepositorioInventario;
             _repositorioProveedor = repositorioProveedor;

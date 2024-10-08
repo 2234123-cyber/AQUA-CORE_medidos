@@ -17,6 +17,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddTransient<IPdfServicioCatalogo, PdfServicioCatalogos>();
+builder.Services.AddTransient<IPdfServicioCompras, PdfServicioCompras>();
 
 // Se copia una línea igual a está pero reemplazando el parametro de la interfaz y el nombre de la clase que contiene los métodos
 builder.Services.AddTransient<IRepositorioRegion, RepositorioRegion>();
@@ -95,7 +96,11 @@ builder.Services.AddTransient<IRepositorioc_descuentos, Repositorioc_descuentos>
 builder.Services.AddTransient<IRepositorioFormaServicio, RepositorioServicio>();
 builder.Services.AddTransient<IDeclaracionesRepositorio, RepositorioDeclaraciones>();
 builder.Services.AddTransient<IRepositorioc_direccion, Repositorioc_direccion>();
-builder.Services.AddTransient<IRepositoriofuenteAbastecimiento, RepositoriofuenteAbastecimiento>();
+builder.Services.AddTransient<IRepositorioOrdenes, RepositorioOrdenes>();
+builder.Services.AddTransient<IRepositorioConceptos_ordenesservicio, RepositorioConceptos_ordenesservicio>();
+
+
+
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));

@@ -1,0 +1,49 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.Models.ordenes.c_direccion
+
+    @{
+        ViewData["Title"] = "Delete";
+        Layout = "~/Views/shared/Catalogos.cshtml";
+    }
+
+    <div class="card-mt" >
+        <div class="card-header">Eliminar</div>
+        <div class="card-body">
+
+    <h3>¿Estás seguro que deseas eliminar este registro?</h3>
+    <div>
+        <h4>Direccion</h4>
+        <hr />
+        <dl class="row" style="margin-bottom: 15px;">
+
+            <dt class="col-sm-2">
+               Direcciones
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.NOMBRE)
+            </dd>
+
+            <dt class="col-sm-2">
+                RESPONSABLE
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.RESPONSABLE)
+            </dd>
+        </dl>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="ID" />
+            <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+        </form>
+    </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
+}
