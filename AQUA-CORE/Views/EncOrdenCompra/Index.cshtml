@@ -186,7 +186,8 @@
                                             }
                                             if(item.Status=="Autorizado")
                                             {
-                                                <a asp-action="Crear" asp-controller="EncRecepcion" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-success">
+                                               
+                                                <a asp-action="CrearRecepcion" asp-controller="EncRecepcion" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-success">
                                                     <i class="fas fa-plus-circle me-1"></i> Crear Recepción
                                                 </a>
                                             }
@@ -197,7 +198,7 @@
                                                 </a>
                                             }
 
-                                            <a asp-action="GenerarReportePDFOrdenCompra" asp-route-id="@item.IDOrdenCompra" class="btn btn-danger">
+                                            <a asp-action="GenerarReportePDFOrdenCompra" asp-route-id="@item.IDOrdenCompra" class="btn btn-danger" title="Descargar PDF">
                                                 <i class="fas fa-file-pdf"></i>
                                             </a>
                                         }

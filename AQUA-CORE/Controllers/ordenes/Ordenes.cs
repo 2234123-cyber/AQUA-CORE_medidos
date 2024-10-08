@@ -66,7 +66,7 @@ namespace AQUA_CORE.Controllers.Ordenes
             var brigada = await _repositorioBrigada.ObtenerListado();
             ViewBag.brigada = brigada;
 
-            var problema = await _repositorioBrigada.ObtenerListado();
+            var problema = await _repositorioConceptos_ordenesservicio.ObtenerListado();
             ViewBag.problema = problema;
 
             var fuente = await _repositorioFuente.ObtenerListado();

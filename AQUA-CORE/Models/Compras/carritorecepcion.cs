@@ -51,4 +51,50 @@ namespace AQUA_CORE.Models.Compras
         [Required(ErrorMessage = "El campo IDDetExterna es requerido")]
         public int IDDetExterna { get; set; }
     }
+
+
+    public class vcarritorecepcion
+    {
+        [Key]
+
+        [Required(ErrorMessage = "El campo IDCarrito es requerido")]
+        public int idcarrito { get; set; }
+
+
+        [Display(Name = "ID Orden Compra")]
+        [Required(ErrorMessage = "El campo IDOrdenC es requerido")]
+        public int idordenc { get; set; }
+
+
+        [Display(Name = "ID Concepto")]
+        [Required(ErrorMessage = "El campo IDConcepto es requerido")]
+        public string concepto { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo Cantidad es requerido")]
+        public decimal cantidad { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo Costo es requerido")]
+        public decimal costo { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo Importe es requerido")]
+        public decimal importe { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo Nota es requerido")]
+        public string nota { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo Usuario es requerido")]
+        public string usuario { get; set; }
+
+
+    }
 }

@@ -1,7 +1,8 @@
-﻿<div style="margin-left:10px;margin-right:10px">
-
-    @model IEnumerable<AQUA_CORE.Models.Compras.encrecepcion>
-
+﻿@using AQUA_CORE.Servicios.Compras;
+<div style="margin-left:10px;margin-right:10px">
+    @model IEnumerable<AQUA_CORE.Models.Compras.vencrecepcion>
+    @inject IRepositorioElementosOC _repositorioElementosOC
+    @inject IRepositorioencordencompra _repositorioOC
     @{
         ViewData["Title"] = "Index";
         Layout = "~/Views/shared/_LayoutCompras.cshtml";
@@ -10,146 +11,190 @@
     <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
 
     <div class="table-vigma-container">
-    <div class="card-mt">
-        <div class="card-header">Recepción</div>
-        <div class="card-body">
+        <div class="card-mt">
+            <div class="card-header">Recepción</div>
+            <div class="card-body">
 
-            <div class="vigma-container">
-                <table class="table-vigma" width: 100%;>
-                    <thead class="table-dark" width: 100%;>
-                        <tr>
-                            
-                            <th scope="col" style="margin-bottom: 15px;">
-                                    Fecha
-                            </th>
-                            <th scope="col" style="margin-bottom: 15px;">
-                                    Observacion
-                            </th>
-                            <th scope="col" style="margin-bottom: 15px;">
-                                    Usuario
-                            </th>
-                            <th scope="col" style="margin-bottom: 15px;">
-                                    Documento Factura
-                            </th>
+                <div class="mt-3">
 
+                    <a asp-action="ImprimirCatalogoExcel" class="btn btn-success btn-lg text-white">
+                        <i class="fas fa-file-excel"></i> Imprimir Catálogo Excel
+                    </a>
 
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Subtotal
-                                </th>
+                </div>
 
+                <br />
+                <!-- Formulario para los filtros de búsqueda -->
+                @using (Html.BeginForm("Index", "EncRecepcion", FormMethod.Get))
+                {
+                    <div class="row mb-3">
+                       
+                        <div class="col-md-3">
+                            <label for="searchFecha">Fecha</label>
+                            <input type="date" name="searchFecha" class="form-control" value="@ViewBag.CurrentFecha" />
+                        </div>
+                        <div class="col-md-3">
+                            <label for="searchStatus">Status</label>
+                            @Html.DropDownList("searchStatus", ViewBag.StatusList as SelectList, "--Selecciona Status--", new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-primary">Buscar</button>
+                            <a href="@Url.Action("Index", "EncOrdenCompra")" class="btn btn-secondary">Limpiar Filtros</a>
+                        </div>
+                    </div>
+                }
 
-
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    IVA
-                                </th>
-
-
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Total
-                                </th>
-
-
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Proveedor
-                                </th>
-
-
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Metodo Pago
-                                </th>
-
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Forma Pago
-                                </th>
-
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Condiciones Pago
-                                </th>
-
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Uso CFDI
-                                </th>
-
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Status
-                                </th>
-
-                                <th></th>
- 
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var item in Model)
-                        {
+                <div class="vigma-container">
+                    <table class="table-vigma" width: 100%;>
+                        <thead class="table-dark" width: 100%;>
                             <tr>
-                              
-                                <td>
-                                        @Html.DisplayFor(modelItem => item.Fecha)
-                                </td>
-                                <td>
-                                        @Html.DisplayFor(modelItem => item.Observacion)
-                                </td>
-                                <td>
-                                        @Html.DisplayFor(modelItem => item.Usuario)
-                                </td>
+                                <th scope="col">No. Recepción</th>
 
-                                <td>
-                                        @Html.DisplayFor(modelItem => item.DocumentoFactura)
-                                </td>
+                                <th scope="col">Fechas</th>
 
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.Subtotal)
-                                    </td>
-
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.IVA)
-                                    </td>
-
-
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.Total)
-                                    </td>
-
-
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.IDProveedor)
-                                    </td>
-
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.IDMetodoPago)
-                                    </td>
-
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.IDFormaPago)
-                                    </td>
-
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.IDCondicionesPago)
-                                    </td>
-
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.IDUsoCFDI)
-                                    </td>
-
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.Status)
-                                    </td>
-
-
-                                <td style="margin-bottom: 15px;">
-                                        <a asp-action="Cancelar" asp-route-id="@item.IDRecepcion" class="btn btn-outline-danger" margin-right: 30px;>Cancelat</a>
-                                </td>
-
+                                <th scope="col">Proveedor</th>
+                                <th scope="col">Subtotal</th>
+                                <th scope="col">IVA</th>
+                                <th scope="col">Total</th>
+                                <th scope="col">Doc.Anterior</th>
+                                <th scope="col">Doc.Siguiente</th>
+                                <th scope="col">Acciones</th>
                             </tr>
-                        }
-                    </tbody>
-                </table>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                string colortabla = "tdStatus-default";
+                                if (item.Status == "Cancelado")
+                                {
+                                    colortabla = "tdStatus-danger";
+                                }
+                                if (item.Status == "Finalizado")
+                                {
+                                    colortabla = "tdStatus-primary";
+                                }
+                                if (item.Status == "Activo")
+                                {
+                                    colortabla = "tdStatus-success";
+                                }
+                                <tr>
+
+                                    <td class="@colortabla">
+                                                                              
+                                        <strong>  @Html.DisplayFor(modelItem => item.Status)</strong>
+
+                                    </td>
+                                    <td>
+                                        <table>
+                                            <tr>
+                                                <th class="tdTablaFechas-default">
+                                                    Fecha Creación
+                                                </th>
+
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    @Html.DisplayFor(modelItem => item.Fecha)
+                                                </td>
+
+                                            </tr>
+                                           
+                                        </table>
+
+
+                                    </td>
+
+                                    <td>@Html.DisplayFor(modelItem => item.Proveedor)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Subtotal)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.IVA)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Total)</td>
+                                    <td>
+                                        @* Rastrear docSig *@
+
+                                        @{
+
+                                            int idord = 0;
+                                            try
+                                            {
+                                                var DocSig = await _repositorioElementosOC.DocAnteriorRequi(item.idrecepcion);
+                                                var oc = DocSig.FirstOrDefault();
+                                                if (oc != null)
+                                                {
+                                                    idord = oc.idordencompra;
+
+                                                }
+                                            }
+                                            catch (Exception e)
+                                            {
+
+                                            }
+                                            if (idord != 0)
+                                            {
+                                                <strong>Orden Compra @idord</strong>
+
+                                            }
+
+                                        }
+
+
+                                    </td>
+
+                                    <td>
+                                        @* documento siguiente *@
+                                    </td>
+                                    <td>
+
+                                        <a asp-action="Detalles" asp-route-id="@item.idrecepcion" class="btn btn-outline-secondary">
+                                            <i class="fas fa-info-circle"></i> Detalles
+                                        </a>
+                                        @{
+                                            if (item.Status == "Inactivo")
+                                            {
+                                                <form asp-action="Autorizar"
+                                                      asp-controller="EncOrdenCompra"
+                                                      asp-route-id="@item.idrecepcion"
+                                                      method="post" class="d-inline-block">
+
+                                                    <button type="submit" class="btn btn-outline-success">
+                                                        <i class="fas fa-check-circle me-1"></i> Autorizar Orden
+                                                    </button>
+                                                </form>
+                                            }
+                                            if (item.Status == "Autorizado")
+                                            {
+
+                                                <a asp-action="CrearRecepcion" asp-controller="EncRecepcion" asp-route-id="@item.idrecepcion" class="btn btn-outline-success">
+                                                    <i class="fas fa-plus-circle me-1"></i> Crear Recepción
+                                                </a>
+                                            }
+                                            if (item.Status != "Cancelado" && item.Status != "Finalizado")
+                                            {
+                                                <a asp-action="Cancelar" asp-route-id="@item.idrecepcion" class="btn btn-outline-danger">
+                                                    <i class="fas fa-times-circle"></i> Cancelar
+                                                </a>
+                                            }
+
+                                            <a asp-action="GenerarReportePDFOrdenCompra" asp-route-id="@item.idrecepcion" class="btn btn-danger" title="Descargar PDF">
+                                                <i class="fas fa-file-pdf"></i>
+                                            </a>
+                                        }
+
+
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
-    </div>
 </div>
-   
+
+<!-- Paginación -->
 <div>
     <nav id="pagination" aria-label="Page navigation example">
         @if (ViewBag.TotalPages > 1)
@@ -157,38 +202,30 @@
             <ul class="pagination justify-content-center">
                 @if (ViewBag.CurrentPage > 1)
                 {
-                    @* <li class="page-item disabled"><a class="page-link" aria-disabled="true" href="#" data-page="1">&laquo;
-            Primera</a></li> *@
-
                     <li class="page-item">
-
-                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage - 1)"
-                           class="btn btn-outline-primary">
-                            Regresar
-                        </a>
-
+                        <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1, searchString = ViewBag.CurrentFilter, searchSerie = ViewBag.CurrentSerie, searchFecha = ViewBag.CurrentFecha, searchStatus = ViewBag.CurrentStatus })">Regresar</a>
                     </li>
                 }
                 @for (int i = 1; i <= ViewBag.TotalPages; i++)
                 {
-                    <li class="page-item @(ViewBag.CurrentPage == i ? " active"
-                : "" )">
-                        <a class="page-link" href="#" data-page="@i">@i</a>
+                    <li class="page-item @(ViewBag.CurrentPage == i ? " active" : "")">
+                        <a class="page-link" href="@Url.Action("Index", new { page = i, searchString = ViewBag.CurrentFilter, searchSerie = ViewBag.CurrentSerie, searchFecha = ViewBag.CurrentFecha, searchStatus = ViewBag.CurrentStatus })">@i</a>
                     </li>
                 }
                 @if (ViewBag.CurrentPage < ViewBag.TotalPages)
                 {
                     <li class="page-item">
-                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
+                        <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1, searchString = ViewBag.CurrentFilter, searchSerie = ViewBag.CurrentSerie, searchFecha = ViewBag.CurrentFecha, searchStatus = ViewBag.CurrentStatus })">Siguiente &rsaquo;</a>
                     </li>
                     <li class="page-item">
-                        <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
+                        <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.TotalPages, searchString = ViewBag.CurrentFilter, searchSerie = ViewBag.CurrentSerie, searchFecha = ViewBag.CurrentFecha, searchStatus = ViewBag.CurrentStatus })">Última &raquo;</a>
                     </li>
                 }
             </ul>
         }
     </nav>
 </div>
+
 
 <script>
     // Manejar clics en los enlaces de paginación
@@ -201,27 +238,21 @@
     });
 </script>
 
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
 <script>
-    function generarReporteAlgoritmos() {
-        // Serializar el modelo a JSON
-        var model = @Html.Raw(Json.Serialize(Model));
+    function autorizarOrden(idOrdenCompra) {
 
         $.ajax({
-            url: '@Url.Action("GenerarReporteAlgortimos", "Reporte")',
+            url: '/EncOrdenCompra/Autorizar/' + idOrdenCompra,
             type: 'POST',
-            contentType: 'application/json',
-            data: JSON.stringify({ model: model }),
-            success: function (response) {
-                var blob = new Blob([response], { type: 'application/pdf' });
-                var link = document.createElement('a');
-                link.href = window.URL.createObjectURL(blob);
-                link.download = 'ReporteAlgoritmos.pdf';
-                link.click();
+            success: function (result) {
+                alert('Orden autorizada exitosamente.');
+                location.reload(); // Actualiza la página después de la autorización
             },
             error: function (xhr, status, error) {
-                console.error(error);
+                alert('Hubo un error al autorizar la orden.');
             }
         });
+
     }
 </script>

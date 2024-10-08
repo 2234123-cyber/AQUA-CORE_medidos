@@ -1,0 +1,89 @@
+﻿
+<div style="margin-left:10px;margin-right:10px">
+    <link rel="stylesheet" href="~/css/estilo.css">
+    @model AQUA_CORE.Models.fuenteAbastecimiento
+
+    @{
+        ViewData["Title"] = "Crear";
+        Layout = "~/Views/shared/Catalogos.cshtml";
+    }
+
+    <div class="card-mt">
+        <div class="card-header">Agregar</div>
+        <div class="card-body">
+
+            <h4>Nueva Fuente</h4>
+            <hr />
+            <div class="row">
+                <div class="col-md-4">
+                    <form asp-action="crear">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="nombre" class="control-label">Nombre de la Fuente de abastecimiento</label>
+                            <input asp-for="nombre" class="form-control" placeholder="Ingresar el Nombre de la Fuente de abastecimiento" />
+                            <span asp-validation-for="nombre" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="concesion" class="control-label">Concesion</label>
+                            <input asp-for="concesion" maxlength="3" class="form-control" placeholder="Ingresa la concesión" />
+                            <span asp-validation-for="concesion" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="fechacreacion" class="control-label">Fecha de creación</label>
+                            <input asp-for="fechacreacion" class="form-control" placeholder="Ingresa la fecha de creación" />
+                            <span asp-validation-for="fechacreacion" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="volumen" class="control-label">Volumen</label>
+                            <input asp-for="volumen" maxlength="3" class="form-control" placeholder="Ingresa el volumen" />
+                            <span asp-validation-for="volumen" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="medida" class="control-label">Medida</label>
+                            <input asp-for="medida" maxlength="3" class="form-control" placeholder="Ingresa la medida" />
+                            <span asp-validation-for="medida" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="flujovolumen" class="control-label">Flujo del volumen</label>
+                            <input asp-for="flujovolumen" maxlength="3" class="form-control" placeholder="Ingresa el flujo del volumen" />
+                            <span asp-validation-for="flujovolumen" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="medidaflujo" class="control-label">Medida del flujo</label>
+                            <input asp-for="medidaflujo" maxlength="3" class="form-control" placeholder="Ingresa la medida del flujo" />
+                            <span asp-validation-for="medidaflujo" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Estatus" class="control-label">Estatus</label>
+                            <input asp-for="Estatus" maxlength="3" class="form-control" placeholder="Ingresa el estatus" />
+                            <span asp-validation-for="Estatus" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <input type="submit" value="crear" class="btn btn-primary" /> |
+                            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
+}
+

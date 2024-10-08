@@ -53,7 +53,7 @@ public partial class Ordenestrabajo
 
     public DateTime? FechaEjecucion { get; set; }
 
-    public byte? Esfactibilidad { get; set; }  // Cambiado de ulong? a bool?
+    public bool? Esfactibilidad { get; set; }  // Cambiado de ulong? a bool?
 }
 public partial class vordenestrabajo
 {
@@ -82,7 +82,7 @@ public partial class vordenestrabajo
     public string? Observacion { get; set; }
     public DateTime? Fecha { get; set; }
     public DateTime? FechaEjecucion { get; set; }
-    public byte? Esfactibilidad { get; set; }  // Cambiado de ulong? a bool?
+    public bool? Esfactibilidad { get; set; }  // Cambiado de ulong? a bool?
 
     // Propiedades relacionadas con otras tablas
     public string? Nombre { get; set; }  // c_brigada.NOMBRE
