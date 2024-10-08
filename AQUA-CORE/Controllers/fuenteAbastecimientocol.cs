@@ -13,7 +13,10 @@ namespace AQUA_CORE.Controllers
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
         private readonly IPdfServicioCatalogo _pdfService;
 
-        public fuenteAbastecimientoController(IRepositoriofuenteAbastecimiento repositoriofuenteAbastecimiento, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService)
+        public fuenteAbastecimientoController(
+            IRepositoriofuenteAbastecimiento repositoriofuenteAbastecimiento,
+            IPdfServicioCatalogo pdfService,
+            IRespositorioDatosEmpresa datosEmpresaService)
         {
             _repositoriofuenteAbastecimiento = repositoriofuenteAbastecimiento;
             _pdfService = pdfService;
@@ -34,20 +37,17 @@ namespace AQUA_CORE.Controllers
             return View(elementosPag);
         }
 
-        public async Task<IActionResult> Create()
+        public async Task<IActionResult> crear()
         {
             return View();
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(fuenteAbastecimiento fuente)
+        public async Task<IActionResult> crear(fuenteAbastecimiento fuente) 
         {
-            if (!ModelState.IsValid)
-            {
-                return View(fuente);
-            }
-
+           
+           
             try
             {
                 await _repositoriofuenteAbastecimiento.CrearAsync(fuente);
@@ -62,7 +62,7 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> Edit(int id)
         {
-            if (id == 0)
+            if (id <= 0) 
             {
                 return NotFound();
             }
@@ -78,9 +78,9 @@ namespace AQUA_CORE.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, fuenteAbastecimiento fuente)
+        public async Task<IActionResult> Edit(int id, fuenteAbastecimiento fuente) //
         {
-            if (id != fuente.id)
+            if (id != fuente.id) 
             {
                 return NotFound();
             }
@@ -99,7 +99,7 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> Details(int id)
         {
-            if (id == 0)
+            if (id <= 0) // Cambiado de == 0 a <= 0
             {
                 return NotFound();
             }
@@ -115,7 +115,7 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> Delete(int id)
         {
-            if (id == 0)
+            if (id <= 0) 
             {
                 return NotFound();
             }
@@ -141,14 +141,14 @@ namespace AQUA_CORE.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ConfirmarEliminacion(int id)
         {
-            if (id == 0)
+            if (id <= 0) 
             {
                 return NotFound();
             }
 
             try
             {
-                await _repositoriofuenteAbastecimiento.EliminarAsync(id.ToString());
+                await _repositoriofuenteAbastecimiento.EliminarAsync(id);
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)

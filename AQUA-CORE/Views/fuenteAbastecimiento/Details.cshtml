@@ -1,0 +1,58 @@
+﻿@model AQUA_CORE.Models.fuenteAbastecimiento
+
+@{
+    ViewData["Title"] = "Detalles de Fuente de Abastecimiento";
+    Layout = "~/Views/shared/Catalogos.cshtml";
+}
+
+<div style="margin: 10px;">
+    <div class="card mt-3">
+        <div class="card-header">
+            Detalles de la Fuente de Abastecimiento
+        </div>
+        <div class="card-body">
+            <div>
+                <hr />
+                <dl class="row mb-3">
+                    <dt class="col-sm-2">ID</dt>
+                    <dd class="col-sm-10">@Html.DisplayFor(model => model.id)</dd>
+
+                    <dt class="col-sm-2">Nombre</dt>
+                    <dd class="col-sm-10">@Html.DisplayFor(model => model.nombre)</dd>
+
+                    <dt class="col-sm-2">Concesión</dt>
+                    <dd class="col-sm-10">@Html.DisplayFor(model => model.concesion)</dd>
+
+                    <dt class="col-sm-2">Fecha de Creación</dt>
+                    <dd class="col-sm-10">@Html.DisplayFor(model => model.fechacreacion)</dd>
+
+                    <dt class="col-sm-2">Volumen</dt>
+                    <dd class="col-sm-10">@Html.DisplayFor(model => model.volumen)</dd>
+
+                    <dt class="col-sm-2">Medida</dt>
+                    <dd class="col-sm-10">@Html.DisplayFor(model => model.medida)</dd>
+
+                    <dt class="col-sm-2">Flujo Volumen</dt>
+                    <dd class="col-sm-10">@Html.DisplayFor(model => model.flujovolumen)</dd>
+
+                    <dt class="col-sm-2">Medida de Flujo</dt>
+                    <dd class="col-sm-10">@Html.DisplayFor(model => model.medidaflujo)</dd>
+
+                    <dt class="col-sm-2">Estatus</dt>
+                    <dd class="col-sm-10">@Html.DisplayFor(model => model.Estatus)</dd>
+                </dl>
+            </div>
+            <div class="mb-3">
+                <a asp-action="Edit" asp-route-id="@Model.id" class="btn btn-primary">Editar</a>
+                <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

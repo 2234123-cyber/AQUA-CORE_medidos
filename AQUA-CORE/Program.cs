@@ -98,7 +98,7 @@ builder.Services.AddTransient<IDeclaracionesRepositorio, RepositorioDeclaracione
 builder.Services.AddTransient<IRepositorioc_direccion, Repositorioc_direccion>();
 builder.Services.AddTransient<IRepositorioOrdenes, RepositorioOrdenes>();
 builder.Services.AddTransient<IRepositorioConceptos_ordenesservicio, RepositorioConceptos_ordenesservicio>();
-
+builder.Services.AddTransient<IRepositoriofuenteAbastecimiento,RepositoriofuenteAbastecimiento>();
 
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");

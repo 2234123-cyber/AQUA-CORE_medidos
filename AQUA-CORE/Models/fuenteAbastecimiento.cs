@@ -11,7 +11,7 @@ namespace AQUA_CORE.Models
         public string nombre { get; set; }
 
       
-        public string consesion { get; set; }
+        public string concesion { get; set; }
 
         public DateTime fechacreacion { get; set; }
 
@@ -25,7 +25,7 @@ namespace AQUA_CORE.Models
 
         public string Estatus { get; set; }
 
-        public string c_fuenteAbastecimientocol { get; set; }
+       
 
     }
 }
