@@ -191,10 +191,15 @@ namespace AQUA_CORE.Controllers.ordenes
             }
 
             // Método para generar reporte PDF
-            public async Task<IActionResult> GenerarReportePDF()
+            public async Task<IActionResult> GenerarReportePDFDirecciones()
             {
-                IEnumerable<c_direccion> listadoDirecciones = await _repositorioc_direccion.ObtenerListado();
-                byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoDirecciones.ToList());
+            // Obtener el listado desde el repositorio de forma asíncrona
+
+            IEnumerable<c_direccion> enumerableDirecciones = await _repositorioc_direccion.ObtenerListado();
+            List<c_direccion> listado = enumerableDirecciones.ToList();
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listado.ToList());
 
                 if (pdfBytes == null || pdfBytes.Length == 0)
                 {
@@ -213,7 +218,7 @@ namespace AQUA_CORE.Controllers.ordenes
                     var direccionesvista = await _repositorioc_direccion.ObtenerListado();
                     var stream = await _repositorioc_direccion.GenerarCatalogoExcelAsync(direccionesvista, datosEmpresa.NombreEmpresa);
 
-                    return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_almacenes.xlsx");
+                    return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_direcciones.xlsx");
                 }
                 catch (Exception ex)
                 {
