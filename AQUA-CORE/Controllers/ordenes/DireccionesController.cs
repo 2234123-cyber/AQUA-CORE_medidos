@@ -52,26 +52,30 @@ namespace AQUA_CORE.Controllers.ordenes
             // POST: Almacenes/Create
             [HttpPost]
             [ValidateAntiForgeryToken]
-            public async Task<IActionResult> Create(c_direccion Direccion)
+            public async Task<IActionResult> Create(c_direccion modeloDireccion)
             {
                 if (!ModelState.IsValid)
                 {
-                    return View(Direccion);
+                    return View(modeloDireccion);
                 }
 
-                try
-                {
-                    await _repositorioc_direccion.CrearAsync(Direccion);
-                    return RedirectToAction(nameof(Index));
-                }
-                catch (Exception ex)
-                {
-                    ViewBag.ErrorMessage = $"Error al crear el almacén: {ex.Message}";
-                    return View(Direccion);
-                }
+            try
+            {
+                // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+                await _repositorioc_direccion.CrearAsync(modeloDireccion);
+                Console.WriteLine("Datos insertados correctamente");
             }
+            catch (Exception ex)
+            {
+                ViewBag.DIRECCION = await _repositorioc_direccion.ObtenerListado();
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
+                return View(modeloDireccion);
+            }
+            return RedirectToAction("Index");
+        }
 
-            // GET: Almacenes/Edit/5
+            // GET:direcciones/Edit/5
             public async Task<IActionResult> Edit(int id)
             {
                 if (id == 0)
@@ -91,45 +95,45 @@ namespace AQUA_CORE.Controllers.ordenes
             // POST: Almacenes/Edit/5
             [HttpPost]
             [ValidateAntiForgeryToken]
-            public async Task<IActionResult> Edit(int id, c_direccion Direccion)
+            public async Task<IActionResult> Edit(int id, c_direccion modeloDireccion)
             {
-                if (id != Direccion.ID)
+                if (id != modeloDireccion.ID)
                 {
                     return NotFound();
                 }
 
                 if (!ModelState.IsValid)
                 {
-                    return View(Direccion);
+                    return View(modeloDireccion);
                 }
 
                 try
                 {
-                    await _repositorioc_direccion.ModificarAsync(Direccion);
+                    await _repositorioc_direccion.ModificarAsync(modeloDireccion);
                     return RedirectToAction(nameof(Index));
                 }
                 catch (Exception ex)
                 {
                     ViewBag.ErrorMessage = $"Error al editar la Direccion {ex.Message}";
-                    return View(Direccion);
+                    return View(modeloDireccion);
                 }
             }
 
             // GET: Almacenes/Details/5
             public async Task<IActionResult> Details(int id)
             {
-                if (id == 0)
+                if (id == null)
                 {
                     return NotFound();
                 }
 
-                var direccion = await _repositorioc_direccion.ObtenerDetalleAsync(id);
-                if (direccion == null)
+                var DIRECCION = await _repositorioc_direccion.ObtenerDetalleAsync(id);
+                if (DIRECCION == null)
                 {
                     return NotFound();
                 }
 
-                return View(direccion);
+                return View(DIRECCION);
             }
 
             // GET: Almacenes/Delete/5
@@ -142,14 +146,15 @@ namespace AQUA_CORE.Controllers.ordenes
 
                 try
                 {
-                    var direccion = await _repositorioc_direccion.ObtenerDetalleAsync(id);
-                    if (direccion == null)
+                    var DIRECCION = await _repositorioc_direccion.ObtenerDetalleAsync(id);
+                    if (DIRECCION == null)
                     {
                         return NotFound();
                     }
 
-                    return View(direccion);
-                }
+                await _repositorioc_direccion.EliminarAsync(id);
+                return RedirectToAction(nameof(Index));
+            }
                 catch (Exception ex)
                 {
                     ViewBag.ErrorMessage = $"Error al intentar cargar la direccion para eliminación: {ex.Message}";
@@ -169,8 +174,8 @@ namespace AQUA_CORE.Controllers.ordenes
 
                 try
                 {
-                    var direccion = await _repositorioc_direccion.ObtenerDetalleAsync(id);
-                    if (direccion == null)
+                    var DIRECCION = await _repositorioc_direccion.ObtenerDetalleAsync(id);
+                    if (DIRECCION == null)
                     {
                         return NotFound();
                     }
@@ -186,17 +191,17 @@ namespace AQUA_CORE.Controllers.ordenes
             }
 
             // Método para generar reporte PDF
-            public async Task<IActionResult> GenerarReportePDFAlmacenes()
+            public async Task<IActionResult> GenerarReportePDF()
             {
-                IEnumerable<c_direccion> listadoAlmacenes = await _repositorioc_direccion.ObtenerListado();
-                byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoAlmacenes.ToList());
+                IEnumerable<c_direccion> listadoDirecciones = await _repositorioc_direccion.ObtenerListado();
+                byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoDirecciones.ToList());
 
                 if (pdfBytes == null || pdfBytes.Length == 0)
                 {
                     return NotFound("No se pudo generar el reporte PDF.");
                 }
 
-                return File(pdfBytes, "application/pdf", "ReporteAlmacenes.pdf");
+                return File(pdfBytes, "application/pdf", "ReporteDirecciones.pdf");
             }
 
             // Método para imprimir catálogo en Excel
@@ -205,14 +210,14 @@ namespace AQUA_CORE.Controllers.ordenes
                 try
                 {
                     var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
-                    var almacenesVista = await _repositorioc_direccion.ObtenerListado();
-                    var stream = await _repositorioc_direccion.GenerarCatalogoExcelAsync(almacenesVista, datosEmpresa.NombreEmpresa);
+                    var direccionesvista = await _repositorioc_direccion.ObtenerListado();
+                    var stream = await _repositorioc_direccion.GenerarCatalogoExcelAsync(direccionesvista, datosEmpresa.NombreEmpresa);
 
                     return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_almacenes.xlsx");
                 }
                 catch (Exception ex)
                 {
-                    ViewBag.ErrorMessage = $"Error al descargar el catálogo de Almacenes en Excel: {ex.Message}";
+                    ViewBag.ErrorMessage = $"Error al descargar el catálogo de Direcciones en Excel: {ex.Message}";
                     return View("Error");
                 }
             }
