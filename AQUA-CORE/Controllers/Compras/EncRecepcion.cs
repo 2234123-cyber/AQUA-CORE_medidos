@@ -360,14 +360,14 @@ namespace AQUA_CORE.Controllers.Compras
                 {
                     IDOrdenCompra = carrito.IDOrdenC; // Obtener la ID de la Orden de Compra
 
-                    // Obtener detalles del concepto asociado
+                    // Obtener detalles del concepto 
                     var concepto = await _repositorioConceptos.ObtenerDetalleAsync(carrito.IDConcepto);
                     if (concepto == null)
                     {
                         throw new Exception($"El concepto con ID {carrito.IDConcepto} no fue encontrado.");
                     }
 
-                    // Obtener el detalle externo si existe
+                    // Obtener el detalle externo para recepcion
                     var detalleExterno = await _repositorioDetrecepcion.ObtenerDetalleAsync(carrito.IDDetExterna);
 
                     // Calcular importes e IVA
@@ -394,7 +394,7 @@ namespace AQUA_CORE.Controllers.Compras
                         ImporteIva = IVA,
                         ImporteTotal = importeTotal,
                         Nota = carrito.Nota,
-                        Status = "Inactivo", // Estado inicial del detalle
+                        Status = "Inactivo", // Estado inicial del detalle de recepcion
                         IDAlmacen = detalleExterno?.IDAlmacen ?? 0 // Asignar ID del almacén si existe, 0 si no
                     };
 
@@ -411,7 +411,7 @@ namespace AQUA_CORE.Controllers.Compras
                 modelorecepcion.IVA = totalIVA;
                 await _repositorioEncrecepcion.ModificarAsync(modelorecepcion);
 
-                // Marcar la orden de compra como "Finalizado"
+                // Se Marca la orden de compra como "Finalizado"
                 var ordenCompra = await _repositorioencordencompra.ObtenerDetalle(IDOrdenCompra);
                 if (ordenCompra != null)
                 {
@@ -419,12 +419,12 @@ namespace AQUA_CORE.Controllers.Compras
                     await _repositorioencordencompra.ModificarAsync(ordenCompra);
                 }
 
-                // Redirigir al índice tras éxito
+              
                 return RedirectToAction("Index");
             }
             catch (Exception ex)
             {
-                // Capturar cualquier error y mostrarlo en la vista
+                // Capturar cualquier error
                 ModelState.AddModelError(string.Empty, $"Ocurrió un error al procesar la recepción: {ex.Message}");
                 return View(modelorecepcion);
             }
