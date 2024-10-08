@@ -16,7 +16,7 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<SelectListItem>> ObtenerComboAsync(int id);
         Task ModificarAsync(c_direccion objdireccion);
         Task<c_direccion> ObtenerDetalleAsync(int ID);
-        Task EliminarAsync(int ID);
+        Task EliminarAsync(int id);
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<c_direccion> direcciones, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -109,21 +109,29 @@ namespace AQUA_CORE.Servicios
 
         public async Task CrearAsync(c_direccion objdireccion)
         {
-            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            try
             {
-                await connection.OpenAsync();
-
-                string insertQuery = "INSERT INTO c_direccion (NOMBRE, RESPONSABLE) VALUES (@NOMBRE, @RESBONSABLE)";
-
-                using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
-                    insertCommand.Parameters.AddWithValue("@Nombre", objdireccion.NOMBRE);
-                    insertCommand.Parameters.AddWithValue("@Responsable", objdireccion.NOMBRE);
+                    await connection.OpenAsync();
 
-                    await insertCommand.ExecuteNonQueryAsync();
+                    string insertQuery = "INSERT INTO c_direccion (NOMBRE, RESPONSABLE) VALUES (@NOMBRE, @RESPONSABLE)";
+
+                    using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                    {
+                        insertCommand.Parameters.AddWithValue("@Nombre", objdireccion.NOMBRE);
+                        insertCommand.Parameters.AddWithValue("@Responsable", objdireccion.RESPONSABLE);
+
+                        await insertCommand.ExecuteNonQueryAsync();
+                    }
                 }
             }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"error al crear direccion: {ex.Message}");
+            }
         }
+
 
         public async Task ModificarAsync(c_direccion objdireccion)
         {
@@ -137,7 +145,7 @@ namespace AQUA_CORE.Servicios
                 {
                     updateCommand.Parameters.AddWithValue("@ID", objdireccion.ID);
                     updateCommand.Parameters.AddWithValue("@Nombre", objdireccion.NOMBRE);
-                    updateCommand.Parameters.AddWithValue("@Responsable", objdireccion.NOMBRE);
+                    updateCommand.Parameters.AddWithValue("@Responsable", objdireccion.RESPONSABLE);
 
                     await updateCommand.ExecuteNonQueryAsync();
                 }

@@ -53,6 +53,7 @@
                                     <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-outline-primary">Editar</a> |
                                         <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-outline-secondary">Detalles</a> |
                                     <a asp-action="Delete" asp-route-id="@item.ID" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+
                                 </td>
 
                             </tr>
@@ -84,22 +85,53 @@
 
                     </li>
                 }
+            </ul>
+        }
+    </nav>
+</div>
+
+<script>
+    // Espera a que el documento esté listo
+    $(document).ready(function () {
+        // Selecciona el botón por su identificador
+        $('#btnCrearNuevo').click(function () {
+            // Redirige a la acción de creación
+            window.location.href = '@Url.Action("Create", "c_direccion")';
+        });
+    });
+</script>
+
+<div>
+    <nav id="pagination" aria-label="Page navigation example">
+        @if (ViewBag.TotalPages > 1)
+        {
+            <ul class="pagination justify-content-center">
+
+                @if (ViewBag.CurrentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link btn btn-outline-primary" href="#" data-page="@((int)ViewBag.CurrentPage - 1)">Regresar</a>
+                    </li>
+                }
+
                 @for (int i = 1; i <= ViewBag.TotalPages; i++)
                 {
-                    <li class="page-item @(ViewBag.CurrentPage == i ? " active"
-                : "" )">
+                    <li class="page-item @(ViewBag.CurrentPage == i ? " active" : "" )">
                         <a class="page-link" href="#" data-page="@i">@i</a>
                     </li>
                 }
+
                 @if (ViewBag.CurrentPage < ViewBag.TotalPages)
                 {
                     <li class="page-item">
                         <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
                     </li>
+
                     <li class="page-item">
                         <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
                     </li>
                 }
+
             </ul>
         }
     </nav>
