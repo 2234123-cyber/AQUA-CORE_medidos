@@ -7,8 +7,6 @@ namespace AQUA_CORE.Servicios
     {
 
         Task<byte[]> CreatePdfAsyncItext7<T>(List<T> data);
-        Task<byte[]> CreatePdfRequi(List<VEncrequisicion> requisiciones, List<VDetrequisicion> detrequi);
-        Task<byte[]> CreatePdfOrdenCompra(List<Vencordencompra> compras, List<vdetordencompra> detcompra);
 
     }
 }
