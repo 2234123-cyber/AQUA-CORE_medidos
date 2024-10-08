@@ -133,7 +133,7 @@ namespace AQUA_CORE.Servicios
                                     Observacion = reader["Observacion"] as string,
                                     Fecha = (DateTime)reader["Fecha"],
                                     FechaEjecucion = (DateTime)reader["Fecha"],
-                                    Esfactibilidad = (byte)reader["Esfactibilidad"],
+                                    Esfactibilidad = Convert.ToBoolean((ulong)reader["Esfactibilidad"]),
                                 };
 
                                 listado.Add(orden);
@@ -194,7 +194,7 @@ namespace AQUA_CORE.Servicios
                                     Observacion = reader["Observacion"] as string,
                                     Fecha = (DateTime)reader["Fecha"],
                                     FechaEjecucion = (DateTime)reader["Fecha"],
-                                    Esfactibilidad = (byte)reader["Esfactibilidad"],
+                                    Esfactibilidad = Convert.ToBoolean((ulong)reader["Esfactibilidad"]),
 
                                     // Relaciones con otras tablas
                                     Nombre = reader["Nombre"] as string,  // c_brigada.NOMBRE
@@ -271,7 +271,7 @@ namespace AQUA_CORE.Servicios
                                     Observacion = reader["Observacion"] as string,
                                     Fecha = (DateTime)reader["Fecha"],
                                     FechaEjecucion = (DateTime)reader["Fecha"],
-                                    Esfactibilidad = (byte) reader["Esfactibilidad"],
+                                    Esfactibilidad = Convert.ToBoolean((ulong)reader["Esfactibilidad"]),
 
                                 };
                             }
