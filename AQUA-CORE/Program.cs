@@ -95,7 +95,7 @@ builder.Services.AddTransient<IRepositorioc_descuentos, Repositorioc_descuentos>
 builder.Services.AddTransient<IRepositorioFormaServicio, RepositorioServicio>();
 builder.Services.AddTransient<IDeclaracionesRepositorio, RepositorioDeclaraciones>();
 builder.Services.AddTransient<IRepositorioc_direccion, Repositorioc_direccion>();
-
+builder.Services.AddTransient<IRepositoriofuenteAbastecimiento, RepositoriofuenteAbastecimiento>();
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
