@@ -14,12 +14,13 @@ namespace AQUA_CORE.Servicios
 
     public interface IRepositorioEncrecepcion
     {
-        Task CrearAsync(encrecepcion objAlgoritmos);
+        Task<int> CrearAsync(encrecepcion objencrecepcion);
         Task<IEnumerable<encrecepcion>> ObtenerListado();
-
+        Task<IEnumerable<vencrecepcion>> ObtenerListadoV();
         Task<encrecepcion> ObtenerDetalleAsync(int id);
         Task CancelarAsync(int id);
 
+        Task ModificarAsync(encrecepcion objencrecepcion);
 
     }
 
@@ -89,7 +90,71 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
-        public async Task CrearAsync(encrecepcion objAlgoritmos)
+
+
+
+        public async Task<IEnumerable<vencrecepcion>> ObtenerListadoV()
+        {
+            List<vencrecepcion> listado = new List<vencrecepcion>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vencrecepcion"; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                vencrecepcion objAlgoritmos = new vencrecepcion
+
+                                {
+                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                    idrecepcion = reader.IsDBNull(reader.GetOrdinal("idrecepcion")) ? 0 : (int)reader["idrecepcion"],
+                                    Fecha = (DateTime)reader["Fecha"],
+                                    Observacion = reader.IsDBNull(reader.GetOrdinal("Observacion")) ? string.Empty : (string)reader["Observacion"],
+                                    Usuario = reader.IsDBNull(reader.GetOrdinal("Usuario")) ? string.Empty : (string)reader["Usuario"],
+                                    documentofactura = reader.IsDBNull(reader.GetOrdinal("documentofactura")) ? string.Empty : (string)reader["documentofactura"],
+                                    Subtotal = reader.IsDBNull(reader.GetOrdinal("Subtotal")) ? 0 : reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.IsDBNull(reader.GetOrdinal("IVA")) ? 0 : reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.IsDBNull(reader.GetOrdinal("Total")) ? 0 : reader.GetDecimal(reader.GetOrdinal("Total")),
+                                    Proveedor = reader.IsDBNull(reader.GetOrdinal("Proveedor")) ? string.Empty : (string)reader["Proveedor"],
+                                    MetodoPago = reader.IsDBNull(reader.GetOrdinal("MetodoPago")) ? string.Empty : (string)reader["MetodoPago"],
+                                    FormaPago = reader.IsDBNull(reader.GetOrdinal("FormaPago")) ? string.Empty : (string)reader["FormaPago"],
+                                    CondicionesPago = reader.IsDBNull(reader.GetOrdinal("CondicionesPago")) ? string.Empty : (string)reader["CondicionesPago"],
+                                    UsoCFDI = reader.IsDBNull(reader.GetOrdinal("UsoCFDI")) ? string.Empty : (string)reader["UsoCFDI"],
+                                    Status = reader.IsDBNull(reader.GetOrdinal("Status")) ? string.Empty : (string)reader["Status"]
+
+
+
+
+                                };
+
+                                listado.Add(objAlgoritmos);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+
+        public async Task<int> CrearAsync(encrecepcion objencrecepcion)
         {
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
@@ -103,22 +168,27 @@ namespace AQUA_CORE.Servicios
                 {
                     //Reemplazar con el modelo recibido de acuerdo al caso
 
-                    insertCommand.Parameters.AddWithValue("@Value2", objAlgoritmos.Fecha);
-                    insertCommand.Parameters.AddWithValue("@Value3", objAlgoritmos.Observacion);
-                    insertCommand.Parameters.AddWithValue("@Value4", objAlgoritmos.Usuario);
-                    insertCommand.Parameters.AddWithValue("@Value5", objAlgoritmos.DocumentoFactura);
-                    insertCommand.Parameters.AddWithValue("@Value6", objAlgoritmos.Subtotal);
-                    insertCommand.Parameters.AddWithValue("@Value7", objAlgoritmos.IVA);
-                    insertCommand.Parameters.AddWithValue("@Value8", objAlgoritmos.Total);
-                    insertCommand.Parameters.AddWithValue("@Value9", objAlgoritmos.IDProveedor);
-                    insertCommand.Parameters.AddWithValue("@Value10", objAlgoritmos.IDMetodoPago);
-                    insertCommand.Parameters.AddWithValue("@Value11", objAlgoritmos.IDFormaPago);
-                    insertCommand.Parameters.AddWithValue("@Value12", objAlgoritmos.IDCondicionesPago);
-                    insertCommand.Parameters.AddWithValue("@Value13", objAlgoritmos.IDUsoCFDI);
-                    insertCommand.Parameters.AddWithValue("@Value14", objAlgoritmos.Status);
-                
-                  
-                    await insertCommand.ExecuteNonQueryAsync();
+                    insertCommand.Parameters.AddWithValue("@Value2", objencrecepcion.Fecha);
+                    insertCommand.Parameters.AddWithValue("@Value3", objencrecepcion.Observacion);
+                    insertCommand.Parameters.AddWithValue("@Value4", objencrecepcion.Usuario);
+                    insertCommand.Parameters.AddWithValue("@Value5", objencrecepcion.DocumentoFactura);
+                    insertCommand.Parameters.AddWithValue("@Value6", objencrecepcion.Subtotal);
+                    insertCommand.Parameters.AddWithValue("@Value7", objencrecepcion.IVA);
+                    insertCommand.Parameters.AddWithValue("@Value8", objencrecepcion.Total);
+                    insertCommand.Parameters.AddWithValue("@Value9", objencrecepcion.IDProveedor);
+                    insertCommand.Parameters.AddWithValue("@Value10", objencrecepcion.IDMetodoPago);
+                    insertCommand.Parameters.AddWithValue("@Value11", objencrecepcion.IDFormaPago);
+                    insertCommand.Parameters.AddWithValue("@Value12", objencrecepcion.IDCondicionesPago);
+                    insertCommand.Parameters.AddWithValue("@Value13", objencrecepcion.IDUsoCFDI);
+                    insertCommand.Parameters.AddWithValue("@Value14", objencrecepcion.Status);
+
+
+                    //await insertCommand.ExecuteNonQueryAsync();
+                    // Ejecutar el comando y obtener el ID de la fila insertada
+                    var IDRecepcion = Convert.ToInt32(await insertCommand.ExecuteScalarAsync());
+
+                    // Devolver el ID de la requisición insertada
+                    return IDRecepcion;
                 }
 
 
@@ -126,8 +196,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-
-
+    
         public async Task<encrecepcion> ObtenerDetalleAsync(int id)
         {
             encrecepcion Detalle = null;
@@ -214,6 +283,46 @@ namespace AQUA_CORE.Servicios
             }
         }
 
+
+        public async Task ModificarAsync(encrecepcion objencrecepcion)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = "UPDATE encrecepcion SET Fecha = @Value2, Observacion = @Value3, Usuario = @Value4, DocumentoFactura = @Value5,Subtotal = @Value6,IVA = @Value7,Total = @Value8,IDProveedor = @Value9,IDMetodoPago = @Value10,IDFormaPago = @Value11,IDCondicionesPago = @Value12,IDUsoCFDI = @Value13,Status = @Value14 WHERE IDRecepcion = @Value1 ";
+
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+
+                        updateCommand.Parameters.AddWithValue("@Value2", objencrecepcion.Fecha);
+                        updateCommand.Parameters.AddWithValue("@Value3", objencrecepcion.Observacion);
+                        updateCommand.Parameters.AddWithValue("@Value4", objencrecepcion.Usuario);
+                        updateCommand.Parameters.AddWithValue("@Value5", objencrecepcion.DocumentoFactura);
+                        updateCommand.Parameters.AddWithValue("@Value6", objencrecepcion.Subtotal);
+                        updateCommand.Parameters.AddWithValue("@Value7", objencrecepcion.IVA);
+                        updateCommand.Parameters.AddWithValue("@Value8", objencrecepcion.Total);
+                        updateCommand.Parameters.AddWithValue("@Value9", objencrecepcion.IDProveedor);
+                        updateCommand.Parameters.AddWithValue("@Value10", objencrecepcion.IDMetodoPago);
+                        updateCommand.Parameters.AddWithValue("@Value11", objencrecepcion.IDFormaPago);
+                        updateCommand.Parameters.AddWithValue("@Value12", objencrecepcion.IDCondicionesPago);
+                        updateCommand.Parameters.AddWithValue("@Value13", objencrecepcion.IDUsoCFDI);
+                        updateCommand.Parameters.AddWithValue("@Value14", objencrecepcion.Status);
+
+
+
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al actualizar ruta: {ex.Message}");
+            }
+        }
     }
 
 }
