@@ -24,9 +24,9 @@ namespace AQUA_CORE.Servicios
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Solicitud> solicitudes, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
-        Task<bool> Suspender(int IDProveedor);
+        Task<bool> Suspender(int id);
 
-        Task<bool> Activar(int IDProveedor);
+        Task<bool> Activar(int id);
     }
 
     public class RepositorioOrdenes : IRepositorioOrdenes
@@ -38,7 +38,7 @@ namespace AQUA_CORE.Servicios
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
 
-        public async Task<bool> Suspender(int IDSolicitud)
+        public async Task<bool> Suspender(int id)
         {
             bool sehizo = false;
 
@@ -48,11 +48,11 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE solicitudusuario SET Status = 'Rechazado' WHERE IDSolicitud = @IDSolicitud";
+                    string updateQuery = @"UPDATE ordenestrabajo SET Status = 'Suspendido' WHERE id = @id";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                        updateCommand.Parameters.AddWithValue("@IDSolicitud", IDSolicitud);
+                        updateCommand.Parameters.AddWithValue("@id", id);
                         updateCommand.ExecuteNonQuery();
                         sehizo |= true;
                     }
@@ -63,7 +63,7 @@ namespace AQUA_CORE.Servicios
             return sehizo;
         }
 
-        public async Task<bool> Activar(int IDSolicitud)
+        public async Task<bool> Activar(int id)
         {
             bool sehizo = false;
 
@@ -73,11 +73,11 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE solicitudusuario SET Status = 'Autorizado' WHERE IDSolicitud = @IDSolicitud";
+                    string updateQuery = @"UPDATE ordenestrabajo SET Status = 'Activo' WHERE id = @id";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                        updateCommand.Parameters.AddWithValue("@IDSolicitud", IDSolicitud);
+                        updateCommand.Parameters.AddWithValue("@id", id);
                         updateCommand.ExecuteNonQuery();
                         sehizo |= true;
                     }
@@ -134,6 +134,7 @@ namespace AQUA_CORE.Servicios
                                     Fecha = (DateTime)reader["Fecha"],
                                     FechaEjecucion = (DateTime)reader["Fecha"],
                                     Esfactibilidad = Convert.ToBoolean((ulong)reader["Esfactibilidad"]),
+                                    Status = reader["Status"] as string,
                                 };
 
                                 listado.Add(orden);
@@ -195,6 +196,7 @@ namespace AQUA_CORE.Servicios
                                     Fecha = (DateTime)reader["Fecha"],
                                     FechaEjecucion = (DateTime)reader["Fecha"],
                                     Esfactibilidad = Convert.ToBoolean((ulong)reader["Esfactibilidad"]),
+                                    Status = reader["Status"] as string,
 
                                     // Relaciones con otras tablas
                                     Nombre = reader["Nombre"] as string,  // c_brigada.NOMBRE
@@ -272,7 +274,7 @@ namespace AQUA_CORE.Servicios
                                     Fecha = (DateTime)reader["Fecha"],
                                     FechaEjecucion = (DateTime)reader["Fecha"],
                                     Esfactibilidad = Convert.ToBoolean((ulong)reader["Esfactibilidad"]),
-
+                                    Status = reader["Status"] as string,
                                 };
                             }
                         }
@@ -306,6 +308,9 @@ namespace AQUA_CORE.Servicios
                                  @id_materialcalle, @id_materialbanqueta, @id_materialtoma, @id_departamento, @id_marcamedidor, @ultFechapago, @MontodeudaActual, 
                                  @Resultado, @Observacion, @Fecha, @FechaEjecucion, @Esfactibilidad)";
 
+                    orden.Fecha = DateTime.Now;
+                    string cadenaFecha = orden.Fecha.Value.Year.ToString() + "/" + orden.Fecha.Value.Month.ToString() + "/" + orden.Fecha.Value.Day.ToString();
+
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
                         // Añadiendo los parámetros directamente, sin manejo de DBNull.Value
@@ -330,9 +335,10 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@MontodeudaActual", orden.MontodeudaActual);
                         insertCommand.Parameters.AddWithValue("@Resultado", orden.Resultado);
                         insertCommand.Parameters.AddWithValue("@Observacion", orden.Observacion);
-                        insertCommand.Parameters.AddWithValue("@Fecha", orden.Fecha);
-                        insertCommand.Parameters.AddWithValue("@FechaEjecucion", orden.FechaEjecucion);
+                        insertCommand.Parameters.AddWithValue("@Fecha", cadenaFecha);
+                        insertCommand.Parameters.AddWithValue("@FechaEjecucion", cadenaFecha);
                         insertCommand.Parameters.AddWithValue("@Esfactibilidad", orden.Esfactibilidad);
+
 
                         await insertCommand.ExecuteNonQueryAsync();
                     }
@@ -344,7 +350,7 @@ namespace AQUA_CORE.Servicios
             }
         }
 
-
+        
         public async Task ModificarAsync(Ordenestrabajo orden)
 {
     try
@@ -379,8 +385,9 @@ namespace AQUA_CORE.Servicios
                                 FechaEjecucion = @FechaEjecucion, 
                                 Esfactibilidad = @Esfactibilidad
                                 WHERE id = @id";  // Asegúrate de usar el ID para identificar qué registro actualizar
-
-            using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    orden.Fecha = DateTime.Now;
+                    string cadenaFecha = orden.Fecha.Value.Year.ToString() + "/" + orden.Fecha.Value.Month.ToString() + "/" + orden.Fecha.Value.Day.ToString();
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
             {
                 updateCommand.Parameters.AddWithValue("@NoOrden", orden.NoOrden);
                 updateCommand.Parameters.AddWithValue("@Nombre", orden.Nombree);
@@ -403,7 +410,7 @@ namespace AQUA_CORE.Servicios
                 updateCommand.Parameters.AddWithValue("@MontodeudaActual", orden.MontodeudaActual);
                 updateCommand.Parameters.AddWithValue("@Resultado", orden.Resultado);
                 updateCommand.Parameters.AddWithValue("@Observacion", orden.Observacion);
-                updateCommand.Parameters.AddWithValue("@Fecha", orden.Fecha);
+                updateCommand.Parameters.AddWithValue("@Fecha", cadenaFecha);
                 updateCommand.Parameters.AddWithValue("@FechaEjecucion", orden.FechaEjecucion);
                 updateCommand.Parameters.AddWithValue("@Esfactibilidad", orden.Esfactibilidad);
                 updateCommand.Parameters.AddWithValue("@id", orden.id);  // Parámetro para identificar el registro a actualizar

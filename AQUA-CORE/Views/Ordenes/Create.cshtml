@@ -37,19 +37,14 @@
                                 <br />
                                 <br />
                                 <div class="row">
-                                    <div class="col-md-4 mb-4">
+                                    <div class="col-md-6 mb-6">
                                         <label for="NoOrden" class="form-label">No.Orden</label>
                                         <input asp-for="NoOrden" class="form-control" />
                                         <span asp-validation-for="NoOrden" class="text-danger"></span>
                                     </div>
 
-                                    <div class="col-md-4 mb-4">
-                                        <label for="FechaEjecucion" class="form-label">Fecha de Ejecucion</label>
-                                        <input asp-for="FechaEjecucion" type="date" class="form-control" />
-                                        <span asp-validation-for="FechaEjecucion" class="text-danger"></span>
-                                    </div>
 
-                                    <div class="col-md-4 mb-4">
+                                    <div class="col-md-6 mb-6">
                                         <label for="Nombree" class="form-label">Nombre</label>
                                         <input asp-for="Nombree" class="form-control" id="Nombree" />
                                         <span asp-validation-for="Nombree" class="text-danger"></span>
@@ -224,7 +219,7 @@
                                                 }
                                             }
                                         </select>
-                                        <span asp-validation-for="id_materialtoma" class="text-danger"></span>
+                                        <span asp-validation-for="id_marcamedidor" class="text-danger"></span>
                                     </div>
 
                                     <div class="col-md-6 mb-6">
@@ -259,35 +254,35 @@
                                 </div>
 
                                 <div class="row">
-                                    <div class="col-md-6 mb-6">
+                                    <div class="col-md-4 mb-4">
                                         <label for="Resultado" class="form-label">Resultado</label>
                                         <input asp-for="Resultado" class="form-control" />
                                         <span asp-validation-for="Resultado" class="text-danger"></span>
                                     </div>
-                                    <div class="col-md-6 mb-6">
+                                    <div class="col-md-4 mb-4">
                                         <label for="Observacion" class="form-label">Observacion</label>
                                         <input asp-for="Observacion" class="form-control" />
                                         <span asp-validation-for="Observacion" class="text-danger"></span>
                                     </div>
+                                    <div class="col-md-4 mb-4">
+                                        <label for="id_fuente" class="form-label">Fuente</label>
+                                        <select asp-for="id_fuente" class="form-select" name="id_fuente">
+                                            <option value="">Seleccione un tipo de material</option>
 
+                                            @if (ViewBag.fuente != null)
+                                            {
+                                                foreach (AQUA_CORE.Models.CFuente item in ViewBag.fuente)
+                                                {
+                                                    <option value="@item.id">@item.NOMBRE</option>
+                                                }
+                                            }
+                                        </select>
+                                        <span asp-validation-for="id_fuente" class="text-danger"></span>
+                                    </div>
                                    
                                 </div>
 
 
-                            <div class="row">
-                                    <div class="col-md-6 mb-6">
-                                        <label for="Esfactibilidad" class="form-label">Esfactibilidad</label>
-                                        <input asp-for="Esfactibilidad" class="form-control" />
-                                        <span asp-validation-for="Esfactibilidad" class="text-danger"></span>
-                                    
-                                     </div>
-
-                                    <div class="col-md-6 mb-6">
-                                        <label for="id_fuente" class="form-label">Fuente</label>
-                                        <input asp-for="id_fuente" class="form-control" />
-                                        <span asp-validation-for="id_fuente" class="text-danger"></span>
-                                    </div>
-                            </div>
                                 <br />
 
                                 <!-- Fecha y Ejecución -->
