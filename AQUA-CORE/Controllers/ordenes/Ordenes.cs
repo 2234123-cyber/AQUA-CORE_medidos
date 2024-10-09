@@ -184,6 +184,20 @@ namespace AQUA_CORE.Controllers.Ordenes
             await _repositorioOrdenes.ModificarAsync(orden); // Cambiado al repositorio adecuado
             return RedirectToAction("Index");
         }
+        public async Task<IActionResult> EditarResultado(int id)
+        {
+            var solicitud = await _repositorioOrdenes.ObtenerDetalleAsync(id);
+
+            if (solicitud == null)
+            {
+                return NotFound();
+            }
+
+            ViewBag.brigada = await _repositorioBrigada.ObtenerListado();
+           
+
+            return View(solicitud);
+        }
 
         [HttpGet]
         public async Task<IActionResult> Details(int id)

@@ -1,0 +1,249 @@
+﻿<link rel="stylesheet" href="~/css/estilo.css">
+
+@model AQUA_CORE.Models.Ordenestrabajo
+
+@{
+    ViewData["Title"] = "Editar Resultado";
+    Layout = "~/Views/Shared/_Layoutordenes.cshtml"; // Cambia al layout adecuado para solicitudes
+}
+
+<link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+
+<div class="container mt-4">
+     <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input name="id" id="id" value="@Model.id" type="hidden" />
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <label for="NoOrden" class="form-label">No.Orden</label>
+                <input asp-for="NoOrden" class="form-control" disabled />
+                <span asp-validation-for="NoOrden" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <label for="Cuenta" class="form-label">Cuenta</label>
+                <input asp-for="Cuenta" class="form-control" disabled />
+                <span asp-validation-for="Cuenta" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <label for="Nombree" class="form-label">Nombre</label>
+                <input asp-for="Nombree" class="form-control" id="Nombree" disabled />
+                <span asp-validation-for="Nombree" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <label for="Direccion" class="form-label">Direccion</label>
+                <input asp-for="Direccion" class="form-control" disabled />
+                <span asp-validation-for="Direccion" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 mb-4">
+                <label for="Colonia" class="form-label">Colonia</label>
+                <input asp-for="Colonia" class="form-control" disabled />
+                <span asp-validation-for="Colonia" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 mb-4">
+                <label for="Comunidad" class="form-label">Comunidad</label>
+                <input asp-for="Comunidad" class="form-control" disabled />
+                <span asp-validation-for="Comunidad" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-6">
+                <label for="Municipio" class="form-label">Municipio</label>
+                <input asp-for="Municipio" class="form-control" disabled />
+                <span asp-validation-for="Municipio" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-6">
+                <label for="id_brigada" class="form-label">Brigada</label>
+                <select asp-for="id_brigada" class="form-select" name="id_brigada" disabled>
+                    <option value="">Seleccione un tipo de brigada</option>
+                    @if (ViewBag.brigada != null)
+                    {
+                        foreach (AQUA_CORE.Models.CBrigadum item in ViewBag.brigada)
+                        {
+                            <option value="@item.id">@item.NOMBRE</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="id_brigada" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 mb-12">
+                <label for="idProblema" class="form-label">Problema</label>
+                <select asp-for="idProblema" class="form-select" name="idProblema" disabled>
+                    <option value="">Seleccione un tipo de problema</option>
+                    @if (ViewBag.problema != null)
+                    {
+                        foreach (AQUA_CORE.Models.ordenes.conceptos_ordenesservicio item in ViewBag.problema)
+                        {
+                            <option value="@item.ID">@item.Descripcion</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="idProblema" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-12 mb-12">
+                <label for="Tarea" class="form-label">Tarea</label>
+                <input asp-for="Tarea" class="form-control" disabled />
+                <span asp-validation-for="Tarea" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <label for="id_ubmedidor" class="form-label">Ubicacion del Medidor</label>
+                <select asp-for="id_ubmedidor" class="form-select" name="id_ubmedidor" disabled>
+                    <option value="">Seleccione un tipo de ubicacion</option>
+                    @if (ViewBag.medidor != null)
+                    {
+                        foreach (AQUA_CORE.Models.CUbicacionMedidor item in ViewBag.medidor)
+                        {
+                            <option value="@item.id_ubiMedidor">@item.Descripcion</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="id_ubmedidor" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <label for="IdMarcaMedidor" class="form-label">Marca medidor</label>
+                <select asp-for="id_marcamedidor" class="form-select" name="id_marcamedidor" disabled>
+                    <option value="">Seleccione un tipo de material</option>
+                    @if (ViewBag.marcamedidor != null)
+                    {
+                        foreach (AQUA_CORE.Models.CMarcasmedidor item in ViewBag.marcamedidor)
+                        {
+                            <option value="@item.IdMarcaMedidor">@item.descripcion</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="id_marcamedidor" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <label for="id_departamento" class="form-label">Departamento</label>
+                <select asp-for="id_departamento" class="form-select" name="id_departamento" disabled>
+                    <option value="">Seleccione un tipo de departamento</option>
+                    @if (ViewBag.departamento != null)
+                    {
+                        foreach (AQUA_CORE.Models.CDepartamentos item in ViewBag.departamento)
+                        {
+                            <option value="@item.idDepartamento">@item.NombreDepartamento</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="id_departamento" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <label for="id_materialcalle" class="form-label">Material calle</label>
+                <select asp-for="id_materialcalle" class="form-select" name="id_materialcalle" disabled>
+                    <option value="">Seleccione un tipo de material</option>
+                    @if (ViewBag.calle != null)
+                    {
+                        foreach (AQUA_CORE.Models.MCalle item in ViewBag.calle)
+                        {
+                            <option value="@item.id_materialcalle">@item.material</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="id_materialcalle" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 mb-4">
+                <label for="id_materialbanqueta" class="form-label">Material banqueta</label>
+                <select asp-for="id_materialbanqueta" class="form-select" name="id_materialbanqueta" disabled>
+                    <option value="">Seleccione un tipo de material</option>
+                    @if (ViewBag.banqueta != null)
+                    {
+                        foreach (AQUA_CORE.Models.MBanqueta item in ViewBag.banqueta)
+                        {
+                            <option value="@item.id_materialbanqueta">@item.material</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="id_materialbanqueta" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 mb-4">
+                <label for="id_materialtoma" class="form-label">Material toma</label>
+                <select asp-for="id_materialtoma" class="form-select" name="id_materialtoma" disabled>
+                    <option value="">Seleccione un tipo de material</option>
+                    @if (ViewBag.toma != null)
+                    {
+                        foreach (AQUA_CORE.Models.MToma item in ViewBag.toma)
+                        {
+                            <option value="@item.id_materialtoma">@item.material</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="id_materialtoma" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-6">
+                <label for="ultFechapago" class="form-label">Ultima Fecha de Pago</label>
+                <input asp-for="ultFechapago" class="form-control" disabled />
+                <span asp-validation-for="ultFechapago" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-6">
+                <label for="MontodeudaActual" class="form-label">Monto Deuda Actual</label>
+                <input asp-for="MontodeudaActual" class="form-control" disabled />
+                <span asp-validation-for="MontodeudaActual" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <label for="Resultado" class="form-label">Resultado</label>
+                <input asp-for="Resultado" class="form-control" disabled />
+                <span asp-validation-for="Resultado" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 mb-4">
+                <label for="Observacion" class="form-label">Observacion</label>
+                <input asp-for="Observacion" class="form-control" disabled />
+                <span asp-validation-for="Observacion" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 mb-4">
+                <label for="id_fuente" class="form-label">Fuente</label>
+                <select asp-for="id_fuente" class="form-select" name="id_fuente" disabled>
+                    <option value="">Seleccione un tipo de material</option>
+                    @if (ViewBag.fuente != null)
+                    {
+                        foreach (AQUA_CORE.Models.CFuente item in ViewBag.fuente)
+                        {
+                            <option value="@item.id">@item.NOMBRE</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="id_fuente" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="d-flex justify-content-between">
+            <a href="javascript:history.back()" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary" onclick="habilitarCampos()">Guardar</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        function habilitarCampos() {
+            // Habilita todos los campos deshabilitados para que sus valores se envíen
+            var campos = document.querySelectorAll('input[disabled], select[disabled]');
+            campos.forEach(function(campo) {
+                campo.disabled = false;
+            });
+        }
+    </script>
+}
