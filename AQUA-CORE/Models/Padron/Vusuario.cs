@@ -11,11 +11,11 @@ namespace AQUA_CORE.Models.Padron
             public int IDUsuario { get; set; }
 
             [Required]
-            public int Cuenta { get; set; }
+            public int cuenta { get; set; }
 
             [Required]
             [StringLength(255)]
-            public string Nombre { get; set; }
+            public string NOMBRE { get; set; }
 
             public int IDCalle { get; set; }
 
@@ -51,39 +51,39 @@ namespace AQUA_CORE.Models.Padron
             public string Cp { get; set; } // Código Postal
 
             [StringLength(10)]
-            public string Numext { get; set; } // Número exterior
+            public string numext { get; set; } // Número exterior
 
             [StringLength(10)]
-            public string Numint { get; set; } // Número interior
+            public string numint { get; set; } // Número interior
 
             [StringLength(500)]
-            public string Referencias { get; set; } // Referencias del usuario
+            public string referencias { get; set; } // Referencias del usuario
 
             [StringLength(20)]
-            public string Telefono { get; set; }
+            public string telefono { get; set; }
 
             [StringLength(20)]
-            public string Telefono2 { get; set; }
+            public string TELEFONO2 { get; set; }
 
             [StringLength(255)]
-            public string Email { get; set; }
+            public string email { get; set; }
 
             [StringLength(255)]
-            public string Password { get; set; }
+            public string password { get; set; }
 
             [StringLength(255)]
-            public string Pregsect { get; set; } // Pregunta de seguridad
+            public string pregsect { get; set; } // Pregunta de seguridad
 
             [StringLength(255)]
-            public string Ressect { get; set; } // Respuesta de seguridad
+            public string ASressect { get; set; } // Respuesta de seguridad
 
             public int IDUser { get; set; } // ID del usuario en la tabla 'user'
 
-           
+            public int numlec { get; set; }
 
-            
 
-            public int Numlec { get; set; } // Número de lecturas
+
+        public int Numlec { get; set; } // Número de lecturas
         }
     }
 
