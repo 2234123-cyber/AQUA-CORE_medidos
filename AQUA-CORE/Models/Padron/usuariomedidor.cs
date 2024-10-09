@@ -14,7 +14,7 @@ public partial class usuariomedidor
 
     public string? NumLec { get; set; }
 
-    public int ultimaLectura { get; set; }
+    public string? nodemedidor { get; set; }
 
     public string? idmarca { get; set; }
 
@@ -29,8 +29,6 @@ public partial class usuariomedidor
     public int diametrotoma { get; set; }
 
     public string? ubmedidor { get; set; }
-
-    public string? Altoconsumidor { get; set; }
 
     public int CamMed { get; set; }
 

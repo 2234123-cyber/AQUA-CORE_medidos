@@ -99,7 +99,11 @@ builder.Services.AddTransient<IRepositorioc_direccion, Repositorioc_direccion>()
 builder.Services.AddTransient<IRepositorioOrdenes, RepositorioOrdenes>();
 builder.Services.AddTransient<IRepositorioConceptos_ordenesservicio, RepositorioConceptos_ordenesservicio>();
 builder.Services.AddTransient<IRepositoriofuenteAbastecimiento,RepositoriofuenteAbastecimiento>();
-
+builder.Services.AddTransient<IRepositorioUsuarioAudiencia, RepositorioUsuarioAudiencia>();
+builder.Services.AddTransient<IRepositorioUsuarioContrato, RepositorioUsuarioContrato>();
+builder.Services.AddTransient<IRepositorioUsuarioMedidor, RepositorioUsuarioMedidor>();
+builder.Services.AddTransient<IRepositorioUsuarioMedidorCambio, RepositorioUsuarioMedidorCambio>();
+builder.Services.AddTransient<IRepositorioUsuarioPredio, RepositorioUsuarioPredio>();
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
