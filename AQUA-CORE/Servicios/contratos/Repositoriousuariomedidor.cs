@@ -1,0 +1,220 @@
+﻿using AQUA_CORE.Models;
+using MySqlConnector;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+namespace AQUA_CORE.Servicios
+{
+    public interface IRepositorioUsuarioMedidor
+    {
+        Task CrearAsync(usuariomedidor objUsuarioMedidor);
+        Task<IEnumerable<usuariomedidor>> ObtenerListadoAsync();
+        Task<usuariomedidor> ObtenerDetalleAsync(int idUsuMed);
+        Task ModificarAsync(usuariomedidor objUsuarioMedidor);
+        Task EliminarAsync(int idUsuMed);
+    }
+
+    public class RepositorioUsuarioMedidor : IRepositorioUsuarioMedidor
+    {
+        private readonly string connectionString;
+
+        public RepositorioUsuarioMedidor(IConfiguration configuration)
+        {
+            connectionString = configuration.GetConnectionString("ConexionMySql");
+        }
+
+        public async Task<IEnumerable<usuariomedidor>> ObtenerListadoAsync()
+        {
+            List<usuariomedidor> listado = new List<usuariomedidor>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string selectQuery = "SELECT * FROM usuariomedidor"; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                var objUsuarioMedidor = new usuariomedidor
+                                {
+                                    IDUsuMed = (int)reader["IDUsuMed"],
+                                    IDUsuario = (int)reader["IDUsuario"],
+                                    CUENTA = reader["CUENTA"]?.ToString(),
+                                    NumLec = reader["NumLec"]?.ToString(),
+                                    nodemedidor = reader["nodemedidor"]?.ToString(),
+                                    idmarca = reader["idmarca"]?.ToString(),
+                                    modelomedidor = reader["modelomedidor"]?.ToString(),
+                                    annofabricacion = (int)reader["annofabricacion"],
+                                    id_Diametro = reader["id_Diametro"]?.ToString(),
+                                    EstadoMedidor = (int)reader["EstadoMedidor"],
+                                    diametrotoma = (int)reader["diametrotoma"],
+                                    ubmedidor = reader["ubmedidor"]?.ToString(),
+                                    CamMed = (int)reader["CamMed"],
+                                    IDUser = (int)reader["IDUser"]
+                                };
+                                listado.Add(objUsuarioMedidor);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el listado de usuarios medidores: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        public async Task<usuariomedidor> ObtenerDetalleAsync(int idUsuMed)
+        {
+            usuariomedidor usuarioMedidor = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string selectQuery = "SELECT * FROM usuariomedidor WHERE IDUsuMed = @ID";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@ID", idUsuMed);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                usuarioMedidor = new usuariomedidor
+                                {
+                                    IDUsuMed = (int)reader["IDUsuMed"],
+                                    IDUsuario = (int)reader["IDUsuario"],
+                                    CUENTA = reader["CUENTA"]?.ToString(),
+                                    NumLec = reader["NumLec"]?.ToString(),
+                                    nodemedidor = reader["nodemedidor"]?.ToString(),
+                                    idmarca = reader["idmarca"]?.ToString(),
+                                    modelomedidor = reader["modelomedidor"]?.ToString(),
+                                    annofabricacion = (int)reader["annofabricacion"],
+                                    id_Diametro = reader["id_Diametro"]?.ToString(),
+                                    EstadoMedidor = (int)reader["EstadoMedidor"],
+                                    diametrotoma = (int)reader["diametrotoma"],
+                                    ubmedidor = reader["ubmedidor"]?.ToString(),
+                                    CamMed = (int)reader["CamMed"],
+                                    IDUser = (int)reader["IDUser"]
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el detalle del medidor: {ex.Message}");
+            }
+
+            return usuarioMedidor;
+        }
+
+        public async Task CrearAsync(usuariomedidor objUsuarioMedidor)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string insertQuery = "INSERT INTO usuariomedidor (IDUsuario, CUENTA, NumLec, nodemedidor, idmarca, modelomedidor, annofabricacion, id_Diametro, EstadoMedidor, diametrotoma, ubmedidor, CamMed, IDUser) " +
+                                         "VALUES (@IDUsuario, @CUENTA, @NumLec, @nodemedidor, @idmarca, @modelomedidor, @annofabricacion, @id_Diametro, @EstadoMedidor, @diametrotoma, @ubmedidor, @CamMed, @IDUser)";
+
+                    using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                    {
+                        insertCommand.Parameters.AddWithValue("@IDUsuario", objUsuarioMedidor.IDUsuario);
+                        insertCommand.Parameters.AddWithValue("@CUENTA", objUsuarioMedidor.CUENTA);
+                        insertCommand.Parameters.AddWithValue("@NumLec", objUsuarioMedidor.NumLec);
+                        insertCommand.Parameters.AddWithValue("@nodemedidor", objUsuarioMedidor.nodemedidor);
+                        insertCommand.Parameters.AddWithValue("@idmarca", objUsuarioMedidor.idmarca);
+                        insertCommand.Parameters.AddWithValue("@modelomedidor", objUsuarioMedidor.modelomedidor);
+                        insertCommand.Parameters.AddWithValue("@annofabricacion", objUsuarioMedidor.annofabricacion);
+                        insertCommand.Parameters.AddWithValue("@id_Diametro", objUsuarioMedidor.id_Diametro);
+                        insertCommand.Parameters.AddWithValue("@EstadoMedidor", objUsuarioMedidor.EstadoMedidor);
+                        insertCommand.Parameters.AddWithValue("@diametrotoma", objUsuarioMedidor.diametrotoma);
+                        insertCommand.Parameters.AddWithValue("@ubmedidor", objUsuarioMedidor.ubmedidor);
+                        insertCommand.Parameters.AddWithValue("@CamMed", objUsuarioMedidor.CamMed);
+                        insertCommand.Parameters.AddWithValue("@IDUser", objUsuarioMedidor.IDUser);
+
+                        await insertCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al crear el medidor: {ex.Message}");
+            }
+        }
+
+        public async Task ModificarAsync(usuariomedidor objUsuarioMedidor)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string updateQuery = "UPDATE usuariomedidor SET IDUsuario = @IDUsuario, CUENTA = @CUENTA, NumLec = @NumLec, nodemedidor = @nodemedidor, " +
+                                         "idmarca = @idmarca, modelomedidor = @modelomedidor, annofabricacion = @annofabricacion, id_Diametro = @id_Diametro, " +
+                                         "EstadoMedidor = @EstadoMedidor, diametrotoma = @diametrotoma, ubmedidor = @ubmedidor, CamMed = @CamMed, IDUser = @IDUser " +
+                                         "WHERE IDUsuMed = @ID";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@ID", objUsuarioMedidor.IDUsuMed);
+                        updateCommand.Parameters.AddWithValue("@IDUsuario", objUsuarioMedidor.IDUsuario);
+                        updateCommand.Parameters.AddWithValue("@CUENTA", objUsuarioMedidor.CUENTA);
+                        updateCommand.Parameters.AddWithValue("@NumLec", objUsuarioMedidor.NumLec);
+                        updateCommand.Parameters.AddWithValue("@nodemedidor", objUsuarioMedidor.nodemedidor);
+                        updateCommand.Parameters.AddWithValue("@idmarca", objUsuarioMedidor.idmarca);
+                        updateCommand.Parameters.AddWithValue("@modelomedidor", objUsuarioMedidor.modelomedidor);
+                        updateCommand.Parameters.AddWithValue("@annofabricacion", objUsuarioMedidor.annofabricacion);
+                        updateCommand.Parameters.AddWithValue("@id_Diametro", objUsuarioMedidor.id_Diametro);
+                        updateCommand.Parameters.AddWithValue("@EstadoMedidor", objUsuarioMedidor.EstadoMedidor);
+                        updateCommand.Parameters.AddWithValue("@diametrotoma", objUsuarioMedidor.diametrotoma);
+                        updateCommand.Parameters.AddWithValue("@ubmedidor", objUsuarioMedidor.ubmedidor);
+                        updateCommand.Parameters.AddWithValue("@CamMed", objUsuarioMedidor.CamMed);
+                        updateCommand.Parameters.AddWithValue("@IDUser", objUsuarioMedidor.IDUser);
+
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al modificar el medidor: {ex.Message}");
+            }
+        }
+
+        public async Task EliminarAsync(int idUsuMed)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string deleteQuery = "DELETE FROM usuariomedidor WHERE IDUsuMed = @ID";
+
+                    using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
+                    {
+                        deleteCommand.Parameters.AddWithValue("@ID", idUsuMed);
+                        await deleteCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al eliminar el medidor: {ex.Message}");
+            }
+        }
+    }
+}

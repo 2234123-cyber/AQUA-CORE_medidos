@@ -12,7 +12,7 @@ public partial class usuariocontrato
 
     public string? CUENTA { get; set; }
 
-    public string? cuentaAnterior { get; set; 
+    public string? cuentaAnterior { get; set; }
     
     public string? ContratoAgua { get; set; }
 
