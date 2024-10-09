@@ -7,6 +7,7 @@ using OfficeOpenXml.Style;
 using System.IO;
 using AQUA_CORE.Models.ordenes;
 
+
 namespace AQUA_CORE.Servicios
 {
     public interface IRepositorioc_direccion
@@ -221,11 +222,13 @@ namespace AQUA_CORE.Servicios
                 using (var package = new ExcelPackage())
                 {
                     var worksheet = package.Workbook.Worksheets.Add("Catalogo direcciones");
+                    string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
 
                     // Encabezado
                     worksheet.Cells["A1"].Value = "Listado de direcciones";
                     worksheet.Cells["A2"].Value = nombreEmpresa;
                     worksheet.Cells["A3"].Value = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
 
                     // Encabezados de columnas
                     worksheet.Cells[5, 1].Value = "ID";
@@ -257,7 +260,7 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-                throw new Exception("Error al generar el catálogo de almacenes en Excel", ex);
+                throw new Exception("Error al generar el catálogo de Direcciones en Excel", ex);
             }
         }
 

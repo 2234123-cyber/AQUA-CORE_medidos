@@ -383,6 +383,8 @@ namespace AQUA_CORE.Servicios
                     string updateQuery = @"UPDATE solicitudusuario SET SolicitadoPor = @SolicitadoPor, Parentesco = @Parentesco, IDComunidad = @IDComunidad, IDEstadoPredio = @IDEstadoPredio, IDTipoUsuario = @IDTipoUsuario, IDTipoContrato = @IDTipoContrato, Referencias = @Referencias, Fecha = @Fecha, IDRegimenFiscal = @IDRegimenFiscal, NombrePropietario = @NombrePropietario, id_calle = @id_calle, NoExt = @NoExt, NoInt = @NoInt, IDColonia = @IDColonia, IDMunicipio = @IDMunicipio, CP = @CP, IDEstado = @IDEstado, IDPais = @IDPais, IDMoneda = @IDMoneda, IDFormaPago = @IDFormaPago, IDMetodoPago = @IDMetodoPago, Status = @Status, IDCondicionesPago = @IDCondicionesPago, Telefonouno = @Telefonouno, Telefonodos = @Telefonodos, RFC = @RFC, IDTipoIVA = @IDTipoIVA, CuentaContable = @CuentaContable, IDUsoCFDI = @IDUsoCFDI 
                                        WHERE IDSolicitud = @IDSolicitud";
 
+
+
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
                         updateCommand.Parameters.AddWithValue("@IDSolicitud", solicitud.IDSolicitud);

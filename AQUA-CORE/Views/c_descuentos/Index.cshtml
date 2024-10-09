@@ -4,7 +4,7 @@
 
     @{
         ViewData["Title"] = "Index";
-        Layout = "~/Views/shared/_layoutCaja.cshtml";
+        Layout = "~/Views/shared/Catalogos.cshtml";
     }
 
     <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
@@ -16,9 +16,9 @@
 
             <p>
                 <a asp-action="create" class="btn btn-outline-primary">Crear Nuevo Descuento</a>
-                   @*  <a asp-action="GenerarReportePDFAlgoritmos" class="btn btn-outline-warning">Generar Reporte PDF</a>
+                 <a asp-action="GenerarReportePDFAlgoritmos" class="btn btn-outline-warning">Generar Reporte PDF</a>
 
-                    <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a> *@
+                 <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a> 
 
             </p>
             <div class="vigma-container">

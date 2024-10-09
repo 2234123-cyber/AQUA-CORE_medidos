@@ -11,6 +11,8 @@
         <div class="card-body">
             <p>
                 <a asp-action="Create" class="btn btn-outline-primary">Agregar Orden</a>
+                <a asp-action="GenerarReportePDFSolicitudes" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
+                <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
             </p>
 
             <div class="vigma-container">
@@ -39,11 +41,16 @@
                                 <td>@Html.DisplayFor(modelItem => item.Cuenta)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Colonia)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Fecha)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Esfactibilidad)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Status)</td>
                                 <td>
                                     <a asp-action="Edit" asp-route-id="@item.id" class="btn btn-outline-primary">Editar</a> |
+                                    <a asp-action="Edit" asp-route-id="@item.id" class="btn btn-outline-primary">Editar Resultados</a> |
                                     <a asp-action="Details" asp-route-id="@item.id" class="btn btn-outline-secondary">Detalles</a> |
-                                    <a asp-action="Delete" asp-route-id="@item.id" class="btn btn-outline-danger">Eliminar</a>
+                                    @if (item.Status == "Activo")
+                                    {
+                                        <a asp-action="Suspender" asp-route-id="@item.id" class="btn btn-danger">Cancelar</a>
+                                        <a asp-action="Activar" asp-route-id="@item.id" class="btn btn-success">Aceptar</a>
+                                    }
                                 </td>
                             </tr>
                         }
