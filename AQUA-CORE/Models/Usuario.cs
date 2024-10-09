@@ -6,16 +6,16 @@ namespace AQUA_CORE.Models;
 
 public partial class Usuario
 {
-    public int Idusuario { get; set; }
+    public int IDUsuario { get; set; }
 
     [Display(Name = "necesitas una cuenta")]
-    public int Cuenta { get; set; }
+    public int cuenta { get; set; }
 
     [Display(Name = "Coloca un nombre")]
-    public string? Nombre { get; set; }
+    public string? NOMBRE { get; set; }
 
     [Display(Name = "Calle")]
-    public int IdCalle { get; set; } 
+    public int IDCalle { get; set; } 
 
     [Display(Name = "Colonia")]
 
@@ -33,9 +33,13 @@ public partial class Usuario
 
 
     [Display(Name = "Pais")]
-    public int IDPais { get; set; } 
+    public int IDPais { get; set; }
 
+    [Display(Name = "Giro")]
+    public int IDGiro { get; set; }
 
+    [Display(Name = "Tarifa")]
+    public int IDTarifa { get; set; }
 
     [Display(Name = "CP")]
     public string? Cp { get; set; }
@@ -49,27 +53,42 @@ public partial class Usuario
     [Display(Name = "Num Interior")]
     public string? Numint { get; set; }
 
-    public string? Referencias { get; set; }
+    public string? referencias { get; set; }
 
     public string? Telefono { get; set; }
 
     public string? Telefono2 { get; set; }
 
     [Display(Name = "Mail")]
-    public string? Email { get; set; }
+    public string? email { get; set; }
 
     [Display(Name = "Contraseña")]
-    public string Password { get; set; } = null!;
+    public string password { get; set; } = null!;
     [Display(Name = "Pregunta Secreta")]
-    public string? Pregsect { get; set; }
+    public string? pregsect { get; set; }
 
-    public string? Ressect { get; set; }
-
-    
-    public int Iduser { get; set; }
+    public string? ressect { get; set; }
 
     
-    public string ClaveTipoUsuario { get; set; } = null!;
+    public int IDUser { get; set; }
+   
+    public int? numlec { get; set; }
 
-    public int? Numlec { get; set; }
+    public int? IDRegion { get; set; }
+
+    public int? IDRuta { get; set; }
+
+    public int? Manzana { get; set; }
+
+    public int? Lote { get; set; }
+
+    public int? Ubicacion { get; set; }
+
+    public int? IDMatcalle { get; set; }
+
+    public int? IDMatbanqueta { get; set; }
+
+    public int? Mattoma { get; set; }
+
+    public int? altoconsumidor { get; set; }
 }
