@@ -13,6 +13,7 @@ namespace AQUA_CORE.Servicios
         Task<Usuario> ObtenerDetalleAsync(int idUsuario);
         Task ModificarAsync(Usuario objUsuario);
         Task EliminarAsync(int idUsuario);
+        Task ObtenerUsuarioPorCuenta(int id);
     }
 
     public class RepositorioUsuario : IRepositorioUsuario
