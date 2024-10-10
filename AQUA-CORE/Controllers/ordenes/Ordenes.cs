@@ -98,7 +98,8 @@ namespace AQUA_CORE.Controllers.Ordenes
         public async Task<IActionResult> Create(Ordenestrabajo orden)
         {
 
-        
+            orden.Status = "Activo";
+
             var brigada = await _repositorioBrigada.ObtenerListado();
             ViewBag.brigada = brigada;
 
@@ -128,7 +129,6 @@ namespace AQUA_CORE.Controllers.Ordenes
 
             orden.Esfactibilidad = false;
             orden.FechaEjecucion = DateTime.Now ;
-            orden.Status = "Activo";
 
                 await _repositorioOrdenes.CrearAsync(orden); // Aquí se debería usar el repositorio adecuado para crear la orden
                 return RedirectToAction("Index");
@@ -193,10 +193,36 @@ namespace AQUA_CORE.Controllers.Ordenes
                 return NotFound();
             }
 
-            ViewBag.brigada = await _repositorioBrigada.ObtenerListado();
-           
+            ViewBag.IDBrigada = await _repositorioBrigada.ObtenerListado();
+            ViewBag.IDConcepto = await _repositorioConceptos_ordenesservicio.ObtenerListado();
+            ViewBag.IDFuente = await _repositorioFuente.ObtenerListado();
+            ViewBag.IDMedidor = await _repositorioMedidor.ObtenerListado();
+            ViewBag.IDMaterialCalle = await _repositorioMaterialCalle.ObtenerListado();
+            ViewBag.IDMaterialBanqueta = await _repositorioMaterialBanqueta.ObtenerListado();
+            ViewBag.IDMaterialToma = await _repositorioMaterialToma.ObtenerListado();
+            ViewBag.IDDepartamento = await _repositorioDepartamento.ObtenerListado();
+            ViewBag.IDMarcaMedidor = await _repositorioMarcaMedidor.ObtenerListado();
+
 
             return View(solicitud);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> EditarResultado(Ordenestrabajo orden)
+        {
+           
+            ViewBag.IDBrigada = await _repositorioBrigada.ObtenerListado();
+            ViewBag.IDConcepto = await _repositorioConceptos_ordenesservicio.ObtenerListado();
+            ViewBag.IDFuente = await _repositorioFuente.ObtenerListado();
+            ViewBag.IDMedidor = await _repositorioMedidor.ObtenerListado();
+            ViewBag.IDMaterialCalle = await _repositorioMaterialCalle.ObtenerListado();
+            ViewBag.IDMaterialBanqueta = await _repositorioMaterialBanqueta.ObtenerListado();
+            ViewBag.IDMaterialToma = await _repositorioMaterialToma.ObtenerListado();
+            ViewBag.IDDepartamento = await _repositorioDepartamento.ObtenerListado();
+            ViewBag.IDMarcaMedidor = await _repositorioMarcaMedidor.ObtenerListado();
+
+            await _repositorioOrdenes.EditarResultado(orden); // Cambiado al repositorio adecuado
+            return RedirectToAction("Index");
         }
 
         [HttpGet]
@@ -205,17 +231,14 @@ namespace AQUA_CORE.Controllers.Ordenes
             var orden = await _repositorioOrdenes.ObtenerDetalleAsync(id);
             // Cambiado al repositorio adecuado
 
-            int? brigada = orden.id_brigada;
-
-            string valorTexto = brigada.HasValue ? brigada.Value.ToString() : "Valor no disponible";
+            var brigada = await _repositorioBrigada.ObtenerDetalleAsyncint((int) orden.id_brigada);
 
             var problema = await _repositorioConceptos_ordenesservicio.ObtenerDetalleAsync((int)orden.idProblema);
            
             var fuente = await _repositorioFuente.ObtenerDetalleAsync((int)orden.id_fuente);
 
-            int? medidor = orden.id_ubmedidor;
+            var  medidor = await _repositorioMedidor.ObtenerDetalleAsyncint((int)orden.id_ubmedidor);
 
-            string valorTextoo = medidor.HasValue ? medidor.Value.ToString() : "Valor no disponible";
 
             var calle = await _repositorioMaterialCalle.ObtenerDetalleAsync((int)orden.id_materialcalle);
 
@@ -228,10 +251,10 @@ namespace AQUA_CORE.Controllers.Ordenes
             var marcamedidor = await _repositorioMarcaMedidor.ObtenerDetalleAsync((int)orden.id_marcamedidor);
 
             // Si el modelo no es válido, volvemos a cargar las listas para el formulario
-            ViewBag.brigada = brigada.HasValue;
+            ViewBag.brigada = brigada.NOMBRE;
             ViewBag.problema = problema.Descripcion;
             ViewBag.fuente = fuente.NOMBRE;
-            ViewBag.medidor = medidor.HasValue;
+            ViewBag.medidor = medidor.Descripcion;
             ViewBag.calle = calle.material;
             ViewBag.banqueta = banqueta.material;
             ViewBag.toma = toma.material;

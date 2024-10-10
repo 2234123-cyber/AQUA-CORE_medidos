@@ -17,6 +17,7 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<SelectListItem>> getcombo(int id);
         Task ModificarAsync(CUbicacionMedidor objUbicacionMedidor);
         Task<CUbicacionMedidor> ObtenerDetalleAsync(String idUbicacionMedidor);
+        Task<CUbicacionMedidor> ObtenerDetalleAsyncint(int idUbicacionMedidor);
         Task EliminarAsync(string idUbicacionMedidor);
 
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CUbicacionMedidor> ubicacionMedidor, string nombreEmpresa);
@@ -194,6 +195,47 @@ namespace AQUA_CORE.Servicios
                     await connection.OpenAsync();
 
                     string selectQuery = "SELECT * FROM  c_ubicacionMedidor WHERE id_ubiMedidor = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", idUbicacionMedidor);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                ubicacionmedidorDetalle = new CUbicacionMedidor
+
+                                {
+
+                                    id_ubiMedidor = (int)reader["id_ubiMedidor"],
+                                    Descripcion = (string)reader["Descripcion"],
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return ubicacionmedidorDetalle;
+        }
+
+        public async Task<CUbicacionMedidor> ObtenerDetalleAsyncint(int idUbicacionMedidor)
+        {
+            CUbicacionMedidor ubicacionmedidorDetalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM  c_ubicacionmedidor WHERE id_ubiMedidor = @Value1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
