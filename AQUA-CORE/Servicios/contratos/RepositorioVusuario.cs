@@ -10,8 +10,7 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(VUsuario objVUsuario);
         Task<IEnumerable<VUsuario>> ObtenerListadoAsync();
         Task<VUsuario> ObtenerDetalleAsync(int idUsuario);
-        Task ModificarAsync(VUsuario objVUsuario);
-        Task EliminarAsync(int idUsuario);
+
     }
 
     public class RepositorioVUsuario : IRepositorioVUsuario
@@ -200,5 +199,5 @@ namespace AQUA_CORE.Servicios
                 Console.WriteLine($"Error al crear el usuario: {ex.Message}");
             }
         }
-
-        public async Task
+    }
+}
