@@ -6,44 +6,44 @@
 //using OfficeOpenXml;
 //using OfficeOpenXml.Style;
 
-//namespace AQUA_CORE.Controllers.Cobranza
-//{
-//    public class Clientes : Controller
-//    {
-//        private readonly IRepositorioCliente _repositorioCliente;
-//        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
-//        private readonly IPdfServicioCatalogo _pdfService;
-//        private readonly IRepositorioRegimenFiscal _repositorioRegimenFiscal;
-//        private readonly IRepositorioEstados _repositorioEstados;
-//        private readonly IRepositorioMetodoPago _repositorioMetodoPago;
-//        private readonly IRepositorioFormaPago _repositorioFormaPago;
-//        private readonly IRepositorioCondicionesPago _repositorioCondicionesPago;
-//        private readonly IRepositorioTipoIvas _repositorioTipoIva;
-//        private readonly IRepositorioPaises _repositorioPaises;
-//        private readonly IRepositorioMoneda _repositorioMoneda;
-//        private readonly IRepositorioUsuarios _repositoriousuario;
-//        private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
+namespace AQUA_CORE.Controllers.Cobranza
+{
+    public class Clientes : Controller
+    {
+        private readonly IRepositorioCliente _repositorioCliente;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
+        private readonly IRepositorioRegimenFiscal _repositorioRegimenFiscal;
+        private readonly IRepositorioEstados _repositorioEstados;
+        private readonly IRepositorioMetodoPago _repositorioMetodoPago;
+        private readonly IRepositorioFormaPago _repositorioFormaPago;
+        private readonly IRepositorioCondicionesPago _repositorioCondicionesPago;
+        private readonly IRepositorioTipoIvas _repositorioTipoIva;
+        private readonly IRepositorioPaises _repositorioPaises;
+        private readonly IRepositorioMoneda _repositorioMoneda;
+        private readonly IRepositorioUsuario _repositoriousuario;
+        private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
     
 
 
-//        public Clientes(IRepositorioCliente repositorioCliente, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa repositorioEmpresa,
-//             IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago,
-//            IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
-//            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI)
+        public Clientes(IRepositorioCliente repositorioCliente, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa repositorioEmpresa,
+             IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago,
+            IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
+            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuario repositorioUsuario, IRepositorioUsoCFDI repositorioUsoCFDI)
         
-//        {
-//            _repositorioCliente = repositorioCliente;
-//            _datosEmpresaService = repositorioEmpresa;
-//            _repositorioRegimenFiscal = repositorioRegimenFiscal;
-//            _repositorioEstados = repositorioEstados;
-//            _repositorioMetodoPago = repositorioMetodoPago;
-//            _repositorioFormaPago = repositorioFormaPago;
-//            _repositorioCondicionesPago = repositorioCondicionesPago;
-//            _repositorioTipoIva = repositorioTipoIva;
-//            _repositorioPaises = repositorioPaises;
-//            _repositorioMoneda = repositorioMoneda;
-//            _repositoriousuario = repositorioUsuarios;
-//            _repositorioUsoCFDI = repositorioUsoCFDI;
+        {
+            _repositorioCliente = repositorioCliente;
+            _datosEmpresaService = repositorioEmpresa;
+            _repositorioRegimenFiscal = repositorioRegimenFiscal;
+            _repositorioEstados = repositorioEstados;
+            _repositorioMetodoPago = repositorioMetodoPago;
+            _repositorioFormaPago = repositorioFormaPago;
+            _repositorioCondicionesPago = repositorioCondicionesPago;
+            _repositorioTipoIva = repositorioTipoIva;
+            _repositorioPaises = repositorioPaises;
+            _repositorioMoneda = repositorioMoneda;
+            _repositoriousuario = repositorioUsuario;
+            _repositorioUsoCFDI = repositorioUsoCFDI;
 
 //            _pdfService = pdfService;
 

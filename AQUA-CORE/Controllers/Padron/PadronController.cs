@@ -6,11 +6,11 @@ namespace AQUA_CORE.Controllers.Padron
 {
     public class PadronController : Controller
     {
-        private readonly IRepositorioUsuarios _repoVUsuarios;
+        private readonly IRepositorioUsuario _repositorioVUsuario;
 
-        public PadronController(IRepositorioUsuarios repoVUsuarios)
+        public PadronController(IRepositorioUsuario repoVUsuario)
         {
-            _repoVUsuarios = repoVUsuarios;
+            _repositorioVUsuario = repoVUsuario;
         }
 
         public IActionResult Index()
@@ -25,7 +25,7 @@ namespace AQUA_CORE.Controllers.Padron
         public async Task<IActionResult> Listado()
         {
             // Obtener listado de usuarios desde el servicio
-            var usuarios = await _repoVUsuarios.ObtenerListadoUsuario();
+            var usuarios = await _repositorioVUsuario.ObtenerListadoAsync();
 
             // Mapear a ViewModel si es necesario
 
