@@ -104,7 +104,9 @@ builder.Services.AddTransient<IRepositorioUsuarioContrato, RepositorioUsuarioCon
 builder.Services.AddTransient<IRepositorioUsuarioMedidor, RepositorioUsuarioMedidor>();
 builder.Services.AddTransient<IRepositorioUsuarioMedidorCambio, RepositorioUsuarioMedidorCambio>();
 builder.Services.AddTransient<IRepositorioUsuarioPredio, RepositorioUsuarioPredio>();
-builder.Services.AddTransient<IRepositorioVUsuario, RepositorioVUsuario>();
+builder.Services.AddTransient<IRepositorioEncdevolucion, RepositorioEncdevolucion>();
+builder.Services.AddTransient<IRepositorioCarritoDevo, RepositorioCarritoDevo>();
+builder.Services.AddTransient<IRepositorioDetdevo, RepositorioDetdevo>();
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
