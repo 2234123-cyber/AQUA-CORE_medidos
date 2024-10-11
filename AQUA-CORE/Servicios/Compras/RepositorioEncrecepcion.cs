@@ -22,6 +22,9 @@ namespace AQUA_CORE.Servicios
 
         Task ModificarAsync(encrecepcion objencrecepcion);
 
+        Task AutorizarOrdenCompraAsync(int id);
+
+        Task<encrecepcion> ObtenerOrdenPorIdAsync(int id);
     }
 
     public class RepositorioEncrecepcion : IRepositorioEncrecepcion
@@ -220,20 +223,21 @@ namespace AQUA_CORE.Servicios
                                 Detalle = new encrecepcion
 
                                 {
-                                    IDRecepcion = (int)reader["IDRecepcion"],
-                                    Fecha = (DateTime)reader["Fecha"],
-                                    Observacion = (string)reader["Observacion"],
-                                    Usuario = (int)reader["Usuario"],
-                                    DocumentoFactura = (string)reader["DocumentoFactura"],
-                                    Subtotal = (decimal)reader["Subtotal"],
-                                    IVA = (decimal)reader["IVA"],
-                                    Total = (decimal)reader["Total"],
-                                    IDProveedor = (int)reader["IDProveedor"],
-                                    IDMetodoPago = (int)reader["IDMetodoPago"],
-                                    IDFormaPago = (int)reader["IDFormaPago"],
-                                    IDCondicionesPago = (int)reader["IDCondicionesPago"],
-                                    IDUsoCFDI = (int)reader["IDUsoCFDI"],
-                                    Status = (string)reader["Status"]
+                                    IDRecepcion = reader["IDRecepcion"] != DBNull.Value ? (int)reader["IDRecepcion"] : 0,
+                                    Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue,
+                                    Observacion = reader["Observacion"] != DBNull.Value ? (string)reader["Observacion"] : string.Empty,
+                                    Usuario = reader["Usuario"] != DBNull.Value ? (int)reader["Usuario"] : 0,
+                                    DocumentoFactura = reader["DocumentoFactura"] != DBNull.Value ? (string)reader["DocumentoFactura"] : string.Empty,
+                                    Subtotal = reader["Subtotal"] != DBNull.Value ? (decimal)reader["Subtotal"] : 0m,
+                                    IVA = reader["IVA"] != DBNull.Value ? (decimal)reader["IVA"] : 0m,
+                                    Total = reader["Total"] != DBNull.Value ? (decimal)reader["Total"] : 0m,
+                                    IDProveedor = reader["IDProveedor"] != DBNull.Value ? (int)reader["IDProveedor"] : 0,
+                                    IDMetodoPago = reader["IDMetodoPago"] != DBNull.Value ? (int)reader["IDMetodoPago"] : 0,
+                                    IDFormaPago = reader["IDFormaPago"] != DBNull.Value ? (int)reader["IDFormaPago"] : 0,
+                                    IDCondicionesPago = reader["IDCondicionesPago"] != DBNull.Value ? (int)reader["IDCondicionesPago"] : 0,
+                                    IDUsoCFDI = reader["IDUsoCFDI"] != DBNull.Value ? (int)reader["IDUsoCFDI"] : 0,
+                                    Status = reader["Status"] != DBNull.Value ? (string)reader["Status"] : string.Empty
+
                                 };
                             }
                         }
@@ -323,6 +327,82 @@ namespace AQUA_CORE.Servicios
                 Console.WriteLine($"Error al actualizar ruta: {ex.Message}");
             }
         }
+
+
+
+
+        public async Task AutorizarOrdenCompraAsync(int id)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    // Actualiza el estado de la orden de compra
+                    string updateEncOrdenQuery = "UPDATE encrecepcion SET Status = 'Autorizado' WHERE IDRecepcion = @IDRecepcion";
+                    using (var updateEncOrdenCommand = new MySqlCommand(updateEncOrdenQuery, connection))
+                    {
+                        updateEncOrdenCommand.Parameters.AddWithValue("@IDRecepcion", id);
+                        await updateEncOrdenCommand.ExecuteNonQueryAsync();
+                    }
+
+                    // Actualiza el estado de los detalles de la orden
+                    string updateDetOrdenQuery = "UPDATE detrecepcion SET Status = 'Autorizado' WHERE IDRecepcion = @IDRecepcion"; // Asegúrate de que esto coincida con la clave foránea
+                    using (var updateDetOrdenCommand = new MySqlCommand(updateDetOrdenQuery, connection))
+                    {
+                        updateDetOrdenCommand.Parameters.AddWithValue("@IDRecepcion", id);
+                        await updateDetOrdenCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al autorizar la orden de compra: {ex.Message}");
+            }
+        }
+
+
+
+        public async Task<encrecepcion> ObtenerOrdenPorIdAsync(int id)
+        {
+            encrecepcion orden = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM encrecepcion WHERE IDRecepcion = @IDRecepcion";
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@IDRecepcion", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                orden = new encrecepcion
+                                {
+                                    IDRecepcion = (int)reader["IDRecepcion"]
+                                    // Mapea las demás propiedades
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener la orden de compra: {ex.Message}");
+            }
+
+            return orden;
+        }
+
+
+
     }
 
 }

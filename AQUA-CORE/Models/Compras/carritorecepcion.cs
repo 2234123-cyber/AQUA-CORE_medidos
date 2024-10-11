@@ -8,17 +8,17 @@ namespace AQUA_CORE.Models.Compras
     {
         [Key]
 
-        [Required(ErrorMessage = "El campo IDCarrito es requerido")]
+        [Required(ErrorMessage = "El campo ID Carrito es requerido")]
         public int IDCarrito { get; set; }
 
 
         [Display(Name = "ID Orden Compra")]
-        [Required(ErrorMessage = "El campo IDOrdenC es requerido")]
+        [Required(ErrorMessage = "El campo ID Orden Compra es requerido")]
         public int IDOrdenC { get; set; }
 
 
         [Display(Name = "ID Concepto")]
-        [Required(ErrorMessage = "El campo IDConcepto es requerido")]
+        [Required(ErrorMessage = "El campo ID Concepto es requerido")]
         public int IDConcepto { get; set; }
 
 
@@ -57,17 +57,17 @@ namespace AQUA_CORE.Models.Compras
     {
         [Key]
 
-        [Required(ErrorMessage = "El campo IDCarrito es requerido")]
+        [Required(ErrorMessage = "El campo ID Carrito es requerido")]
         public int idcarrito { get; set; }
 
 
         [Display(Name = "ID Orden Compra")]
-        [Required(ErrorMessage = "El campo IDOrdenC es requerido")]
+        [Required(ErrorMessage = "El campo ID Orden Compra es requerido")]
         public int idordenc { get; set; }
 
 
         [Display(Name = "ID Concepto")]
-        [Required(ErrorMessage = "El campo IDConcepto es requerido")]
+        [Required(ErrorMessage = "El campo ID Concepto es requerido")]
         public string concepto { get; set; }
 
 
