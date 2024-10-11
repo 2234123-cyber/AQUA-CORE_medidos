@@ -12,6 +12,7 @@ namespace SIAAPI.Reportes
     public class ClsColoresReporte
     {
         public DeviceRgb color { get; set; }
+        List<string> colores = new List<string>();
 
         public ClsColoresReporte(string _color)
         {
@@ -647,6 +648,154 @@ namespace SIAAPI.Reportes
             {
                 color = new DeviceRgb(245, 245, 245);
             }
+
+
+            colores.Add("Cafe");
+            colores.Add("Morado claro");
+            colores.Add("Azul");
+            colores.Add("Azul oscuro");
+            colores.Add("Marron dorado");
+            colores.Add("Rojo");
+            colores.Add("Negro");
+            colores.Add("Blanco");
+            colores.Add("Lime");
+            colores.Add("maroon");
+            colores.Add("dark red");
+            colores.Add("brown");
+            colores.Add("firebrick");
+            colores.Add("crimson");
+            colores.Add("red");
+            colores.Add("tomato");
+            colores.Add("coral");
+            colores.Add("indian red");
+            colores.Add("light coral");
+            colores.Add("dark salmon");
+            colores.Add("salmon");
+            colores.Add("light salmon");
+            colores.Add("orange red");
+            colores.Add("dark orange");
+            colores.Add("orange");
+            colores.Add("gold");
+            colores.Add("dark golden rod");
+            colores.Add("golden rod");
+            colores.Add("pale golden rod");
+            colores.Add("dark khak");
+            colores.Add("khaki");
+            colores.Add("olive");
+            colores.Add("yellow");
+            colores.Add("yellow green");
+            colores.Add("dark olive green");
+            colores.Add("olive drab");
+            colores.Add("lawn green");
+            colores.Add("chart reuse");
+            colores.Add("green yellow");
+            colores.Add("dark green");
+            colores.Add("green");
+            colores.Add("forest green");
+            colores.Add("lime green");
+            colores.Add("light green");
+            colores.Add("pale green");
+            colores.Add("dark sea green");
+            colores.Add("medium spring green");
+            colores.Add("spring green");
+            colores.Add("sea green");
+            colores.Add("medium aqua marine");
+            colores.Add("medium sea green");
+            colores.Add("light sea green");
+            colores.Add("dark slate gray");
+            colores.Add("teal");
+            colores.Add("dark cyan");
+            colores.Add("aqua");
+            colores.Add("cyan");
+            colores.Add("light cyan");
+            colores.Add("dark turquoise");
+            colores.Add("turquoise");
+            colores.Add("medium turquoise");
+            colores.Add("pale turquoise");
+            colores.Add("aqua marine");
+            colores.Add("powder blue");
+            colores.Add("cadet blue");
+            colores.Add("steel blue");
+            colores.Add("corn flower blue");
+            colores.Add("deep sky blue");
+            colores.Add("dodger blue");
+            colores.Add("light blue");
+            colores.Add("sky blue");
+            colores.Add("light sky blue");
+            colores.Add("midnight blue");
+            colores.Add("navy");
+            colores.Add("dark blue");
+            colores.Add("medium blue");
+            colores.Add("blue");
+            colores.Add("royal blue");
+            colores.Add("blue violet");
+            colores.Add("indigo");
+            colores.Add("dark slate blue");
+            colores.Add("slate blue");
+            colores.Add("medium slate blue");
+            colores.Add("medium purple");
+            colores.Add("dark magenta");
+            colores.Add("dark violet");
+            colores.Add("dark orchid");
+            colores.Add("medium orchid");
+            colores.Add("purple");
+            colores.Add("thistle");
+            colores.Add("plum");
+            colores.Add("violet");
+            colores.Add("fuchsia");
+            colores.Add("orchid");
+            colores.Add("medium violet red");
+            colores.Add("pale violet red");
+            colores.Add("deep pink");
+            colores.Add("hot pink");
+            colores.Add("light pink");
+            colores.Add("pink");
+            colores.Add("antique white");
+            colores.Add("beige");
+            colores.Add("bisque");
+            colores.Add("blanched almond");
+            colores.Add("wheat");
+            colores.Add("corn silk");
+            colores.Add("lemon chiffon");
+            colores.Add("light golden rod yellow");
+            colores.Add("light yellow");
+            colores.Add("saddle brown");
+            colores.Add("sienna");
+            colores.Add("chocolate");
+            colores.Add("peru");
+            colores.Add("sandy brown");
+            colores.Add("burly wood");
+            colores.Add("tan");
+            colores.Add("rosy brown");
+            colores.Add("moccasin");
+            colores.Add("navajo white");
+            colores.Add("peach puff");
+            colores.Add("misty rose");
+            colores.Add("lavender blush");
+            colores.Add("linen");
+            colores.Add("old lace");
+            colores.Add("papaya whip");
+            colores.Add("sea shell");
+            colores.Add("mint cream");
+            colores.Add("slate gray");
+            colores.Add("light slate gray");
+            colores.Add("light steel blue");
+            colores.Add("lavender");
+            colores.Add("floral white");
+            colores.Add("alice blue");
+            colores.Add("ghost white");
+            colores.Add("honeydew");
+            colores.Add("ivory");
+            colores.Add("azure");
+            colores.Add("snow");
+            colores.Add("dim gray");
+            colores.Add("gray");
+            colores.Add("dark gray");
+            colores.Add("silver");
+            colores.Add("light gray");
+            colores.Add("gainsboro");
+            colores.Add("white smoke");
+ 
 
         }
 
