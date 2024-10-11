@@ -35,14 +35,14 @@ namespace AQUA_CORE.Servicios
         private readonly IRepositorioTipoIvas _repositorioTipoIva;
         private readonly IRepositorioPaises _repositorioPaises;
         private readonly IRepositorioMoneda _repositorioMoneda;
-        private readonly IRepositorioUsuarios _repositoriousuario;
+        private readonly IRepositorioUsuario _repositoriousuario;
         private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
 
 
 
         public PdfServicioCatalogos(IRespositorioDatosEmpresa repositorioEmpresa, IRepositorioEstados repositorioEstados, IRepositorioCalle repositorioCalle, IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioMetodoPago repositorioMetodoPago,
             IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
-            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI)
+            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuario repositorioUsuario, IRepositorioUsoCFDI repositorioUsoCFDI)
         {
 
 
@@ -57,7 +57,7 @@ namespace AQUA_CORE.Servicios
             _repositorioTipoIva = repositorioTipoIva;
             _repositorioPaises = repositorioPaises;
             _repositorioMoneda = repositorioMoneda;
-            _repositoriousuario = repositorioUsuarios;
+            _repositoriousuario = repositorioUsuario;
             _repositorioUsoCFDI = repositorioUsoCFDI;
         }
 
@@ -375,6 +375,7 @@ namespace AQUA_CORE.Servicios
             float fontSize12 = 12;
             float fontSize10 = 10;
             float fontSize8 = 8;
+            float fontSize6 = 6;
             float fontSize7 = 7;
 
             // Crear una tabla con una columna
@@ -391,7 +392,8 @@ namespace AQUA_CORE.Servicios
 
             String fechaActual = DateTime.Now.ToLongDateString();
 
-            Cell cell3 = new Cell().Add(new Paragraph($"Fecha de impresión: {fechaActual}").SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.LEFT)).SetBorder(Border.NO_BORDER); // Centrando el texto
+            Cell cell3 = new Cell().Add(new Paragraph($"Fecha de impresión: {fechaActual}").SetFont(font).SetFontSize(fontSize6).SetTextAlignment(TextAlignment.LEFT)).SetBorder(Border.NO_BORDER); // Centrando el texto
+            cell3.SetHorizontalAlignment( HorizontalAlignment.LEFT);
             tableTitulo.AddHeaderCell(cell3);
 
 
@@ -419,7 +421,7 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 3, 2, 2})).UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePointArray(new float[] { 300, 200, 100})).UseAllAvailableWidth();
             // Encabezados
             Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
