@@ -11,5 +11,5 @@ public partial class Role
 
     public string Description { get; set; } = null!;
 
-   
+
 }

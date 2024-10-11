@@ -13,6 +13,7 @@ namespace AQUA_CORE.Servicios
         Task<Usuario> ObtenerDetalleAsync(int idUsuario);
         Task ModificarAsync(Usuario objUsuario);
         Task EliminarAsync(int idUsuario);
+        Task<Usuario> ObtenerUsuarioPorCuenta(int id);
     }
 
     public class RepositorioUsuario : IRepositorioUsuario
@@ -291,6 +292,73 @@ namespace AQUA_CORE.Servicios
             {
                 Console.WriteLine($"Error al eliminar el usuario: {ex.Message}");
             }
+        }
+
+        public async Task<Usuario> ObtenerUsuarioPorCuenta(int idUsuario)
+        {
+            Usuario usuario = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string selectQuery = "SELECT * FROM usuario WHERE IDUsuario = @IDUsuario";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@IDUsuario", idUsuario);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                usuario = new Usuario
+                                {
+                                    IDUsuario = (int)reader["IDUsuario"],
+                                    cuenta = (int)reader["cuenta"],
+                                    NOMBRE = reader["NOMBRE"]?.ToString(),
+                                    IDCalle = (int)reader["IDCalle"],
+                                    IDColonia = (int)reader["IDColonia"],
+                                    IDComunidad = (int)reader["IDComunidad"],
+                                    IDMunicipio = (int)reader["IDMunicipio"],
+                                    IDEstado = (int)reader["IDEstado"],
+                                    IDPais = (int)reader["IDPais"],
+                                    IDGiro = (int)reader["IDGiro"],
+                                    IDTarifa = (int)reader["IDTarifa"],
+                                    Cp = reader["Cp"]?.ToString(),
+                                    Numext = reader["Numext"]?.ToString(),
+                                    Numint = reader["Numint"]?.ToString(),
+                                    referencias = reader["referencias"]?.ToString(),
+                                    Telefono = reader["Telefono"]?.ToString(),
+                                    Telefono2 = reader["Telefono2"]?.ToString(),
+                                    email = reader["email"]?.ToString(),
+                                    password = reader["password"]?.ToString() ?? string.Empty,
+                                    pregsect = reader["pregsect"]?.ToString(),
+                                    ressect = reader["ressect"]?.ToString(),
+                                    IDUser = (int)reader["IDUser"],
+                                    numlec = reader["numlec"] as int?,
+                                    IDRegion = reader["IDRegion"] as int?,
+                                    IDRuta = reader["IDRuta"] as int?,
+                                    Manzana = reader["Manzana"] as int?,
+                                    Lote = reader["Lote"] as int?,
+                                    Ubicacion = reader["Ubicacion"] as int?,
+                                    IDMatcalle = reader["IDMatcalle"] as int?,
+                                    IDMatbanqueta = reader["IDMatbanqueta"] as int?,
+                                    Mattoma = reader["Mattoma"] as int?,
+                                    altoconsumidor = reader["altoconsumidor"] as int?
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el detalle del usuario: {ex.Message}");
+            }
+
+            return usuario;
         }
     }
 }

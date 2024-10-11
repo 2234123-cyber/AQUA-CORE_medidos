@@ -11,5 +11,5 @@ public partial class Estadosusuario
 
     public string? Description { get; set; }
 
-    
+   
 }

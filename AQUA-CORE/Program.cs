@@ -25,7 +25,6 @@ builder.Services.AddTransient<IRepositorioAlgoritmos, RepositorioAlgoritmo>();
 builder.Services.AddTransient<IRepositorioSectores, RepositorioSectores>();
 builder.Services.AddTransient<IRepositorioFuentesAbastecimiento, RepositorioFuentesAbastecimiento>();
 builder.Services.AddTransient<IRepositorioSituacion, RepositorioSituacion>();
-builder.Services.AddTransient<IRepositorioUsuarios, RepositorioUsuarios>();
 builder.Services.AddSingleton<IRespositorioDatosEmpresa, RepositorioDatosEmpresa>();
 builder.Services.AddTransient<IRepositorioComunidades, RepositorioComunidad>();
 builder.Services.AddTransient<IRepositorioRubros, RepositorioRubro>();
@@ -99,11 +98,13 @@ builder.Services.AddTransient<IRepositorioc_direccion, Repositorioc_direccion>()
 builder.Services.AddTransient<IRepositorioOrdenes, RepositorioOrdenes>();
 builder.Services.AddTransient<IRepositorioConceptos_ordenesservicio, RepositorioConceptos_ordenesservicio>();
 builder.Services.AddTransient<IRepositoriofuenteAbastecimiento,RepositoriofuenteAbastecimiento>();
+builder.Services.AddTransient<IRepositorioUsuario, RepositorioUsuario>();
 builder.Services.AddTransient<IRepositorioUsuarioAudiencia, RepositorioUsuarioAudiencia>();
 builder.Services.AddTransient<IRepositorioUsuarioContrato, RepositorioUsuarioContrato>();
 builder.Services.AddTransient<IRepositorioUsuarioMedidor, RepositorioUsuarioMedidor>();
 builder.Services.AddTransient<IRepositorioUsuarioMedidorCambio, RepositorioUsuarioMedidorCambio>();
 builder.Services.AddTransient<IRepositorioUsuarioPredio, RepositorioUsuarioPredio>();
+builder.Services.AddTransient<IRepositorioVUsuario, RepositorioVUsuario>();
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
