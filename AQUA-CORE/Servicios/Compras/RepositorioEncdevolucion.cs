@@ -14,12 +14,18 @@ namespace AQUA_CORE.Servicios
 
     public interface IRepositorioEncdevolucion
     {
-        Task CrearAsync(encdevolucion objDevolucion);
+        Task<int> CrearAsync(encdevolucion objDevolucion);
         Task<IEnumerable<encdevolucion>> ObtenerListado();
-
+        Task<IEnumerable<vencdevolucion>> ObtenerListadoV();
         Task<encdevolucion> ObtenerDetalleAsync(int id);
         Task CancelarAsync(int id);
 
+
+        Task ModificarAsync(encdevolucion objDevolucion);
+
+        Task AutorizarOrdenCompraAsync(int id);
+
+        Task<encdevolucion> ObtenerOrdenPorIdAsync(int id);
 
     }
 
@@ -92,7 +98,74 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
-        public async Task CrearAsync(encdevolucion objDevolucion)
+
+
+
+        public async Task<IEnumerable<vencdevolucion>> ObtenerListadoV()
+        {
+            List<vencdevolucion> listado = new List<vencdevolucion>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vencdevolucion"; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                vencdevolucion objAlgoritmos = new vencdevolucion
+
+                                {
+                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                    iddevolucion = reader.IsDBNull(reader.GetOrdinal("idrecepcion")) ? 0 : (int)reader["idrecepcion"],
+                                    Fecha = (DateTime)reader["Fecha"],
+                                    Observacion = reader.IsDBNull(reader.GetOrdinal("Observacion")) ? string.Empty : (string)reader["Observacion"],
+                                    Usuario = reader.IsDBNull(reader.GetOrdinal("Usuario")) ? string.Empty : (string)reader["Usuario"],
+                                    documentofactura = reader.IsDBNull(reader.GetOrdinal("documentofactura")) ? string.Empty : (string)reader["documentofactura"],
+                                    Subtotal = reader.IsDBNull(reader.GetOrdinal("Subtotal")) ? 0 : reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.IsDBNull(reader.GetOrdinal("IVA")) ? 0 : reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.IsDBNull(reader.GetOrdinal("Total")) ? 0 : reader.GetDecimal(reader.GetOrdinal("Total")),
+                                    Proveedor = reader.IsDBNull(reader.GetOrdinal("Proveedor")) ? string.Empty : (string)reader["Proveedor"],
+                                    MetodoPago = reader.IsDBNull(reader.GetOrdinal("MetodoPago")) ? string.Empty : (string)reader["MetodoPago"],
+                                    FormaPago = reader.IsDBNull(reader.GetOrdinal("FormaPago")) ? string.Empty : (string)reader["FormaPago"],
+                                    CondicionesPago = reader.IsDBNull(reader.GetOrdinal("CondicionesPago")) ? string.Empty : (string)reader["CondicionesPago"],
+                                    UsoCFDI = reader.IsDBNull(reader.GetOrdinal("UsoCFDI")) ? string.Empty : (string)reader["UsoCFDI"],
+                                    TipoCambio = reader.IsDBNull(reader.GetOrdinal("IVA")) ? 0 : reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Status = reader.IsDBNull(reader.GetOrdinal("Status")) ? string.Empty : (string)reader["Status"]
+
+
+
+
+                                };
+
+                                listado.Add(objAlgoritmos);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+
+
+
+        public async Task<int> CrearAsync(encdevolucion objDevolucion)
         {
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
@@ -124,7 +197,13 @@ namespace AQUA_CORE.Servicios
                     insertCommand.Parameters.AddWithValue("@Value17", objDevolucion.Status);
 
 
-                    await insertCommand.ExecuteNonQueryAsync();
+             
+                    //await insertCommand.ExecuteNonQueryAsync();
+                    // Ejecutar el comando y obtener el ID de la fila insertada
+                    var IDDevolucion = Convert.ToInt32(await insertCommand.ExecuteScalarAsync());
+
+                    // Devolver el ID de la requisición insertada
+                    return IDDevolucion;
                 }
 
 
@@ -223,7 +302,129 @@ namespace AQUA_CORE.Servicios
             }
         }
 
+
+
+
+
+
+        public async Task ModificarAsync(encdevolucion objDevolucion)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = "UPDATE encdevolucion SET Fecha = @Value2, Observacion = @Value3, Usuario = @Value4, DocumentoFactura = @Value5,Subtotal = @Value6,IVA = @Value7,Total = @Value8,IDProveedor = @Value9,IDMetodoPago = @Value10,IDFormaPago = @Value11,IDMoneda = @Value12,IDCondicionesPago = @Value13,IDAlmacen = @Value14,IDUsoCFDI = @Value15,TipoCambio = @Value16, Status = @Value17 WHERE IDDevolucion = @Value1 ";
+
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+
+                        updateCommand.Parameters.AddWithValue("@Value2", objDevolucion.Fecha);
+                        updateCommand.Parameters.AddWithValue("@Value3", objDevolucion.Observacion);
+                        updateCommand.Parameters.AddWithValue("@Value4", objDevolucion.Usuario);
+                        updateCommand.Parameters.AddWithValue("@Value5", objDevolucion.DocumentoFactura);
+                        updateCommand.Parameters.AddWithValue("@Value6", objDevolucion.Subtotal);
+                        updateCommand.Parameters.AddWithValue("@Value7", objDevolucion.IVA);
+                        updateCommand.Parameters.AddWithValue("@Value8", objDevolucion.Total);
+                        updateCommand.Parameters.AddWithValue("@Value9", objDevolucion.IDProveedor);
+                        updateCommand.Parameters.AddWithValue("@Value10", objDevolucion.IDMetodoPago);
+                        updateCommand.Parameters.AddWithValue("@Value11", objDevolucion.IDFormaPago);
+                        updateCommand.Parameters.AddWithValue("@Value12", objDevolucion.IDMoneda);
+                        updateCommand.Parameters.AddWithValue("@Value13", objDevolucion.IDCondicionesPago);
+                        updateCommand.Parameters.AddWithValue("@Value14", objDevolucion.IDAlmacen);
+                        updateCommand.Parameters.AddWithValue("@Value15", objDevolucion.IDUsoCFDI);
+                        updateCommand.Parameters.AddWithValue("@Value16", objDevolucion.TipoCambio);
+                        updateCommand.Parameters.AddWithValue("@Value17", objDevolucion.Status);
+
+
+
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al actualizar ruta: {ex.Message}");
+            }
+        }
+
+
+
+        public async Task AutorizarOrdenCompraAsync(int id)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    // Actualiza el estado de la orden de compra
+                    string updateEncOrdenQuery = "UPDATE encdevolucion SET Status = 'Autorizado' WHERE IDDevolucion = @IDDevolucion";
+                    using (var updateEncOrdenCommand = new MySqlCommand(updateEncOrdenQuery, connection))
+                    {
+                        updateEncOrdenCommand.Parameters.AddWithValue("@IDDevolucion", id);
+                        await updateEncOrdenCommand.ExecuteNonQueryAsync();
+                    }
+
+                    // Actualiza el estado de los detalles de la orden
+                    string updateDetOrdenQuery = "UPDATE detdevolucion SET Status = 'Autorizado' WHERE IDDevolucion = @IDDevolucion"; // Asegúrate de que esto coincida con la clave foránea
+                    using (var updateDetOrdenCommand = new MySqlCommand(updateDetOrdenQuery, connection))
+                    {
+                        updateDetOrdenCommand.Parameters.AddWithValue("@IDDevolucion", id);
+                        await updateDetOrdenCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al autorizar la orden de compra: {ex.Message}");
+            }
+        }
+
+
+
+        public async Task<encdevolucion> ObtenerOrdenPorIdAsync(int id)
+        {
+            encdevolucion orden = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM encdevolucion WHERE IDDevolucion = @IDDevolucion";
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@IDDevolucion", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                orden = new encdevolucion
+                                {
+                                    IDDevolucion = (int)reader["IDDevolucion"]
+                                    // Mapea las demás propiedades
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener la orden de compra: {ex.Message}");
+            }
+
+            return orden;
+        }
+
+
     }
+
 
 }
 

@@ -10,7 +10,7 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(VUsuario objVUsuario);
         Task<IEnumerable<VUsuario>> ObtenerListadoAsync();
         Task<VUsuario> ObtenerDetalleAsync(int idUsuario);
-    
+
     }
 
     public class RepositorioVUsuario : IRepositorioVUsuario
