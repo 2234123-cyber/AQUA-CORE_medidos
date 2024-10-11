@@ -159,6 +159,22 @@
                 
                        
                     </div>
+                    <div class="col-md-4 mb-4">
+                        <label asp-for="ColorReporte" class="form-label"></label>
+                        <select asp-for="ColorReporte" class="form-select" name="ColorReporte" id="ColorReporte">
+                            <option value="">Seleccione color de los reportes</option>
+
+                            @if (ViewBag.colores != null)
+                            {
+                                foreach (string item in ViewBag.colores)
+                                {
+                                    <option value="@item">@item</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="ColorReporte" class="text-danger"></span>
+                    </div>
+                   
             </div>
         </div>
         <div class="mt-4">

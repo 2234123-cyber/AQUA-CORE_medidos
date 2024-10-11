@@ -1,0 +1,342 @@
+﻿
+<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    @model AQUA_CORE.Models.Compras.encdevolucion
+    @using AQUA_CORE.Models.Compras;
+    @{
+        ViewData["Title"] = "Crear";
+        Layout = "~/Views/shared/_LayoutCompras.cshtml";
+    }
+
+    <form asp-action="CrearRecepcion">
+        <div class="card-mt">
+            <div class="card-header">Crear Devolución</div>
+            <div class="card-body">
+
+                <hr />
+                <div class="row">
+                    <div class="col-md-6">
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Fecha" class="control-label">Fecha</label>
+                            <input asp-for="@DateTime.Now" disabled type="date" class="form-control" />
+
+                            <span asp-validation-for="Fecha" class="text-danger"></span>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <label asp-for="IDProveedor" class="control-label">Proveedor</label>
+                            <select id="IDProveedor" name="IDProveedor" class="form-control">
+                                @foreach (Proveedor item in ViewBag.Proveedor)
+                                {
+                                    <option value="@item.IDProveedor">@item.Empresa</option>
+                                }
+                                <!-- Agrega más opciones según sea necesario -->
+                            </select>
+
+                            <span asp-validation-for="IDProveedor" class="text-danger"></span>
+
+                        </div>
+
+
+                        <div class="form-group">
+                            <label asp-for="IDMetodoPago" class="control-label">Metodo Pago</label>
+                            <select id="IDMetodoPago" name="IDMetodoPago" class="form-control">
+                                @foreach (CMetodopago item in ViewBag.Metodopago)
+                                {
+                                    <option value="@item.IDMetodoPago">@item.Descripcion</option>
+                                }
+                                <!-- Agrega más opciones según sea necesario -->
+                            </select>
+
+                            <span asp-validation-for="IDMetodoPago" class="text-danger"></span>
+
+                        </div>
+
+
+                        <div class="form-group">
+                            <label asp-for="IDCondicionesPago" class="control-label">Condiciones Pago</label>
+                            <select id="IDCondicionesPago" name="IDCondicionesPago" class="form-control">
+                                @foreach (CCondicionesPago item in ViewBag.CondicionesPago)
+                                {
+                                    <option value="@item.id_condicionesPago">@item.Descripcion</option>
+                                }
+                                <!-- Agrega más opciones según sea necesario -->
+                            </select>
+
+                            <span asp-validation-for="IDCondicionesPago" class="text-danger"></span>
+
+                        </div>
+
+
+                        <div class="form-group">
+                            <label asp-for="IDFormaPago" class="control-label">Forma Pago</label>
+                            <select id="IDFormaPago" name="IDFormaPago" class="form-control">
+                                @foreach (CFormapago item in ViewBag.Formapago)
+                                {
+                                    <option value="@item.IDFormaPago">@item.Descripcion</option>
+                                }
+                                <!-- Agrega más opciones según sea necesario -->
+                            </select>
+
+                            <span asp-validation-for="IDFormaPago" class="text-danger"></span>
+
+                        </div>
+
+
+                        <div class="form-group">
+                            <label asp-for="IDUsoCFDI" class="control-label">Uso CFDI</label>
+                            <select id="IDUsoCFDI" name="IDUsoCFDI" class="form-control">
+                                @foreach (CUsocfdi item in ViewBag.Usocfdi)
+                                {
+                                    <option value="@item.IDUsoCFDI">@item.Descripcion</option>
+                                }
+                                <!-- Agrega más opciones según sea necesario -->
+                            </select>
+
+                            <span asp-validation-for="IDUsoCFDI" class="text-danger"></span>
+
+                        </div>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="DocumentoFactura" class="control-label">Documento Factura</label>
+                            <input asp-for="DocumentoFactura" class="form-control" placeholder="Ingresar Documento Factura" />
+                            <span asp-validation-for="DocumentoFactura" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Observacion" class="control-label">Observación</label>
+                            <input asp-for="Observacion" value="@Model.Observacion" class="form-control" />
+
+                        </div>
+
+
+                        <br>
+                        <br>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive vigma-container">
+            <table class="table-vigma" width: 100%;>
+                <thead class="table-dark" width: 100%;>
+                    <tr>
+                        <th>
+                            CONCEPTO
+                        </th>
+                        <th>
+                            NOTA
+                        </th>
+                        <th>
+                            CANTIDAD
+                        </th>
+                        <th>
+                            PRECIO
+                        </th>
+                        <th>
+                            TOTAL
+                        </th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int contador = 0;
+                    }
+                    @foreach (vcarritodevolucion item in ViewBag.Carrito)
+                    {
+                        <tr>
+                            <td>
+                                <div class="form-group" style="margin-bottom: 15px;">
+                                    @item.concepto
+                                </div>
+                            </td>
+                            <td>
+
+                                @{
+                                    string Nota = "Nota" + contador;
+                                }
+                                <input type="text" name="Nota" id="@Nota" value="@item.nota" class="form-control" />
+
+                            </td>
+                            <td>
+
+                                @{
+                                    string Cantidad = "Cantidad" + contador;
+                                }
+                                <input type="number" step="any" name="Cantidad" id="@Cantidad" value="@item.cantidad" class="form-control" />
+
+                            </td>
+                            <td>
+
+                                @{
+                                    string Precio = "Costo" + contador;
+                                }
+                                <input type="number" step="any" name="Costo" id="@Precio" value="@item.costo" class="form-control" />
+
+                            </td>
+                            <td>
+
+                                @{
+                                    string Total = "Total" + contador;
+                                }
+                                <input type="number" disabled step="any" name="Total" id="@Total" value="@item.importe" class="form-control" />
+
+                            </td>
+
+
+                            <td>
+                                <!-- editar -->
+                                @*   <a class="urledit" onclick="ActualizarCarritoR(@item.idcarrito,@contador )" title="Guardar">
+                            <i class="fa fa-save"></i>
+
+                            </a> *@
+
+                                <a class="btn btn-success btn-sm" onclick="ActualizarCarrito(@item.idcarrito, @contador)" title="Guardar Modificacón">
+                                    <i class="fa fa-save"></i>
+                                </a>
+
+                                <button onclick="eliminar(@item.idcarrito)" class="btn btn-danger btn-sm" title="Eliminar">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </td>
+
+                        </tr>
+                        contador++;
+                    }
+                </tbody>
+            </table>
+
+        </div>
+
+        <div class="table-responsive vigma-container">
+            <table class="table-vigma" width: 100%;>
+                <thead class="table-dark" width: 100%;>
+                    <tr>
+                        <th>
+                            Subtotal
+                        </th>
+                        <th>
+                            IVA
+                        </th>
+                        <th>
+                            Total
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var itemresumen in ViewBag.sumatoria)
+                    {
+
+                        <tr>
+
+                            <td class="col-lg-1">
+
+                                @String.Format("{0:C}", itemresumen.Subtotal)
+                            </td>
+                            <td class="col-lg-1">
+                                @String.Format("{0:C}", itemresumen.IVA)
+
+                            </td>
+                            <td class="col-lg-1">
+                                @String.Format("{0:C}", itemresumen.Total)
+
+                            </td>
+
+
+                        </tr>
+                    }
+                </tbody>
+
+
+            </table>
+            <div class="form-group" style="margin-bottom: 15px;">
+                <input type="submit" value="Crear" class="btn btn-primary" />
+                <a asp-controller="EncRecepcion" asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+
+            </div>
+        </div>
+    </form>
+
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+        /*se hace uso de la librería JQuery*/
+    }
+}
+
+
+
+<script>
+    var urledit = '@Url.Action("Edititem", "EncDevolucion")';
+
+    function ActualizarCarrito(id, numero) {
+
+        var nota = document.getElementById("Nota" + numero).value;
+        var cantidad = document.getElementById("Cantidad" + numero).value;
+        var Precio = document.getElementById("Precio" + numero).value;
+
+        $.ajax({
+            url: urledit,
+            type: "POST",
+            data: {
+                id: id,
+                cantidad: cantidad,
+                nota: nota,
+                Precio: Precio
+            },
+            success: function (response) {
+                if (response) {
+                    location.reload();
+                }
+            },
+            error: function (response) {
+                // manejar errores aquí si es necesario
+                console.log("Error al actualizar el carrito");
+            }
+        });
+    }
+
+</script>
+
+
+
+<script>
+    function eliminar(id) {
+
+        if (!confirm("¿Estás seguro de que deseas eliminar este elemento?")) {
+            return;
+        }
+
+        $.ajax({
+            url: '@Url.Action("ConfirmarEliminacion", "EncDevolucion")',
+            type: 'POST',
+            data: { id: id }, // Enviar el ID del elemento que se eliminará
+            success: function (result) {
+                if (result.success) {
+                    // Si la eliminación fue exitosa, elimina el elemento del DOM
+                    $("#registro_" + id).remove(); // Aquí asegúrate de que el id coincide con el del <li>
+                    alert(result.message);
+                } else {
+                    alert(result.message); // mensaje si hay un error
+                }
+            },
+            error: function () {
+                alert("Error al procesar la solicitud.");
+            }
+        });
+    }
+</script>

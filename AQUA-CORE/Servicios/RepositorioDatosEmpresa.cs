@@ -65,6 +65,7 @@ namespace AQUA_CORE.Servicios
                                     FolioFactura = reader.GetInt32(reader.GetOrdinal("Folio_Factura")),
                                     FolioContrato =reader.GetInt32(reader.GetOrdinal("FolioContrato")),
                                     ContrComu =  reader.GetBoolean(reader.GetOrdinal("ContrComu")),
+                                    ColorReporte = reader.GetString(reader.GetOrdinal("ColorReporte"))
                                 };
 
                                 listado.Add(objEmpresa);
@@ -124,6 +125,7 @@ namespace AQUA_CORE.Servicios
                                     FolioFactura =  reader.GetInt32(reader.GetOrdinal("Folio_Factura")),
                                     FolioContrato = reader.GetInt32(reader.GetOrdinal("FolioContrato")),
                                     ContrComu = reader.GetBoolean(reader.GetOrdinal("ContrComu")),
+                                    ColorReporte = reader.GetString(reader.GetOrdinal("ColorReporte"))
                                 };
                             }
                         }
@@ -147,7 +149,7 @@ namespace AQUA_CORE.Servicios
                     await connection.OpenAsync();
 
                      string updateQuery = @"
-                        UPDATE EMPRESA 
+                        UPDATE empresa 
                         SET 
                             Nombre_Empresa = @NombreEmpresa,
                             Nom_Admin_Empresa = @NomAdminEmpresa,
@@ -169,7 +171,7 @@ namespace AQUA_CORE.Servicios
                             Numero_de_cajas = @NumeroDeCajas,
                             Serie_Factura = @SerieFactura,
                             Folio_Factura = @FolioFactura,
-                            FolioContrato = @FolioContrato,";
+                            FolioContrato = @FolioContrato,ColorReporte=@ColorReporte,";
 
                     if (actualizarlogo)
                     {
@@ -190,6 +192,7 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@CodPostalEmpresa", empresa.CodPostalEmpresa);
                         updateCommand.Parameters.AddWithValue("@EmailEmpresa", empresa.EmailEmpresa);
                         updateCommand.Parameters.AddWithValue("@RFCEmpresa", empresa.RFCEmpresa);
+                        updateCommand.Parameters.AddWithValue("@ColorReporte", empresa.ColorReporte);
 
 
                         if (actualizarlogo)
@@ -275,12 +278,12 @@ namespace AQUA_CORE.Servicios
                 (Nombre_Empresa, Nom_Admin_Empresa, Domicilio_Empresa, Colonia_Empresa, Poblacion_Empresa, 
                 Provincia_Empresa, Cod_Postal_Empresa, Email_Empresa, RFC_Empresa, Siglas_Empresa, Logo_Empresa, 
                 Folio_OrdTrabajo, Maneja_Combo_Calle, Activa, Nombre_Recibe_dinero, Nombre_firma_contrato, 
-                Nombre_director_comercial, Numero_de_cajas, Serie_Factura, Folio_Factura, FolioContrato, ContrComu)
+                Nombre_director_comercial, Numero_de_cajas, Serie_Factura, Folio_Factura, FolioContrato, ContrComu, ColorReporte)
                 VALUES
                 (@NombreEmpresa, @NomAdminEmpresa, @DomicilioEmpresa, @ColoniaEmpresa, @PoblacionEmpresa, 
                 @ProvinciaEmpresa, @CodPostalEmpresa, @EmailEmpresa, @RFCEmpresa, @SiglasEmpresa, @LogoEmpresa, 
                 @FolioOrdTrabajo, @ManejaComboCalle, @Activa, @NombreRecibeDinero, @NombreFirmaContrato, 
-                @NombreDirectorComercial, @NumeroDeCajas, @SerieFactura, @FolioFactura, @FolioContrato, @ContrComu);";
+                @NombreDirectorComercial, @NumeroDeCajas, @SerieFactura, @FolioFactura, @FolioContrato, @ContrComu, @ColorReporte);";
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
@@ -306,7 +309,7 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@FolioFactura", (object)nuevaEmpresa.FolioFactura ?? DBNull.Value);
                         insertCommand.Parameters.AddWithValue("@FolioContrato", (object)nuevaEmpresa.FolioContrato ?? DBNull.Value);
                         insertCommand.Parameters.AddWithValue("@ContrComu", (object)nuevaEmpresa.ContrComu ?? DBNull.Value);
-
+                        insertCommand.Parameters.AddWithValue("@ColorReporte", nuevaEmpresa.ColorReporte);
                         resultado = await insertCommand.ExecuteNonQueryAsync();
                     }
                 }

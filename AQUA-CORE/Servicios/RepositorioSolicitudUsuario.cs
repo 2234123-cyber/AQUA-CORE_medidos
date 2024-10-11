@@ -383,6 +383,8 @@ namespace AQUA_CORE.Servicios
                     string updateQuery = @"UPDATE solicitudusuario SET SolicitadoPor = @SolicitadoPor, Parentesco = @Parentesco, IDComunidad = @IDComunidad, IDEstadoPredio = @IDEstadoPredio, IDTipoUsuario = @IDTipoUsuario, IDTipoContrato = @IDTipoContrato, Referencias = @Referencias, Fecha = @Fecha, IDRegimenFiscal = @IDRegimenFiscal, NombrePropietario = @NombrePropietario, id_calle = @id_calle, NoExt = @NoExt, NoInt = @NoInt, IDColonia = @IDColonia, IDMunicipio = @IDMunicipio, CP = @CP, IDEstado = @IDEstado, IDPais = @IDPais, IDMoneda = @IDMoneda, IDFormaPago = @IDFormaPago, IDMetodoPago = @IDMetodoPago, Status = @Status, IDCondicionesPago = @IDCondicionesPago, Telefonouno = @Telefonouno, Telefonodos = @Telefonodos, RFC = @RFC, IDTipoIVA = @IDTipoIVA, CuentaContable = @CuentaContable, IDUsoCFDI = @IDUsoCFDI 
                                        WHERE IDSolicitud = @IDSolicitud";
 
+
+
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
                         updateCommand.Parameters.AddWithValue("@IDSolicitud", solicitud.IDSolicitud);
@@ -437,18 +439,44 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE solicitudusuario SET  idregion = @idregion, id_ruta = @id_ruta, Manzana = @Manzana,
-                                      Lote = @Lote, Ubicacion =@Ubicacion WHERE IDSolicitud = @IDSolicitud";
+                    string updateQuery = @"UPDATE solicitudusuario SET SolicitadoPor = @SolicitadoPor, Parentesco = @Parentesco, IDComunidad = @IDComunidad, IDEstadoPredio = @IDEstadoPredio, IDTipoUsuario = @IDTipoUsuario, IDTipoContrato = @IDTipoContrato, Referencias = @Referencias, Fecha = @Fecha, IDRegimenFiscal = @IDRegimenFiscal, NombrePropietario = @NombrePropietario, id_calle = @id_calle, NoExt = @NoExt, NoInt = @NoInt, IDColonia = @IDColonia, IDMunicipio = @IDMunicipio, CP = @CP, IDEstado = @IDEstado, IDPais = @IDPais, IDMoneda = @IDMoneda, IDFormaPago = @IDFormaPago, IDMetodoPago = @IDMetodoPago, Status = @Status, IDCondicionesPago = @IDCondicionesPago, Telefonouno = @Telefonouno, Telefonodos = @Telefonodos, RFC = @RFC, IDTipoIVA = @IDTipoIVA, CuentaContable = @CuentaContable, IDUsoCFDI = @IDUsoCFDI 
+                                       WHERE IDSolicitud = @IDSolicitud";
+
+
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
                         updateCommand.Parameters.AddWithValue("@IDSolicitud", solicitud.IDSolicitud);
-                        updateCommand.Parameters.AddWithValue("@idregion", solicitud.idregion);
-                        updateCommand.Parameters.AddWithValue("@id_ruta", solicitud.id_ruta);
-                        updateCommand.Parameters.AddWithValue("@Manzana", solicitud.Manzana);
-                        updateCommand.Parameters.AddWithValue("@Lote", solicitud.Lote);
-                        updateCommand.Parameters.AddWithValue("@Ubicacion", solicitud.Ubicacion);
-                        
+                        updateCommand.Parameters.AddWithValue("@SolicitadoPor", solicitud.solicitadopor);
+                        updateCommand.Parameters.AddWithValue("@Parentesco", solicitud.parentesco);
+                        updateCommand.Parameters.AddWithValue("@IDComunidad", solicitud.IDComunidad);
+                        updateCommand.Parameters.AddWithValue("@IDEstadoPredio", solicitud.IDEstadoPredio);
+                        updateCommand.Parameters.AddWithValue("@IDTipoUsuario", solicitud.IDTipoUsuario);
+                        updateCommand.Parameters.AddWithValue("@IDTipoContrato", solicitud.IDTipoContrato);
+                        updateCommand.Parameters.AddWithValue("@Referencias", solicitud.Referencias);
+                        updateCommand.Parameters.AddWithValue("@Fecha", solicitud.Fecha);
+                        updateCommand.Parameters.AddWithValue("@IDRegimenFiscal", solicitud.IDRegimenFiscal);
+                        updateCommand.Parameters.AddWithValue("@NombrePropietario", solicitud.NombrePropietario);
+                        updateCommand.Parameters.AddWithValue("@Calle", solicitud.id_calle);
+                        updateCommand.Parameters.AddWithValue("@NoExt", solicitud.NoExt);
+                        updateCommand.Parameters.AddWithValue("@NoInt", solicitud.NoInt);
+                        updateCommand.Parameters.AddWithValue("@IDColonia", solicitud.IDColonia);
+                        updateCommand.Parameters.AddWithValue("@IDMunicipio", solicitud.IDMunicipio);
+                        updateCommand.Parameters.AddWithValue("@CP", solicitud.CP);
+                        updateCommand.Parameters.AddWithValue("@IDEstado", solicitud.IDEstado);
+                        updateCommand.Parameters.AddWithValue("@IDPais", solicitud.IDPais);
+                        updateCommand.Parameters.AddWithValue("@IDMoneda", solicitud.IDMoneda);
+                        updateCommand.Parameters.AddWithValue("@IDFormaPago", solicitud.IDFormaPago);
+                        updateCommand.Parameters.AddWithValue("@IDMetodoPago", solicitud.IDMetodoPago);
+                        updateCommand.Parameters.AddWithValue("@Status", solicitud.Status);
+                        updateCommand.Parameters.AddWithValue("@IDCondicionesPago", solicitud.IDCondicionesPago);
+                        updateCommand.Parameters.AddWithValue("@Telefonouno", solicitud.Telefonouno);
+                        updateCommand.Parameters.AddWithValue("@Telefonodos", solicitud.Telefonodos);
+                        updateCommand.Parameters.AddWithValue("@RFC", solicitud.RFC);
+                        updateCommand.Parameters.AddWithValue("@IDTipoIVA", solicitud.IDTipoIVA);
+                        updateCommand.Parameters.AddWithValue("@CuentaContable", solicitud.cuentaContable);
+                        updateCommand.Parameters.AddWithValue("@IDUsoCFDI", solicitud.IDUsoCFDI);
+
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
@@ -667,7 +695,7 @@ namespace AQUA_CORE.Servicios
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception ex) 
             {
                 Console.WriteLine($"Error al obtener el nombre de la empresa: {ex.Message}");
             }

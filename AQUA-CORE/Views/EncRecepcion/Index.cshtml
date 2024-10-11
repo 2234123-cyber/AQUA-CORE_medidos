@@ -41,7 +41,7 @@
                     <div class="row mb-3">
                         <div class="col-md-12">
                             <button type="submit" class="btn btn-primary">Buscar</button>
-                            <a href="@Url.Action("Index", "EncOrdenCompra")" class="btn btn-secondary">Limpiar Filtros</a>
+                            <a href="@Url.Action("Index", "EncRecepcion")" class="btn btn-secondary">Limpiar Filtros</a>
                         </div>
                     </div>
                 }
@@ -154,20 +154,20 @@
                                             if (item.Status == "Inactivo")
                                             {
                                                 <form asp-action="Autorizar"
-                                                      asp-controller="EncOrdenCompra"
+                                                      asp-controller="EncRecepcion"
                                                       asp-route-id="@item.idrecepcion"
                                                       method="post" class="d-inline-block">
 
                                                     <button type="submit" class="btn btn-outline-success">
-                                                        <i class="fas fa-check-circle me-1"></i> Autorizar Orden
+                                                        <i class="fas fa-check-circle me-1"></i> Autorizar Recepción
                                                     </button>
                                                 </form>
                                             }
                                             if (item.Status == "Autorizado")
                                             {
 
-                                                <a asp-action="CrearRecepcion" asp-controller="EncRecepcion" asp-route-id="@item.idrecepcion" class="btn btn-outline-success">
-                                                    <i class="fas fa-plus-circle me-1"></i> Crear Recepción
+                                                <a asp-action="CrearDevolucion" asp-controller="EncDevolucion" asp-route-id="@item.idrecepcion" class="btn btn-outline-success">
+                                                    <i class="fas fa-plus-circle me-1"></i> Crear Devolución
                                                 </a>
                                             }
                                             if (item.Status != "Cancelado" && item.Status != "Finalizado")
@@ -240,10 +240,10 @@
 
 
 <script>
-    function autorizarOrden(idOrdenCompra) {
+    function autorizarOrden(idrecepcion) {
 
         $.ajax({
-            url: '/EncOrdenCompra/Autorizar/' + idOrdenCompra,
+            url: '/EncRecepcion/confirmar/' + idrecepcion,
             type: 'POST',
             success: function (result) {
                 alert('Orden autorizada exitosamente.');

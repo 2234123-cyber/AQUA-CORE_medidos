@@ -540,6 +540,30 @@ namespace AQUA_CORE.Controllers.Compras
             }
         }
 
+
+
+
+        [HttpPost("confirmar/{id}")]
+        public async Task<IActionResult> Autorizar(int id)
+        {
+            try
+            {
+                var orden = await _repositorioEncrecepcion.ObtenerOrdenPorIdAsync(id);
+                if (orden == null)
+                {
+                    return NotFound("Recepcion no encontrada.");
+                }
+
+                await _repositorioEncrecepcion.AutorizarOrdenCompraAsync(id);
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                ModelState.AddModelError("", $"Error al autorizar la Recepcion: {ex.Message}");
+                return View("Error");
+            }
+        }
     }
 
 }

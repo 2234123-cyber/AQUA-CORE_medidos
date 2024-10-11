@@ -13,6 +13,7 @@ using System.IO;
 using System.Text;
 using iText.Commons.Actions.Contexts;
 using AQUA_CORE.Servicios;
+using SIAAPI.Reportes;
 
 namespace AQUA_CORE.Controllers
 {
@@ -76,9 +77,15 @@ namespace AQUA_CORE.Controllers
                     return NotFound();
                 }
 
+               
+
                 var empresa = await _repositorioEmpresa.ObtenerDatosSingletonAsync(id);
 
-                if (empresa == null )
+                var colores = new ClsColoresReporte(empresa.ColorReporte).colores;
+
+                ViewBag.colores = colores;
+
+            if (empresa == null )
                 {
                     return NotFound();
                 }

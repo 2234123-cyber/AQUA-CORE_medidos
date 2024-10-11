@@ -21,16 +21,16 @@ namespace AQUA_CORE.Controllers.Cobranza
         private readonly IRepositorioTipoIvas _repositorioTipoIva;
         private readonly IRepositorioPaises _repositorioPaises;
         private readonly IRepositorioMoneda _repositorioMoneda;
-        private readonly IRepositorioUsuarios _repositoriousuario;
+        private readonly IRepositorioUsuario _repositoriousuario;
         private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
-    
+
 
 
         public Clientes(IRepositorioCliente repositorioCliente, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa repositorioEmpresa,
              IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago,
             IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
-            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI)
-        
+            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuario repositorioUsuario, IRepositorioUsoCFDI repositorioUsoCFDI)
+
         {
             _repositorioCliente = repositorioCliente;
             _datosEmpresaService = repositorioEmpresa;
@@ -42,8 +42,9 @@ namespace AQUA_CORE.Controllers.Cobranza
             _repositorioTipoIva = repositorioTipoIva;
             _repositorioPaises = repositorioPaises;
             _repositorioMoneda = repositorioMoneda;
-            _repositoriousuario = repositorioUsuarios;
+            _repositoriousuario = repositorioUsuario;
             _repositorioUsoCFDI = repositorioUsoCFDI;
+
 
             _pdfService = pdfService;
 
@@ -210,7 +211,7 @@ namespace AQUA_CORE.Controllers.Cobranza
         {
             var clienteDetalle = await _repositorioCliente.ObtenerDetalleAsync(id);
 
-            
+
             var regimenfiscal = await _repositorioRegimenFiscal.ObtenerDetalleAsync(clienteDetalle.IDRegimenFiscal);
             var estados = await _repositorioEstados.ObtenerDetalleAsync(clienteDetalle.IDEstado);
             var moneda = await _repositorioMoneda.ObtenerDetalleAsync(clienteDetalle.IDMoneda);
@@ -294,7 +295,7 @@ namespace AQUA_CORE.Controllers.Cobranza
             }
         }
 
-        
+
 
         public async Task<IActionResult> ImprimirCatalogoExcel()
         {

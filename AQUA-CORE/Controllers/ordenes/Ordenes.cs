@@ -1,4 +1,5 @@
 ﻿using AQUA_CORE.Models;
+using AQUA_CORE.Models.Solicitud;
 using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -96,22 +97,43 @@ namespace AQUA_CORE.Controllers.Ordenes
         [HttpPost]
         public async Task<IActionResult> Create(Ordenestrabajo orden)
         {
-            if (ModelState.IsValid)
-            {
+
+            orden.Status = "Activo";
+
+            var brigada = await _repositorioBrigada.ObtenerListado();
+            ViewBag.brigada = brigada;
+
+            var problema = await _repositorioConceptos_ordenesservicio.ObtenerListado();
+            ViewBag.problema = problema;
+
+            var fuente = await _repositorioFuente.ObtenerListado();
+            ViewBag.fuente = fuente;
+
+            var medidor = await _repositorioMedidor.ObtenerListado();
+            ViewBag.medidor = medidor;
+
+            var calle = await _repositorioMaterialCalle.ObtenerListado();
+            ViewBag.calle = calle;
+
+            var bannqueta = await _repositorioMaterialBanqueta.ObtenerListado();
+            ViewBag.banqueta = bannqueta;
+
+            var toma = await _repositorioMaterialToma.ObtenerListado();
+            ViewBag.toma = toma;
+
+            var departamento = await _repositorioDepartamento.ObtenerListado();
+            ViewBag.departamento = departamento;
+
+            var marcamedidor = await _repositorioMarcaMedidor.ObtenerListado();
+            ViewBag.marcamedidor = marcamedidor;
+
+            orden.Esfactibilidad = false;
+            orden.FechaEjecucion = DateTime.Now ;
+
                 await _repositorioOrdenes.CrearAsync(orden); // Aquí se debería usar el repositorio adecuado para crear la orden
                 return RedirectToAction("Index");
-            }
+            
 
-            // Si el modelo no es válido, volvemos a cargar las listas para el formulario
-            //ViewBag.IDBrigada = await _repositorioBrigada.ObtenerListado();
-            //ViewBag.IDConcepto = await _repositorioConceptos_ordenesservicio.ObtenerListado();
-            //ViewBag.IDFuente = await _repositorioFuente.ObtenerListado();
-            //ViewBag.IDMedidor = await _repositorioMedidor.ObtenerListado();
-            //ViewBag.IDMaterialCalle = await _repositorioMaterialCalle.ObtenerListado();
-            //ViewBag.IDMaterialBanqueta = await _repositorioMaterialBanqueta.ObtenerListado();
-            //ViewBag.IDMaterialToma = await _repositorioMaterialToma.ObtenerListado();
-            //ViewBag.IDDepartamento = await _repositorioDepartamento.ObtenerListado();
-            //ViewBag.IDMarcaMedidor = await _repositorioMarcaMedidor.ObtenerListado();
 
             return View(orden);
         }
@@ -154,7 +176,52 @@ namespace AQUA_CORE.Controllers.Ordenes
             ViewBag.IDDepartamento = await _repositorioDepartamento.ObtenerListado();
             ViewBag.IDMarcaMedidor = await _repositorioMarcaMedidor.ObtenerListado();
 
+            orden.Esfactibilidad = false;
+            orden.FechaEjecucion = DateTime.Now;
+            orden.Status = "Activo";
+
+
             await _repositorioOrdenes.ModificarAsync(orden); // Cambiado al repositorio adecuado
+            return RedirectToAction("Index");
+        }
+        public async Task<IActionResult> EditarResultado(int id)
+        {
+            var solicitud = await _repositorioOrdenes.ObtenerDetalleAsync(id);
+
+            if (solicitud == null)
+            {
+                return NotFound();
+            }
+
+            ViewBag.IDBrigada = await _repositorioBrigada.ObtenerListado();
+            ViewBag.IDConcepto = await _repositorioConceptos_ordenesservicio.ObtenerListado();
+            ViewBag.IDFuente = await _repositorioFuente.ObtenerListado();
+            ViewBag.IDMedidor = await _repositorioMedidor.ObtenerListado();
+            ViewBag.IDMaterialCalle = await _repositorioMaterialCalle.ObtenerListado();
+            ViewBag.IDMaterialBanqueta = await _repositorioMaterialBanqueta.ObtenerListado();
+            ViewBag.IDMaterialToma = await _repositorioMaterialToma.ObtenerListado();
+            ViewBag.IDDepartamento = await _repositorioDepartamento.ObtenerListado();
+            ViewBag.IDMarcaMedidor = await _repositorioMarcaMedidor.ObtenerListado();
+
+
+            return View(solicitud);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> EditarResultado(Ordenestrabajo orden)
+        {
+           
+            ViewBag.IDBrigada = await _repositorioBrigada.ObtenerListado();
+            ViewBag.IDConcepto = await _repositorioConceptos_ordenesservicio.ObtenerListado();
+            ViewBag.IDFuente = await _repositorioFuente.ObtenerListado();
+            ViewBag.IDMedidor = await _repositorioMedidor.ObtenerListado();
+            ViewBag.IDMaterialCalle = await _repositorioMaterialCalle.ObtenerListado();
+            ViewBag.IDMaterialBanqueta = await _repositorioMaterialBanqueta.ObtenerListado();
+            ViewBag.IDMaterialToma = await _repositorioMaterialToma.ObtenerListado();
+            ViewBag.IDDepartamento = await _repositorioDepartamento.ObtenerListado();
+            ViewBag.IDMarcaMedidor = await _repositorioMarcaMedidor.ObtenerListado();
+
+            await _repositorioOrdenes.EditarResultado(orden); // Cambiado al repositorio adecuado
             return RedirectToAction("Index");
         }
 
@@ -164,17 +231,14 @@ namespace AQUA_CORE.Controllers.Ordenes
             var orden = await _repositorioOrdenes.ObtenerDetalleAsync(id);
             // Cambiado al repositorio adecuado
 
-            int? brigada = orden.id_brigada;
-
-            string valorTexto = brigada.HasValue ? brigada.Value.ToString() : "Valor no disponible";
+            var brigada = await _repositorioBrigada.ObtenerDetalleAsyncint((int) orden.id_brigada);
 
             var problema = await _repositorioConceptos_ordenesservicio.ObtenerDetalleAsync((int)orden.idProblema);
            
             var fuente = await _repositorioFuente.ObtenerDetalleAsync((int)orden.id_fuente);
 
-            int? medidor = orden.id_ubmedidor;
+            var  medidor = await _repositorioMedidor.ObtenerDetalleAsyncint((int)orden.id_ubmedidor);
 
-            string valorTextoo = medidor.HasValue ? medidor.Value.ToString() : "Valor no disponible";
 
             var calle = await _repositorioMaterialCalle.ObtenerDetalleAsync((int)orden.id_materialcalle);
 
@@ -187,10 +251,10 @@ namespace AQUA_CORE.Controllers.Ordenes
             var marcamedidor = await _repositorioMarcaMedidor.ObtenerDetalleAsync((int)orden.id_marcamedidor);
 
             // Si el modelo no es válido, volvemos a cargar las listas para el formulario
-            ViewBag.brigada = brigada.HasValue;
+            ViewBag.brigada = brigada.NOMBRE;
             ViewBag.problema = problema.Descripcion;
             ViewBag.fuente = fuente.NOMBRE;
-            ViewBag.medidor = medidor.HasValue;
+            ViewBag.medidor = medidor.Descripcion;
             ViewBag.calle = calle.material;
             ViewBag.banqueta = banqueta.material;
             ViewBag.toma = toma.material;
@@ -224,6 +288,20 @@ namespace AQUA_CORE.Controllers.Ordenes
             }
 
             await _repositorioOrdenes.EliminarAsync(id); // Cambiado al repositorio adecuado
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Suspender(int id)
+        {
+            await _repositorioOrdenes.Suspender(id);
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Activar(int id)
+        {
+            await _repositorioOrdenes.Activar(id);
             return RedirectToAction(nameof(Index));
         }
     }
