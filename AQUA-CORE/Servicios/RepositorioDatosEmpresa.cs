@@ -149,7 +149,7 @@ namespace AQUA_CORE.Servicios
                     await connection.OpenAsync();
 
                      string updateQuery = @"
-                        UPDATE EMPRESA 
+                        UPDATE empresa 
                         SET 
                             Nombre_Empresa = @NombreEmpresa,
                             Nom_Admin_Empresa = @NomAdminEmpresa,
@@ -171,7 +171,7 @@ namespace AQUA_CORE.Servicios
                             Numero_de_cajas = @NumeroDeCajas,
                             Serie_Factura = @SerieFactura,
                             Folio_Factura = @FolioFactura,
-                            FolioContrato = @FolioContrato,ColorReporte=@ColorReporte";
+                            FolioContrato = @FolioContrato,ColorReporte=@ColorReporte,";
 
                     if (actualizarlogo)
                     {

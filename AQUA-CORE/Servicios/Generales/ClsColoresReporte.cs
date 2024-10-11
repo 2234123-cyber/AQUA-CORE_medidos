@@ -12,9 +12,8 @@ namespace SIAAPI.Reportes
     public class ClsColoresReporte
     {
         public DeviceRgb color { get; set; }
-        List<string> colores = new List<string>();
+       public List<string> colores = new List<string>();
 
-        List<string> colores = new List<string>();
 
         public ClsColoresReporte(string _color)
         {
@@ -485,6 +484,7 @@ namespace SIAAPI.Reportes
             if (_color == "blanched almond")
             {
                 color = new DeviceRgb(255, 235, 205);
+               
             }
             if (_color == "wheat")
             {
