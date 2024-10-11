@@ -19,6 +19,7 @@ namespace AQUA_CORE.Servicios
 
         Task ModificarAsync(CBrigadum objBrigada);
         Task<CBrigadum> ObtenerDetalleAsync(string idBrigada);
+        Task<CBrigadum> ObtenerDetalleAsyncint(int idBrigada);
         Task EliminarAsync(string idBrigada);
 
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CBrigadum> brigadas, string nombreEmpresa);
@@ -212,6 +213,51 @@ namespace AQUA_CORE.Servicios
                                     NOMBRE = (string)reader["NOMBRE"],
                                     TELEFONO = (string)reader["TELEFONO"]
                                     
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return brigadaDetalle;
+        }
+
+
+        
+
+
+            public async Task<CBrigadum> ObtenerDetalleAsyncint(int idBrigada)
+        {
+            CBrigadum brigadaDetalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM c_brigada WHERE id = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", idBrigada);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                brigadaDetalle = new CBrigadum
+
+                                {
+                                    id = (int)reader["id"],
+                                    NOMBRE = (string)reader["NOMBRE"],
+                                    TELEFONO = (string)reader["TELEFONO"]
+
                                 };
                             }
                         }

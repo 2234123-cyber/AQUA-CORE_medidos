@@ -35,14 +35,14 @@ namespace AQUA_CORE.Servicios
         private readonly IRepositorioTipoIvas _repositorioTipoIva;
         private readonly IRepositorioPaises _repositorioPaises;
         private readonly IRepositorioMoneda _repositorioMoneda;
-        private readonly IRepositorioUsuarios _repositoriousuario;
+        private readonly IRepositorioUsuario _repositoriousuario;
         private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
 
 
 
         public PdfServicioCatalogos(IRespositorioDatosEmpresa repositorioEmpresa, IRepositorioEstados repositorioEstados, IRepositorioCalle repositorioCalle, IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioMetodoPago repositorioMetodoPago,
             IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
-            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI)
+            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuario repositorioUsuario, IRepositorioUsoCFDI repositorioUsoCFDI)
         {
 
 
@@ -57,7 +57,7 @@ namespace AQUA_CORE.Servicios
             _repositorioTipoIva = repositorioTipoIva;
             _repositorioPaises = repositorioPaises;
             _repositorioMoneda = repositorioMoneda;
-            _repositoriousuario = repositorioUsuarios;
+            _repositoriousuario = repositorioUsuario;
             _repositorioUsoCFDI = repositorioUsoCFDI;
         }
 

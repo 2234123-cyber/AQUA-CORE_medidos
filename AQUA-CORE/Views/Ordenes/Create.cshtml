@@ -37,14 +37,20 @@
                                 <br />
                                 <br />
                                 <div class="row">
-                                    <div class="col-md-6 mb-6">
+                                    <div class="col-md-4 mb-4">
                                         <label for="NoOrden" class="form-label">No.Orden</label>
                                         <input asp-for="NoOrden" class="form-control" />
                                         <span asp-validation-for="NoOrden" class="text-danger"></span>
                                     </div>
 
+                                    <div class="col-md-4 mb-4">
+                                        <label for="Cuenta" class="form-label">Cuenta</label>
+                                        <input asp-for="Cuenta" class="form-control" />
+                                        <span asp-validation-for="Cuenta" class="text-danger"></span>
+                                    </div>
 
-                                    <div class="col-md-6 mb-6">
+
+                                    <div class="col-md-4 mb-4">
                                         <label for="Nombree" class="form-label">Nombre</label>
                                         <input asp-for="Nombree" class="form-control" id="Nombree" />
                                         <span asp-validation-for="Nombree" class="text-danger"></span>
@@ -99,10 +105,9 @@
                                 <br />
                                 <br />
 
-                                <!-- Campos relacionados -->
-                                <div class="row">
-                                  
-                                    <div class="col-md-4 mb-4">
+
+                                 <div class="row">
+                                    <div class="col-md-12 mb-12">
                                         <label for="idProblema" class="form-label">Problema</label>
                                         <select asp-for="idProblema" class="form-select" name="idProblema">
                                             <option value="">Seleccione un tipo de problema</option>
@@ -118,8 +123,21 @@
                                         <span asp-validation-for="idProblema" class="text-danger"></span>
                                     </div>
 
-                                   
-                                   
+                                <div class="row">
+                                        <div class="col-md-12 mb-12">
+                                            <label for="Tarea" class="form-label">Tarea</label>
+                                        <input asp-for="Tarea" class="form-control" />
+                                        <span asp-validation-for="Tarea" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                </div>
+
+                                <br />
+                                <br />
+                                <!-- Campos relacionados -->
+                                <div class="row">
+
                                     <div class="col-md-4 mb-4">
                                         <label for="id_ubmedidor" class="form-label">Ubicacion del Medidor</label>
                                         <select asp-for="id_ubmedidor" class="form-select" name="id_ubmedidor">
@@ -134,6 +152,22 @@
                                             }
                                         </select>
                                         <span asp-validation-for="id_ubmedidor" class="text-danger"></span>
+                                    </div>
+
+                                    <div class="col-md-4 mb-4">
+                                        <label for="IdMarcaMedidor" class="form-label">Marca medidor</label>
+                                        <select asp-for="id_marcamedidor" class="form-select" name="id_marcamedidor">
+                                            <option value="">Seleccione un tipo de material</option>
+
+                                            @if (ViewBag.marcamedidor != null)
+                                            {
+                                                foreach (AQUA_CORE.Models.CMarcasmedidor item in ViewBag.marcamedidor)
+                                                {
+                                                    <option value="@item.IdMarcaMedidor">@item.descripcion</option>
+                                                }
+                                            }
+                                        </select>
+                                        <span asp-validation-for="id_marcamedidor" class="text-danger"></span>
                                     </div>
 
                                     <div class="col-md-4 mb-4">
@@ -204,51 +238,25 @@
                                     </div>
                                 </div>
 
-                                <div class="row">
+                               
                                    
-                                    <div class="col-md-6 mb-6">
-                                        <label for="IdMarcaMedidor" class="form-label">Marca medidor</label>
-                                        <select asp-for="id_marcamedidor" class="form-select" name="id_marcamedidor">
-                                            <option value="">Seleccione un tipo de material</option>
-
-                                            @if (ViewBag.marcamedidor != null)
-                                            {
-                                                foreach (AQUA_CORE.Models.CMarcasmedidor item in ViewBag.marcamedidor)
-                                                {
-                                                    <option value="@item.IdMarcaMedidor">@item.descripcion</option>
-                                                }
-                                            }
-                                        </select>
-                                        <span asp-validation-for="id_marcamedidor" class="text-danger"></span>
-                                    </div>
-
-                                    <div class="col-md-6 mb-6">
-                                        <label for="Tarea" class="form-label">Tarea</label>
-                                        <input asp-for="Tarea" class="form-control" />
-                                        <span asp-validation-for="Tarea" class="text-danger"></span>
-                                    </div>
                                    
-                                </div>
+                               
                                 <br />
                                 <br />
                                 <!-- Más información -->
                                 <div class="row">
-                                    <div class="col-md-4 mb-4">
+                                    <div class="col-md-6 mb-6">
                                         <label for="ultFechapago" class="form-label">Ultima Fecha de Pago</label>
                                         <input asp-for="ultFechapago" class="form-control" />
                                         <span asp-validation-for="ultFechapago" class="text-danger"></span>
                                     </div>
-                                    <div class="col-md-4 mb-4">
+                                    <div class="col-md-6 mb-6">
                                         <label for="MontodeudaActual" class="form-label">Monto Deuda Actual</label>
                                         <input asp-for="MontodeudaActual" class="form-control" />
                                         <span asp-validation-for="MontodeudaActual" class="text-danger"></span>
                                     </div>
 
-                                    <div class="col-md-4 mb-4">
-                                        <label for="Cuenta" class="form-label">Cuenta</label>
-                                        <input asp-for="Cuenta" class="form-control" />
-                                        <span asp-validation-for="Cuenta" class="text-danger"></span>
-                                    </div>
 
                                    
                                 </div>

@@ -6,29 +6,40 @@ namespace AQUA_CORE.Models;
 
 public partial class usuarioaudiencia
 {
-    public int IDUsuFac { get; set; }
+    public int IDUsuaudenicia { get; set; }
 
     public int IDUsuario { get; set; }
 
-    public string? c_Pais { get; set; }
-
-    public string? c_estado { get; set; }
+    public string? IDCalle { get; set; }
 
     public int IDMunicipio { get; set; }
-
-    public int IDLocalidad { get; set; }
-
-    public string? cp { get; set; }
-
-    public int id_colonia { get; set; }
-
-    public int IDVia { get; set; }
-
-    public string? id_calle { get; set; }
 
     public string? numext { get; set; }
 
     public string? numint { get; set; }
 
-    public string? telefono { get; set; }
+    public string? IDColonia { get; set; }
+
+    public int IDEstado { get; set; }
+
+    public int IDPais { get; set; } 
+
+   public string? CP { get; set; }
+
+   public string? Telefono { get; set; }
+
+   public int IDRegion { get; set; }
+
+   public int IDRuta { get; set; }
+
+   public int Mza { get; set; }
+
+   public string? lote { get; set; }
+
+
+
+
+
+
+
 }
