@@ -24,10 +24,10 @@ namespace AQUA_CORE.Controllers.Compras
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
         private readonly IPdfServicioCompras _pdfService;
 
-        public ProveedoresController(IRepositorioProveedores repositorioProveedor, 
+        public ProveedoresController(IRepositorioProveedores repositorioProveedor,
             IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago,
-            IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva, 
-            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI, 
+            IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
+            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI,
             IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCompras pdfService, IRespositorioDatosEmpresa datosEmpresaService)
         {
             _repositorioProveedor = repositorioProveedor;
@@ -81,14 +81,14 @@ namespace AQUA_CORE.Controllers.Compras
 
 
             ViewBag.metododepago = metododepago.Descripcion;
-            ViewBag.formapago= formadepago.Descripcion;
+            ViewBag.formapago = formadepago.Descripcion;
             ViewBag.regimenfiscal = regimenfiscal.Descripcion;
             ViewBag.estados = estados.Estado;
             ViewBag.moneda = moneda.ClaveMoneda;
             ViewBag.condicionesdepago = condicionesdepago.Descripcion;
             ViewBag.IVA = IVA.Descripcion;
             ViewBag.pais = pais.Pais;
-           
+
 
 
             if (proveedor == null)
@@ -152,17 +152,17 @@ namespace AQUA_CORE.Controllers.Compras
             {
                 proveedor.Telefonouno = "";
             }
-            if (proveedor.Telefonodos== null)
+            if (proveedor.Telefonodos == null)
             {
                 proveedor.Telefonodos = "";
             }
 
-            if(proveedor.NoInt==null)
+            if (proveedor.NoInt == null)
             {
                 proveedor.NoInt = "";
             }
-                await _repositorioProveedor.CrearAsync(proveedor);
-                return RedirectToAction(nameof(Index));
+            await _repositorioProveedor.CrearAsync(proveedor);
+            return RedirectToAction(nameof(Index));
 
 
         }
@@ -202,7 +202,7 @@ namespace AQUA_CORE.Controllers.Compras
             ViewBag.IDUsoCFDI = listauso;
 
 
-          
+
 
             return View(proveedor);
         }
@@ -231,19 +231,19 @@ namespace AQUA_CORE.Controllers.Compras
             }
 
             try
-                {
-                    await _repositorioProveedor.ModificarAsync(proveedor);
-                }
-                catch (Exception ex)
-                {
-                    // Manejo de errores
-                    ModelState.AddModelError(string.Empty, "Error al actualizar el proveedor.");
-                    Console.WriteLine(ex.Message);
-                }
-                return RedirectToAction(nameof(Index));
-         
+            {
+                await _repositorioProveedor.ModificarAsync(proveedor);
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ModelState.AddModelError(string.Empty, "Error al actualizar el proveedor.");
+                Console.WriteLine(ex.Message);
+            }
+            return RedirectToAction(nameof(Index));
 
-     
+
+
         }
 
         // GET: Proveedores/Delete/5

@@ -28,7 +28,7 @@ namespace AQUA_CORE.Controllers.Padron
             var usuarios = await _repoVUsuarios.ObtenerListadoUsuario();
 
             // Mapear a ViewModel si es necesario
-            
+
 
             return View(usuarios);
         }
