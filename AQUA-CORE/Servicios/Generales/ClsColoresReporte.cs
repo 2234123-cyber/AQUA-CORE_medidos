@@ -13,6 +13,8 @@ namespace SIAAPI.Reportes
     {
         public DeviceRgb color { get; set; }
 
+        List<string> colores = new List<string>();
+
         public ClsColoresReporte(string _color)
         {
             if (_color == "Cafe")
@@ -57,6 +59,9 @@ namespace SIAAPI.Reportes
             {
                 color = new DeviceRgb(0, 255, 0);
             }
+
+            colores.Add("Cafe");
+           
         }
 
         public ClsColoresReporte(Color _color)
