@@ -2,7 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace AQUA_CORE.Models.Compras
+namespace AQUA_CORE.Models
 {
     public class detrecepcion
     {
@@ -73,4 +73,88 @@ namespace AQUA_CORE.Models.Compras
 
         public string Lote { get; set; }
     }
+
+
+
+
+    public class vdetrecepcion
+    {
+
+
+        [Key]
+
+
+        public int iddetrecepcion { get; set; }
+
+        public int idrecepcion { get; set; }
+
+
+
+
+        public string Concepto { get; set; }
+
+
+
+
+        public decimal cantidad { get; set; }
+
+
+
+        public decimal costo { get; set; }
+
+        public decimal cantidadPedida { get; set; }
+
+
+
+        public decimal descuento { get; set; }
+
+
+
+
+        public decimal importe { get; set; }
+
+
+
+
+        public bool iva { get; set; }
+
+
+
+
+        public decimal importeiva { get; set; }
+
+
+
+
+
+        public decimal importetotal { get; set; }
+
+
+
+
+        public string nota { get; set; }
+
+
+
+
+        public string almacen { get; set; }
+
+
+
+
+        public decimal suministro { get; set; }
+
+
+
+        public string lote { get; set; }
+
+
+        public string status { get; set; }
+
+
+
+    }
+
+
+
 }

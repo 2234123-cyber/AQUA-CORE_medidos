@@ -55,6 +55,7 @@ namespace AQUA_CORE.Controllers.Compras
         private readonly IPdfServicioCompras _pdfService;
         private readonly IRepositorioCarritoRecepcion _repositorioCarritoRe;
         private readonly IRepositorioDetrecepcion _repositorioDetrecepcion;
+        private readonly IRepositorioMotivoCancelaciones _repositorioMotivoCancelaciones;
 
 
         public EncRecepcion(IRepositorioEncrecepcion RepositorioEncrecepcion, IRepositorioProveedores RepositorioProveedor, IRepositorioencordencompra Repositorioencordencompra, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion Repositoriodetrequisicion,
@@ -63,7 +64,7 @@ namespace AQUA_CORE.Controllers.Compras
             IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioResumenT repositorioTotales,
             IRepositorioConceptos repositorioConceptos, IRepositorioCarritoRequi repositorioCarritoR, IRepositorioInventario repositorioInventario, IRepositorioMovimientosKardex movimientosKardex,
             IRepositorioFolioCompras repositorioFolioCompras, IRepositorioElementosOC repositorioElementosOC,
-            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCompras pdfService, IRespositorioDatosEmpresa datosEmpresaService, IRepositorioCarritoRecepcion repositorioCarritoRe, IRepositorioDetrecepcion repositorioDetrecepcion)
+            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCompras pdfService, IRespositorioDatosEmpresa datosEmpresaService, IRepositorioCarritoRecepcion repositorioCarritoRe, IRepositorioDetrecepcion repositorioDetrecepcion, IRepositorioMotivoCancelaciones repositorioMotivoCancelaciones)
         {
 
             this._repositorioEncrecepcion = RepositorioEncrecepcion;
@@ -89,6 +90,7 @@ namespace AQUA_CORE.Controllers.Compras
             _pdfService = pdfService;
             _repositorioCarritoRe = repositorioCarritoRe;
             _repositorioDetrecepcion = repositorioDetrecepcion;
+            this._repositorioMotivoCancelaciones = repositorioMotivoCancelaciones;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, string searchSerie, string searchFecha, string searchStatus, int page = 1, int pageSize = 10)
@@ -437,23 +439,6 @@ namespace AQUA_CORE.Controllers.Compras
 
 
 
-        public async Task<IActionResult> Detalles(int id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var rutaDetalle = await _repositorioEncrecepcion.ObtenerDetalleAsync(id);
-
-            if (rutaDetalle == null)
-            {
-                return NotFound();
-            }
-
-            return View(rutaDetalle);
-        }
-
 
 
 
@@ -485,24 +470,103 @@ namespace AQUA_CORE.Controllers.Compras
             }
         }
 
-        [HttpPost, ActionName("Cancelar")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ConfirmarCancelacion(int id)
+    
+        public async Task<IActionResult> ConfirmarCancelacion(int id, string motivoCancelacion)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             try
             {
+                // Obtener detalles de la orden de compra
                 var ordenCompra = await _repositorioEncrecepcion.ObtenerDetalleAsync(id);
                 if (ordenCompra == null)
                 {
                     return NotFound();
                 }
 
-                await _repositorioEncrecepcion.CancelarAsync(id);
+                // Obtener los detalles de la orden de compra
+                var detrequi = await _repositorioDetrecepcion.ObtenerListado(id);
+                foreach (detrecepcion d in detrequi)
+                {
+                    var concepto = await _repositorioConceptos.ObtenerDetalleAsync(d.IDConcepto);
+                    try
+                    {
+                        if (concepto.CtrlInventario)
+                        {
+                            decimal existencia = 0;
+                            var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(d.IDConcepto, d.IDAlmacen);
+
+                            // Crear o editar el Inventario
+                            try
+                            {
+                                if (inventario == null) // Si no existe, crear inventario
+                                {
+                                    InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
+                                    {
+                                        IDConcepto = d.IDConcepto,
+                                        IDAlmacen = d.IDAlmacen,
+                                        Existencia = 0,
+                                        PorLlegar = 0,
+                                        Apartado = 0,
+                                        Disponible = 0
+                                    };
+
+                                    await _repositorioInventario.Agregar(inventarioAlmacen);
+                                }
+                                else
+                                {
+                                    existencia = inventario.Existencia;
+
+                                    // Actualizar inventario
+                                    inventario.PorLlegar -= d.Cantidad;
+                                    await _repositorioInventario.Actualizar(inventario);
+                                }
+                            }
+                            catch (Exception er)
+                            {
+                                // Manejar errores en la actualización del inventario
+                            }
+
+                            // Crear el movimiento en el kardex
+                            MovimientosKardex movimientos = new MovimientosKardex
+                            {
+                                Fecha = DateTime.Now,
+                                IDConcepto = d.IDConcepto,
+                                Accion = "Cancelación Recepción",
+                                cantidad = d.Cantidad,
+                                Documento = "Recepción",
+                                NoDocumento = d.IDRecepcion,
+                                Lote = "",
+                                IDAlmacen = d.IDAlmacen,
+                                TipoOperacion = "N/A",
+                                acumulado = existencia,
+                                observacion = "",
+                                Usuario = userId
+                            };
+
+                            await _repositorioKardex.CrearAsync(movimientos);
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        // Manejar errores relacionados con el concepto
+                    }
+                }
+
+                // Guardar el motivo de la cancelación
+                var motivoCancelacionObj = new motivocancelaciones
+                {
+                    iddocumento = id,
+                    documento = "Recepción", // O el tipo de documento correspondiente
+                    motivo = motivoCancelacion,
+                    usuario = userId,
+                    fecha = DateTime.Now
+                };
+
+                await _repositorioMotivoCancelaciones.CrearAsync(motivoCancelacionObj);
+
+                // Cancelar la orden de compra
+                await _repositorioencordencompra.CancelarAsync(id);
 
                 return RedirectToAction(nameof(Index));
             }
@@ -512,7 +576,6 @@ namespace AQUA_CORE.Controllers.Compras
                 return View("Error");
             }
         }
-
 
 
         [HttpPost]
@@ -564,6 +627,21 @@ namespace AQUA_CORE.Controllers.Compras
                 return View("Error");
             }
         }
+
+
+        public async Task<IActionResult> Detalles(int id)
+        {
+            var enc = await _repositorioEncrecepcion.VObtenerDetalle(id);
+
+            var rutaDetalle = await _repositorioEncrecepcion.VObtenerDetalleAsync(id);
+            ViewBag.Detrecep = rutaDetalle;
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var totales = await _repositorioTotales.ObtenerTotalesRequi(id);
+            ViewBag.sumatoria = totales;
+
+            return View(enc);
+        }
+
     }
 
 }

@@ -1,8 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.ComponentModel.DataAnnotations;
 
-namespace AQUA_CORE.Models.Compras
+namespace AQUA_CORE.Models
 {
     public class detdevolucion
     {
@@ -70,4 +71,74 @@ namespace AQUA_CORE.Models.Compras
 
        
     }
+
+
+
+    public class vdetdevolucion
+    {
+
+
+        [Key]
+
+
+        public int iddetdevolucion { get; set; }
+
+        public int iddevolucion { get; set; }
+
+
+
+
+        public string Concepto { get; set; }
+
+
+
+
+        public decimal cantidad { get; set; }
+
+
+
+        public decimal costo { get; set; }
+
+    
+
+
+
+        public decimal importe { get; set; }
+
+
+
+
+
+
+        public decimal importeiva { get; set; }
+
+
+
+
+
+        public decimal importetotal { get; set; }
+
+
+
+
+        public string nota { get; set; }
+
+
+
+
+        public string almacen { get; set; }
+
+
+
+
+        public string lote { get; set; }
+
+
+
+        public string status { get; set; }
+
+      
+
+    }
+
 }

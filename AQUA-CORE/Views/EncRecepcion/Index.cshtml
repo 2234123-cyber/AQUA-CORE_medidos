@@ -28,7 +28,11 @@
                 @using (Html.BeginForm("Index", "EncRecepcion", FormMethod.Get))
                 {
                     <div class="row mb-3">
-                       
+
+                        <div class="col-md-3">
+                            <label for="searchString">No.Recepción</label>
+                            <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" />
+                        </div>
                         <div class="col-md-3">
                             <label for="searchFecha">Fecha</label>
                             <input type="date" name="searchFecha" class="form-control" value="@ViewBag.CurrentFecha" />
@@ -176,6 +180,7 @@
                                                     <i class="fas fa-times-circle"></i> Cancelar
                                                 </a>
                                             }
+
 
                                             <a asp-action="GenerarReportePDFOrdenCompra" asp-route-id="@item.idrecepcion" class="btn btn-danger" title="Descargar PDF">
                                                 <i class="fas fa-file-pdf"></i>

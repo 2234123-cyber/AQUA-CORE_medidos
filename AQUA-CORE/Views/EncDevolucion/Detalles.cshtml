@@ -1,0 +1,149 @@
+﻿@model AQUA_CORE.Models.Compras.vencdevolucion
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_Layoutcompras.cshtml";
+}
+<div class="table-vigma-container">
+    <div class="card-mt">
+
+        <h3>Detalles de la Devolución @Model.iddevolucion</h3>
+
+        <div>
+            <br />
+            <div class="row">
+                <div class="columna col-md-4 col-sm-1">
+                    <dl>
+
+
+
+                        <dt><strong>Proveedor</strong></dt>
+                        <dd>@Model.Proveedor</dd>
+
+                        <dt><strong>Fecha</strong></dt>
+                        <dd>@Model.Fecha</dd>
+
+                  
+
+                        <dt><strong>Uso CFDI</strong></dt>
+                        <dd>@Model.UsoCFDI</dd>
+                    </dl>
+                </div>
+
+                <div class="columna col-md-4 col-sm-1">
+                    <dl>
+                        <dt><strong>Forma de Pago</strong></dt>
+                        <dd>@Model.FormaPago</dd>
+
+                        <dt><strong>Método Pago</strong></dt>
+                        <dd>@Model.MetodoPago</dd>
+
+
+                        <dt><strong>Codiciones Pago</strong></dt>
+                        <dd>@Model.CondicionesPago</dd>
+
+
+                        <dt><strong>Observación</strong></dt>
+                        <dd>@Model.Observacion</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table-vigma" width: 100%;>
+                <thead class="table-dark" width: 100%;>
+                    <tr>
+                        <th>Concepto</th>
+
+                        <th>Nota</th>
+
+                        <th>Cantidad</th>
+                        <th>Precio</th>
+                        <th>Importe</th>
+                        <th>IVA</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        foreach (vdetdevolucion item in ViewBag.Detdebo)
+                        {
+
+
+                            <tr>
+                                <td>@item.Concepto</td>
+
+                                <td>@item.nota</td>
+
+                                <td>@item.cantidad</td>
+                                <td>@string.Format("{0:C}", item.costo)</td>
+                                <td>@string.Format("{0:C}", item.importe)</td>
+                                <td>@string.Format("{0:C}", item.importeiva)</td>
+                                <td>@string.Format("{0:C}", item.importetotal)</td>
+                            </tr>
+
+                        }
+                    }
+
+                </tbody>
+            </table>
+        </div>
+        <br>
+
+
+        <div class="table-responsive vigma-container">
+            <table class="table-vigma" width: 100%;>
+                <thead class="table-dark" width: 100%;>
+                    <tr>
+                        <th>
+                            Subtotal
+                        </th>
+                        <th>
+                            IVA
+                        </th>
+                        <th>
+                            Total
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var itemresumen in ViewBag.sumatoria)
+                    {
+
+                        <tr>
+
+                            <td class="col-lg-1">
+
+                                @String.Format("{0:C}", itemresumen.Subtotal)
+                            </td>
+                            <td class="col-lg-1">
+                                @String.Format("{0:C}", itemresumen.IVA)
+
+                            </td>
+                            <td class="col-lg-1">
+                                @String.Format("{0:C}", itemresumen.Total)
+
+                            </td>
+                            @*<td class="col-lg-1">
+                        @String.Format("{0:C}", itemresumen.TotalenPesos)
+                        </td>*@
+
+                        </tr>
+                    }
+                </tbody>
+
+
+            </table>
+
+            <h5 align="right">Elaboró: @Model.Usuario</h5>
+            <p>
+                <a asp-action="Index" asp-controller="EncDevolucion" class="btn btn-outline-primary">
+                    <span class="fa fa-arrow-left fa-3x" aria-hidden="true" title="Regresar"></span>
+                </a>
+            </p>
+
+        </div>
+
+
+    </div>
+</div>

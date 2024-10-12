@@ -48,7 +48,7 @@ namespace AQUA_CORE.Controllers
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = listadoRegion.OrderBy(e => e.IDMovimiento).Count(); // Total number of elements
+            int count = listadoRegion.OrderBy(e => e.idmotivo).Count(); // Total number of elements
 
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
@@ -79,13 +79,6 @@ namespace AQUA_CORE.Controllers
 
             return RedirectToAction("Index");
         }
-
-       
-
-
-        
-
-
      
 
 

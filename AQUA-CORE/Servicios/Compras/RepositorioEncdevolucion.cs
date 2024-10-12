@@ -27,6 +27,10 @@ namespace AQUA_CORE.Servicios
 
         Task<encdevolucion> ObtenerOrdenPorIdAsync(int id);
 
+
+        Task<vencdevolucion> VObtenerDetalle(int id);
+
+        Task<IEnumerable<vdetdevolucion>> VObtenerDetalleAsync(int id);
     }
 
     public class RepositorioEncdevolucion : IRepositorioEncdevolucion
@@ -421,6 +425,117 @@ namespace AQUA_CORE.Servicios
 
             return orden;
         }
+
+
+
+        public async Task<vencdevolucion> VObtenerDetalle(int id)
+        {
+            vencdevolucion encrequi = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vencdevolucion WHERE iddevolucion = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                encrequi = new vencdevolucion
+
+                                {
+                                    iddevolucion = (int)reader["iddevolucion"],
+                                    Fecha = (DateTime)reader["Fecha"],
+                                    Proveedor = (string)reader["Proveedor"],
+                                    FormaPago = (string)reader["FormaPago"],
+                                    Observacion = (string)reader["Observacion"],
+                                    Subtotal = (decimal)reader["Subtotal"],
+                                    IVA = (decimal)reader["IVA"],
+                                    Total = (decimal)reader["Total"],
+                                    MetodoPago = (string)reader["MetodoPago"],
+                                    CondicionesPago = (string)reader["CondicionesPago"],
+                                    Status = (string)reader["Status"],
+                                    Usuario = (string)reader["Usuario"],
+                                    TipoCambio = (decimal)reader["TipoCambio"],
+                                    UsoCFDI = (string)reader["UsoCFDI"]
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return encrequi;
+        }
+
+
+
+
+        public async Task<IEnumerable<vdetdevolucion>> VObtenerDetalleAsync(int id)
+        {
+            List<vdetdevolucion> listado = new List<vdetdevolucion>();
+
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vdetdevolucion WHERE iddevolucion =" + id;
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                vdetdevolucion objCarritoC = new vdetdevolucion
+
+                                {
+                                    iddetdevolucion = (int)reader["iddetdevolucion"],
+                                    iddevolucion = (int)reader["iddevolucion"],
+                                    Concepto = (string)reader["Concepto"],
+                                    cantidad = reader.GetDecimal(reader.GetOrdinal("cantidad")),
+                                    costo = reader.GetDecimal(reader.GetOrdinal("costo")),
+                                    importe = reader.GetDecimal(reader.GetOrdinal("importe")),
+                                    importeiva = reader.GetDecimal(reader.GetOrdinal("importeiva")),
+                                    importetotal = reader.GetDecimal(reader.GetOrdinal("importetotal")),
+                                    nota = (string)reader["nota"],
+                                    almacen = (string)reader["almacen"],
+                                    status = (string)reader["status"],
+                                    lote = (string)reader["lote"]
+
+                                };
+
+                                listado.Add(objCarritoC);
+                            }
+                        }
+                    }
+
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+
+
 
 
     }

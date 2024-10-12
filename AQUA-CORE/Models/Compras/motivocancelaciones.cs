@@ -9,71 +9,37 @@ namespace AQUA_CORE.Models.Compras
         [Key]
 
         [Required(ErrorMessage = "El campo IDMovimiento es requerido")]
-        public int IDMovimiento { get; set; }
+        public int idmotivo { get; set; }
 
        
 
-        [Required(ErrorMessage = "El campo Fecha es requerido")]
-        public DateTime Fecha { get; set; }
-
-
-
+       
         [Display(Name = "ID Concepto")]
         [Required(ErrorMessage = "El campo ID Concepto es requerido")]
-        public int IDConcepto { get; set; }
+        public int iddocumento { get; set; }
 
 
 
         [Required(ErrorMessage = "El campo Accion es requerido")]
-        public string Accion { get; set; }
+        public string documento { get; set; }
 
 
-
-        [Display(Name = "Cantidad")]
-        [Required(ErrorMessage = "El campo cantidad es requerido")]
-        public decimal cantidad { get; set; }
 
 
 
         [Required(ErrorMessage = "El campo Documento es requerido")]
-        public string Documento { get; set; }
+        public string motivo { get; set; }
+ 
 
 
+        [Display(Name = "Usuario")]
+        [Required(ErrorMessage = "El campo usuario es requerido")]
+        public string usuario { get; set; }
 
 
-        [Required(ErrorMessage = "El campo NoDocumento es requerido")]
-        public int NoDocumento { get; set; }
+        [Display(Name = "Fecha")]
+        [Required(ErrorMessage = "El campo Fecha es requerido")]
+        public DateTime fecha { get; set; }
 
-
-
-        [Required(ErrorMessage = "El campo Lote es requerido")]
-        public string Lote { get; set; }
-
-
-
-        [Required(ErrorMessage = "El campo ID Almacen es requerido")]
-        public int IDAlmacen { get; set; }
-
-
-        [Display(Name = "Tipo Operacion")]
-        [Required(ErrorMessage = "El campo TipoOperacion es requerido")]
-        public string TipoOperacion { get; set; }
-
-
-
-        [Display(Name = "Acumulado")]
-        [Required(ErrorMessage = "El campo acumulado es requerido")]
-        public decimal acumulado { get; set; }
-
-
-
-        [Display(Name = "Observacion")]
-        [Required(ErrorMessage = "El campo observacion es requerido")]
-        public string observacion { get; set; }
-
-
-
-        [Required(ErrorMessage = "El campo Usuario es requerido")]
-        public string Usuario { get; set; }
     }
 }
