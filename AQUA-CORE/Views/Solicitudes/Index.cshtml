@@ -54,7 +54,7 @@
                                         <a asp-action="Suspender" asp-route-id="@item.IDSolicitud" class="btn btn-danger">Rechazar</a>
                                         <a asp-action="Activar" asp-route-id="@item.IDSolicitud" class="btn btn-success">Autorizar</a>
                                     }
-                                  
+                                    <a asp-action="GenerarSolicitudPDf" asp-route-id="@item.IDSolicitud" class="btn btn-outline-danger">Imprimir</a>
                                 </td>
                             </tr>
                         }
