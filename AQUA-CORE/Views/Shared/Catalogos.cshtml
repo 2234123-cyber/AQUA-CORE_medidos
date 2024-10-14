@@ -44,16 +44,22 @@
                                 Padron de Usuarios
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="CPaises" asp-action="Index">Paises</a></li>
-                                <li><a class="dropdown-item" asp-controller="CEstado" asp-action="Index">Estados</a></li>
-                                <li><a class="dropdown-item" asp-controller="CMunicipios" asp-action="Index">Municipios</a></li>
-
-                                <li><a class="dropdown-item" asp-controller="Comunidades" asp-action="Index">Comunidades</a></li>
-                                <li><a class="dropdown-item" asp-controller="CColonias" asp-action="Index">Colonias</a></li>
-                                <li><a class="dropdown-item" asp-controller="Ccalle" asp-action="Index">Calles</a></li>
-
-                                <li><a class="dropdown-item" asp-controller="Region" asp-action="Index">Regiones</a></li>
-                                <li><a class="dropdown-item" asp-controller="Rutas" asp-action="Index">Rutas</a></li>
+                               @*  <li><a class="dropdown-item" asp-controller="CPaises" asp-action="Index">Paises</a></li> *@
+                                <a href="~/CPaises/Index" class="dropdown-item">Paises</a>
+                               @*  <li><a class="dropdown-item" asp-controller="CEstado" asp-action="Index">Estados</a></li> *@
+                                <a href="~/CEstado/Index" class="dropdown-item">Estados</a>
+                                @* <li><a class="dropdown-item" asp-controller="CMunicipios" asp-action="Index">Municipios</a></li> *@
+                                <a href="~/CMunicipios/Index" class="dropdown-item">Municipios</a>
+                               @*  <li><a class="dropdown-item" asp-controller="Comunidades" asp-action="Index">Comunidades</a></li> *@
+                                <a href="~/Comunidades/Index" class="dropdown-item">Comunidades</a>
+                             @*    <li><a class="dropdown-item" asp-controller="CColonias" asp-action="Index">Colonias</a></li> *@
+                                <a href="~/CColonias/Index" class="dropdown-item">Colonias</a>
+                              @*   <li><a class="dropdown-item" asp-controller="Ccalle" asp-action="Index">Calles</a></li> *@
+                                <a href="~/Ccalle/Index" class="dropdown-item">Calles</a>
+                              @*   <li><a class="dropdown-item" asp-controller="Region" asp-action="Index">Regiones</a></li> *@
+                                <a href="~/Region/Index" class="dropdown-item">Regiones</a>
+                              @*   <li><a class="dropdown-item" asp-controller="Rutas" asp-action="Index">Rutas</a></li> *@
+                                <a href="~/Rutas/Index" class="dropdown-item">Rutas</a>
 
                             </ul>
                         </li>
@@ -62,14 +68,20 @@
                                 Lecturas
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="CBrigada" asp-action="Index">Brigadas</a></li>
-
-                                <li><a class="dropdown-item" asp-controller="CLecturistas" asp-action="Index">Lecturistas</a></li>
-                                <li><a class="dropdown-item" asp-controller="Situacion" asp-action="Index">Situaciones</a></li>
-                                <li><a class="dropdown-item" asp-controller="Algoritmos" asp-action="Index">Algoritmos</a></li>
-                                <li><a class="dropdown-item" asp-controller="CMarcasmedidor" asp-action="Index">Marcas Medidor</a></li>
-                                <li><a class="dropdown-item" asp-controller="CDiametroes" asp-action="Index">Diametro de tomas</a></li>
-                                <li><a class="dropdown-item" asp-controller="UbicacionMedidor" asp-action="Index">Ubicación de medidor</a></li>
+                           @*      <li><a class="dropdown-item" asp-controller="CBrigada" asp-action="Index">Brigadas</a></li> *@
+                                <a href="~/CBrigada/Index" class="dropdown-item">Brigadas</a>
+                             @*    <li><a class="dropdown-item" asp-controller="CLecturistas" asp-action="Index">Lecturistas</a></li> *@
+                                <a href="~/CLecturistas/Index" class="dropdown-item">Lecturistas</a>
+                               @*  <li><a class="dropdown-item" asp-controller="Situacion" asp-action="Index">Situaciones</a></li> *@
+                                <a href="~/Situaciones/Index" class="dropdown-item">Situaciones</a>
+                             @*    <li><a class="dropdown-item" asp-controller="Algoritmos" asp-action="Index">Algoritmos</a></li> *@
+                                <a href="~/Algoritmos/Index" class="dropdown-item">Algoritmos</a>
+                             @*    <li><a class="dropdown-item" asp-controller="CMarcasmedidor" asp-action="Index">Marcas Medidor</a></li> *@
+                                <a href="~/CMarcasmedidor/Index" class="dropdown-item">Marcas Medidor</a>
+                              @*   <li><a class="dropdown-item" asp-controller="CDiametroes" asp-action="Index">Diametro de tomas</a></li> *@
+                                <a href="~/CDiametros/Index" class="dropdown-item">Diametro de tomas</a>
+                               @*  <li><a class="dropdown-item" asp-controller="UbicacionMedidor" asp-action="Index">Ubicación de medidor</a></li> *@
+                                <a href="~/UbicacionMedidor/Index" class="dropdown-item">Ubicación de medidor </a>
                             </ul>
                         </li>
                         <li class="nav-item dropdown">
@@ -77,16 +89,23 @@
                                 Contratos
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="CTipoContratoes" asp-action="Index">Tipos de contrato</a></li>
-                                <li><a class="dropdown-item" asp-controller="CEstadopredios" asp-action="Index">Estados del predio</a></li>
-
-                                <li><a class="dropdown-item" asp-controller="EstadosToma" asp-action="Index">Estados de la toma</a></li>
-                                <li><a class="dropdown-item" asp-controller="FormasServicio" asp-action="Index">Forma de servicio</a></li>
-                                <li><a class="dropdown-item" asp-controller="CGiroes" asp-action="Index">Giros</a></li>
+                               @*  <li><a class="dropdown-item" asp-controller="CTipoContratoes" asp-action="Index">Tipos de contrato</a></li> *@
+                                <a href="~/CTipoContratoes/Index" class="dropdown-item">Tipos de contrato </a>  
+@*                                <li><a class="dropdown-item" asp-controller="CEstadopredios" asp-action="Index">Estados del predio</a></li> *@
+                                <a href="~/CEstadospredios/Index" class="dropdown-item">Estados del predio </a>
+                               @*  <li><a class="dropdown-item" asp-controller="EstadosToma" asp-action="Index">Estados de la toma</a></li> *@
+                                <a href="~/EstadosToma/Index" class="dropdown-item">Estados de la toma </a>
+                               @*  <li><a class="dropdown-item" asp-controller="FormasServicio" asp-action="Index">Forma de servicio</a></li> *@
+                                <a href="~/FormasServicio/Index" class="dropdown-item">Forma de servicio </a>
+                            @*     <li><a class="dropdown-item" asp-controller="CGiroes" asp-action="Index">Giros</a></li> *@
+                                <a href="~/CGiroes/Index" class="dropdown-item">Giros </a>
                           
-                                <li><a class="dropdown-item" asp-controller="CTipoUsuarios" asp-action="Index">Tipos de usuario</a></li>
-                                <li><a class="dropdown-item" asp-controller="Roles" asp-action="Index">Tipos de Roles</a></li>
-                                <li><a class="dropdown-item" asp-controller="Oficinas" asp-action="Index">Oficinas</a></li>
+                             @*    <li><a class="dropdown-item" asp-controller="CTipoUsuarios" asp-action="Index">Tipos de usuario</a></li> *@
+                                <a href="~/CTipoUsuarios/Index" class="dropdown-item">Tipos de usuario </a>
+                              @*   <li><a class="dropdown-item" asp-controller="Roles" asp-action="Index">Tipos de Roles</a></li> *@
+                                <a href="~/Roles/Index" class="dropdown-item">Tipos de Roles </a>
+                           @*      <li><a class="dropdown-item" asp-controller="Oficinas" asp-action="Index">Oficinas</a></li> *@
+                                <a href="~/Oficinas/Index" class="dropdown-item">Oficinas </a>
                                 
                             </ul>
                         </li>
@@ -95,13 +114,20 @@
                                 Centro de informacion de servicios
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="CFuentes" asp-action="Index">Fuentes</a></li>
-                                <li><a class="dropdown-item" asp-controller="Direcciones" asp-action="Index" asp-route-page="1">Direcciones</a></li>
-                                <li><a class="dropdown-item" asp-controller="Departamentos" asp-action="Index">Departamentos</a></li>
-                                <li><a class="dropdown-item" asp-controller="conceptos_ordenesservicio" asp-action="Index">Clasificación de Conceptos</a></li>
-                                <li><a class="dropdown-item" asp-controller="MCalle" asp-action="Index">Material Calle</a></li>
-                                <li><a class="dropdown-item" asp-controller="CMaterialToma" asp-action="Index">Material Toma</a></li>
-                                <li><a class="dropdown-item" asp-controller="CMaterialBanqueta" asp-action="Index">Material Banqueta</a></li>
+                               @*  <li><a class="dropdown-item" asp-controller="CFuentes" asp-action="Index">Fuentes</a></li> *@
+                                <a href="~/CFuentes/Index" class="dropdown-item">Fuentes </a>
+@*                                 <li><a class="dropdown-item" asp-controller="Direcciones" asp-action="Index" asp-route-page="1">Direcciones</a></li> *@
+                                <a href="~/Direcciones/Index" class="dropdown-item">Direcciones </a>
+                               @*  <li><a class="dropdown-item" asp-controller="Departamentos" asp-action="Index">Departamentos</a></li> *@
+                                <a href="~/Departamentos/Index" class="dropdown-item">Departamentos </a>
+                                @* <li><a class="dropdown-item" asp-controller="conceptos_ordenesservicio" asp-action="Index">Clasificación de Conceptos</a></li> *@
+                                <a href="~/conceptos_ordenesservicio/Index" class="dropdown-item">Clasificación de Conceptos </a>
+                              @*   <li><a class="dropdown-item" asp-controller="MCalle" asp-action="Index">Material Calle</a></li> *@
+                                <a href="~/MCalle/Index" class="dropdown-item">Material de Calle </a>
+                                @* <li><a class="dropdown-item" asp-controller="CMaterialToma" asp-action="Index">Material Toma</a></li> *@
+                                <a href="~/CMaterialToma/Index" class="dropdown-item">Material Toma </a>
+                              @*   <li><a class="dropdown-item" asp-controller="CMaterialBanqueta" asp-action="Index">Material Banqueta</a></li> *@
+                                <a href="~/CMaterialBanqueta/Index" class="dropdown-item">Material de Banqueta </a>
 
 
                             </ul>
@@ -111,10 +137,13 @@
                                 Compras
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="FolioCompras" asp-action="Index">Folios </a></li>
+                                @* <li><a class="dropdown-item" asp-controller="FolioCompras" asp-action="Index">Folios </a></li> *@
+                                <a href="~/FolioCompras/Index" class="dropdown-item">Folios </a>
 
-                                <li><a class="dropdown-item" asp-controller="PartidasPresupuestales" asp-action="Index">Partidas presupuestales</a></li>
-                                <li><a class="dropdown-item" asp-controller="CMonedas" asp-action="Index">Monedas</a></li>
+                                @* <li><a class="dropdown-item" asp-controller="PartidasPresupuestales" asp-action="Index">Partidas presupuestales</a></li> *@
+                                <a href="~/PartidasPresupuestales/Index" class="dropdown-item">Partidas presupuestales </a>
+                               @*  <li><a class="dropdown-item" asp-controller="CMonedas" asp-action="Index">Monedas</a></li> *@
+                                <a href="~/CMonedas/Index" class="dropdown-item">Monedas</a>
 
                             </ul>
                         </li>
@@ -123,10 +152,14 @@
                                 Cuotas
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="Tarifa" asp-action="Index">Tarifas </a></li>        
-                                <li><a class="dropdown-item" asp-controller="Rubros" asp-action="Index">Rubros</a></li>
-                                <li><a class="dropdown-item" asp-controller="Conceptos" asp-action="Index">Conceptos</a></li>
-                                <li><a class="dropdown-item" asp-controller="c_descuentos" asp-action="Index">Descuentos</a></li>
+                                @* <li><a class="dropdown-item" asp-controller="Tarifa" asp-action="Index">Tarifas </a></li>         *@
+                                 <a href="~/Tarifa/Index" class="dropdown-item">Tarifas</a>
+                               @*  <li><a class="dropdown-item" asp-controller="Rubros" asp-action="Index">Rubros</a></li> *@
+                                <a href="~/Rubros/Index" class="dropdown-item">Rubros </a>
+                              @*   <li><a class="dropdown-item" asp-controller="Conceptos" asp-action="Index">Conceptos</a></li> *@
+                                <a href="~/Conceptos/Index" class="dropdown-item">Conceptos </a>
+                               @*  <li><a class="dropdown-item" asp-controller="c_descuentos" asp-action="Index">Descuentos</a></li> *@
+                                <a href="~/c_descuentos/Index" class="dropdown-item">Descuentos </a>
                             </ul>
                         </li>
                         <li class="nav-item dropdown">
@@ -134,16 +167,24 @@
                                 SAT
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="CTipoivas" asp-action="Index">Tipos de IVA</a></li>
-                                <li><a class="dropdown-item" asp-controller="CUsocfdis" asp-action="Index">Uso del cfdi</a></li>
-                                <li><a class="dropdown-item" asp-controller="CFormapagoes" asp-action="Index">Forma de pago</a></li>
-                                <li><a class="dropdown-item" asp-controller="MetodoPago" asp-action="Index">Metodos de pago</a></li>
+                               @*  <li><a class="dropdown-item" asp-controller="CTipoivas" asp-action="Index">Tipos de IVA</a></li> *@
+                                <a href="~/CTipoivas/Index" class="dropdown-item">Tipoas de IVA </a>
+                               @*  <li><a class="dropdown-item" asp-controller="CUsocfdis" asp-action="Index">Uso del cfdi</a></li> *@
+                                <a href="~/CUsocfdis/Index" class="dropdown-item">Usod del cfdi </a>
+                              @*   <li><a class="dropdown-item" asp-controller="CFormapagoes" asp-action="Index">Forma de pago</a></li> *@
+                                <a href="~/CFormapagoes/Index" class="dropdown-item">Forma de pago </a>
+                              @*   <li><a class="dropdown-item" asp-controller="MetodoPago" asp-action="Index">Metodos de pago</a></li> *@
+                                <a href="~/MetodoPago/Index" class="dropdown-item">Metodos de pago </a>
 
-                                <li><a class="dropdown-item" asp-controller="CCondicionesPago" asp-action="Index">Condiciones de pago </a></li>
-                                <li><a class="dropdown-item" asp-controller="RegimenFiscal" asp-action="Index">Regimen Físcal</a></li>
+                                @* <li><a class="dropdown-item" asp-controller="CCondicionesPago" asp-action="Index">Condiciones de pago </a></li> *@
+                                <a href="~/CCondicionesPago/Index" class="dropdown-item">Condiciones de pago </a>
+                               @*  <li><a class="dropdown-item" asp-controller="RegimenFiscal" asp-action="Index">Regimen Físcal</a></li> *@
+                                <a href="~/RegimenFiscal/Index" class="dropdown-item">Regimen Fiscal </a>
 
-                                <li><a class="dropdown-item" asp-controller="CClaveproductoservicios" asp-action="Index">Clave producto de Servicio SAT</a></li>
-                                <li><a class="dropdown-item" asp-controller="CClaveunidads" asp-action="Index">Clave unidad SAT </a></li>
+                                @* <li><a class="dropdown-item" asp-controller="CClaveproductoservicios" asp-action="Index">Clave producto de Servicio SAT</a></li> *@
+                                <a href="~/CClaveproductoservicios/Index" class="dropdown-item">Clave producto de Servicio SAT </a>
+                               @*  <li><a class="dropdown-item" asp-controller="CClaveunidads" asp-action="Index">Clave unidad SAT </a></li> *@
+                                <a href="~/CClaveunidads/Index" class="dropdown-item">Clave unidad SAT </a>
 
                             </ul>
                         </li>
@@ -152,9 +193,10 @@
                                 Almacén
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdownAlmacen">
-                                <li><a class="dropdown-item" asp-controller="Almacenes" asp-action="Index">Gestión de Almacenes</a></li>
-                                <li><a class="dropdown-item" asp-controller="Almacenistas" asp-action="Index">Gestión de Almacenistas</a></li>
-                               
+                                @* <li><a class="dropdown-item" asp-controller="Almacenes" asp-action="Index">Gestión de Almacenes</a></li> *@
+                                <a href="~/Almacenes/Index" class="dropdown-item">Gestión de Almacenes </a>
+                                @* <li><a class="dropdown-item" asp-controller="Almacenistas" asp-action="Index">Gestión de Almacenistas</a></li> *@
+                                <a href="~/Almacenistas/Index" class="dropdown-item">Gestión de Almacenistas</a>
                             </ul>
                         </li>
 
