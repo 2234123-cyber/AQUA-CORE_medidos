@@ -1,4 +1,4 @@
-﻿@model AQUA_CORE.Models.Compras.VEncrequisicion
+﻿@model AQUA_CORE.Models.Compras.vencrecepcion
 @{
     ViewData["Title"] = "Details";
     Layout = "~/Views/Shared/_Layoutcompras.cshtml";
@@ -6,7 +6,7 @@
 <div class="table-vigma-container">
     <div class="card-mt">
 
-        <h3>Detalles de la Requisición @Model.IDRequisicion</h3>
+        <h3>Detalles de la Recepción @Model.idrecepcion</h3>
 
         <div>
             <br />
@@ -22,8 +22,7 @@
                         <dt><strong>Fecha</strong></dt>
                         <dd>@Model.Fecha</dd>
 
-                        <dt><strong>Fecha Requiere</strong></dt>
-                        <dd>@Model.FechaRequiere</dd>
+             
 
                         <dt><strong>Uso CFDI</strong></dt>
                         <dd>@Model.UsoCFDI</dd>

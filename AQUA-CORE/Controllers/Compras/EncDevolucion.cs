@@ -21,13 +21,15 @@ using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using AQUA_CORE.Models.Compras;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
-using AQUA_CORE.Servicios.Compras;
-using System.Security.Claims;
-using AQUA_CORE.Servicios.Inventario;
 
-namespace AQUA_CORE.Controllers.Compras
+using AQUA_CORE.Models.Compras;
+using System.Security.Claims;
+using AQUA_CORE.Servicios.Compras;
+using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
+using AQUA_CORE.Servicios.Inventario;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
+
+namespace AQUA_CORE.Controllers
 {
     public class EncDevolucion : Controller
     {
@@ -605,6 +607,61 @@ namespace AQUA_CORE.Controllers.Compras
                 ModelState.AddModelError("", $"Error al autorizar la orden de compra: {ex.Message}");
                 return View("Error");
             }
+        }
+
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+                var recepcionVista = await _repositorioEncdevolucion.ObtenerListadoV();
+                var stream = await _repositorioEncdevolucion.GenerarCatalogoExcelAsync(recepcionVista, datosEmpresa.NombreEmpresa);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_Devolución.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Devolución en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFDevolucion(int id)
+        {
+            // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
+            IEnumerable<vencdevolucion> enumerabledevo = await _repositorioEncdevolucion.ObtenerListadoV();
+            List<vencdevolucion> listadodevo = enumerabledevo
+                .Where(r => r.iddevolucion == id)  // Filtrar por el ID de la requisición
+                .ToList();
+            if (listadodevo == null || !listadodevo.Any())
+            {
+                return NotFound($"No se encontró la Devolución con ID {id}");
+            }
+
+            // Obtener los detalles específicos de la Orden Compra actual (ID)
+            IEnumerable<vdetdevolucion> enumerableDetalles = await _repositorioEncdevolucion.VObtenerDetalleAsync(id);
+            List<vdetdevolucion> detallesDevo = enumerableDetalles.ToList();
+
+            if (detallesDevo == null || !detallesDevo.Any())
+            {
+                return NotFound($"No se encontraron detalles para la Devolución con ID {id}");
+            }
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfDevolucion(listadodevo, detallesDevo);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteDevolución.pdf");
         }
 
 

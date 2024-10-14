@@ -2,7 +2,7 @@
 <div style="margin-left:10px;margin-right:10px">
     @model IEnumerable<AQUA_CORE.Models.Compras.vencdevolucion>
     @inject IRepositorioElementosOC _repositorioElementosOC
-    @inject IRepositorioencordencompra _repositorioOC
+    @inject IRepositorioEncdevolucion _repositorioED
     @{
         ViewData["Title"] = "Index";
         Layout = "~/Views/shared/_LayoutCompras.cshtml";
@@ -181,7 +181,7 @@
                                                 </a>
                                             }
 
-                                            <a asp-action="GenerarReportePDFOrdenCompra" asp-route-id="@item.iddevolucion" class="btn btn-danger" title="Descargar PDF">
+                                            <a asp-action="GenerarReportePDFDevolucion" asp-route-id="@item.iddevolucion" class="btn btn-danger" title="Descargar PDF">
                                                 <i class="fas fa-file-pdf"></i>
                                             </a>
                                         }

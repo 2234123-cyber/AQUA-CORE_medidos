@@ -2,6 +2,7 @@
 using AQUA_CORE.Models.Compras;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
+using iText.StyledXmlParser.Jsoup.Select;
 using MySqlConnector;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
@@ -9,7 +10,7 @@ using OfficeOpenXml.Style;
 using Document = iText.Layout.Document;
 
 
-namespace AQUA_CORE.Servicios
+namespace AQUA_CORE.Servicios.Compras
 {
 
     public interface IRepositorioEncdevolucion
@@ -31,6 +32,9 @@ namespace AQUA_CORE.Servicios
         Task<vencdevolucion> VObtenerDetalle(int id);
 
         Task<IEnumerable<vdetdevolucion>> VObtenerDetalleAsync(int id);
+
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vencdevolucion> encdevolucion, string nombreEmpresa);
+
     }
 
     public class RepositorioEncdevolucion : IRepositorioEncdevolucion
@@ -534,6 +538,114 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
+
+
+
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vencdevolucion> encdevolucion, string nombreEmpresa)
+        {
+            try
+            {
+                using (var package = new ExcelPackage())
+                {
+                    var worksheet = package.Workbook.Worksheets.Add("Catalogo De Devolución");
+                    string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
+                    // Establecer el título
+                    worksheet.Cells["A1:N1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "Listado Devolución";
+                    worksheet.Cells["A1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1"].Style.Font.Size = 14;
+                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A1"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A1"].Style.Border.Top.Style = ExcelBorderStyle.Thin;
+                    worksheet.Cells["A1"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer la fecha
+                    worksheet.Cells["A2:N2"].Merge = true;
+                    worksheet.Cells["A2"].Value = fechaActual;
+                    worksheet.Cells["A2"].Style.Font.Bold = true;
+                    worksheet.Cells["A2"].Style.Font.Size = 10;
+                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A2"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A2"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer el nombre de la organización
+                    worksheet.Cells["A3:N3"].Merge = true;
+                    worksheet.Cells["A3"].Value = nombreEmpresa;
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.Font.Size = 10;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A3"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A3"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Encabezados de columnas
+                    worksheet.Cells[5, 1].Value = "Fecha";
+                    worksheet.Cells[5, 2].Value = "Observacion";
+                    worksheet.Cells[5, 3].Value = "Usuario";
+                    worksheet.Cells[5, 4].Value = "Documento Factura";
+                    worksheet.Cells[5, 5].Value = "Subtotal";
+                    worksheet.Cells[5, 6].Value = "IVA";
+                    worksheet.Cells[5, 7].Value = "TOTAL";
+                    worksheet.Cells[5, 8].Value = "Proveedor";
+                    worksheet.Cells[5, 9].Value = "Metodo Pago";
+                    worksheet.Cells[5, 10].Value = "Forma Pago";
+                    worksheet.Cells[5, 11].Value = "Condiciones Pago";
+                    worksheet.Cells[5, 12].Value = "Uso CFDI";
+                    worksheet.Cells[5, 13].Value = "Tipo Cambio";
+                    worksheet.Cells[5, 14].Value = "Status";
+
+
+
+                    // Establecer estilo para el encabezado
+                    using (var range = worksheet.Cells["A5:N5"])
+                    {
+                        range.Style.Font.Bold = true;
+                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                        range.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                        range.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                    }
+
+                    // se Rellena la hoja de trabajo con los datos de la vista de comunidades
+                    int row = 6;
+                    foreach (var dev in encdevolucion)
+                    {
+                        worksheet.Cells[row, 1].Value = dev.Fecha.ToString("yyyy-MM-dd"); ;
+                        worksheet.Cells[row, 2].Value = dev.Observacion;
+                        worksheet.Cells[row, 3].Value = dev.Usuario;
+                        worksheet.Cells[row, 4].Value = dev.documentofactura;
+                        worksheet.Cells[row, 5].Value = dev.Subtotal;
+                        worksheet.Cells[row, 6].Value = dev.IVA;
+                        worksheet.Cells[row, 7].Value = dev.Total;
+                        worksheet.Cells[row, 8].Value = dev.Proveedor;
+                        worksheet.Cells[row, 9].Value = dev.MetodoPago;
+                        worksheet.Cells[row, 10].Value = dev.FormaPago;
+                        worksheet.Cells[row, 11].Value = dev.CondicionesPago;
+                        worksheet.Cells[row, 12].Value = dev.UsoCFDI;
+                        worksheet.Cells[row, 13].Value = dev.TipoCambio;
+                        worksheet.Cells[row, 14].Value = dev.Status;
+
+                        row++;
+                    }
+
+                    // Ajustar el tamaño de las columnas
+                    worksheet.Cells.AutoFitColumns();
+
+                    // Guardar el paquete Excel en un flujo de memoria
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    return stream;
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejar excepciones
+                throw new Exception("Error al generar el catálogo de Devolución en Excel", ex);
+            }
+        }
 
 
 
