@@ -2,7 +2,7 @@
 <div style="margin-left:10px;margin-right:10px">
     @model IEnumerable<AQUA_CORE.Models.Compras.vencdevolucion>
     @inject IRepositorioElementosOC _repositorioElementosOC
-    @inject IRepositorioencordencompra _repositorioOC
+    @inject IRepositorioEncdevolucion _repositorioED
     @{
         ViewData["Title"] = "Index";
         Layout = "~/Views/shared/_LayoutCompras.cshtml";
@@ -12,7 +12,7 @@
 
     <div class="table-vigma-container">
         <div class="card-mt">
-            <div class="card-header">Recepción</div>
+            <div class="card-header">Devolución</div>
             <div class="card-body">
 
                 <div class="mt-3">
@@ -29,6 +29,10 @@
                 {
                     <div class="row mb-3">
 
+                        <div class="col-md-3">
+                            <label for="searchString">No.Devolución</label>
+                            <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" />
+                        </div>
                         <div class="col-md-3">
                             <label for="searchFecha">Fecha</label>
                             <input type="date" name="searchFecha" class="form-control" value="@ViewBag.CurrentFecha" />
@@ -177,7 +181,7 @@
                                                 </a>
                                             }
 
-                                            <a asp-action="GenerarReportePDFOrdenCompra" asp-route-id="@item.iddevolucion" class="btn btn-danger" title="Descargar PDF">
+                                            <a asp-action="GenerarReportePDFDevolucion" asp-route-id="@item.iddevolucion" class="btn btn-danger" title="Descargar PDF">
                                                 <i class="fas fa-file-pdf"></i>
                                             </a>
                                         }

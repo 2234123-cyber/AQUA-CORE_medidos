@@ -124,10 +124,19 @@
                     <dd>
                     </dl>
 
-                <form asp-action="Cancelar" asp-route-id="@Model.IDRecepcion" method="post">
-            <input type="submit" value="Cancelar" class="btn btn-danger" /> |
-            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
-        </form>
+                <form asp-action="ConfirmarCancelacion" method="post" class="p-4 bg-light border rounded">
+                    <input type="hidden" name="id" value="@Model.IDRecepcion" />
+
+                    <div class="mb-3">
+                        <label for="motivoCancelacion" class="form-label fw-bold">Motivo de Cancelación:</label>
+                        <textarea id="motivoCancelacion" name="motivoCancelacion" class="form-control" rows="4" placeholder="Describe el motivo de la cancelación" required></textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <button type="submit" class="btn btn-danger">Confirmar Cancelación</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Regresar</a>
+                    </div>
+                </form>
     </div>
 </div>
     </div>

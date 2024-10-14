@@ -27,6 +27,7 @@ namespace AQUA_CORE.Servicios
 
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VEncrequisicion> Encrequisicion, string nombreEmpresa);
 
+
     }
 
     public class RepositorioEncrequisicion : IRepositorioEncrequisicion
