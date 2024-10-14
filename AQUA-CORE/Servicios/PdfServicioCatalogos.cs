@@ -330,12 +330,61 @@ namespace AQUA_CORE.Servicios
             document.Add(imagen);
         }
 
+        //private async Task AddEncabezadoEmpresaContent(Document document)
+        //{
+
+        //    var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+
+        //    ColordeReporte = new ClsColoresReporte(datosEmpresa.ColorReporte).color;
+        //    // Definir el tamaño de la fuente
+        //    PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+        //    float fontSize12 = 12;
+        //    float fontSize10 = 10;
+        //    float fontSize8 = 8;
+
+        //    // Crear una tabla con una columna
+
+        //    Table tableEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
+
+        //    // Agregar los encabezados de está tabla en particular
+        //    Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+        //    tableEncabezado.AddHeaderCell(cell);
+
+
+        //    Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.DomicilioEmpresa},{datosEmpresa.ColoniaEmpresa},{datosEmpresa.CodPostalEmpresa},{datosEmpresa.PoblacionEmpresa}").SetFont(font).SetFontSize(fontSize10).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+        //    tableEncabezado.AddHeaderCell(cell2);
+
+
+        //    Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+        //    tableEncabezado.AddHeaderCell(cell3);
+
+
+
+
+        //    // Se crea un contenedor al que se agrega la tabka y despues se agrega el contenedor al documento
+        //    Div divEnc = new Div().Add(tableEncabezado);
+        //    divEnc.SetFixedPosition(160, 680, 450); // X, Y, Width (ajustar según sea necesario)
+
+        //    document.Add(divEnc);
+
+        //}
         private async Task AddEncabezadoEmpresaContent(Document document)
         {
-
             var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
 
-            ColordeReporte = new ClsColoresReporte(datosEmpresa.ColorReporte).color;
+            // Verifica que ColorReporte no sea NULL antes de crear la instancia de ClsColoresReporte
+            ClsColoresReporte colorReporte = null;
+            if (!string.IsNullOrEmpty(datosEmpresa.ColorReporte))
+            {
+                colorReporte = new ClsColoresReporte(datosEmpresa.ColorReporte);
+            }
+            else
+            {
+                // Manejar el caso donde ColorReporte es NULL o vacío
+                // Puedes establecer un color predeterminado o lanzar una excepción según tu necesidad
+                colorReporte = new ClsColoresReporte("Desconocido"); // Color por defecto
+            }
+
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
             float fontSize12 = 12;
@@ -343,31 +392,25 @@ namespace AQUA_CORE.Servicios
             float fontSize8 = 8;
 
             // Crear una tabla con una columna
-
             Table tableEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
 
-            // Agregar los encabezados de está tabla en particular
-            Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+            // Agregar los encabezados de esta tabla en particular
+            Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
             tableEncabezado.AddHeaderCell(cell);
 
-
-            Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.DomicilioEmpresa},{datosEmpresa.ColoniaEmpresa},{datosEmpresa.CodPostalEmpresa},{datosEmpresa.PoblacionEmpresa}").SetFont(font).SetFontSize(fontSize10).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+            Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.DomicilioEmpresa}, {datosEmpresa.ColoniaEmpresa}, {datosEmpresa.CodPostalEmpresa}, {datosEmpresa.PoblacionEmpresa}").SetFont(font).SetFontSize(fontSize10).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
             tableEncabezado.AddHeaderCell(cell2);
 
-
-            Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+            Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
             tableEncabezado.AddHeaderCell(cell3);
 
-
-
-
-            // Se crea un contenedor al que se agrega la tabka y despues se agrega el contenedor al documento
+            // Se crea un contenedor al que se agrega la tabla y después se agrega el contenedor al documento
             Div divEnc = new Div().Add(tableEncabezado);
             divEnc.SetFixedPosition(160, 680, 450); // X, Y, Width (ajustar según sea necesario)
 
             document.Add(divEnc);
-
         }
+
 
         private void AddTituloContent(Document document, string tituloReporte)
         {
