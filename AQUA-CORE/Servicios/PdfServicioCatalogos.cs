@@ -382,7 +382,7 @@ namespace AQUA_CORE.Servicios
             {
                 // Manejar el caso donde ColorReporte es NULL o vacío
                 // Puedes establecer un color predeterminado o lanzar una excepción según tu necesidad
-                colorReporte = new ClsColoresReporte("Desconocido"); // Color por defecto
+                colorReporte = new ClsColoresReporte("Azul"); // Color por defecto
             }
 
             // Definir el tamaño de la fuente
