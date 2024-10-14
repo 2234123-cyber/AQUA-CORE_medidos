@@ -13,6 +13,8 @@ namespace SIAAPI.Reportes
     {
         public DeviceRgb color { get; set; }
        public List<string> colores = new List<string>();
+        public string Tonocolor { get; set; }
+        public string NombreColor { get; set; }
 
 
         public ClsColoresReporte(string _color)
