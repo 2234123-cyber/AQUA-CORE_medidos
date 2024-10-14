@@ -393,6 +393,8 @@ namespace AQUA_CORE.Controllers.Solicitudes
             return RedirectToAction(nameof(Index));
         }
 
+
+
         public async Task<IActionResult> GenerarReportePDFSolicitudes()
         {
             // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
@@ -410,6 +412,9 @@ namespace AQUA_CORE.Controllers.Solicitudes
             // Retornar el PDF
             return File(pdfBytes, "application/pdf", "ReporteSolicitudes.pdf");
         }
+
+
+
 
         public async Task<IActionResult> ImprimirCatalogoExcel()
         {
@@ -511,9 +516,12 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 Table tablatitulo = new Table(UnitValue.CreatePointArray(new float[] { 600 })).UseAllAvailableWidth();
 
                 tablatitulo.SetMarginTop ( 80f);
-                var solicitud = _repositorioSolicitud.ObtenerDetalleAsync(id);
+                var solicitud = await _repositorioSolicitud.ObtenerDetalleAsync(id);
+                var tipousuario = await _repositoriotipousuario.ObtenerDetalleAsync(solicitud.IDTipoUsuario);
+                var tipocontrtao = await _repositoriotipocontrato.ObtenerDetalleAsync(solicitud.IDTipoContrato);
+                var estadopredio = await _repositorioestadoredio.ObtenerDetalleAsync(solicitud.IDEstadoPredio);
 
-                Cell celdatitulo = new Cell().Add(new Paragraph("SOLICITUD NO "+ solicitud.Id)).SetBorder(Border.NO_BORDER);
+                Cell celdatitulo = new Cell().Add(new Paragraph("SOLICITUD NO "+ solicitud.IDSolicitud)).SetBorder(Border.NO_BORDER);
                 celdatitulo.SetFont(font);
                 celdatitulo.SetFontSize(fontSize12);
                 celdatitulo.SetBold();
@@ -521,14 +529,35 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 celdatitulo.SetBackgroundColor(ColordeReporte);
 
                 tablatitulo.AddHeaderCell(celdatitulo);
-
-
-
-
                 document.Add(tablatitulo);
 
+               
+                // Crear una tabla para la solicitud
+                Table tablaSolicitud = new Table(UnitValue.CreatePercentArray(new float[] { 1})).UseAllAvailableWidth();
+                tablaSolicitud.SetMarginTop(20f);
+
+                // Agregar datos de la solicitud a la tabla
+                tablaSolicitud.AddCell(new Cell().Add(new Paragraph("Tipo de Usuario: "+ tipousuario.Descripcion )).SetFont(font).SetFontSize(fontSize10).SetBold().SetBorder(Border.NO_BORDER));
+
+                tablaSolicitud.AddCell(new Cell().Add(new Paragraph("Tipo de Contrato:" + tipocontrtao.Descripcion)).SetFont(font).SetFontSize(fontSize10).SetBold().SetBorder(Border.NO_BORDER));
+
+                tablaSolicitud.AddCell(new Cell().Add(new Paragraph("Estado del Predio:" + estadopredio.Descripcion)).SetFont(font).SetFontSize(fontSize10).SetBold().SetBorder(Border.NO_BORDER));
 
 
+                // Agregar la tabla al documento
+                document.Add(tablaSolicitud);
+
+                Table tablaDatosAdicionales = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1 })).UseAllAvailableWidth();
+                tablaDatosAdicionales.SetMarginTop(10f); // Espacio entre las tablas
+
+                // Agregar celdas vacías a la nueva tabla
+                tablaDatosAdicionales.AddCell(new Cell().Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía
+                tablaDatosAdicionales.AddCell(new Cell().Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía
+                tablaDatosAdicionales.AddCell(new Cell().Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía
+                tablaDatosAdicionales.AddCell(new Cell().Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía
+
+                // Agregar la tabla de datos adicionales al documento
+                document.Add(tablaDatosAdicionales);
 
 
                 document.Close();
