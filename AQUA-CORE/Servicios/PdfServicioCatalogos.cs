@@ -327,7 +327,12 @@ namespace AQUA_CORE.Servicios
             imagen.SetFixedPosition(1, 20, 680);
 
             // Agregar la imagen al documento
+            ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
             document.Add(imagen);
+            int r=color.Red;
+            int g= color.Green;
+            int b= color.Blue;
+            ColordeReporte = new DeviceRgb(r,g,b);
         }
 
         //private async Task AddEncabezadoEmpresaContent(Document document)
@@ -373,17 +378,7 @@ namespace AQUA_CORE.Servicios
             var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
 
             // Verifica que ColorReporte no sea NULL antes de crear la instancia de ClsColoresReporte
-            ClsColoresReporte colorReporte = null;
-            if (!string.IsNullOrEmpty(datosEmpresa.ColorReporte))
-            {
-                colorReporte = new ClsColoresReporte(datosEmpresa.ColorReporte);
-            }
-            else
-            {
-                // Manejar el caso donde ColorReporte es NULL o vacío
-                // Puedes establecer un color predeterminado o lanzar una excepción según tu necesidad
-                colorReporte = new ClsColoresReporte("Desconocido"); // Color por defecto
-            }
+            
 
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
