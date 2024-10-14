@@ -299,7 +299,7 @@ namespace SIAAPI.Reportes
                 color = new DeviceRgb(224, 255, 255);
             }
 
-            if (_color == "dark turquoise")
+            if (_color == "Dark Turquoise")
             {
                 color = new DeviceRgb(0, 206, 209);
             }
