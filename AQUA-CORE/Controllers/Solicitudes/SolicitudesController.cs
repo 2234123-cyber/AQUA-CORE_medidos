@@ -3,7 +3,17 @@ using AQUA_CORE.Models.Clientes;
 using AQUA_CORE.Models.Solicitud;
 using AQUA_CORE.Servicios;
 using iText.Commons.Utils;
+using iText.IO.Font.Constants;
+using iText.IO.Image;
+using iText.Kernel.Colors;
+using iText.Kernel.Font;
+using iText.Kernel.Pdf;
+using iText.Layout;
+using iText.Layout.Borders;
+using iText.Layout.Element;
+using iText.Layout.Properties;
 using Microsoft.AspNetCore.Mvc;
+using SIAAPI.Reportes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -431,5 +441,103 @@ namespace AQUA_CORE.Controllers.Solicitudes
             await _repositorioSolicitud.Activar(id);
             return RedirectToAction(nameof(Index));
         }
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> GenerarSolicitudPDf(int id)
+        {
+            using (MemoryStream ms = new MemoryStream())
+            {
+                PdfWriter writer = new PdfWriter(ms);
+                PdfDocument pdf = new PdfDocument(writer);
+                Document document = new Document(pdf, iText.Kernel.Geom.PageSize.LETTER);
+
+                //Ajustar el margen inferior para que no se superoponga con el pié dde página
+                document.SetMargins(50, 50, 70, 50);
+
+                // Cargar la fuente
+                PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+
+                if (datosEmpresa.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
+                {
+                    // Si el logo no se carga correctamente
+                    return null;
+                }
+
+                // Cargar la imagen desde el repositorio centralizado de los datos de la empresa
+                ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
+                Image imagen = new Image(imageData);
+
+                // Ajustar la imagen
+                imagen.ScaleToFit(140, 100);
+                imagen.SetFixedPosition(1, 20, 680);
+
+                // Agregar la imagen al documento
+                ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
+                document.Add(imagen);
+                int r = color.Red;
+                int g = color.Green;
+                int b = color.Blue;
+                DeviceRgb ColordeReporte = new DeviceRgb(r, g, b);
+
+
+                float fontSize12 = 12;
+                float fontSize10 = 10;
+                float fontSize8 = 8;
+
+                // Crear una tabla con una columna
+                Table tableEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
+
+                // Agregar los encabezados de esta tabla en particular
+                Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell);
+
+                Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.DomicilioEmpresa}, {datosEmpresa.ColoniaEmpresa}, {datosEmpresa.CodPostalEmpresa}, {datosEmpresa.PoblacionEmpresa}").SetFont(font).SetFontSize(fontSize10).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell2);
+
+                Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell3);
+
+                // Se crea un contenedor al que se agrega la tabla y después se agrega el contenedor al documento
+                Div divEnc = new Div().Add(tableEncabezado);
+                divEnc.SetFixedPosition(160, 680, 450); // X, Y, Width (ajustar según sea necesario)
+
+                document.Add(divEnc);
+
+                // CARGAR LOS DATOS DE LA SOLICITUD
+                Table tablatitulo = new Table(UnitValue.CreatePointArray(new float[] { 600 })).UseAllAvailableWidth();
+
+                tablatitulo.SetMarginTop ( 80f);
+                var solicitud = _repositorioSolicitud.ObtenerDetalleAsync(id);
+
+                Cell celdatitulo = new Cell().Add(new Paragraph("SOLICITUD NO "+ solicitud.Id)).SetBorder(Border.NO_BORDER);
+                celdatitulo.SetFont(font);
+                celdatitulo.SetFontSize(fontSize12);
+                celdatitulo.SetBold();
+                celdatitulo.SetTextAlignment(TextAlignment.CENTER);
+                celdatitulo.SetBackgroundColor(ColordeReporte);
+
+                tablatitulo.AddHeaderCell(celdatitulo);
+
+
+
+
+                document.Add(tablatitulo);
+
+
+
+
+
+                document.Close();
+                byte[] pdfBytes = ms.ToArray();
+                return File(pdfBytes, "application/pdf", "Solicitud No " + id + ".pdf");
+            }
+            // Generar el reporte PDF
+           
+        }
+
     }
 }
