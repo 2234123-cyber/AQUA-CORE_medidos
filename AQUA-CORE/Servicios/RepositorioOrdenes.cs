@@ -49,7 +49,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE ordenestrabajo SET Status = 'Suspendido' WHERE id = @id";
+                    string updateQuery = @"UPDATE ordenestrabajo SET Status = 'Cancelado' WHERE id = @id";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
@@ -74,7 +74,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE ordenestrabajo SET Status = 'Activo' WHERE id = @id";
+                    string updateQuery = @"UPDATE ordenestrabajo SET Status = 'Aceptado' WHERE id = @id";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
@@ -303,11 +303,11 @@ namespace AQUA_CORE.Servicios
                     string insertQuery = @"INSERT INTO ordenestrabajo 
                                 (NoOrden, Nombre, Direccion, Cuenta, Colonia, Comunidad, Municipio, id_brigada, Tarea, idProblema, id_fuente, id_ubmedidor, 
                                  id_materialcalle, id_materialbanqueta, id_materialtoma, id_departamento, id_marcamedidor, ultFechapago, MontodeudaActual, 
-                                 Resultado, Observacion, Fecha, FechaEjecucion, Esfactibilidad)
+                                 Resultado, Observacion, Fecha, FechaEjecucion, Esfactibilidad, Status)
                                 VALUES 
                                 (@NoOrden, @Nombre, @Direccion, @Cuenta, @Colonia, @Comunidad, @Municipio, @id_brigada, @Tarea, @idProblema, @id_fuente, @id_ubmedidor, 
                                  @id_materialcalle, @id_materialbanqueta, @id_materialtoma, @id_departamento, @id_marcamedidor, @ultFechapago, @MontodeudaActual, 
-                                 @Resultado, @Observacion, @Fecha, @FechaEjecucion, @Esfactibilidad)";
+                                 @Resultado, @Observacion, @Fecha, @FechaEjecucion, @Esfactibilidad, @Status)";
 
                     orden.Fecha = DateTime.Now;
                     string cadenaFecha = orden.Fecha.Value.Year.ToString() + "/" + orden.Fecha.Value.Month.ToString() + "/" + orden.Fecha.Value.Day.ToString();
@@ -339,6 +339,7 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@Fecha", cadenaFecha);
                         insertCommand.Parameters.AddWithValue("@FechaEjecucion", cadenaFecha);
                         insertCommand.Parameters.AddWithValue("@Esfactibilidad", orden.Esfactibilidad);
+                        insertCommand.Parameters.AddWithValue("@Status", orden.Status);
 
 
                         await insertCommand.ExecuteNonQueryAsync();
@@ -383,7 +384,9 @@ namespace AQUA_CORE.Servicios
                                     Observacion = @Observacion, 
                                     Fecha = @Fecha, 
                                     FechaEjecucion = @FechaEjecucion, 
-                                    Esfactibilidad = @Esfactibilidad
+                                    Esfactibilidad = @Esfactibilidad,
+                                    Status =  @Status
+
                                     WHERE id = @id";  // Asegúrate de usar el ID para identificar qué registro actualizar
                         orden.Fecha = DateTime.Now;
                         string cadenaFecha = orden.Fecha.Value.Year.ToString() + "/" + orden.Fecha.Value.Month.ToString() + "/" + orden.Fecha.Value.Day.ToString();
@@ -413,6 +416,7 @@ namespace AQUA_CORE.Servicios
                     updateCommand.Parameters.AddWithValue("@Fecha", cadenaFecha);
                     updateCommand.Parameters.AddWithValue("@FechaEjecucion", orden.FechaEjecucion);
                     updateCommand.Parameters.AddWithValue("@Esfactibilidad", orden.Esfactibilidad);
+                    updateCommand.Parameters.AddWithValue("@Status", orden.Status);
                     updateCommand.Parameters.AddWithValue("@id", orden.id);  // Parámetro para identificar el registro a actualizar
 
                     await updateCommand.ExecuteNonQueryAsync();
@@ -435,19 +439,20 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE ordenestrabajo SET     
-                                    id_brigada = @id_brigada, 
-                                    Resultado = @Resultado, 
-                                    WHERE id = @id";  // Asegúrate de usar el ID para identificar qué registro actualizar
-                    orden.Fecha = DateTime.Now;
-                    string cadenaFecha = orden.Fecha.Value.Year.ToString() + "/" + orden.Fecha.Value.Month.ToString() + "/" + orden.Fecha.Value.Day.ToString();
+                    // Consulta SQL corregida, eliminando la coma adicional antes del WHERE
+                    string updateQuery = @"UPDATE ordenestrabajo 
+                                   SET id_brigada = @id_brigada, 
+                                       Resultado = @Resultado
+                                   WHERE id = @id";  // Correctamente colocada la cláusula WHERE
+
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                      
+                        // Agregar parámetros
                         updateCommand.Parameters.AddWithValue("@id_brigada", orden.id_brigada);
                         updateCommand.Parameters.AddWithValue("@Resultado", orden.Resultado);
                         updateCommand.Parameters.AddWithValue("@id", orden.id);  // Parámetro para identificar el registro a actualizar
 
+                        // Ejecutar la consulta
                         await updateCommand.ExecuteNonQueryAsync();
                     }
                 }
@@ -457,6 +462,7 @@ namespace AQUA_CORE.Servicios
                 Console.WriteLine($"Error al actualizar la orden: {ex.Message}");
             }
         }
+
 
 
         public async Task EliminarAsync(int idOrden)

@@ -7,7 +7,7 @@ namespace AQUA_CORE.Models;
 public partial class usuariocontrato
 {
     public int Clave { get; set; }
-
+   
     public int IDUsuario { get; set; }
 
     public string? CUENTA { get; set; }

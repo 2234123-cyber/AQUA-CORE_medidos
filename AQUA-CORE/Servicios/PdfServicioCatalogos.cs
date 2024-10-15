@@ -18,6 +18,7 @@ using AQUA_CORE.Models.Solicitud;
 using AQUA_CORE.Models.Compras;
 using Microsoft.AspNetCore.Components;
 using OfficeOpenXml;
+using SIAAPI.Reportes;
 
 namespace AQUA_CORE.Servicios
 {
@@ -28,21 +29,21 @@ namespace AQUA_CORE.Servicios
         private readonly IRepositorioCalle repositorioCalle;
         private readonly IPdfServicioCatalogo _pdfService;
         private readonly IRepositorioRegimenFiscal _repositorioRegimenFiscal;
-       
+
         private readonly IRepositorioMetodoPago _repositorioMetodoPago;
         private readonly IRepositorioFormaPago _repositorioFormaPago;
         private readonly IRepositorioCondicionesPago _repositorioCondicionesPago;
         private readonly IRepositorioTipoIvas _repositorioTipoIva;
         private readonly IRepositorioPaises _repositorioPaises;
         private readonly IRepositorioMoneda _repositorioMoneda;
-        private readonly IRepositorioUsuarios _repositoriousuario;
+        private readonly IRepositorioUsuario _repositoriousuario;
         private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
 
-
+        private DeviceRgb ColordeReporte;
 
         public PdfServicioCatalogos(IRespositorioDatosEmpresa repositorioEmpresa, IRepositorioEstados repositorioEstados, IRepositorioCalle repositorioCalle, IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioMetodoPago repositorioMetodoPago,
             IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
-            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI)
+            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuario repositorioUsuario, IRepositorioUsoCFDI repositorioUsoCFDI)
         {
 
 
@@ -50,20 +51,22 @@ namespace AQUA_CORE.Servicios
             this.repositorioEstados = repositorioEstados;
             this.repositorioCalle = repositorioCalle;
             _repositorioRegimenFiscal = repositorioRegimenFiscal;
-   
+
             _repositorioMetodoPago = repositorioMetodoPago;
             _repositorioFormaPago = repositorioFormaPago;
             _repositorioCondicionesPago = repositorioCondicionesPago;
             _repositorioTipoIva = repositorioTipoIva;
             _repositorioPaises = repositorioPaises;
             _repositorioMoneda = repositorioMoneda;
-            _repositoriousuario = repositorioUsuarios;
+            _repositoriousuario = repositorioUsuario;
             _repositorioUsoCFDI = repositorioUsoCFDI;
+            
         }
 
 
         public async Task<byte[]> CreatePdfAsyncItext7<T>(List<T> data)
         {
+
             using (MemoryStream ms = new MemoryStream())
             {
                 PdfWriter writer = new PdfWriter(ms);
@@ -262,7 +265,7 @@ namespace AQUA_CORE.Servicios
                         AddTarifaContent(document, data.Cast<VistaTarifa>().ToList());
                         break;
 
-                       
+
                     case nameof(PartidasPresupuestales):
                         AddTituloContent(document, "Listado de Partidas Presupuestales");
                         AddPartidasPresupuestalesContent(document, data.Cast<PartidasPresupuestales>().ToList());
@@ -289,7 +292,7 @@ namespace AQUA_CORE.Servicios
                         break;
 
 
-                    
+
                     default:
                         throw new ArgumentException("Tipo de datos no soportado");
                 }
@@ -324,14 +327,58 @@ namespace AQUA_CORE.Servicios
             imagen.SetFixedPosition(1, 20, 680);
 
             // Agregar la imagen al documento
+            ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
             document.Add(imagen);
+            int r=color.Red;
+            int g= color.Green;
+            int b= color.Blue;
+            ColordeReporte = new DeviceRgb(r,g,b);
         }
 
+        //private async Task AddEncabezadoEmpresaContent(Document document)
+        //{
+
+        //    var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+
+        //    ColordeReporte = new ClsColoresReporte(datosEmpresa.ColorReporte).color;
+        //    // Definir el tamaño de la fuente
+        //    PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+        //    float fontSize12 = 12;
+        //    float fontSize10 = 10;
+        //    float fontSize8 = 8;
+
+        //    // Crear una tabla con una columna
+
+        //    Table tableEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
+
+        //    // Agregar los encabezados de está tabla en particular
+        //    Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+        //    tableEncabezado.AddHeaderCell(cell);
+
+
+        //    Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.DomicilioEmpresa},{datosEmpresa.ColoniaEmpresa},{datosEmpresa.CodPostalEmpresa},{datosEmpresa.PoblacionEmpresa}").SetFont(font).SetFontSize(fontSize10).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+        //    tableEncabezado.AddHeaderCell(cell2);
+
+
+        //    Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+        //    tableEncabezado.AddHeaderCell(cell3);
+
+
+
+
+        //    // Se crea un contenedor al que se agrega la tabka y despues se agrega el contenedor al documento
+        //    Div divEnc = new Div().Add(tableEncabezado);
+        //    divEnc.SetFixedPosition(160, 680, 450); // X, Y, Width (ajustar según sea necesario)
+
+        //    document.Add(divEnc);
+
+        //}
         private async Task AddEncabezadoEmpresaContent(Document document)
         {
-
             var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
 
+            // Verifica que ColorReporte no sea NULL antes de crear la instancia de ClsColoresReporte
+            
 
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
@@ -340,31 +387,25 @@ namespace AQUA_CORE.Servicios
             float fontSize8 = 8;
 
             // Crear una tabla con una columna
-
             Table tableEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
 
-            // Agregar los encabezados de está tabla en particular
-            Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+            // Agregar los encabezados de esta tabla en particular
+            Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
             tableEncabezado.AddHeaderCell(cell);
 
-
-            Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.DomicilioEmpresa},{datosEmpresa.ColoniaEmpresa},{datosEmpresa.CodPostalEmpresa},{datosEmpresa.PoblacionEmpresa}").SetFont(font).SetFontSize(fontSize10).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+            Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.DomicilioEmpresa}, {datosEmpresa.ColoniaEmpresa}, {datosEmpresa.CodPostalEmpresa}, {datosEmpresa.PoblacionEmpresa}").SetFont(font).SetFontSize(fontSize10).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
             tableEncabezado.AddHeaderCell(cell2);
 
-
-            Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+            Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
             tableEncabezado.AddHeaderCell(cell3);
 
-
-
-
-            // Se crea un contenedor al que se agrega la tabka y despues se agrega el contenedor al documento
+            // Se crea un contenedor al que se agrega la tabla y después se agrega el contenedor al documento
             Div divEnc = new Div().Add(tableEncabezado);
             divEnc.SetFixedPosition(160, 680, 450); // X, Y, Width (ajustar según sea necesario)
 
             document.Add(divEnc);
-
         }
+
 
         private void AddTituloContent(Document document, string tituloReporte)
         {
@@ -375,11 +416,12 @@ namespace AQUA_CORE.Servicios
             float fontSize12 = 12;
             float fontSize10 = 10;
             float fontSize8 = 8;
+            float fontSize6 = 6;
             float fontSize7 = 7;
 
             // Crear una tabla con una columna
 
-            Table tableTitulo = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1})).UseAllAvailableWidth();
+            Table tableTitulo = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1 })).UseAllAvailableWidth();
 
             // Agregar los encabezados de está tabla en particular
             Cell cell = new Cell().Add(new Paragraph("").SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
@@ -391,7 +433,8 @@ namespace AQUA_CORE.Servicios
 
             String fechaActual = DateTime.Now.ToLongDateString();
 
-            Cell cell3 = new Cell().Add(new Paragraph($"Fecha de impresión: {fechaActual}").SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.LEFT)).SetBorder(Border.NO_BORDER); // Centrando el texto
+            Cell cell3 = new Cell().Add(new Paragraph($"Fecha de impresión: {fechaActual}").SetFont(font).SetFontSize(fontSize6).SetTextAlignment(TextAlignment.LEFT)).SetBorder(Border.NO_BORDER); // Centrando el texto
+            cell3.SetHorizontalAlignment( HorizontalAlignment.LEFT);
             tableTitulo.AddHeaderCell(cell3);
 
 
@@ -402,7 +445,7 @@ namespace AQUA_CORE.Servicios
             document.Add(divTit);
 
         }
-        
+
         private void AddAlgoritmosContent(Document document, List<Algoritmos> algoritmosList)
         {
             // Definir el tamaño de la fuente
@@ -419,22 +462,22 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 3, 2, 2})).UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePointArray(new float[] { 300, 200, 100})).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("Descripción").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("Acción").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("Meses").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Descripción").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Acción").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("Meses").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var algoritmo in algoritmosList)
             {
                 table.AddCell(new Cell().Add(new Paragraph(algoritmo.Descrip).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(algoritmo.Accion).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER)); 
+                table.AddCell(new Cell().Add(new Paragraph(algoritmo.Accion).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(algoritmo.nodemeses.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
             }
 
@@ -458,20 +501,20 @@ namespace AQUA_CORE.Servicios
             document.Add(new Paragraph("\n").SetFontSize(12));
 
             // Table
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] {1, 2})).UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2 })).UseAllAvailableWidth();
 
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
-            
+
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("CÓDIGO DEL ESTADO")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("ESTADO")));
 
-            
+
             foreach (var estado in estadoList)
             {
-                
+
 
                 table.AddCell(new Cell().SetTextAlignment(TextAlignment.CENTER)
                     .SetFont(font).SetFontSize(fontSize8).SetBorder(Border.NO_BORDER)
@@ -481,7 +524,7 @@ namespace AQUA_CORE.Servicios
                     .SetFont(font).SetFontSize(fontSize8).SetBorder(Border.NO_BORDER)
                     .Add(new Paragraph(estado.Estado)));
 
-                
+
             }
 
             document.Add(table);
@@ -507,12 +550,12 @@ namespace AQUA_CORE.Servicios
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2, 3 })).UseAllAvailableWidth();
-        
+
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
-           
+
             // Añadir las filas con los datos de la lista
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("CLAVE MUNICIPIO")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("ESTADO")));
@@ -538,7 +581,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-     
+
 
 
 
@@ -558,16 +601,16 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2})).UseAllAvailableWidth();
- 
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2 })).UseAllAvailableWidth();
+
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("COMUNIDAD").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("MUNICIPIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            //table.AddHeaderCell(new Cell().Add(new Paragraph("Descripcion").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("COMUNIDAD").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("MUNICIPIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            //table.AddHeaderCell(new Cell().Add(new Paragraph("Descripcion").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var comunidad in comunidadList)
@@ -599,16 +642,16 @@ namespace AQUA_CORE.Servicios
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2, 2 })).UseAllAvailableWidth();
-   
+
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
 
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE COLONIA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE CODIGO POSTAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE ").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE COLONIA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE CODIGO POSTAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE ").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var colonia in coloniaList)
@@ -623,7 +666,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-       
+
 
 
         private void AddCalleContent(Document document, List<CCalle> calleList)
@@ -642,16 +685,16 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2})).UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2 })).UseAllAvailableWidth();
 
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("NUMERO USUARIOS").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            //table.AddHeaderCell(new Cell().Add(new Paragraph("NomAsentamiento").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("NUMERO USUARIOS").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            //table.AddHeaderCell(new Cell().Add(new Paragraph("NomAsentamiento").SetFont(font).SetFontSize(fontSize10).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var colonia in calleList)
@@ -666,7 +709,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-     
+
 
 
         private void AddRegionContent(Document document, List<Regiones> regionList)
@@ -681,18 +724,18 @@ namespace AQUA_CORE.Servicios
             document.Add(new Paragraph("\n").SetFontSize(12));
             document.Add(new Paragraph("\n").SetFontSize(12));
             document.Add(new Paragraph("\n").SetFontSize(12));
- 
+
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2 })).UseAllAvailableWidth();
 
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE REGION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("REGION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE REGION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("REGION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var colonia in regionList)
@@ -707,7 +750,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-     
+
 
 
         private void AddRutasContent(Document document, List<vrutas> rutaList)
@@ -725,20 +768,20 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2,2,2,2,2,2 })).UseAllAvailableWidth();
-  
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2, 2, 2, 2, 2, 2 })).UseAllAvailableWidth();
+
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("RUTA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("REGION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("TOMA LECTURA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CAPTURA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CALCULO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("APLICACION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CIERRE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("RUTA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("REGION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("TOMA LECTURA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CAPTURA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CALCULO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("APLICACION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CIERRE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var colonia in rutaList)
@@ -758,7 +801,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-      
+
 
 
         private void AddBrigadaContent(Document document, List<CBrigadum> brigadaList)
@@ -779,13 +822,13 @@ namespace AQUA_CORE.Servicios
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2 })).UseAllAvailableWidth();
 
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
- 
+
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("TELEFONO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("TELEFONO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var brigada in brigadaList)
@@ -801,7 +844,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-      
+
 
 
         private void AddLecturistaContent(Document document, List<CLecturista> lecturistaList)
@@ -819,15 +862,15 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2})).UseAllAvailableWidth();
-   
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2 })).UseAllAvailableWidth();
+
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("TELEFONO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("TELEFONO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var lecturista in lecturistaList)
@@ -841,7 +884,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-     
+
 
         private void AddSituacionContent(Document document, List<CSituacion> situacionList)
         {
@@ -859,15 +902,15 @@ namespace AQUA_CORE.Servicios
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2, 2 })).UseAllAvailableWidth();
- 
+
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("SITUACION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("ALGORITMO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("TIPO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("SITUACION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("ALGORITMO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("TIPO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var situacion in situacionList)
@@ -896,18 +939,18 @@ namespace AQUA_CORE.Servicios
             document.Add(new Paragraph("\n").SetFontSize(12));
             document.Add(new Paragraph("\n").SetFontSize(12));
             document.Add(new Paragraph("\n").SetFontSize(12));
-    
+
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2})).UseAllAvailableWidth();
-        
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2 })).UseAllAvailableWidth();
+
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DIGITOS").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DIGITOS").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var marcas in marcasList)
@@ -942,11 +985,11 @@ namespace AQUA_CORE.Servicios
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var diametro in diametroList)
@@ -960,7 +1003,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-    
+
 
 
         private void AddUbicacionContent(Document document, List<CUbicacionMedidor> ubicacionList)
@@ -980,11 +1023,11 @@ namespace AQUA_CORE.Servicios
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var ubi in ubicacionList)
@@ -1019,12 +1062,12 @@ namespace AQUA_CORE.Servicios
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2 })).UseAllAvailableWidth();
 
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE TIPO CONTRATO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE TIPO CONTRATO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var contrato in contratoList)
@@ -1038,7 +1081,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-      
+
 
 
         private void AddEstadopredioContent(Document document, List<CEstadopredio> predioList)
@@ -1053,17 +1096,17 @@ namespace AQUA_CORE.Servicios
             document.Add(new Paragraph("\n").SetFontSize(12));
             document.Add(new Paragraph("\n").SetFontSize(12));
             document.Add(new Paragraph("\n").SetFontSize(12));
- 
+
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
 
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var predio in predioList)
@@ -1077,7 +1120,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-        
+
 
 
         private void AddEstadoTomaContent(Document document, List<EstadosToma> estadotomaList)
@@ -1098,13 +1141,13 @@ namespace AQUA_CORE.Servicios
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2, 3 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("FONDO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("MOSTRAR").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("FONDO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("MOSTRAR").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var toma in estadotomaList)
@@ -1119,7 +1162,7 @@ namespace AQUA_CORE.Servicios
             document.Add(table);
         }
 
-      
+
 
 
         private void AddGiroContent(Document document, List<VCGiro> giroList)
@@ -1137,17 +1180,17 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2, 3, 2})).UseAllAvailableWidth();
-        
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2, 3, 2 })).UseAllAvailableWidth();
+
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CODIGO GIRO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("NUMERO USUARIOS").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("PROMEDIO ANUAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CODIGO GIRO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("NUMERO USUARIOS").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("PROMEDIO ANUAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var giro in giroList)
@@ -1155,7 +1198,7 @@ namespace AQUA_CORE.Servicios
                 table.AddCell(new Cell().Add(new Paragraph(giro.codgir).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(giro.Descripcion).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(giro.N_Usuarios.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-               
+
 
             }
 
@@ -1164,7 +1207,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-     
+
 
 
         private void AddTipoUsuarioContent(Document document, List<CTipoUsuario> tipousuarioList)
@@ -1182,20 +1225,20 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1})).UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
         
             // Añadir las filas con los datos de la lista
             foreach (var usuario in tipousuarioList)
             {
                 table.AddCell(new Cell().Add(new Paragraph(usuario.Descripcion).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-               
+
             }
 
 
@@ -1204,7 +1247,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-   
+
 
 
         private void AddTipoRolesContent(Document document, List<CRoles> rolesList)
@@ -1222,14 +1265,14 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2})).UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var rol in rolesList)
@@ -1243,7 +1286,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-       
+
 
 
         private void AddOficinaContent(Document document, List<COficinas> oficinaList)
@@ -1262,11 +1305,11 @@ namespace AQUA_CORE.Servicios
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("OFICINA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("OFICINA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var oficina in oficinaList)
@@ -1279,7 +1322,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-     
+
 
         private void AddFuenteContent(Document document, List<CFuente> fuenteList)
         {
@@ -1296,13 +1339,13 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1})).UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var fuente in fuenteList)
@@ -1315,7 +1358,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-      
+
 
 
         private void AddDepartamentoContent(Document document, List<vista_departamentos> departamentoList)
@@ -1334,19 +1377,19 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2,2,2,2 })).UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2, 2, 2, 2 })).UseAllAvailableWidth();
 
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE DEPARTAMENTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("RESPONSABLE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE DEPARTAMENTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("ACTIVO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE ROL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE DEPARTAMENTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("RESPONSABLE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE DEPARTAMENTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("ACTIVO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE ROL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var departamentos in departamentoList)
@@ -1364,7 +1407,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-      
+
 
 
         private void AddConceptoContent(Document document, List<CTipoConcepto> tipoconceptoList)
@@ -1386,7 +1429,7 @@ namespace AQUA_CORE.Servicios
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2 })).UseAllAvailableWidth();
 
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
 
@@ -1399,14 +1442,14 @@ namespace AQUA_CORE.Servicios
             {
                 table.AddCell(new Cell().Add(new Paragraph(concepto.idc_tipoconcepto.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(concepto.descripicion).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                
+
             }
             document.Add(table);
 
         }
 
-       
-        
+
+
 
 
         private void AddRubrosContent(Document document, List<CRubros> rubroList)
@@ -1424,15 +1467,15 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1,2 })).UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("SISTEMA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("SISTEMA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var rubros in rubroList)
@@ -1446,7 +1489,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-       
+
 
 
         private void AddConceptosContent(Document document, List<vista_conceptos> conceptosList)
@@ -1464,21 +1507,21 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 3,3,4,4,2,3,3,3,2 })).UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 3, 3, 4, 4, 2, 3, 3, 3, 2 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("MONTO INICIAL").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION RUBRO").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION CONCEPTO").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("APLICA IVA").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CUENTA CONTABLE").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("UNIDAD SAT").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE SAT").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("PORCENTAJE").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("MONTO INICIAL").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION RUBRO").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION CONCEPTO").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("APLICA IVA").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CUENTA CONTABLE").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("UNIDAD SAT").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE SAT").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("PORCENTAJE").SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var concepto in conceptosList)
@@ -1499,7 +1542,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-      
+
 
         private void AddTipoIVAContent(Document document, List<CTipoiva> tipoIVAList)
         {
@@ -1517,25 +1560,25 @@ namespace AQUA_CORE.Servicios
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("TASA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION TIPO IVA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("TASA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION TIPO IVA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var tipoiva in tipoIVAList)
             {
                 table.AddCell(new Cell().Add(new Paragraph(tipoiva.Tasa.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(tipoiva.Descripcion).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-       
+
             }
             document.Add(table);
 
         }
 
-     
+
 
 
         private void AddUsoCFDIContent(Document document, List<CUsocfdi> CFDIList)
@@ -1553,14 +1596,14 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2})).UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE CFDI").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION USO CFDI").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE CFDI").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION USO CFDI").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var CFDI in CFDIList)
@@ -1574,7 +1617,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-       
+
 
 
         private void AddUsoFormaPagoContent(Document document, List<CFormapago> formapagoList)
@@ -1592,14 +1635,14 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2})).UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE FORMA PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE FORMA PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var formapago in formapagoList)
@@ -1613,7 +1656,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-     
+
 
 
         private void AddMetodoPagoContent(Document document, List<CMetodopago> metodopagoList)
@@ -1630,14 +1673,14 @@ namespace AQUA_CORE.Servicios
             document.Add(new Paragraph("\n").SetFontSize(12));
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2})).UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE METODO PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION METODO PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE METODO PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION METODO PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var metodopago in metodopagoList)
@@ -1652,7 +1695,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-      
+
 
 
         private void AddCondicionesPagoContent(Document document, List<CCondicionesPago> conpagoList)
@@ -1672,13 +1715,13 @@ namespace AQUA_CORE.Servicios
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 2 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE CONDICIONES PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION CONDICIONES PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DIAS CREDITO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE CONDICIONES PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION CONDICIONES PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DIAS CREDITO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var conpago in conpagoList)
@@ -1692,7 +1735,7 @@ namespace AQUA_CORE.Servicios
             document.Add(table);
         }
 
-       
+
 
 
         private void AddRegimenFiscalContent(Document document, List<CRegimenfiscal> RegimenList)
@@ -1712,14 +1755,14 @@ namespace AQUA_CORE.Servicios
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 3, 2, 2 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE REGIMEN FISCAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION ").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("APLICA FISICA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("APLICA MORAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE REGIMEN FISCAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCION ").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("APLICA FISICA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("APLICA MORAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var regimen in RegimenList)
@@ -1735,7 +1778,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-      
+
 
         private void AddProductoServicioContent(Document document, List<CClaveproductoservicio> servicioList)
         {
@@ -1752,9 +1795,9 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2})).UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
@@ -1772,7 +1815,7 @@ namespace AQUA_CORE.Servicios
             document.Add(table);
         }
 
-   
+
 
 
         private void AddUnidadContent(Document document, List<CClaveunidad> unidadList)
@@ -1791,13 +1834,13 @@ namespace AQUA_CORE.Servicios
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 2 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE UNIDAD").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("TIPO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE UNIDAD").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("TIPO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var unidad in unidadList)
@@ -1835,7 +1878,7 @@ namespace AQUA_CORE.Servicios
                 .SetMarginRight(10)
                         .UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
 
@@ -1889,14 +1932,14 @@ namespace AQUA_CORE.Servicios
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 2, 2 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE PARTIDA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCIÓN").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("MONTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("PERIODO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CLAVE PARTIDA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("DESCRIPCIÓN").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("MONTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("PERIODO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var unidad in PartidasPresupuestalesList)
@@ -1935,7 +1978,7 @@ namespace AQUA_CORE.Servicios
                 .SetMarginRight(10)
                         .UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
 
@@ -1945,14 +1988,14 @@ namespace AQUA_CORE.Servicios
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("DESCRIPCION")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NUMERO DECIMAL")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("VARIACION")));
-            
+
 
             // Añadir las filas con los datos de la lista
             foreach (var Tarifa in MonedasList)
             {
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.ClaveMoneda).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.Descripcion.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-               table.AddCell(new Cell().Add(new Paragraph(Tarifa.NoDecimales.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(Tarifa.NoDecimales.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.Variacion.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
 
             }
@@ -1980,7 +2023,7 @@ namespace AQUA_CORE.Servicios
                 .SetMarginRight(10)
                         .UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
 
@@ -1988,7 +2031,7 @@ namespace AQUA_CORE.Servicios
             // Agregar los encabezados de está tabla en particular
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("CODIGO")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("PAIS")));
-            
+
 
             // Añadir las filas con los datos de la lista
             foreach (var Tarifa in PaisesList)
@@ -2015,17 +2058,17 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2}))
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2 }))
                 .SetMarginLeft(10)
                 .SetMarginRight(10)
                         .UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar los encabezados de está tabla en particular
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("Material")));
-           // Añadir las filas con los datos de la lista
+            // Añadir las filas con los datos de la lista
             foreach (var Tarifa in MCalleList)
             {
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.material).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
@@ -2053,7 +2096,7 @@ namespace AQUA_CORE.Servicios
                 .SetMarginRight(10)
                         .UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
 
@@ -2066,7 +2109,7 @@ namespace AQUA_CORE.Servicios
             foreach (var Tarifa in PaisesList)
             {
                 table.AddCell(new Cell().Add(new Paragraph(Tarifa.material).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-              
+
             }
 
             document.Add(table);
@@ -2092,7 +2135,7 @@ namespace AQUA_CORE.Servicios
                 .SetMarginRight(10)
                         .UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
 
@@ -2112,7 +2155,7 @@ namespace AQUA_CORE.Servicios
 
         }
 
-        private async 
+        private async
         Task
 AddClientesContent(Document document, List<Cliente> ClientesList)
         {
@@ -2132,18 +2175,18 @@ AddClientesContent(Document document, List<Cliente> ClientesList)
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePointArray(new float[] { 120,120,80,80,80,100,80}))
+            Table table = new Table(UnitValue.CreatePointArray(new float[] { 120, 120, 80, 80, 80, 100, 80 }))
                 .SetMarginLeft(10)
                 .SetMarginRight(10)
                         .UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
 
 
             // Agregar los encabezados de está tabla en particular
-          
+
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("EMPRESA")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("DIRECCION")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("RFC")));
@@ -2166,29 +2209,29 @@ AddClientesContent(Document document, List<Cliente> ClientesList)
                 var metododepago = await _repositorioMetodoPago.ObtenerDetalleAsync(clientes.IDMetodoPago);
                 var formadepago = await _repositorioFormaPago.ObtenerDetalleAsync(clientes.IDFormaPago);
 
-                table.AddCell(new Cell().Add(new Paragraph(clientes.Empresa +"\n"+ "Regimen: " + regimen.ClaveRegimenFiscal.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(clientes.Calle + clientes.NoExt +" " + clientes.NoInt + "\n"+ clientes.Colonia+"\n"+ clientes.Municipio ).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(clientes.Empresa + "\n" + "Regimen: " + regimen.ClaveRegimenFiscal.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(clientes.Calle + clientes.NoExt + " " + clientes.NoInt + "\n" + clientes.Colonia + "\n" + clientes.Municipio).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
 
 
                 table.AddCell(new Cell().Add(new Paragraph(clientes.RFC.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(clientes.Telefonouno .ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(clientes.Telefonouno.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(clientes.Telefonodos.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
 
 
 
 
-                table.AddCell(new Cell().Add(new Paragraph(moneda.ClaveMoneda + "\nForma:"+ formadepago.ClaveFormaPago+ "\nMetodo:"+ metododepago.ClaveMetodoPago + "\n"+condicionesdepago.Descripcion+"\nUso:"+uso.ClaveCFDI).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                
+                table.AddCell(new Cell().Add(new Paragraph(moneda.ClaveMoneda + "\nForma:" + formadepago.ClaveFormaPago + "\nMetodo:" + metododepago.ClaveMetodoPago + "\n" + condicionesdepago.Descripcion + "\nUso:" + uso.ClaveCFDI).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+
                 table.AddCell(new Cell().Add(new Paragraph(clientes.Status).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                
-             
-                
+
+
+
 
 
             }
 
             document.Add(table);
-           
+
 
         }
 
@@ -2211,13 +2254,13 @@ AddClientesContent(Document document, List<Cliente> ClientesList)
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePointArray(new float[] { 40, 60, 150, 150, 70, 70, 70}))
+            Table table = new Table(UnitValue.CreatePointArray(new float[] { 40, 60, 150, 150, 70, 70, 70 }))
     .SetMarginLeft(10)
     .SetMarginRight(10)
     .UseAllAvailableWidth();
 
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
 
@@ -2230,9 +2273,9 @@ AddClientesContent(Document document, List<Cliente> ClientesList)
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("RFC")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("ESTADO")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("STATUS")));
-            
-            
-            
+
+
+
 
             // Añadir las filas con los datos de la lista
             foreach (var solicitud in SolicitudList)
@@ -2246,7 +2289,7 @@ AddClientesContent(Document document, List<Cliente> ClientesList)
                 var estados = await repositorioEstados.ObtenerDetalleAsync(solicitud.IDEstado);
                 table.AddCell(new Cell().Add(new Paragraph(estados.Estado).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(solicitud.Status.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-             
+
                 table.StartNewRow();
             }
 

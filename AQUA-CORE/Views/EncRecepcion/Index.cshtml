@@ -2,7 +2,7 @@
 <div style="margin-left:10px;margin-right:10px">
     @model IEnumerable<AQUA_CORE.Models.Compras.vencrecepcion>
     @inject IRepositorioElementosOC _repositorioElementosOC
-    @inject IRepositorioencordencompra _repositorioOC
+    @inject IRepositorioEncrecepcion _repositorioER
     @{
         ViewData["Title"] = "Index";
         Layout = "~/Views/shared/_LayoutCompras.cshtml";
@@ -28,7 +28,11 @@
                 @using (Html.BeginForm("Index", "EncRecepcion", FormMethod.Get))
                 {
                     <div class="row mb-3">
-                       
+
+                        <div class="col-md-3">
+                            <label for="searchString">No.Recepción</label>
+                            <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" />
+                        </div>
                         <div class="col-md-3">
                             <label for="searchFecha">Fecha</label>
                             <input type="date" name="searchFecha" class="form-control" value="@ViewBag.CurrentFecha" />
@@ -41,7 +45,7 @@
                     <div class="row mb-3">
                         <div class="col-md-12">
                             <button type="submit" class="btn btn-primary">Buscar</button>
-                            <a href="@Url.Action("Index", "EncOrdenCompra")" class="btn btn-secondary">Limpiar Filtros</a>
+                            <a href="@Url.Action("Index", "EncRecepcion")" class="btn btn-secondary">Limpiar Filtros</a>
                         </div>
                     </div>
                 }
@@ -83,7 +87,7 @@
                                 <tr>
 
                                     <td class="@colortabla">
-                                                                              
+                                        @Html.DisplayFor(modelItem => item.idrecepcion)
                                         <strong>  @Html.DisplayFor(modelItem => item.Status)</strong>
 
                                     </td>
@@ -154,20 +158,20 @@
                                             if (item.Status == "Inactivo")
                                             {
                                                 <form asp-action="Autorizar"
-                                                      asp-controller="EncOrdenCompra"
+                                                      asp-controller="EncRecepcion"
                                                       asp-route-id="@item.idrecepcion"
                                                       method="post" class="d-inline-block">
 
                                                     <button type="submit" class="btn btn-outline-success">
-                                                        <i class="fas fa-check-circle me-1"></i> Autorizar Orden
+                                                        <i class="fas fa-check-circle me-1"></i> Autorizar Recepción
                                                     </button>
                                                 </form>
                                             }
                                             if (item.Status == "Autorizado")
                                             {
 
-                                                <a asp-action="CrearRecepcion" asp-controller="EncRecepcion" asp-route-id="@item.idrecepcion" class="btn btn-outline-success">
-                                                    <i class="fas fa-plus-circle me-1"></i> Crear Recepción
+                                                <a asp-action="CrearDevolucion" asp-controller="EncDevolucion" asp-route-id="@item.idrecepcion" class="btn btn-outline-success">
+                                                    <i class="fas fa-plus-circle me-1"></i> Crear Devolución
                                                 </a>
                                             }
                                             if (item.Status != "Cancelado" && item.Status != "Finalizado")
@@ -177,7 +181,8 @@
                                                 </a>
                                             }
 
-                                            <a asp-action="GenerarReportePDFOrdenCompra" asp-route-id="@item.idrecepcion" class="btn btn-danger" title="Descargar PDF">
+
+                                            <a asp-action="GenerarReportePDFRecepcion" asp-route-id="@item.idrecepcion" class="btn btn-danger" title="Descargar PDF">
                                                 <i class="fas fa-file-pdf"></i>
                                             </a>
                                         }
@@ -240,13 +245,13 @@
 
 
 <script>
-    function autorizarOrden(idOrdenCompra) {
+    function autorizar(idrecepcion) {
 
         $.ajax({
-            url: '/EncOrdenCompra/Autorizar/' + idOrdenCompra,
+            url: '/EncRecepcion/confirmar/' + idrecepcion,
             type: 'POST',
             success: function (result) {
-                alert('Orden autorizada exitosamente.');
+                alert('Recepción autorizada exitosamente.');
                 location.reload(); // Actualiza la página después de la autorización
             },
             error: function (xhr, status, error) {

@@ -21,37 +21,149 @@ using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using AQUA_CORE.Models.Compras;
 
-namespace AQUA_CORE.Controllers.Compras
+using AQUA_CORE.Models.Compras;
+using System.Security.Claims;
+using AQUA_CORE.Servicios.Compras;
+using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
+using AQUA_CORE.Servicios.Inventario;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
+
+namespace AQUA_CORE.Controllers
 {
     public class EncDevolucion : Controller
     {
 
         private readonly IRepositorioEncdevolucion _repositorioEncdevolucion;
-       
-        public EncDevolucion(IRepositorioEncdevolucion RepositorioEncdevolucion)
+        private readonly IRepositorioEncrecepcion _repositorioEncrecepcion;
+        private readonly IRepositorioProveedores _repositorioProveedor;
+        private readonly IRepositorioEncrequisicion _repositoriorequisicion;
+        private readonly IRepositorioDetrequisicion _repositoriodetrequisicion;
+        private readonly IRepositorioencordencompra _repositorioencordencompra;
+        private readonly IRepositorioCarritoC _repositorioCarritoC;
+        private readonly IRepositoriodetordencompra _repositoriodetordencompra;
+        private readonly IRepositorioProveedores _repositorioProveedores;
+        private readonly IRepositorioMetodoPago _repositorioMetodoPago;
+        private readonly IRepositorioCondicionesPago _repositorioCondicionesPago;
+        private readonly IRepositorioFormaPago _repositorioFormaPago;
+        private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
+        private readonly IRepositorioResumenT _repositorioTotales;
+        private readonly IRepositorioConceptos _repositorioConceptos;
+        private readonly IRepositorioCarritoRequi _repositorioCarritoR;
+        private readonly IRepositorioInventario _repositorioInventario;
+        private readonly IRepositorioMovimientosKardex _repositorioKardex;
+        private readonly IRepositorioFolioCompras _repositorioFolioCompras;
+        private readonly IRepositorioElementosOC _repositorioElementosOC;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCompras _pdfService;
+        private readonly IRepositorioCarritoRecepcion _repositorioCarritoRe;
+        private readonly IRepositorioDetrecepcion _repositorioDetrecepcion;
+        private readonly IRepositorioCarritoDevo _repositorioCarritoDevo;
+        private readonly IRepositorioDetdevo _repositorioDetdevo;
+        private readonly IRepositorioMotivoCancelaciones _repositorioMotivoCancelaciones;
+
+
+        public EncDevolucion(IRepositorioEncdevolucion RepositorioEncdevolucion, IRepositorioEncrecepcion RepositorioEncrecepcion, IRepositorioProveedores RepositorioProveedor, IRepositorioencordencompra Repositorioencordencompra, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion Repositoriodetrequisicion,
+            IRepositorioCarritoC RepositorioCarritoC, IRepositoriodetordencompra Repositoriodetordencompra,
+            IRepositorioProveedores repositorioProveedores, IRepositorioMetodoPago RepositorioMetodoPago,
+            IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioResumenT repositorioTotales,
+            IRepositorioConceptos repositorioConceptos, IRepositorioCarritoRequi repositorioCarritoR, IRepositorioInventario repositorioInventario, IRepositorioMovimientosKardex movimientosKardex,
+            IRepositorioFolioCompras repositorioFolioCompras, IRepositorioElementosOC repositorioElementosOC,
+            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCompras pdfService,
+            IRespositorioDatosEmpresa datosEmpresaService, IRepositorioCarritoRecepcion repositorioCarritoRe,
+            IRepositorioDetrecepcion repositorioDetrecepcion, IRepositorioCarritoDevo repositorioCarritoDevo, IRepositorioDetdevo repositorioDetdevo, IRepositorioMotivoCancelaciones repositorioMotivoCancelaciones)
         {
 
             this._repositorioEncdevolucion = RepositorioEncdevolucion;
-            
+            this._repositorioEncrecepcion = RepositorioEncrecepcion;
+            this._repositorioInventario = repositorioInventario;
+            this._repositorioKardex = movimientosKardex;
+            this._repositorioProveedor = RepositorioProveedor;
+            this._repositorioencordencompra = Repositorioencordencompra;
+            this._repositorioCarritoC = RepositorioCarritoC;
+            this._repositoriodetordencompra = Repositoriodetordencompra;
+            this._repositorioProveedores = repositorioProveedores;
+            this._repositorioMetodoPago = RepositorioMetodoPago;
+            this._repositorioCondicionesPago = RepositorioCondicionesPago;
+            this._repositorioFormaPago = RepositorioFormaPago;
+            this._repositorioUsoCFDI = repositorioUsoCFDI;
+            this._repositoriorequisicion = Repositoriorequisicion;
+            this._repositoriodetrequisicion = Repositoriodetrequisicion;
+            this._repositorioTotales = repositorioTotales;
+            this._repositorioConceptos = repositorioConceptos;
+            this._repositorioCarritoR = repositorioCarritoR;
+            this._repositorioFolioCompras = repositorioFolioCompras;
+            this._repositorioElementosOC = repositorioElementosOC;
+            this._datosEmpresaService = repositorioEmpresa;
+            _pdfService = pdfService;
+            this._repositorioCarritoRe = repositorioCarritoRe;
+            this._repositorioDetrecepcion = repositorioDetrecepcion;
+            this._repositorioCarritoDevo = repositorioCarritoDevo;
+            this._repositorioDetdevo = repositorioDetdevo;
+            this._repositorioMotivoCancelaciones = repositorioMotivoCancelaciones;
         }
 
-        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, string searchSerie, string searchFecha, string searchStatus, int page = 1, int pageSize = 10)
         {
             //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
-            var listadoRegion = await _repositorioEncdevolucion.ObtenerListado();
+            var listadoRegion = await _repositorioEncdevolucion.ObtenerListadoV();
 
+            // Filtros de búsqueda
+
+            if (!string.IsNullOrEmpty(searchFecha) && DateTime.TryParse(searchFecha, out DateTime fecha)) // Filtrar por fecha
+            {
+                listadoRegion = listadoRegion.Where(e => e.Fecha.Date == fecha.Date).ToList();
+            }
+
+            if (!string.IsNullOrEmpty(searchStatus)) // Filtrar por estado (status)
+            {
+                listadoRegion = listadoRegion.Where(e => e.Status == searchStatus).ToList();
+            }
+
+            // Lista de estados (Status)
+            var statusList = new List<SelectListItem>
+            {
+                new SelectListItem { Value = "Activo", Text = "Activo" },
+                new SelectListItem { Value = "Inactivo", Text = "Inactivo" },
+                new SelectListItem { Value = "Cancelado", Text = "Cancelado" },
+                new SelectListItem { Value = "Finalizado", Text = "Finalizado" }
+            };
+
+            // Si hay un estado seleccionado, marcarlo en el DropDownList
+            if (!string.IsNullOrEmpty(searchStatus))
+            {
+                statusList.FirstOrDefault(x => x.Value == searchStatus).Selected = true;
+            }
+
+            // Pasar la lista de estados al ViewBag
+            ViewBag.StatusList = new SelectList(statusList, "Value", "Text");
+
+            // Ordenamiento (puedes ajustarlo según tus necesidades)
+            switch (sortOrder)
+            {
+
+                case "date_desc":
+                    listadoRegion = listadoRegion.OrderByDescending(e => e.Fecha).ToList();
+                    break;
+                case "status_desc":
+                    listadoRegion = listadoRegion.OrderByDescending(e => e.Status).ToList();
+                    break;
+
+            }
+
+            // Paginación
             var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
 
-
-            //Paginación
-            // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = listadoRegion.OrderBy(e => e.IDDevolucion).Count(); // Total number of elements
-
-
+            // Total de elementos para la paginación
+            int count = listadoRegion.Count();
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
+
+            // Pasar los filtros actuales para mantenerlos en la vista
+            ViewBag.CurrentFilter = searchString;
+            ViewBag.CurrentSerie = searchSerie;
+            ViewBag.CurrentFecha = searchFecha;
+            ViewBag.CurrentStatus = searchStatus;
 
             return View(ElementosPag);
 
@@ -79,25 +191,235 @@ namespace AQUA_CORE.Controllers.Compras
             return RedirectToAction("Index");
         }
 
-       
-        public async Task<IActionResult> Detalles(int id)
+
+
+
+
+        // MÉTODO PARA CREAR DEVOLUCIÓN DESDE RECEPCIÓN
+
+        public async Task<IActionResult> CrearDevolucion(int id)
         {
-            if (id == null)
+            try
             {
-                return NotFound();
+                // Obtener encabezado de la recepcion
+                var enc = await _repositorioEncrecepcion.ObtenerDetalleAsync(id);
+                if (enc == null)
+                {
+                    return NotFound("Recepción no encontrada");
+                }
+
+                // Obtener detalles del proveedor
+                var proveedor = await _repositorioProveedor.ObtenerDetalleAsync(enc.IDProveedor);
+                if (proveedor == null)
+                {
+                    return NotFound("Proveedor no encontrado");
+                }
+
+                // Obtener el ID del usuario actual
+                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+                // Obtener detalles de la recepcion
+                var detallerecepcion = await _repositorioDetrecepcion.ObtenerListado(id);
+
+                foreach (var detalle in detallerecepcion)
+                {
+                    // Verificar si el carrito ya contiene el detalle de la recepcion
+                    var carritoExistente = await _repositorioCarritoDevo.ObtenerDetalleCarritoRe(userId, detalle.IDDetRecepcion);
+
+                    if (carritoExistente == null)
+                    {
+                        // Crear un nuevo registro en el carrito de devolución si no existe
+                        carritodevolucion carrito = new carritodevolucion
+                        {
+                            IDdevo = detalle.IDRecepcion,
+                            IDConcepto = detalle.IDConcepto,
+                            Cantidad = detalle.Cantidad,
+                            Costo = detalle.Costo,
+                            Importe = detalle.Cantidad * detalle.Costo, // Cálculo del importe
+                            Nota = detalle.Nota,
+                            Usuario = userId,
+                            IDDetExterna = detalle.IDDetRecepcion
+                        };
+
+                        await _repositorioCarritoDevo.CrearAsync(carrito);
+                    }
+                }
+
+                // Crear una nueva orden de devolución
+                encdevolucion orden = new encdevolucion
+                {
+                    Fecha = DateTime.Now,
+                    Observacion = enc.Observacion,
+                    IDProveedor = enc.IDProveedor,
+                    IDMetodoPago = enc.IDMetodoPago,
+                    IDFormaPago = enc.IDFormaPago,
+                    IDCondicionesPago = enc.IDCondicionesPago,
+                    IDUsoCFDI = enc.IDUsoCFDI
+                };
+
+                // Obtener los conceptos del carrito del usuario
+                var conceptosCarrito = await _repositorioCarritoDevo.ObtenerListadoV(userId);
+                ViewBag.Carrito = conceptosCarrito;
+
+                // Obtener listas desplegables para la vista
+                IEnumerable<Proveedor> listadoP = await _repositorioProveedores.ObtenerListado();
+                ViewBag.Proveedor = listadoP;
+
+                IEnumerable<CMetodopago> listadoMP = await _repositorioMetodoPago.ObtenerListado();
+                ViewBag.Metodopago = listadoMP;
+                IEnumerable<CCondicionesPago> listadoCP = await _repositorioCondicionesPago.ObtenerListado();
+                ViewBag.CondicionesPago = listadoCP;
+
+                IEnumerable<CFormapago> listadoFP = await _repositorioFormaPago.ObtenerListado();
+                ViewBag.Formapago = listadoFP;
+
+
+                IEnumerable<CUsocfdi> listadocfdi = await _repositorioUsoCFDI.ObtenerListado();
+                ViewBag.Usocfdi = listadocfdi;
+
+
+                // Obtener el total del carrito
+                var totales = await _repositorioTotales.ObtenerTotalesCarritoR(userId);
+                ViewBag.sumatoria = totales;
+
+                return View(orden);
+            }
+            catch (Exception ex)
+            {
+                // Capturar el error y mostrar un mensaje adecuado
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error: {ex.Message}");
+                return RedirectToAction("Index"); // O retornar la vista con un mensaje
             }
 
-            var rutaDetalle = await _repositorioEncdevolucion.ObtenerDetalleAsync(id);
-
-            if (rutaDetalle == null)
-            {
-                return NotFound();
-            }
-
-            return View(rutaDetalle);
+            return RedirectToAction("Index");
         }
 
 
+
+        [HttpPost]
+        public async Task<IActionResult> CrearDevolucion(encdevolucion modelodevolucion)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrEmpty(userId))
+            {
+                ModelState.AddModelError(string.Empty, "Usuario no identificado.");
+                return RedirectToAction("Index");
+            }
+
+            modelodevolucion.Fecha = DateTime.Now;
+            modelodevolucion.Status = "Inactivo"; // Estado inicial
+
+            try
+            {
+                // Crear encabezado de devolución
+                var nuevoEncabezado = await _repositorioEncdevolucion.CrearAsync(modelodevolucion);
+
+                // Obtener los conceptos del carrito del usuario
+                var conceptosCarrito = await _repositorioCarritoDevo.ObtenerListado(userId);
+                if (conceptosCarrito == null || !conceptosCarrito.Any())
+                {
+                    ModelState.AddModelError(string.Empty, "No hay conceptos en el carrito para procesar.");
+                    return View(modelodevolucion);
+                }
+
+                // Inicializar variables para los totales
+                decimal totalImporte = 0;
+                decimal totalIVA = 0;
+                decimal totalConIVA = 0;
+                int IDRecepcion = 0;
+
+                // Procesar cada concepto del carrito
+                foreach (var carrito in conceptosCarrito)
+                {
+                    IDRecepcion = carrito.IDdevo; // Obtener la ID de la Recepcion
+
+                    // Obtener detalles del concepto 
+                    var concepto = await _repositorioConceptos.ObtenerDetalleAsync(carrito.IDConcepto);
+                    if (concepto == null)
+                    {
+                        throw new Exception($"El concepto con ID {carrito.IDConcepto} no fue encontrado.");
+                    }
+
+                    // Obtener el detalle externo para devolucion
+                    var detalleExterno = await _repositorioDetdevo.ObtenerDetalleAsync(carrito.IDDetExterna);
+
+                    // Calcular importes e IVA
+                    var importe = carrito.Cantidad * carrito.Costo;
+                    var IVA = concepto.AplicaIVA ? importe * 0.16M : 0; // Calcular IVA si aplica
+                    var importeTotal = importe + IVA;
+
+                    // Sumar a los totales
+                    totalImporte += importe;
+                    totalIVA += IVA;
+                    totalConIVA += importeTotal;
+
+                    // Crear un nuevo detalle de devolucion
+                    var nuevoDetalleDevolución = new detdevolucion
+                    {
+                        IDDevolucion = nuevoEncabezado,
+                        IDRecepcion = carrito.IDDetExterna,
+                        IDDetRecepcion = carrito.IDDetExterna,
+                        IDConcepto = carrito.IDConcepto,
+                        Cantidad = carrito.Cantidad,
+                        Costo = carrito.Costo,
+                        Importe = importe,
+                        ImporteIva = IVA,
+                        ImporteTotal = importeTotal,
+                        Nota = carrito.Nota,
+                        Status = "Inactivo", // Estado inicial del detalle de recepcion
+                        IDAlmacen = detalleExterno?.IDAlmacen ?? 0 // Asignar ID del almacén si existe, 0 si no
+                    };
+
+                    // Guardar el nuevo detalle de devolucion
+                    await _repositorioDetdevo.CrearAsync(nuevoDetalleDevolución);
+
+                    // Eliminar el concepto del carrito
+                    await _repositorioCarritoDevo.EliminarAsync(carrito.IDCarrito);
+                }
+
+                // Actualizar totales en el encabezado de e3volucion
+                modelodevolucion.Total = totalConIVA;
+                modelodevolucion.Subtotal = totalImporte;
+                modelodevolucion.IVA = totalIVA;
+                await _repositorioEncdevolucion.ModificarAsync(modelodevolucion);
+
+                // Se Marca la recepcion como "Finalizado"
+                var ordenCompra = await _repositorioEncrecepcion.ObtenerDetalleAsync(IDRecepcion);
+                if (ordenCompra != null)
+                {
+                    ordenCompra.Status = "Finalizado";
+                    await _repositorioEncrecepcion.ModificarAsync(ordenCompra);
+                }
+
+
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                // Capturar cualquier error
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al procesar la recepción: {ex.Message}");
+                return View(modelodevolucion);
+            }
+        }
+
+
+
+
+
+
+
+        public async Task<IActionResult> Detalles(int id)
+        {
+            var enc = await _repositorioEncdevolucion.VObtenerDetalle(id);
+
+            var rutaDetalle = await _repositorioEncdevolucion.VObtenerDetalleAsync(id);
+            ViewBag.Detdebo = rutaDetalle;
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var totales = await _repositorioTotales.ObtenerTotalesRequi(id);
+            ViewBag.sumatoria = totales;
+
+            return View(enc);
+        }
 
 
 
@@ -128,24 +450,105 @@ namespace AQUA_CORE.Controllers.Compras
             }
         }
 
-        [HttpPost, ActionName("Cancelar")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ConfirmarCancelacion(int id)
+       
+
+
+        public async Task<IActionResult> ConfirmarCancelacion(int id, string motivoCancelacion)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             try
             {
+                // Obtener detalles de la orden de compra
                 var ordenCompra = await _repositorioEncdevolucion.ObtenerDetalleAsync(id);
                 if (ordenCompra == null)
                 {
                     return NotFound();
                 }
 
-                await _repositorioEncdevolucion.CancelarAsync(id);
+                // Obtener los detalles de la orden de compra
+                var detrequi = await _repositorioDetdevo.ObtenerListado(id);
+                foreach (detdevolucion d in detrequi)
+                {
+                    var concepto = await _repositorioConceptos.ObtenerDetalleAsync(d.IDConcepto);
+                    try
+                    {
+                        if (concepto.CtrlInventario)
+                        {
+                            decimal existencia = 0;
+                            var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(d.IDConcepto, d.IDAlmacen);
+
+                            // Crear o editar el Inventario
+                            try
+                            {
+                                if (inventario == null) // Si no existe, crear inventario
+                                {
+                                    InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
+                                    {
+                                        IDConcepto = d.IDConcepto,
+                                        IDAlmacen = d.IDAlmacen,
+                                        Existencia = 0,
+                                        PorLlegar = 0,
+                                        Apartado = 0,
+                                        Disponible = 0
+                                    };
+
+                                    await _repositorioInventario.Agregar(inventarioAlmacen);
+                                }
+                                else
+                                {
+                                    existencia = inventario.Existencia;
+
+                                    // Actualizar inventario
+                                    inventario.PorLlegar -= d.Cantidad;
+                                    await _repositorioInventario.Actualizar(inventario);
+                                }
+                            }
+                            catch (Exception er)
+                            {
+                                // Manejar errores en la actualización del inventario
+                            }
+
+                            // Crear el movimiento en el kardex
+                            MovimientosKardex movimientos = new MovimientosKardex
+                            {
+                                Fecha = DateTime.Now,
+                                IDConcepto = d.IDConcepto,
+                                Accion = "Cancelación Devolución",
+                                cantidad = d.Cantidad,
+                                Documento = "Devolución",
+                                NoDocumento = d.IDDevolucion,
+                                Lote = "",
+                                IDAlmacen = d.IDAlmacen,
+                                TipoOperacion = "N/A",
+                                acumulado = existencia,
+                                observacion = "",
+                                Usuario = userId
+                            };
+
+                            await _repositorioKardex.CrearAsync(movimientos);
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        // Manejar errores relacionados con el concepto
+                    }
+                }
+
+                // Guardar el motivo de la cancelación
+                var motivoCancelacionObj = new motivocancelaciones
+                {
+                    iddocumento = id,
+                    documento = "Devolución", // tipo de documento correspondiente
+                    motivo = motivoCancelacion,
+                    usuario = userId,
+                    fecha = DateTime.Now
+                };
+
+                await _repositorioMotivoCancelaciones.CrearAsync(motivoCancelacionObj);
+
+                // Cancelar la orden de compra
+                await _repositorioencordencompra.CancelarAsync(id);
 
                 return RedirectToAction(nameof(Index));
             }
@@ -156,6 +559,110 @@ namespace AQUA_CORE.Controllers.Compras
             }
         }
 
+
+        [HttpPost]
+        public async Task<IActionResult> Edititem(int id, decimal cantidad, string nota, decimal precio)
+        {
+            if (nota == null)
+            {
+                nota = "";
+            }
+            var carrito = await _repositorioCarritoC.ObtenerDetalleAsync(id);
+            carrito.Precio = precio;
+            carrito.Cantidad = cantidad;
+            carrito.Nota = nota;
+
+            try
+            {
+
+                await _repositorioCarritoC.ModificarAsync(carrito);
+                return Json(new { success = true });
+            }
+            catch (Exception ex)
+            {
+                // Devolver el código de error y mensaje de excepción
+                return StatusCode(500, new { success = false, message = ex.Message });
+            }
+        }
+
+
+
+        [HttpPost("devolucion/{id}")]
+        public async Task<IActionResult> Autorizar(int id)
+        {
+            try
+            {
+                var orden = await _repositorioEncdevolucion.ObtenerOrdenPorIdAsync(id);
+                if (orden == null)
+                {
+                    return NotFound("Orden de compra no encontrada.");
+                }
+
+                await _repositorioEncdevolucion.AutorizarOrdenCompraAsync(id);
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                ModelState.AddModelError("", $"Error al autorizar la orden de compra: {ex.Message}");
+                return View("Error");
+            }
+        }
+
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+                var recepcionVista = await _repositorioEncdevolucion.ObtenerListadoV();
+                var stream = await _repositorioEncdevolucion.GenerarCatalogoExcelAsync(recepcionVista, datosEmpresa.NombreEmpresa);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_Devolución.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Devolución en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFDevolucion(int id)
+        {
+            // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
+            IEnumerable<vencdevolucion> enumerabledevo = await _repositorioEncdevolucion.ObtenerListadoV();
+            List<vencdevolucion> listadodevo = enumerabledevo
+                .Where(r => r.iddevolucion == id)  // Filtrar por el ID de la requisición
+                .ToList();
+            if (listadodevo == null || !listadodevo.Any())
+            {
+                return NotFound($"No se encontró la Devolución con ID {id}");
+            }
+
+            // Obtener los detalles específicos de la Orden Compra actual (ID)
+            IEnumerable<vdetdevolucion> enumerableDetalles = await _repositorioEncdevolucion.VObtenerDetalleAsync(id);
+            List<vdetdevolucion> detallesDevo = enumerableDetalles.ToList();
+
+            if (detallesDevo == null || !detallesDevo.Any())
+            {
+                return NotFound($"No se encontraron detalles para la Devolución con ID {id}");
+            }
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfDevolucion(listadodevo, detallesDevo);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteDevolución.pdf");
+        }
 
 
     }

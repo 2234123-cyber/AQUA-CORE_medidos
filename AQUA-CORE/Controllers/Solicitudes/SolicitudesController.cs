@@ -3,7 +3,17 @@ using AQUA_CORE.Models.Clientes;
 using AQUA_CORE.Models.Solicitud;
 using AQUA_CORE.Servicios;
 using iText.Commons.Utils;
+using iText.IO.Font.Constants;
+using iText.IO.Image;
+using iText.Kernel.Colors;
+using iText.Kernel.Font;
+using iText.Kernel.Pdf;
+using iText.Layout;
+using iText.Layout.Borders;
+using iText.Layout.Element;
+using iText.Layout.Properties;
 using Microsoft.AspNetCore.Mvc;
+using SIAAPI.Reportes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,7 +34,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
         private readonly IRepositorioTipoIvas _repositorioTipoIva;
         private readonly IRepositorioPaises _repositorioPaises;
         private readonly IRepositorioMoneda _repositorioMoneda;
-        private readonly IRepositorioUsuarios _repositoriousuario;
+        private readonly IRepositorioUsuario _repositoriousuario;
         private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
         private readonly IRepositorioColonias _repositorioColonias;
         private readonly IRepositorioMunicipio _repositorioMunicipio;
@@ -39,9 +49,9 @@ namespace AQUA_CORE.Controllers.Solicitudes
         public SolicitudesController(IRepositorioSolicitudUsuario repositorioSolicitud, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService,
             IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago,
             IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
-            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuarios repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioColonias repositorioColonias,
+            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuario repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioColonias repositorioColonias,
             IRepositorioMunicipio repositorioMunicipio, IRepositorioTipoUsuario repositoriotipousuario, IRepositorioTipoContrato repositoriotipocontrato, IRepositorioComunidades repositoriocomunidades, IRepositorioEstadopredio repositorioestadoredio,
-            IRepositorioRegion repositorioregion, IRepositorioRutas repositoriorutas, IRepositorioCalle repositoriocalle) 
+            IRepositorioRegion repositorioregion, IRepositorioRutas repositoriorutas, IRepositorioCalle repositoriocalle)
         {
             _repositorioSolicitud = repositorioSolicitud;
             _datosEmpresaService = datosEmpresaService;
@@ -142,7 +152,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
         // POST: Solicitudes/Create
         [HttpPost]
-        public async Task<IActionResult>Create(Solicitud solicitud)
+        public async Task<IActionResult> Create(Solicitud solicitud)
         {
 
             solicitud.Status = "Activo";
@@ -254,7 +264,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
             ViewBag.IDComunidad = await _repositoriocomunidades.ObtenerListado();
             ViewBag.IDEstadoPredio = await _repositorioestadoredio.ObtenerListado();
 
-           
+
 
             await _repositorioSolicitud.ModificarAsync(solicitud);
             return RedirectToAction(nameof(Index));
@@ -272,7 +282,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
             ViewBag.idregion = await _repositorioregion.ObtenerListado();
             ViewBag.id_ruta = await _repositoriorutas.ObtenerListado();
-          
+
             return View(solicitud);
         }
 
@@ -325,7 +335,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
             ViewBag.tipocontrato = tipocontrato.Descripcion;
             ViewBag.comunidad = comunidad.comunidad;
             ViewBag.estadopredio = estadopredio.Descripcion;
-            if (Region==null)
+            if (Region == null)
             {
                 ViewBag.Region = "";
             }
@@ -342,7 +352,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 ViewBag.Ruta = Region.Region;
             }
 
-     
+
             ViewBag.calle = calle.Nombre;
             ViewData["calle2"] = calle.Nombre;
 
@@ -383,6 +393,8 @@ namespace AQUA_CORE.Controllers.Solicitudes
             return RedirectToAction(nameof(Index));
         }
 
+
+
         public async Task<IActionResult> GenerarReportePDFSolicitudes()
         {
             // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
@@ -400,6 +412,9 @@ namespace AQUA_CORE.Controllers.Solicitudes
             // Retornar el PDF
             return File(pdfBytes, "application/pdf", "ReporteSolicitudes.pdf");
         }
+
+
+
 
         public async Task<IActionResult> ImprimirCatalogoExcel()
         {
@@ -431,5 +446,127 @@ namespace AQUA_CORE.Controllers.Solicitudes
             await _repositorioSolicitud.Activar(id);
             return RedirectToAction(nameof(Index));
         }
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> GenerarSolicitudPDf(int id)
+        {
+            using (MemoryStream ms = new MemoryStream())
+            {
+                PdfWriter writer = new PdfWriter(ms);
+                PdfDocument pdf = new PdfDocument(writer);
+                Document document = new Document(pdf, iText.Kernel.Geom.PageSize.LETTER);
+
+                //Ajustar el margen inferior para que no se superoponga con el pié dde página
+                document.SetMargins(50, 50, 70, 50);
+
+                // Cargar la fuente
+                PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+
+                if (datosEmpresa.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
+                {
+                    // Si el logo no se carga correctamente
+                    return null;
+                }
+
+                // Cargar la imagen desde el repositorio centralizado de los datos de la empresa
+                ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
+                Image imagen = new Image(imageData);
+
+                // Ajustar la imagen
+                imagen.ScaleToFit(140, 100);
+                imagen.SetFixedPosition(1, 20, 680);
+
+                // Agregar la imagen al documento
+                ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
+                document.Add(imagen);
+                int r = color.Red;
+                int g = color.Green;
+                int b = color.Blue;
+                DeviceRgb ColordeReporte = new DeviceRgb(r, g, b);
+
+
+                float fontSize12 = 12;
+                float fontSize10 = 10;
+                float fontSize8 = 8;
+
+                // Crear una tabla con una columna
+                Table tableEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
+
+                // Agregar los encabezados de esta tabla en particular
+                Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell);
+
+                Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.DomicilioEmpresa}, {datosEmpresa.ColoniaEmpresa}, {datosEmpresa.CodPostalEmpresa}, {datosEmpresa.PoblacionEmpresa}").SetFont(font).SetFontSize(fontSize10).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell2);
+
+                Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell3);
+
+                // Se crea un contenedor al que se agrega la tabla y después se agrega el contenedor al documento
+                Div divEnc = new Div().Add(tableEncabezado);
+                divEnc.SetFixedPosition(160, 680, 450); // X, Y, Width (ajustar según sea necesario)
+
+                document.Add(divEnc);
+
+                // CARGAR LOS DATOS DE LA SOLICITUD
+                Table tablatitulo = new Table(UnitValue.CreatePointArray(new float[] { 600 })).UseAllAvailableWidth();
+
+                tablatitulo.SetMarginTop ( 80f);
+                var solicitud = await _repositorioSolicitud.ObtenerDetalleAsync(id);
+                var tipousuario = await _repositoriotipousuario.ObtenerDetalleAsync(solicitud.IDTipoUsuario);
+                var tipocontrtao = await _repositoriotipocontrato.ObtenerDetalleAsync(solicitud.IDTipoContrato);
+                var estadopredio = await _repositorioestadoredio.ObtenerDetalleAsync(solicitud.IDEstadoPredio);
+
+                Cell celdatitulo = new Cell().Add(new Paragraph("SOLICITUD NO "+ solicitud.IDSolicitud)).SetBorder(Border.NO_BORDER);
+                celdatitulo.SetFont(font);
+                celdatitulo.SetFontSize(fontSize12);
+                celdatitulo.SetBold();
+                celdatitulo.SetTextAlignment(TextAlignment.CENTER);
+                celdatitulo.SetBackgroundColor(ColordeReporte);
+
+                tablatitulo.AddHeaderCell(celdatitulo);
+                document.Add(tablatitulo);
+
+               
+                // Crear una tabla para la solicitud
+                Table tablaSolicitud = new Table(UnitValue.CreatePercentArray(new float[] { 1})).UseAllAvailableWidth();
+                tablaSolicitud.SetMarginTop(20f);
+
+                // Agregar datos de la solicitud a la tabla
+                tablaSolicitud.AddCell(new Cell().Add(new Paragraph("Tipo de Usuario: "+ tipousuario.Descripcion )).SetFont(font).SetFontSize(fontSize10).SetBold().SetBorder(Border.NO_BORDER));
+
+                tablaSolicitud.AddCell(new Cell().Add(new Paragraph("Tipo de Contrato:" + tipocontrtao.Descripcion)).SetFont(font).SetFontSize(fontSize10).SetBold().SetBorder(Border.NO_BORDER));
+
+                tablaSolicitud.AddCell(new Cell().Add(new Paragraph("Estado del Predio:" + estadopredio.Descripcion)).SetFont(font).SetFontSize(fontSize10).SetBold().SetBorder(Border.NO_BORDER));
+
+
+                // Agregar la tabla al documento
+                document.Add(tablaSolicitud);
+
+                Table tablaDatosAdicionales = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1 })).UseAllAvailableWidth();
+                tablaDatosAdicionales.SetMarginTop(10f); // Espacio entre las tablas
+
+                // Agregar celdas vacías a la nueva tabla
+                tablaDatosAdicionales.AddCell(new Cell().Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía
+                tablaDatosAdicionales.AddCell(new Cell().Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía
+                tablaDatosAdicionales.AddCell(new Cell().Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía
+                tablaDatosAdicionales.AddCell(new Cell().Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía
+
+                // Agregar la tabla de datos adicionales al documento
+                document.Add(tablaDatosAdicionales);
+
+
+                document.Close();
+                byte[] pdfBytes = ms.ToArray();
+                return File(pdfBytes, "application/pdf", "Solicitud No " + id + ".pdf");
+            }
+            // Generar el reporte PDF
+           
+        }
+
     }
 }

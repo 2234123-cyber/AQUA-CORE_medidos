@@ -51,33 +51,33 @@ namespace AQUA_CORE.Servicios
                         {
                             VUsuario usuario = new VUsuario
                             {
-                                IDUsuario = reader.GetInt32("IDUsuario"),
-                                Cuenta = reader.GetInt32("Cuenta"),
-                                Nombre = reader.GetString("Nombre"),
-                                IDCalle = reader.GetInt32("IDCalle"),
-                                Nombres = reader.GetString("Nombres"),
-                                IDColonia = reader.GetInt32("IDColonia"),
-                                NombreAsentamiento = reader.GetString("NombreAsentamiento"),
-                                IDComunidad = reader.GetInt32("IDComunidad"),
-                                Comunidad = reader.GetString("Comunidad"),
-                                IDMunicipio = reader.GetInt32("IDMunicipio"),
-                                Descripcion = reader.GetString("Descripcion"),
-                                IDEstado = reader.GetInt32("IDEstado"),
-                                Estado = reader.GetString("Estado"),
-                                IDPais = reader.GetInt32("IDPais"),
-                                Pais = reader.GetString("Pais"),
-                                Cp = reader.GetString("cp"),
-                                Numext = reader.GetString("numext"),
-                                Numint = reader.GetString("numint"),
-                                Referencias = reader.GetString("referencias"),
-                                Telefono = reader.GetString("telefono"),
-                                Telefono2 = reader.GetString("TELEFONO2"),
-                                Email = reader.GetString("email"),
-                                Password = reader.GetString("password"),
-                                Pregsect = reader.GetString("pregsect"),
-                                Ressect = reader.GetString("ASressect"),
-                                IDUser = reader.GetInt32("IDUser"),
-                                Numlec = reader.GetInt32("numlec")
+                                //IDUsuario = reader.GetInt32("IDUsuario"),
+                                //Cuenta = reader.GetInt32("Cuenta"),
+                                //Nombre = reader.GetString("Nombre"),
+                                //IDCalle = reader.GetInt32("IDCalle"),
+                                //Nombres = reader.GetString("Nombres"),
+                                //IDColonia = reader.GetInt32("IDColonia"),
+                                //NombreAsentamiento = reader.GetString("NombreAsentamiento"),
+                                //IDComunidad = reader.GetInt32("IDComunidad"),
+                                //Comunidad = reader.GetString("Comunidad"),
+                                //IDMunicipio = reader.GetInt32("IDMunicipio"),
+                                //Descripcion = reader.GetString("Descripcion"),
+                                //IDEstado = reader.GetInt32("IDEstado"),
+                                //Estado = reader.GetString("Estado"),
+                                //IDPais = reader.GetInt32("IDPais"),
+                                //Pais = reader.GetString("Pais"),
+                                //Cp = reader.GetString("cp"),
+                                //Numext = reader.GetString("numext"),
+                                //Numint = reader.GetString("numint"),
+                                //Referencias = reader.GetString("referencias"),
+                                //Telefono = reader.GetString("telefono"),
+                                //Telefono2 = reader.GetString("TELEFONO2"),
+                                //Email = reader.GetString("email"),
+                                //Password = reader.GetString("password"),
+                                //Pregsect = reader.GetString("pregsect"),
+                                //Ressect = reader.GetString("ASressect"),
+                                //IDUser = reader.GetInt32("IDUser"),
+                                //Numlec = reader.GetInt32("numlec")
                             };
 
                             listado.Add(usuario);
@@ -115,33 +115,33 @@ namespace AQUA_CORE.Servicios
                             {
                                 usuario = new VUsuario
                                 {
-                                    IDUsuario = reader.GetInt32("IDUsuario"),
-                                    Cuenta = reader.GetInt32("Cuenta"),
-                                    Nombre = reader.GetString("Nombre"),
-                                    IDCalle = reader.GetInt32("IDCalle"),
-                                    Nombres = reader.GetString("Nombres"),
-                                    IDColonia = reader.GetInt32("IDColonia"),
-                                    NombreAsentamiento = reader.GetString("NombreAsentamiento"),
-                                    IDComunidad = reader.GetInt32("IDComunidad"),
-                                    Comunidad = reader.GetString("Comunidad"),
-                                    IDMunicipio = reader.GetInt32("IDMunicipio"),
-                                    Descripcion = reader.GetString("Descripcion"),
-                                    IDEstado = reader.GetInt32("IDEstado"),
-                                    Estado = reader.GetString("Estado"),
-                                    IDPais = reader.GetInt32("IDPais"),
-                                    Pais = reader.GetString("Pais"),
-                                    Cp = reader.GetString("cp"),
-                                    Numext = reader.GetString("numext"),
-                                    Numint = reader.GetString("numint"),
-                                    Referencias = reader.GetString("referencias"),
-                                    Telefono = reader.GetString("telefono"),
-                                    Telefono2 = reader.GetString("TELEFONO2"),
-                                    Email = reader.GetString("email"),
-                                    Password = reader.GetString("password"),
-                                    Pregsect = reader.GetString("pregsect"),
-                                    Ressect = reader.GetString("ASressect"),
-                                   
-                                    Numlec = reader.GetInt32("numlec")
+                                    //IDUsuario = reader.GetInt32("IDUsuario"),
+                                    //Cuenta = reader.GetInt32("Cuenta"),
+                                    //Nombre = reader.GetString("Nombre"),
+                                    //IDCalle = reader.GetInt32("IDCalle"),
+                                    //Nombres = reader.GetString("Nombres"),
+                                    //IDColonia = reader.GetInt32("IDColonia"),
+                                    //NombreAsentamiento = reader.GetString("NombreAsentamiento"),
+                                    //IDComunidad = reader.GetInt32("IDComunidad"),
+                                    //Comunidad = reader.GetString("Comunidad"),
+                                    //IDMunicipio = reader.GetInt32("IDMunicipio"),
+                                    //Descripcion = reader.GetString("Descripcion"),
+                                    //IDEstado = reader.GetInt32("IDEstado"),
+                                    //Estado = reader.GetString("Estado"),
+                                    //IDPais = reader.GetInt32("IDPais"),
+                                    //Pais = reader.GetString("Pais"),
+                                    //Cp = reader.GetString("cp"),
+                                    //Numext = reader.GetString("numext"),
+                                    //Numint = reader.GetString("numint"),
+                                    //Referencias = reader.GetString("referencias"),
+                                    //Telefono = reader.GetString("telefono"),
+                                    //Telefono2 = reader.GetString("TELEFONO2"),
+                                    //Email = reader.GetString("email"),
+                                    //Password = reader.GetString("password"),
+                                    //Pregsect = reader.GetString("pregsect"),
+                                    //Ressect = reader.GetString("ASressect"),
+
+                                    //Numlec = reader.GetInt32("numlec")
                                 };
                             }
                         }
@@ -175,27 +175,27 @@ namespace AQUA_CORE.Servicios
                         {
                             Usuario usuario = new Usuario
                             {
-                                Idusuario = reader.GetInt32("Idusuario"),
-                                Cuenta = reader.GetInt32("Cuenta"),
-                                Nombre = reader.GetString("Nombre"),
-                                IdCalle = reader.GetInt32("IdCalle"),
-                                IDColonia = reader.GetInt32("IDColonia"),
-                                IDComunidad = reader.GetInt32("IDComunidad"),
-                                IDMunicipio = reader.GetInt32("IDMunicipio"),
-                                IDEstado = reader.GetInt32("IDEstado"),
-                                IDPais = reader.GetInt32("IDPais"),
-                                Cp = reader.GetString("Cp"),
-                                Numext = reader.GetString("Numext"),
-                                Numint = reader.GetString("Numint"),
-                                Referencias = reader.GetString("Referencias"),
-                                Telefono = reader.GetString("Telefono"),
-                                Telefono2 = reader.GetString("Telefono2"),
-                                Email = reader.GetString("Email"),
-                                Password = reader.GetString("Password"),
-                                Pregsect = reader.GetString("Pregsect"),
-                                Ressect = reader.GetString("Ressect"),
-                                ClaveTipoUsuario = reader.GetString("ClaveTipoUsuario"),
-                                Numlec = reader.GetInt32("Numlec")
+                                //Idusuario = reader.GetInt32("Idusuario"),
+                                //Cuenta = reader.GetInt32("Cuenta"),
+                                //Nombre = reader.GetString("Nombre"),
+                                //IdCalle = reader.GetInt32("IdCalle"),
+                                //IDColonia = reader.GetInt32("IDColonia"),
+                                //IDComunidad = reader.GetInt32("IDComunidad"),
+                                //IDMunicipio = reader.GetInt32("IDMunicipio"),
+                                //IDEstado = reader.GetInt32("IDEstado"),
+                                //IDPais = reader.GetInt32("IDPais"),
+                                //Cp = reader.GetString("Cp"),
+                                //Numext = reader.GetString("Numext"),
+                                //Numint = reader.GetString("Numint"),
+                                //Referencias = reader.GetString("Referencias"),
+                                //Telefono = reader.GetString("Telefono"),
+                                //Telefono2 = reader.GetString("Telefono2"),
+                                //Email = reader.GetString("Email"),
+                                //Password = reader.GetString("Password"),
+                                //Pregsect = reader.GetString("Pregsect"),
+                                //Ressect = reader.GetString("Ressect"),
+                                //ClaveTipoUsuario = reader.GetString("ClaveTipoUsuario"),
+                                //Numlec = reader.GetInt32("Numlec")
                             };
 
                             listado.Add(usuario);
@@ -234,27 +234,27 @@ namespace AQUA_CORE.Servicios
                             {
                                 usuario = new Usuario
                                 {
-                                    Idusuario = reader.GetInt32("Idusuario"),
-                                    Cuenta = reader.GetInt32("Cuenta"),
-                                    Nombre = reader.GetString("Nombre"),
-                                    IdCalle = reader.GetInt32("IdCalle"),
-                                    IDColonia = reader.GetInt32("IDColonia"),
-                                    IDComunidad = reader.GetInt32("IDComunidad"),
-                                    IDMunicipio = reader.GetInt32("IDMunicipio"),
-                                    IDEstado = reader.GetInt32("IDEstado"),
-                                    IDPais = reader.GetInt32("IDPais"),
-                                    Cp = reader.GetString("Cp"),
-                                    Numext = reader.GetString("Numext"),
-                                    Numint = reader.GetString("Numint"),
-                                    Referencias = reader.GetString("Referencias"),
-                                    Telefono = reader.GetString("Telefono"),
-                                    Telefono2 = reader.GetString("Telefono2"),
-                                    Email = reader.GetString("Email"),
-                                    Password = reader.GetString("Password"),
-                                    Pregsect = reader.GetString("Pregsect"),
-                                    Ressect = reader.GetString("Ressect"),
-                                    ClaveTipoUsuario = reader.GetString("ClaveTipoUsuario"),
-                                    Numlec = reader.GetInt32("Numlec")
+                                    //Idusuario = reader.GetInt32("Idusuario"),
+                                    //Cuenta = reader.GetInt32("Cuenta"),
+                                    //Nombre = reader.GetString("Nombre"),
+                                    //IdCalle = reader.GetInt32("IdCalle"),
+                                    //IDColonia = reader.GetInt32("IDColonia"),
+                                    //IDComunidad = reader.GetInt32("IDComunidad"),
+                                    //IDMunicipio = reader.GetInt32("IDMunicipio"),
+                                    //IDEstado = reader.GetInt32("IDEstado"),
+                                    //IDPais = reader.GetInt32("IDPais"),
+                                    //Cp = reader.GetString("Cp"),
+                                    //Numext = reader.GetString("Numext"),
+                                    //Numint = reader.GetString("Numint"),
+                                    //Referencias = reader.GetString("Referencias"),
+                                    //Telefono = reader.GetString("Telefono"),
+                                    //Telefono2 = reader.GetString("Telefono2"),
+                                    //Email = reader.GetString("Email"),
+                                    //Password = reader.GetString("Password"),
+                                    //Pregsect = reader.GetString("Pregsect"),
+                                    //Ressect = reader.GetString("Ressect"),
+                                    //ClaveTipoUsuario = reader.GetString("ClaveTipoUsuario"),
+                                    //Numlec = reader.GetInt32("Numlec")
                                     // Aquí van los demás campos del modelo Usuario
                                 };
                             }
@@ -283,29 +283,29 @@ namespace AQUA_CORE.Servicios
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
-                        insertCommand.Parameters.AddWithValue("@Cuenta", usuario.Cuenta);
-                        insertCommand.Parameters.AddWithValue("@Nombre", usuario.Nombre);
-                        insertCommand.Parameters.AddWithValue("@IdCalle", usuario.IdCalle);
-                        insertCommand.Parameters.AddWithValue("@IDColonia", usuario.IDColonia);
-                        insertCommand.Parameters.AddWithValue("@IDComunidad", usuario.IDComunidad);
-                        insertCommand.Parameters.AddWithValue("@IDMunicipio", usuario.IDMunicipio);
-                        insertCommand.Parameters.AddWithValue("@IDEstado", usuario.IDEstado);
-                        insertCommand.Parameters.AddWithValue("@IDPais", usuario.IDPais);
-                        insertCommand.Parameters.AddWithValue("@Cp", usuario.Cp);
-                        insertCommand.Parameters.AddWithValue("@Numext", usuario.Numext);
-                        insertCommand.Parameters.AddWithValue("@Numint", usuario.Numint);
-                        insertCommand.Parameters.AddWithValue("@Referencias", usuario.Referencias);
-                        insertCommand.Parameters.AddWithValue("@Telefono", usuario.Telefono);
-                        insertCommand.Parameters.AddWithValue("@Telefono2", usuario.Telefono2);
-                        insertCommand.Parameters.AddWithValue("@Email", usuario.Email);
-                        insertCommand.Parameters.AddWithValue("@Password", usuario.Password);
-                        insertCommand.Parameters.AddWithValue("@Pregsect", usuario.Pregsect);
-                        insertCommand.Parameters.AddWithValue("@Ressect", usuario.Ressect);
-                        insertCommand.Parameters.AddWithValue("@ClaveTipoUsuario", usuario.ClaveTipoUsuario);
-                        insertCommand.Parameters.AddWithValue("@Numlec", usuario.Numlec);
+                        //insertCommand.Parameters.AddWithValue("@Cuenta", usuario.Cuenta);
+                        //insertCommand.Parameters.AddWithValue("@Nombre", usuario.Nombre);
+                        //insertCommand.Parameters.AddWithValue("@IdCalle", usuario.IdCalle);
+                        //insertCommand.Parameters.AddWithValue("@IDColonia", usuario.IDColonia);
+                        //insertCommand.Parameters.AddWithValue("@IDComunidad", usuario.IDComunidad);
+                        //insertCommand.Parameters.AddWithValue("@IDMunicipio", usuario.IDMunicipio);
+                        //insertCommand.Parameters.AddWithValue("@IDEstado", usuario.IDEstado);
+                        //insertCommand.Parameters.AddWithValue("@IDPais", usuario.IDPais);
+                        //insertCommand.Parameters.AddWithValue("@Cp", usuario.Cp);
+                        //insertCommand.Parameters.AddWithValue("@Numext", usuario.Numext);
+                        //insertCommand.Parameters.AddWithValue("@Numint", usuario.Numint);
+                        //insertCommand.Parameters.AddWithValue("@Referencias", usuario.Referencias);
+                        //insertCommand.Parameters.AddWithValue("@Telefono", usuario.Telefono);
+                        //insertCommand.Parameters.AddWithValue("@Telefono2", usuario.Telefono2);
+                        //insertCommand.Parameters.AddWithValue("@Email", usuario.Email);
+                        //insertCommand.Parameters.AddWithValue("@Password", usuario.Password);
+                        //insertCommand.Parameters.AddWithValue("@Pregsect", usuario.Pregsect);
+                        //insertCommand.Parameters.AddWithValue("@Ressect", usuario.Ressect);
+                        //insertCommand.Parameters.AddWithValue("@ClaveTipoUsuario", usuario.ClaveTipoUsuario);
+                        //insertCommand.Parameters.AddWithValue("@Numlec", usuario.Numlec);
 
-                        await insertCommand.ExecuteNonQueryAsync();
-                        usuario.Idusuario = (int)insertCommand.LastInsertedId; // Obtiene el ID generado
+                        //await insertCommand.ExecuteNonQueryAsync();
+                        //usuario.Idusuario = (int)insertCommand.LastInsertedId; // Obtiene el ID generado
                     }
                 }
             }
@@ -330,26 +330,26 @@ namespace AQUA_CORE.Servicios
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                        updateCommand.Parameters.AddWithValue("@Cuenta", usuario.Cuenta);
-                        updateCommand.Parameters.AddWithValue("@Nombre", usuario.Nombre);
-                        updateCommand.Parameters.AddWithValue("@IdCalle", usuario.IdCalle);
-                        updateCommand.Parameters.AddWithValue("@IDColonia", usuario.IDColonia);
-                        updateCommand.Parameters.AddWithValue("@IDComunidad", usuario.IDComunidad);
-                        updateCommand.Parameters.AddWithValue("@IDMunicipio", usuario.IDMunicipio);
-                        updateCommand.Parameters.AddWithValue("@IDEstado", usuario.IDEstado);
-                        updateCommand.Parameters.AddWithValue("@IDPais", usuario.IDPais);
-                        updateCommand.Parameters.AddWithValue("@Cp", usuario.Cp);
-                        updateCommand.Parameters.AddWithValue("@Numext", usuario.Numext);
-                        updateCommand.Parameters.AddWithValue("@Numint", usuario.Numint);
-                        updateCommand.Parameters.AddWithValue("@Referencias", usuario.Referencias);
-                        updateCommand.Parameters.AddWithValue("@Telefono", usuario.Telefono);
-                        updateCommand.Parameters.AddWithValue("@Telefono2", usuario.Telefono2);
-                        updateCommand.Parameters.AddWithValue("@Email", usuario.Email);
-                        updateCommand.Parameters.AddWithValue("@Password", usuario.Password);
-                        updateCommand.Parameters.AddWithValue("@Pregsect", usuario.Pregsect);
-                        updateCommand.Parameters.AddWithValue("@Ressect", usuario.Ressect);
-                        updateCommand.Parameters.AddWithValue("@ClaveTipoUsuario", usuario.ClaveTipoUsuario);
-                        updateCommand.Parameters.AddWithValue("@Numlec", usuario.Numlec);
+                        //updateCommand.Parameters.AddWithValue("@Cuenta", usuario.Cuenta);
+                        //updateCommand.Parameters.AddWithValue("@Nombre", usuario.Nombre);
+                        //updateCommand.Parameters.AddWithValue("@IdCalle", usuario.IdCalle);
+                        //updateCommand.Parameters.AddWithValue("@IDColonia", usuario.IDColonia);
+                        //updateCommand.Parameters.AddWithValue("@IDComunidad", usuario.IDComunidad);
+                        //updateCommand.Parameters.AddWithValue("@IDMunicipio", usuario.IDMunicipio);
+                        //updateCommand.Parameters.AddWithValue("@IDEstado", usuario.IDEstado);
+                        //updateCommand.Parameters.AddWithValue("@IDPais", usuario.IDPais);
+                        //updateCommand.Parameters.AddWithValue("@Cp", usuario.Cp);
+                        //updateCommand.Parameters.AddWithValue("@Numext", usuario.Numext);
+                        //updateCommand.Parameters.AddWithValue("@Numint", usuario.Numint);
+                        //updateCommand.Parameters.AddWithValue("@Referencias", usuario.Referencias);
+                        //updateCommand.Parameters.AddWithValue("@Telefono", usuario.Telefono);
+                        //updateCommand.Parameters.AddWithValue("@Telefono2", usuario.Telefono2);
+                        //updateCommand.Parameters.AddWithValue("@Email", usuario.Email);
+                        //updateCommand.Parameters.AddWithValue("@Password", usuario.Password);
+                        //updateCommand.Parameters.AddWithValue("@Pregsect", usuario.Pregsect);
+                        //updateCommand.Parameters.AddWithValue("@Ressect", usuario.Ressect);
+                        //updateCommand.Parameters.AddWithValue("@ClaveTipoUsuario", usuario.ClaveTipoUsuario);
+                        //updateCommand.Parameters.AddWithValue("@Numlec", usuario.Numlec);
                         // Aquí agregas los demás parámetros
 
                         await updateCommand.ExecuteNonQueryAsync();

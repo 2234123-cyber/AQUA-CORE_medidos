@@ -21,13 +21,15 @@ using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using AQUA_CORE.Models.Compras;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
-using AQUA_CORE.Servicios.Compras;
-using System.Security.Claims;
-using AQUA_CORE.Servicios.Inventario;
 
-namespace AQUA_CORE.Controllers.Compras
+using AQUA_CORE.Models.Compras;
+using System.Security.Claims;
+using AQUA_CORE.Servicios.Compras;
+using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
+using AQUA_CORE.Servicios.Inventario;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
+
+namespace AQUA_CORE.Controllers
 {
     public class EncRecepcion : Controller
     {
@@ -55,6 +57,7 @@ namespace AQUA_CORE.Controllers.Compras
         private readonly IPdfServicioCompras _pdfService;
         private readonly IRepositorioCarritoRecepcion _repositorioCarritoRe;
         private readonly IRepositorioDetrecepcion _repositorioDetrecepcion;
+        private readonly IRepositorioMotivoCancelaciones _repositorioMotivoCancelaciones;
 
 
         public EncRecepcion(IRepositorioEncrecepcion RepositorioEncrecepcion, IRepositorioProveedores RepositorioProveedor, IRepositorioencordencompra Repositorioencordencompra, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion Repositoriodetrequisicion,
@@ -63,7 +66,7 @@ namespace AQUA_CORE.Controllers.Compras
             IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioResumenT repositorioTotales,
             IRepositorioConceptos repositorioConceptos, IRepositorioCarritoRequi repositorioCarritoR, IRepositorioInventario repositorioInventario, IRepositorioMovimientosKardex movimientosKardex,
             IRepositorioFolioCompras repositorioFolioCompras, IRepositorioElementosOC repositorioElementosOC,
-            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCompras pdfService, IRespositorioDatosEmpresa datosEmpresaService, IRepositorioCarritoRecepcion repositorioCarritoRe, IRepositorioDetrecepcion repositorioDetrecepcion)
+            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCompras pdfService, IRespositorioDatosEmpresa datosEmpresaService, IRepositorioCarritoRecepcion repositorioCarritoRe, IRepositorioDetrecepcion repositorioDetrecepcion, IRepositorioMotivoCancelaciones repositorioMotivoCancelaciones)
         {
 
             this._repositorioEncrecepcion = RepositorioEncrecepcion;
@@ -89,6 +92,7 @@ namespace AQUA_CORE.Controllers.Compras
             _pdfService = pdfService;
             _repositorioCarritoRe = repositorioCarritoRe;
             _repositorioDetrecepcion = repositorioDetrecepcion;
+            this._repositorioMotivoCancelaciones = repositorioMotivoCancelaciones;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, string searchSerie, string searchFecha, string searchStatus, int page = 1, int pageSize = 10)
@@ -290,10 +294,19 @@ namespace AQUA_CORE.Controllers.Compras
                 var conceptosCarrito = await _repositorioCarritoRe.ObtenerListadoV(userId);
                 ViewBag.Carrito = conceptosCarrito;
 
-                // Obtener listas desplegables para la vista
                 IEnumerable<Proveedor> listadoP = await _repositorioProveedores.ObtenerListado();
-                ViewBag.Proveedor = listadoP;
-               
+
+                // Verificar si la lista no es nula o tiene elementos
+                if (listadoP != null && listadoP.Any())
+                {
+                    ViewBag.Proveedor = listadoP;
+                }
+                else
+                {
+                    ViewBag.Proveedor = new List<Proveedor>(); // Inicializar con una lista vacía si no hay datos
+                }
+
+
                 IEnumerable<CMetodopago> listadoMP = await _repositorioMetodoPago.ObtenerListado();
                 ViewBag.Metodopago = listadoMP;
                 IEnumerable<CCondicionesPago> listadoCP = await _repositorioCondicionesPago.ObtenerListado();
@@ -437,23 +450,6 @@ namespace AQUA_CORE.Controllers.Compras
 
 
 
-        public async Task<IActionResult> Detalles(int id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var rutaDetalle = await _repositorioEncrecepcion.ObtenerDetalleAsync(id);
-
-            if (rutaDetalle == null)
-            {
-                return NotFound();
-            }
-
-            return View(rutaDetalle);
-        }
-
 
 
 
@@ -467,52 +463,130 @@ namespace AQUA_CORE.Controllers.Compras
 
             try
             {
-                var ordenCompra = await _repositorioEncrecepcion.ObtenerDetalleAsync(id);
-                if (ordenCompra == null)
+                var recep = await _repositorioEncrecepcion.ObtenerDetalleAsync(id);
+                if (recep == null)
                 {
                     return NotFound();
                 }
 
                 // Aquí se establece si la orden está cancelada o no
-                ViewBag.IsCancelled = ordenCompra.Status == "Cancelado";
+                ViewBag.IsCancelled = recep.Status == "Cancelado";
 
-                return View(ordenCompra);
+                return View(recep);
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al intentar cargar la orden de compra para cancelación: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al intentar cargar la recepcion para cancelación: {ex.Message}";
                 return View("Error");
             }
         }
 
-        [HttpPost, ActionName("Cancelar")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ConfirmarCancelacion(int id)
+    
+        public async Task<IActionResult> ConfirmarCancelacion(int id, string motivoCancelacion)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             try
             {
+                // Obtener detalles de la recepcion
                 var ordenCompra = await _repositorioEncrecepcion.ObtenerDetalleAsync(id);
                 if (ordenCompra == null)
                 {
                     return NotFound();
                 }
 
-                await _repositorioEncrecepcion.CancelarAsync(id);
+                // Obtener los detalles de la recepcion
+                var detrequi = await _repositorioDetrecepcion.ObtenerListado(id);
+                foreach (detrecepcion d in detrequi)
+                {
+                    var concepto = await _repositorioConceptos.ObtenerDetalleAsync(d.IDConcepto);
+                    try
+                    {
+                        if (concepto.CtrlInventario)
+                        {
+                            decimal existencia = 0;
+                            var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(d.IDConcepto, d.IDAlmacen);
+
+                            // Crear o editar el Inventario
+                            try
+                            {
+                                if (inventario == null) // Si no existe, crear inventario
+                                {
+                                    InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
+                                    {
+                                        IDConcepto = d.IDConcepto,
+                                        IDAlmacen = d.IDAlmacen,
+                                        Existencia = 0,
+                                        PorLlegar = 0,
+                                        Apartado = 0,
+                                        Disponible = 0
+                                    };
+
+                                    await _repositorioInventario.Agregar(inventarioAlmacen);
+                                }
+                                else
+                                {
+                                    existencia = inventario.Existencia;
+
+                                    // Actualizar inventario
+                                    inventario.PorLlegar -= d.Cantidad;
+                                    await _repositorioInventario.Actualizar(inventario);
+                                }
+                            }
+                            catch (Exception er)
+                            {
+                                // Manejar errores en la actualización del inventario
+                            }
+
+                            // Crear el movimiento en el kardex
+                            MovimientosKardex movimientos = new MovimientosKardex
+                            {
+                                Fecha = DateTime.Now,
+                                IDConcepto = d.IDConcepto,
+                                Accion = "Cancelación Recepción",
+                                cantidad = d.Cantidad,
+                                Documento = "Recepción",
+                                NoDocumento = d.IDRecepcion,
+                                Lote = "",
+                                IDAlmacen = d.IDAlmacen,
+                                TipoOperacion = "N/A",
+                                acumulado = existencia,
+                                observacion = "",
+                                Usuario = userId
+                            };
+
+                            await _repositorioKardex.CrearAsync(movimientos);
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        // Manejar errores relacionados con el concepto
+                    }
+                }
+
+                // Guardar el motivo de la cancelación
+                var motivoCancelacionObj = new motivocancelaciones
+                {
+                    iddocumento = id,
+                    documento = "Recepción", // O el tipo de documento correspondiente
+                    motivo = motivoCancelacion,
+                    usuario = userId,
+                    fecha = DateTime.Now
+                };
+
+                await _repositorioMotivoCancelaciones.CrearAsync(motivoCancelacionObj);
+
+                // Cancelar la orden de compra
+                await _repositorioencordencompra.CancelarAsync(id);
 
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al cancelar la orden de compra: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al cancelar la rcepcion: {ex.Message}";
                 return View("Error");
             }
         }
-
 
 
         [HttpPost]
@@ -538,6 +612,99 @@ namespace AQUA_CORE.Controllers.Compras
                 // Devolver el código de error y mensaje de excepción
                 return StatusCode(500, new { success = false, message = ex.Message });
             }
+        }
+
+
+
+
+        [HttpPost("confirmar/{id}")]
+        public async Task<IActionResult> Autorizar(int id)
+        {
+            try
+            {
+                var orden = await _repositorioEncrecepcion.ObtenerOrdenPorIdAsync(id);
+                if (orden == null)
+                {
+                    return NotFound("Recepcion no encontrada.");
+                }
+
+                await _repositorioEncrecepcion.AutorizarOrdenCompraAsync(id);
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                ModelState.AddModelError("", $"Error al autorizar la Recepcion: {ex.Message}");
+                return View("Error");
+            }
+        }
+
+
+        public async Task<IActionResult> Detalles(int id)
+        {
+            var enc = await _repositorioEncrecepcion.VObtenerDetalle(id);
+
+            var rutaDetalle = await _repositorioEncrecepcion.VObtenerDetalleAsync(id);
+            ViewBag.Detrecep = rutaDetalle;
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var totales = await _repositorioTotales.ObtenerTotalesRequi(id);
+            ViewBag.sumatoria = totales;
+
+            return View(enc);
+        }
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+                var recepcionVista = await _repositorioEncrecepcion.ObtenerListadoV();
+                var stream = await _repositorioEncrecepcion.GenerarCatalogoExcelAsync(recepcionVista, datosEmpresa.NombreEmpresa);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_Recepción.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Recepción en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFRecepcion(int id)
+        {
+            // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
+            IEnumerable<vencrecepcion> enumerableRecep = await _repositorioEncrecepcion.ObtenerListadoV();
+            List<vencrecepcion> listadoRecep = enumerableRecep
+                .Where(r => r.idrecepcion == id)  // Filtrar por el ID de la requisición
+                .ToList();
+            if (listadoRecep == null || !listadoRecep.Any())
+            {
+                return NotFound($"No se encontró la Recepción con ID {id}");
+            }
+
+            // Obtener los detalles específicos de la Orden Compra actual (ID)
+            IEnumerable<vdetrecepcion> enumerableRecepci = await _repositorioEncrecepcion.VObtenerDetalleAsync(id);
+            List<vdetrecepcion> detallesRecep = enumerableRecepci.ToList();
+
+            if (detallesRecep == null || !detallesRecep.Any())
+            {
+                return NotFound($"No se encontraron detalles para la Recepción con ID {id}");
+            }
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfRecepcion(listadoRecep, detallesRecep);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteRecepción.pdf");
         }
 
     }

@@ -34,16 +34,22 @@
                         <div class="form-group">
                             <label asp-for="IDProveedor" class="control-label">Proveedor</label>
                             <select id="IDProveedor" name="IDProveedor" class="form-control">
-                                @foreach (Proveedor item in ViewBag.Proveedor)
+                                @if (ViewBag.Proveedor != null && ViewBag.Proveedor.Count > 0)
                                 {
-                                    <option value="@item.IDProveedor">@item.Empresa</option>
+                                    @foreach (Proveedor item in ViewBag.Proveedor)
+                                    {
+                                        <option value="@item.IDProveedor">@item.Empresa</option>
+                                    }
                                 }
-                                <!-- Agrega más opciones según sea necesario -->
+                                else
+                                {
+                                    <option>No hay proveedores disponibles</option> <!-- Mensaje en caso de que no haya proveedores -->
+                                }
                             </select>
 
                             <span asp-validation-for="IDProveedor" class="text-danger"></span>
-
                         </div>
+
 
 
                         <div class="form-group">

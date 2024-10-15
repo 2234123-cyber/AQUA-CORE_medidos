@@ -40,7 +40,8 @@
         </dl>
         <form asp-action="Eliminar" asp-route-id="@Model.id_fuente" method="post">
             <input type="submit" value="Eliminar" class="btn btn-danger" /> |
-            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+            @* <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a> *@
+                    <a href="~/FuentesAbastecimiento/Index" class="btn btn-outline-secondary">Cancelar</a>
         </form>
     </div>
         </div>

@@ -19,94 +19,48 @@
         <div class="col-md-4">
             <form asp-action="Crear">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-              
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="iddocumento" class="control-label">ID Concepto</label>
+                            <input asp-for="iddocumento" class="form-control" placeholder="Ingresar ID Documento" />
+                            <span asp-validation-for="iddocumento" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="documento" class="control-label">Documento</label>
+                            <input asp-for="documento" class="form-control" placeholder="Ingresar el Documento" />
+                            <span asp-validation-for="documento" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="motivo" class="control-label">ID Concepto</label>
+                            <input asp-for="motivo" class="form-control" placeholder="Ingresar Motivo" />
+                            <span asp-validation-for="motivo" class="text-danger"></span>
+                        </div>
+
+
+
                 <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Fecha" class="control-label">Fecha</label>
-                            <input asp-for="Fecha" class="form-control" placeholder="Ingresar la Fecha" />
-                            <span asp-validation-for="Fecha" class="text-danger"></span>
+                    <label asp-for="usuario" class="control-label">Usuario</label>
+                    <input asp-for="usuario" class="form-control" placeholder="Ingresar Usuario" />
+                    <span asp-validation-for="usuario" class="text-danger"></span>
                 </div>
+
                 <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="IDConcepto" class="control-label">ID Concepto</label>
-                            <input asp-for="IDConcepto" class="form-control" placeholder="Ingresar ID Concepto" />
-                            <span asp-validation-for="IDConcepto" class="text-danger"></span>
+                            <label asp-for="fecha" class="control-label">Fecha</label>
+                            <input asp-for="fecha" class="form-control" placeholder="Ingresar la Fecha" />
+                            <span asp-validation-for="fecha" class="text-danger"></span>
                 </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Accion" class="control-label">Accion</label>
-                            <input asp-for="Accion" class="form-control" placeholder="Ingresar Acción" />
-                            <span asp-validation-for="Accion" class="text-danger"></span>
-                </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="cantidad" class="control-label">Cantidad</label>
-                            <input asp-for="cantidad" class="form-control" placeholder="Ingresar la Cantidad" />
-                            <span asp-validation-for="cantidad" class="text-danger"></span>
-                </div>
+               
 
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Documento" class="control-label">Documento</label>
-                            <input asp-for="Documento" class="form-control" placeholder="Ingresar el Documento" />
-                            <span asp-validation-for="Documento" class="text-danger"></span>
-                        </div>
-
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="NoDocumento" class="control-label">Número Documento</label>
-                            <input asp-for="NoDocumento" class="form-control" placeholder="Ingresar Número Documento" />
-                            <span asp-validation-for="NoDocumento" class="text-danger"></span>
-                        </div>
-
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Lote" class="control-label">Lote</label>
-                            <input asp-for="Lote" class="form-control" placeholder="Ingresar Lote" />
-                            <span asp-validation-for="Lote" class="text-danger"></span>
-                        </div>
-
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="IDAlmacen" class="control-label">ID lmacen</label>
-                            <input asp-for="IDAlmacen" class="form-control" placeholder="Ingresar ID Almacen" />
-                            <span asp-validation-for="IDAlmacen" class="text-danger"></span>
-                        </div>
-
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="TipoOperacion" class="control-label">Tipo Operación</label>
-                            <input asp-for="TipoOperacion" class="form-control" placeholder="Ingresar Tipo Operación" />
-                            <span asp-validation-for="TipoOperacion" class="text-danger"></span>
-                        </div>
-
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="IDAlmacen" class="control-label">ID lmacen</label>
-                            <input asp-for="IDAlmacen" class="form-control" placeholder="Ingresar ID Almacen" />
-                            <span asp-validation-for="IDAlmacen" class="text-danger"></span>
-                        </div>
-
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="acumulado" class="control-label">Acumulado</label>
-                            <input asp-for="acumulado" class="form-control" placeholder="Ingresar Acumulado" />
-                            <span asp-validation-for="acumulado" class="text-danger"></span>
-                        </div>
-
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="observacion" class="control-label">observación</label>
-                            <input asp-for="observacion" class="form-control" placeholder="Ingresar observación" />
-                            <span asp-validation-for="observacion" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Usuario" class="control-label">Usuario</label>
-                            <input asp-for="Usuario" class="form-control" placeholder="Ingresar Usuario" />
-                            <span asp-validation-for="Usuario" class="text-danger"></span>
-                        </div>
+                                                    
 
                 <br>
                 <div class="form-group" style="margin-bottom: 15px;">
                     <input type="submit" value="Crear" class="btn btn-primary" /> |
-                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                    @* <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a> *@
+                            <a href="~/MotivoCancelaciones/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
                 </div>
 
             </form>

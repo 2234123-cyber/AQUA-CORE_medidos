@@ -44,7 +44,7 @@
                                 <td>@Html.DisplayFor(modelItem => item.Status)</td>
                                 <td>
                                     <a asp-action="Edit" asp-route-id="@item.id" class="btn btn-outline-primary">Editar</a> |
-                                    <a asp-action="Edit" asp-route-id="@item.id" class="btn btn-outline-primary">Editar Resultados</a> |
+                                    <a asp-action="EditarResultado" asp-route-id="@item.id" class="btn btn-outline-primary">Editar Resultados</a> |
                                     <a asp-action="Details" asp-route-id="@item.id" class="btn btn-outline-secondary">Detalles</a> |
                                     @if (item.Status == "Activo")
                                     {
