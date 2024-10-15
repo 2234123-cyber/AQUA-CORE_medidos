@@ -1,0 +1,74 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    @model AQUA_CORE.Models.certificados
+
+    @{
+        ViewData["Title"] = "Editar Certificados";
+        Layout = "~/Views/shared/_LayoutAdministracion.cshtml";
+    }
+
+    <div class="card-mt">
+        <div class="card-header">Editar Certificados</div>
+        <div class="card-body">
+            <hr />
+            <div class="row">
+                <div class="col-md-4">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <input type="hidden" asp-for="IDCertificado" />
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="CertificadoCer" class="control-label">Nombre del Certificado </label>
+                            <input asp-for="CertificadoCer" class="form-control" />
+                            <p class="help-block">Editar el nombre del certificado</p>
+                            <span asp-validation-for="CertificadoCer" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="CertificadoKey" class="control-label">Certificado</label>
+                            <input asp-for="CertificadoKey" class="form-control" />
+                            <p class="help-block">Editar el nombre del Certificado</p>
+                            <span asp-validation-for="CertificadoKey" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Password" class="control-label">Contraseña</label>
+                            <input asp-for="Password" class="form-control" />
+                            <p class="help-block">Editar la contraseña</p>
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="UsuarioMul" class="control-label">usuario</label>
+                            <input asp-for="UsuarioMul" class="form-control" />
+                            <p class="help-block">Editar el nombre del Usuario</p>
+                            <span asp-validation-for="UsuarioMul" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="PassMul" class="control-label">pass</label>
+                            <input asp-for="PassMul" class="form-control" />
+                            <p class="help-block">Editar el nombre del Usuario</p>
+                            <span asp-validation-for="PassMul" class="text-danger"></span>
+                        </div>
+
+                        <br>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <input type="submit" value="Guardar" class="btn btn-primary" /> |
+                            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+        }
+    }
+</div>

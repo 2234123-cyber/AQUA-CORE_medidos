@@ -84,6 +84,7 @@ namespace AQUA_CORE.Controllers
                 var colores = new ClsColoresReporte(empresa.ColorReporte).colores;
 
                 ViewBag.colores = colores;
+                    
 
             if (empresa == null )
                 {

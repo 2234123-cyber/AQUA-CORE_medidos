@@ -20,6 +20,7 @@ namespace SIAAPI.Reportes
             if (_color == "Cafe")
             {
                 color = new DeviceRgb( 29, 50, 70);
+
             }
             if (_color == "Morado claro")
             {
@@ -803,14 +804,10 @@ namespace SIAAPI.Reportes
 
         public ClsColoresReporte(Color _color)
         {
-
-          
-
-            color = new DeviceRgb(_color.R, _color.G, _color.B);
-
-
-
+           color = new DeviceRgb(_color.R, _color.G, _color.B);
         }
-      
+        
+       
+
     }
 }
