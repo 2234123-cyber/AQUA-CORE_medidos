@@ -55,7 +55,8 @@
                 </dl>
                 <form asp-action="Eliminar" asp-route-id="@Model.idDepartamento" method="post">
             <input type="submit" value="Eliminar" class="btn btn-danger" /> |
-            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+            @* <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a> *@
+                    <a href="~/Departamentos/Index" class="btn btn-outline-secondary">Cancelar</a>
         </form>
     </div>
 </div>

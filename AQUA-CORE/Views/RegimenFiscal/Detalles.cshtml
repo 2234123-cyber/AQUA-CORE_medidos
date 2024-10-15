@@ -46,7 +46,8 @@
                 <form asp-action="Delete">
                     <input type="hidden" asp-for="IDRegimenFiscal" />
                     <input type="submit" value="Eliminar" class="btn btn-danger" /> |
-                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                    @* <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a> *@
+                    <a href="~/RegimenFiscal/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
                 </form>
             </div>
         </div>

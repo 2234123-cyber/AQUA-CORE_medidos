@@ -38,7 +38,8 @@
                 <form asp-action="Eliminar">
                     <input type="hidden" asp-for="idc_tipoconcepto" />
                     <input type="submit" value="Eliminar" class="btn btn-danger" /> |
-                    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                    @* <a asp-action="Index" class="btn btn-secondary">Cancelar</a> *@
+                    <a href="~/TipoConcepto/Index" class="btn btn-outline-secondary">Cancelar</a>
                 </form>
     </div>
 </div>

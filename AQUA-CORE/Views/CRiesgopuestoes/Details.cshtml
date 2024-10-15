@@ -34,7 +34,8 @@
 </div>
     <div style="margin-bottom: 15px;">
         <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary">Editar</a> |
-        <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+        @* <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a> *@
+        <a href="~/CRiesgopuestoes/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
     </div>
 
     @section Scripts {

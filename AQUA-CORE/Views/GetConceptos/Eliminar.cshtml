@@ -52,7 +52,8 @@
                 </dl>
                 <form asp-action="Eliminar" asp-route-id="@Model.IDCarrito" method="post">
                     <input type="submit" value="Eliminar" class="btn btn-danger" /> |
-                    <a asp-action="CarritoC" class="btn btn-outline-secondary">Cancelar</a>
+                    @* <a asp-action="CarritoC" class="btn btn-outline-secondary">Cancelar</a> *@
+                    <a href="~/GetConceptos/Index" class="btn btn-outline-secondary">Cancelar</a>
                 </form>
             </div>
         </div>
