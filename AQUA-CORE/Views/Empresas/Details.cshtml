@@ -49,7 +49,8 @@
         </div>
         <div class="card-footer text-end">
             <a asp-action="Edit" asp-route-id="@Model.CodEmpresa" class="btn btn-primary">Editar</a>
-            <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+            @* <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a> *@
+                <a href="~/Empresas/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
         </div>
     </div>
 </div>

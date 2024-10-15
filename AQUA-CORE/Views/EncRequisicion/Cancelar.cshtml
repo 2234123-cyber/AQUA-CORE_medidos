@@ -62,7 +62,8 @@
               
                     <form asp-action="Cancelar" asp-route-id="@Model.IDRequisicion" method="post">
                         <input type="submit" value="Cancelar" class="btn btn-danger" />
-                        <a asp-action="Index" class="btn btn-outline-secondary">Regresar</a>
+                        @* <a asp-action="Index" class="btn btn-outline-secondary">Regresar</a> *@
+                    <a href="~/EncRequisicion/Index" class="btn btn-outline-secondary">Regresar </a>
 
                     </form>
                
