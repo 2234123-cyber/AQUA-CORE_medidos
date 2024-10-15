@@ -34,7 +34,8 @@
 <br>
     <div style="margin-bottom: 15px;">
         <a asp-action="Edit" class="btn btn-primary" asp-route-id="@Model?.IDUsoCFDI">Editar</a> |
-        <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+        @* <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a> *@
+        <a href="~/CUsocfdis/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
     </div>
     @section Scripts {
         @{

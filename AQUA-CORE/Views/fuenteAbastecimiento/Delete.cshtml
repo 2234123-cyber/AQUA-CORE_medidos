@@ -24,7 +24,8 @@
                     <!-- Acción del formulario -->
                     <input type="hidden" asp-for="id" /> <!-- ID oculto para la eliminación -->
                     <input type="submit" value="Eliminar" class="btn btn-danger" /> <!-- Botón de eliminación -->
-                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a> <!-- Botón de regreso -->
+                    @* <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>  *@
+                    <a href="~/fuenteAbastecimiento/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
                 </form>
 
             </div>

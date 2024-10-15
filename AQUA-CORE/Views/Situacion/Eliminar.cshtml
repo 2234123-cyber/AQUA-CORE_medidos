@@ -43,7 +43,8 @@
         <form asp-action="Eliminar" asp-route-clave="@Model.Clave" method="post" style="display: inline;">
             <button type="submit" class="btn btn-danger">Eliminar</button>
            </form>
-        <a asp-action="Index" class="btn btn-outline-secondary" style="margin-left: 10px;">Regresar a la lista</a>
+        @* <a asp-action="Index" class="btn btn-outline-secondary" style="margin-left: 10px;">Regresar a la lista</a> *@
+                <a href="~/Situacion/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
     </div>
         </div>
     </div>
