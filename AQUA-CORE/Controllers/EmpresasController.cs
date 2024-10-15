@@ -67,7 +67,7 @@ namespace AQUA_CORE.Controllers
                 return View(empresa);
             }
 
-        // GET: Empresas/Editar/5
+        //GET: Empresas/Editar/5
         //public async Task<IActionResult> Edit(int id)
         //{
         //    if (id == null)
@@ -85,7 +85,7 @@ namespace AQUA_CORE.Controllers
 
 
 
-        //if (empresa == null )
+        //    if (empresa == null)
         //    {
         //        return NotFound();
         //    }

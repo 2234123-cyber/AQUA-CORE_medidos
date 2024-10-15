@@ -520,6 +520,13 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 var tipousuario = await _repositoriotipousuario.ObtenerDetalleAsync(solicitud.IDTipoUsuario);
                 var tipocontrtao = await _repositoriotipocontrato.ObtenerDetalleAsync(solicitud.IDTipoContrato);
                 var estadopredio = await _repositorioestadoredio.ObtenerDetalleAsync(solicitud.IDEstadoPredio);
+                var regimenfiscal = await _repositorioRegimenFiscal.ObtenerDetalleAsync(solicitud.IDRegimenFiscal);
+                var calle = await _repositoriocalle.ObtenerDetalleAsync(solicitud.id_calle);
+                var colonia = await _repositorioColonias.ObtenerDetalleAsync(solicitud.IDColonia);
+                var comunidad = await _repositoriocomunidades.ObtenerDetalleAsync(solicitud.IDComunidad);
+                var municipio = await _repositorioMunicipio.ObtenerDetalleAsync(solicitud.IDMunicipio);
+                var pais = await _repositorioPaises.ObtenerDetalleAsync(solicitud.IDPais);
+                var estado = await _repositorioEstados.ObtenerDetalleAsync(solicitud.IDEstado);
 
                 Cell celdatitulo = new Cell().Add(new Paragraph("SOLICITUD NO "+ solicitud.IDSolicitud)).SetBorder(Border.NO_BORDER);
                 celdatitulo.SetFont(font);
@@ -538,33 +545,49 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
                 // Agregar datos de la solicitud a la tabla
                 tablaSolicitud.AddCell(new Cell().Add(new Paragraph("Tipo de Usuario: "+ tipousuario.Descripcion )).SetFont(font).SetFontSize(fontSize10).SetBold().SetBorder(Border.NO_BORDER));
-
                 tablaSolicitud.AddCell(new Cell().Add(new Paragraph("Tipo de Contrato:" + tipocontrtao.Descripcion)).SetFont(font).SetFontSize(fontSize10).SetBold().SetBorder(Border.NO_BORDER));
-
                 tablaSolicitud.AddCell(new Cell().Add(new Paragraph("Estado del Predio:" + estadopredio.Descripcion)).SetFont(font).SetFontSize(fontSize10).SetBold().SetBorder(Border.NO_BORDER));
-
-
+                tablaSolicitud.AddCell(new Cell().Add(new Paragraph("Nombre del propietario:" + solicitud.NombrePropietario)).SetFont(font).SetFontSize(fontSize10).SetBold().SetBorder(Border.NO_BORDER));
+                tablaSolicitud.AddCell(new Cell().Add(new Paragraph("Parentesco:" + solicitud.parentesco)).SetFont(font).SetFontSize(fontSize10).SetBold().SetBorder(Border.NO_BORDER));
+                tablaSolicitud.AddCell(new Cell().Add(new Paragraph("Solicitado por:" + solicitud.solicitadopor)).SetFont(font).SetFontSize(fontSize10).SetBold().SetBorder(Border.NO_BORDER));
                 // Agregar la tabla al documento
                 document.Add(tablaSolicitud);
 
-                Table tablaDatosAdicionales = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1 })).UseAllAvailableWidth();
-                tablaDatosAdicionales.SetMarginTop(10f); // Espacio entre las tablas
+                // Crear la tabla principal que se mostrará a la mitad de la hoja
+                Table tablaCentral = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
+                tablaCentral.SetWidth(UnitValue.CreatePercentValue(50)); // Ancho del 40% de la página
+                tablaCentral.SetHeight(UnitValue.CreatePercentValue(20)); // Altura del 20% de la página (ajusta según sea necesario)
+                tablaCentral.SetHorizontalAlignment(HorizontalAlignment.LEFT); // Alinear al centro
 
-                // Agregar celdas vacías a la nueva tabla
-                tablaDatosAdicionales.AddCell(new Cell().Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía
-                tablaDatosAdicionales.AddCell(new Cell().Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía
-                tablaDatosAdicionales.AddCell(new Cell().Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía
-                tablaDatosAdicionales.AddCell(new Cell().Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía
+                // Definir un borde sólido negro para la tabla central
+                Border bordeCuadroCentral = new SolidBorder(ColorConstants.BLACK, 1f);
+                tablaCentral.SetBorder(bordeCuadroCentral); // Aplicar borde a la tabla central
 
-                // Agregar la tabla de datos adicionales al documento
-                document.Add(tablaDatosAdicionales);
+                // Agregar una celda vacía a la tabla central (no se mostrará contenido dentro de ella)
+                Cell celdaCentral = new Cell().Add(new Paragraph("")).SetBorder(Border.NO_BORDER); // Celda vacía sin borde
+                celdaCentral.SetHeight(40); // Asegurarse de que no haya altura adicional
+                tablaCentral.AddCell(celdaCentral); // Agregar la celda vacía a la tabla central
 
+                // Agregar la tabla central al documento
+                document.Add(tablaCentral);
 
+                // Crear la segunda tabla sin borde visible
+                Table segundaTabla = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
+                segundaTabla.SetWidth(UnitValue.CreatePercentValue(50)); // Ancho del 40% de la página
+                segundaTabla.SetHeight(UnitValue.CreatePercentValue(20));
+                segundaTabla.SetHorizontalAlignment(HorizontalAlignment.RIGHT); // Alinear a la derecha
+
+                // Agregar celdas vacías sin borde a la segunda tabla
+                segundaTabla.AddCell(new Cell().Add(new Paragraph("RFC:" + solicitud.RFC)).SetFont(font).SetFontSize(fontSize10).SetBold().SetBorder(Border.NO_BORDER));
+                segundaTabla.AddCell(new Cell().Add(new Paragraph("Regimen fiscal:" + regimenfiscal.Descripcion)).SetFont(font).SetFontSize(fontSize10).SetBold().SetBorder(Border.NO_BORDER));
+
+                // Agregar la segunda tabla al documento
+                document.Add(segundaTabla);
                 document.Close();
                 byte[] pdfBytes = ms.ToArray();
                 return File(pdfBytes, "application/pdf", "Solicitud No " + id + ".pdf");
             }
-            // Generar el reporte PDF
+            
            
         }
 
