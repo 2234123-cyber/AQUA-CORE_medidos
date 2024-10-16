@@ -481,8 +481,9 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 imagen.SetFixedPosition(1, 20, 680);
 
                 // Agregar la imagen al documento
-                ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
+               
                 document.Add(imagen);
+                ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
                 int r = color.Red;
                 int g = color.Green;
                 int b = color.Blue;

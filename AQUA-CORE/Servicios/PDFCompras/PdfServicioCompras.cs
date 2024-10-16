@@ -19,6 +19,7 @@ using AQUA_CORE.Models.Solicitud;
 using AQUA_CORE.Models.Compras;
 using Microsoft.AspNetCore.Components;
 using OfficeOpenXml;
+using SIAAPI.Reportes;
 
 namespace AQUA_CORE.Servicios
 {
@@ -37,7 +38,8 @@ namespace AQUA_CORE.Servicios
         {
             using (MemoryStream ms = new MemoryStream())
             {
-                PdfWriter writer = new PdfWriter(ms);
+              
+        PdfWriter writer = new PdfWriter(ms);
                 PdfDocument pdf = new PdfDocument(writer);
                 Document document = new Document(pdf, iText.Kernel.Geom.PageSize.LETTER);
 
@@ -77,7 +79,7 @@ namespace AQUA_CORE.Servicios
             }
         }
 
-
+      
         public async Task<byte[]> CreatePdfRequi(List<VEncrequisicion> requisiciones, List<VDetrequisicion> detrequi)
         {
             using (MemoryStream ms = new MemoryStream())
@@ -85,9 +87,24 @@ namespace AQUA_CORE.Servicios
                 PdfWriter writer = new PdfWriter(ms);
                 PdfDocument pdf = new PdfDocument(writer);
                 Document document = new Document(pdf, iText.Kernel.Geom.PageSize.LETTER);
+                PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
 
                 document.SetMargins(50, 50, 70, 50);
-                PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+
+                if (datosEmpresa.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
+                {
+                    // Si el logo no se carga correctamente
+                    return null;
+                }
+                // Agregar la imagen al documento
+                ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
+                //document.Add(imagen);
+                int r = color.Red;
+                int g = color.Green;
+                int b = color.Blue;
+                DeviceRgb ColordeReporte = new DeviceRgb(r, g, b);
                 await AgregarLogoAsync(document);
                 await AddEncabezadoEmpresaContent(document);
                 AddTituloContent(document, "Listado de Requisición");
@@ -96,7 +113,7 @@ namespace AQUA_CORE.Servicios
                 {
                     // Agregar encabezado y contenido de la requisición
                     AddEncabezadoRequiContent(document, requisicion);
-                    AddRequisicionContent(document, requisicion);
+                    AddRequisicionContent(document, requisicion, ColordeReporte);
 
                     // Separador
                     document.Add(new Paragraph("\n"));
@@ -347,6 +364,7 @@ namespace AQUA_CORE.Servicios
 
         private void AddProveedoresContent(Document document, List<vproveedor> proveedorList)
         {
+
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
             float fontSize9 = 9;
@@ -435,7 +453,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        private void AddRequisicionContent(Document document, VEncrequisicion requisicion)
+        private void AddRequisicionContent(Document document, VEncrequisicion requisicion, DeviceRgb color)
         {
             // Definir la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
@@ -450,7 +468,7 @@ namespace AQUA_CORE.Servicios
 
 
             // Primera fila de la tabla (Encabezados)
-            table.AddHeaderCell(new Cell().Add(new Paragraph("USO DE CFDI").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("USO DE CFDI").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(new Cell().Add(new Paragraph("MÉTODO DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(new Cell().Add(new Paragraph("CONDICIONES DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(new Cell().Add(new Paragraph("FORMA DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
