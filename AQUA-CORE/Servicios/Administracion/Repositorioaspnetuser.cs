@@ -8,8 +8,7 @@ using System.Threading.Tasks;
 
 namespace AQUA_CORE.Servicios.Administracion
 {
-    public interface IUsuarioRepositorio
-    {
+    public interface Repositorioaspnetuser    {
         Task CrearAsync(aspnetusers usuario);
         Task<IEnumerable<aspnetusers>> ObtenerListadoAsync();
         Task<aspnetusers> ObtenerDetalleAsync(int idUsuario);
@@ -17,11 +16,11 @@ namespace AQUA_CORE.Servicios.Administracion
         Task EliminarAsync(int idUsuario);
     }
 
-    public class RepositorioUsuario : IUsuarioRepositorio
+    public class Repositorioaspnetuser : Repositorioaspnetuser
     {
         private readonly string connectionString;
 
-        public RepositorioUsuario(IConfiguration configuration)
+        public Repositorioaspnetuser(IConfiguration configuration)
         {
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
