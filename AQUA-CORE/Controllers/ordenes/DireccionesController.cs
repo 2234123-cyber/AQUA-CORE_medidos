@@ -22,10 +22,8 @@ namespace AQUA_CORE.Controllers.ordenes
         }
 
 
-
-
-
-            public async Task<IActionResult> Index(int? page)
+        [HttpGet("Direcciones/Index")]
+        public async Task<IActionResult> Index(int? page)
             {
                 var direcciones = await _repositorioc_direccion.ObtenerListado();
 

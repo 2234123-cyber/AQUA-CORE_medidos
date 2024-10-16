@@ -112,7 +112,7 @@ namespace AQUA_CORE.Controllers
             var coloresReporte = new List<ClsColoresReporte>();
 
             // Rellena la lista de colores usando el diccionario de colores
-            foreach (var colorName in ClsColoresReporte.ColoresDict.Keys)
+            foreach (string colorName in ClsColoresReporte.ColoresDict.Keys)
             {
                 coloresReporte.Add(new ClsColoresReporte(colorName));
             }
