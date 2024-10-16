@@ -74,7 +74,8 @@ namespace AQUA_CORE.Controllers
             _pdfService = pdfService;
         }
 
-        
+        [HttpGet("EncRequisicion/Index")]
+
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, string searchFecha, string searchStatus, int page = 1, int pageSize = 10)
         {
             // Si hay nueva búsqueda, reiniciar a la página 1

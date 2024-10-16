@@ -23,6 +23,7 @@ namespace AQUA_CORE.Controllers
             _datosEmpresaService = datosEmpresaService;
         }
 
+        [HttpGet("fuenteAbastecimiento/Index")]
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
             var listadoFuentes = await _repositoriofuenteAbastecimiento.ObtenerListado();

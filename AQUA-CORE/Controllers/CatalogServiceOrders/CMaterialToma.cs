@@ -23,6 +23,7 @@ namespace AQUA_CORE.Controllers.CatalogServiceOrders
 
         }
 
+        [HttpGet("CMaterialToma/Index")]
         public async Task<IActionResult> Index(int? page)
         {
             var mtoma = await _RepositorioMToma.ObtenerListado();

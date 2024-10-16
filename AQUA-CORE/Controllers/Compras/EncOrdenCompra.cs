@@ -87,6 +87,8 @@ namespace AQUA_CORE.Controllers
             _repositorioMotivoCancelaciones = RepositorioMotivoCancelaciones;
         }
 
+
+        [HttpGet("EncOrdenCompra/Index")]
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, string searchSerie, string searchFecha, string searchStatus, int page = 1, int pageSize = 10)
         {
             // Obtención del listado

@@ -23,6 +23,7 @@ namespace AQUA_CORE.Controllers.ordenes
         }
 
         // GET: DescuentosController
+        [HttpGet("Conceptos_ordenesservicio/Index")]
         public async Task<IActionResult> Index()
         {
             var conceptos = await _repositorioConceptos.ObtenerListado();

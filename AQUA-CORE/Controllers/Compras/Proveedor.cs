@@ -46,6 +46,7 @@ namespace AQUA_CORE.Controllers.Compras
         }
 
         // GET: Proveedores
+        [HttpGet("Proveedor/Index")]
         public async Task<IActionResult> Index(int? page)
         {
             var proveedores = await _repositorioProveedor.ObtenerListadov();

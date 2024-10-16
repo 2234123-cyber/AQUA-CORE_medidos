@@ -19,6 +19,8 @@ namespace AQUA_CORE.Controllers.CatalogTax
         }
 
         // GET: CClaveunidads
+
+        [HttpGet("CClaveunidads/Index")]
         public async Task<IActionResult> Index(int? page)
         {
             var unidades = await _repositorioClaveunidad.ObtenerListado();

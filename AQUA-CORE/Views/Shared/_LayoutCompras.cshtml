@@ -50,9 +50,14 @@
                         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" asp-controller="Proveedores" asp-action="Index" role="button">
+                           @*  <a class="nav-link dropdown-toggle" asp-controller="Proveedores" asp-action="Index" role="button">
+                                Proveedores
+                            </a> *@
+                            <a class="nav-link dropdown-toggle" href="/Proveedores/Index" role="button">
                                 Proveedores
                             </a>
+
+
                         </li>
 
                         <li class="nav-item dropdown">
@@ -61,15 +66,33 @@
                             Conceptos
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Seleccionar conceptos</a></li>
-                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="CarritoC">Carrito</a></li>
+@*                                 <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Seleccionar conceptos</a></li>
+ *@
+                                <li>
+                                    <a class="dropdown-item" href="/GetConceptos/Index" role="button">
+                                        Seleccionar Conceptos
+                                    </a>
+                                </li>
+
+@*                                 <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="CarritoC">Carrito</a></li>
+ *@
+
+                                <li>
+                                    <a class="dropdown-item" href="/GetConceptos/CarritoC" role="button">
+                                        Carrito
+                                    </a>
+                                </li>
 
                              </ul> 
                         </li>
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" asp-controller="EncRequisicion" asp-action="Index" role="button" >
+                          @*   <a class="nav-link dropdown-toggle" asp-controller="EncRequisicion" asp-action="Index" role="button" >
                                  Requisiciones
+                            </a> *@
+
+                            <a class="nav-link dropdown-toggle" href="/EncRequisicion/Index" role="button">
+                                Requisiciones
                             </a>
                                                 
                         </li>
@@ -81,22 +104,39 @@
                             </a>
                           
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="EncOrdenCompra" asp-action="Index">Ordenes de compra</a></li>
+@*                                 <li><a class="dropdown-item" asp-controller="EncOrdenCompra" asp-action="Index">Ordenes de compra</a></li> *@
+                                <li>
+                                    <a class="dropdown-item" href="/EncOrdenCompra/Index" role="button">
+                                        Ordenes de Compra
+                                    </a>
+                                </li>
 
-                                <li><a class="dropdown-item" asp-controller="EncOrdenCompra" asp-action="CrearOCV">Crear OC</a></li>
+@*                                 <li><a class="dropdown-item" asp-controller="EncOrdenCompra" asp-action="CrearOCV">Crear OC</a></li>*@     
+
+                                <li>
+                                    <a class="dropdown-item" href="/EncOrdenCompra/CrearOCV" role="button">
+                                        Crear OC
+                                    </a></a>
+                                </li>
                               
                             </ul>
                         </li>
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" asp-controller="EncRecepcion" asp-action="Index" role="button" >
+                         @*    <a class="nav-link dropdown-toggle" asp-controller="EncRecepcion" asp-action="Index" role="button" >
+                                Recepcíón
+                            </a> *@
+                            <a class="nav-link dropdown-toggle" href="/EncRecepcion/Index" role="button">
                                 Recepcíón
                             </a>
-
                           
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" asp-controller="EncDevolucion" asp-action="Index" role="button">
+                         @*    <a class="nav-link dropdown-toggle" asp-controller="EncDevolucion" asp-action="Index" role="button">
+                                Devolución
+                            </a> *@
+
+                            <a class="nav-link dropdown-toggle" href="/EncDevolucion/Index" role="button">
                                 Devolución
                             </a>
 

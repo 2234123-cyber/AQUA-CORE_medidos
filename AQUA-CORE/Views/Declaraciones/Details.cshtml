@@ -16,9 +16,7 @@
 
                 <hr />
                 <dl class="row" style="margin-bottom: 15px;">
-                    <dt class="col-sm-2">
-                        tipo de declaracion
-                    </dt>
+                   
                     <dt class="col-sm-2">
                         Descripcion
                     </dt>
@@ -30,7 +28,8 @@
             <div style="margin-bottom: 15px;">
                 <a asp-action="Edit" asp-route-id="@Model.iddeclaraciones" class="btn btn-primary">Editar</a> |
                 @* <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a> *@
-                <a href="~/Declaraciones/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                
+                <a href="~/Declaraciones/Index?page=@ViewBag.CurrentPage" class="btn btn-outline-secondary">Regresar a la lista</a>
             </div>
         </div>
     </div>

@@ -12,7 +12,7 @@ namespace AQUA_CORE.Controllers.Padron
         {
             _repositorioVUsuario = repoVUsuario;
         }
-
+        [HttpGet("Padron/Index")]
         public IActionResult Index()
         {
             // Obtener listado de usuarios desde el servicio

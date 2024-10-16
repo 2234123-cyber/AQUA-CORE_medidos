@@ -32,6 +32,8 @@ namespace AQUA_CORE.Controllers
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
         private readonly IPdfServicioCatalogo _pdfService;
 
+        public object id { get; private set; }
+
         public CDiametroesController(IRepositorioDiametro repositorioDiametro, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
 
@@ -39,7 +41,7 @@ namespace AQUA_CORE.Controllers
             this._datosEmpresaService = datosEmpresaService;
             _pdfService = pdfService;
         }
-
+        [HttpGet("CDiametroes/Index")]
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
             //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
@@ -90,9 +92,9 @@ namespace AQUA_CORE.Controllers
             return RedirectToAction("Index");
         }
 
-        public async Task<IActionResult> Edit(int id)
+        public async Task<IActionResult> Edit(int Id)
         {
-            if (id == null)
+            if (Id == null)
             {
                 return NotFound();
             }

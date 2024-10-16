@@ -6,6 +6,7 @@ namespace AQUA_CORE.Controllers.Cobranza
     public class CobranzaController : Controller
     {
         // GET: CobranzaController
+        [HttpGet("Cobranza/Index")]
         public ActionResult Index()
         {
             return View();

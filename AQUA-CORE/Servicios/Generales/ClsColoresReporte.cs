@@ -190,8 +190,6 @@ namespace SIAAPI.Reportes
         {
             return $"#{Red:X2}{Green:X2}{Blue:X2}";
         }
-
-        // Propiedad estática para acceder al diccionario de colores
         public static IReadOnlyDictionary<string, (int r, int g, int b)> ColoresDict => coloresDict;
     }
 }

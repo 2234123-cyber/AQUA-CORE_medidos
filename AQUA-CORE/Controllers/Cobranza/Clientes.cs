@@ -51,6 +51,7 @@ namespace AQUA_CORE.Controllers.Cobranza
 
         }
 
+        [HttpGet("Clientes/Index")]
         public async Task<IActionResult> Index(int? page)
         {
             var clientes = await _repositorioCliente.ObtenerListadov();

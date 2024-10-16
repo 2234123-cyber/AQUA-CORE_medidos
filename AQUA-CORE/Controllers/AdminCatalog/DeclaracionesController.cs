@@ -1,11 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using AQUA_CORE.Models;
-using System.Collections.Generic;
-using System.Threading.Tasks;
+
 
 using AQUA_CORE.Servicios.Administracion;
 
-namespace AQUA_CORE.Controllers
+
+namespace AQUA_CORE.Controllers.AdminCatalog
 {
     public class DeclaracionesController : Controller
     {
@@ -18,7 +18,8 @@ namespace AQUA_CORE.Controllers
         }
 
         // Método para obtener el listado de declaraciones
-        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        [HttpGet("Declaraciones/Index")]
+        public async Task<IActionResult> Index(string sortOrder = "", string currentFilter = "", string searchString = "", int page = 1, int pageSize = 10)
         {
             var declaraciones = await _repositorioDeclaraciones.ObtenerListadoAsync();
             var ElementosPag = declaraciones.Skip((page - 1) * pageSize).Take(pageSize);
@@ -26,11 +27,12 @@ namespace AQUA_CORE.Controllers
 
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
-            int count = declaraciones.OrderBy(e => e.tipo).ThenBy(s=>s.Nombre).Count(); // Total number of elements
+            int count = declaraciones.OrderBy(s => s.Nombre).Count(); // Total number of elements
 
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
+
 
             return View(ElementosPag);
         }
@@ -48,13 +50,13 @@ namespace AQUA_CORE.Controllers
 
         // Método para agregar una nueva declaración
         [HttpGet]
-        public IActionResult Agregar()
+        public IActionResult Create()
         {
             return View();
         }
 
         [HttpPost]
-        public async Task<IActionResult> Agregar(Declaraciones declaracion)
+        public async Task<IActionResult> Create(Declaraciones declaracion)
         {
             if (!ModelState.IsValid)
             {
@@ -62,11 +64,12 @@ namespace AQUA_CORE.Controllers
             }
 
             await _repositorioDeclaraciones.CrearAsync(declaracion);
+
             return RedirectToAction(nameof(Index));
         }
 
         // Método para actualizar una declaración existente
-        [HttpGet("{id}")]
+        [HttpGet("Declaraciones/Edit")]
         public async Task<IActionResult> Edit(int id)
         {
             var declaracion = await _repositorioDeclaraciones.ObtenerDetalleAsync(id);
@@ -74,23 +77,40 @@ namespace AQUA_CORE.Controllers
             {
                 return NotFound();
             }
+
             return View(declaracion);
         }
 
-        [HttpPost("{id}")]
-        public async Task<IActionResult> Edit(int id, Declaraciones declaracion)
+        [HttpPost]
+        public async Task<IActionResult> Edit(Declaraciones declaracion)
         {
             if (!ModelState.IsValid)
             {
                 return View(declaracion);
             }
 
-            if (id != declaracion.iddeclaraciones)
-            {
-                return BadRequest("El ID en la URL y en el cuerpo no coinciden.");
-            }
-
+           
             await _repositorioDeclaraciones.ModificarAsync(declaracion);
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet("Declaraciones/Delete")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var declaracion = await _repositorioDeclaraciones.ObtenerDetalleAsync(id);
+            if (declaracion == null)
+            {
+                return NotFound();
+            }
+      
+            return View(declaracion);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Delete( Declaraciones declaracion)
+        {
+           
+            await _repositorioDeclaraciones.EliminarAsync(declaracion.iddeclaraciones);
             return RedirectToAction(nameof(Index));
         }
     }

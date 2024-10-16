@@ -56,7 +56,7 @@ namespace AQUA_CORE.Controllers
 
         }
 
-
+        [HttpGet("HomeCompras/Index")]
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
