@@ -18,26 +18,7 @@ namespace AQUA_CORE.Controllers.Administracion
             _repositorioCertificados = repositorioCertificados;
            
         }
-
-        public async Task<IActionResult> Inventario(int? page)
-        {
-            var certificados = await _repositorioCertificados.ObtenerListado();
-
-            int pageSize = 10; // Número de elementos por página
-            int pageNumber = page ?? 1; // Número de página actual, por defecto la primera
-
-            var pagedCertificados = certificados
-                .Skip((pageNumber - 1) * pageSize)
-                .Take(pageSize)
-                .ToList();
-
-            ViewBag.CurrentPage = pageNumber;
-            ViewBag.TotalPages = (int)Math.Ceiling(certificados.Count() / (double)pageSize);
-
-            return View(pagedCertificados);
-        }
-
-
+        [HttpGet("Certificados/Index")]
 
 
         public async Task<IActionResult> Index(int? page)
@@ -75,8 +56,24 @@ namespace AQUA_CORE.Controllers.Administracion
 
             return View(certificados);
         }
+        [HttpPost]
+        public async Task<IActionResult> Edit(int id, certificados modelocerti)
+        {
+            if (id != 0)
+            {
+                return NotFound();
+            }
 
-        
+            if (!ModelState.IsValid)
+            {
+                return View(modelocerti);
+            }
+
+            await _repositorioCertificados.ModificarAsync(modelocerti);
+
+            return RedirectToAction("Index");
+        }
+
 
         // GET: Almacenes/Details/5
         public async Task<IActionResult> Details(int id)
@@ -86,13 +83,13 @@ namespace AQUA_CORE.Controllers.Administracion
                 return NotFound();
             }
 
-            var certificados = await _repositorioCertificados.ObtenerDetalleAsync(id);
-            if (certificados == null)
+            var delcertificado = await _repositorioCertificados.ObtenerDetalleAsync(id);
+            if (delcertificado == null)
             {
                 return NotFound();
             }
 
-            return View(certificados);
+            return View(delcertificado);
         }
 
         

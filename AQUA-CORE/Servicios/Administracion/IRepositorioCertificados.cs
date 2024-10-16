@@ -51,7 +51,7 @@ namespace AQUA_CORE.Administracion
                                     CertificadoKey = (string)reader["CertificadoKey"],
                                     Password = (string)reader["Password"],
                                     UsuarioMul = (string)reader["UsuarioMul"],
-                                    PassMul = (string)reader["nPctDstMax"]
+                                    PassMul = (string)reader["PassMul"]
                                 };
 
                                 listado.Add(objcertificado);
@@ -62,7 +62,7 @@ namespace AQUA_CORE.Administracion
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al obtener el listado de descuentos: {ex.Message}");
+                Console.WriteLine($"Error al obtener el listado de el certificado: {ex.Message}");
             }
 
             return listado;
@@ -78,11 +78,11 @@ namespace AQUA_CORE.Administracion
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM certificado WHERE IDCertificado = @ID";
+                    string selectQuery = "SELECT * FROM certificados WHERE IDCertificado = @IDCertificado";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@ID", IDCertificado);
+                        selectCommand.Parameters.AddWithValue("@IDCertificado", IDCertificado);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
@@ -104,7 +104,7 @@ namespace AQUA_CORE.Administracion
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al obtener el detalle del descuento: {ex.Message}");
+                Console.WriteLine($"Error al obtener el detalle del certificado: {ex.Message}");
             }
 
             return certiDetalle;
@@ -117,16 +117,16 @@ namespace AQUA_CORE.Administracion
             {
                 await connection.OpenAsync();
 
-                string updateQuery = "UPDATE certificado SET CertificadoCer = @CertificadoCer, CertificadoKey = @CertificadoKey, Password = @Password, UsuarioMul = @UsuarioMul, PassMul = @PassMul WHERE IDCertificado = @ID";
+                string updateQuery = "UPDATE certificados SET CertificadoCer = @CertificadoCer, CertificadoKey = @CertificadoKey, Password = @Password, UsuarioMul = @UsuarioMul, PassMul = @PassMul WHERE IDCertificado = @IDCertificado";
 
                 using (var updateCommand = new MySqlCommand(updateQuery, connection))
                 {
-                    updateCommand.Parameters.AddWithValue("@ID", objcertificado.IDCertificado);
+                    updateCommand.Parameters.AddWithValue("@IDCertificado", objcertificado.IDCertificado);
                     updateCommand.Parameters.AddWithValue("@CertificadoCer", objcertificado.CertificadoCer);
                     updateCommand.Parameters.AddWithValue("@CertifocadiKey", objcertificado.CertificadoKey);
                     updateCommand.Parameters.AddWithValue("@Password", objcertificado.Password);
-                    updateCommand.Parameters.AddWithValue("@HastaCon2", objcertificado.UsuarioMul);
-                    updateCommand.Parameters.AddWithValue("@PctDstMax", objcertificado.PassMul);
+                    updateCommand.Parameters.AddWithValue("@UsuarioMul", objcertificado.UsuarioMul);
+                    updateCommand.Parameters.AddWithValue("@PassMul", objcertificado.PassMul);
 
                     await updateCommand.ExecuteNonQueryAsync();
                 }

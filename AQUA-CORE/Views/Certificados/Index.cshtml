@@ -32,7 +32,7 @@
                                     <td>
                                         @Html.DisplayFor(modelItem => item.CertificadoKey)
                                     </td>
-                                    <td>
+                                   
                                     <td>
                                             @Html.DisplayFor(modelItem => item.Password)
                                     </td>
@@ -42,9 +42,9 @@
                                     <td>
                                             @Html.DisplayFor(modelItem => item.PassMul)
                                     </td>
-
-                                    <a asp-action="Edit" asp-route-id="@item.IDCertificado" class="btn btn-outline-primary btn-sm">Editar</a> |
-                                    <a asp-action="Details" asp-route-id="@item.IDCertificado" class="btn btn-outline-secondary btn-sm">Detalles</a> |
+                                    <td style="margin-bottom: 15px;">
+                                    <a asp-action="Edit" asp-route-id="@item.IDCertificado" class="btn btn-outline-primary btn-sm">Editar</a> 
+                                    <a asp-action="Details" asp-route-id="@item.IDCertificado" class="btn btn-outline-secondary btn-sm">Detalles</a> 
                                       
                                     </td>
                                 </tr>
