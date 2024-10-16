@@ -6,68 +6,72 @@ namespace AQUA_CORE.Models
     public class aspnetusers
     {
         [Display(Name = "ID de usuario")]
-        public int id { get; set; }
+        public int Id { get; set; }
 
-        [Display(Name = "nombre de usuario")]
-        public int? userName{ get; set; }
+        [Display(Name = "Nombre de usuario")]
+        [Required]
+        [StringLength(256)]
+        public string UserName { get; set; }
 
-        [Display(Name = "usuario normalisado")]
-        public DateTime? NormalizedUserName { get; set; }
+        [Display(Name = "Usuario normalizado")]
+        [StringLength(256)]
+        public string NormalizedUserName { get; set; }
 
         [Display(Name = "Email")]
-        public int? Email { get; set; }
+        [Required]
+        [EmailAddress]
+        [StringLength(256)]
+        public string Email { get; set; }
 
-        [Display(Name = "NormalizedEmail")]
-        public int? NormalizedEmail { get; set; }
+        [Display(Name = "Email normalizado")]
+        [StringLength(256)]
+        public string NormalizedEmail { get; set; }
 
-        [Display(Name = "EmailConfirmed")]
-        public DateTime? EmailConfirmed { get; set; }
+        [Display(Name = "Email confirmado")]
+        public bool EmailConfirmed { get; set; }
 
-        [Display(Name = "PasswordHash")]
-        public DateTime? PasswordHash { get; set; }
+        [Display(Name = "Password Hash")]
+        public string PasswordHash { get; set; }
 
-        [Display(Name = "SecurityStamp")]
-        public int? SecurityStamp { get; set; }
+        [Display(Name = "Security Stamp")]
+        public string SecurityStamp { get; set; }
 
-        [Display(Name = "ConcurrencyStamp")]
-        public int? ConcurrencyStamp { get; set; }
+        [Display(Name = "Concurrency Stamp")]
+        public string ConcurrencyStamp { get; set; }
 
+        [Display(Name = "Número de teléfono")]
+        [Phone]
+        public string PhoneNumber { get; set; }
 
-        [Display(Name = "PhoneNumber")]
-        public int? PhoneNumber { get; set; }
+        [Display(Name = "Número de teléfono confirmado")]
+        public bool PhoneNumberConfirmed { get; set; }
 
-        [Display(Name = "PhoneNumberConfirmed")]
-        public int? PhoneNumberConfirmed { get; set; }
+        [Display(Name = "Habilitar autenticación de dos factores")]
+        public bool TwoFactorEnabled { get; set; }
 
-        [Display(Name = "TwoFactorEnabled")]
-        public int? TwoFactorEnabled { get; set; }
+        [Display(Name = "Fin del bloqueo")]
+        public DateTimeOffset? LockoutEnd { get; set; }
 
-        [Display(Name = "LockoutEnd")]
-        public int? LockoutEnd { get; set; }
+        [Display(Name = "Habilitar bloqueo")]
+        public bool LockoutEnabled { get; set; }
 
-        [Display(Name = "LockoutEnabled")]
-        public int? LockoutEnabled { get; set; }
+        [Display(Name = "Conteo de intentos fallidos")]
+        public int AccessFailedCount { get; set; }
 
-        [Display(Name = "AccessFailedCount")]
-        public int? AccessFailedCount { get; set; }
-
-        [Display(Name = "IDDepartamento")]
+        [Display(Name = "ID Departamento")]
         public int? IDDepartamento { get; set; }
 
-        [Display(Name = "IDProveedor")]
+        [Display(Name = "ID Proveedor")]
         public int? IDProveedor { get; set; }
 
-
-        [Display(Name = "IDProveedor")]
+        [Display(Name = "Cuenta")]
         public int? Cuenta { get; set; }
 
-
-        [Display(Name = "IDComunidad")]
+        [Display(Name = "ID Comunidad")]
         public int? IDComunidad { get; set; }
 
-
-        [Display(Name = "NombreCompleto")]
-        public int? NombreCompleto { get; set; }
-
+        [Display(Name = "Nombre Completo")]
+        [StringLength(256)]
+        public string NombreCompleto { get; set; }
     }
 }

@@ -1,0 +1,22 @@
+﻿@model AQUA_CORE.Models.aspnetusers
+
+@{
+    ViewData["Title"] = "Eliminar Usuario";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div>
+    <h4>¿Estás seguro de que quieres eliminar el usuario "@Model.UserName"?</h4>
+    <div>
+        <h4>ID: @Model.Id</h4>
+        <h4>Email: @Model.Email</h4>
+        <h4>Nombre Completo: @Model.NombreCompleto</h4>
+    </div>
+</div>
+
+<form asp-action="ConfirmarEliminacion" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
