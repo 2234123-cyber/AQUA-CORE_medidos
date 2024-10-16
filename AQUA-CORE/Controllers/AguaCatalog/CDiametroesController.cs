@@ -32,6 +32,8 @@ namespace AQUA_CORE.Controllers
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
         private readonly IPdfServicioCatalogo _pdfService;
 
+        public object id { get; private set; }
+
         public CDiametroesController(IRepositorioDiametro repositorioDiametro, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
         {
 
@@ -90,9 +92,9 @@ namespace AQUA_CORE.Controllers
             return RedirectToAction("Index");
         }
 
-        public async Task<IActionResult> Edit(int id)
+        public async Task<IActionResult> Edit(int Id)
         {
-            if (id == null)
+            if (Id == null)
             {
                 return NotFound();
             }
