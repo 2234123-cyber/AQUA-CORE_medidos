@@ -17,14 +17,7 @@
                     <form asp-action="Edit">
                         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                         <input name="iddeclaraciones" id="iddeclaraciones" value="@Model.iddeclaraciones" type="hidden" />
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="tipo" class="control-label">tipo</label>
-                            <input asp-for="tipo" class="form-control" />
-                            <p class="help-block">Editar el tipo de declaracion</p>
-
-                            <span asp-validation-for="tipo" class="text-danger"></span>
-
-                        </div>
+                        
 
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="Nombre" class="control-label">Descripción</label>

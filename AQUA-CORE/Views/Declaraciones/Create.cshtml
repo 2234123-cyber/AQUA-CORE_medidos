@@ -19,11 +19,7 @@
                     <form asp-action="Create">
                         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="tipo" class="control-label"> tipo</label>
-                            <input asp-for="tipo" class="form-control" placeholder="Ingresa el tipo de elemento" />
-                            <span asp-validation-for="tipo" class="text-danger"></span>
-                        </div>
+                     
                         
 
                         <div class="form-group" style="margin-bottom: 15px;">
@@ -33,7 +29,7 @@
                         </div>
                         <div class="form-group" style="margin-bottom: 15px;">
                             <input type="submit" value="Agregar" class="btn btn-primary" /> |
-                            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                            <a href="~/CDeclaraciones/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
                         </div>
                     </form>
                 </div>
