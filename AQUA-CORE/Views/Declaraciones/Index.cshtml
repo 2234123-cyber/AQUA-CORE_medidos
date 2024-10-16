@@ -14,8 +14,8 @@
             <div class="card-body">
 
                 <p>
-                    <a asp-action="Create" class="btn btn-outline-primary">Agregar Forma de Pago </a>
-                    <a asp-action="GenerarReportePDFFormaservicio" class="btn btn-outline-warning">Generar Reporte PDF</a>
+                    <a asp-action="Create" class="btn btn-outline-primary">Agregar Declaración</a>
+                    <a asp-action="GenerarReportePDFDeclaracion" class="btn btn-outline-warning">Generar Reporte PDF</a>
                     <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
                 </p>
                 <div class="vigma-container">
@@ -24,9 +24,7 @@
 
                             <tr>
 
-                                <th scope="col" class="th-mb">
-                                    tipo
-                                </th>
+                               
                                 <th scope="col" class="th-mb">
                                     nombre
                                 </th>
@@ -37,16 +35,14 @@
                             @foreach (var item in Model)
                             {
                                 <tr>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.tipo)
-                                    </td>
+                                   
                                     <td>
                                         @Html.DisplayFor(modelItem => item.Nombre)
                                     </td>
                                     <td>
-                                        <a asp-action="Edit" asp-route-id="@item.iddeclaraciones" class="btn btn-outline-primary margin-right: 30px;"> Editar</a> |
-                                        <a asp-action="Details" asp-route-id="@item.iddeclaraciones" class="btn btn-outline-secondary">Detalles</a> |
-                                        <a asp-action="Delete" asp-route-id="@item.iddeclaraciones" class="btn btn-outline-danger">Eliminar</a>
+                                        <a asp-action="Edit" asp-route-id="@item.iddeclaraciones"  class="btn btn-outline-primary margin-right: 30px;"> Editar</a> |
+                                        <a asp-action="Details" asp-route-id="@item.iddeclaraciones"  class="btn btn-outline-secondary">Detalles</a> |
+                                        <a asp-action="Delete" asp-route-id="@item.iddeclaraciones"  class="btn btn-outline-danger">Eliminar</a>
                                     </td>
                                 </tr>
                             }
@@ -104,7 +100,7 @@
         if (e.target.tagName === "A") {
             e.preventDefault();
             var page = parseInt(e.target.getAttribute("data-page"));
-            window.location.href = "@Url.Action("Index")" + "?page=" + page;
+            window.location.href = "Index" + "?page=" + page;
         }
     });
 </script>

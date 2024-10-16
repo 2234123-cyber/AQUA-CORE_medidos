@@ -50,7 +50,7 @@ namespace AQUA_CORE.Servicios.Administracion
                             var declaracion = new Declaraciones
                             {
                                 iddeclaraciones = reader.GetInt32("iddeclaraciones"),
-                                tipo = reader.GetString("tipo"),
+                               
                                 Nombre = reader.GetString("Nombre")
                             };
                             listado.Add(declaracion);
@@ -70,11 +70,11 @@ namespace AQUA_CORE.Servicios.Administracion
         {
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
-            string insertQuery = "INSERT declaraciones (tipo,Nombre) values (@tipo,@Nombre)";
+            string insertQuery = "INSERT declaraciones (Nombre) values (@Nombre)";
 
             using var insertCommand = new MySqlCommand(insertQuery, connection);
             insertCommand.Parameters.AddWithValue("@Nombre", declaracion.Nombre);
-            insertCommand.Parameters.AddWithValue("@tipo", declaracion.tipo);
+           
 
             await insertCommand.ExecuteNonQueryAsync();
         }
@@ -83,11 +83,11 @@ namespace AQUA_CORE.Servicios.Administracion
         {
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
-            string updateQuery = "UPDATE declaraciones SET Nombre = @Nombre, tipo = @tipo WHERE IdDeclaraciones = @IdDeclaraciones";
+            string updateQuery = "UPDATE declaraciones SET Nombre = @Nombre WHERE IdDeclaraciones = @IdDeclaraciones";
 
             using var updateCommand = new MySqlCommand(updateQuery, connection);
             updateCommand.Parameters.AddWithValue("@IdDeclaraciones", declaracion.iddeclaraciones);
-            updateCommand.Parameters.AddWithValue("@tipo", declaracion.tipo);
+           
             updateCommand.Parameters.AddWithValue("@Nombre", declaracion.Nombre);
 
             await updateCommand.ExecuteNonQueryAsync();
@@ -112,7 +112,7 @@ namespace AQUA_CORE.Servicios.Administracion
                     declaracionDetalle = new Declaraciones
                     {
                         iddeclaraciones = reader.GetInt32("iddeclaraciones"),
-                        tipo = reader.GetString("tipo"),
+                       
                         Nombre = reader.GetString("Nombre")
                     };
                 }
@@ -156,8 +156,8 @@ namespace AQUA_CORE.Servicios.Administracion
                 worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
 
                 worksheet.Cells[5, 1].Value = "ID";
-                worksheet.Cells[5, 2].Value = "Tipo";
-                worksheet.Cells[5, 3].Value = "Descripción";
+             
+                worksheet.Cells[5, 2].Value = "Descripción";
 
                 worksheet.Cells["A5:C5"].Style.Font.Bold = true;
 
@@ -166,8 +166,8 @@ namespace AQUA_CORE.Servicios.Administracion
                 foreach (var declaracion in declaraciones)
                 {
                     worksheet.Cells[row, 1].Value = declaracion.iddeclaraciones;
-                    worksheet.Cells[row, 2].Value = declaracion.tipo;
-                    worksheet.Cells[row, 3].Value = declaracion.Nombre;
+                 
+                    worksheet.Cells[row, 2].Value = declaracion.Nombre;
                     row++;
                 }
 
