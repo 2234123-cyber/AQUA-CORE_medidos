@@ -59,18 +59,12 @@ namespace AQUA_CORE.Controllers.Administracion
         [HttpPost]
         public async Task<IActionResult> Edit(int id, certificados modelocerti)
         {
-            if (id != 0)
+
+            try
             {
-                return NotFound();
+                await _repositorioCertificados.ModificarAsync(modelocerti);
             }
-
-            if (!ModelState.IsValid)
-            {
-                return View(modelocerti);
-            }
-
-            await _repositorioCertificados.ModificarAsync(modelocerti);
-
+            catch (Exception ex) { }
             return RedirectToAction("Index");
         }
 
