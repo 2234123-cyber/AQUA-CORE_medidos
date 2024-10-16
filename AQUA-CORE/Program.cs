@@ -99,7 +99,7 @@ builder.Services.AddTransient<IRepositorioc_direccion, Repositorioc_direccion>()
 builder.Services.AddTransient<IRepositorioOrdenes, RepositorioOrdenes>();
 builder.Services.AddTransient<IRepositorioConceptos_ordenesservicio, RepositorioConceptos_ordenesservicio>();
 builder.Services.AddTransient<IRepositoriofuenteAbastecimiento,RepositoriofuenteAbastecimiento>();
-//builder.Services.AddTransient<IRepositorioUsuario, RepositorioUsuario>();
+builder.Services.AddTransient<IRepositorioUsuario, RepositorioUsuario>();
 builder.Services.AddTransient<IRepositorioUsuarioAudiencia, RepositorioUsuarioAudiencia>();
 builder.Services.AddTransient<IRepositorioUsuarioContrato, RepositorioUsuarioContrato>();
 builder.Services.AddTransient<IRepositorioUsuarioMedidor, RepositorioUsuarioMedidor>();
