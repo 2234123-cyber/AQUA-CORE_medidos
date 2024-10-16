@@ -39,7 +39,7 @@ namespace AQUA_CORE.Servicios
             using (MemoryStream ms = new MemoryStream())
             {
               
-        PdfWriter writer = new PdfWriter(ms);
+                PdfWriter writer = new PdfWriter(ms);
                 PdfDocument pdf = new PdfDocument(writer);
                 Document document = new Document(pdf, iText.Kernel.Geom.PageSize.LETTER);
 
@@ -376,7 +376,7 @@ namespace AQUA_CORE.Servicios
             document.Add(new Paragraph("\n").SetFontSize(12));
             document.Add(new Paragraph("\n").SetFontSize(12));
 
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 3, 2, 2,2,2,2,2,2,2,2,2,2,2 })).UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 3, 2, 2,2,2,2,2,2,2,2,2,2 })).UseAllAvailableWidth();
             // Encabezados
             Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
@@ -487,7 +487,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        private void AddDetallesRequisicionContent(Document document, List<VDetrequisicion> detrequiList)
+        private void AddDetallesRequisicionContent(Document document, List<VDetrequisicion> detrequiList, DeviceRgb color)
         {
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
             float fontSize9 = 9;
@@ -594,7 +594,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        private void AddCompraContent(Document document, Vencordencompra compra)
+        private void AddCompraContent(Document document, Vencordencompra compra, DeviceRgb color)
         {
             // Definir la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
@@ -628,7 +628,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        private void AddDetallesCompraContent(Document document, List<vdetordencompra> detcompraList)
+        private void AddDetallesCompraContent(Document document, List<vdetordencompra> detcompraList, DeviceRgb color)
         {
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
             float fontSize9 = 9;
@@ -732,7 +732,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        private void AddRecepcionContent(Document document, vencrecepcion recepcion)
+        private void AddRecepcionContent(Document document, vencrecepcion recepcion, DeviceRgb color)
         {
             // Definir la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
@@ -766,7 +766,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        private void AddDetallesRecepcionContent(Document document, List<vdetrecepcion> detrecepList)
+        private void AddDetallesRecepcionContent(Document document, List<vdetrecepcion> detrecepList, DeviceRgb color)
         {
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
             float fontSize9 = 9;
@@ -874,7 +874,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        private void AddDevoluciónContent(Document document, vencdevolucion devolucion)
+        private void AddDevoluciónContent(Document document, vencdevolucion devolucion, DeviceRgb color)
         {
             // Definir la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
@@ -908,7 +908,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        private void AddDetallesDevolucionContent(Document document, List<vdetdevolucion> detdevoList)
+        private void AddDetallesDevolucionContent(Document document, List<vdetdevolucion> detdevoList, DeviceRgb color)
         {
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
             float fontSize9 = 9;
