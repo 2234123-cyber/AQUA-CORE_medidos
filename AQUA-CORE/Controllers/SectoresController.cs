@@ -27,6 +27,7 @@ namespace AQUA_CORE.Controllers
             _repositorioSectores = repositorioSectores;
         }
 
+        [HttpGet("UbicacionMedidor/Index")]
         public async Task<IActionResult> Index()
         {
             try
@@ -40,7 +41,7 @@ namespace AQUA_CORE.Controllers
                 return View("Error");
             }
         }
-
+ 
         public IActionResult Crear()
         {
             return View();
