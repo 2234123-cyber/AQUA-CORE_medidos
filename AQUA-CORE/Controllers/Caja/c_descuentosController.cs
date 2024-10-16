@@ -18,6 +18,7 @@ namespace AQUA_CORE.Controllers.caja
         }
 
         // GET: DescuentosController
+        [HttpGet("c_descuentos/Index")]
         public async Task<IActionResult> Index()
         {
             var descuentos = await _repositorioDescuentos.ObtenerListado();

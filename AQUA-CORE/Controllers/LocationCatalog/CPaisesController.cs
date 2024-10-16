@@ -32,6 +32,7 @@ namespace AQUA_CORE.Controllers.LocationCatalog
         // GET: CPaises
         List<CPaise> listaDeProductos;
 
+        [HttpGet("Cpaises/Index")]
         public async Task<IActionResult> Index(int? page)
         {
             var paises = await _Repositoriopaises.ObtenerListado();

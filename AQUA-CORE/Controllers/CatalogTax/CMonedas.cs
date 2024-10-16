@@ -21,6 +21,8 @@ namespace AQUA_CORE.Controllers
         }
 
         // GET: CMonedas
+
+        [HttpGet("CMonedas/Index")]
         public async Task<IActionResult> Index()
         {
             var monedas = await _repositorioMoneda.ObtenerListadoAsync();

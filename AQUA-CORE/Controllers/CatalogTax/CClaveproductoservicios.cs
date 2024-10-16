@@ -19,6 +19,7 @@ namespace AQUA_CORE.Controllers.CatalogTax
         }
 
         // GET: CClaveproductoservicios
+        [HttpGet("CClaveproductoservicios/Index")]
         public async Task<IActionResult> Index(int? page)
         {
             var productosServicios = await _repositorioClaveproducto.ObtenerListado();
