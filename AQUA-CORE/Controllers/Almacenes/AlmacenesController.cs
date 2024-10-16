@@ -40,7 +40,7 @@ namespace AQUA_CORE.Controllers.Almacenes
 
 
 
-
+        [HttpGet("Almacenes/Index")]
         public async Task<IActionResult> Index(int? page)
         {
             var almacenes = await _repositorioCAlmacenes.ObtenerListado();

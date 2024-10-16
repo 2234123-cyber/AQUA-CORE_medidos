@@ -10,6 +10,7 @@ using AQUA_CORE.Servicios.Inventario;
 using AQUA_CORE.Servicios.Servicios_PDF_Itext7;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using AQUA_CORE.Administracion;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -98,7 +99,7 @@ builder.Services.AddTransient<IRepositorioc_direccion, Repositorioc_direccion>()
 builder.Services.AddTransient<IRepositorioOrdenes, RepositorioOrdenes>();
 builder.Services.AddTransient<IRepositorioConceptos_ordenesservicio, RepositorioConceptos_ordenesservicio>();
 builder.Services.AddTransient<IRepositoriofuenteAbastecimiento,RepositoriofuenteAbastecimiento>();
-builder.Services.AddTransient<IRepositorioUsuario, RepositorioUsuario>();
+//builder.Services.AddTransient<IRepositorioUsuario, RepositorioUsuario>();
 builder.Services.AddTransient<IRepositorioUsuarioAudiencia, RepositorioUsuarioAudiencia>();
 builder.Services.AddTransient<IRepositorioUsuarioContrato, RepositorioUsuarioContrato>();
 builder.Services.AddTransient<IRepositorioUsuarioMedidor, RepositorioUsuarioMedidor>();
@@ -107,6 +108,7 @@ builder.Services.AddTransient<IRepositorioUsuarioPredio, RepositorioUsuarioPredi
 builder.Services.AddTransient<IRepositorioEncdevolucion, RepositorioEncdevolucion>();
 builder.Services.AddTransient<IRepositorioCarritoDevo, RepositorioCarritoDevo>();
 builder.Services.AddTransient<IRepositorioDetdevo, RepositorioDetdevo>();
+builder.Services.AddTransient<IRepositoriocCertificados, RepositorioCertificado>();
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>

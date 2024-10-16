@@ -36,6 +36,7 @@ namespace AQUA_CORE.Controllers
             this._datosEmpresaService = datosEmpresaService;
             _pdfService = pdfService;
         }
+        [HttpGet("CMarcasmedidor/Index")]
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {

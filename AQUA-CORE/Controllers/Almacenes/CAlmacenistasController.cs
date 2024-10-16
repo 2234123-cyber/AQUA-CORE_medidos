@@ -19,7 +19,7 @@ namespace AQUA_CORE.Controllers.Almacenistas
             _pdfService = pdfService;
             _datosEmpresaService = datosEmpresaService;
         }
-
+        [HttpGet("CAlmacenistas/Index")]
         public async Task<IActionResult> Index(int? page)
         {
             var almacenistas = await _repositorioAlmacenistas.ObtenerListado();
