@@ -27,8 +27,8 @@ namespace AQUA_CORE.Controllers
                 _repositorioEmpresa = repositorioEmpresa;
             }
 
-            // GET: Empresas
-            public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        [HttpGet("Empresas/Index")]
+        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
             {
                 
             var datosEmpresa = await _repositorioEmpresa.ObtenerDatosAsync();
