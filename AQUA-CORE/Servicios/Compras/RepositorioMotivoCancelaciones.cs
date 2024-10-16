@@ -55,20 +55,16 @@ namespace AQUA_CORE.Servicios.Compras
                                 {
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
-                                    IDMovimiento = (int)reader["IDMovimiento"],
-                                    Fecha = (DateTime)reader["Fecha"],
-                                    IDConcepto = (int)reader["IDConcepto"],
-                                    Accion = (string)reader["Accion"],
-                                    cantidad = (decimal)reader["cantidad"],
-                                    Documento = (string)reader["Documento"],
-                                    NoDocumento = (int)reader["NoDocumento"],
-                                    Lote = (string)reader["Lote"],
-                                    IDAlmacen = (int)reader["IDAlmacen"],
-                                    TipoOperacion = (string)reader["TipoOperacion"],
-                                    acumulado = (decimal)reader["acumulado"],
-                                    observacion = (string)reader["observacion"],
-                                    Usuario = (string)reader["Usuario"]
-                                    
+                                    idmotivo = (int)reader["idmotivo"],
+                                    iddocumento = (int)reader["iddocumento"],
+                                    documento = (string)reader["documento"],
+                                   
+                                    motivo = (string)reader["motivo"],
+                                    usuario = (string)reader["usuario"],
+                                    fecha = (DateTime)reader["fecha"],
+
+
+
                                 };
 
                                 listado.Add(objAlgoritmos);
@@ -93,25 +89,19 @@ namespace AQUA_CORE.Servicios.Compras
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO motivocancelaciones ( IDMovimiento, Fecha, IDConcepto, Accion,cantidad,Documento,NoDocumento,Lote,IDAlmacen,TipoOperacion,acumulado,observacion,Usuario) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13)";
+                string insertQuery = "INSERT INTO motivocancelaciones (iddocumento, documento, motivo,usuario,fecha) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
                     //Reemplazar con el modelo recibido de acuerdo al caso
 
-                    insertCommand.Parameters.AddWithValue("@Value2", objmotivocancelaciones.IDMovimiento);
-                    insertCommand.Parameters.AddWithValue("@Value3", objmotivocancelaciones.Fecha);
-                    insertCommand.Parameters.AddWithValue("@Value4", objmotivocancelaciones.IDConcepto);
-                    insertCommand.Parameters.AddWithValue("@Value5", objmotivocancelaciones.cantidad);
-                    insertCommand.Parameters.AddWithValue("@Value6", objmotivocancelaciones.Documento);
-                    insertCommand.Parameters.AddWithValue("@Value7", objmotivocancelaciones.NoDocumento);
-                    insertCommand.Parameters.AddWithValue("@Value8", objmotivocancelaciones.Lote);
-                    insertCommand.Parameters.AddWithValue("@Value9", objmotivocancelaciones.IDAlmacen);
-                    insertCommand.Parameters.AddWithValue("@Value10", objmotivocancelaciones.TipoOperacion);
-                    insertCommand.Parameters.AddWithValue("@Value11", objmotivocancelaciones.acumulado);
-                    insertCommand.Parameters.AddWithValue("@Value12", objmotivocancelaciones.observacion);
-                    insertCommand.Parameters.AddWithValue("@Value13", objmotivocancelaciones.Usuario);
+                    insertCommand.Parameters.AddWithValue("@Value2", objmotivocancelaciones.iddocumento);
+                    insertCommand.Parameters.AddWithValue("@Value3", objmotivocancelaciones.documento);
+                    insertCommand.Parameters.AddWithValue("@Value4", objmotivocancelaciones.motivo);
+                    insertCommand.Parameters.AddWithValue("@Value5", objmotivocancelaciones.usuario);
+                    insertCommand.Parameters.AddWithValue("@Value6", objmotivocancelaciones.fecha);
+                  
                     await insertCommand.ExecuteNonQueryAsync();
                 }
 
@@ -119,7 +109,6 @@ namespace AQUA_CORE.Servicios.Compras
             }
 
         }
-
 
 
 

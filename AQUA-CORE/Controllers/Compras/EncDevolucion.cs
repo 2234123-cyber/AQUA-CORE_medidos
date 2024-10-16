@@ -21,13 +21,15 @@ using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using AQUA_CORE.Models.Compras;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
-using AQUA_CORE.Servicios.Compras;
-using System.Security.Claims;
-using AQUA_CORE.Servicios.Inventario;
 
-namespace AQUA_CORE.Controllers.Compras
+using AQUA_CORE.Models.Compras;
+using System.Security.Claims;
+using AQUA_CORE.Servicios.Compras;
+using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
+using AQUA_CORE.Servicios.Inventario;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
+
+namespace AQUA_CORE.Controllers
 {
     public class EncDevolucion : Controller
     {
@@ -58,6 +60,8 @@ namespace AQUA_CORE.Controllers.Compras
         private readonly IRepositorioDetrecepcion _repositorioDetrecepcion;
         private readonly IRepositorioCarritoDevo _repositorioCarritoDevo;
         private readonly IRepositorioDetdevo _repositorioDetdevo;
+        private readonly IRepositorioMotivoCancelaciones _repositorioMotivoCancelaciones;
+
 
         public EncDevolucion(IRepositorioEncdevolucion RepositorioEncdevolucion, IRepositorioEncrecepcion RepositorioEncrecepcion, IRepositorioProveedores RepositorioProveedor, IRepositorioencordencompra Repositorioencordencompra, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion Repositoriodetrequisicion,
             IRepositorioCarritoC RepositorioCarritoC, IRepositoriodetordencompra Repositoriodetordencompra,
@@ -67,7 +71,7 @@ namespace AQUA_CORE.Controllers.Compras
             IRepositorioFolioCompras repositorioFolioCompras, IRepositorioElementosOC repositorioElementosOC,
             IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCompras pdfService,
             IRespositorioDatosEmpresa datosEmpresaService, IRepositorioCarritoRecepcion repositorioCarritoRe,
-            IRepositorioDetrecepcion repositorioDetrecepcion, IRepositorioCarritoDevo repositorioCarritoDevo, IRepositorioDetdevo repositorioDetdevo)
+            IRepositorioDetrecepcion repositorioDetrecepcion, IRepositorioCarritoDevo repositorioCarritoDevo, IRepositorioDetdevo repositorioDetdevo, IRepositorioMotivoCancelaciones repositorioMotivoCancelaciones)
         {
 
             this._repositorioEncdevolucion = RepositorioEncdevolucion;
@@ -96,6 +100,7 @@ namespace AQUA_CORE.Controllers.Compras
             this._repositorioDetrecepcion = repositorioDetrecepcion;
             this._repositorioCarritoDevo = repositorioCarritoDevo;
             this._repositorioDetdevo = repositorioDetdevo;
+            this._repositorioMotivoCancelaciones = repositorioMotivoCancelaciones;
         }
 
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, string searchSerie, string searchFecha, string searchStatus, int page = 1, int pageSize = 10)
@@ -281,7 +286,9 @@ namespace AQUA_CORE.Controllers.Compras
             }
             catch (Exception ex)
             {
-
+                // Capturar el error y mostrar un mensaje adecuado
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error: {ex.Message}");
+                return RedirectToAction("Index"); // O retornar la vista con un mensaje
             }
 
             return RedirectToAction("Index");
@@ -363,7 +370,7 @@ namespace AQUA_CORE.Controllers.Compras
                         IDAlmacen = detalleExterno?.IDAlmacen ?? 0 // Asignar ID del almacén si existe, 0 si no
                     };
 
-                    // Guardar el nuevo detalle de recepción
+                    // Guardar el nuevo detalle de devolucion
                     await _repositorioDetdevo.CrearAsync(nuevoDetalleDevolución);
 
                     // Eliminar el concepto del carrito
@@ -401,39 +408,18 @@ namespace AQUA_CORE.Controllers.Compras
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         public async Task<IActionResult> Detalles(int id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            var enc = await _repositorioEncdevolucion.VObtenerDetalle(id);
 
-            var rutaDetalle = await _repositorioEncdevolucion.ObtenerDetalleAsync(id);
+            var rutaDetalle = await _repositorioEncdevolucion.VObtenerDetalleAsync(id);
+            ViewBag.Detdebo = rutaDetalle;
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var totales = await _repositorioTotales.ObtenerTotalesRequi(id);
+            ViewBag.sumatoria = totales;
 
-            if (rutaDetalle == null)
-            {
-                return NotFound();
-            }
-
-            return View(rutaDetalle);
+            return View(enc);
         }
-
-
 
 
 
@@ -464,24 +450,105 @@ namespace AQUA_CORE.Controllers.Compras
             }
         }
 
-        [HttpPost, ActionName("Cancelar")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ConfirmarCancelacion(int id)
+       
+
+
+        public async Task<IActionResult> ConfirmarCancelacion(int id, string motivoCancelacion)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             try
             {
+                // Obtener detalles de la orden de compra
                 var ordenCompra = await _repositorioEncdevolucion.ObtenerDetalleAsync(id);
                 if (ordenCompra == null)
                 {
                     return NotFound();
                 }
 
-                await _repositorioEncdevolucion.CancelarAsync(id);
+                // Obtener los detalles de la orden de compra
+                var detrequi = await _repositorioDetdevo.ObtenerListado(id);
+                foreach (detdevolucion d in detrequi)
+                {
+                    var concepto = await _repositorioConceptos.ObtenerDetalleAsync(d.IDConcepto);
+                    try
+                    {
+                        if (concepto.CtrlInventario)
+                        {
+                            decimal existencia = 0;
+                            var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(d.IDConcepto, d.IDAlmacen);
+
+                            // Crear o editar el Inventario
+                            try
+                            {
+                                if (inventario == null) // Si no existe, crear inventario
+                                {
+                                    InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
+                                    {
+                                        IDConcepto = d.IDConcepto,
+                                        IDAlmacen = d.IDAlmacen,
+                                        Existencia = 0,
+                                        PorLlegar = 0,
+                                        Apartado = 0,
+                                        Disponible = 0
+                                    };
+
+                                    await _repositorioInventario.Agregar(inventarioAlmacen);
+                                }
+                                else
+                                {
+                                    existencia = inventario.Existencia;
+
+                                    // Actualizar inventario
+                                    inventario.PorLlegar -= d.Cantidad;
+                                    await _repositorioInventario.Actualizar(inventario);
+                                }
+                            }
+                            catch (Exception er)
+                            {
+                                // Manejar errores en la actualización del inventario
+                            }
+
+                            // Crear el movimiento en el kardex
+                            MovimientosKardex movimientos = new MovimientosKardex
+                            {
+                                Fecha = DateTime.Now,
+                                IDConcepto = d.IDConcepto,
+                                Accion = "Cancelación Devolución",
+                                cantidad = d.Cantidad,
+                                Documento = "Devolución",
+                                NoDocumento = d.IDDevolucion,
+                                Lote = "",
+                                IDAlmacen = d.IDAlmacen,
+                                TipoOperacion = "N/A",
+                                acumulado = existencia,
+                                observacion = "",
+                                Usuario = userId
+                            };
+
+                            await _repositorioKardex.CrearAsync(movimientos);
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        // Manejar errores relacionados con el concepto
+                    }
+                }
+
+                // Guardar el motivo de la cancelación
+                var motivoCancelacionObj = new motivocancelaciones
+                {
+                    iddocumento = id,
+                    documento = "Devolución", // tipo de documento correspondiente
+                    motivo = motivoCancelacion,
+                    usuario = userId,
+                    fecha = DateTime.Now
+                };
+
+                await _repositorioMotivoCancelaciones.CrearAsync(motivoCancelacionObj);
+
+                // Cancelar la orden de compra
+                await _repositorioencordencompra.CancelarAsync(id);
 
                 return RedirectToAction(nameof(Index));
             }
@@ -491,7 +558,6 @@ namespace AQUA_CORE.Controllers.Compras
                 return View("Error");
             }
         }
-
 
 
         [HttpPost]
@@ -541,6 +607,61 @@ namespace AQUA_CORE.Controllers.Compras
                 ModelState.AddModelError("", $"Error al autorizar la orden de compra: {ex.Message}");
                 return View("Error");
             }
+        }
+
+
+
+        public async Task<IActionResult> ImprimirCatalogoExcel()
+        {
+            try
+            {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+                var recepcionVista = await _repositorioEncdevolucion.ObtenerListadoV();
+                var stream = await _repositorioEncdevolucion.GenerarCatalogoExcelAsync(recepcionVista, datosEmpresa.NombreEmpresa);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_Devolución.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Devolución en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
+
+        public async Task<IActionResult> GenerarReportePDFDevolucion(int id)
+        {
+            // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
+            IEnumerable<vencdevolucion> enumerabledevo = await _repositorioEncdevolucion.ObtenerListadoV();
+            List<vencdevolucion> listadodevo = enumerabledevo
+                .Where(r => r.iddevolucion == id)  // Filtrar por el ID de la requisición
+                .ToList();
+            if (listadodevo == null || !listadodevo.Any())
+            {
+                return NotFound($"No se encontró la Devolución con ID {id}");
+            }
+
+            // Obtener los detalles específicos de la Orden Compra actual (ID)
+            IEnumerable<vdetdevolucion> enumerableDetalles = await _repositorioEncdevolucion.VObtenerDetalleAsync(id);
+            List<vdetdevolucion> detallesDevo = enumerableDetalles.ToList();
+
+            if (detallesDevo == null || !detallesDevo.Any())
+            {
+                return NotFound($"No se encontraron detalles para la Devolución con ID {id}");
+            }
+
+            // Generar el reporte PDF
+            byte[] pdfBytes = await _pdfService.CreatePdfDevolucion(listadodevo, detallesDevo);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteDevolución.pdf");
         }
 
 

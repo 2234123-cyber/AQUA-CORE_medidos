@@ -9,5 +9,8 @@ namespace AQUA_CORE.Servicios
         Task<byte[]> CreatePdfRequi(List<VEncrequisicion> requisiciones, List<VDetrequisicion> detrequi);
         Task<byte[]> CreatePdfOrdenCompra(List<Vencordencompra> compras, List<vdetordencompra> detcompra);
 
+        Task<byte[]> CreatePdfRecepcion(List<vencrecepcion> recepcion, List<vdetrecepcion> detrecep);
+        Task<byte[]> CreatePdfDevolucion(List<vencdevolucion> devoluciones, List<vdetdevolucion> detdevo);
+
     }
 }

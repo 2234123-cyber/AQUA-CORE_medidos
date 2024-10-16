@@ -1,4 +1,5 @@
-﻿using AQUA_CORE.Models.Compras;
+﻿using AQUA_CORE.Models;
+using AQUA_CORE.Models.Compras;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using MySqlConnector;
@@ -7,7 +8,7 @@ using OfficeOpenXml.Style;
 
 using Document = iText.Layout.Document;
 
-namespace AQUA_CORE.Servicios.Compras
+namespace AQUA_CORE.Servicios
 {
 
     public interface IRepositorioDetdevo

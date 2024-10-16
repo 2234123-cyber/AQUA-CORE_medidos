@@ -35,7 +35,8 @@
         </dl>
                 <form asp-action="Delete" asp-route-id="@Model.ID" method="post">
             <input type="submit" value="Delete" class="btn btn-danger" /> |
-            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+            @* <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a> *@
+        <a href="~/conceptos_ordenesservicio/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
         </form>
     </div>
 </div>

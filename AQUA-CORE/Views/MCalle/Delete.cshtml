@@ -28,7 +28,8 @@
         <form asp-action="Delete">
             <input type="hidden" asp-for="id_materialcalle" />
             <input type="submit" value="Eliminar" class="btn btn-danger" /> |
-            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+            @* <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a> *@
+            <a href="~/MCalle/Index" class="btn btn-outline-secondary">Cancelar</a>
         </form>
     </div>
 

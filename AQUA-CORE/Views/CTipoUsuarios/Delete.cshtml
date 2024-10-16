@@ -26,7 +26,8 @@
     <form asp-action="Delete">
         <input type="hidden" asp-for="id" />
         <input type="submit" value="Eliminar" class="btn btn-danger" /> |
-        <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+        @* <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a> *@
+                <a href="~/CTipoUsuarios/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
     </form>
         </div>
     </div>

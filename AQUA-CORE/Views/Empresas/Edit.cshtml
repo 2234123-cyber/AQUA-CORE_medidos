@@ -1,5 +1,7 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
 @model AQUA_CORE.Models.Empresa
+    @using SIAAPI.Reportes
+
 
 @{
         ViewData["Title"] = "Editar Empresa";
@@ -159,28 +161,53 @@
                 
                        
                     </div>
-                    <div class="col-md-4 mb-4">
+                    @* <div class="col-md-4 mb-4">
                         <label asp-for="ColorReporte" class="form-label"></label>
                         <select asp-for="ColorReporte" class="form-select" name="ColorReporte" id="ColorReporte">
                             <option value="">Seleccione color de los reportes</option>
 
                             @if (ViewBag.colores != null)
                             {
-                                foreach (string item in ViewBag.colores)
+                                foreach (var item in ViewBag.colores)
                                 {
-                                    <option value="@item">@item</option>
-                                   
+                                    // Asumiendo que item tiene propiedades NombreColor y TonoColor
+                                    <option value="@item.NombreColor" style="background-color:@item.TonoColor;">
+                                        @item.NombreColor (@item.TonoColor +"" @item.NombreColor)
+                                        @GetColorHex(@item.NombreColor);
+                                    </option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="ColorReporte" class="text-danger"></span>
+                    </div> *@
+                    <div class="col-md-4 mb-4">
+                        <label asp-for="ColorReporte" class="form-label"></label>
+                        <select asp-for="ColorReporte" class="form-select" name="ColorReporte" id="ColorReporte">
+                            <option value="">Seleccione color de los reportes</option>
+                            @if (ViewBag.colores != null)
+                            {
+                                foreach (ClsColoresReporte item in ViewBag.colores)
+                                {
+                                    <option value="@item.NombreColor" style="background-color:@item.TonoColor;">
+                                        @item.NombreColor (@item.TonoColor)
+                                    </option>
                                 }
                             }
                         </select>
                         <span asp-validation-for="ColorReporte" class="text-danger"></span>
                     </div>
+
+
+
+
+
                    
             </div>
         </div>
         <div class="mt-4">
             <button type="submit" class="btn btn-primary">Guardar cambios</button>
-            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            @* <a asp-action="Index" class="btn btn-secondary">Cancelar</a> *@
+                <a href="~/Empresas/Index" class="btn btn-outline-secondary">Cancelar</a>
         </div>
     </form>
 </div>

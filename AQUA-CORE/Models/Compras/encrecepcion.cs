@@ -36,24 +36,24 @@ namespace AQUA_CORE.Models.Compras
      
         public decimal Total { get; set; }
 
-        [Required(ErrorMessage = "El campo ID Proveedor es requerido")]
-        [Display(Name = "ID Proveedor")]
+        [Required(ErrorMessage = "El campo Proveedor es requerido")]
+        [Display(Name = "Proveedor")]
         public int IDProveedor { get; set; }
 
-        [Required(ErrorMessage = "El campo ID Método Pago es requerido")]
-        [Display(Name = "ID Método Pago")]
+        [Required(ErrorMessage = "El campo Método Pago es requerido")]
+        [Display(Name = "Método Pago")]
         public int IDMetodoPago { get; set; }
 
-        [Required(ErrorMessage = "El campo ID Forma Pago es requerido")]
-        [Display(Name = "ID Forma Pago")]
+        [Required(ErrorMessage = "El campo Forma Pago es requerido")]
+        [Display(Name = "Forma Pago")]
         public int IDFormaPago { get; set; }
 
-        [Required(ErrorMessage = "El campo ID Condiciones Pago es requerido")]
-        [Display(Name = "ID Condiciones Pago")]
+        [Required(ErrorMessage = "El campo Condiciones Pago es requerido")]
+        [Display(Name = "Condiciones Pago")]
         public int IDCondicionesPago { get; set; }
 
-        [Required(ErrorMessage = "El campo ID Uso CFDI es requerido")]
-        [Display(Name = "ID Uso CFDI")]
+        [Required(ErrorMessage = "El campo Uso CFDI es requerido")]
+        [Display(Name = "Uso CFDI")]
         public int IDUsoCFDI { get; set; }
 
         [Required(ErrorMessage = "El campo Status es requerido")]
@@ -96,24 +96,24 @@ namespace AQUA_CORE.Models.Compras
 
         public decimal Total { get; set; }
 
-        [Required(ErrorMessage = "El campo ID Proveedor es requerido")]
-        [Display(Name = "ID Proveedor")]
+        [Required(ErrorMessage = "El campo Proveedor es requerido")]
+        [Display(Name = "Proveedor")]
         public string Proveedor { get; set; }
 
-        [Required(ErrorMessage = "El campo ID Método Pago es requerido")]
-        [Display(Name = "ID Método Pago")]
+        [Required(ErrorMessage = "El campo Método Pago es requerido")]
+        [Display(Name = "Método Pago")]
         public string MetodoPago { get; set; }
 
-        [Required(ErrorMessage = "El campo ID Forma Pago es requerido")]
-        [Display(Name = "ID Forma Pago")]
+        [Required(ErrorMessage = "El campo Forma Pago es requerido")]
+        [Display(Name = "Forma Pago")]
         public string FormaPago { get; set; }
 
-        [Required(ErrorMessage = "El campo ID Condiciones Pago es requerido")]
-        [Display(Name = "ID Condiciones Pago")]
+        [Required(ErrorMessage = "El campo Condiciones Pago es requerido")]
+        [Display(Name = "Condiciones Pago")]
         public string CondicionesPago { get; set; }
 
-        [Required(ErrorMessage = "El campo ID Uso CFDI es requerido")]
-        [Display(Name = "ID Uso CFDI")]
+        [Required(ErrorMessage = "El campo Uso CFDI es requerido")]
+        [Display(Name = "Uso CFDI")]
         public string UsoCFDI { get; set; }
 
         [Required(ErrorMessage = "El campo Status es requerido")]

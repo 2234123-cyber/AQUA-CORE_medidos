@@ -38,8 +38,6 @@ namespace AQUA_CORE.Controllers
             // GET: Empresas/Detalles/5
             public async Task<IActionResult> Details(int id)
             {
-               
-
                 var empresa = await _repositorioEmpresa.ObtenerDatosSingletonAsync(id);
 
                 if (empresa == null )
@@ -69,33 +67,69 @@ namespace AQUA_CORE.Controllers
                 return View(empresa);
             }
 
-            // GET: Empresas/Editar/5
-            public async Task<IActionResult> Edit(int id)
+        //GET: Empresas/Editar/5
+        //public async Task<IActionResult> Edit(int id)
+        //{
+        //    if (id == null)
+        //    {
+        //        return NotFound();
+        //    }
+
+
+
+        //    var empresa = await _repositorioEmpresa.ObtenerDatosSingletonAsync(id);
+
+        //    var colores = new ClsColoresReporte(empresa.ColorReporte).colores;
+
+        //    ViewBag.colores = colores;
+
+
+
+        //    if (empresa == null)
+        //    {
+        //        return NotFound();
+        //    }
+
+        //    return View(empresa);
+        //}
+
+        public async Task<IActionResult> Edit(int id)
+        {
+            // Verifica que el ID sea válido
+            if (id <= 0)
             {
-                if (id == null)
-                {
-                    return NotFound();
-                }
-
-               
-
-                var empresa = await _repositorioEmpresa.ObtenerDatosSingletonAsync(id);
-
-                var colores = new ClsColoresReporte(empresa.ColorReporte).colores;
-
-                ViewBag.colores = colores;
-                    
-
-            if (empresa == null )
-                {
-                    return NotFound();
-                }
-
-                return View(empresa);
+                return NotFound();
             }
 
-            // POST: Empresas/Editar/5
-            [HttpPost]
+            // Obtén la información de la empresa
+            var empresa = await _repositorioEmpresa.ObtenerDatosSingletonAsync(id);
+            if (empresa == null)
+            {
+                return NotFound();
+            }
+
+            // Cargar todos los colores disponibles
+            var coloresReporte = new List<ClsColoresReporte>();
+
+            // Rellena la lista de colores usando el diccionario de colores
+            foreach (var colorName in ClsColoresReporte.ColoresDict.Keys)
+            {
+                coloresReporte.Add(new ClsColoresReporte(colorName));
+            }
+
+            // Asignar la lista de colores al ViewBag
+            ViewBag.colores = coloresReporte;
+
+            // Retornar la vista con la información de la empresa
+            return View(empresa);
+        }
+
+
+
+
+
+        // POST: Empresas/Editar/5
+        [HttpPost]
             [ValidateAntiForgeryToken]
             public async Task<IActionResult> Edit( Empresa empresa)
             {
@@ -148,7 +182,9 @@ namespace AQUA_CORE.Controllers
               
                
             }
-        }
+
+       
+    }
     }
 
 
