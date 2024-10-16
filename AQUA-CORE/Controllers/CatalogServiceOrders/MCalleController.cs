@@ -19,6 +19,7 @@ namespace AQUA_CORE.Controllers.CatalogServiceOrders
             _pdfService = pdfService;
         }
 
+        [HttpGet("MCalle/Index")]
         public async Task<IActionResult> Index(int? page)
         {
             var mcalle = await _repositorioMCalle.ObtenerListado();
