@@ -19,8 +19,8 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<detordencompra>> ObtenerListado(int id);
         
         Task ModificarAsync(detordencompra objdetordencompra);
-        Task<detordencompra> ObtenerDetalleAsync(string iddetordencompra);
-        Task EliminarAsync(string id);
+        Task<detordencompra> ObtenerDetalleAsync(int iddetordencompra);
+        Task EliminarAsync(int id);
 
        
 
@@ -179,7 +179,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<detordencompra> ObtenerDetalleAsync(string iddetordencompra)
+        public async Task<detordencompra> ObtenerDetalleAsync(int iddetordencompra)
         {
             detordencompra detordencompraDetalle = null;
 
@@ -233,7 +233,7 @@ namespace AQUA_CORE.Servicios
             return detordencompraDetalle;
         }
 
-        public async Task EliminarAsync(string id)
+        public async Task EliminarAsync(int id)
         {
             try
             {

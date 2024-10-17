@@ -34,7 +34,7 @@ namespace AQUA_CORE.Models
      
 
         [Required(ErrorMessage = "El campo cantidad es requerido")]
-        public decimal cantidad { get; set; }
+        public decimal Cantidad { get; set; }
 
 
 
@@ -46,11 +46,6 @@ namespace AQUA_CORE.Models
         [Display(Name = "Número de Documento")]
         [Required(ErrorMessage = "El campo NoDocumento es requerido")]
         public int NoDocumento { get; set; }
-
-
-
-        [Required(ErrorMessage = "El campo Lote es requerido")]
-        public String Lote { get; set; }
 
 
 
@@ -67,14 +62,26 @@ namespace AQUA_CORE.Models
 
 
 
-        [Required(ErrorMessage = "El campo acumulado es requerido")]
-        public decimal acumulado { get; set; }
+
+        [Required(ErrorMessage = "El campo Existencia es requerido")]
+        public decimal Existencia { get; set; }
 
 
 
+
+        [Required(ErrorMessage = "El campo Apartado es requerido")]
+        public decimal Apartado { get; set; }
+
+
+
+        [Required(ErrorMessage = "El campo Apartado es requerido")]
+        public decimal PorLlegar { get; set; }
+
+
+
+        [Display(Name = "Observación")]
         [Required(ErrorMessage = "El campo observacion es requerido")]
         public String observacion { get; set; }
-
 
 
 

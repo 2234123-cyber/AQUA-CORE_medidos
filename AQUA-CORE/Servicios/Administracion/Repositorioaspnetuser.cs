@@ -42,27 +42,28 @@ namespace AQUA_CORE.Servicios.Administracion
                 {
                     var usuario = new aspnetusers
                     {
-                        id = reader.GetInt32("id"),
-                        userName = reader.IsDBNull("userName") ? (int?)null : reader.GetInt32("userName"),
-                        NormalizedUserName = reader.IsDBNull("NormalizedUserName") ? (DateTime?)null : reader.GetDateTime("NormalizedUserName"),
-                        Email = reader.IsDBNull("Email") ? (int?)null : reader.GetInt32("Email"),
-                        NormalizedEmail = reader.IsDBNull("NormalizedEmail") ? (int?)null : reader.GetInt32("NormalizedEmail"),
-                        EmailConfirmed = reader.IsDBNull("EmailConfirmed") ? (DateTime?)null : reader.GetDateTime("EmailConfirmed"),
-                        PasswordHash = reader.IsDBNull("PasswordHash") ? (DateTime?)null : reader.GetDateTime("PasswordHash"),
-                        SecurityStamp = reader.IsDBNull("SecurityStamp") ? (int?)null : reader.GetInt32("SecurityStamp"),
-                        ConcurrencyStamp = reader.IsDBNull("ConcurrencyStamp") ? (int?)null : reader.GetInt32("ConcurrencyStamp"),
-                        PhoneNumber = reader.IsDBNull("PhoneNumber") ? (int?)null : reader.GetInt32("PhoneNumber"),
-                        PhoneNumberConfirmed = reader.IsDBNull("PhoneNumberConfirmed") ? (int?)null : reader.GetInt32("PhoneNumberConfirmed"),
-                        TwoFactorEnabled = reader.IsDBNull("TwoFactorEnabled") ? (int?)null : reader.GetInt32("TwoFactorEnabled"),
-                        LockoutEnd = reader.IsDBNull("LockoutEnd") ? (int?)null : reader.GetInt32("LockoutEnd"),
-                        LockoutEnabled = reader.IsDBNull("LockoutEnabled") ? (int?)null : reader.GetInt32("LockoutEnabled"),
-                        AccessFailedCount = reader.IsDBNull("AccessFailedCount") ? (int?)null : reader.GetInt32("AccessFailedCount"),
+                        Id = reader.GetInt32("Id"),
+                        UserName = reader.IsDBNull("UserName") ? null : reader.GetString("UserName"),
+                        NormalizedUserName = reader.IsDBNull("NormalizedUserName") ? null : reader.GetString("NormalizedUserName"),
+                        Email = reader.IsDBNull("Email") ? null : reader.GetString("Email"),
+                        NormalizedEmail = reader.IsDBNull("NormalizedEmail") ? null : reader.GetString("NormalizedEmail"),
+                        EmailConfirmed = reader.IsDBNull("EmailConfirmed") ? false : reader.GetBoolean("EmailConfirmed"),
+                        PasswordHash = reader.IsDBNull("PasswordHash") ? null : reader.GetString("PasswordHash"),
+                        SecurityStamp = reader.IsDBNull("SecurityStamp") ? null : reader.GetString("SecurityStamp"),
+                        ConcurrencyStamp = reader.IsDBNull("ConcurrencyStamp") ? null : reader.GetString("ConcurrencyStamp"),
+                        PhoneNumber = reader.IsDBNull("PhoneNumber") ? null : reader.GetString("PhoneNumber"),
+                        PhoneNumberConfirmed = reader.IsDBNull("PhoneNumberConfirmed") ? false : reader.GetBoolean("PhoneNumberConfirmed"),
+                        TwoFactorEnabled = reader.IsDBNull("TwoFactorEnabled") ? false : reader.GetBoolean("TwoFactorEnabled"),
+                        LockoutEnd = reader.IsDBNull("LockoutEnd") ? (DateTimeOffset?)null : reader.GetDateTimeOffset("LockoutEnd"),
+                        LockoutEnabled = reader.IsDBNull("LockoutEnabled") ? false : reader.GetBoolean("LockoutEnabled"),
+                        AccessFailedCount = reader.IsDBNull("AccessFailedCount") ? 0 : reader.GetInt32("AccessFailedCount"),
                         IDDepartamento = reader.IsDBNull("IDDepartamento") ? (int?)null : reader.GetInt32("IDDepartamento"),
                         IDProveedor = reader.IsDBNull("IDProveedor") ? (int?)null : reader.GetInt32("IDProveedor"),
                         Cuenta = reader.IsDBNull("Cuenta") ? (int?)null : reader.GetInt32("Cuenta"),
                         IDComunidad = reader.IsDBNull("IDComunidad") ? (int?)null : reader.GetInt32("IDComunidad"),
-                        NombreCompleto = reader.IsDBNull("NombreCompleto") ? (int?)null : reader.GetInt32("NombreCompleto"),
+                        NombreCompleto = reader.IsDBNull("NombreCompleto") ? null : reader.GetString("NombreCompleto"),
                     };
+
                     listado.Add(usuario);
                 }
             }
@@ -82,7 +83,7 @@ namespace AQUA_CORE.Servicios.Administracion
                                  "VALUES (@userName, @NormalizedUserName, @Email, @NormalizedEmail, @EmailConfirmed, @PasswordHash, @SecurityStamp, @ConcurrencyStamp, @PhoneNumber, @PhoneNumberConfirmed, @TwoFactorEnabled, @LockoutEnd, @LockoutEnabled, @AccessFailedCount, @IDDepartamento, @IDProveedor, @Cuenta, @IDComunidad, @NombreCompleto)";
 
             using var insertCommand = new MySqlCommand(insertQuery, connection);
-            insertCommand.Parameters.AddWithValue("@userName", (object)usuario.userName ?? DBNull.Value);
+            insertCommand.Parameters.AddWithValue("@userName", (object)usuario.UserName ?? DBNull.Value);
             insertCommand.Parameters.AddWithValue("@NormalizedUserName", (object)usuario.NormalizedUserName ?? DBNull.Value);
             insertCommand.Parameters.AddWithValue("@Email", (object)usuario.Email ?? DBNull.Value);
             insertCommand.Parameters.AddWithValue("@NormalizedEmail", (object)usuario.NormalizedEmail ?? DBNull.Value);
@@ -118,8 +119,8 @@ namespace AQUA_CORE.Servicios.Administracion
                                  "WHERE id = @id";
 
             using var updateCommand = new MySqlCommand(updateQuery, connection);
-            updateCommand.Parameters.AddWithValue("@id", usuario.id);
-            updateCommand.Parameters.AddWithValue("@userName", (object)usuario.userName ?? DBNull.Value);
+            updateCommand.Parameters.AddWithValue("@id", usuario.Id);
+            updateCommand.Parameters.AddWithValue("@userName", (object)usuario.UserName ?? DBNull.Value);
             updateCommand.Parameters.AddWithValue("@NormalizedUserName", (object)usuario.NormalizedUserName ?? DBNull.Value);
             updateCommand.Parameters.AddWithValue("@Email", (object)usuario.Email ?? DBNull.Value);
             updateCommand.Parameters.AddWithValue("@NormalizedEmail", (object)usuario.NormalizedEmail ?? DBNull.Value);
@@ -160,27 +161,28 @@ namespace AQUA_CORE.Servicios.Administracion
                 {
                     usuarioDetalle = new aspnetusers
                     {
-                        id = reader.GetInt32("id"),
-                        userName = reader.IsDBNull("userName") ? (int?)null : reader.GetInt32("userName"),
-                        NormalizedUserName = reader.IsDBNull("NormalizedUserName") ? (DateTime?)null : reader.GetDateTime("NormalizedUserName"),
-                        Email = reader.IsDBNull("Email") ? (int?)null : reader.GetInt32("Email"),
-                        NormalizedEmail = reader.IsDBNull("NormalizedEmail") ? (int?)null : reader.GetInt32("NormalizedEmail"),
-                        EmailConfirmed = reader.IsDBNull("EmailConfirmed") ? (DateTime?)null : reader.GetDateTime("EmailConfirmed"),
-                        PasswordHash = reader.IsDBNull("PasswordHash") ? (DateTime?)null : reader.GetDateTime("PasswordHash"),
-                        SecurityStamp = reader.IsDBNull("SecurityStamp") ? (int?)null : reader.GetInt32("SecurityStamp"),
-                        ConcurrencyStamp = reader.IsDBNull("ConcurrencyStamp") ? (int?)null : reader.GetInt32("ConcurrencyStamp"),
-                        PhoneNumber = reader.IsDBNull("PhoneNumber") ? (int?)null : reader.GetInt32("PhoneNumber"),
-                        PhoneNumberConfirmed = reader.IsDBNull("PhoneNumberConfirmed") ? (int?)null : reader.GetInt32("PhoneNumberConfirmed"),
-                        TwoFactorEnabled = reader.IsDBNull("TwoFactorEnabled") ? (int?)null : reader.GetInt32("TwoFactorEnabled"),
-                        LockoutEnd = reader.IsDBNull("LockoutEnd") ? (int?)null : reader.GetInt32("LockoutEnd"),
-                        LockoutEnabled = reader.IsDBNull("LockoutEnabled") ? (int?)null : reader.GetInt32("LockoutEnabled"),
-                        AccessFailedCount = reader.IsDBNull("AccessFailedCount") ? (int?)null : reader.GetInt32("AccessFailedCount"),
+                        Id = reader.GetInt32("id"),
+                        UserName = reader.IsDBNull("userName") ? null : reader.GetString("userName"),
+                        NormalizedUserName = reader.IsDBNull("NormalizedUserName") ? null : reader.GetString("NormalizedUserName"),
+                        Email = reader.IsDBNull("Email") ? null : reader.GetString("Email"),
+                        NormalizedEmail = reader.IsDBNull("NormalizedEmail") ? null : reader.GetString("NormalizedEmail"),
+                        EmailConfirmed = reader.IsDBNull("EmailConfirmed") ? false : reader.GetBoolean("EmailConfirmed"),
+                        PasswordHash = reader.IsDBNull("PasswordHash") ? null : reader.GetString("PasswordHash"),
+                        SecurityStamp = reader.IsDBNull("SecurityStamp") ? null : reader.GetString("SecurityStamp"),
+                        ConcurrencyStamp = reader.IsDBNull("ConcurrencyStamp") ? null : reader.GetString("ConcurrencyStamp"),
+                        PhoneNumber = reader.IsDBNull("PhoneNumber") ? null : reader.GetString("PhoneNumber"),
+                        PhoneNumberConfirmed = reader.IsDBNull("PhoneNumberConfirmed") ? false : reader.GetBoolean("PhoneNumberConfirmed"),
+                        TwoFactorEnabled = reader.IsDBNull("TwoFactorEnabled") ? false : reader.GetBoolean("TwoFactorEnabled"),
+                        LockoutEnd = reader.IsDBNull("LockoutEnd") ? (DateTimeOffset?)null : reader.GetDateTimeOffset("LockoutEnd"),
+                        LockoutEnabled = reader.IsDBNull("LockoutEnabled") ? false : reader.GetBoolean("LockoutEnabled"),
+                        AccessFailedCount = reader.IsDBNull("AccessFailedCount") ? 0 : reader.GetInt32("AccessFailedCount"),
                         IDDepartamento = reader.IsDBNull("IDDepartamento") ? (int?)null : reader.GetInt32("IDDepartamento"),
                         IDProveedor = reader.IsDBNull("IDProveedor") ? (int?)null : reader.GetInt32("IDProveedor"),
                         Cuenta = reader.IsDBNull("Cuenta") ? (int?)null : reader.GetInt32("Cuenta"),
                         IDComunidad = reader.IsDBNull("IDComunidad") ? (int?)null : reader.GetInt32("IDComunidad"),
-                        NombreCompleto = reader.IsDBNull("NombreCompleto") ? (int?)null : reader.GetInt32("NombreCompleto"),
+                        NombreCompleto = reader.IsDBNull("NombreCompleto") ? null : reader.GetString("NombreCompleto"),
                     };
+
                 }
             }
             catch (Exception ex)
