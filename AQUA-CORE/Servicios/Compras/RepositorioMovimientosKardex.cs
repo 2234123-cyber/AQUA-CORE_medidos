@@ -115,13 +115,15 @@ namespace AQUA_CORE.Servicios.Compras
                                     Fecha = (DateTime)reader["Fecha"],
                                     IDConcepto = (int)reader["IDConcepto"],
                                     Accion = (string)reader["Accion"],
-                                    cantidad = (decimal)reader["cantidad"],
+                                    Cantidad = (decimal)reader["Cantidad"],
                                     Documento = (string)reader["Documento"],
                                     NoDocumento = (int)reader["NoDocumento"],
-                                    Lote = (string)reader["Lote"],
                                     IDAlmacen = (int)reader["IDAlmacen"],
                                     TipoOperacion = (string)reader["TipoOperacion"],
-                                    acumulado = (decimal)reader["acumulado"],
+                                    Lote = (string)reader["Lote"],
+                                    Existencia = (decimal)reader["Existencia"],
+                                    Apartado = (decimal)reader["Apartado"],
+                                    PorLlegar = (decimal)reader["PorLlegar"],
                                     observacion = (string)reader["observacion"],
                                     Usuario = (string)reader["Usuario"],
                                     DescripcionConcepto = (string)reader["DescripcionConcepto"], // atributo consulta
@@ -149,7 +151,7 @@ namespace AQUA_CORE.Servicios.Compras
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO movimientoskardex ( Fecha, IDConcepto, Accion, cantidad,Documento,NoDocumento,Lote,IDAlmacen,TipoOperacion,acumulado,observacion,Usuario) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13)";
+                string insertQuery = "INSERT INTO movimientoskardex ( Fecha, IDConcepto, Accion, cantidad,Documento,NoDocumento,IDAlmacen,TipoOperacion,Lote,Existencia,Apartado,PorLlegar,observacion,Usuario) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14,@Value15)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -159,15 +161,17 @@ namespace AQUA_CORE.Servicios.Compras
                     insertCommand.Parameters.AddWithValue("@Value2", objMovimientosKardex.Fecha);
                     insertCommand.Parameters.AddWithValue("@Value3", objMovimientosKardex.IDConcepto);
                     insertCommand.Parameters.AddWithValue("@Value4", objMovimientosKardex.Accion);
-                    insertCommand.Parameters.AddWithValue("@Value5", objMovimientosKardex.cantidad);
+                    insertCommand.Parameters.AddWithValue("@Value5", objMovimientosKardex.Cantidad);
                     insertCommand.Parameters.AddWithValue("@Value6", objMovimientosKardex.Documento);
                     insertCommand.Parameters.AddWithValue("@Value7", objMovimientosKardex.NoDocumento);
-                    insertCommand.Parameters.AddWithValue("@Value8", objMovimientosKardex.Lote);
-                    insertCommand.Parameters.AddWithValue("@Value9", objMovimientosKardex.IDAlmacen);
-                    insertCommand.Parameters.AddWithValue("@Value10", objMovimientosKardex.TipoOperacion);
-                    insertCommand.Parameters.AddWithValue("@Value11", objMovimientosKardex.acumulado);
-                    insertCommand.Parameters.AddWithValue("@Value12", objMovimientosKardex.observacion);
-                    insertCommand.Parameters.AddWithValue("@Value13", objMovimientosKardex.Usuario);
+                    insertCommand.Parameters.AddWithValue("@Value8", objMovimientosKardex.IDAlmacen);
+                    insertCommand.Parameters.AddWithValue("@Value9", objMovimientosKardex.TipoOperacion);
+                    insertCommand.Parameters.AddWithValue("@Value10", objMovimientosKardex.Lote);
+                    insertCommand.Parameters.AddWithValue("@Value11", objMovimientosKardex.Existencia);
+                    insertCommand.Parameters.AddWithValue("@Value12", objMovimientosKardex.Apartado);
+                    insertCommand.Parameters.AddWithValue("@Value13", objMovimientosKardex.PorLlegar);
+                    insertCommand.Parameters.AddWithValue("@Value14", objMovimientosKardex.observacion);
+                    insertCommand.Parameters.AddWithValue("@Value15", objMovimientosKardex.Usuario);
                     await insertCommand.ExecuteNonQueryAsync();
                 }
 

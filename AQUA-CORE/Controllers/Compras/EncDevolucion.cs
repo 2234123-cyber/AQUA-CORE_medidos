@@ -516,13 +516,15 @@ namespace AQUA_CORE.Controllers
                                 Fecha = DateTime.Now,
                                 IDConcepto = d.IDConcepto,
                                 Accion = "Cancelación Devolución",
-                                cantidad = d.Cantidad,
+                                Cantidad = d.Cantidad,
                                 Documento = "Devolución",
                                 NoDocumento = d.IDDevolucion,
-                                Lote = "",
                                 IDAlmacen = d.IDAlmacen,
                                 TipoOperacion = "N/A",
-                                acumulado = existencia,
+                                Lote = "",
+                                Existencia = existencia,
+                                Apartado = existencia,
+                                PorLlegar = existencia,
                                 observacion = "",
                                 Usuario = userId
                             };

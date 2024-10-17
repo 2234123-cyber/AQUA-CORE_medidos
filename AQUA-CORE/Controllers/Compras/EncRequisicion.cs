@@ -297,15 +297,18 @@ namespace AQUA_CORE.Controllers
                                         Fecha = DateTime.Now,
                                         IDConcepto = d.IDConcepto,
                                         Accion = "Creación Requisición",
-                                        cantidad = d.Cantidad,
+                                        Cantidad = d.Cantidad,
                                         Documento = "Requisición",
                                         NoDocumento = nuevoRegistro,
-                                        Lote = "",
                                         IDAlmacen = d.IDAlmacen,
                                         TipoOperacion = "N/A",
-                                        acumulado = existencia,
+                                        Lote = "",
+                                        Existencia = existencia,
+                                        Apartado = existencia,
+                                        PorLlegar = existencia,
                                         observacion = "",
-                                        Usuario=userId
+                                        Usuario = userId
+
 
                                     };
 
@@ -460,15 +463,18 @@ namespace AQUA_CORE.Controllers
                                     Fecha = DateTime.Now,
                                     IDConcepto = d.IDConcepto,
                                     Accion = "Cancelación Requisición",
-                                    cantidad = d.Cantidad,
+                                    Cantidad = d.Cantidad,
                                     Documento = "Requisición",
                                     NoDocumento = d.IDRequisicion,
-                                    Lote = "",
                                     IDAlmacen = d.IDAlmacen,
                                     TipoOperacion = "N/A",
-                                    acumulado = existencia,
+                                    Lote = "",
+                                    Existencia = existencia,
+                                    Apartado = existencia,
+                                    PorLlegar = existencia,
                                     observacion = "",
                                     Usuario = userId
+
 
                                 };
 
