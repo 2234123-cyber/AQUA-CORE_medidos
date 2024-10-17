@@ -1,0 +1,143 @@
+﻿<link rel="stylesheet" href="~/css/estilo.css">
+
+@model AQUA_CORE.Models.Factibilidad
+
+@{
+    ViewData["Title"] = "Editar Factibilidad";
+    Layout = "~/Views/Shared/_layoutSolicitudes.cshtml"; // Cambia al layout adecuado para factibilidades
+}
+
+<div class="container mt-4">
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input name="ID_Factibilidades" id="ID_Factibilidades" value="@Model.ID_Factibilidades" type="hidden" />
+
+        <!-- Selección de Solicitud, Tipo Verificado y Brigada -->
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <label for="ID_Solicitud" class="form-label">Solicitado por</label>
+                <select asp-for="ID_Solicitud" class="form-select" name="ID_Solicitud">
+                    <option value="">Seleccione por quien fue solicitado</option>
+
+                    @if (ViewBag.IDSolicitudUsuario != null)
+                    {
+                        foreach (AQUA_CORE.Models.Solicitud.Solicitud item in ViewBag.IDSolicitudUsuario)
+                        {
+                            <option value="@item.IDSolicitud">@item.solicitadopor</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="ID_Solicitud" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <label for="ID_Tipo_Verificado" class="form-label">Tipo verificado</label>
+                <select asp-for="ID_Tipo_Verificado" class="form-select" name="ID_Tipo_Verificado">
+                    <option value="">Seleccione un tipo de verificado</option>
+
+                    @if (ViewBag.ID_Tipo_Verificado != null)
+                    {
+                        foreach (AQUA_CORE.Models.CTipoUsuario item in ViewBag.ID_Tipo_Verificado)
+                        {
+                            <option value="@item.id">@item.Descripcion</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="ID_Tipo_Verificado" class="text-danger"></span>
+            </div>
+
+            
+                <div class="col-md-4 mb-4">
+                    <label for="ID_Brigada" class="form-label">Brigada</label>
+                    <select asp-for="ID_Brigada" class="form-select" name="ID_Brigada">
+                        <option value="">Seleccione un tipo de brigada</option>
+
+                        @if (ViewBag.ID_Brigada != null)
+                        {
+                            foreach (AQUA_CORE.Models.CBrigadum item in ViewBag.ID_Brigada)
+                            {
+                                <option value="@item.id">@item.NOMBRE</option>
+                            }
+                        }
+                    </select>
+                    <span asp-validation-for="ID_Brigada" class="text-danger"></span>
+                </div>
+        </div>
+
+        <!-- Fecha de Inspección y Visitas -->
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <label asp-for="Fecha_Inspeccion" class="form-label">Fecha de Inspección</label>
+                <input asp-for="Fecha_Inspeccion" name="Fecha_Inspeccion" id="Fecha_Inspeccion" class="form-control" />
+                <span asp-validation-for="Fecha_Inspeccion" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 mb-4">
+                <label asp-for="Visita" class="form-label">Visita</label>
+                <input asp-for="Visita" name="Visita" id="Visita" class="form-control" />
+                <span asp-validation-for="Visita" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 mb-4">
+                    <label asp-for="Visitas_2" class="form-label">Visita 2</label>
+                    <input asp-for="Visitas_2" name="Visitas_2" id="Visitas_2" class="form-control" />
+                    <span asp-validation-for="Visitas_2" class="text-danger"></span>
+                </div>
+        </div>
+
+        <!-- Derivación y Diámetro de Toma -->
+        <div class="row">
+            <div class="col-md-6 mb-6">
+                <label asp-for="Derivacion" class="form-label">Derivación</label>
+                <input asp-for="Derivacion" name="Derivacion" id="Derivacion" class="form-control" />
+                <span asp-validation-for="Derivacion" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 mb-4">
+                <label asp-for="ID_Diametro_Toma" class="form-label"></label>
+                <select asp-for="ID_Diametro_Toma" class="form-select" name="ID_Diametro_Toma">
+                    <option value="">Seleccione un tipo de contrato</option>
+
+                    @if (ViewBag.ID_Diametro_Toma != null)
+                    {
+                        foreach (AQUA_CORE.Models.CDiametro item in ViewBag.ID_Diametro_Toma)
+                        {
+                            <option value="@item.Iddiam">@item.Descripcion</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="ID_Diametro_Toma" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Capacidad de Cisterna, Tinaco y Alberca -->
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <label asp-for="Capacidad_Cisterna" class="form-label">Capacidad de Cisterna</label>
+                <input asp-for="Capacidad_Cisterna" name="Capacidad_Cisterna" id="Capacidad_Cisterna" class="form-control" />
+                <span asp-validation-for="Capacidad_Cisterna" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 mb-4">
+                <label asp-for="Capacidad_Alberca" class="form-label">Capacidad de Alberca</label>
+                <input asp-for="Capacidad_Alberca" name="Capacidad_Alberca" id="Capacidad_Alberca" class="form-control" />
+                <span asp-validation-for="Capacidad_Alberca" class="text-danger"></span>
+            </div>
+            <div class="col-md-4 mb-4">
+                <label asp-for="Capacidad_Tinaco" class="form-label">Capacidad de Tinaco</label>
+                <input asp-for="Capacidad_Tinaco" name="Capacidad_Tinaco" id="Capacidad_Tinaco" class="form-control" />
+                <span asp-validation-for="Capacidad_Tinaco" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Ubicación GPS y Estado -->
+        <div class="row">
+            <div class="col-md-6 mb-6">
+                <label asp-for="Ubicacion_GPS" class="form-label">Ubicación GPS</label>
+                <input asp-for="Ubicacion_GPS" name="Ubicacion_GPS" id="Ubicacion_GPS" class="form-control" />
+                <span asp-validation-for="Ubicacion_GPS" class="text-danger"></span>
+            </div>
+        </div>
+
+            <div class="d-flex justify-content-between">
+                <a href="javascript:history.back()" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+    </form>
+</div>
