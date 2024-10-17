@@ -551,7 +551,7 @@ namespace AQUA_CORE.Controllers
                             // Crear el movimiento en el kardex
                             MovimientosKardex movimientos = new MovimientosKardex
                             {
-                                Fecha = DateTime.Now,
+                                FechaMovimiento = DateTime.Now,
                                 IDConcepto = d.IDConcepto,
                                 Accion = "Cancelación Recepción",
                                 Cantidad = d.Cantidad,
@@ -688,7 +688,7 @@ namespace AQUA_CORE.Controllers
                             MovimientosKardex movimientos = new MovimientosKardex
                             {
 
-                                Fecha = DateTime.Now,
+                                FechaMovimiento = DateTime.Now,
                                 IDConcepto = d.IDConcepto,
                                 Accion = "Creación Recepción",
                                 Cantidad = d.Cantidad,
