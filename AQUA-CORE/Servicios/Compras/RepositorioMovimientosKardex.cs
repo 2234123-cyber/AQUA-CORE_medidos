@@ -112,7 +112,7 @@ namespace AQUA_CORE.Servicios.Compras
                                 MovimientosKardex objMovimientosKardex = new MovimientosKardex
                                 {
                                     IDMovimiento = (int)reader["IDMovimiento"],
-                                    Fecha = (DateTime)reader["Fecha"],
+                                    FechaMovimiento = (DateTime)reader["FechaMovimiento"],
                                     IDConcepto = (int)reader["IDConcepto"],
                                     Accion = (string)reader["Accion"],
                                     Cantidad = (decimal)reader["Cantidad"],
@@ -120,6 +120,7 @@ namespace AQUA_CORE.Servicios.Compras
                                     NoDocumento = (int)reader["NoDocumento"],
                                     IDAlmacen = (int)reader["IDAlmacen"],
                                     TipoOperacion = (string)reader["TipoOperacion"],
+                                    Lote = (string)reader["Lote"],
                                     Existencia = (decimal)reader["Existencia"],
                                     Apartado = (decimal)reader["Apartado"],
                                     PorLlegar = (decimal)reader["PorLlegar"],
@@ -157,7 +158,7 @@ namespace AQUA_CORE.Servicios.Compras
                 {
                     //Reemplazar con el modelo recibido de acuerdo al caso
 
-                    insertCommand.Parameters.AddWithValue("@Value2", objMovimientosKardex.Fecha);
+                    insertCommand.Parameters.AddWithValue("@Value2", objMovimientosKardex.FechaMovimiento);
                     insertCommand.Parameters.AddWithValue("@Value3", objMovimientosKardex.IDConcepto);
                     insertCommand.Parameters.AddWithValue("@Value4", objMovimientosKardex.Accion);
                     insertCommand.Parameters.AddWithValue("@Value5", objMovimientosKardex.Cantidad);

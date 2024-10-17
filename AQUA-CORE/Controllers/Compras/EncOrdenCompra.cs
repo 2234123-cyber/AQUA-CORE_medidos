@@ -361,7 +361,7 @@ namespace AQUA_CORE.Controllers
                                     MovimientosKardex movimientos = new MovimientosKardex
                                     {
 
-                                        Fecha = DateTime.Now,
+                                        FechaMovimiento = DateTime.Now,
                                         IDConcepto = d.IDConcepto,
                                         Accion = "Creación OCompra",
                                         Cantidad = d.Cantidad,
@@ -650,15 +650,6 @@ namespace AQUA_CORE.Controllers
                                             apartado = inventario.Apartado;
                                             porllegar = inventario.PorLlegar;
                                         }
-                                        if (inventario != null) // modificar inventario
-                                        {
-                                            existencia = inventario.Existencia;
-
-                                            inventario.PorLlegar = inventario.PorLlegar + d.Cantidad;
-                                            await _repositorioInventario.Actualizar(inventario);
-
-
-                                        }
                                         else//crear inventario
                                         {
                                             InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
@@ -667,7 +658,7 @@ namespace AQUA_CORE.Controllers
                                                 IDConcepto = d.IDConcepto,
                                                 IDAlmacen =d.IDAlmacen,
                                                 Existencia = 0,
-                                                PorLlegar = d.Cantidad,
+                                                PorLlegar = 0,
                                                 Apartado = 0,
                                                 Disponible = 0
                                             };
@@ -683,7 +674,7 @@ namespace AQUA_CORE.Controllers
                                     MovimientosKardex movimientos = new MovimientosKardex
                                     {
 
-                                        Fecha = DateTime.Now,
+                                        FechaMovimiento = DateTime.Now,
                                         IDConcepto = d.IDConcepto,
                                         Accion = "Creación Orden Compra",
                                         Cantidad = d.Cantidad,
@@ -1252,7 +1243,7 @@ namespace AQUA_CORE.Controllers
                             // Crear el movimiento en el kardex
                             MovimientosKardex movimientos = new MovimientosKardex
                             {
-                                Fecha = DateTime.Now,
+                                FechaMovimiento = DateTime.Now,
                                 IDConcepto = d.IDConcepto,
                                 Accion = "Cancelación O.Compra",
                                 Cantidad = d.Cantidad,
@@ -1310,7 +1301,10 @@ namespace AQUA_CORE.Controllers
         public async Task<IActionResult> Autorizar(int id)
         {
             try
+                 
             {
+                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
                 var orden = await _repositorioencordencompra.ObtenerOrdenPorIdAsync(id);
                 //agregar al kardex si ctrl inventario
                 var rutaDetalle = await _repositoriodetordencompra.ObtenerListado(id);
@@ -1337,7 +1331,7 @@ namespace AQUA_CORE.Controllers
                                     {
                                         existencia = inventario.Existencia;
                                         apartado = inventario.Apartado;
-                                        porllegar = inventario.PorLlegar;
+                                        porllegar = inventario.PorLlegar + d.Cantidad;
                                     }
                                     if (inventario == null) // modificar inventario
                                     {
@@ -1348,7 +1342,7 @@ namespace AQUA_CORE.Controllers
                                             IDConcepto = d.IDConcepto,
                                             IDAlmacen = d.IDAlmacen,
                                             Existencia = 0,
-                                            PorLlegar = 0,
+                                            PorLlegar = d.Cantidad,
                                             Apartado = 0,
                                             Disponible = 0
                                         };
@@ -1364,9 +1358,9 @@ namespace AQUA_CORE.Controllers
                                 MovimientosKardex movimientos = new MovimientosKardex
                                 {
 
-                                    Fecha = DateTime.Now,
+                                    FechaMovimiento = DateTime.Now,
                                     IDConcepto = d.IDConcepto,
-                                    Accion = "Creación OCompra",
+                                    Accion = "Autorización OCompra",
                                     Cantidad = d.Cantidad,
                                     Documento = "Orden de Compra",
                                     NoDocumento = d.IDOrdenCompra,
@@ -1376,7 +1370,7 @@ namespace AQUA_CORE.Controllers
                                     Apartado = apartado,
                                     PorLlegar = porllegar,
                                     observacion = "",
-                                    Usuario = ""
+                                    Usuario = userId
 
 
                                 };
