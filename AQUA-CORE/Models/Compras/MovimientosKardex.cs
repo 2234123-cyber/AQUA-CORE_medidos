@@ -62,11 +62,6 @@ namespace AQUA_CORE.Models
 
 
 
-        [Required(ErrorMessage = "El campo Lote es requerido")]
-        public String Lote { get; set; }
-
-
-
 
         [Required(ErrorMessage = "El campo Existencia es requerido")]
         public decimal Existencia { get; set; }
