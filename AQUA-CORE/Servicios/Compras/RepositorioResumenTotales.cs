@@ -9,7 +9,10 @@ namespace AQUA_CORE.Servicios.Compras
         
         Task<List<ResumenT>> ObtenerTotalesCarrito(string usuario);
         Task<List<ResumenT>> ObtenerTotalesCarritoR(string usuario);
-        Task<List<ResumenT>> ObtenerTotalesRequi(int idrequi );
+        Task<List<ResumenT>> ObtenerTotalesRequi(int idrequi);
+        Task<List<ResumenT>> ObtenerTotalesCompra(int idcompra);
+        Task<List<ResumenT>> ObtenerTotalesDevolucion(int iddevo);
+        Task<List<ResumenT>> ObtenerTotalesRecepcion(int idrecep);
     }
     public class RepositorioResumenTotales : IRepositorioResumenT
     {
@@ -116,6 +119,136 @@ namespace AQUA_CORE.Servicios.Compras
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
                         selectCommand.Parameters.AddWithValue("@id", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                var resumenT = new ResumenT
+                                {
+                                    Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.GetDecimal(reader.GetOrdinal("Total"))
+                                };
+
+                                resumenes.Add(resumenT);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener totales del carrito: {ex.Message}");
+            }
+
+            return resumenes;
+        }
+
+
+
+        public async Task<List<ResumenT>> ObtenerTotalesCompra(int idcompra)
+        {
+            List<ResumenT> resumenes = new List<ResumenT>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "select subtotal, iva, total from encordencompra where idordencompra=" + idcompra;
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@id", idcompra);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                var resumenT = new ResumenT
+                                {
+                                    Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.GetDecimal(reader.GetOrdinal("Total"))
+                                };
+
+                                resumenes.Add(resumenT);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener totales del carrito: {ex.Message}");
+            }
+
+            return resumenes;
+        }
+
+
+
+
+        public async Task<List<ResumenT>> ObtenerTotalesDevolucion(int iddevo)
+        {
+            List<ResumenT> resumenes = new List<ResumenT>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "select subtotal, iva, total from encdevolucion where iddevolucion=" + iddevo;
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@id", iddevo);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                var resumenT = new ResumenT
+                                {
+                                    Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.GetDecimal(reader.GetOrdinal("Total"))
+                                };
+
+                                resumenes.Add(resumenT);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener totales del carrito: {ex.Message}");
+            }
+
+            return resumenes;
+        }
+
+
+
+        public async Task<List<ResumenT>> ObtenerTotalesRecepcion(int idrecep)
+        {
+            List<ResumenT> resumenes = new List<ResumenT>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "select subtotal, iva, total from encrecepcion where idrecepcion=" + idrecep;
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@id", idrecep);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {

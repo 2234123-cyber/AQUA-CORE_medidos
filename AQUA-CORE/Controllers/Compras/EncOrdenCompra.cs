@@ -432,7 +432,7 @@ namespace AQUA_CORE.Controllers
             ViewBag.DetOrden = rutaDetalle;
 
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var totales = await _repositorioTotales.ObtenerTotalesCarrito(userId);
+            var totales = await _repositorioTotales.ObtenerTotalesCompra(id);
             ViewBag.sumatoria = totales;
 
             return View(enc);

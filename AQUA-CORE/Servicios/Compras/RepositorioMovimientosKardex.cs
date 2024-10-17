@@ -120,7 +120,6 @@ namespace AQUA_CORE.Servicios.Compras
                                     NoDocumento = (int)reader["NoDocumento"],
                                     IDAlmacen = (int)reader["IDAlmacen"],
                                     TipoOperacion = (string)reader["TipoOperacion"],
-                                    Lote = (string)reader["Lote"],
                                     Existencia = (decimal)reader["Existencia"],
                                     Apartado = (decimal)reader["Apartado"],
                                     PorLlegar = (decimal)reader["PorLlegar"],
@@ -151,7 +150,7 @@ namespace AQUA_CORE.Servicios.Compras
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO movimientoskardex ( Fecha, IDConcepto, Accion, cantidad,Documento,NoDocumento,IDAlmacen,TipoOperacion,Lote,Existencia,Apartado,PorLlegar,observacion,Usuario) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14,@Value15)";
+                string insertQuery = "INSERT INTO movimientoskardex ( Fecha, IDConcepto, Accion, cantidad,Documento,NoDocumento,IDAlmacen,TipoOperacion,Existencia,Apartado,PorLlegar,observacion,Usuario) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -166,12 +165,11 @@ namespace AQUA_CORE.Servicios.Compras
                     insertCommand.Parameters.AddWithValue("@Value7", objMovimientosKardex.NoDocumento);
                     insertCommand.Parameters.AddWithValue("@Value8", objMovimientosKardex.IDAlmacen);
                     insertCommand.Parameters.AddWithValue("@Value9", objMovimientosKardex.TipoOperacion);
-                    insertCommand.Parameters.AddWithValue("@Value10", objMovimientosKardex.Lote);
-                    insertCommand.Parameters.AddWithValue("@Value11", objMovimientosKardex.Existencia);
-                    insertCommand.Parameters.AddWithValue("@Value12", objMovimientosKardex.Apartado);
-                    insertCommand.Parameters.AddWithValue("@Value13", objMovimientosKardex.PorLlegar);
-                    insertCommand.Parameters.AddWithValue("@Value14", objMovimientosKardex.observacion);
-                    insertCommand.Parameters.AddWithValue("@Value15", objMovimientosKardex.Usuario);
+                    insertCommand.Parameters.AddWithValue("@Value10", objMovimientosKardex.Existencia);
+                    insertCommand.Parameters.AddWithValue("@Value11", objMovimientosKardex.Apartado);
+                    insertCommand.Parameters.AddWithValue("@Value12", objMovimientosKardex.PorLlegar);
+                    insertCommand.Parameters.AddWithValue("@Value13", objMovimientosKardex.observacion);
+                    insertCommand.Parameters.AddWithValue("@Value14", objMovimientosKardex.Usuario);
                     await insertCommand.ExecuteNonQueryAsync();
                 }
 

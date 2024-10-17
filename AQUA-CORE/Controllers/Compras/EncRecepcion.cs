@@ -745,7 +745,7 @@ namespace AQUA_CORE.Controllers
             var rutaDetalle = await _repositorioEncrecepcion.VObtenerDetalleAsync(id);
             ViewBag.Detrecep = rutaDetalle;
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var totales = await _repositorioTotales.ObtenerTotalesRequi(id);
+            var totales = await _repositorioTotales.ObtenerTotalesRecepcion(id);
             ViewBag.sumatoria = totales;
 
             return View(enc);
