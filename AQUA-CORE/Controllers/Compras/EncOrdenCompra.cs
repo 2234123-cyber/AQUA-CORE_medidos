@@ -361,15 +361,18 @@ namespace AQUA_CORE.Controllers
                                         Fecha = DateTime.Now,
                                         IDConcepto = d.IDConcepto,
                                         Accion = "Creación Orden Compra",
-                                        cantidad = d.Cantidad,
+                                        Cantidad = d.Cantidad,
                                         Documento = "Orden Compra",
                                         NoDocumento = nuevoRegistro,
-                                        Lote = "",
-                                        IDAlmacen = IDAlmacen,
+                                        IDAlmacen = d.IDAlmacen,
                                         TipoOperacion = "N/A",
-                                        acumulado = existencia,
+                                        Lote = "",
+                                        Existencia = existencia,
+                                        Apartado = existencia,
+                                        PorLlegar = existencia,
                                         observacion = "",
                                         Usuario = userId
+
 
                                     };
 
@@ -671,13 +674,15 @@ namespace AQUA_CORE.Controllers
                                         Fecha = DateTime.Now,
                                         IDConcepto = d.IDConcepto,
                                         Accion = "Creación Orden Compra",
-                                        cantidad = d.Cantidad,
+                                        Cantidad = d.Cantidad,
                                         Documento = "Orden Compra",
                                         NoDocumento = nuevoRegistro,
-                                        Lote = "",
                                         IDAlmacen = d.IDAlmacen,
                                         TipoOperacion = "N/A",
-                                        acumulado = existencia,
+                                        Lote = "",
+                                        Existencia = existencia,
+                                        Apartado = existencia,
+                                        PorLlegar = existencia,
                                         observacion = "",
                                         Usuario = userId
 
@@ -1230,15 +1235,18 @@ namespace AQUA_CORE.Controllers
                                 Fecha = DateTime.Now,
                                 IDConcepto = d.IDConcepto,
                                 Accion = "Cancelación O.Compra",
-                                cantidad = d.Cantidad,
+                                Cantidad = d.Cantidad,
                                 Documento = "O.Compra",
                                 NoDocumento = d.IDOrdenCompra,
-                                Lote = "",
                                 IDAlmacen = d.IDAlmacen,
                                 TipoOperacion = "N/A",
-                                acumulado = existencia,
+                                Lote = "",
+                                Existencia = existencia,
+                                Apartado = existencia,
+                                PorLlegar = existencia,
                                 observacion = "",
                                 Usuario = userId
+
                             };
 
                             await _repositorioKardex.CrearAsync(movimientos);

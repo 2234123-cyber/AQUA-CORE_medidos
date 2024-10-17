@@ -546,15 +546,18 @@ namespace AQUA_CORE.Controllers
                                 Fecha = DateTime.Now,
                                 IDConcepto = d.IDConcepto,
                                 Accion = "Cancelación Recepción",
-                                cantidad = d.Cantidad,
+                                Cantidad = d.Cantidad,
                                 Documento = "Recepción",
                                 NoDocumento = d.IDRecepcion,
-                                Lote = "",
                                 IDAlmacen = d.IDAlmacen,
                                 TipoOperacion = "N/A",
-                                acumulado = existencia,
+                                Lote = "",
+                                Existencia = existencia,
+                                Apartado = existencia,
+                                PorLlegar = existencia,
                                 observacion = "",
                                 Usuario = userId
+
                             };
 
                             await _repositorioKardex.CrearAsync(movimientos);
