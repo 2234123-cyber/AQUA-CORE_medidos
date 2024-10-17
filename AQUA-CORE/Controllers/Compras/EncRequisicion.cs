@@ -262,16 +262,9 @@ namespace AQUA_CORE.Controllers
                                     //crear o editar el Inventario
                                     try
                                     {
-                                        if (inventario != null) // modificar inventario
+                                        if (inventario == null) // modificar inventario
                                         {
-                                            existencia = inventario.Existencia;
-
-                                            
-
-                                           
-                                        }
-                                        else//crear inventario
-                                        {
+                                          
                                             InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
                                             {
 
