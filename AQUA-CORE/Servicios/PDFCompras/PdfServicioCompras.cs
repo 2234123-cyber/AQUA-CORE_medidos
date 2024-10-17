@@ -122,7 +122,7 @@ namespace AQUA_CORE.Servicios
                     var detallesFiltrados = detrequi.Where(d => d.IDRequisicion == requisicion.IDRequisicion).ToList();
 
                     // Agregar los detalles de la requisición
-                    AddDetallesRequisicionContent(document, detallesFiltrados);
+                    AddDetallesRequisicionContent(document, detallesFiltrados, ColordeReporte);
 
                     // Agregar totales de la requisición
                     AddTotalesContent(document, requisicion);
@@ -144,6 +144,20 @@ namespace AQUA_CORE.Servicios
 
                 document.SetMargins(50, 50, 70, 50);
                 PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+
+                if (datosEmpresa.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
+                {
+                    // Si el logo no se carga correctamente
+                    return null;
+                }
+                // Agregar la imagen al documento
+                ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
+                //document.Add(imagen);
+                int r = color.Red;
+                int g = color.Green;
+                int b = color.Blue;
+                DeviceRgb ColordeReporte = new DeviceRgb(r, g, b);
                 await AgregarLogoAsync(document);
                 await AddEncabezadoEmpresaContent(document);
                 AddTituloContent(document, "Listado de Orden Compra");
@@ -152,7 +166,7 @@ namespace AQUA_CORE.Servicios
                 {
                     // Agregar encabezado y contenido de la requisición
                     AddEncabezadoCompraContent(document, compra);
-                    AddCompraContent(document, compra);
+                    AddCompraContent(document, compra, ColordeReporte);
 
                     // Separador
                     document.Add(new Paragraph("\n"));
@@ -161,7 +175,7 @@ namespace AQUA_CORE.Servicios
                     var detallesFiltrados = detcompra.Where(d => d.IDOrdencompra == compra.IDOrdenCompra).ToList();
 
                     // Agregar los detalles de la requisición
-                    AddDetallesCompraContent(document, detallesFiltrados);
+                    AddDetallesCompraContent(document, detallesFiltrados, ColordeReporte);
 
                     // Agregar totales de la requisición
                     AddTotalesContent(document, compra);
@@ -188,6 +202,20 @@ namespace AQUA_CORE.Servicios
 
                 document.SetMargins(50, 50, 70, 50);
                 PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+                if (datosEmpresa.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
+                {
+                    // Si el logo no se carga correctamente
+                    return null;
+                }
+                // Agregar la imagen al documento
+                ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
+                //document.Add(imagen);
+                int r = color.Red;
+                int g = color.Green;
+                int b = color.Blue;
+                DeviceRgb ColordeReporte = new DeviceRgb(r, g, b);
                 await AgregarLogoAsync(document);
                 await AddEncabezadoEmpresaContent(document);
                 AddTituloContent(document, "Listado de Recepcion");
@@ -196,7 +224,7 @@ namespace AQUA_CORE.Servicios
                 {
                     // Agregar encabezado y contenido de la requisición
                     AddEncabezadoRecepContent(document, recep);
-                    AddRecepcionContent(document, recep);
+                    AddRecepcionContent(document, recep, ColordeReporte);
 
                     // Separador
                     document.Add(new Paragraph("\n"));
@@ -205,7 +233,7 @@ namespace AQUA_CORE.Servicios
                     var detallesFiltrados = detrecep.Where(d => d.idrecepcion == recep.idrecepcion).ToList();
 
                     // Agregar los detalles de la requisición
-                    AddDetallesRecepcionContent(document, detallesFiltrados);
+                    AddDetallesRecepcionContent(document, detallesFiltrados, ColordeReporte);
 
                     // Agregar totales de la requisición
                     AddTotalesContent(document, recep);
@@ -229,6 +257,19 @@ namespace AQUA_CORE.Servicios
 
                 document.SetMargins(50, 50, 70, 50);
                 PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+                if (datosEmpresa.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
+                {
+                    // Si el logo no se carga correctamente
+                    return null;
+                }
+                // Agregar la imagen al documento
+                ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
+                //document.Add(imagen);
+                int r = color.Red;
+                int g = color.Green;
+                int b = color.Blue;
+                DeviceRgb ColordeReporte = new DeviceRgb(r, g, b);
                 await AgregarLogoAsync(document);
                 await AddEncabezadoEmpresaContent(document);
                 AddTituloContent(document, "Listado de Devolución");
@@ -237,7 +278,7 @@ namespace AQUA_CORE.Servicios
                 {
                     // Agregar encabezado y contenido de la devolucion
                     AddEncabezadoDevolucionContent(document, devolucion);
-                    AddDevoluciónContent(document, devolucion);
+                    AddDevoluciónContent(document, devolucion, ColordeReporte);
 
                     // Separador
                     document.Add(new Paragraph("\n"));
@@ -246,7 +287,7 @@ namespace AQUA_CORE.Servicios
                     var detallesFiltrados = detdevo.Where(d => d.iddevolucion == devolucion.iddevolucion).ToList();
 
                     // Agregar los detalles de la devolucion
-                    AddDetallesDevolucionContent(document, detallesFiltrados);
+                    AddDetallesDevolucionContent(document, detallesFiltrados, ColordeReporte);
 
                     // Agregar totales de la devolucion
                     AddTotalesDevolucionContent(document, devolucion);
