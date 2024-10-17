@@ -1,4 +1,6 @@
 ﻿using AQUA_CORE.Models;
+
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Configuration;
 using MySqlConnector;
 using OfficeOpenXml;
@@ -15,12 +17,16 @@ namespace AQUA_CORE.Servicios.Administracion
     {
         Task CrearAsync(Factibilidad factibilidad);
         Task<IEnumerable<Factibilidad>> ObtenerListadoAsync();
-        Task<Factibilidad> ObtenerDetalleAsync(int idFactibilidad);
+        Task<IEnumerable<vfactibilidades>> ObtenerListadoAsyncv();
+        Task<Factibilidad> ObtenerDetalleAsync(int ID_Factibilidad);
         Task ModificarAsync(Factibilidad factibilidad);
         Task EliminarAsync(int idFactibilidad);
-        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Factibilidad> factibilidades, string nombreEmpresa);
+        Task<IEnumerable<SelectListItem>> ObtenerCombofactibilidadesAsync(int ID_Factibilidad);
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Factibilidad> factibilidad, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
+        Task<bool> Suspender(int ID_Factibilidad);
+        Task<bool> Activar(int ID_Factibilidad);
     }
 
     public class RepositorioFactibilidad : IFactibilidadRepositorio
@@ -31,134 +37,322 @@ namespace AQUA_CORE.Servicios.Administracion
         {
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
-
-        public async Task<IEnumerable<Factibilidad>> ObtenerListadoAsync()
+        public async Task<bool> Suspender(int ID_Factibilidad)
         {
-            var listado = new List<Factibilidad>();
+            bool sehizo = false;
 
             try
             {
-                using var connection = new MySqlConnection(connectionString);
-                await connection.OpenAsync();
-                string selectQuery = "SELECT * FROM Factibilidades";
-
-                using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
-                    using (var reader = await selectCommand.ExecuteReaderAsync())
+                    await connection.OpenAsync();
+
+                    string updateQuery = @"UPDATE factibilidades SET Estado = 'Rechazado' WHERE ID_Factibilidades = @ID_Factibilidades";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                        while (await reader.ReadAsync())
+                        updateCommand.Parameters.AddWithValue("@ID_Factibilidades", ID_Factibilidad);
+                        updateCommand.ExecuteNonQuery();
+                        sehizo |= true;
+                    }
+
+                }
+            }
+            catch (Exception ex) { Console.WriteLine(ex.ToString()); }
+            return sehizo;
+        }
+
+        public async Task<bool> Activar(int ID_Factibilidad)
+        {
+            bool sehizo = false;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = @"UPDATE factibilidades SET Estado = 'Autorizado' WHERE ID_Factibilidades = @ID_Factibilidades";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@ID_Factibilidades", ID_Factibilidad);
+                        updateCommand.ExecuteNonQuery();
+                        sehizo |= true;
+                    }
+                }
+            }
+            catch (Exception ex) { Console.WriteLine(ex.ToString()); }
+            return sehizo;
+        }
+
+        public async Task<IEnumerable<Factibilidad>> ObtenerListadoAsync()
+        {
+            List<Factibilidad> listado = new List<Factibilidad>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM factibilidades";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
-                            var factibilidad = new Factibilidad
+                            while (await reader.ReadAsync())
                             {
-                                ID_Factibilidad = reader.GetInt32("ID_Factibilidad"),
-                                ID_Solicitud = reader.IsDBNull("ID_Solicitud") ? (int?)null : reader.GetInt32("ID_Solicitud"),
-                                Fecha_Inspeccion = reader.IsDBNull("Fecha_inspeccion") ? (DateTime?)null : reader.GetDateTime("Fecha_inspeccion"),
-                                ID_Tipo_Verificado = reader.IsDBNull("ID_tipo_verificado") ? (int?)null : reader.GetInt32("ID_tipo_verificado"),
-                                ID_Brigada = reader.IsDBNull("ID_Brigada") ? (int?)null : reader.GetInt32("ID_Brigada"),
-                                Visita = reader.IsDBNull("Visita") ? (DateTime?)null : reader.GetDateTime("Visita"),
-                                Visitas_2 = reader.IsDBNull("Visitas_2") ? (DateTime?)null : reader.GetDateTime("Visitas_2"),
-                                ID_Diametro_Toma = reader.IsDBNull("ID_Diametro_toma") ? (int?)null : reader.GetInt32("ID_Diametro_toma")
-                            };
-                            listado.Add(factibilidad);
+                                Factibilidad factibilidad = new Factibilidad
+                                {
+                                    ID_Factibilidades = (int)reader["ID_Factibilidades"],
+                                    ID_Solicitud = reader["ID_Solicitud"] as int?,
+                                    Fecha_Inspeccion = (DateTime)reader["Fecha_inspeccion"],
+                                    ID_Tipo_Verificado = (int)reader["ID_tipo_verificado"],
+                                    ID_Brigada = (int)reader["ID_Brigada"],
+                                    Visita = reader["Visita"] as DateTime?,
+                                    Visitas_2 = reader["Visitas_2"] as DateTime?,
+                                    ID_Diametro_Toma = reader["ID_Diametro_Toma"] as int?,
+                                    Capacidad_Cisterna = reader["Capacidad_Cisterna"] as int?,
+                                    Derivacion = reader["Derivacion"] as int?,
+                                    Capacidad_Alberca = reader["Capacidad_Alberca"] as int?,
+                                    Capacidad_Tinaco = reader["Capacidad_Tinaco"] as int?,
+                                    Ubicacion_GPS = (string)reader["Ubicacion_GPS"], // Cambiado a string
+                                    Estado = reader["Estado"] as string,  // Cambiado a string
+                                };
+
+                                    listado.Add(factibilidad);
+                            }
                         }
                     }
                 }
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+                Console.WriteLine($"Error al obtener listado de factibilidades: {ex.Message}");
             }
 
             return listado;
         }
 
-        public async Task CrearAsync(Factibilidad factibilidad)
+        public async Task<IEnumerable<vfactibilidades>> ObtenerListadoAsyncv()
         {
-            using var connection = new MySqlConnection(connectionString);
-            await connection.OpenAsync();
-            string insertQuery = "INSERT INTO Factibilidades (ID_Solicitud, Fecha_inspeccion, ID_tipo_verificado, ID_Brigada, Visita, Visitas_2, ID_Diametro_toma) " +
-                                 "VALUES (@ID_Solicitud, @Fecha_inspeccion, @ID_tipo_verificado, @ID_Brigada, @Visita, @Visitas_2, @ID_Diametro_toma)";
-
-            using var insertCommand = new MySqlCommand(insertQuery, connection);
-            insertCommand.Parameters.AddWithValue("@ID_Solicitud", (object)factibilidad.ID_Solicitud ?? DBNull.Value);
-            insertCommand.Parameters.AddWithValue("@Fecha_inspeccion", (object)factibilidad.Fecha_Inspeccion ?? DBNull.Value);
-            insertCommand.Parameters.AddWithValue("@ID_tipo_verificado", (object)factibilidad.ID_Tipo_Verificado ?? DBNull.Value);
-            insertCommand.Parameters.AddWithValue("@ID_Brigada", (object)factibilidad.ID_Brigada ?? DBNull.Value);
-            insertCommand.Parameters.AddWithValue("@Visita", (object)factibilidad.Visita ?? DBNull.Value);
-            insertCommand.Parameters.AddWithValue("@Visitas_2", (object)factibilidad.Visitas_2 ?? DBNull.Value);
-            insertCommand.Parameters.AddWithValue("@ID_Diametro_toma", (object)factibilidad.ID_Diametro_Toma ?? DBNull.Value);
-
-            await insertCommand.ExecuteNonQueryAsync();
-        }
-
-        public async Task ModificarAsync(Factibilidad factibilidad)
-        {
-            using var connection = new MySqlConnection(connectionString);
-            await connection.OpenAsync();
-            string updateQuery = "UPDATE Factibilidades SET ID_Solicitud = @ID_Solicitud, Fecha_inspeccion = @Fecha_inspeccion, " +
-                                 "ID_tipo_verificado = @ID_tipo_verificado, ID_Brigada = @ID_Brigada, Visita = @Visita, " +
-                                 "Visitas_2 = @Visitas_2, ID_Diametro_toma = @ID_Diametro_toma WHERE ID_Factibilidad = @ID_Factibilidad";
-
-            using var updateCommand = new MySqlCommand(updateQuery, connection);
-            updateCommand.Parameters.AddWithValue("@ID_Factibilidad", factibilidad.ID_Factibilidad);
-            updateCommand.Parameters.AddWithValue("@ID_Solicitud", (object)factibilidad.ID_Solicitud ?? DBNull.Value);
-            updateCommand.Parameters.AddWithValue("@Fecha_inspeccion", (object)factibilidad.Fecha_Inspeccion ?? DBNull.Value);
-            updateCommand.Parameters.AddWithValue("@ID_tipo_verificado", (object)factibilidad.ID_Tipo_Verificado ?? DBNull.Value);
-            updateCommand.Parameters.AddWithValue("@ID_Brigada", (object)factibilidad.ID_Brigada ?? DBNull.Value);
-            updateCommand.Parameters.AddWithValue("@Visita", (object)factibilidad.Visita ?? DBNull.Value);
-            updateCommand.Parameters.AddWithValue("@Visitas_2", (object)factibilidad.Visitas_2 ?? DBNull.Value);
-            updateCommand.Parameters.AddWithValue("@ID_Diametro_toma", (object)factibilidad.ID_Diametro_Toma ?? DBNull.Value);
-
-            await updateCommand.ExecuteNonQueryAsync();
-        }
-
-        public async Task<Factibilidad> ObtenerDetalleAsync(int idFactibilidad)
-        {
-            Factibilidad factibilidadDetalle = null;
+            List<vfactibilidades> listado = new List<vfactibilidades>();
 
             try
             {
-                using var connection = new MySqlConnection(connectionString);
-                await connection.OpenAsync();
-                string selectQuery = "SELECT * FROM Factibilidades WHERE ID_Factibilidad = @ID_Factibilidad";
-
-                using var selectCommand = new MySqlCommand(selectQuery, connection);
-                selectCommand.Parameters.AddWithValue("@ID_Factibilidad", idFactibilidad);
-
-                using var reader = await selectCommand.ExecuteReaderAsync();
-                if (await reader.ReadAsync())
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
-                    factibilidadDetalle = new Factibilidad
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vfactibilidades";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        ID_Factibilidad = reader.GetInt32("ID_Factibilidad"),
-                        ID_Solicitud = reader.IsDBNull("ID_Solicitud") ? (int?)null : reader.GetInt32("ID_Solicitud"),
-                        Fecha_Inspeccion = reader.IsDBNull("Fecha_inspeccion") ? (DateTime?)null : reader.GetDateTime("Fecha_inspeccion"),
-                        ID_Tipo_Verificado = reader.IsDBNull("ID_tipo_verificado") ? (int?)null : reader.GetInt32("ID_tipo_verificado"),
-                        ID_Brigada = reader.IsDBNull("ID_Brigada") ? (int?)null : reader.GetInt32("ID_Brigada"),
-                        Visita = reader.IsDBNull("Visita") ? (DateTime?)null : reader.GetDateTime("Visita"),
-                        Visitas_2 = reader.IsDBNull("Visitas_2") ? (DateTime?)null : reader.GetDateTime("Visitas_2"),
-                        ID_Diametro_Toma = reader.IsDBNull("ID_Diametro_toma") ? (int?)null : reader.GetInt32("ID_Diametro_toma")
-                    };
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                vfactibilidades factibilid = new vfactibilidades
+                                {
+                                    ID_Factibilidades = (int)reader["ID_Factibilidades"],
+                                    solicitadopor = reader["solicitadopor"] as string,
+                                    Fecha_Inspeccion = (DateTime)reader["Fecha_Inspeccion"],
+                                    Descripcion = reader["Descripcion"] as string,
+                                    NOMBRE = reader["NOMBRE"] as string,
+                                    Visita = (DateTime)reader["Visita"],
+                                    Visitas_2 = (DateTime)reader["Visitas_2"],
+                                    Definicion = reader["Definicion"] as string,
+                                    Capacidad_Cisterna = (int)reader["Capacidad_Cisterna"],
+                                    Derivacion = (int)reader["Derivacion"],
+                                    Capacidad_Alberca = (int)reader["Capacidad_Alberca"],
+                                    Capacidad_Tinaco = (int)reader["Capacidad_Tinaco"],
+                                    Ubicacion_GPS = reader["Ubicacion_GPS"] as string,
+                                    Estado = reader["Estado"] as string
+
+                                };
+
+                                listado.Add(factibilid);
+                            }
+                        }
+                    }
                 }
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al obtener detalle de la factibilidad: {ex.Message}");
+                Console.WriteLine($"Error al obtener listado: {ex.Message}");
             }
 
-            return factibilidadDetalle;
+            return listado;
         }
 
-        public async Task EliminarAsync(int idFactibilidad)
+
+        public async Task<Factibilidad> ObtenerDetalleAsync(int ID_Factibilidad)
+        {
+            Factibilidad factibilidaddetalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM factibilidades WHERE ID_Factibilidades = @ID_Factibilidad";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@ID_Factibilidad", ID_Factibilidad);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                factibilidaddetalle = new Factibilidad
+                                {
+                                    ID_Factibilidades = (int)reader["ID_Factibilidades"],
+                                    ID_Solicitud = reader["ID_Solicitud"] as int?,
+                                    Fecha_Inspeccion = (DateTime)reader["Fecha_inspeccion"],
+                                    ID_Tipo_Verificado = (int)reader["ID_tipo_verificado"],
+                                    ID_Brigada = (int)reader["ID_Brigada"],
+                                    Visita = reader["Visita"] as DateTime?,
+                                    Visitas_2 = (DateTime)reader["Visitas_2"],
+                                    ID_Diametro_Toma = reader["ID_Diametro_Toma"] as int?,
+                                    Capacidad_Cisterna = reader["Capacidad_Cisterna"] as int?,
+                                    Derivacion = reader["Derivacion"] as int?,
+                                    Capacidad_Alberca = reader["Capacidad_Alberca"] as int?,
+                                    Capacidad_Tinaco = reader["Capacidad_Tinaco"] as int?,
+                                    Ubicacion_GPS = (string)reader["Ubicacion_GPS"], // Cambiado a string
+                                    Estado = reader["Estado"] as string,  // Cambiado a string
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de la solicitud: {ex.Message}");
+            }
+
+            return factibilidaddetalle;
+        }
+
+
+        public async Task CrearAsync(Factibilidad factibilidad)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string insertQuery = @"INSERT INTO Vfactibilidades (ID_Solicitud, solicitadopor, Fecha_inspeccion, ID_tipo_verificado, Descripcion, ID_Brigada, NOMBRE, Visita, Visitas_2, ID_Diametro_Toma, Definicion, Capacidad_Cisterna, Derivacion, Capacidad_Alberca, Capacidad_Tinaco, Ubicacion_GPS, Estado) 
+                                   VALUES (@ID_Solicitud, @solicitadopor, @Fecha_inspeccion, @ID_tipo_verificado, @Descripcion, @ID_Brigada, @NOMBRE, @Visita, @Visitas_2, @ID_Diametro_Toma, @Definicion, @Capacidad_Cisterna, @Derivacion, @Capacidad_Alberca, @Capacidad_Tinaco, @Ubicacion_GPS, @Estado)";
+
+                    factibilidad.Fecha_Inspeccion = DateTime.Now;
+                    string cadenafactibilidad = factibilidad.Fecha_Inspeccion.Year.ToString() + "/" + factibilidad.Fecha_Inspeccion.Month.ToString() + "/" + factibilidad.Fecha_Inspeccion.ToString();
+
+
+                    using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                    {
+                        insertCommand.Parameters.AddWithValue("@ID_Solicitud", factibilidad.ID_Solicitud);
+                        
+                        insertCommand.Parameters.AddWithValue("@Fecha_inspeccion", cadenafactibilidad);
+                        insertCommand.Parameters.AddWithValue("@ID_tipo_verificado", factibilidad.ID_Tipo_Verificado);
+                        
+                        insertCommand.Parameters.AddWithValue("@ID_Brigada", factibilidad.ID_Brigada);
+                        
+                        insertCommand.Parameters.AddWithValue("@Visita", factibilidad.Visita);
+                        insertCommand.Parameters.AddWithValue("@Visitas_2", factibilidad.Visitas_2);
+                        insertCommand.Parameters.AddWithValue("@ID_Diametro_Toma", factibilidad.ID_Diametro_Toma);
+                        
+                        insertCommand.Parameters.AddWithValue("@Capacidad_Cisterna", factibilidad.Capacidad_Cisterna);
+                        insertCommand.Parameters.AddWithValue("@Derivacion", factibilidad.Derivacion);
+                        insertCommand.Parameters.AddWithValue("@Capacidad_Alberca", factibilidad.Capacidad_Alberca);
+                        insertCommand.Parameters.AddWithValue("@Capacidad_Tinaco", factibilidad.Capacidad_Tinaco);
+                        insertCommand.Parameters.AddWithValue("@Ubicacion_GPS", factibilidad.Ubicacion_GPS);
+                        insertCommand.Parameters.AddWithValue("@Estado", factibilidad.Estado);
+
+                        await insertCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al crear factibilidad: {ex.Message}");
+            }
+        }
+
+
+        public async Task ModificarAsync(Factibilidad factibilidad)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = @"UPDATE factibilidades SET 
+                                   ID_Solicitud = @ID_Solicitud, 
+                                   Fecha_Inspeccion = @Fecha_Inspeccion, 
+                                   ID_Tipo_Verificado = @ID_Tipo_Verificado, 
+                                   ID_Brigada = @ID_Brigada, 
+                                   Visita = @Visita, 
+                                   Visitas_2 = @Visitas_2, 
+                                   ID_Diametro_Toma = @ID_Diametro_Toma,   
+                                   Capacidad_Cisterna = @Capacidad_Cisterna, 
+                                   Derivacion = @Derivacion, 
+                                   Capacidad_Alberca = @Capacidad_Alberca, 
+                                   Capacidad_Tinaco = @Capacidad_Tinaco, 
+                                   Ubicacion_GPS = @Ubicacion_GPS, 
+                                   Estado = @Estado
+                               WHERE ID_Factibilidades = @ID_Factibilidades";
+
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@ID_Factibilidades", factibilidad.ID_Factibilidades);
+                        updateCommand.Parameters.AddWithValue("@ID_Solicitud", factibilidad.ID_Solicitud);
+                        
+                        updateCommand.Parameters.AddWithValue("@Fecha_Inspeccion", factibilidad.Fecha_Inspeccion);
+                        updateCommand.Parameters.AddWithValue("@ID_Tipo_Verificado", factibilidad.ID_Tipo_Verificado);
+                        
+                        updateCommand.Parameters.AddWithValue("@ID_Brigada", factibilidad.ID_Brigada);
+                        
+                        updateCommand.Parameters.AddWithValue("@Visita", factibilidad.Visita);
+                        updateCommand.Parameters.AddWithValue("@Visitas_2", factibilidad.Visitas_2);
+                        updateCommand.Parameters.AddWithValue("@ID_Diametro_Toma", factibilidad.ID_Diametro_Toma);
+                        updateCommand.Parameters.AddWithValue("@Capacidad_Cisterna", factibilidad.Capacidad_Cisterna);
+                        updateCommand.Parameters.AddWithValue("@Derivacion", factibilidad.Derivacion);
+                        updateCommand.Parameters.AddWithValue("@Capacidad_Alberca", factibilidad.Capacidad_Alberca);
+                        updateCommand.Parameters.AddWithValue("@Capacidad_Tinaco", factibilidad.Capacidad_Tinaco);
+                        updateCommand.Parameters.AddWithValue("@Ubicacion_GPS", factibilidad.Ubicacion_GPS);
+                        updateCommand.Parameters.AddWithValue("@Estado", factibilidad.Estado);
+
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al modificar factibilidad: {ex.Message}");
+            }
+        }
+
+
+
+
+        public async Task EliminarAsync(int ID_Factibilidad)
         {
             try
             {
                 using var connection = new MySqlConnection(connectionString);
                 await connection.OpenAsync();
-                string deleteQuery = "DELETE FROM Factibilidades WHERE ID_Factibilidad = @ID_Factibilidad";
+                string deleteQuery = "DELETE FROM factibilidades WHERE ID_Factibilidad = @ID_Factibilidad";
 
                 using var deleteCommand = new MySqlCommand(deleteQuery, connection);
-                deleteCommand.Parameters.AddWithValue("@ID_Factibilidad", idFactibilidad);
+                deleteCommand.Parameters.AddWithValue("@ID_Factibilidad", ID_Factibilidad);
                 await deleteCommand.ExecuteNonQueryAsync();
             }
             catch (Exception ex)
@@ -167,67 +361,189 @@ namespace AQUA_CORE.Servicios.Administracion
             }
         }
 
-        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Factibilidad> factibilidades, string nombreEmpresa)
+        public async Task<IEnumerable<SelectListItem>> ObtenerCombofactibilidadesAsync(int ID_Factibilidad)
         {
+            List<SelectListItem> listado = new List<SelectListItem>();
+
             try
             {
-                using var package = new ExcelPackage();
-                var worksheet = package.Workbook.Worksheets.Add("Catálogo de Factibilidades");
-
-                // Configuración del encabezado
-                worksheet.Cells["A1"].Value = "Listado de Factibilidades";
-                worksheet.Cells["A1"].Style.Font.Bold = true;
-                worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-
-                worksheet.Cells[5, 1].Value = "ID";
-                worksheet.Cells[5, 2].Value = "ID Solicitud";
-                worksheet.Cells[5, 3].Value = "Fecha Inspección";
-                worksheet.Cells[5, 4].Value = "ID Tipo Verificado";
-                worksheet.Cells[5, 5].Value = "ID Brigada";
-                worksheet.Cells[5, 6].Value = "Visita";
-                worksheet.Cells[5, 7].Value = "Visitas 2";
-                worksheet.Cells[5, 8].Value = "ID Diámetro Toma";
-
-                worksheet.Cells["A5:H5"].Style.Font.Bold = true;
-
-                // Rellenar datos
-                int row = 6;
-                foreach (var factibilidad in factibilidades)
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
-                    worksheet.Cells[row, 1].Value = factibilidad.ID_Factibilidad;
-                    worksheet.Cells[row, 2].Value = factibilidad.ID_Solicitud;
-                    worksheet.Cells[row, 3].Value = factibilidad.Fecha_Inspeccion?.ToString("yyyy-MM-dd");
-                    worksheet.Cells[row, 4].Value = factibilidad.ID_Tipo_Verificado;
-                    worksheet.Cells[row, 5].Value = factibilidad.ID_Brigada;
-                    worksheet.Cells[row, 6].Value = factibilidad.Visita?.ToString("yyyy-MM-dd");
-                    worksheet.Cells[row, 7].Value = factibilidad.Visitas_2?.ToString("yyyy-MM-dd");
-                    worksheet.Cells[row, 8].Value = factibilidad.ID_Diametro_Toma;
-                    row++;
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT ID_Factibilidades, solicitadopor FROM factibilidades";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                SelectListItem option = new SelectListItem
+                                {
+                                    Value = reader["ID_Factibilidades"].ToString(),
+                                    Text = reader["solicitadopor"].ToString(),
+                                    Selected = (int)reader["ID_Factibilidades"] == ID_Factibilidad
+                                };
+
+                                listado.Add(option);
+                            }
+                        }
+                    }
                 }
-
-                worksheet.Cells.AutoFitColumns();
-                var stream = new MemoryStream();
-                package.SaveAs(stream);
-                stream.Position = 0;
-
-                return stream;
             }
             catch (Exception ex)
             {
-                throw new Exception("Error al generar el catálogo de factibilidades en Excel", ex);
+                Console.WriteLine($"Error al obtener combo de solicitudes: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        public async Task<MemoryStream>GenerarCatalogoExcelAsync(IEnumerable<Factibilidad> factibilidad, string nombreEmpresa)
+        {
+            try
+            {
+                using (var package = new ExcelPackage())
+                {
+                    var worksheet = package.Workbook.Worksheets.Add("Catalogo Solicitudes");
+                    string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
+                    // Establecer el título
+                    worksheet.Cells["A1:G1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "Listado de Solicitudes";
+                    worksheet.Cells["A1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1"].Style.Font.Size = 14;
+                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A1"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A1"].Style.Border.Top.Style = ExcelBorderStyle.Thin;
+                    worksheet.Cells["A1"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer la fecha
+                    worksheet.Cells["A2:G2"].Merge = true;
+                    worksheet.Cells["A2"].Value = fechaActual;
+                    worksheet.Cells["A2"].Style.Font.Bold = true;
+                    worksheet.Cells["A2"].Style.Font.Size = 10;
+                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A2"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A2"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Establecer el nombre de la organización
+                    worksheet.Cells["A3:G3"].Merge = true;
+                    worksheet.Cells["A3"].Value = nombreEmpresa;
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.Font.Size = 10;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    worksheet.Cells["A3"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    worksheet.Cells["A3"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+
+                    // Encabezados de columnas
+                    worksheet.Cells[5, 1].Value = "ID";
+                    worksheet.Cells[5, 2].Value = "Solicitado Por";
+                    worksheet.Cells[5, 3].Value = "Fecha inspeccion";
+                    worksheet.Cells[5, 4].Value = "Tipo verificado";
+                    worksheet.Cells[5, 5].Value = "Estado";
+                    
+
+                    // Establecer estilo para el encabezado
+                    using (var range = worksheet.Cells["A5:G5"])
+                    {
+                        range.Style.Font.Bold = true;
+                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                        range.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                        range.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                    }
+
+                    // Rellenar la hoja de trabajo con los datos de las solicitudes
+                    int row = 6;
+                    foreach (var solicitud in factibilidad)
+                    {
+                        
+                        row++;
+                    }
+
+                    // Ajustar el tamaño de las columnas
+                    worksheet.Cells.AutoFitColumns();
+
+                    // Guardar el paquete Excel en un flujo de memoria
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    return stream;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error al generar el catálogo de solicitudes en Excel", ex);
             }
         }
 
         public async Task<byte[]> ObtenerLogotipoEmpresaAsync()
         {
-            // Implementar según sea necesario
-            return null;
+            byte[] logotipo = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT Logo_Empresa FROM empresa";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                logotipo = (byte[])reader["Logo_Empresa"];
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el logotipo de la empresa: {ex.Message}");
+            }
+
+            return logotipo;
         }
 
         public async Task<string> ObtenerNombreEmpresaAsync()
         {
-            // Implementar según sea necesario
-            return null;
+            string nombreEmpresa = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT Nombre_Empresa FROM empresa";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                nombreEmpresa = reader.GetString("Nombre_Empresa");
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el nombre de la empresa: {ex.Message}");
+            }
+
+            return nombreEmpresa;
         }
+
     }
 }
