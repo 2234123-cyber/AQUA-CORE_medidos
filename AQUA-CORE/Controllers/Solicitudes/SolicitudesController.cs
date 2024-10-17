@@ -768,7 +768,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 Table tablaEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
                 Cell cellEncabezado = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa)
                     .SetFont(font)
-                    .SetFontSize(12)
+                    .SetFontSize(7)
                     .SetBold()
                     .SetTextAlignment(TextAlignment.RIGHT)
                     .SetBackgroundColor(ColordeReporte))
@@ -777,59 +777,83 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
                 Cell cellEncabezadoDomicilio = new Cell().Add(new Paragraph(datosEmpresa.DomicilioEmpresa + ", " + datosEmpresa.ColoniaEmpresa + ", " + datosEmpresa.CodPostalEmpresa + ", " + datosEmpresa.PoblacionEmpresa)
                     .SetFont(font)
-                    .SetFontSize(10)
+                    .SetFontSize(6)
                     .SetTextAlignment(TextAlignment.RIGHT))
                     .SetBorder(Border.NO_BORDER);
                 tablaEncabezado.AddCell(cellEncabezadoDomicilio);
 
                 Cell cellEncabezadoRFC = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa)
                     .SetFont(font)
-                    .SetFontSize(8)
+                    .SetFontSize(6)
                     .SetTextAlignment(TextAlignment.RIGHT))
                     .SetBorder(Border.NO_BORDER);
                 tablaEncabezado.AddCell(cellEncabezadoRFC);
 
-               
-
-                // Agregar el encabezado y el título a la tabla combinada
                 tablaEncabezadoTitulo.AddCell(new Cell().Add(tablaEncabezado).SetTextAlignment(TextAlignment.RIGHT).SetBorder(Border.NO_BORDER));
 
-
-                // Crear una tabla con una sola columna para contener todos los datos
                 // Definir la tablaDatos con una sola columna
                 Table tablaDatos = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
 
                 // Crear la celda con los datos en una sola línea y aplicar tamaño de fuente 7, sin bordes
                 Cell celdaDatos = new Cell()
                     .Add(new Paragraph()
-                        .Add(new Text("Colonia: ").SetBold().SetFontSize(7)) // Etiqueta Colonia
-                        .Add(new Text(colonia.NomAsentamiento + "     ").SetFontSize(7)) // Valor Colonia con espacio
-                        .Add(new Text("Código Postal: ").SetBold().SetFontSize(7)) // Etiqueta Código Postal
-                        .Add(new Text(solicitud.CP + "     ").SetFontSize(7)) // Valor Código Postal con espacio
-                        .Add(new Text("Teléfono: ").SetBold().SetFontSize(7)) // Etiqueta Teléfono
-                        .Add(new Text(solicitud.Telefonouno).SetFontSize(7)))
+                        .Add(new Text("Colonia: ").SetBold().SetFontSize(6)) // Etiqueta Colonia
+                        .Add(new Text(colonia.NomAsentamiento + "     ").SetFontSize(6)) // Valor Colonia con espacio
+                        .Add(new Text("Código Postal: ").SetBold().SetFontSize(6)) // Etiqueta Código Postal
+                        .Add(new Text(solicitud.CP + "     ").SetFontSize(6)) // Valor Código Postal con espacio
+                        .Add(new Text("Teléfono: ").SetBold().SetFontSize(6)) // Etiqueta Teléfono
+                        .Add(new Text(solicitud.Telefonouno).SetFontSize(6)))
                     .Add(new Paragraph("\n")) // Salto de línea para separar la siguiente sección
-                    .Add(new Paragraph("SOLICITUD NO " + solicitud.IDSolicitud)
+                    .Add(new Paragraph("SOLICITUD NO " + solicitud.IDSolicitud + "                                                                                                                                                                                  Fecha: " + solicitud.Fecha)
                         .SetFont(font)
-                        .SetFontSize(8) // Mantener este en tamaño 8
+                        .SetFontSize(6) // Mantener este en tamaño 8
                         .SetBold()
+                        .SetBorder(Border.NO_BORDER) // Asegurar que no haya bordes en la celda
+                        .SetTextAlignment(TextAlignment.LEFT))
+                    .Add(new Paragraph("\n")) // Otro salto de línea
+                    .Add(new Paragraph()
+                        .Add(new Text("Nombre del propietario: ").SetBold().SetFontSize(6)) // Nombre del propietario
+                        .Add(new Text(solicitud.NombrePropietario + "      " + "       " ).SetFontSize(6)) // Valor de Nombre del propietario
+                        .Add(new Text("Domicilio: ").SetBold().SetFontSize(6)) // Domicilio
+                        .Add(new Text(calle.Nombre + " " + solicitud.NoExt + " " + solicitud.NoInt).SetFontSize(6)))
+                    .SetBorder(Border.NO_BORDER); // Asegurar que no haya bordes en la celda
+                tablaDatos.AddCell(celdaDatos);
+
+                Table tablarecibo = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
+
+                // Crear la celda con los datos en una sola línea y aplicar tamaño de fuente 7, sin bordes
+                Cell celdaRecibo = new Cell()
+                    .Add(new Paragraph()
+                        .Add(new Text("Recibo        ____ / ____ / ____").SetBold().SetFontSize(6))                                                                                                         
+                        .SetFont(font)
+                        .SetFontSize(6) // Mantener este en tamaño 8
+                        .SetBold()
+                        .SetBorder(Border.NO_BORDER)
                         .SetTextAlignment(TextAlignment.RIGHT))
                     .Add(new Paragraph("\n")) // Otro salto de línea
                     .Add(new Paragraph()
-                        .Add(new Text("Nombre del propietario: ").SetBold().SetFontSize(7)) // Nombre del propietario
-                        .Add(new Text(solicitud.NombrePropietario + "      " + "       " ).SetFontSize(7)) // Valor de Nombre del propietario
-                        .Add(new Text("Domicilio: ").SetBold().SetFontSize(7)) // Domicilio
-                        .Add(new Text(calle.Nombre + " " + solicitud.NoExt + " " + solicitud.NoInt).SetFontSize(7)))
+                    .Add(new Text("Comerzialización                                                                                          _______________               _______________").SetBold().SetFontSize(6)) // Nombre del propietario
 
+                    .SetBorder(Border.NO_BORDER)); // Asegurar que no haya bordes en la celda
+                tablarecibo.AddCell(celdaRecibo);
 
-                    .SetBorder(Border.NO_BORDER); // Asegurar que no haya bordes en la celda
+                Table tablacontra = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
 
-                // Agregar la celda a la tabla
-                tablaDatos.AddCell(celdaDatos);
+                // Crear la celda con los datos en una sola línea y aplicar tamaño de fuente 7, sin bordes
+                Cell celdaContra = new Cell()
+                    .Add(new Paragraph()
+                    .Add(new Text("  Contratación                     Área Técnica").SetBold().SetFontSize(6)) // Nombre del propietario
+                    .SetTextAlignment(TextAlignment.CENTER)
+                    .SetBorder(Border.NO_BORDER)); // Asegurar que no haya bordes en la celda
+                               
 
-                // Agregar las tablas al documento
-                document.Add(tablaEncabezadoTitulo); // Encabezado y Título
-                document.Add(tablaDatos); // Datos adicionales
+                tablarecibo.AddCell(celdaContra);
+
+                document.Add(tablaEncabezadoTitulo);
+                document.Add(tablaDatos);
+                document.Add(tablarecibo);
+                document.Add(tablacontra);
+
 
 
 

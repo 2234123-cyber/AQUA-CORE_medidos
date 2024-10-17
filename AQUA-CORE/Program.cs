@@ -113,7 +113,6 @@ var connectionString = builder.Configuration.GetConnectionString("ConexionMySql"
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
 
-
 //builder.Services.AddIdentity<UsuarioCore, IdentityRole>()
 //    .AddEntityFrameworkStores<ApplicationDbContext>()
 //    .AddDefaultTokenProviders();
@@ -123,8 +122,6 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/Account/Login"; // Asegúrate de tener una ruta válida
 });
 // Middleware para autenticación
-
-
 
 builder.Services.AddIdentity<UsuarioCore, IdentityRole>(options =>
 {
@@ -145,12 +142,6 @@ builder.Services.AddIdentity<UsuarioCore, IdentityRole>(options =>
 .AddEntityFrameworkStores<ApplicationDbContext>()
 .AddDefaultTokenProviders()
 .AddSignInManager<SignInManager<UsuarioCore>>();
-
-
-
-
-
-
 
 var app = builder.Build();
 
