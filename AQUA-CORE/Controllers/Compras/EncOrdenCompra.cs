@@ -637,10 +637,19 @@ namespace AQUA_CORE.Controllers
                                 foreach (detordencompra d in rutaDetalle)
                                 {
                                     decimal existencia = 0;
+                                    decimal apartado = 0;
+                                    decimal porllegar = 0;
                                     var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(c.IDConcepto, d.IDAlmacen);
                                     //crear o editar el Inventario
                                     try
                                     {
+
+                                        if (inventario != null)
+                                        {
+                                            existencia = inventario.Existencia;
+                                            apartado = inventario.Apartado;
+                                            porllegar = inventario.PorLlegar;
+                                        }
                                         if (inventario != null) // modificar inventario
                                         {
                                             existencia = inventario.Existencia;
@@ -682,10 +691,9 @@ namespace AQUA_CORE.Controllers
                                         NoDocumento = nuevoRegistro,
                                         IDAlmacen = d.IDAlmacen,
                                         TipoOperacion = "N/A",
-                                        Lote = "",
                                         Existencia = existencia,
-                                        Apartado = existencia,
-                                        PorLlegar = existencia,
+                                        Apartado = apartado,
+                                        PorLlegar = porllegar,
                                         observacion = "",
                                         Usuario = userId
 
@@ -1193,17 +1201,26 @@ namespace AQUA_CORE.Controllers
                 var detrequi = await _repositoriodetordencompra.ObtenerListado(id);
                 foreach (detordencompra d in detrequi)
                 {
+
+
                     var concepto = await _repositorioConceptos.ObtenerDetalleAsync(d.IDConcepto);
                     try
                     {
                         if (concepto.CtrlInventario)
                         {
                             decimal existencia = 0;
+                            decimal apartado = 0;
+                            decimal porllegar = 0;
                             var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(d.IDConcepto, d.IDAlmacen);
-
                             // Crear o editar el Inventario
                             try
                             {
+                                if (inventario != null)
+                                {
+                                    existencia = inventario.Existencia;
+                                    apartado = inventario.Apartado;
+                                    porllegar = inventario.PorLlegar;
+                                }
                                 if (inventario == null) // Si no existe, crear inventario
                                 {
                                     InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
@@ -1243,10 +1260,9 @@ namespace AQUA_CORE.Controllers
                                 NoDocumento = d.IDOrdenCompra,
                                 IDAlmacen = d.IDAlmacen,
                                 TipoOperacion = "N/A",
-                               
                                 Existencia = existencia,
-                                Apartado = existencia,
-                                PorLlegar = existencia,
+                                Apartado = apartado,
+                                PorLlegar = porllegar,
                                 observacion = "",
                                 Usuario = userId
 
