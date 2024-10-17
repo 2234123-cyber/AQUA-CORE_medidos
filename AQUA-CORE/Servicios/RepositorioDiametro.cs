@@ -27,7 +27,7 @@ namespace AQUA_CORE.Servicios
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
-
+        Task<string?> ObtenerDetalleAsync(object id);
     }
 
     public class RepositorioDiametro : IRepositorioDiametro
@@ -421,7 +421,10 @@ namespace AQUA_CORE.Servicios
             return nombreEmpresa;
         }
 
-
+        Task<string?> IRepositorioDiametro.ObtenerDetalleAsync(object id)
+        {
+            throw new NotImplementedException();
+        }
     }
 
 }

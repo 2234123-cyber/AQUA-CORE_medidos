@@ -20,6 +20,7 @@ namespace AQUA_CORE.Controllers.CatalogServiceOrders
 
         }
 
+        [HttpGet("CMaterialBanqueta/Index")]
         public async Task<IActionResult> Index(int? page)
         {
             var mbanqueta = await _RepositorioMBanqueta.ObtenerListado();

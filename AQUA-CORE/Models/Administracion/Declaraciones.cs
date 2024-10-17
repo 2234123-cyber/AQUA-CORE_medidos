@@ -7,8 +7,7 @@ namespace AQUA_CORE.Models
         [Display(Name = "id de la declaracion")]
         public int iddeclaraciones { get; set; }
 
-        [Display(Name = "tipo de declaracion")]
-        public string tipo { get; set; }
+        
 
         [Display(Name = "Descripción de la declaracion")]
         public string Nombre { get; set; }
