@@ -120,7 +120,6 @@ namespace AQUA_CORE.Servicios.Compras
                                     NoDocumento = (int)reader["NoDocumento"],
                                     IDAlmacen = (int)reader["IDAlmacen"],
                                     TipoOperacion = (string)reader["TipoOperacion"],
-                                    Lote = (string)reader["Lote"],
                                     Existencia = (decimal)reader["Existencia"],
                                     Apartado = (decimal)reader["Apartado"],
                                     PorLlegar = (decimal)reader["PorLlegar"],
