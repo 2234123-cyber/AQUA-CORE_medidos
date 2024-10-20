@@ -37,6 +37,7 @@ namespace AQUA_CORE.Servicios.Administracion
         {
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
+
         public async Task<bool> Suspender(int ID_Factibilidad)
         {
             bool sehizo = false;
@@ -157,7 +158,7 @@ namespace AQUA_CORE.Servicios.Administracion
                                 vfactibilidades factibilid = new vfactibilidades
                                 {
                                     ID_Factibilidades = (int)reader["ID_Factibilidades"],
-                                    solicitadopor = reader["solicitadopor"] as string,
+                                    ID_Solicitud = (int)reader["ID_Solicitud"],
                                     Fecha_Inspeccion = (DateTime)reader["Fecha_Inspeccion"],
                                     Descripcion = reader["Descripcion"] as string,
                                     NOMBRE = reader["NOMBRE"] as string,
@@ -198,11 +199,11 @@ namespace AQUA_CORE.Servicios.Administracion
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM factibilidades WHERE ID_Factibilidades = @ID_Factibilidad";
+                    string selectQuery = "SELECT * FROM factibilidades WHERE ID_Factibilidades = @ID_Factibilidades";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@ID_Factibilidad", ID_Factibilidad);
+                        selectCommand.Parameters.AddWithValue("@ID_Factibilidades", ID_Factibilidad);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
@@ -211,7 +212,7 @@ namespace AQUA_CORE.Servicios.Administracion
                                 factibilidaddetalle = new Factibilidad
                                 {
                                     ID_Factibilidades = (int)reader["ID_Factibilidades"],
-                                    ID_Solicitud = reader["ID_Solicitud"] as int?,
+                                    ID_Solicitud = (int)reader["ID_Solicitud"],
                                     Fecha_Inspeccion = (DateTime)reader["Fecha_inspeccion"],
                                     ID_Tipo_Verificado = (int)reader["ID_tipo_verificado"],
                                     ID_Brigada = (int)reader["ID_Brigada"],
@@ -247,18 +248,15 @@ namespace AQUA_CORE.Servicios.Administracion
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = @"INSERT INTO Vfactibilidades (ID_Solicitud, solicitadopor, Fecha_inspeccion, ID_tipo_verificado, Descripcion, ID_Brigada, NOMBRE, Visita, Visitas_2, ID_Diametro_Toma, Definicion, Capacidad_Cisterna, Derivacion, Capacidad_Alberca, Capacidad_Tinaco, Ubicacion_GPS, Estado) 
-                                   VALUES (@ID_Solicitud, @solicitadopor, @Fecha_inspeccion, @ID_tipo_verificado, @Descripcion, @ID_Brigada, @NOMBRE, @Visita, @Visitas_2, @ID_Diametro_Toma, @Definicion, @Capacidad_Cisterna, @Derivacion, @Capacidad_Alberca, @Capacidad_Tinaco, @Ubicacion_GPS, @Estado)";
-
-                    factibilidad.Fecha_Inspeccion = DateTime.Now;
-                    string cadenafactibilidad = factibilidad.Fecha_Inspeccion.Year.ToString() + "/" + factibilidad.Fecha_Inspeccion.Month.ToString() + "/" + factibilidad.Fecha_Inspeccion.ToString();
+                    string insertQuery = @"INSERT INTO Vfactibilidades (ID_Solicitud, Fecha_inspeccion, ID_tipo_verificado, Descripcion, ID_Brigada, NOMBRE, Visita, Visitas_2, ID_Diametro_Toma, Definicion, Capacidad_Cisterna, Derivacion, Capacidad_Alberca, Capacidad_Tinaco, Ubicacion_GPS, Estado) 
+                                   VALUES (@ID_Solicitud, @Fecha_inspeccion, @ID_tipo_verificado, @Descripcion, @ID_Brigada, @NOMBRE, @Visita, @Visitas_2, @ID_Diametro_Toma, @Definicion, @Capacidad_Cisterna, @Derivacion, @Capacidad_Alberca, @Capacidad_Tinaco, @Ubicacion_GPS, @Estado)";
 
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
                         insertCommand.Parameters.AddWithValue("@ID_Solicitud", factibilidad.ID_Solicitud);
                         
-                        insertCommand.Parameters.AddWithValue("@Fecha_inspeccion", cadenafactibilidad);
+                        insertCommand.Parameters.AddWithValue("@Fecha_inspeccion", factibilidad.Fecha_Inspeccion);
                         insertCommand.Parameters.AddWithValue("@ID_tipo_verificado", factibilidad.ID_Tipo_Verificado);
                         
                         insertCommand.Parameters.AddWithValue("@ID_Brigada", factibilidad.ID_Brigada);
@@ -314,12 +312,9 @@ namespace AQUA_CORE.Servicios.Administracion
                     {
                         updateCommand.Parameters.AddWithValue("@ID_Factibilidades", factibilidad.ID_Factibilidades);
                         updateCommand.Parameters.AddWithValue("@ID_Solicitud", factibilidad.ID_Solicitud);
-                        
                         updateCommand.Parameters.AddWithValue("@Fecha_Inspeccion", factibilidad.Fecha_Inspeccion);
                         updateCommand.Parameters.AddWithValue("@ID_Tipo_Verificado", factibilidad.ID_Tipo_Verificado);
-                        
                         updateCommand.Parameters.AddWithValue("@ID_Brigada", factibilidad.ID_Brigada);
-                        
                         updateCommand.Parameters.AddWithValue("@Visita", factibilidad.Visita);
                         updateCommand.Parameters.AddWithValue("@Visitas_2", factibilidad.Visitas_2);
                         updateCommand.Parameters.AddWithValue("@ID_Diametro_Toma", factibilidad.ID_Diametro_Toma);
@@ -339,10 +334,6 @@ namespace AQUA_CORE.Servicios.Administracion
                 Console.WriteLine($"Error al modificar factibilidad: {ex.Message}");
             }
         }
-
-
-
-
         public async Task EliminarAsync(int ID_Factibilidad)
         {
             try
@@ -371,7 +362,7 @@ namespace AQUA_CORE.Servicios.Administracion
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT ID_Factibilidades, solicitadopor FROM factibilidades";
+                    string selectQuery = "SELECT ID_Factibilidades, ID_Solicitud FROM factibilidades";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -382,7 +373,7 @@ namespace AQUA_CORE.Servicios.Administracion
                                 SelectListItem option = new SelectListItem
                                 {
                                     Value = reader["ID_Factibilidades"].ToString(),
-                                    Text = reader["solicitadopor"].ToString(),
+                                    Text = reader["ID_Solicitud"].ToString(),
                                     Selected = (int)reader["ID_Factibilidades"] == ID_Factibilidad
                                 };
 
@@ -439,7 +430,7 @@ namespace AQUA_CORE.Servicios.Administracion
 
                     // Encabezados de columnas
                     worksheet.Cells[5, 1].Value = "ID";
-                    worksheet.Cells[5, 2].Value = "Solicitado Por";
+                    worksheet.Cells[5, 2].Value = "Numero de solicitud";
                     worksheet.Cells[5, 3].Value = "Fecha inspeccion";
                     worksheet.Cells[5, 4].Value = "Tipo verificado";
                     worksheet.Cells[5, 5].Value = "Estado";

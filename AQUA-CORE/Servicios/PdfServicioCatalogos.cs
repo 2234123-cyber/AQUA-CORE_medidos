@@ -2340,7 +2340,7 @@ AddClientesContent(Document document, List<Cliente> ClientesList)
 
             // Agregar los encabezados de está tabla en particular
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NO")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("SOLICITADO POR")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("SOLICITTUD")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("FECHA INSPECCION")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("TIPO VERIFICADO")));
             table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("ESTADO")));
@@ -2348,8 +2348,7 @@ AddClientesContent(Document document, List<Cliente> ClientesList)
             foreach (var factibilidad in FactibilidadList)
             {
                 table.AddCell(new Cell().Add(new Paragraph(factibilidad.ID_Factibilidades.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                var solicitud = await _repositorioSolicitudUsuario.ObtenerDetalleAsync((int)factibilidad.ID_Solicitud);
-                table.AddCell(new Cell().Add(new Paragraph(solicitud.solicitadopor).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(factibilidad.ID_Solicitud.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(factibilidad.Fecha_Inspeccion.ToShortDateString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 var tipoUsuarios = await _repositoriotipousuario.ObtenerDetalleAsync((int)factibilidad.ID_Tipo_Verificado);
                 table.AddCell(new Cell().Add(new Paragraph(tipoUsuarios.Descripcion).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
