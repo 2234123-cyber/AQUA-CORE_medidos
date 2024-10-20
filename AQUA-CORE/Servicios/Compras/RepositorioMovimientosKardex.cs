@@ -120,7 +120,7 @@ namespace AQUA_CORE.Servicios.Compras
                                     NoDocumento = (int)reader["NoDocumento"],
                                     IDAlmacen = (int)reader["IDAlmacen"],
                                     TipoOperacion = (string)reader["TipoOperacion"],
-                                    Lote = (string)reader["Lote"],
+                    
                                     Existencia = (decimal)reader["Existencia"],
                                     Apartado = (decimal)reader["Apartado"],
                                     PorLlegar = (decimal)reader["PorLlegar"],
@@ -166,7 +166,7 @@ namespace AQUA_CORE.Servicios.Compras
                     insertCommand.Parameters.AddWithValue("@Value7", objMovimientosKardex.NoDocumento);
                     insertCommand.Parameters.AddWithValue("@Value8", objMovimientosKardex.IDAlmacen);
                     insertCommand.Parameters.AddWithValue("@Value9", objMovimientosKardex.TipoOperacion);
-                    insertCommand.Parameters.AddWithValue("@Value10", objMovimientosKardex.Lote);
+
                     insertCommand.Parameters.AddWithValue("@Value11", objMovimientosKardex.Existencia);
                     insertCommand.Parameters.AddWithValue("@Value12", objMovimientosKardex.Apartado);
                     insertCommand.Parameters.AddWithValue("@Value13", objMovimientosKardex.PorLlegar);
