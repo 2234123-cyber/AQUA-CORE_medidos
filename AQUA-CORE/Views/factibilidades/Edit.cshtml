@@ -15,18 +15,8 @@
         <!-- Selección de Solicitud, Tipo Verificado y Brigada -->
         <div class="row">
             <div class="col-md-4 mb-4">
-                <label for="ID_Solicitud" class="form-label">Solicitado por</label>
-                <select asp-for="ID_Solicitud" class="form-select" name="ID_Solicitud">
-                    <option value="">Seleccione por quien fue solicitado</option>
-
-                    @if (ViewBag.IDSolicitudUsuario != null)
-                    {
-                        foreach (AQUA_CORE.Models.Solicitud.Solicitud item in ViewBag.IDSolicitudUsuario)
-                        {
-                            <option value="@item.IDSolicitud">@item.solicitadopor</option>
-                        }
-                    }
-                </select>
+                <label asp-for="ID_Solicitud" class="form-label">Solicitud</label>
+                <input asp-for="ID_Solicitud" name="ID_Solicitud" id="ID_Solicitud" class="form-control" />
                 <span asp-validation-for="ID_Solicitud" class="text-danger"></span>
             </div>
 
@@ -80,12 +70,13 @@
                     <label asp-for="Visitas_2" class="form-label">Visita 2</label>
                     <input asp-for="Visitas_2" name="Visitas_2" id="Visitas_2" class="form-control" />
                     <span asp-validation-for="Visitas_2" class="text-danger"></span>
-                </div>
+            </div>
         </div>
 
         <!-- Derivación y Diámetro de Toma -->
         <div class="row">
-            <div class="col-md-6 mb-6">
+            <div class="col-md-4 mb-4">
+
                 <label asp-for="Derivacion" class="form-label">Derivación</label>
                 <input asp-for="Derivacion" name="Derivacion" id="Derivacion" class="form-control" />
                 <span asp-validation-for="Derivacion" class="text-danger"></span>
@@ -105,7 +96,16 @@
                 </select>
                 <span asp-validation-for="ID_Diametro_Toma" class="text-danger"></span>
             </div>
+               
+            <div class="col-md-4 mb-4">
+                <label asp-for="Ubicacion_GPS" class="form-label">Ubicación GPS</label>
+                <input asp-for="Ubicacion_GPS" name="Ubicacion_GPS" id="Ubicacion_GPS" class="form-control" />
+                <span asp-validation-for="Ubicacion_GPS" class="text-danger"></span>
+             </div>
         </div>
+        
+
+
 
         <!-- Capacidad de Cisterna, Tinaco y Alberca -->
         <div class="row">
@@ -125,15 +125,7 @@
                 <span asp-validation-for="Capacidad_Tinaco" class="text-danger"></span>
             </div>
         </div>
-
-        <!-- Ubicación GPS y Estado -->
-        <div class="row">
-            <div class="col-md-6 mb-6">
-                <label asp-for="Ubicacion_GPS" class="form-label">Ubicación GPS</label>
-                <input asp-for="Ubicacion_GPS" name="Ubicacion_GPS" id="Ubicacion_GPS" class="form-control" />
-                <span asp-validation-for="Ubicacion_GPS" class="text-danger"></span>
-            </div>
-        </div>
+ 
 
             <div class="d-flex justify-content-between">
                 <a href="javascript:history.back()" class="btn btn-secondary">Cancelar</a>

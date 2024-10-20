@@ -49,9 +49,7 @@
                                     Tipo Operación
                                 </th>
 
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Lote
-                                </th>
+                              
 
                                 <th scope="col" style="margin-bottom: 15px;">
                                     Existencia
@@ -75,7 +73,7 @@
                             <tr>
                               
                                 <td>
-                                        @Html.DisplayFor(modelItem => item.Fecha)
+                                        @Html.DisplayFor(modelItem => item.FechaMovimiento)
                                 </td>
                                
                                 <td>
@@ -99,6 +97,7 @@
                                         @Html.DisplayFor(modelItem => item.TipoOperacion)
                                     </td>
 
+                                
 
                                     <td>
                                         @Html.DisplayFor(modelItem => item.Existencia)

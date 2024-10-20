@@ -2,8 +2,7 @@
 using iText.Layout;
 using iText.Layout.Element;
 using iText.IO.Image;
-using System;
-using System.IO;
+
 using AQUA_CORE.Models;
 using iText.Kernel.Font;
 using iText.IO.Font.Constants;
@@ -26,6 +25,7 @@ namespace AQUA_CORE.Servicios
     public class PdfServicioCompras : IPdfServicioCompras
     {
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private DeviceRgb ColordeReporte;
 
         public PdfServicioCompras(IRespositorioDatosEmpresa repositorioEmpresa)
         {
@@ -317,12 +317,18 @@ namespace AQUA_CORE.Servicios
             ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
             Image imagen = new Image(imageData);
 
+
             // Ajustar la imagen
             imagen.ScaleToFit(140, 100);
             imagen.SetFixedPosition(1, 20, 680);
 
             // Agregar la imagen al documento
+            ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
             document.Add(imagen);
+            int r = color.Red;
+            int g = color.Green;
+            int b = color.Blue;
+            ColordeReporte = new DeviceRgb(r, g, b);
         }
 
         private async Task AddEncabezadoEmpresaContent(Document document)
@@ -419,23 +425,23 @@ namespace AQUA_CORE.Servicios
 
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 3, 2, 2,2,2,2,2,2,2,2,2,2 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
 
             // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CFDI").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("RÉGIMEN FISCAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("EMPRESA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CP").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("ESTADO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("PAÍS").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("MONEDA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("FORMA PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("STATUS").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("PRODUCTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("TELÉFONO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("RFC").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CFDI").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("RÉGIMEN FISCAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("EMPRESA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CP").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("ESTADO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("PAÍS").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("MONEDA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("FORMA PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("STATUS").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("PRODUCTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("TELÉFONO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("RFC").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
 
             // Añadir las filas con los datos de la lista
             foreach (var proveedor in proveedorList)
@@ -504,16 +510,16 @@ namespace AQUA_CORE.Servicios
             // Crear una tabla con las columnas necesarias
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 3, 2, 2 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
 
             // Primera fila de la tabla (Encabezados)
             table.AddHeaderCell(new Cell().Add(new Paragraph("USO DE CFDI").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("MÉTODO DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CONDICIONES DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("FORMA DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("TIPO DE CAMBIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("MÉTODO DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CONDICIONES DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("FORMA DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("TIPO DE CAMBIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
 
             // Segunda fila con los valores de la requisición
             table.AddCell(new Cell().Add(new Paragraph(requisicion.UsoCFDI).SetFont(font).SetFontSize(fontSize7)));
@@ -537,17 +543,17 @@ namespace AQUA_CORE.Servicios
             // Crear una tabla con las columnas necesarias
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1, 1, 1,1,1 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar encabezados
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CONCEPTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("NOTA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CANTIDAD").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("PRECIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE IVA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE TOTAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CONCEPTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("NOTA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CANTIDAD").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("PRECIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE IVA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE TOTAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
 
             foreach (var detrequi in detrequiList)
             {
@@ -645,16 +651,16 @@ namespace AQUA_CORE.Servicios
             // Crear una tabla con las columnas necesarias
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 3, 2, 2 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
 
             // Primera fila de la tabla (Encabezados)
-            table.AddHeaderCell(new Cell().Add(new Paragraph("USO DE CFDI").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("MÉTODO DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CONDICIONES DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("FORMA DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("TIPO DE CAMBIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("USO DE CFDI").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("MÉTODO DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CONDICIONES DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("FORMA DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("TIPO DE CAMBIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
 
             // Segunda fila con los valores de la requisición
             table.AddCell(new Cell().Add(new Paragraph(compra.UsoCFDI).SetFont(font).SetFontSize(fontSize7)));
@@ -678,17 +684,17 @@ namespace AQUA_CORE.Servicios
             // Crear una tabla con las columnas necesarias
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1, 1, 1, 1, 1 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar encabezados
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CONCEPTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("NOTA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CANTIDAD").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("PRECIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE IVA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE TOTAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CONCEPTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("NOTA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CANTIDAD").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("PRECIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE IVA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE TOTAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
 
             foreach (var detcompra in detcompraList)
             {
@@ -783,15 +789,15 @@ namespace AQUA_CORE.Servicios
             // Crear una tabla con las columnas necesarias
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 3, 2, 2 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
 
             // Primera fila de la tabla (Encabezados)
-            table.AddHeaderCell(new Cell().Add(new Paragraph("USO DE CFDI").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("MÉTODO DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CONDICIONES DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("FORMA DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("USO DE CFDI").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("MÉTODO DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CONDICIONES DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("FORMA DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
 
             // Segunda fila con los valores de la recepcion
             table.AddCell(new Cell().Add(new Paragraph(recepcion.UsoCFDI).SetFont(font).SetFontSize(fontSize7)));
@@ -816,17 +822,17 @@ namespace AQUA_CORE.Servicios
             // Crear una tabla con las columnas necesarias
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1, 1, 1, 1, 1 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar encabezados
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CONCEPTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("NOTA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CANTIDAD").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("PRECIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE IVA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE TOTAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CONCEPTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("NOTA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CANTIDAD").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("PRECIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE IVA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE TOTAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
 
             foreach (var detrecep in detrecepList)
             {
@@ -925,15 +931,15 @@ namespace AQUA_CORE.Servicios
             // Crear una tabla con las columnas necesarias
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 3, 2, 2 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
 
             // Primera fila de la tabla (Encabezados)
-            table.AddHeaderCell(new Cell().Add(new Paragraph("USO DE CFDI").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("MÉTODO DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CONDICIONES DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("FORMA DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("USO DE CFDI").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("MÉTODO DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CONDICIONES DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("FORMA DE PAGO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
 
             // Segunda fila con los valores de la recepcion
             table.AddCell(new Cell().Add(new Paragraph(devolucion.UsoCFDI).SetFont(font).SetFontSize(fontSize7)));
@@ -958,17 +964,17 @@ namespace AQUA_CORE.Servicios
             // Crear una tabla con las columnas necesarias
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1, 1, 1, 1, 1 })).UseAllAvailableWidth();
             // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetTextAlignment(TextAlignment.CENTER)
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                                         .SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
             // Agregar encabezados
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CONCEPTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("NOTA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("CANTIDAD").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("PRECIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE IVA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE TOTAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(new DeviceRgb(132, 25, 2)).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CONCEPTO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("NOTA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("CANTIDAD").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("PRECIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE IVA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("IMPORTE TOTAL").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(new DeviceRgb(255, 255, 255))).SetBackgroundColor(color).SetBorder(Border.NO_BORDER));
 
             foreach (var detdevo in detdevoList)
             {

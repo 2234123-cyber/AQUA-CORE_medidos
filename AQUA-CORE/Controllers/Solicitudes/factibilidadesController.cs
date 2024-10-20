@@ -69,9 +69,7 @@ namespace YourNamespace.Controllers
         [HttpGet]
         public async Task<IActionResult> Create()
         {
-            var solicitud = await _repositorioSolicitudUsuario.ObtenerListado();
-            ViewBag.ID_Solicitud = solicitud;
-
+           
             var brigada = await _repositorioBrigada.ObtenerListado();
             ViewBag.ID_Brigada = brigada;
 
@@ -96,6 +94,8 @@ namespace YourNamespace.Controllers
             await _repositorioFactibilidad.CrearAsync(factibilidad);
 
             return RedirectToAction("Index");
+
+            return View(factibilidad);
         }
 
 
@@ -112,7 +112,6 @@ namespace YourNamespace.Controllers
             // Obtener los listados de catálogos necesarios para la vista
             ViewBag.ID_Tipo_Verificado = await _repositoriotipousuario.ObtenerListado();
             ViewBag.ID_Brigada = await _repositorioBrigada.ObtenerListado();
-            ViewBag.IDSolicitudUsuario = await _repositorioSolicitudUsuario.ObtenerListado();
             ViewBag.ID_Diametro_Toma = await _repositorioDiametro.ObtenerListado();
 
             return View(factibilidad);
@@ -128,14 +127,13 @@ namespace YourNamespace.Controllers
             // Obtener nuevamente los listados de catálogos por si el modelo no pasa las validaciones
             ViewBag.ID_Tipo_Verificado = await _repositoriotipousuario.ObtenerListado();
             ViewBag.ID_Brigada = await _repositorioBrigada.ObtenerListado();
-            ViewBag.IDSolicitudUsuario = await _repositorioSolicitudUsuario.ObtenerListado();
             ViewBag.ID_Diametro_Toma = await _repositorioDiametro.ObtenerListado();
-                   
-                    await _repositorioFactibilidad.ModificarAsync(factibilidad);
-                    return RedirectToAction(nameof(Index));
-                
-        }
 
+            factibilidad.Estado = "Activo";
+
+            await _repositorioFactibilidad.ModificarAsync(factibilidad);
+                    return RedirectToAction(nameof(Index));       
+        }
         
         public async Task<IActionResult> Details(int id)
         {
@@ -144,13 +142,13 @@ namespace YourNamespace.Controllers
 
             var tipousuario = await _repositoriotipousuario.ObtenerDetalleAsync((int)factibilidades.ID_Tipo_Verificado);
             var brigada = await _repositorioBrigada.ObtenerDetalleAsyncint((int)factibilidades.ID_Brigada);
-            var solicitudUsuario = await _repositorioSolicitudUsuario.ObtenerDetalleAsync((int)factibilidades.ID_Solicitud);
+            
             var diametro = await _repositorioDiametro.ObtenerDetalleAsync((int)factibilidades.ID_Diametro_Toma);
 
             // Asignar las descripciones obtenidas a ViewBag para usarlas en la vista
             ViewBag.TipoUsuario = tipousuario.Descripcion;
             ViewBag.Brigada = brigada.NOMBRE;
-            ViewBag.SolicitudUsuario = solicitudUsuario.solicitadopor;
+            
             ViewBag.Diametro = diametro.Descripcion;
 
             return View(factibilidades);
@@ -189,11 +187,12 @@ namespace YourNamespace.Controllers
         // GET: Factibilidades/GenerarReportePDF
         public async Task<IActionResult> GenerarReportePDFFactibilidades()
         {
-            IEnumerable<Factibilidad> factibilidades = await _repositorioFactibilidad.ObtenerListadoAsync();
-            List<Factibilidad> listadoFactibilidades = factibilidades.ToList();
+            // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
+            IEnumerable<Factibilidad> enumerableAlgoritmos = await _repositorioFactibilidad.ObtenerListadoAsync();
+            List<Factibilidad> listadoAlgoritmos = enumerableAlgoritmos.ToList();
 
             // Generar el reporte PDF
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoFactibilidades);
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoAlgoritmos);
 
             if (pdfBytes == null || pdfBytes.Length == 0)
             {
@@ -201,7 +200,7 @@ namespace YourNamespace.Controllers
             }
 
             // Retornar el PDF
-            return File(pdfBytes, "application/pdf", "ReporteFactibilidades.pdf");
+            return File(pdfBytes, "application/pdf", "Reporte_Factibilidades.pdf");
         }
 
         public async Task<IActionResult> ImprimirCatalogoExcel()

@@ -12,6 +12,7 @@ namespace AQUA_CORE.Models
         public int? ID_Solicitud { get; set; }
 
         [Display(Name = "Fecha de Inspección")]
+        [DataType(DataType.Date)]
         public DateTime Fecha_Inspeccion { get; set; }
 
         [Display(Name = "ID de Tipo Verificado")]
@@ -21,9 +22,11 @@ namespace AQUA_CORE.Models
         public int? ID_Brigada { get; set; }
 
         [Display(Name = "Fecha de Visita")]
+        [DataType(DataType.Date)]
         public DateTime? Visita { get; set; }
 
         [Display(Name = "Fecha de Visitas 2")]
+        [DataType(DataType.Date)]
         public DateTime? Visitas_2 { get; set; }
 
         [Display(Name = "ID de Diámetro Toma")]
@@ -60,10 +63,6 @@ namespace AQUA_CORE.Models
         [Required]
         [Display(Name = "ID Solicitud")]
         public int ID_Solicitud { get; set; }
-
-        [StringLength(100)]
-        [Display(Name = "Solicitado Por")]
-        public string solicitadopor { get; set; }
 
         [Required]
         [Display(Name = "Fecha de Inspección")]
