@@ -324,7 +324,8 @@ namespace AQUA_CORE.Servicios
                                  VALUES (@SolicitadoPor, @Parentesco, @IDComunidad, @IDEstadoPredio, @IDTipoUsuario, @IDTipoContrato, @Referencias, @Fecha, @FechaCompromiso, @IDRegimenFiscal, @NombrePropietario, @id_calle, @NoExt, @NoInt, @IDColonia, @IDMunicipio, @CP, @IDEstado, @IDPais, @IDMoneda, @IDFormaPago, @IDMetodoPago, @Status, @IDCondicionesPago, @Telefonouno, @Telefonodos, @RFC, @IDTipoIVA, @CuentaContable, @IDUsoCFDI, @idregion, @id_ruta, @Manzana, @Lote, @Ubicacion)";
 
                     solicitud.Fecha= DateTime.Now;
-                    string cadenafecha = solicitud.Fecha.Year.ToString()+"/"+ solicitud.Fecha.Month.ToString() +"/" + solicitud.Fecha.Day.ToString(); 
+                    string cadenafecha = solicitud.Fecha.Year.ToString()+"/"+ solicitud.Fecha.Month.ToString() +"/" + solicitud.Fecha.Day.ToString();
+                    string cadenafechac = solicitud.FechaCompromiso.Year.ToString() + "/" + solicitud.FechaCompromiso.Month.ToString() + "/" + solicitud.FechaCompromiso.Day.ToString();
 
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -337,7 +338,7 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@IDTipoContrato", solicitud.IDTipoContrato);
                         insertCommand.Parameters.AddWithValue("@Referencias", solicitud.Referencias);
                         insertCommand.Parameters.AddWithValue("@Fecha", cadenafecha);
-                        insertCommand.Parameters.AddWithValue("@FechaCompromiso", cadenafecha);
+                        insertCommand.Parameters.AddWithValue("@FechaCompromiso", cadenafechac);
                         insertCommand.Parameters.AddWithValue("@IDRegimenFiscal", solicitud.IDRegimenFiscal);
                         insertCommand.Parameters.AddWithValue("@NombrePropietario", solicitud.NombrePropietario);
                         insertCommand.Parameters.AddWithValue("@id_calle", solicitud.id_calle);

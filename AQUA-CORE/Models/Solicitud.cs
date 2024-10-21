@@ -41,7 +41,7 @@ public class Solicitud
     public DateTime Fecha { get; set; }
 
     [Required]
-    [Display(Name = "FechaCompromiso")]
+    [Display(Name = "Fecha Compromiso")]
     public DateTime FechaCompromiso { get; set; }
 
     [Required]
