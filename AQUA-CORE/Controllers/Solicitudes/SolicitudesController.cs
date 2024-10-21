@@ -8,6 +8,7 @@ using iText.IO.Image;
 using iText.Kernel.Colors;
 using iText.Kernel.Font;
 using iText.Kernel.Pdf;
+using iText.Kernel.Pdf.Colorspace;
 using iText.Layout;
 using iText.Layout.Borders;
 using iText.Layout.Element;
@@ -398,11 +399,11 @@ namespace AQUA_CORE.Controllers.Solicitudes
         public async Task<IActionResult> GenerarReportePDFSolicitudes()
         {
             // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
-            IEnumerable<Solicitud> enumerableAlgoritmos = await _repositorioSolicitud.ObtenerListado();
-            List<Solicitud> listadoAlgoritmos = enumerableAlgoritmos.ToList();
+            IEnumerable<Solicitud> enumerablesolicitudes = await _repositorioSolicitud.ObtenerListado();
+            List<Solicitud> listadosolicitudes = enumerablesolicitudes.ToList();
 
             // Generar el reporte PDF
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoAlgoritmos);
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadosolicitudes);
 
             if (pdfBytes == null || pdfBytes.Length == 0)
             {
@@ -459,7 +460,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 Document document = new Document(pdf, iText.Kernel.Geom.PageSize.LETTER);
 
                 //Ajustar el margen inferior para que no se superoponga con el pié dde página
-                document.SetMargins(30,50, 60, 20);
+                document.SetMargins(30, 50, 60, 20);
 
                 // Cargar la fuente
                 PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
@@ -477,11 +478,26 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 Image imagen = new Image(imageData);
 
                 // Ajustar la imagen
-                imagen.ScaleToFit(130, 90);
-                imagen.SetFixedPosition(1, 20, 680);
+                imagen.ScaleToFit(100, 70);
+                imagen.SetFixedPosition(1, 20, 700);
 
                 // Agregar la imagen al documento
                
+                document.Add(imagen);
+
+
+                // vuelve a copiar la image ahora en esta coordenada
+                imagen.ScaleToFit(80, 56);
+                imagen.SetFixedPosition(1, 20, 330);
+                document.Add(imagen);
+
+
+                // vuelve a copiar la image ahora en esta coordenada
+                imagen.ScaleToFit(80, 56);
+                imagen.SetFixedPosition(1, 20, 170);
+                document.Add(imagen);
+                // Agregar la imagen al documento
+
                 document.Add(imagen);
                 ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
                 int r = color.Red;
@@ -496,7 +512,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
                 // Crear una tabla con una columna
                 Table tableEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
-               
+
                 Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
                 tableEncabezado.AddHeaderCell(cell);
                 Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.DomicilioEmpresa}, {datosEmpresa.ColoniaEmpresa}, {datosEmpresa.CodPostalEmpresa}, {datosEmpresa.PoblacionEmpresa}").SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
@@ -507,11 +523,11 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 divEnc.SetFixedPosition(160, 700, 450);
                 document.Add(divEnc);
 
-    
+
                 // CARGAR LOS DATOS DE LA SOLICITUD
                 Table tablatitulo = new Table(UnitValue.CreatePointArray(new float[] { 600 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
 
-                tablatitulo.SetMarginTop ( 80f);
+                tablatitulo.SetMarginTop(80f);
                 var solicitud = await _repositorioSolicitud.ObtenerDetalleAsync(id);
                 var tipousuario = await _repositoriotipousuario.ObtenerDetalleAsync(solicitud.IDTipoUsuario);
                 var tipocontrtao = await _repositoriotipocontrato.ObtenerDetalleAsync(solicitud.IDTipoContrato);
@@ -524,12 +540,13 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 var pais = await _repositorioPaises.ObtenerDetalleAsync(solicitud.IDPais);
                 var estado = await _repositorioEstados.ObtenerDetalleAsync(solicitud.IDEstado);
 
-                Cell celdatitulo = new Cell().Add(new Paragraph("SOLICITUD NO "+ solicitud.IDSolicitud)).SetBorder(Border.NO_BORDER);
+                Cell celdatitulo = new Cell().Add(new Paragraph("SOLICITUD NO " + solicitud.IDSolicitud)).SetBorder(Border.NO_BORDER);
                 celdatitulo.SetFont(font);
-                celdatitulo.SetFontSize(fontSize:7);
+                celdatitulo.SetFontSize(fontSize: 7);
                 celdatitulo.SetBold();
                 celdatitulo.SetTextAlignment(TextAlignment.CENTER);
                 celdatitulo.SetBackgroundColor(ColordeReporte);
+                celdatitulo.SetFontColor(new DeviceRgb(255, 255, 255));
 
                 tablatitulo.AddHeaderCell(celdatitulo);
                 document.Add(tablatitulo);
@@ -539,24 +556,25 @@ namespace AQUA_CORE.Controllers.Solicitudes
                     .Add(new Text("Tipo de Usuario: ").SetBold().SetFontSize(fontSize: 6))
                     .Add(new Text(tipousuario.Descripcion))
                     .Add(new Text("          "))
-                    .Add(new Text("Tipo de Contrato: ").SetBold().SetFontSize(fontSize: 6)) 
+                    .Add(new Text("Tipo de Contrato: ").SetBold().SetFontSize(fontSize: 6))
                     .Add(new Text(tipocontrtao.Descripcion))
                     .Add(new Text("          "))
                     .Add(new Text("Estado del Predio: ").SetBold().SetFontSize(fontSize: 6))
-                    .Add(new Text(estadopredio.Descripcion)) 
-                    .Add(new Text("\n")); 
+                    .Add(new Text(estadopredio.Descripcion))
+                    .Add(new Text("\n"));
 
                 tablaSolicitud.AddCell(new Cell().Add(paragraph).SetFontSize(fontSize: 6).SetBorder(Border.NO_BORDER));
                 tablaSolicitud.AddCell(new Cell().Add(
                     new Paragraph()
-                        .Add(new Text("Nombre del propietario: ").SetBold()) 
+                        .Add(new Text("Nombre del propietario: ").SetBold())
                         .Add(new Text(solicitud.NombrePropietario))
+                      
                         .Add(new Text("          "))
-                        .Add(new Text("Parentesco: ").SetBold()) 
-                        .Add(new Text(solicitud.parentesco))
-                        .Add(new Text("          "))
-                        .Add(new Text("Solicitado por: ").SetBold()) 
+                        .Add(new Text("Solicitado por: ").SetBold())
                         .Add(new Text(solicitud.solicitadopor))
+                          .Add(new Text("          "))
+                        .Add(new Text("Parentesco: ").SetBold())
+                        .Add(new Text(solicitud.parentesco))
                         .Add(new Text("\n"))
                     )
                     .SetFont(font)
@@ -582,10 +600,10 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 tablaCentral.SetWidth(UnitValue.CreatePercentValue(90));
                 tablaCentral.SetHeight(150);
                 tablaCentral.SetHorizontalAlignment(HorizontalAlignment.LEFT);
-                
+
 
                 Border bordeCuadroCentral = new SolidBorder(ColorConstants.BLACK, 1f);
-                tablaCentral.SetBorder(bordeCuadroCentral); 
+                tablaCentral.SetBorder(bordeCuadroCentral);
 
 
                 Table tablaInterna = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
@@ -608,11 +626,11 @@ namespace AQUA_CORE.Controllers.Solicitudes
                     tablaInterna.AddCell(celdaTablaPequena);
                 }
 
-                            tablaCentral.AddCell(new Cell().Add(tablaInterna).SetBorder(Border.NO_BORDER));
+                tablaCentral.AddCell(new Cell().Add(tablaInterna).SetBorder(Border.NO_BORDER));
 
                 Table segundaTabla = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
                 segundaTabla.SetWidth(UnitValue.CreatePercentValue(100));
-                segundaTabla.SetHeight(UnitValue.CreatePercentValue(200)); 
+                segundaTabla.SetHeight(UnitValue.CreatePercentValue(200));
                 segundaTabla.SetHorizontalAlignment(HorizontalAlignment.LEFT);
                 segundaTabla.AddCell(new Cell().Add(
                     new Paragraph()
@@ -626,7 +644,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 segundaTabla.AddCell(new Cell().Add(
                     new Paragraph()
                         .Add(new Text("Regimen fiscal: ").SetBold())
-                        .Add(new Text(regimenfiscal.Descripcion)) 
+                        .Add(new Text(regimenfiscal.Descripcion))
                     )
                     .SetFont(font)
                     .SetFontSize(fontSize: 6)
@@ -707,8 +725,8 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
 
                 Table tablaTexto = new Table(UnitValue.CreatePercentArray(new float[] { 1 }))
-     .UseAllAvailableWidth().SetPadding(0).SetMargin(0)
-     .SetBorder(Border.NO_BORDER); // Sin borde para la tabla
+                 .UseAllAvailableWidth().SetPadding(0).SetMargin(0)
+                 .SetBorder(Border.NO_BORDER); // Sin borde para la tabla
 
                 Cell celdatexto = new Cell()
                     .SetBorder(Border.NO_BORDER) // Sin borde para la celda
@@ -745,11 +763,6 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 document.Add(tablaPrincipal);
                 document.Add(tablaTexto);
 
-                /////////////////------------------------------------------------------------------------------------------------------
-
-                Table tablaEncabezadoTitulo = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
-                tablaEncabezadoTitulo.SetMarginTop(5f);
-
                 Table tablaEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
 
                 Cell cellpunteado = new Cell().Add(new Paragraph("--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"))
@@ -763,69 +776,78 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
                 Cell cellEncabezado = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa))
                     .SetFont(font)
-                    .SetFontSize(5)
+                    .SetFontSize(8)
                     .SetBold()
                     .SetTextAlignment(TextAlignment.RIGHT)
-                    
+
                     .SetBorder(Border.NO_BORDER);
                 tablaEncabezado.AddCell(cellEncabezado);
 
                 Cell cellEncabezadoDomicilio = new Cell().Add(new Paragraph(datosEmpresa.DomicilioEmpresa + ", " + datosEmpresa.ColoniaEmpresa + ", " + datosEmpresa.CodPostalEmpresa + ", " + datosEmpresa.PoblacionEmpresa)
                     .SetFont(font)
-                    .SetFontSize(5)
+                    .SetFontSize(8)
                     .SetTextAlignment(TextAlignment.RIGHT))
                     .SetBorder(Border.NO_BORDER);
                 tablaEncabezado.AddCell(cellEncabezadoDomicilio);
 
                 Cell cellEncabezadoRFC = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa)
                     .SetFont(font)
-                    .SetFontSize(5)
+                    .SetFontSize(8)
                     .SetTextAlignment(TextAlignment.RIGHT))
                     .SetBorder(Border.NO_BORDER);
                 tablaEncabezado.AddCell(cellEncabezadoRFC);
 
-                tablaEncabezadoTitulo.AddCell(new Cell().Add(tablaEncabezado).SetTextAlignment(TextAlignment.RIGHT).SetBorder(Border.NO_BORDER));
 
-                            Table tablaDatos = new Table(UnitValue.CreatePercentArray(new float[] { 1 }))
+
+
+                Cell celdaSOLICITUD = new Cell()
+
+                    .Add(new Paragraph("SOLICITUD NO " + solicitud.IDSolicitud + "                       Fecha Solicitud: " + solicitud.Fecha.ToShortDateString()).SetBold()
+                        .SetFont(font)
+                        .SetFontSize(8)
+                        .SetBorder(Border.NO_BORDER)
+                        .SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tablaEncabezado.AddCell(celdaSOLICITUD);
+
+
+                document.Add(tablaEncabezado);
+
+                Table tablaDatos = new Table(UnitValue.CreatePercentArray(new float[] { 3, 1 }))
                 .UseAllAvailableWidth().SetPadding(0).SetMargin(0)
                 .SetBorder(Border.NO_BORDER);
 
+
                 Cell celdaDatos = new Cell()
-                    
-                    .Add(new Paragraph("SOLICITUD NO " + solicitud.IDSolicitud + "                                                                                                                                                                                                          Fecha Solicitud: " + solicitud.Fecha).SetBold()
-                        .SetFont(font)
-                        .SetFontSize(5)
-                        .SetBorder(Border.NO_BORDER)
-                        .SetTextAlignment(TextAlignment.LEFT))
+
+
+
                     .Add(new Paragraph("\n"))
                     .Add(new Paragraph()
-                        .Add(new Text("Nombre del propietario: ").SetBold().SetFontSize(5))
-                        .Add(new Text(solicitud.NombrePropietario + "      " + "       ").SetFontSize(5))
-                        .Add(new Text("Domicilio: ").SetBold().SetFontSize(5))
-                        .Add(new Text(calle.Nombre + " " + solicitud.NoExt + " " + solicitud.NoInt).SetFontSize(5)))
-                    .Add(new Paragraph()
-                        .Add(new Text("Colonia: ").SetBold().SetFontSize(5))
-                        .Add(new Text(colonia.NomAsentamiento + "     ").SetFontSize(5))
-                        .Add(new Text("Código Postal: ").SetBold().SetFontSize(5))
-                        .Add(new Text(solicitud.CP + "     ").SetFontSize(5))
-                        .Add(new Text("Teléfono: ").SetBold().SetFontSize(5))
-                        .Add(new Text(solicitud.Telefonouno).SetFontSize(5)))
-                    .Add(new Paragraph("\n"))
-                    .SetBorder(Border.NO_BORDER);
+                        .Add(new Text("Datos del propietario: \n").SetBold().SetFontSize(8))
+                        .Add(new Text(solicitud.NombrePropietario + "\n").SetFontSize(8))
+
+                        .Add(new Text(calle.Nombre + " " + solicitud.NoExt + solicitud.NoInt + "\n").SetFontSize(8))
+
+                        .Add(new Text(colonia.NomAsentamiento + " " + "CP: " + solicitud.CP + "  TEL: " + solicitud.Telefonouno + "\n").SetFontSize(8))
+
+
+                        )
+
+
+
+                    .SetBorder(Border.NO_BORDER)
+                    .SetTextAlignment(TextAlignment.LEFT);
 
                 tablaDatos.AddCell(celdaDatos).SetBorder(Border.NO_BORDER);
-                tablaDatos.SetMarginTop(0);
 
-                Table tablarecibo = new Table(UnitValue.CreatePercentArray(new float[] { 1 }))
-                    .UseAllAvailableWidth().SetPadding(0).SetMargin(0)
-                    .SetBorder(Border.NO_BORDER);
+
 
 
                 Cell celdaRecibo = new Cell()
-                    .SetBorder(Border.NO_BORDER) 
+                    .SetBorder(Border.NO_BORDER)
                     .Add(new Paragraph()
                         .Add(new Text("Fecha Compromiso: ").SetBold().SetFontSize(5))
-                        .Add(new Text(solicitud.FechaCompromiso + "      ").SetFontSize(5))
+                        .Add(new Text(solicitud.FechaCompromiso.ToShortDateString() + "      ").SetFontSize(5))
                         .Add(new Tab())
                         .Add(new Tab())
                         .Add(new Tab())
@@ -834,142 +856,69 @@ namespace AQUA_CORE.Controllers.Solicitudes
                         .Add(new Tab())
                         .Add(new Text("Recibo        ____ / ____ / ____      ")
                         .SetBold()
-                        .SetFontSize(5))
+                        .SetFontSize(8))
                         .SetFont(font)
-                        .SetFontSize(5)
+
                         .SetTextAlignment(TextAlignment.LEFT)
                         .SetBorder(Border.NO_BORDER)) // Sin borde para el párrafo
-                        .Add(new Paragraph("\n").SetBorder(Border.NO_BORDER)) // Sin borde para el salto de línea
-                    .Add(new Paragraph()
-                    .Add(new Text("Comerzialización                                                                                                                  __________________           __________________")
-                        .SetBold()
-                        .SetFontSize(5))
-                        .SetBorder(Border.NO_BORDER)); // Sin borde para el párrafo adicional
+                        .Add(new Paragraph("\n").SetBorder(Border.NO_BORDER)); // Sin borde para el salto de línea
 
-                tablarecibo.AddCell(celdaRecibo).SetBorder(Border.NO_BORDER); // Sin borde para la celda añadida
-                tablarecibo.SetMarginTop(0);
+
+                tablaDatos.AddCell(celdaRecibo).SetBorder(Border.NO_BORDER); // Sin borde para la celda añadida
+
+
+                document.Add(tablaDatos);
 
                 Table tablacontra = new Table(UnitValue.CreatePercentArray(new float[] { 1 }))
                     .UseAllAvailableWidth().SetPadding(0).SetMargin(0)
                     .SetBorder(Border.NO_BORDER); // Sin borde para la tabla
 
+                Cell celdaContralineas = new Cell()
+                .SetBorder(Border.NO_BORDER) // Sin borde para la celda
+                .Add(new Paragraph()
+                    .Add(new Text(" ________________                          ________________")
+                        .SetBold()
+                        .SetFontSize(5))
+                    .SetTextAlignment(TextAlignment.CENTER)
+                    .SetBorder(Border.NO_BORDER)); // Sin borde para el párrafo
+
+
                 Cell celdaContra = new Cell()
                     .SetBorder(Border.NO_BORDER) // Sin borde para la celda
                     .Add(new Paragraph()
-                        .Add(new Text("    Contratación                            Área Técnica")
+                        .Add(new Text(" Contratación                            Área Técnica")
                             .SetBold()
                             .SetFontSize(5))
                         .SetTextAlignment(TextAlignment.CENTER)
                         .SetBorder(Border.NO_BORDER)); // Sin borde para el párrafo
-
+                tablacontra.AddCell(celdaContralineas).SetBorder(Border.NO_BORDER); // Sin borde para la celda añadida
                 tablacontra.AddCell(celdaContra).SetBorder(Border.NO_BORDER); // Sin borde para la celda añadida
                 tablacontra.SetMarginTop(0);
                 celdaDatos.SetMarginTop(0);
-                celdatitulo.SetMarginTop(0);
+
                 tablaSolicitud.SetMarginTop(0);
 
-                document.Add(tablaEncabezadoTitulo);
-                document.Add(tablaDatos);
-                document.Add(tablarecibo);
+
+
+
                 document.Add(tablacontra);
-                document.SetMargins(10, 10, 10, 10); // Márgenes más pequeños
+                // Márgenes más pequeños
 
                 ////////---------------------------------------------------------------------------
 
-                // Tabla original
-                Table tablaEncabezadoo = new Table(UnitValue.CreatePercentArray(new float[] { 1 }))
-                    .UseAllAvailableWidth().SetPadding(0).SetMargin(0);
-                tablaEncabezado.SetMarginTop(5f);
-
-               
                 tablaEncabezado.AddCell(cellpunteado);
-                Cell cellEncabezadoo = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa))
-                    .SetFont(font)
-                    .SetFontSize(6)
-                    .SetBold()
-                    .SetTextAlignment(TextAlignment.RIGHT)
-                    .SetBorder(Border.NO_BORDER);
 
                 tablaEncabezado.AddCell(cellEncabezado);
-
-                Cell cellEncabezadoDomicilioo = new Cell().Add(new Paragraph(datosEmpresa.DomicilioEmpresa + ", " + datosEmpresa.ColoniaEmpresa + ", " + datosEmpresa.CodPostalEmpresa + ", " + datosEmpresa.PoblacionEmpresa)
-                    .SetFont(font)
-                    .SetFontSize(5)
-                    .SetTextAlignment(TextAlignment.RIGHT))
-                    .SetBorder(Border.NO_BORDER);
                 tablaEncabezado.AddCell(cellEncabezadoDomicilio);
 
-                Cell cellEncabezadoRFCC = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa)
-                    .SetFont(font)
-                    .SetFontSize(5)
-                    .SetTextAlignment(TextAlignment.RIGHT))
-                    .SetBorder(Border.NO_BORDER);
                 tablaEncabezado.AddCell(cellEncabezadoRFC);
 
-                // Segunda tabla original
-                Table tablaDatoss = new Table(UnitValue.CreatePercentArray(new float[] { 1 }))
-                    .UseAllAvailableWidth().SetPadding(0).SetMargin(0)
-                    .SetBorder(Border.NO_BORDER);
 
-                Cell celdaDatoss = new Cell()
-                    .Add(new Paragraph()
-                        .Add(new Text("Colonia: ").SetBold().SetFontSize(5))
-                        .Add(new Text(colonia.NomAsentamiento + "     ").SetFontSize(5))
-                        .Add(new Text("Código Postal: ").SetBold().SetFontSize(5))
-                        .Add(new Text(solicitud.CP + "     ").SetFontSize(5))
-                        .Add(new Text("Teléfono: ").SetBold().SetFontSize(5))
-                        .Add(new Text(solicitud.Telefonouno).SetFontSize(5)))
-                    .Add(new Paragraph("\n"))
-                    .Add(new Paragraph("SOLICITUD NO " + solicitud.IDSolicitud + "                                                                                                                                                                                                          Fecha Solicitud: " + solicitud.Fecha).SetBold()
-                        .SetFont(font)
-                        .SetFontSize(5)
-                        .SetBorder(Border.NO_BORDER)
-                        .SetTextAlignment(TextAlignment.LEFT))
-                    .Add(new Paragraph("\n"))
-                    .Add(new Paragraph()
-                        .Add(new Text("Nombre del propietario: ").SetBold().SetFontSize(5))
-                        .Add(new Text(solicitud.NombrePropietario + "      " + "       ").SetFontSize(5))
-                        .Add(new Text("Domicilio: ").SetBold().SetFontSize(5))
-                        .Add(new Text(calle.Nombre + " " + solicitud.NoExt + " " + solicitud.NoInt).SetFontSize(5)))
-                    .SetBorder(Border.NO_BORDER);
+                tablaEncabezado.AddCell(celdaSOLICITUD);
 
-                tablaDatos.AddCell(celdaDatos).SetBorder(Border.NO_BORDER);
-                tablaDatos.SetMarginTop(0);
+                document.Add(tablaEncabezado);
 
-                // Tercera tabla original
-                Table tablareciboo = new Table(UnitValue.CreatePercentArray(new float[] { 1 }))
-                    .UseAllAvailableWidth().SetPadding(0).SetMargin(0)
-                    .SetBorder(Border.NO_BORDER);
-
-                Cell celdaReciboo = new Cell()
-                    .SetBorder(Border.NO_BORDER)
-                    .Add(new Paragraph()
-                        .Add(new Text("Fecha Compromiso: ").SetBold().SetFontSize(5))
-                        .Add(new Text(solicitud.FechaCompromiso + "      ").SetFontSize(5))
-                        .Add(new Tab())
-                        .Add(new Tab())
-                        .Add(new Tab())
-                        .Add(new Tab())
-                        .Add(new Tab())
-                        .Add(new Tab())
-                        .Add(new Text("")
-                        .SetBold()
-                        .SetFontSize(5))
-                        .SetFont(font)
-                        .SetFontSize(5)
-                        .SetTextAlignment(TextAlignment.LEFT)
-                        .SetBorder(Border.NO_BORDER))
-                    .Add(new Paragraph("\n").SetBorder(Border.NO_BORDER))
-                    .Add(new Paragraph()
-                        .Add(new Text("Usuario                                                                                                                                                         _____________________")
-                        .SetBold()
-                        .SetFontSize(5))
-                        .SetTextAlignment(TextAlignment.LEFT)
-                        .SetBorder(Border.NO_BORDER));
-
-                tablareciboo.AddCell(celdaReciboo).SetBorder(Border.NO_BORDER);
-                tablareciboo.SetMarginTop(0);
-
+                document.Add(tablaDatos);
                 // Cuarta tabla original
                 Table tablaContraa = new Table(UnitValue.CreatePercentArray(new float[] { 1 }))
                     .UseAllAvailableWidth().SetPadding(0).SetMargin(0)
@@ -989,9 +938,9 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 tablaContraa.SetMarginTop(0);
 
                 // Agregar todas las tablas al documento
-                document.Add(tablaEncabezado);
-                document.Add(tablaDatos);
-                document.Add(tablareciboo);
+
+
+
                 document.Add(tablaContraa);
 
 
@@ -1005,8 +954,278 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 byte[] pdfBytes = ms.ToArray();
                 return File(pdfBytes, "application/pdf", "Solicitud No " + id + ".pdf");
             }
-            
-           
+        }
+
+
+
+            [HttpGet]
+            public async Task<IActionResult> GenerarFactibilidadPDf(int IDSolicitud)
+            {
+                using (MemoryStream ms = new MemoryStream())
+                {
+                    PdfWriter writer = new PdfWriter(ms);
+                    PdfDocument pdf = new PdfDocument(writer);
+                    Document document = new Document(pdf, iText.Kernel.Geom.PageSize.LETTER);
+
+                    //Ajustar el margen inferior para que no se superoponga con el pié dde página
+                    document.SetMargins(30, 50, 60, 20);
+
+                    // Cargar la fuente
+                    PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+
+                    var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+
+                    if (datosEmpresa.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
+                    {
+                        // Si el logo no se carga correctamente
+                        return null;
+                    }
+
+                    // Cargar la imagen desde el repositorio centralizado de los datos de la empresa
+                    ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
+                    Image imagen = new Image(imageData);
+
+                    // Ajustar la imagen
+                    imagen.ScaleToFit(130, 90);
+                    imagen.SetFixedPosition(1, 20, 680);
+
+                    // Agregar la imagen al documento
+
+                    document.Add(imagen);
+                    ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
+                    int r = color.Red;
+                    int g = color.Green;
+                    int b = color.Blue;
+                    DeviceRgb ColordeReporte = new DeviceRgb(r, g, b);
+
+
+                    float fontSize12 = 12;
+                    float fontSize10 = 10;
+                    float fontSize8 = 8;
+
+                    // Crear una tabla con una columna
+                    Table tableEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
+
+                    Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                    tableEncabezado.AddHeaderCell(cell);
+                    Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.DomicilioEmpresa}, {datosEmpresa.ColoniaEmpresa}, {datosEmpresa.CodPostalEmpresa}, {datosEmpresa.PoblacionEmpresa}").SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                    tableEncabezado.AddHeaderCell(cell2);
+                    Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                    tableEncabezado.AddHeaderCell(cell3);
+                    Div divEnc = new Div().Add(tableEncabezado);
+                    divEnc.SetFixedPosition(160, 700, 450);
+                    document.Add(divEnc);
+
+
+                    // CARGAR LOS DATOS DE LA SOLICITUD
+                    Table tablatitulo = new Table(UnitValue.CreatePointArray(new float[] { 600 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
+
+                    tablatitulo.SetMarginTop(80f);
+                    var solicitud = await _repositorioSolicitud.ObtenerDetalleAsync(IDSolicitud);
+                    var tipousuario = await _repositoriotipousuario.ObtenerDetalleAsync(solicitud.IDTipoUsuario);
+                    var tipocontrtao = await _repositoriotipocontrato.ObtenerDetalleAsync(solicitud.IDTipoContrato);
+                    var estadopredio = await _repositorioestadoredio.ObtenerDetalleAsync(solicitud.IDEstadoPredio);
+                    var regimenfiscal = await _repositorioRegimenFiscal.ObtenerDetalleAsync(solicitud.IDRegimenFiscal);
+                    var calle = await _repositoriocalle.ObtenerDetalleAsync(solicitud.id_calle);
+                    var colonia = await _repositorioColonias.ObtenerDetalleAsync(solicitud.IDColonia);
+                    var comunidad = await _repositoriocomunidades.ObtenerDetalleAsync(solicitud.IDComunidad);
+                    var municipio = await _repositorioMunicipio.ObtenerDetalleAsync(solicitud.IDMunicipio);
+                    var pais = await _repositorioPaises.ObtenerDetalleAsync(solicitud.IDPais);
+                    var estado = await _repositorioEstados.ObtenerDetalleAsync(solicitud.IDEstado);
+
+                    Cell celdatitulo = new Cell().Add(new Paragraph("ESTUDIO DE FACTIBILIDAD PARA SOLICITUD NO " + solicitud.IDSolicitud)).SetBorder(Border.NO_BORDER);
+                    celdatitulo.SetFont(font);
+                    celdatitulo.SetFontSize(fontSize: 7);
+                    celdatitulo.SetBold();
+                    celdatitulo.SetTextAlignment(TextAlignment.CENTER);
+                    celdatitulo.SetBackgroundColor(ColordeReporte);
+                    celdatitulo.SetFontColor(new DeviceRgb(255, 255, 255));
+
+                    tablatitulo.AddHeaderCell(celdatitulo);
+                    document.Add(tablatitulo);
+                    Table tablaSolicitud = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
+                    tablaSolicitud.SetMarginTop(20f);
+                    Paragraph paragraph = new Paragraph()
+                        .Add(new Text("Tipo de Usuario: ").SetBold().SetFontSize(fontSize: 6))
+                        .Add(new Text(tipousuario.Descripcion))
+                        .Add(new Text("          "))
+                        .Add(new Text("Tipo de Contrato: ").SetBold().SetFontSize(fontSize: 6))
+                        .Add(new Text(tipocontrtao.Descripcion))
+                        .Add(new Text("          "))
+                        .Add(new Text("Estado del Predio: ").SetBold().SetFontSize(fontSize: 6))
+                        .Add(new Text(estadopredio.Descripcion))
+                        .Add(new Text("\n"));
+
+                    tablaSolicitud.AddCell(new Cell().Add(paragraph).SetFontSize(fontSize: 6).SetBorder(Border.NO_BORDER));
+                    tablaSolicitud.AddCell(new Cell().Add(
+                        new Paragraph()
+                        .Add(new Text("Nombre del propietario: ").SetBold())
+                        .Add(new Text(solicitud.NombrePropietario))
+
+                        .Add(new Text("          "))
+                        .Add(new Text("Solicitado por: ").SetBold())
+                        .Add(new Text(solicitud.solicitadopor))
+                          .Add(new Text("          "))
+                        .Add(new Text("Parentesco: ").SetBold())
+                        .Add(new Text(solicitud.parentesco))
+                        .Add(new Text("\n"))
+                    )
+                        .SetFont(font)
+                        .SetFontSize(fontSize: 6)
+                        .SetBorder(Border.NO_BORDER));
+
+                    document.Add(tablaSolicitud);
+
+                    document.Close();
+                    byte[] pdfBytes = ms.ToArray();
+                    return File(pdfBytes, "application/pdf", "Factibilidad para solictud No " + IDSolicitud + ".pdf");
+                }
+
+          
+            }
+
+        
+
+        private async Task ImprimeListado( List<Solicitud> SolicitudList)
+        {
+
+
+            using (MemoryStream ms = new MemoryStream())
+            {
+                PdfWriter writer = new PdfWriter(ms);
+                PdfDocument pdf = new PdfDocument(writer);
+                Document document = new Document(pdf, iText.Kernel.Geom.PageSize.LETTER);
+
+                //Ajustar el margen inferior para que no se superoponga con el pié dde página
+                document.SetMargins(50, 50, 70, 50);
+
+                // Cargar la fuente
+                PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+
+                if (datosEmpresa.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
+                {
+                    // Si el logo no se carga correctamente
+                    return;
+                }
+
+                // Cargar la imagen desde el repositorio centralizado de los datos de la empresa
+                ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
+                Image imagen = new Image(imageData);
+
+                // Ajustar la imagen
+                imagen.ScaleToFit(140, 100);
+                imagen.SetFixedPosition(1, 20, 680);
+
+                // Agregar la imagen al documento
+                ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
+                document.Add(imagen);
+                int r = color.Red;
+                int g = color.Green;
+                int b = color.Blue;
+                DeviceRgb ColordeReporte = new DeviceRgb(r, g, b);
+
+                // Definir el tamaño de la fuente
+               
+                float fontSize12 = 12;
+                float fontSize10 = 10;
+                float fontSize8 = 8;
+                float fontSize6 = 6;
+                float fontSize7 = 7;
+
+                // Crear una tabla con una columna
+
+                Table tableTitulo = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1 })).UseAllAvailableWidth();
+
+                // Agregar los encabezados de está tabla en particular
+                Cell cell = new Cell().Add(new Paragraph("").SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+                tableTitulo.AddHeaderCell(cell);
+
+
+                Cell cell2 = new Cell().Add(new Paragraph("Listado de Solicitudes").SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+                tableTitulo.AddHeaderCell(cell2);
+
+                String fechaActual = DateTime.Now.ToLongDateString();
+
+                Cell cell3 = new Cell().Add(new Paragraph($"Fecha de impresión: {fechaActual}").SetFont(font).SetFontSize(fontSize6).SetTextAlignment(TextAlignment.LEFT)).SetBorder(Border.NO_BORDER); // Centrando el texto
+                cell3.SetHorizontalAlignment(HorizontalAlignment.LEFT);
+                tableTitulo.AddHeaderCell(cell3);
+
+
+                // Se crea un contenedor al que se agrega la tabka y despues se agrega el contenedor al documento
+                Div divTit = new Div().Add(tableTitulo);
+                divTit.SetFixedPosition(20, 640, 600); // X, Y, Width (ajustar según sea necesario)
+
+                document.Add(divTit);
+
+
+                // Definir el tamaño de la fuente
+
+
+                // Espacio para evitar superposición
+                document.Add(new Paragraph("\n").SetFontSize(12));
+                document.Add(new Paragraph("\n").SetFontSize(12));
+                document.Add(new Paragraph("\n").SetFontSize(12));
+                document.Add(new Paragraph("\n").SetFontSize(12));
+                document.Add(new Paragraph("\n").SetFontSize(12));
+                document.Add(new Paragraph("\n").SetFontSize(12));
+
+
+                // Crear una tabla con tres columnas
+                // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+                Table table = new Table(UnitValue.CreatePointArray(new float[] { 40, 60, 150, 150, 70, 70, 70 }))
+                .SetMarginLeft(10)
+                .SetMarginRight(10)
+                .UseAllAvailableWidth();
+
+                // Encabezados
+                Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
+                                            .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+
+
+                // Agregar los encabezados de está tabla en particular
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NO")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("FECHA")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NOMBRE PROPIETARIO")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("DIRECCION")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("COLONIA")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("COMUNIDAD")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("STATUS")));
+
+
+
+
+                // Añadir las filas con los datos de la lista
+                foreach (var solicitud in SolicitudList)
+                {
+                    table.AddCell(new Cell().Add(new Paragraph(solicitud.IDSolicitud.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(solicitud.Fecha.ToShortDateString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(solicitud.NombrePropietario.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    var calle = await _repositoriocalle.ObtenerDetalleAsync(solicitud.id_calle);
+
+                    var colonia = await _repositorioColonias.ObtenerDetalleAsync(solicitud.IDColonia);
+                    var comunidad = await _repositoriocomunidades.ObtenerDetalleAsync(solicitud.IDComunidad);
+
+
+
+                    table.AddCell(new Cell().Add(new Paragraph($"{calle.Nombre} / {solicitud.NoExt} / {solicitud.NoInt}").SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+
+                    table.AddCell(new Cell().Add(new Paragraph(colonia.NomAsentamiento.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    
+
+
+                    table.AddCell(new Cell().Add(new Paragraph(comunidad.comunidad).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(solicitud.Status.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+
+                    table.StartNewRow();
+                }
+
+                document.Add(table);
+
+            }
+
         }
 
     }

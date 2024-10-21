@@ -24,7 +24,7 @@ builder.Services.AddTransient<IPdfServicioCompras, PdfServicioCompras>();
 builder.Services.AddTransient<IRepositorioRegion, RepositorioRegion>();
 builder.Services.AddTransient<IRepositorioAlgoritmos, RepositorioAlgoritmo>();
 builder.Services.AddTransient<IRepositorioSectores, RepositorioSectores>();
-builder.Services.AddTransient<IRepositorioFuentesAbastecimiento, RepositorioFuentesAbastecimiento>();
+builder.Services.AddTransient<IRepositoriofuenteAbastecimiento, RepositoriofuenteAbastecimiento>();
 builder.Services.AddTransient<IRepositorioSituacion, RepositorioSituacion>();
 builder.Services.AddSingleton<IRespositorioDatosEmpresa, RepositorioDatosEmpresa>();
 builder.Services.AddTransient<IRepositorioComunidades, RepositorioComunidad>();

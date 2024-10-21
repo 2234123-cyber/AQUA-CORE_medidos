@@ -31,6 +31,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Remove="Controllers\FuentesAbastecimientoController.cs" />
+    <Compile Remove="Models\FuentesAbastecimiento.cs" />
     <Compile Remove="Servicios\Class.cs" />
     <Compile Remove="Views\CComunidades.cs" />
 
