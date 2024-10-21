@@ -258,20 +258,22 @@ namespace AQUA_CORE.Controllers
                                 foreach (Detrequisicion d in rutaDetalle)
                                 {
                                     decimal existencia = 0;
+                                    decimal apartado = 0;
+                                    decimal porllegar = 0;
                                     var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(c.IDConcepto, d.IDAlmacen);
                                     //crear o editar el Inventario
+                                   
                                     try
                                     {
-                                        if (inventario != null) // modificar inventario
+                                        if (inventario!=null)
                                         {
                                             existencia = inventario.Existencia;
-
-                                            
-
-                                           
+                                            apartado = inventario.Apartado;
+                                            porllegar = inventario.PorLlegar;
                                         }
-                                        else//crear inventario
+                                        if (inventario == null) // modificar inventario
                                         {
+                                          
                                             InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
                                             {
 
@@ -294,18 +296,20 @@ namespace AQUA_CORE.Controllers
                                     MovimientosKardex movimientos = new MovimientosKardex
                                     {
 
-                                        Fecha = DateTime.Now,
+                                        FechaMovimiento = DateTime.Now,
                                         IDConcepto = d.IDConcepto,
                                         Accion = "Creación Requisición",
-                                        cantidad = d.Cantidad,
+                                        Cantidad = d.Cantidad,
                                         Documento = "Requisición",
                                         NoDocumento = nuevoRegistro,
-                                        Lote = "",
                                         IDAlmacen = d.IDAlmacen,
                                         TipoOperacion = "N/A",
-                                        acumulado = existencia,
+                                        Existencia = existencia,
+                                        Apartado = apartado,
+                                        PorLlegar = porllegar,
                                         observacion = "",
-                                        Usuario=userId
+                                        Usuario = userId
+
 
                                     };
 
@@ -421,14 +425,20 @@ namespace AQUA_CORE.Controllers
                     {
                         if (concepto.CtrlInventario)
                         {
-                         
-                          
-                                decimal existencia = 0;
-                                var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(d.IDConcepto, d.IDAlmacen);
-                                //crear o editar el Inventario
-                                try
+                            decimal existencia = 0;
+                            decimal apartado = 0;
+                            decimal porllegar = 0;
+                            var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(d.IDConcepto, d.IDAlmacen);
+                            //crear o editar el Inventario
+                            try
+                            {
+                                if (inventario != null)
                                 {
-                                    if (inventario == null) // modificar inventario
+                                    existencia = inventario.Existencia;
+                                    apartado = inventario.Apartado;
+                                    porllegar = inventario.PorLlegar;
+                                }
+                                if (inventario == null) // modificar inventario
                                     {
                                       
                                         InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
@@ -448,32 +458,34 @@ namespace AQUA_CORE.Controllers
                                 {
                                     existencia = inventario.Existencia;
                                 }
-                                }
-                                catch (Exception er)
-                                {
+                            }
+                            catch (Exception er)
+                            {
 
-                                }
+                            }
 
-                                MovimientosKardex movimientos = new MovimientosKardex
-                                {
+                            MovimientosKardex movimientos = new MovimientosKardex
+                            {
 
-                                    Fecha = DateTime.Now,
-                                    IDConcepto = d.IDConcepto,
-                                    Accion = "Cancelación Requisición",
-                                    cantidad = d.Cantidad,
-                                    Documento = "Requisición",
-                                    NoDocumento = d.IDRequisicion,
-                                    Lote = "",
-                                    IDAlmacen = d.IDAlmacen,
-                                    TipoOperacion = "N/A",
-                                    acumulado = existencia,
-                                    observacion = "",
-                                    Usuario = userId
+                                FechaMovimiento = DateTime.Now,
+                                IDConcepto = d.IDConcepto,
+                                Accion = "Cancelación Requisición",
+                                Cantidad = d.Cantidad,
+                                Documento = "Requisición",
+                                NoDocumento = d.IDRequisicion,
+                                IDAlmacen = d.IDAlmacen,
+                                TipoOperacion = "N/A",
+                                Existencia = existencia,
+                                Apartado = apartado,
+                                PorLlegar = porllegar,
+                                observacion = "",
+                                Usuario = userId
 
-                                };
 
-                                //listaresultado.Add(elementoSelect);
-                                await _repositorioKardex.CrearAsync(movimientos);
+                            };
+
+                            //listaresultado.Add(elementoSelect);
+                            await _repositorioKardex.CrearAsync(movimientos);
                             
                         }
 

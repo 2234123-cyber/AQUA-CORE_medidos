@@ -19,8 +19,8 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<detordencompra>> ObtenerListado(int id);
         
         Task ModificarAsync(detordencompra objdetordencompra);
-        Task<detordencompra> ObtenerDetalleAsync(string iddetordencompra);
-        Task EliminarAsync(string id);
+        Task<detordencompra> ObtenerDetalleAsync(int iddetordencompra);
+        Task EliminarAsync(int id);
 
        
 
@@ -100,8 +100,7 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO detordencompra ( IDOrdenCompra, IDConcepto, Cantidad, Costo,CantidadPedida,Descuento,Importe,IVA,ImporteIva,ImporteTotal,Nota,Suministro,Status,IDDetExterna,IDAlmacen) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14,@Value15,@Value16)" +
-                    "   SELECT LAST_INSERT_ID();"
+                string insertQuery = "INSERT INTO detordencompra ( IDOrdenCompra, IDConcepto, Cantidad, Costo,CantidadPedida,Descuento,Importe,IVA,ImporteIva,ImporteTotal,Nota,Suministro,Status,IDDetExterna,IDAlmacen) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14,@Value15,@Value16);  SELECT LAST_INSERT_ID();"
                     ;
                 // Agregar @values según sea el caso
 
@@ -179,7 +178,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-        public async Task<detordencompra> ObtenerDetalleAsync(string iddetordencompra)
+        public async Task<detordencompra> ObtenerDetalleAsync(int iddetordencompra)
         {
             detordencompra detordencompraDetalle = null;
 
@@ -233,7 +232,7 @@ namespace AQUA_CORE.Servicios
             return detordencompraDetalle;
         }
 
-        public async Task EliminarAsync(string id)
+        public async Task EliminarAsync(int id)
         {
             try
             {

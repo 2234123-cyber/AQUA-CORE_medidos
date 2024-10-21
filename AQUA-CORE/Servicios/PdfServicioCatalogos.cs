@@ -38,12 +38,17 @@ namespace AQUA_CORE.Servicios
         private readonly IRepositorioMoneda _repositorioMoneda;
         private readonly IRepositorioUsuario _repositoriousuario;
         private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
+        private readonly IRepositorioSolicitudUsuario _repositorioSolicitudUsuario;
+        private readonly IRepositorioTipoUsuario _repositoriotipousuario;
+
+
+
 
         private DeviceRgb ColordeReporte;
 
         public PdfServicioCatalogos(IRespositorioDatosEmpresa repositorioEmpresa, IRepositorioEstados repositorioEstados, IRepositorioCalle repositorioCalle, IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioMetodoPago repositorioMetodoPago,
             IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
-            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuario repositorioUsuario, IRepositorioUsoCFDI repositorioUsoCFDI)
+            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuario repositorioUsuario, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioSolicitudUsuario repositorioSolicitudUsuario, IRepositorioTipoUsuario repositoriotipousuario )
         {
 
 
@@ -60,8 +65,10 @@ namespace AQUA_CORE.Servicios
             _repositorioMoneda = repositorioMoneda;
             _repositoriousuario = repositorioUsuario;
             _repositorioUsoCFDI = repositorioUsoCFDI;
-            
-        }
+            _repositoriotipousuario = repositoriotipousuario;
+            _repositorioSolicitudUsuario = repositorioSolicitudUsuario;
+
+    }
 
 
         public async Task<byte[]> CreatePdfAsyncItext7<T>(List<T> data)
@@ -289,6 +296,11 @@ namespace AQUA_CORE.Servicios
                     case nameof(Solicitud):
                         AddTituloContent(document, "Listado de Solicitudes");
                         await AddSolicitudContentAsync(document, data.Cast<Solicitud>().ToList());
+                        break;
+
+                    case nameof(Factibilidad):
+                        AddTituloContent(document, "Listado de Factibilidades");
+                        await AddFactibilidadesContentAsync(document, data.Cast<Factibilidad>().ToList());
                         break;
 
 
@@ -2297,7 +2309,57 @@ AddClientesContent(Document document, List<Cliente> ClientesList)
 
         }
 
+        private async Task AddFactibilidadesContentAsync(Document document, List<Factibilidad> FactibilidadList)
+        {
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize8 = 8;
+            float fontSize7 = 7;
 
+            // Espacio para evitar superposición
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+
+
+            // Crear una tabla con tres columnas
+            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+            Table table = new Table(UnitValue.CreatePointArray(new float[] { 80, 120, 150, 150, 100 }))
+           .SetMarginLeft(10)
+           .SetMarginRight(10)
+           .UseAllAvailableWidth();
+
+            // Encabezados
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
+                                        .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+
+
+            // Agregar los encabezados de está tabla en particular
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("SOLICITTUD")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("FECHA INSPECCION")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("TIPO VERIFICADO")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("ESTADO")));
+            // Añadir las filas con los datos de la lista
+            foreach (var factibilidad in FactibilidadList)
+            {
+                table.AddCell(new Cell().Add(new Paragraph(factibilidad.ID_Factibilidades.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(factibilidad.ID_Solicitud.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(factibilidad.Fecha_Inspeccion.ToShortDateString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                var tipoUsuarios = await _repositoriotipousuario.ObtenerDetalleAsync((int)factibilidad.ID_Tipo_Verificado);
+                table.AddCell(new Cell().Add(new Paragraph(tipoUsuarios.Descripcion).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(factibilidad.Estado).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+
+                table.StartNewRow();
+            }
+
+            document.Add(table);
+
+        }
 
 
     }

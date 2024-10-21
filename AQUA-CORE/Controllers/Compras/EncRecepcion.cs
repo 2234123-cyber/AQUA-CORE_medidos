@@ -507,11 +507,19 @@ namespace AQUA_CORE.Controllers
                         if (concepto.CtrlInventario)
                         {
                             decimal existencia = 0;
+                            decimal apartado = 0;
+                            decimal porllegar = 0;
                             var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(d.IDConcepto, d.IDAlmacen);
 
                             // Crear o editar el Inventario
                             try
                             {
+                                if (inventario != null)
+                                {
+                                    existencia = inventario.Existencia;
+                                    apartado = inventario.Apartado;
+                                    porllegar = inventario.PorLlegar;
+                                }
                                 if (inventario == null) // Si no existe, crear inventario
                                 {
                                     InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
@@ -543,18 +551,20 @@ namespace AQUA_CORE.Controllers
                             // Crear el movimiento en el kardex
                             MovimientosKardex movimientos = new MovimientosKardex
                             {
-                                Fecha = DateTime.Now,
+                                FechaMovimiento = DateTime.Now,
                                 IDConcepto = d.IDConcepto,
                                 Accion = "Cancelación Recepción",
-                                cantidad = d.Cantidad,
+                                Cantidad = d.Cantidad,
                                 Documento = "Recepción",
                                 NoDocumento = d.IDRecepcion,
-                                Lote = "",
                                 IDAlmacen = d.IDAlmacen,
                                 TipoOperacion = "N/A",
-                                acumulado = existencia,
+                                Existencia = existencia,
+                                Apartado = apartado,
+                                PorLlegar = porllegar,
                                 observacion = "",
                                 Usuario = userId
+
                             };
 
                             await _repositorioKardex.CrearAsync(movimientos);
@@ -619,15 +629,98 @@ namespace AQUA_CORE.Controllers
 
 
 
+  
         [HttpPost("confirmar/{id}")]
         public async Task<IActionResult> Autorizar(int id)
         {
             try
             {
                 var orden = await _repositorioEncrecepcion.ObtenerOrdenPorIdAsync(id);
+                //agregar al kardex si ctrl inventario
+                var rutaDetalle = await _repositorioDetrecepcion.ObtenerListado(id);
+
+                foreach (detrecepcion d in rutaDetalle)
+                {
+                    var concepto = await _repositorioConceptos.ObtenerDetalleAsync(d.IDConcepto);
+
+                    try
+                    {
+                        if (concepto.CtrlInventario)
+                        {
+
+
+                            decimal existencia = 0;
+                            decimal apartado = 0;
+                            decimal porllegar = 0;
+                            var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(d.IDConcepto, d.IDAlmacen);
+                            //crear o editar el Inventario
+
+                            try
+                            {
+                                if (inventario != null)
+                                {
+                                    existencia = inventario.Existencia;
+                                    apartado = inventario.Apartado;
+                                    porllegar = inventario.PorLlegar;
+                                }
+                                if (inventario == null) // modificar inventario
+                                {
+
+                                    InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
+                                    {
+
+                                        IDConcepto = d.IDConcepto,
+                                        IDAlmacen = d.IDAlmacen,
+                                        Existencia = 0,
+                                        PorLlegar = 0,
+                                        Apartado = 0,
+                                        Disponible = 0
+                                    };
+
+                                    await _repositorioInventario.Agregar(inventarioAlmacen);
+                                }
+                            }
+                            catch (Exception er)
+                            {
+
+                            }
+
+                            MovimientosKardex movimientos = new MovimientosKardex
+                            {
+
+                                FechaMovimiento = DateTime.Now,
+                                IDConcepto = d.IDConcepto,
+                                Accion = "Creación Recepción",
+                                Cantidad = d.Cantidad,
+                                Documento = "Recepción",
+                                NoDocumento = d.IDRecepcion,
+                                IDAlmacen = d.IDAlmacen,
+                                TipoOperacion = "N/A",
+                                Existencia = existencia,
+                                Apartado = apartado,
+                                PorLlegar = porllegar,
+                                observacion = "",
+                                Usuario = ""
+
+
+                            };
+
+                            //listaresultado.Add(elementoSelect);
+                            await _repositorioKardex.CrearAsync(movimientos);
+                        }
+
+
+
+                    }
+                    catch (Exception e)
+                    {
+
+                    }
+                }
+
                 if (orden == null)
                 {
-                    return NotFound("Recepcion no encontrada.");
+                    return NotFound("Recepción no encontrada.");
                 }
 
                 await _repositorioEncrecepcion.AutorizarOrdenCompraAsync(id);
@@ -636,10 +729,13 @@ namespace AQUA_CORE.Controllers
             catch (Exception ex)
             {
                 // Manejo de excepciones
-                ModelState.AddModelError("", $"Error al autorizar la Recepcion: {ex.Message}");
+                ModelState.AddModelError("", $"Error al autorizar la Recepción: {ex.Message}");
                 return View("Error");
             }
         }
+
+
+
 
 
         public async Task<IActionResult> Detalles(int id)
@@ -649,7 +745,7 @@ namespace AQUA_CORE.Controllers
             var rutaDetalle = await _repositorioEncrecepcion.VObtenerDetalleAsync(id);
             ViewBag.Detrecep = rutaDetalle;
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var totales = await _repositorioTotales.ObtenerTotalesRequi(id);
+            var totales = await _repositorioTotales.ObtenerTotalesRecepcion(id);
             ViewBag.sumatoria = totales;
 
             return View(enc);

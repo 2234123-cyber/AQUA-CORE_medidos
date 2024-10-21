@@ -49,8 +49,14 @@
                                     Tipo Operación
                                 </th>
 
+                              
+
                                 <th scope="col" style="margin-bottom: 15px;">
-                                    Acumulado
+                                    Existencia
+                                </th>
+
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    Apartado
                                 </th>
 
                                 <th scope="col" style="margin-bottom: 15px;">
@@ -67,7 +73,7 @@
                             <tr>
                               
                                 <td>
-                                        @Html.DisplayFor(modelItem => item.Fecha)
+                                        @Html.DisplayFor(modelItem => item.FechaMovimiento)
                                 </td>
                                
                                 <td>
@@ -75,7 +81,7 @@
                                 </td>
 
                                 <td>
-                                        @Html.DisplayFor(modelItem => item.cantidad)
+                                        @Html.DisplayFor(modelItem => item.Cantidad)
                                 </td>
 
                                     <td>
@@ -91,10 +97,15 @@
                                         @Html.DisplayFor(modelItem => item.TipoOperacion)
                                     </td>
 
+                                
+
                                     <td>
-                                        @Html.DisplayFor(modelItem => item.acumulado)
+                                        @Html.DisplayFor(modelItem => item.Existencia)
                                     </td>
 
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Apartado)
+                                    </td>
 
                                     <td>
                                         @Html.DisplayFor(modelItem => item.observacion)
