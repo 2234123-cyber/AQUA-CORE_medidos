@@ -19,6 +19,8 @@ namespace AQUA_CORE.Servicios
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
         Task<byte[]> GenerarCatalogoExcelAsync(IEnumerable<fuenteAbastecimiento> fuentes, string nombreEmpresa);
+        Task<fuenteAbastecimiento> ObtenerDetalleAsynci(int idFuenteAbastecimiento);
+        
     }
 
     public class RepositoriofuenteAbastecimiento : IRepositoriofuenteAbastecimiento
@@ -226,6 +228,51 @@ namespace AQUA_CORE.Servicios
                                     medidaflujo = reader["medidaflujo"].ToString(),
                                     Estatus = reader["Estatus"].ToString(),
                                    
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de fuente: {ex.Message}");
+            }
+
+            return fuenteDetalle;
+        }
+
+        public async Task<fuenteAbastecimiento> ObtenerDetalleAsynci(int idfuenteAbastecimiento)
+        {
+            fuenteAbastecimiento fuenteDetalle = null;
+
+            try
+            {
+                using (var connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string selectQuery = "SELECT * FROM c_fuenteabastecimiento WHERE id = @Id";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Id", idfuenteAbastecimiento);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                fuenteDetalle = new fuenteAbastecimiento
+                                {
+                                    id = reader.GetInt32(reader.GetOrdinal("id")),
+                                    nombre = reader["nombre"].ToString(),
+                                    concesion = reader["concesion"].ToString(),
+                                    fechacreacion = reader.GetDateTime(reader.GetOrdinal("fechacreacion")),
+                                    volumen = reader.GetInt32(reader.GetOrdinal("volumen")),
+                                    medida = reader["medida"].ToString(),
+                                    flujovolumen = reader.GetDecimal(reader.GetOrdinal("flujovolumen")),
+                                    medidaflujo = reader["medidaflujo"].ToString(),
+                                    Estatus = reader["Estatus"].ToString(),
+
                                 };
                             }
                         }

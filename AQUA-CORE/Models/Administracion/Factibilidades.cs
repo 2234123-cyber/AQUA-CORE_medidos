@@ -49,9 +49,12 @@ namespace AQUA_CORE.Models
 
         [Display(Name = "Estado")]
         public string Estado { get; set; }
-        
 
-        
+        [Display(Name = "Fuente abastecimiento")]
+        public int ID_FuenteAbastecimiento { get; set; }
+
+
+
 
     }
 
@@ -123,6 +126,15 @@ namespace AQUA_CORE.Models
         [StringLength(50)]
         [Display(Name = "Estado")]
         public string Estado { get; set; }
+
+        [Display(Name = "ID Fuente Abastecimiento")]
+        public int ID_FuenteAbastecimiento { get; set; }
+
+        [StringLength(100)]
+        [Display(Name = "Fuente")]
+        public string Fuente { get; set; }
+
+
     }
 
 }

@@ -30,14 +30,16 @@ namespace YourNamespace.Controllers
         private readonly IRepositorioBrigada _repositorioBrigada;
         private readonly IRepositorioSolicitudUsuario _repositorioSolicitudUsuario;
         private readonly IRepositorioDiametro _repositorioDiametro;
-        public FactibilidadesController(
+        private readonly IRepositoriofuenteAbastecimiento _repositoriofuenteAbaste;
+       public FactibilidadesController(
             IFactibilidadRepositorio repositorioFactibilidad,
             IRespositorioDatosEmpresa datosEmpresaService,
             IPdfServicioCatalogo pdfService, 
             IRepositorioTipoUsuario repositoriotipousuario,
             IRepositorioBrigada repositorioBrigada,
             IRepositorioSolicitudUsuario repositorioSolicitudUsuario,
-            IRepositorioDiametro repositorioDiametro)
+            IRepositorioDiametro repositorioDiametro,
+            IRepositoriofuenteAbastecimiento repositoriofuenteAbaste)
         {
             _repositorioFactibilidad = repositorioFactibilidad;
             _datosEmpresaService = datosEmpresaService;
@@ -46,6 +48,7 @@ namespace YourNamespace.Controllers
             _repositorioBrigada = repositorioBrigada;
             _repositorioSolicitudUsuario = repositorioSolicitudUsuario;
             _repositorioDiametro = repositorioDiametro;
+            _repositoriofuenteAbaste = repositoriofuenteAbaste;
         }
 
         [HttpGet("Factibilidades/Index")]
@@ -82,7 +85,10 @@ namespace YourNamespace.Controllers
            var diametro = await _repositorioDiametro.ObtenerListado();
             ViewBag.ID_Diametro_Toma = diametro;
 
-            
+            var fuente = await _repositoriofuenteAbaste.ObtenerListado();
+            ViewBag.ID_FuenteAbastecimiento = fuente;
+
+
 
             return View(factibilidad);
         }
@@ -116,6 +122,7 @@ namespace YourNamespace.Controllers
             ViewBag.ID_Tipo_Verificado = await _repositoriotipousuario.ObtenerListado();
             ViewBag.ID_Brigada = await _repositorioBrigada.ObtenerListado();
             ViewBag.ID_Diametro_Toma = await _repositorioDiametro.ObtenerListado();
+            ViewBag.ID_FuenteAbastecimiento = await _repositoriofuenteAbaste.ObtenerListado();
 
             return View(factibilidad);
         }
@@ -131,6 +138,7 @@ namespace YourNamespace.Controllers
             ViewBag.ID_Tipo_Verificado = await _repositoriotipousuario.ObtenerListado();
             ViewBag.ID_Brigada = await _repositorioBrigada.ObtenerListado();
             ViewBag.ID_Diametro_Toma = await _repositorioDiametro.ObtenerListado();
+            ViewBag.ID_FuenteAbastecimiento = await _repositoriofuenteAbaste.ObtenerListado();
 
             factibilidad.Estado = "Activo";
 
@@ -144,14 +152,14 @@ namespace YourNamespace.Controllers
             var factibilidades = await _repositorioFactibilidad.ObtenerDetalleAsync(id);
 
             var tipousuario = await _repositoriotipousuario.ObtenerDetalleAsync((int)factibilidades.ID_Tipo_Verificado);
-            var brigada = await _repositorioBrigada.ObtenerDetalleAsyncint((int)factibilidades.ID_Brigada);
-            
+            var brigada = await _repositorioBrigada.ObtenerDetalleAsyncint((int)factibilidades.ID_Brigada);           
             var diametro = await _repositorioDiametro.ObtenerDetalleAsync((int)factibilidades.ID_Diametro_Toma);
+            var fuente = await _repositoriofuenteAbaste.ObtenerDetalleAsynci((int)factibilidades.ID_FuenteAbastecimiento);
 
             // Asignar las descripciones obtenidas a ViewBag para usarlas en la vista
             ViewBag.TipoUsuario = tipousuario.Descripcion;
             ViewBag.Brigada = brigada.NOMBRE;
-            
+            ViewBag.Fuente = fuente.nombre;
             ViewBag.Diametro = diametro.Descripcion;
 
             return View(factibilidades);
