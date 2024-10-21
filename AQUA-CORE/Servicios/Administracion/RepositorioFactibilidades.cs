@@ -121,7 +121,9 @@ namespace AQUA_CORE.Servicios.Administracion
                                     Capacidad_Tinaco = reader["Capacidad_Tinaco"] as int?,
                                     Ubicacion_GPS = (string)reader["Ubicacion_GPS"], // Cambiado a string
                                     Estado = reader["Estado"] as string,  // Cambiado a string
+                                    ID_FuenteAbastecimiento = (int)reader["ID_FuenteAbastecimiento"],
                                 };
+
 
                                     listado.Add(factibilidad);
                             }
@@ -170,8 +172,8 @@ namespace AQUA_CORE.Servicios.Administracion
                                     Capacidad_Alberca = (int)reader["Capacidad_Alberca"],
                                     Capacidad_Tinaco = (int)reader["Capacidad_Tinaco"],
                                     Ubicacion_GPS = reader["Ubicacion_GPS"] as string,
-                                    Estado = reader["Estado"] as string
-
+                                    Estado = reader["Estado"] as string,
+                                    Fuente = reader["Descripcion"] as string,
                                 };
 
                                 listado.Add(factibilid);
@@ -225,6 +227,7 @@ namespace AQUA_CORE.Servicios.Administracion
                                     Capacidad_Tinaco = reader["Capacidad_Tinaco"] as int?,
                                     Ubicacion_GPS = (string)reader["Ubicacion_GPS"], // Cambiado a string
                                     Estado = reader["Estado"] as string,  // Cambiado a string
+                                    ID_FuenteAbastecimiento = (int)reader["ID_FuenteAbastecimiento"],
                                 };
                             }
                         }
@@ -248,8 +251,8 @@ namespace AQUA_CORE.Servicios.Administracion
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = @"INSERT INTO Vfactibilidades (ID_Solicitud, Fecha_inspeccion, ID_tipo_verificado, Descripcion, ID_Brigada, NOMBRE, Visita, Visitas_2, ID_Diametro_Toma, Definicion, Capacidad_Cisterna, Derivacion, Capacidad_Alberca, Capacidad_Tinaco, Ubicacion_GPS, Estado) 
-                                   VALUES (@ID_Solicitud, @Fecha_inspeccion, @ID_tipo_verificado, @Descripcion, @ID_Brigada, @NOMBRE, @Visita, @Visitas_2, @ID_Diametro_Toma, @Definicion, @Capacidad_Cisterna, @Derivacion, @Capacidad_Alberca, @Capacidad_Tinaco, @Ubicacion_GPS, @Estado)";
+                    string insertQuery = @"INSERT INTO Vfactibilidades (ID_Solicitud, Fecha_inspeccion, ID_tipo_verificado, Descripcion, ID_Brigada, NOMBRE, Visita, Visitas_2, ID_Diametro_Toma, Definicion, Capacidad_Cisterna, Derivacion, Capacidad_Alberca, Capacidad_Tinaco, Ubicacion_GPS, Estado, ID_FuenteAbastecimiento) 
+                                   VALUES (@ID_Solicitud, @Fecha_inspeccion, @ID_tipo_verificado, @Descripcion, @ID_Brigada, @NOMBRE, @Visita, @Visitas_2, @ID_Diametro_Toma, @Definicion, @Capacidad_Cisterna, @Derivacion, @Capacidad_Alberca, @Capacidad_Tinaco, @Ubicacion_GPS, @Estado, @ID_FuenteAbastecimiento)";
 
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -271,6 +274,7 @@ namespace AQUA_CORE.Servicios.Administracion
                         insertCommand.Parameters.AddWithValue("@Capacidad_Tinaco", factibilidad.Capacidad_Tinaco);
                         insertCommand.Parameters.AddWithValue("@Ubicacion_GPS", factibilidad.Ubicacion_GPS);
                         insertCommand.Parameters.AddWithValue("@Estado", factibilidad.Estado);
+                        insertCommand.Parameters.AddWithValue("@ID_FuenteAbastecimiento", factibilidad.ID_FuenteAbastecimiento);
 
                         await insertCommand.ExecuteNonQueryAsync();
                     }
@@ -304,7 +308,9 @@ namespace AQUA_CORE.Servicios.Administracion
                                    Capacidad_Alberca = @Capacidad_Alberca, 
                                    Capacidad_Tinaco = @Capacidad_Tinaco, 
                                    Ubicacion_GPS = @Ubicacion_GPS, 
-                                   Estado = @Estado
+                                   Estado = @Estado,
+                                   ID_FuenteAbastecimiento = @ID_FuenteAbastecimiento
+
                                WHERE ID_Factibilidades = @ID_Factibilidades";
 
 
@@ -324,6 +330,7 @@ namespace AQUA_CORE.Servicios.Administracion
                         updateCommand.Parameters.AddWithValue("@Capacidad_Tinaco", factibilidad.Capacidad_Tinaco);
                         updateCommand.Parameters.AddWithValue("@Ubicacion_GPS", factibilidad.Ubicacion_GPS);
                         updateCommand.Parameters.AddWithValue("@Estado", factibilidad.Estado);
+                        updateCommand.Parameters.AddWithValue("@ID_FuenteAbastecimiento", factibilidad.ID_FuenteAbastecimiento);
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }

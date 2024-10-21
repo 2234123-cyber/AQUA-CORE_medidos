@@ -35,9 +35,6 @@
                                 <h3 style="text-align: center;">CREAR FACTIBILIDAD PARA LA SOLICITUD NO @Model.ID_Solicitud</h3>
 
                                 <div class="row">
-                                    <!-- ID de Solicitud -->
-                                   
-
                                     <!-- Fecha de Inspección -->
                                     <div class="col-md-4 mb-4">
                                         <label asp-for="Fecha_Inspeccion" class="form-label"></label>
@@ -62,6 +59,22 @@
                                             </select>
                                             <span asp-validation-for="ID_Tipo_Verificado" class="text-danger"></span>
                                         </div>
+                                    <div class="col-md-4 mb-4">
+                                        <label for="ID_FuenteAbastecimiento" class="form-label">Fuente Abastecimiento</label>
+                                        <select asp-for="ID_FuenteAbastecimiento" class="form-select" name="ID_FuenteAbastecimiento">
+                                            <option value="">Seleccione un tipo de fuente </option>
+
+                                            @if (ViewBag.ID_FuenteAbastecimiento != null)
+                                            {
+                                                foreach (AQUA_CORE.Models.fuenteAbastecimiento item in ViewBag.ID_FuenteAbastecimiento)
+                                                {
+                                                    <option value="@item.id">@item.nombre</option>
+                                                }
+                                            }
+                                        </select>
+                                        <span asp-validation-for="ID_FuenteAbastecimiento" class="text-danger"></span>
+                                    </div>
+                                </div>
 
                                 <div class="row">
                                         <div class="col-md-4 mb-4">
@@ -98,19 +111,9 @@
                                 <div class="row">
                                     <!-- ID de Diámetro Toma -->
                                         <div class="col-md-4 mb-4">
-                                            <label for="ID_Diametro_Toma" class="form-label">Diametro de Toma</label>
-                                            <select asp-for="ID_Diametro_Toma" class="form-select" name="ID_Diametro_Toma">
-                                                <option value="">Seleccione un tipo de diametro</option>
-
-                                                @if (ViewBag.ID_Diametro_Toma != null)
-                                                {
-                                                    foreach (AQUA_CORE.Models.CDiametro item in ViewBag.ID_Diametro_Toma)
-                                                    {
-                                                        <option value="@item.IdDiametro">@item.Descripcion</option>
-                                                    }
-                                                }
-                                            </select>
-                                            <span asp-validation-for="ID_Diametro_Toma" class="text-danger"></span>
+                                            <label asp-for="Capacidad_Alberca" class="form-label">Capacidad Alberca</label>
+                                            <input asp-for="Capacidad_Alberca" name="Capacidad_Alberca" id="Capacidad_Alberca" class="form-control" />
+                                            <span asp-validation-for="Capacidad_Alberca" class="text-danger"></span>
                                         </div>
 
                                     <!-- Capacidad Cisterna -->
@@ -126,6 +129,33 @@
                                         <input asp-for="Capacidad_Tinaco" class="form-control" />
                                         <span asp-validation-for="Capacidad_Tinaco" class="text-danger"></span>
                                     </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 mb-4">
+                                        <label asp-for="Derivacion" class="form-label">Derivación</label>
+                                        <input asp-for="Derivacion" name="Derivacion" id="Derivacion" class="form-control" />
+                                        <span asp-validation-for="Derivacion" class="text-danger"></span>
+                                    </div>
+                                        <div class="col-md-4 mb-4">
+                                            <label for="ID_Diametro_Toma" class="form-label">Diametro de Toma</label>
+                                            <select asp-for="ID_Diametro_Toma" class="form-select" name="ID_Diametro_Toma">
+                                                <option value="">Seleccione un tipo de diametro</option>
+
+                                                @if (ViewBag.ID_Diametro_Toma != null)
+                                                {
+                                                    foreach (AQUA_CORE.Models.CDiametro item in ViewBag.ID_Diametro_Toma)
+                                                    {
+                                                        <option value="@item.IdDiametro">@item.Descripcion</option>
+                                                    }
+                                                }
+                                            </select>
+                                            <span asp-validation-for="ID_Diametro_Toma" class="text-danger"></span>
+                                        </div>
+                                        <div class="col-md-4 mb-4">
+                                            <label asp-for="Ubicacion_GPS" class="form-label">Ubicacion_GPS</label>
+                                            <input asp-for="Ubicacion_GPS" name="Ubicacion_GPS" id="Ubicacion_GPS" class="form-control" />
+                                            <span asp-validation-for="Ubicacion_GPS" class="text-danger"></span>
+                                        </div>
                                 </div>
 
 
