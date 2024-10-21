@@ -15,9 +15,9 @@
         <!-- Selección de Solicitud, Tipo Verificado y Brigada -->
         <div class="row">
             <div class="col-md-4 mb-4">
-                <label asp-for="ID_Solicitud" class="form-label">Solicitud</label>
-                <input asp-for="ID_Solicitud" name="ID_Solicitud" id="ID_Solicitud" class="form-control" />
-                <span asp-validation-for="ID_Solicitud" class="text-danger"></span>
+                <label asp-for="ID_Solicitud" class="form-label">Solicitud No @Model.ID_Solicitud</label>
+                <input asp-for="ID_Solicitud" name="ID_Solicitud" id="ID_Solicitud" type="hidden" class="form-control" />
+            
             </div>
 
             <div class="col-md-4 mb-4">

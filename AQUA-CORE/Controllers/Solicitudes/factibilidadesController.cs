@@ -67,9 +67,12 @@ namespace YourNamespace.Controllers
             return View(pagedfactibilidad);
         }
         [HttpGet]
-        public async Task<IActionResult> Create()
+        public async Task<IActionResult> Create(int IDSolicitud)
         {
            
+            Factibilidad factibilidad = new Factibilidad();
+            factibilidad.ID_Solicitud= IDSolicitud;
+            factibilidad.Fecha_Inspeccion = DateTime.Today;
             var brigada = await _repositorioBrigada.ObtenerListado();
             ViewBag.ID_Brigada = brigada;
 
@@ -81,7 +84,7 @@ namespace YourNamespace.Controllers
 
             
 
-            return View();
+            return View(factibilidad);
         }
         [HttpPost]
         // GET: Solicitudes/Create

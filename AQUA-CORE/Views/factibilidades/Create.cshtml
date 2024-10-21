@@ -29,9 +29,10 @@
                 <div class="col-md-12">
                     <form asp-action="Create" method="post">
                         @Html.AntiForgeryToken()
+                        <input  name="ID_Solicitud" id="ID_Solicitud" type="hidden" value="@Model.ID_Solicitud"/>
                         <div class="card">
                             <div class="card-body">
-                                <h3 style="text-align: center;">CREAR FACTIBILIDAD</h3>
+                                <h3 style="text-align: center;">CREAR FACTIBILIDAD PARA LA SOLICITUD NO @Model.ID_Solicitud</h3>
 
                                 <div class="row">
                                     <!-- ID de Solicitud -->

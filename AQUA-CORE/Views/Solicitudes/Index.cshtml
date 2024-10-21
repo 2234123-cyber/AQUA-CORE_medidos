@@ -55,6 +55,7 @@
                                         <a asp-action="Activar" asp-route-id="@item.IDSolicitud" class="btn btn-success">Autorizar</a>
                                     }
                                     <a asp-action="GenerarSolicitudPDf" asp-route-id="@item.IDSolicitud" class="btn btn-outline-danger">Imprimir</a>
+                                    <a asp-action="create" asp-controller="factibilidades" asp-route-IDSolicitud="@item.IDSolicitud" class="btn btn-outline-danger">CrearFactibilidad</a>
                                 </td>
                             </tr>
                         }

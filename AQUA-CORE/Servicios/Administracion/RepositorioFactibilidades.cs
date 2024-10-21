@@ -93,9 +93,9 @@ namespace AQUA_CORE.Servicios.Administracion
 
             try
             {
-                using var connection = new MySqlConnection(connectionString);
-                await connection.OpenAsync();
-                string selectQuery = "SELECT * FROM Factibilidades";
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
 
                     string selectQuery = "SELECT * FROM factibilidades";
 
@@ -139,33 +139,51 @@ namespace AQUA_CORE.Servicios.Administracion
 
         public async Task<IEnumerable<vfactibilidades>> ObtenerListadoAsyncv()
         {
-            using var connection = new MySqlConnection(connectionString);
-            await connection.OpenAsync();
-            string insertQuery = "INSERT INTO Factibilidades (ID_Solicitud, Fecha_inspeccion, ID_tipo_verificado, ID_Brigada, Visita, Visitas_2, ID_Diametro_toma) " +
-                                 "VALUES (@ID_Solicitud, @Fecha_inspeccion, @ID_tipo_verificado, @ID_Brigada, @Visita, @Visitas_2, @ID_Diametro_toma)";
+            List<vfactibilidades> listado = new List<vfactibilidades>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vfactibilidades";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                vfactibilidades factibilid = new vfactibilidades
+                                {
+                                    ID_Factibilidades = (int)reader["ID_Factibilidades"],
+                                    ID_Solicitud = (int)reader["ID_Solicitud"],
+                                    Fecha_Inspeccion = (DateTime)reader["Fecha_Inspeccion"],
+                                    Descripcion = reader["Descripcion"] as string,
+                                    NOMBRE = reader["NOMBRE"] as string,
+                                    Visita = (DateTime)reader["Visita"],
+                                    Visitas_2 = (DateTime)reader["Visitas_2"],
+                                    Definicion = reader["Definicion"] as string,
+                                    Capacidad_Cisterna = (int)reader["Capacidad_Cisterna"],
+                                    Derivacion = (int)reader["Derivacion"],
+                                    Capacidad_Alberca = (int)reader["Capacidad_Alberca"],
+                                    Capacidad_Tinaco = (int)reader["Capacidad_Tinaco"],
+                                    Ubicacion_GPS = reader["Ubicacion_GPS"] as string,
+                                    Estado = reader["Estado"] as string
 
                                 };
 
-            await insertCommand.ExecuteNonQueryAsync();
-        }
-
-        public async Task ModificarAsync(Factibilidad factibilidad)
-        {
-            using var connection = new MySqlConnection(connectionString);
-            await connection.OpenAsync();
-            string updateQuery = "UPDATE Factibilidades SET ID_Solicitud = @ID_Solicitud, Fecha_inspeccion = @Fecha_inspeccion, " +
-                                 "ID_tipo_verificado = @ID_tipo_verificado, ID_Brigada = @ID_Brigada, Visita = @Visita, " +
-                                 "Visitas_2 = @Visitas_2, ID_Diametro_toma = @ID_Diametro_toma WHERE ID_Factibilidad = @ID_Factibilidad";
-
-            using var updateCommand = new MySqlCommand(updateQuery, connection);
-            updateCommand.Parameters.AddWithValue("@ID_Factibilidad", factibilidad.ID_Factibilidad);
-            updateCommand.Parameters.AddWithValue("@ID_Solicitud", (object)factibilidad.ID_Solicitud ?? DBNull.Value);
-            updateCommand.Parameters.AddWithValue("@Fecha_inspeccion", (object)factibilidad.Fecha_Inspeccion ?? DBNull.Value);
-            updateCommand.Parameters.AddWithValue("@ID_tipo_verificado", (object)factibilidad.ID_Tipo_Verificado ?? DBNull.Value);
-            updateCommand.Parameters.AddWithValue("@ID_Brigada", (object)factibilidad.ID_Brigada ?? DBNull.Value);
-            updateCommand.Parameters.AddWithValue("@Visita", (object)factibilidad.Visita ?? DBNull.Value);
-            updateCommand.Parameters.AddWithValue("@Visitas_2", (object)factibilidad.Visitas_2 ?? DBNull.Value);
-            updateCommand.Parameters.AddWithValue("@ID_Diametro_toma", (object)factibilidad.ID_Diametro_Toma ?? DBNull.Value);
+                                listado.Add(factibilid);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener listado: {ex.Message}");
+            }
 
             return listado;
         }
@@ -177,9 +195,11 @@ namespace AQUA_CORE.Servicios.Administracion
 
             try
             {
-                using var connection = new MySqlConnection(connectionString);
-                await connection.OpenAsync();
-                string selectQuery = "SELECT * FROM Factibilidades WHERE ID_Factibilidad = @ID_Factibilidad";
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM factibilidades WHERE ID_Factibilidades = @ID_Factibilidades";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {

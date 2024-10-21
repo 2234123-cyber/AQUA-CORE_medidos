@@ -77,7 +77,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
             _repositoriocalle = repositoriocalle;
         }
 
-        [HttpGet]
+        [HttpGet("Solicitudes/Index")]
         public async Task<IActionResult> Index(int? page)
         {
             var solicitudes = await _repositorioSolicitud.ObtenerListadov();
