@@ -16,7 +16,7 @@ namespace AQUA_CORE.Models
       
 
         [Required(ErrorMessage = "El campo Fecha es requerido")]
-        public DateTime Fecha { get; set; }
+        public DateTime FechaMovimiento { get; set; }
 
 
 

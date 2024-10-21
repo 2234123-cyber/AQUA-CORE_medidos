@@ -119,6 +119,7 @@ namespace AQUA_CORE.Servicios
                                     IDTipoContrato = (int)reader["IDTipoContrato"],
                                     Referencias = reader["Referencias"] as string,
                                     Fecha = (DateTime)reader["Fecha"],
+                                    FechaCompromiso = (DateTime)reader["FechaCompromiso"],
                                     IDRegimenFiscal = (int)reader["IDRegimenFiscal"],
                                     NombrePropietario = reader["NombrePropietario"] as string,
                                     id_calle = (int)reader["id_calle"],
@@ -185,6 +186,7 @@ namespace AQUA_CORE.Servicios
                                     TipoContrato = reader["TipoContrato"] as string,
                                     Referencias = reader["Referencias"] as string,
                                     Fecha = (DateTime)reader["Fecha"],
+                                    FechaCompromiso = (DateTime)reader["FechaCompromiso"],
                                     RegimenFiscal = reader["RegimenFiscal"] as string,
                                     NombrePropietario = reader["NombrePropietario"] as string,
                                     id_calle = (int)reader["id_calle"],
@@ -267,6 +269,7 @@ namespace AQUA_CORE.Servicios
                                     IDTipoContrato = (int)reader["IDTipoContrato"],
                                     Referencias = reader["Referencias"] as string,
                                     Fecha = (DateTime)reader["Fecha"],
+                                    FechaCompromiso = (DateTime)reader["FechaCompromiso"],
                                     IDRegimenFiscal = (int)reader["IDRegimenFiscal"],
                                     NombrePropietario = reader["NombrePropietario"] as string,
                                     id_calle = (int)reader["id_calle"],
@@ -317,8 +320,8 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = @"INSERT INTO solicitudusuario (SolicitadoPor, Parentesco, IDComunidad, IDEstadoPredio, IDTipoUsuario, IDTipoContrato, Referencias, Fecha, IDRegimenFiscal, NombrePropietario, id_calle, NoExt, NoInt, IDColonia, IDMunicipio, CP, IDEstado, IDPais, IDMoneda, IDFormaPago, IDMetodoPago, Status, IDCondicionesPago, Telefonouno, Telefonodos, RFC, IDTipoIVA, CuentaContable, IDUsoCFDI, idregion, id_ruta, Manzana, Lote, Ubicacion) 
-                                 VALUES (@SolicitadoPor, @Parentesco, @IDComunidad, @IDEstadoPredio, @IDTipoUsuario, @IDTipoContrato, @Referencias, @Fecha, @IDRegimenFiscal, @NombrePropietario, @id_calle, @NoExt, @NoInt, @IDColonia, @IDMunicipio, @CP, @IDEstado, @IDPais, @IDMoneda, @IDFormaPago, @IDMetodoPago, @Status, @IDCondicionesPago, @Telefonouno, @Telefonodos, @RFC, @IDTipoIVA, @CuentaContable, @IDUsoCFDI, @idregion, @id_ruta, @Manzana, @Lote, @Ubicacion)";
+                    string insertQuery = @"INSERT INTO solicitudusuario (SolicitadoPor, Parentesco, IDComunidad, IDEstadoPredio, IDTipoUsuario, IDTipoContrato, Referencias, Fecha, FechaCompromiso, IDRegimenFiscal, NombrePropietario, id_calle, NoExt, NoInt, IDColonia, IDMunicipio, CP, IDEstado, IDPais, IDMoneda, IDFormaPago, IDMetodoPago, Status, IDCondicionesPago, Telefonouno, Telefonodos, RFC, IDTipoIVA, CuentaContable, IDUsoCFDI, idregion, id_ruta, Manzana, Lote, Ubicacion) 
+                                 VALUES (@SolicitadoPor, @Parentesco, @IDComunidad, @IDEstadoPredio, @IDTipoUsuario, @IDTipoContrato, @Referencias, @Fecha, @FechaCompromiso, @IDRegimenFiscal, @NombrePropietario, @id_calle, @NoExt, @NoInt, @IDColonia, @IDMunicipio, @CP, @IDEstado, @IDPais, @IDMoneda, @IDFormaPago, @IDMetodoPago, @Status, @IDCondicionesPago, @Telefonouno, @Telefonodos, @RFC, @IDTipoIVA, @CuentaContable, @IDUsoCFDI, @idregion, @id_ruta, @Manzana, @Lote, @Ubicacion)";
 
                     solicitud.Fecha= DateTime.Now;
                     string cadenafecha = solicitud.Fecha.Year.ToString()+"/"+ solicitud.Fecha.Month.ToString() +"/" + solicitud.Fecha.Day.ToString(); 
@@ -334,6 +337,7 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@IDTipoContrato", solicitud.IDTipoContrato);
                         insertCommand.Parameters.AddWithValue("@Referencias", solicitud.Referencias);
                         insertCommand.Parameters.AddWithValue("@Fecha", cadenafecha);
+                        insertCommand.Parameters.AddWithValue("@FechaCompromiso", cadenafecha);
                         insertCommand.Parameters.AddWithValue("@IDRegimenFiscal", solicitud.IDRegimenFiscal);
                         insertCommand.Parameters.AddWithValue("@NombrePropietario", solicitud.NombrePropietario);
                         insertCommand.Parameters.AddWithValue("@id_calle", solicitud.id_calle);
@@ -380,7 +384,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE solicitudusuario SET SolicitadoPor = @SolicitadoPor, Parentesco = @Parentesco, IDComunidad = @IDComunidad, IDEstadoPredio = @IDEstadoPredio, IDTipoUsuario = @IDTipoUsuario, IDTipoContrato = @IDTipoContrato, Referencias = @Referencias, Fecha = @Fecha, IDRegimenFiscal = @IDRegimenFiscal, NombrePropietario = @NombrePropietario, id_calle = @id_calle, NoExt = @NoExt, NoInt = @NoInt, IDColonia = @IDColonia, IDMunicipio = @IDMunicipio, CP = @CP, IDEstado = @IDEstado, IDPais = @IDPais, IDMoneda = @IDMoneda, IDFormaPago = @IDFormaPago, IDMetodoPago = @IDMetodoPago, Status = @Status, IDCondicionesPago = @IDCondicionesPago, Telefonouno = @Telefonouno, Telefonodos = @Telefonodos, RFC = @RFC, IDTipoIVA = @IDTipoIVA, CuentaContable = @CuentaContable, IDUsoCFDI = @IDUsoCFDI 
+                    string updateQuery = @"UPDATE solicitudusuario SET SolicitadoPor = @SolicitadoPor, Parentesco = @Parentesco, IDComunidad = @IDComunidad, IDEstadoPredio = @IDEstadoPredio, IDTipoUsuario = @IDTipoUsuario, IDTipoContrato = @IDTipoContrato, Referencias = @Referencias, Fecha = @Fecha, FechaCompromiso = @FechaCompromiso, IDRegimenFiscal = @IDRegimenFiscal, NombrePropietario = @NombrePropietario, id_calle = @id_calle, NoExt = @NoExt, NoInt = @NoInt, IDColonia = @IDColonia, IDMunicipio = @IDMunicipio, CP = @CP, IDEstado = @IDEstado, IDPais = @IDPais, IDMoneda = @IDMoneda, IDFormaPago = @IDFormaPago, IDMetodoPago = @IDMetodoPago, Status = @Status, IDCondicionesPago = @IDCondicionesPago, Telefonouno = @Telefonouno, Telefonodos = @Telefonodos, RFC = @RFC, IDTipoIVA = @IDTipoIVA, CuentaContable = @CuentaContable, IDUsoCFDI = @IDUsoCFDI 
                                        WHERE IDSolicitud = @IDSolicitud";
 
 
@@ -396,6 +400,7 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@IDTipoContrato", solicitud.IDTipoContrato);
                         updateCommand.Parameters.AddWithValue("@Referencias", solicitud.Referencias);
                         updateCommand.Parameters.AddWithValue("@Fecha", solicitud.Fecha);
+                        updateCommand.Parameters.AddWithValue("@FechaCompromiso", solicitud.FechaCompromiso);
                         updateCommand.Parameters.AddWithValue("@IDRegimenFiscal", solicitud.IDRegimenFiscal);
                         updateCommand.Parameters.AddWithValue("@NombrePropietario", solicitud.NombrePropietario);
                         updateCommand.Parameters.AddWithValue("@Calle", solicitud.id_calle);
@@ -439,7 +444,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE solicitudusuario SET SolicitadoPor = @SolicitadoPor, Parentesco = @Parentesco, IDComunidad = @IDComunidad, IDEstadoPredio = @IDEstadoPredio, IDTipoUsuario = @IDTipoUsuario, IDTipoContrato = @IDTipoContrato, Referencias = @Referencias, Fecha = @Fecha, IDRegimenFiscal = @IDRegimenFiscal, NombrePropietario = @NombrePropietario, id_calle = @id_calle, NoExt = @NoExt, NoInt = @NoInt, IDColonia = @IDColonia, IDMunicipio = @IDMunicipio, CP = @CP, IDEstado = @IDEstado, IDPais = @IDPais, IDMoneda = @IDMoneda, IDFormaPago = @IDFormaPago, IDMetodoPago = @IDMetodoPago, Status = @Status, IDCondicionesPago = @IDCondicionesPago, Telefonouno = @Telefonouno, Telefonodos = @Telefonodos, RFC = @RFC, IDTipoIVA = @IDTipoIVA, CuentaContable = @CuentaContable, IDUsoCFDI = @IDUsoCFDI 
+                    string updateQuery = @"UPDATE solicitudusuario SET SolicitadoPor = @SolicitadoPor, Parentesco = @Parentesco, IDComunidad = @IDComunidad, IDEstadoPredio = @IDEstadoPredio, IDTipoUsuario = @IDTipoUsuario, IDTipoContrato = @IDTipoContrato, Referencias = @Referencias, Fecha = @Fecha, FechaCompromiso = @FechaCompromiso, IDRegimenFiscal = @IDRegimenFiscal, NombrePropietario = @NombrePropietario, id_calle = @id_calle, NoExt = @NoExt, NoInt = @NoInt, IDColonia = @IDColonia, IDMunicipio = @IDMunicipio, CP = @CP, IDEstado = @IDEstado, IDPais = @IDPais, IDMoneda = @IDMoneda, IDFormaPago = @IDFormaPago, IDMetodoPago = @IDMetodoPago, Status = @Status, IDCondicionesPago = @IDCondicionesPago, Telefonouno = @Telefonouno, Telefonodos = @Telefonodos, RFC = @RFC, IDTipoIVA = @IDTipoIVA, CuentaContable = @CuentaContable, IDUsoCFDI = @IDUsoCFDI 
                                        WHERE IDSolicitud = @IDSolicitud";
 
 
@@ -455,6 +460,7 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@IDTipoContrato", solicitud.IDTipoContrato);
                         updateCommand.Parameters.AddWithValue("@Referencias", solicitud.Referencias);
                         updateCommand.Parameters.AddWithValue("@Fecha", solicitud.Fecha);
+                        updateCommand.Parameters.AddWithValue("@FechaCompromiso", solicitud.FechaCompromiso);
                         updateCommand.Parameters.AddWithValue("@IDRegimenFiscal", solicitud.IDRegimenFiscal);
                         updateCommand.Parameters.AddWithValue("@NombrePropietario", solicitud.NombrePropietario);
                         updateCommand.Parameters.AddWithValue("@Calle", solicitud.id_calle);

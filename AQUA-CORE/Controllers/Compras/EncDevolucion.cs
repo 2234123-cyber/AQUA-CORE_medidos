@@ -416,7 +416,7 @@ namespace AQUA_CORE.Controllers
             var rutaDetalle = await _repositorioEncdevolucion.VObtenerDetalleAsync(id);
             ViewBag.Detdebo = rutaDetalle;
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var totales = await _repositorioTotales.ObtenerTotalesRequi(id);
+            var totales = await _repositorioTotales.ObtenerTotalesDevolucion(id);
             ViewBag.sumatoria = totales;
 
             return View(enc);
@@ -521,7 +521,7 @@ namespace AQUA_CORE.Controllers
                             // Crear el movimiento en el kardex
                             MovimientosKardex movimientos = new MovimientosKardex
                             {
-                                Fecha = DateTime.Now,
+                                FechaMovimiento = DateTime.Now,
                                 IDConcepto = d.IDConcepto,
                                 Accion = "Cancelación Devolución",
                                 Cantidad = d.Cantidad,
@@ -657,7 +657,7 @@ namespace AQUA_CORE.Controllers
                             MovimientosKardex movimientos = new MovimientosKardex
                             {
 
-                                Fecha = DateTime.Now,
+                                FechaMovimiento = DateTime.Now,
                                 IDConcepto = d.IDConcepto,
                                 Accion = "Creación Devolución",
                                 Cantidad = d.Cantidad,

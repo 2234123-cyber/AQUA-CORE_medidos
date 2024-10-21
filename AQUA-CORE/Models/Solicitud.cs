@@ -41,6 +41,10 @@ public class Solicitud
     public DateTime Fecha { get; set; }
 
     [Required]
+    [Display(Name = "FechaCompromiso")]
+    public DateTime FechaCompromiso { get; set; }
+
+    [Required]
     [Display(Name = "Régimen Fiscal")]
     public int IDRegimenFiscal { get; set; }
 
@@ -202,6 +206,10 @@ public class vsolicitudusuario
     [Required]
     [Display(Name = "Fecha")]
     public DateTime Fecha { get; set; }
+
+    [Required]
+    [Display(Name = "FechaCompromiso")]
+    public DateTime FechaCompromiso { get; set; }
 
     [Required]
     [Display(Name = "ID Régimen Fiscal")]

@@ -35,21 +35,7 @@
 
                                 <div class="row">
                                     <!-- ID de Solicitud -->
-                                    <div class="col-md-4 mb-4">
-                                        <label for="ID_Solicitud" class="form-label">Solicitado por</label>
-                                        <select asp-for="ID_Solicitud" class="form-select" name="ID_Solicitud">
-                                            <option value="">Seleccione por quien fue solicitado</option>
-
-                                            @if (ViewBag.ID_Solicitud != null)
-                                            {
-                                                foreach (AQUA_CORE.Models.Solicitud.Solicitud item in ViewBag.ID_Solicitud)
-                                                {
-                                                    <option value="@item.IDSolicitud">@item.solicitadopor</option>
-                                                }
-                                            }
-                                        </select>
-                                        <span asp-validation-for="ID_Solicitud" class="text-danger"></span>
-                                    </div>
+                                   
 
                                     <!-- Fecha de Inspección -->
                                     <div class="col-md-4 mb-4">
