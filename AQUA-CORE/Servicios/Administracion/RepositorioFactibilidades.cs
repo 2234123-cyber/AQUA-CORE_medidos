@@ -40,7 +40,7 @@ namespace AQUA_CORE.Servicios.Administracion
             {
                 using var connection = new MySqlConnection(connectionString);
                 await connection.OpenAsync();
-                string selectQuery = "SELECT * FROM Factibilidades";
+                string selectQuery = "SELECT * FROM factibilidades";
 
                 using (var selectCommand = new MySqlCommand(selectQuery, connection))
                 {
@@ -76,7 +76,7 @@ namespace AQUA_CORE.Servicios.Administracion
         {
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
-            string insertQuery = "INSERT INTO Factibilidades (ID_Solicitud, Fecha_inspeccion, ID_tipo_verificado, ID_Brigada, Visita, Visitas_2, ID_Diametro_toma) " +
+            string insertQuery = "INSERT INTO factibilidades (ID_Solicitud, Fecha_inspeccion, ID_tipo_verificado, ID_Brigada, Visita, Visitas_2, ID_Diametro_toma) " +
                                  "VALUES (@ID_Solicitud, @Fecha_inspeccion, @ID_tipo_verificado, @ID_Brigada, @Visita, @Visitas_2, @ID_Diametro_toma)";
 
             using var insertCommand = new MySqlCommand(insertQuery, connection);
@@ -95,9 +95,9 @@ namespace AQUA_CORE.Servicios.Administracion
         {
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
-            string updateQuery = "UPDATE Factibilidades SET ID_Solicitud = @ID_Solicitud, Fecha_inspeccion = @Fecha_inspeccion, " +
+            string updateQuery = "UPDATE factibilidades SET ID_Solicitud = @ID_Solicitud, Fecha_inspeccion = @Fecha_inspeccion, " +
                                  "ID_tipo_verificado = @ID_tipo_verificado, ID_Brigada = @ID_Brigada, Visita = @Visita, " +
-                                 "Visitas_2 = @Visitas_2, ID_Diametro_toma = @ID_Diametro_toma WHERE ID_Factibilidad = @ID_Factibilidad";
+                                 "Visitas_2 = @Visitas_2, ID_Diametro_toma = @ID_Diametro_toma WHERE ID_Factibilidades = @ID_Factibilidad";
 
             using var updateCommand = new MySqlCommand(updateQuery, connection);
             updateCommand.Parameters.AddWithValue("@ID_Factibilidad", factibilidad.ID_Factibilidad);
@@ -120,7 +120,7 @@ namespace AQUA_CORE.Servicios.Administracion
             {
                 using var connection = new MySqlConnection(connectionString);
                 await connection.OpenAsync();
-                string selectQuery = "SELECT * FROM Factibilidades WHERE ID_Factibilidad = @ID_Factibilidad";
+                string selectQuery = "SELECT * FROM factibilidades WHERE ID_Factibilidades = @ID_Factibilidad";
 
                 using var selectCommand = new MySqlCommand(selectQuery, connection);
                 selectCommand.Parameters.AddWithValue("@ID_Factibilidad", idFactibilidad);
@@ -155,7 +155,7 @@ namespace AQUA_CORE.Servicios.Administracion
             {
                 using var connection = new MySqlConnection(connectionString);
                 await connection.OpenAsync();
-                string deleteQuery = "DELETE FROM Factibilidades WHERE ID_Factibilidad = @ID_Factibilidad";
+                string deleteQuery = "DELETE FROM factibilidades WHERE ID_Factibilidad = @ID_Factibilidad";
 
                 using var deleteCommand = new MySqlCommand(deleteQuery, connection);
                 deleteCommand.Parameters.AddWithValue("@ID_Factibilidad", idFactibilidad);
