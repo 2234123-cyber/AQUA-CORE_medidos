@@ -11,7 +11,7 @@
         <div class="card-body">
             <p>
                 <a asp-action="Create" class="btn btn-outline-primary">Agregar Solicitud</a>
-                <a asp-action="GenerarReportePDFSolicitudes" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
+                <a asp-action="PedirFechas" class="btn btn-outline-warning">Imprimir Listado</a>
                 <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
             </p>
 
@@ -54,7 +54,9 @@
                                         <a asp-action="Suspender" asp-route-id="@item.IDSolicitud" class="btn btn-danger">Rechazar</a>
                                         <a asp-action="Activar" asp-route-id="@item.IDSolicitud" class="btn btn-success">Autorizar</a>
                                     }
-                                    <a asp-action="GenerarSolicitudPDf" asp-route-id="@item.IDSolicitud" class="btn btn-outline-danger">Imprimir</a>
+                                    <a asp-action="GenerarSolicitudPDf" asp-route-id="@item.IDSolicitud" class="btn btn-outline-danger">Imprimir Solicitud</a>
+                                    <a asp-action="GenerarFactibilidadPDf"  asp-route-IDSolicitud="@item.IDSolicitud" class="btn btn-outline-danger">Imprimir Factibilidad</a>
+                                    <a asp-action="create" asp-controller="factibilidades" asp-route-IDSolicitud="@item.IDSolicitud" class="btn btn-outline-danger">Crear Factibilidad</a>
                                 </td>
                             </tr>
                         }

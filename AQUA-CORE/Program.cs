@@ -25,7 +25,7 @@ builder.Services.AddTransient<IPdfServicioCompras, PdfServicioCompras>();
 builder.Services.AddTransient<IRepositorioRegion, RepositorioRegion>();
 builder.Services.AddTransient<IRepositorioAlgoritmos, RepositorioAlgoritmo>();
 builder.Services.AddTransient<IRepositorioSectores, RepositorioSectores>();
-builder.Services.AddTransient<IRepositorioFuentesAbastecimiento, RepositorioFuentesAbastecimiento>();
+builder.Services.AddTransient<IRepositoriofuenteAbastecimiento, RepositoriofuenteAbastecimiento>();
 builder.Services.AddTransient<IRepositorioSituacion, RepositorioSituacion>();
 builder.Services.AddSingleton<IRespositorioDatosEmpresa, RepositorioDatosEmpresa>();
 builder.Services.AddTransient<IRepositorioComunidades, RepositorioComunidad>();
@@ -109,6 +109,7 @@ builder.Services.AddTransient<IRepositorioUsuarioPredio, RepositorioUsuarioPredi
 builder.Services.AddTransient<IRepositorioEncdevolucion, RepositorioEncdevolucion>();
 builder.Services.AddTransient<IRepositorioCarritoDevo, RepositorioCarritoDevo>();
 builder.Services.AddTransient<IRepositorioDetdevo, RepositorioDetdevo>();
+builder.Services.AddTransient<IFactibilidadRepositorio, RepositorioFactibilidad>();
 builder.Services.AddTransient<IRepositorioFacturaProv, RepositorioFacturaProv>();
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");

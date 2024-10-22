@@ -24,9 +24,9 @@ namespace AQUA_CORE.Controllers
 {
     public class FuentesAbastecimientoController : Controller
     {
-        private readonly IRepositorioFuentesAbastecimiento repositorioFuentesAbastecimiento;
+        private readonly IRepositoriofuenteAbastecimiento repositorioFuentesAbastecimiento;
 
-        public FuentesAbastecimientoController(IRepositorioFuentesAbastecimiento repositorioFuentesAbastecimiento)
+        public FuentesAbastecimientoController(IRepositoriofuenteAbastecimiento repositorioFuentesAbastecimiento)
         {
             this.repositorioFuentesAbastecimiento = repositorioFuentesAbastecimiento;
         }

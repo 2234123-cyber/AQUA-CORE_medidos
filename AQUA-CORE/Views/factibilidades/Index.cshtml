@@ -11,7 +11,8 @@
         <div class="card-body">
             <p>
                 
-                <a asp-action="GenerarReportePDFFactibilidades" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
+                
+                <a asp-action="PedirFechas" class="btn btn-outline-warning">Imprimir Listado</a>
                 <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
             </p>
 
@@ -20,7 +21,7 @@
                     <thead class="table-dark">
                         <tr>
                             <th scope="col">NO</th>
-                            <th scope="col">Solicitado por:</th>
+                            <th scope="col">Numero de solicitud:</th>
                             <th scope="col">Fecha inspeccion</th>
                             <th scope="col">Tipo verificado</th>
                             <th scope="col">Estado</th>
@@ -32,8 +33,8 @@
                         {
                             <tr>
                                 <td>@Html.DisplayFor(modelItem => item.ID_Factibilidades)</td>
-                                <td>@Html.DisplayFor(modelItem => item.solicitadopor)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Fecha_Inspeccion)</td>
+                                <td>@Html.DisplayFor(modelItem => item.ID_Solicitud)</td>
+                                <td>@item.Fecha_Inspeccion.ToString("dd/MM/yyyy")</td>
                                 <td>@Html.DisplayFor(modelItem => item.Descripcion)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Estado)</td>
 
@@ -89,13 +90,4 @@
     </ul>
 </nav>
 
-<script>
-    // Manejar clics en los enlaces de paginación
-    document.querySelectorAll('.pagination .page-link').forEach(link => {
-        link.addEventListener('click', function (e) {
-            e.preventDefault();
-            var href = this.getAttribute('href');
-            window.location.href = href;
-        });
-    });
-</script>
+
