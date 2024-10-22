@@ -119,7 +119,6 @@ namespace YourNamespace.Controllers
                 return NotFound();
             }
 
-            // Obtener los listados de catálogos necesarios para la vista
             ViewBag.ID_Tipo_Verificado = await _repositoriotipousuario.ObtenerListado();
             ViewBag.ID_Brigada = await _repositorioBrigada.ObtenerListado();
             ViewBag.ID_Diametro_Toma = await _repositorioDiametro.ObtenerListado();

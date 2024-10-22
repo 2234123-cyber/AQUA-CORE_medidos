@@ -226,8 +226,8 @@ namespace AQUA_CORE.Servicios.Administracion
                                     Derivacion = reader["Derivacion"] as int?,
                                     Capacidad_Alberca = reader["Capacidad_Alberca"] as int?,
                                     Capacidad_Tinaco = reader["Capacidad_Tinaco"] as int?,
-                                    Ubicacion_GPS = (string)reader["Ubicacion_GPS"], // Cambiado a string
-                                    Estado = reader["Estado"] as string,  // Cambiado a string
+                                    Ubicacion_GPS = (string)reader["Ubicacion_GPS"], 
+                                    Estado = reader["Estado"] as string,  
                                     ID_FuenteAbastecimiento = (int)reader["ID_FuenteAbastecimiento"],
                                 };
                             }
