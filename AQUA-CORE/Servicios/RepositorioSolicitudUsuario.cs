@@ -143,8 +143,8 @@ namespace AQUA_CORE.Servicios
                                     IDTipoIVA = (int)reader["IDTipoIVA"],
                                     cuentaContable = reader["CuentaContable"] as string,
                                     IDUsoCFDI = (int)reader["IDUsoCFDI"],
-                                    Latitud = (int)reader["Latitud"],
-                                    Longitud = (int)reader["Longitud"]
+                                    latitud = (int)reader["latitud"],
+                                    longitud = (int)reader["longitud"]
 
                                 };
 
@@ -224,8 +224,8 @@ namespace AQUA_CORE.Servicios
                                     Manzana = (int)reader["Manzana"],
                                     Lote = (int)reader["Lote"],
                                     Ubicacion = reader["Ubicacion"] as string,
-                                    Latitud = (int)reader["Latitud"],
-                                    Longitud = (int)reader["Longitud"]
+                                    latitud = (int)reader["latitud"],
+                                    longitud = (int)reader["longitud"]
 
                                 };
 
@@ -301,8 +301,8 @@ namespace AQUA_CORE.Servicios
                                     Manzana = (int)reader["Manzana"],
                                     Lote = (int)reader["Lote"],
                                     Ubicacion = reader["Ubicacion"] as string,
-                                    Latitud = (int)reader["Latitud"],
-                                    Longitud = (int)reader["Longitud"]
+                                    latitud = (int)reader["latitud"],
+                                    longitud = (int)reader["longitud"]
 
                                 };
                             }
@@ -327,8 +327,8 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = @"INSERT INTO solicitudusuario (SolicitadoPor, Parentesco, IDComunidad, IDEstadoPredio, IDTipoUsuario, IDTipoContrato, Referencias, Fecha, FechaCompromiso, IDRegimenFiscal, NombrePropietario, id_calle, NoExt, NoInt, IDColonia, IDMunicipio, CP, IDEstado, IDPais, IDMoneda, IDFormaPago, IDMetodoPago, Status, IDCondicionesPago, Telefonouno, Telefonodos, RFC, IDTipoIVA, CuentaContable, IDUsoCFDI, idregion, id_ruta, Manzana, Lote, Ubicacion, Latitud, Longitud) 
-                                 VALUES (@SolicitadoPor, @Parentesco, @IDComunidad, @IDEstadoPredio, @IDTipoUsuario, @IDTipoContrato, @Referencias, @Fecha, @FechaCompromiso, @IDRegimenFiscal, @NombrePropietario, @id_calle, @NoExt, @NoInt, @IDColonia, @IDMunicipio, @CP, @IDEstado, @IDPais, @IDMoneda, @IDFormaPago, @IDMetodoPago, @Status, @IDCondicionesPago, @Telefonouno, @Telefonodos, @RFC, @IDTipoIVA, @CuentaContable, @IDUsoCFDI, @idregion, @id_ruta, @Manzana, @Lote, @Ubicacion, @Latitud, @Longitud)";
+                    string insertQuery = @"INSERT INTO solicitudusuario (SolicitadoPor, Parentesco, IDComunidad, IDEstadoPredio, IDTipoUsuario, IDTipoContrato, Referencias, Fecha, FechaCompromiso, IDRegimenFiscal, NombrePropietario, id_calle, NoExt, NoInt, IDColonia, IDMunicipio, CP, IDEstado, IDPais, IDMoneda, IDFormaPago, IDMetodoPago, Status, IDCondicionesPago, Telefonouno, Telefonodos, RFC, IDTipoIVA, CuentaContable, IDUsoCFDI, idregion, id_ruta, Manzana, Lote, Ubicacion, latitud, longitud) 
+                                 VALUES (@SolicitadoPor, @Parentesco, @IDComunidad, @IDEstadoPredio, @IDTipoUsuario, @IDTipoContrato, @Referencias, @Fecha, @FechaCompromiso, @IDRegimenFiscal, @NombrePropietario, @id_calle, @NoExt, @NoInt, @IDColonia, @IDMunicipio, @CP, @IDEstado, @IDPais, @IDMoneda, @IDFormaPago, @IDMetodoPago, @Status, @IDCondicionesPago, @Telefonouno, @Telefonodos, @RFC, @IDTipoIVA, @CuentaContable, @IDUsoCFDI, @idregion, @id_ruta, @Manzana, @Lote, @Ubicacion, @latitud, @longitud)";
 
                     solicitud.Fecha= DateTime.Now;
                     string cadenafecha = solicitud.Fecha.Year.ToString()+"/"+ solicitud.Fecha.Month.ToString() +"/" + solicitud.Fecha.Day.ToString();
@@ -373,8 +373,8 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@Manzana", "Desconocido");  // Valor por defecto para Manzana
                         insertCommand.Parameters.AddWithValue("@Lote", "Desconocido");  // Valor por defecto para Lote
                         insertCommand.Parameters.AddWithValue("@Ubicacion", "Desconocido");
-                        insertCommand.Parameters.AddWithValue("@Latitud", solicitud.Latitud);
-                        insertCommand.Parameters.AddWithValue("@Longitud", solicitud.Longitud);
+                        insertCommand.Parameters.AddWithValue("@latitud", solicitud.latitud);
+                        insertCommand.Parameters.AddWithValue("@longitud", solicitud.longitud);
 
                         await insertCommand.ExecuteNonQueryAsync();
                     }
@@ -394,7 +394,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE solicitudusuario SET SolicitadoPor = @SolicitadoPor, Parentesco = @Parentesco, IDComunidad = @IDComunidad, IDEstadoPredio = @IDEstadoPredio, IDTipoUsuario = @IDTipoUsuario, IDTipoContrato = @IDTipoContrato, Referencias = @Referencias, Fecha = @Fecha, FechaCompromiso = @FechaCompromiso, IDRegimenFiscal = @IDRegimenFiscal, NombrePropietario = @NombrePropietario, id_calle = @id_calle, NoExt = @NoExt, NoInt = @NoInt, IDColonia = @IDColonia, IDMunicipio = @IDMunicipio, CP = @CP, IDEstado = @IDEstado, IDPais = @IDPais, IDMoneda = @IDMoneda, IDFormaPago = @IDFormaPago, IDMetodoPago = @IDMetodoPago, Status = @Status, IDCondicionesPago = @IDCondicionesPago, Telefonouno = @Telefonouno, Telefonodos = @Telefonodos, RFC = @RFC, IDTipoIVA = @IDTipoIVA, CuentaContable = @CuentaContable, IDUsoCFDI = @IDUsoCFDI, @Latitud = Latitud, @Longitud = Longitud
+                    string updateQuery = @"UPDATE solicitudusuario SET SolicitadoPor = @SolicitadoPor, Parentesco = @Parentesco, IDComunidad = @IDComunidad, IDEstadoPredio = @IDEstadoPredio, IDTipoUsuario = @IDTipoUsuario, IDTipoContrato = @IDTipoContrato, Referencias = @Referencias, Fecha = @Fecha, FechaCompromiso = @FechaCompromiso, IDRegimenFiscal = @IDRegimenFiscal, NombrePropietario = @NombrePropietario, id_calle = @id_calle, NoExt = @NoExt, NoInt = @NoInt, IDColonia = @IDColonia, IDMunicipio = @IDMunicipio, CP = @CP, IDEstado = @IDEstado, IDPais = @IDPais, IDMoneda = @IDMoneda, IDFormaPago = @IDFormaPago, IDMetodoPago = @IDMetodoPago, Status = @Status, IDCondicionesPago = @IDCondicionesPago, Telefonouno = @Telefonouno, Telefonodos = @Telefonodos, RFC = @RFC, IDTipoIVA = @IDTipoIVA, CuentaContable = @CuentaContable, IDUsoCFDI = @IDUsoCFDI, @latitud = latitud, @longitud = longitud
                                        WHERE IDSolicitud = @IDSolicitud";
 
 
@@ -432,8 +432,8 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@IDTipoIVA", solicitud.IDTipoIVA);
                         updateCommand.Parameters.AddWithValue("@CuentaContable", solicitud.cuentaContable);
                         updateCommand.Parameters.AddWithValue("@IDUsoCFDI", solicitud.IDUsoCFDI);
-                        updateCommand.Parameters.AddWithValue("@Latitud", solicitud.Latitud);
-                        updateCommand.Parameters.AddWithValue("@Longitud", solicitud.Longitud);
+                        updateCommand.Parameters.AddWithValue("@latitud", solicitud.latitud);
+                        updateCommand.Parameters.AddWithValue("@longitud", solicitud.longitud);
 
 
                         await updateCommand.ExecuteNonQueryAsync();
@@ -455,7 +455,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE solicitudusuario SET SolicitadoPor = @SolicitadoPor, Parentesco = @Parentesco, IDComunidad = @IDComunidad, IDEstadoPredio = @IDEstadoPredio, IDTipoUsuario = @IDTipoUsuario, IDTipoContrato = @IDTipoContrato, Referencias = @Referencias, Fecha = @Fecha, FechaCompromiso = @FechaCompromiso, IDRegimenFiscal = @IDRegimenFiscal, NombrePropietario = @NombrePropietario, id_calle = @id_calle, NoExt = @NoExt, NoInt = @NoInt, IDColonia = @IDColonia, IDMunicipio = @IDMunicipio, CP = @CP, IDEstado = @IDEstado, IDPais = @IDPais, IDMoneda = @IDMoneda, IDFormaPago = @IDFormaPago, IDMetodoPago = @IDMetodoPago, Status = @Status, IDCondicionesPago = @IDCondicionesPago, Telefonouno = @Telefonouno, Telefonodos = @Telefonodos, RFC = @RFC, IDTipoIVA = @IDTipoIVA, CuentaContable = @CuentaContable, IDUsoCFDI = @IDUsoCFDI, @Latitud = Latitud, @Longitud = Longitud
+                    string updateQuery = @"UPDATE solicitudusuario SET SolicitadoPor = @SolicitadoPor, Parentesco = @Parentesco, IDComunidad = @IDComunidad, IDEstadoPredio = @IDEstadoPredio, IDTipoUsuario = @IDTipoUsuario, IDTipoContrato = @IDTipoContrato, Referencias = @Referencias, Fecha = @Fecha, FechaCompromiso = @FechaCompromiso, IDRegimenFiscal = @IDRegimenFiscal, NombrePropietario = @NombrePropietario, id_calle = @id_calle, NoExt = @NoExt, NoInt = @NoInt, IDColonia = @IDColonia, IDMunicipio = @IDMunicipio, CP = @CP, IDEstado = @IDEstado, IDPais = @IDPais, IDMoneda = @IDMoneda, IDFormaPago = @IDFormaPago, IDMetodoPago = @IDMetodoPago, Status = @Status, IDCondicionesPago = @IDCondicionesPago, Telefonouno = @Telefonouno, Telefonodos = @Telefonodos, RFC = @RFC, IDTipoIVA = @IDTipoIVA, CuentaContable = @CuentaContable, IDUsoCFDI = @IDUsoCFDI, @latitud = latitud, @longitud = longitud
                                        WHERE IDSolicitud = @IDSolicitud";
 
 
@@ -493,8 +493,8 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@IDTipoIVA", solicitud.IDTipoIVA);
                         updateCommand.Parameters.AddWithValue("@CuentaContable", solicitud.cuentaContable);
                         updateCommand.Parameters.AddWithValue("@IDUsoCFDI", solicitud.IDUsoCFDI);
-                        updateCommand.Parameters.AddWithValue("@Latitud", solicitud.Latitud);
-                        updateCommand.Parameters.AddWithValue("@Longitud", solicitud.Longitud);
+                        updateCommand.Parameters.AddWithValue("@latitud", solicitud.latitud);
+                        updateCommand.Parameters.AddWithValue("@longitud", solicitud.longitud);
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
@@ -786,8 +786,8 @@ namespace AQUA_CORE.Servicios
                                     Manzana = (int)reader["Manzana"],
                                     Lote = (int)reader["Lote"],
                                     Ubicacion = reader["Ubicacion"] as string,
-                                    Latitud = (int)reader["Latitud"],
-                                    Longitud = (int)reader["Longitud"],
+                                    latitud = (decimal)reader["latitud"],
+                                    longitud = (decimal)reader["longitud"],
 
 
 

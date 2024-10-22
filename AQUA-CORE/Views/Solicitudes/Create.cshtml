@@ -392,8 +392,8 @@
                                 </div>
                                 <div id="map"></div>
 
-                                <input type="hidden" name="Latitud" id="Latitud" />
-                                <input type="hidden" name="Longitud" id="Longitud" />
+                                <input type="hidden" name="latitud" id="latitud" />
+                                <input type="hidden" name="longitud" id="longitud" />
 
 
                             </div>
@@ -456,8 +456,9 @@
 
         // Actualizar las coordenadas al arrastrar el marcador
         google.maps.event.addListener(marker, 'dragend', function (event) {
-            document.getElementById('Latitud').value = event.latLng.lat();
-            document.getElementById('Longitud').value = event.latLng.lng();
+            document.getElementById('latitud').value = event.latLng.lat();
+            document.getElementById('longitud').value = event.latLng.lng();
+                console.log("latitud:", event.latLng.lat(), "longitud:", event.latLng.lng());
         });
     }
 

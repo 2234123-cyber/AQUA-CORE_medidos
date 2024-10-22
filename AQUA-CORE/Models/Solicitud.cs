@@ -152,11 +152,11 @@ public class Solicitud
     [Display(Name = "Ubicacion")]
     public string Ubicacion { get; set; }
 
-    [Display(Name = "Latitud")]
-    public int Latitud { get; set; }
+    [Display(Name = "latitud")]
+    public decimal latitud { get; set; }
 
-    [Display(Name = "Longitud")]
-    public int Longitud { get; set; }
+    [Display(Name = "longitud")]
+    public decimal longitud { get; set; }
 }
 
 public class vsolicitudusuario
@@ -394,9 +394,9 @@ public class vsolicitudusuario
     [Display(Name = "Ubicacion")]
     public string Ubicacion { get; set; }
 
-    [Display(Name = "Latitud")]
-    public int Latitud { get; set; }
+    [Display(Name = "latitud")]
+    public decimal latitud { get; set; }
 
-    [Display(Name = "Longitud")]
-    public int Longitud { get; set; }
+    [Display(Name = "longitud")]
+    public decimal longitud { get; set; }
 }
