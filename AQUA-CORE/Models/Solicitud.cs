@@ -152,12 +152,21 @@ public class Solicitud
     [Display(Name = "Ubicacion")]
     public string Ubicacion { get; set; }
 
+    [Display(Name = "Latitud")]
+    public int Latitud { get; set; }
+
+    [Display(Name = "Longitud")]
+    public int Longitud { get; set; }
 }
 
 public class vsolicitudusuario
 {
     [Key]
     public int IDSolicitud { get; set; }
+
+    [StringLength(100)]
+    [Display(Name = "Titular")]
+    public string Nombre { get; set; }
 
     [StringLength(100)]
     [Display(Name = "Solicitado Por")]
@@ -223,9 +232,13 @@ public class vsolicitudusuario
     [Display(Name = "Nombre del Propietario")]
     public string NombrePropietario { get; set; }
 
-    [Required]
-    [Display(Name = "Calle")]
+   
+    [Display(Name = "ID Calle")]
     public int id_calle { get; set; }
+
+
+    [Display(Name = "Calle")]
+    public string Calle { get; set; }
 
     [StringLength(100)]
     [Display(Name = "Número Exterior")]
@@ -381,5 +394,9 @@ public class vsolicitudusuario
     [Display(Name = "Ubicacion")]
     public string Ubicacion { get; set; }
 
+    [Display(Name = "Latitud")]
+    public int Latitud { get; set; }
 
+    [Display(Name = "Longitud")]
+    public int Longitud { get; set; }
 }
