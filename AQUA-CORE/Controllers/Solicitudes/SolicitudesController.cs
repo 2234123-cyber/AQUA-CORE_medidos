@@ -2,10 +2,13 @@
 using AQUA_CORE.Models.Clientes;
 using AQUA_CORE.Models.Solicitud;
 using AQUA_CORE.Servicios;
+using AQUA_CORE.Servicios.Servicios_PDF_Itext7;
+using AQUA_CORE.ViewsModels;
 using iText.Commons.Utils;
 using iText.IO.Font.Constants;
 using iText.IO.Image;
 using iText.Kernel.Colors;
+using iText.Kernel.Events;
 using iText.Kernel.Font;
 using iText.Kernel.Pdf;
 using iText.Kernel.Pdf.Colorspace;
@@ -147,6 +150,8 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
             var calle = await _repositoriocalle.ObtenerListado();
             ViewBag.id_calle = calle;
+
+          
 
             return View();
         }
@@ -1084,108 +1089,129 @@ namespace AQUA_CORE.Controllers.Solicitudes
           
             }
 
-        
-
-        private async Task ImprimeListado( List<Solicitud> SolicitudList)
+       
+        [HttpGet]
+        public async Task<IActionResult> PedirFechas()
         {
+            // Crear una instancia de Intervalodefecha con valores predefinidos
+            Intervalodefecha intervalo = new Intervalodefecha
+            {
+                Fechainicio = DateTime.Now.AddDays(-7) ,               // Fecha actual para Fechainicio
+                Fechafinal = DateTime.Now   // Fecha actual + 7 días para Fechafinal
+            };
+
+            // Pasar el modelo a la vista
+            return View(intervalo);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> PedirFechas(Intervalodefecha intervalo)
+        {
+            if (ModelState.IsValid)
+            {
+                // Obtener las solicitudes basadas en el intervalo de fechas
+                List<vsolicitudusuario> solicitudes = (List<vsolicitudusuario>)await _repositorioSolicitud.ObtenerListadovfechas(intervalo.Fechainicio, intervalo.Fechafinal);
+
+                string TITULODELFILTRO = "FECHA DE INICIO: " + intervalo.Fechainicio.ToShortDateString() + "  FECHA FINAL: " + intervalo.Fechafinal.ToShortDateString(); 
+                // Generar el archivo PDF y retornarlo para su descarga
+                byte[] pdfBytes = await GenerarListadoAsync(solicitudes, TITULODELFILTRO);
+
+                // Retornar el PDF para su descarga en el navegador
+                return File(pdfBytes, "application/pdf", "ListadoSolicitudes.pdf");
+            }
+
+            // Si el modelo no es válido, volver a mostrar la vista
+            return View(intervalo);
+        }
 
 
+        // Método para generar el PDF y retornar el archivo como un arreglo de bytes
+        private async Task<byte[]> GenerarListadoAsync(List<vsolicitudusuario> solicitudes, string FILTRO)
+        {
             using (MemoryStream ms = new MemoryStream())
             {
                 PdfWriter writer = new PdfWriter(ms);
                 PdfDocument pdf = new PdfDocument(writer);
                 Document document = new Document(pdf, iText.Kernel.Geom.PageSize.LETTER);
 
-                //Ajustar el margen inferior para que no se superoponga con el pié dde página
+                // Ajustar márgenes
                 document.SetMargins(50, 50, 70, 50);
 
-                // Cargar la fuente
+                // Definir el tamaño de la fuente
                 PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+                float fontSize12 = 12;
+                float fontSize10 = 10;
+                float fontSize8 = 8;
+                float fontSize7 = 7;
+                float fontSize5 = 5;
 
                 var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
 
                 if (datosEmpresa.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
                 {
-                    // Si el logo no se carga correctamente
-                    return;
+                    return null; // Si no hay logo, no generamos el PDF
                 }
 
-                // Cargar la imagen desde el repositorio centralizado de los datos de la empresa
+                // Agregar el logo
                 ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
                 Image imagen = new Image(imageData);
-
-                // Ajustar la imagen
-                imagen.ScaleToFit(140, 100);
-                imagen.SetFixedPosition(1, 20, 680);
-
-                // Agregar la imagen al documento
-                ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
+                imagen.ScaleToFit(100, 70);
+                imagen.SetFixedPosition(1, 20, 670);
                 document.Add(imagen);
-                int r = color.Red;
-                int g = color.Green;
-                int b = color.Blue;
-                DeviceRgb ColordeReporte = new DeviceRgb(r, g, b);
 
-                // Definir el tamaño de la fuente
-               
-                float fontSize12 = 12;
-                float fontSize10 = 10;
-                float fontSize8 = 8;
-                float fontSize6 = 6;
-                float fontSize7 = 7;
+                ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
+                DeviceRgb ColordeReporte = new DeviceRgb(color.Red, color.Green, color.Blue);
 
+
+                
                 // Crear una tabla con una columna
+                Table tableEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
 
+                // Agregar los encabezados de esta tabla en particular
+                Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell);
+
+                Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.DomicilioEmpresa}, {datosEmpresa.ColoniaEmpresa}, {datosEmpresa.CodPostalEmpresa}, {datosEmpresa.PoblacionEmpresa}").SetFont(font).SetFontSize(fontSize10).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell2);
+
+                Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell3);
+
+                // Se crea un contenedor al que se agrega la tabla y después se agrega el contenedor al documento
+              //  Div divEnc = new Div().Add(tableEncabezado);
+               // divEnc.SetFixedPosition(160, 680, 450); // X, Y, Width (ajustar según sea necesario)
+
+                document.Add(tableEncabezado);
+                // Definir tamaños de fuente
+               
+               
+
+                // Crear la tabla del título
                 Table tableTitulo = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1 })).UseAllAvailableWidth();
-
-                // Agregar los encabezados de está tabla en particular
-                Cell cell = new Cell().Add(new Paragraph("").SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
-                tableTitulo.AddHeaderCell(cell);
-
-
-                Cell cell2 = new Cell().Add(new Paragraph("Listado de Solicitudes").SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
-                tableTitulo.AddHeaderCell(cell2);
-
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph("").SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER));
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph("Listado de Solicitudes").SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER));
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph("").SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER));
                 String fechaActual = DateTime.Now.ToLongDateString();
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph(FILTRO).SetFont(font).SetFontSize(fontSize5).SetTextAlignment(TextAlignment.LEFT)).SetBorder(Border.NO_BORDER));
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph("").SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER));
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph($"Fecha de impresión: {fechaActual}").SetFont(font).SetFontSize(fontSize7).SetTextAlignment(TextAlignment.LEFT)).SetBorder(Border.NO_BORDER));
+             
+              
+                // Agregar el título al documento
+              //  Div divTit = new Div().Add(tableTitulo).SetFixedPosition(20, 640, 600);
+                document.Add(tableTitulo);
 
-                Cell cell3 = new Cell().Add(new Paragraph($"Fecha de impresión: {fechaActual}").SetFont(font).SetFontSize(fontSize6).SetTextAlignment(TextAlignment.LEFT)).SetBorder(Border.NO_BORDER); // Centrando el texto
-                cell3.SetHorizontalAlignment(HorizontalAlignment.LEFT);
-                tableTitulo.AddHeaderCell(cell3);
-
-
-                // Se crea un contenedor al que se agrega la tabka y despues se agrega el contenedor al documento
-                Div divTit = new Div().Add(tableTitulo);
-                divTit.SetFixedPosition(20, 640, 600); // X, Y, Width (ajustar según sea necesario)
-
-                document.Add(divTit);
-
-
-                // Definir el tamaño de la fuente
-
-
-                // Espacio para evitar superposición
-                document.Add(new Paragraph("\n").SetFontSize(12));
-                document.Add(new Paragraph("\n").SetFontSize(12));
-                document.Add(new Paragraph("\n").SetFontSize(12));
-                document.Add(new Paragraph("\n").SetFontSize(12));
-                document.Add(new Paragraph("\n").SetFontSize(12));
-                document.Add(new Paragraph("\n").SetFontSize(12));
-
-
-                // Crear una tabla con tres columnas
-                // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+                // Crear la tabla para el listado de solicitudes
                 Table table = new Table(UnitValue.CreatePointArray(new float[] { 40, 60, 150, 150, 70, 70, 70 }))
-                .SetMarginLeft(10)
-                .SetMarginRight(10)
-                .UseAllAvailableWidth();
+                    .SetMarginLeft(10)
+                    .SetMarginRight(10)
+                    .SetMarginTop(10)
+                    .UseAllAvailableWidth();
 
                 // Encabezados
                 Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
-                                            .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+                    .SetFont(font).SetFontSize(fontSize7).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
-
-
-                // Agregar los encabezados de está tabla en particular
                 table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NO")));
                 table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("FECHA")));
                 table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NOMBRE PROPIETARIO")));
@@ -1194,38 +1220,56 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("COMUNIDAD")));
                 table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("STATUS")));
 
-
-
-
-                // Añadir las filas con los datos de la lista
-                foreach (var solicitud in SolicitudList)
+                int totalRegistros = solicitudes.Count;
+                var conteoPorEstado = solicitudes.GroupBy(s => s.Status)
+                                                 .Select(g => new { Estado = g.Key, Conteo = g.Count() })
+                                                 .ToList();
+                // Llenar las filas con los datos
+                foreach (var solicitud in solicitudes)
                 {
+                  
+
                     table.AddCell(new Cell().Add(new Paragraph(solicitud.IDSolicitud.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(solicitud.Fecha.ToShortDateString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(solicitud.NombrePropietario.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                    var calle = await _repositoriocalle.ObtenerDetalleAsync(solicitud.id_calle);
-
-                    var colonia = await _repositorioColonias.ObtenerDetalleAsync(solicitud.IDColonia);
-                    var comunidad = await _repositoriocomunidades.ObtenerDetalleAsync(solicitud.IDComunidad);
-
-
-
-                    table.AddCell(new Cell().Add(new Paragraph($"{calle.Nombre} / {solicitud.NoExt} / {solicitud.NoInt}").SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-
-                    table.AddCell(new Cell().Add(new Paragraph(colonia.NomAsentamiento.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                    
-
-
-                    table.AddCell(new Cell().Add(new Paragraph(comunidad.comunidad).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph($"{solicitud.Calle} / {solicitud.NoExt} / {solicitud.NoInt}").SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(solicitud.NombreAsentamiento.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(solicitud.Comunidad).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(solicitud.Status.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
 
                     table.StartNewRow();
                 }
-
                 document.Add(table);
 
-            }
+                Table resumenTable = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1 })).UseAllAvailableWidth();
+                resumenTable.AddHeaderCell(new Cell(1, 2).Add(new Paragraph("Resumen").SetFont(font).SetFontSize(fontSize7).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBackgroundColor(ColordeReporte).SetFontColor(ColorConstants.WHITE));
+                resumenTable.AddCell(new Cell().Add(new Paragraph("Total de Registros:").SetFont(font).SetFontSize(fontSize7)));
+                resumenTable.AddCell(new Cell().Add(new Paragraph(totalRegistros.ToString()).SetFont(font).SetFontSize(fontSize7)));
 
+                // Agregar la tabla de resumen al documento
+                document.Add(resumenTable);
+
+                // **Tabla de resumen (Conteo por Estado)**
+                Table estadoTable = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1 })).UseAllAvailableWidth();
+                estadoTable.AddHeaderCell(new Cell(1, 2).Add(new Paragraph("Conteo por Estado").SetFont(font).SetFontSize(fontSize7).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBackgroundColor(ColordeReporte).SetFontColor(ColorConstants.WHITE));
+
+                // Añadir las filas del conteo por estado
+                foreach (var item in conteoPorEstado)
+                {
+                    estadoTable.AddCell(new Cell().Add(new Paragraph(item.Estado).SetFont(font).SetFontSize(fontSize7)));
+                    estadoTable.AddCell(new Cell().Add(new Paragraph(item.Conteo.ToString()).SetFont(font).SetFontSize(fontSize7)));
+                }
+
+                // Agregar la tabla de conteo por estado al documento
+                document.Add(estadoTable);
+
+                // Agregar la tabla al documento
+            
+                document.Close();
+
+                // Retornar el PDF como un arreglo de bytes
+                return ms.ToArray();
+            }
         }
 
     }
