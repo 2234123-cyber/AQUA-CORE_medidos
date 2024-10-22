@@ -41,7 +41,7 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string selectQuery = "SELECT * FROM c_fuenteAbastecimiento";
+                    string selectQuery = "SELECT * FROM c_fuenteabastecimiento";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
