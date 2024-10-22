@@ -385,8 +385,7 @@ namespace YourNamespace.Controllers
                     table.AddCell(new Cell().Add(new Paragraph(factibilidad.ID_Factibilidades.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(factibilidad.ID_Solicitud.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(factibilidad.Fecha_Inspeccion.ToShortDateString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                    var tipoUsuarios = await _repositoriotipousuario.ObtenerDetalleAsync((int)factibilidad.ID_Tipo_Verificado);
-                    table.AddCell(new Cell().Add(new Paragraph(tipoUsuarios.Descripcion).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(factibilidad.Descripcion).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(factibilidad.Estado).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
 
                     table.StartNewRow();
