@@ -8,207 +8,185 @@
         Layout = "~/Views/shared/Catalogos.cshtml";
 }
 
+    <form asp-action="Edit" method="post">
+    <div class="container py-5">
+        <h2 class="mb-4 text-center">Editar Empresa</h2>
 
+        <!-- Nav tabs -->
+        <ul class="nav nav-tabs" id="empresaTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="general-tab" data-bs-toggle="tab" data-bs-target="#general" type="button" role="tab" aria-controls="general" aria-selected="true">Información General</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="contacto-tab" data-bs-toggle="tab" data-bs-target="#contacto" type="button" role="tab" aria-controls="contacto" aria-selected="false">Detalles de Contacto</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="config-tab" data-bs-toggle="tab" data-bs-target="#config" type="button" role="tab" aria-controls="config" aria-selected="false">Configuraciones Avanzadas</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="mapa-tab" data-bs-toggle="tab" data-bs-target="#mapa" type="button" role="tab" aria-controls="maapa" aria-selected="false">Mapa</button>
+            </li>
+        </ul>
 
-<div class="container mt-5">
-    <h2 class="mb-4">Editar Empresa</h2>
-    <form asp-action="Edit">
-        <input id="CodEmpresa" name="CodEmpresa" type="hidden" value="@Model.CodEmpresa" />
-        <div class="row">
-            <div class="col-md-6">
-                <div class="mb-3">
-                    <label asp-for="NombreEmpresa" class="form-label"></label>
-                    <input asp-for="NombreEmpresa" class="form-control" />
-                    <span asp-validation-for="NombreEmpresa" class="text-danger"></span>
-                </div>
-                <div class="mb-3">
-                    <label asp-for="NomAdminEmpresa" class="form-label"></label>
-                    <input asp-for="NomAdminEmpresa" class="form-control" />
-                    <span asp-validation-for="NomAdminEmpresa" class="text-danger"></span>
-                </div>
-                <div class="mb-3">
-                    <label asp-for="DomicilioEmpresa" class="form-label"></label>
-                    <input asp-for="DomicilioEmpresa" class="form-control" />
-                    <span asp-validation-for="DomicilioEmpresa" class="text-danger"></span>
-                </div>
-                <div class="mb-3">
-                    <label asp-for="ColoniaEmpresa" class="form-label"></label>
-                    <input asp-for="ColoniaEmpresa" class="form-control" />
-                    <span asp-validation-for="ColoniaEmpresa" class="text-danger"></span>
-                </div>
-                <div class="mb-3">
-                    <label asp-for="PoblacionEmpresa" class="form-label"></label>
-                    <input asp-for="PoblacionEmpresa" class="form-control" />
-                    <span asp-validation-for="PoblacionEmpresa" class="text-danger"></span>
-                </div>
-                <div class="mb-3">
-                    <label asp-for="ProvinciaEmpresa" class="form-label"></label>
-                    <input asp-for="ProvinciaEmpresa" class="form-control" />
-                    <span asp-validation-for="ProvinciaEmpresa" class="text-danger"></span>
-                </div>
-                <div class="mb-3">
-                    <label asp-for="CodPostalEmpresa" class="form-label"></label>
-                    <input asp-for="CodPostalEmpresa" class="form-control" />
-                    <span asp-validation-for="CodPostalEmpresa" class="text-danger"></span>
-                </div>
-                <div class="mb-3">
-                    <label asp-for="EmailEmpresa" class="form-label"></label>
-                    <input asp-for="EmailEmpresa" type="email" class="form-control" />
-                    <span asp-validation-for="EmailEmpresa" class="text-danger"></span>
-                </div>
-                <div class="mb-3">
-                    <label asp-for="RFCEmpresa" class="form-label"></label>
-                    <input asp-for="RFCEmpresa" class="form-control" />
-                    <span asp-validation-for="RFCEmpresa" class="text-danger"></span>
-                </div>
-                <div class="mb-3">
-                    <label asp-for="SiglasEmpresa" class="form-label"></label>
-                    <input asp-for="SiglasEmpresa" class="form-control" />
-                    <span asp-validation-for="SiglasEmpresa" class="text-danger"></span>
-                </div>
-                <div class="mb-3">
-                    <label asp-for="LogoEmpresa" class="form-label">Logo (opcional)</label>
-                    <input asp-for="LogoEmpresa" type="file" class="form-control" />
-                    <span asp-validation-for="LogoEmpresa" class="text-danger"></span>
-                </div>
-                <div class="mb-3">
-                    <label asp-for="FolioOrdTrabajo" class="form-label"></label>
-                    <input asp-for="FolioOrdTrabajo" class="form-control" />
-                    <span asp-validation-for="FolioOrdTrabajo" class="text-danger"></span>
-                </div>
-                    <div class="mb-3">
-                        <label class="form-label">¿Maneja Combo Calle?</label>
-                        @{
-                           
-                            if (Model.ManejaComboCalle==true)
-                            {
-                                <input id="ManejaComboCalle" name="ManejaComboCalle" class="form-check-input" type="checkbox" checked="checked" />
-                            }
-                            else
-                            {
-                                <input id="ManejaComboCalle" name="ManejaComboCalle" class="form-check-input" type="checkbox"  />
-                            }
-                        }
-                     
-                       
+        <!-- Tab content -->
+        <div class="tab-content mt-4" id="empresaTabsContent">
+            <!-- Información General -->
+            <div class="tab-pane fade show active" id="general" role="tabpanel" aria-labelledby="general-tab">
+             
+                    <input id="CodEmpresa" name="CodEmpresa" type="hidden" value="@Model.CodEmpresa" />
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="NombreEmpresa" class="form-label"></label>
+                                <input asp-for="NombreEmpresa" class="form-control" placeholder="Ingrese el nombre de la empresa" />
+                                <span asp-validation-for="NombreEmpresa" class="text-danger"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="NomAdminEmpresa" class="form-label"></label>
+                                <input asp-for="NomAdminEmpresa" class="form-control" placeholder="Nombre del administrador" />
+                                <span asp-validation-for="NomAdminEmpresa" class="text-danger"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="RFCEmpresa" class="form-label"></label>
+                                <input asp-for="RFCEmpresa" class="form-control" placeholder="RFC de la empresa" />
+                                <span asp-validation-for="RFCEmpresa" class="text-danger"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="SiglasEmpresa" class="form-label"></label>
+                                <input asp-for="SiglasEmpresa" class="form-control" placeholder="Siglas de la empresa" />
+                                <span asp-validation-for="SiglasEmpresa" class="text-danger"></span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="mb-3">
-                        <label  class="form-label">¿Activa?</label>
-                        @{
-                            
-                            if (Model.Activa == true)
-                            {
-                                <input id="Activa" name="Activa" class="form-check-input" type="checkbox"   checked="checked" />
+             
+            </div>
 
-                            }
-                            else
-                            {
-                                <input id="Activa" name="Activa" class="form-check-input" type="checkbox"  />
-                                
-                            }
-                        }
+            <!-- Detalles de Contacto -->
+            <div class="tab-pane fade" id="contacto" role="tabpanel" aria-labelledby="contacto-tab">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="DomicilioEmpresa" class="form-label"></label>
+                            <input asp-for="DomicilioEmpresa" class="form-control" placeholder="Domicilio" />
+                            <span asp-validation-for="DomicilioEmpresa" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="ColoniaEmpresa" class="form-label"></label>
+                            <input asp-for="ColoniaEmpresa" class="form-control" placeholder="Colonia" />
+                            <span asp-validation-for="ColoniaEmpresa" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="PoblacionEmpresa" class="form-label"></label>
+                            <input asp-for="PoblacionEmpresa" class="form-control" placeholder="Población" />
+                            <span asp-validation-for="PoblacionEmpresa" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="EmailEmpresa" class="form-label"></label>
+                            <input asp-for="EmailEmpresa" type="email" class="form-control" placeholder="Correo electrónico" />
+                            <span asp-validation-for="EmailEmpresa" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-                       
-                    </div>
-                    <div class="mb-3">
-                        <label asp-for="NombreRecibeDinero" class="form-label"></label>
-                        <input asp-for="NombreRecibeDinero" class="form-control" />
-                       
-                    </div>
-                    <div class="mb-3">
-                        <label asp-for="NombreFirmaContrato" class="form-label"></label>
-                        <input asp-for="NombreFirmaContrato" class="form-control" />
-                      
-                    </div>
-                    <div class="mb-3">
-                        <label asp-for="NombreDirectorComercial" class="form-label"></label>
-                        <input asp-for="NombreDirectorComercial" class="form-control" />
-                    
-                    </div>
-                    <div class="mb-3">
-                        <label asp-for="NumeroDeCajas" class="form-label"></label>
-                        <input asp-for="NumeroDeCajas" class="form-control" />
-                       
-                    </div>
-                    <div class="mb-3">
-                        <label asp-for="SerieFactura" class="form-label"></label>
-                        <input asp-for="SerieFactura" class="form-control" />
-                   
-                    </div>
-                    <div class="mb-3">
-                        <label asp-for="FolioFactura" class="form-label"></label>
-                        <input asp-for="FolioFactura" class="form-control" />
-                        <span asp-validation-for="FolioFactura" class="text-danger"></span>
-                    </div>
-                    <div class="mb-3">
-                        <label asp-for="FolioContrato" class="form-label"></label>
-                        <input asp-for="FolioContrato" class="form-control" />
-                        <span asp-validation-for="FolioContrato" class="text-danger"></span>
-                    </div>
-                    <div class="mb-3">
-                        <label  class="form-label">¿Maneja número de contrato por comunidad?</label>
-                        @{
-                           
-                            if (Model.ContrComu == true)
-                            {
-                                <input id="ContrComu" name="ContrComu" class="form-check-input" type="checkbox" checked="checked" />
-                            }
-                            else
-                            {
-                                <input id="ContrComu" name="ContrComu" class="form-check-input" type="checkbox" />
-                            }
-                        }
-                
-                       
-                    </div>
-                    @* <div class="col-md-4 mb-4">
-                        <label asp-for="ColorReporte" class="form-label"></label>
-                        <select asp-for="ColorReporte" class="form-select" name="ColorReporte" id="ColorReporte">
-                            <option value="">Seleccione color de los reportes</option>
-
-                            @if (ViewBag.colores != null)
-                            {
-                                foreach (var item in ViewBag.colores)
+            <!-- Configuraciones Avanzadas -->
+            <div class="tab-pane fade" id="config" role="tabpanel" aria-labelledby="config-tab">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="FolioOrdTrabajo" class="form-label"></label>
+                            <input asp-for="FolioOrdTrabajo" class="form-control" placeholder="Folio de Orden de Trabajo" />
+                            <span asp-validation-for="FolioOrdTrabajo" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">¿Maneja Combo Calle?</label>
+                            <input id="ManejaComboCalle" name="ManejaComboCalle" class="form-check-input" type="checkbox" @(Model.ManejaComboCalle ? "checked" : "") />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="NumeroDeCajas" class="form-label"></label>
+                            <input asp-for="NumeroDeCajas" class="form-control" placeholder="Número de Cajas" />
+                            <span asp-validation-for="NumeroDeCajas" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="FolioContrato" class="form-label"></label>
+                            <input asp-for="FolioContrato" class="form-control" placeholder="Folio del Contrato" />
+                            <span asp-validation-for="FolioContrato" class="text-danger"></span>
+                        </div>
+                        <!-- Campo Color de Reporte -->
+                        <div class="col-md-4 mb-4">
+                            <label asp-for="ColorReporte" class="form-label"></label>
+                            <select asp-for="ColorReporte" class="form-select" name="ColorReporte" id="ColorReporte">
+                                <option value="">Seleccione color de los reportes</option>
+                                @if (ViewBag.colores != null)
                                 {
-                                    // Asumiendo que item tiene propiedades NombreColor y TonoColor
-                                    <option value="@item.NombreColor" style="background-color:@item.TonoColor;">
-                                        @item.NombreColor (@item.TonoColor +"" @item.NombreColor)
-                                        @GetColorHex(@item.NombreColor);
-                                    </option>
+                                    foreach (ClsColoresReporte item in ViewBag.colores)
+                                    {
+                                        <option value="@item.NombreColor" style="background-color:@item.TonoColor;">
+                                            @item.NombreColor (@item.TonoColor)
+                                        </option>
+                                    }
                                 }
-                            }
-                        </select>
-                        <span asp-validation-for="ColorReporte" class="text-danger"></span>
-                    </div> *@
-                    <div class="col-md-4 mb-4">
-                        <label asp-for="ColorReporte" class="form-label"></label>
-                        <select asp-for="ColorReporte" class="form-select" name="ColorReporte" id="ColorReporte">
-                            <option value="">Seleccione color de los reportes</option>
-                            @if (ViewBag.colores != null)
-                            {
-                                foreach (ClsColoresReporte item in ViewBag.colores)
-                                {
-                                    <option value="@item.NombreColor" style="background-color:@item.TonoColor;">
-                                        @item.NombreColor (@item.TonoColor)
-                                    </option>
-                                }
-                            }
-                        </select>
-                        <span asp-validation-for="ColorReporte" class="text-danger"></span>
+                            </select>
+                            <span asp-validation-for="ColorReporte" class="text-danger"></span>
+                        </div>
+
                     </div>
+                </div>
+            </div>
 
-
-
-
-
-                   
+            <div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="mapa-tab">
+            <div class="row">
+                    <div  id="map" style="height: 400px; width: 100%;">
+                        <input type="text" name="latitud" id="latitud" />
+                        <input type="text" name="longitud" id="longitud" />
+                </div>
             </div>
         </div>
+
+        </div>
+
+        <!-- Submit button -->
         <div class="mt-4">
             <button type="submit" class="btn btn-primary">Guardar cambios</button>
-            @* <a asp-action="Index" class="btn btn-secondary">Cancelar</a> *@
-                <a href="~/Empresas/Index" class="btn btn-outline-secondary">Cancelar</a>
+            <a href="~/Empresas/Index" class="btn btn-outline-secondary">Cancelar</a>
         </div>
+    </div>
+
     </form>
-</div>
-   
+
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCy5QGKaGeA4sghLuHbrU3gXlVnzijHyeE&callback=initMap"></script>
+
+    <script>
+        var map;
+        var marker;
+
+        function initMap() {
+            var ubicacion = { lat: @Model.latitud, lng: @Model.longitud }; 
+
+            // Crear el mapa
+            map = new google.maps.Map(document.getElementById('map'),
+                {
+                    zoom: 12,
+                    center: ubicacion
+                });
+
+            // Agregar un marcador
+            marker = new google.maps.Marker({
+                position: ubicacion,
+                map: map,
+                draggable: true, // Hacer que el marcador sea arrastrable
+                title: 'Arrastra para seleccionar ubicación'
+            });
+
+            // Actualizar las coordenadas al arrastrar el marcador
+            google.maps.event.addListener(marker, 'dragend', function (event) {
+                document.getElementById('latitud').value = event.latLng.lat();
+                document.getElementById('longitud').value = event.latLng.lng();
+                console.log("latitud:", event.latLng.lat(), "longitud:", event.latLng.lng());
+                alert(event.latLng.lat());
+            });
+        }
+
+        // Inicializar el mapa cuando se cargue la ventana
+        window.onload = initMap;
+    </script>
