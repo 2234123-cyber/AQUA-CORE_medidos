@@ -23,6 +23,7 @@ namespace AQUA_CORE.Servicios.Administracion
         Task EliminarAsync(int idFactibilidad);
         Task<IEnumerable<SelectListItem>> ObtenerCombofactibilidadesAsync(int ID_Factibilidad);
         Task<List<vfactibilidades>> ObtenerListadovfechas(DateTime fechainicio, DateTime fechafinal);
+        Task<List<vfactibilidades>> ObtenerListadovfechasyestado(DateTime fechainicio, DateTime fechafinal, string estado);
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Factibilidad> factibilidad, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -561,6 +562,64 @@ namespace AQUA_CORE.Servicios.Administracion
                     {
                         selectCommand.Parameters.AddWithValue("@fechainicio", fechainicio);
                         selectCommand.Parameters.AddWithValue("@fechafinal", fechafinal);
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                vfactibilidades Factibilidad = new vfactibilidades
+                                {
+
+                                    ID_Factibilidades = (int)reader["ID_Factibilidades"],
+                                    ID_Solicitud = (int)reader["ID_Solicitud"],
+                                    Fecha_Inspeccion = (DateTime)reader["Fecha_Inspeccion"],
+                                    Descripcion = reader["Descripcion"] as string,
+                                    NOMBRE = reader["NOMBRE"] as string,
+                                    Visita = (DateTime)reader["Visita"],
+                                    Visitas_2 = (DateTime)reader["Visitas_2"],
+                                    Definicion = reader["Definicion"] as string,
+                                    Capacidad_Cisterna = (int)reader["Capacidad_Cisterna"],
+                                    Derivacion = (int)reader["Derivacion"],
+                                    Capacidad_Alberca = (int)reader["Capacidad_Alberca"],
+                                    Capacidad_Tinaco = (int)reader["Capacidad_Tinaco"],
+                                    Ubicacion_GPS = reader["Ubicacion_GPS"] as string,
+                                    Estado = reader["Estado"] as string,
+                                    Fuente = reader["Descripcion"] as string,
+
+
+                                };
+
+                                listado.Add(Factibilidad);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        public async Task<List<vfactibilidades>> ObtenerListadovfechasyestado(DateTime fechainicio, DateTime fechafinal, string estado)
+        {
+
+            List<vfactibilidades> listado = new List<vfactibilidades>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vfactibilidades where fecha_inspeccion>=@fechainicio and fecha_inspeccion<=@fechafinal and Status=@Estado";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@fechainicio", fechainicio);
+                        selectCommand.Parameters.AddWithValue("@fechafinal", fechafinal);
+                        selectCommand.Parameters.AddWithValue("@Estado", estado);
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
                             while (await reader.ReadAsync())
