@@ -315,40 +315,6 @@ namespace YourNamespace.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> PedirFechasContratado()
-        {
-            // Crear una instancia de Intervalodefecha con valores predefinidos
-            Intervalodefecha intervalo = new Intervalodefecha
-            {
-                Fechainicio = DateTime.Now.AddDays(-7),               // Fecha actual para Fechainicio
-                Fechafinal = DateTime.Now   // Fecha actual + 7 días para Fechafinal
-            };
-
-            // Pasar el modelo a la vista
-            return View(intervalo);
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> PedirFechasContratado(Intervalodefecha intervalo)
-        {
-            if (ModelState.IsValid)
-            {
-                // Obtener las solicitudes basadas en el intervalo de fechas
-                List<vfactibilidades> Factibilidad = (List<vfactibilidades>)await _repositorioFactibilidad.ObtenerListadovfechasyestado(intervalo.Fechainicio, intervalo.Fechafinal, "Autorizado");
-
-                string TITULODELFILTRO = "FECHA DE INICIO: " + intervalo.Fechainicio.ToShortDateString() + "  FECHA FINAL: " + intervalo.Fechafinal.ToShortDateString() + " ESTADO:AUTORIZADO";
-                // Generar el archivo PDF y retornarlo para su descarga
-                byte[] pdfBytes = await GenerarListadoAsync(Factibilidad, TITULODELFILTRO);
-
-                // Retornar el PDF para su descarga en el navegador
-                return File(pdfBytes, "application/pdf", "ListadoFactibilidad.pdf");
-            }
-
-            // Si el modelo no es válido, volver a mostrar la vista
-            return View(intervalo);
-        }
-
-        [HttpGet]
         public async Task<IActionResult> PedirFechasRechazado()
         {
             // Crear una instancia de Intervalodefecha con valores predefinidos
