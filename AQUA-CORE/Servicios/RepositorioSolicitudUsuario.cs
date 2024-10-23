@@ -301,8 +301,8 @@ namespace AQUA_CORE.Servicios
                                     Manzana = (int)reader["Manzana"],
                                     Lote = (int)reader["Lote"],
                                     Ubicacion = reader["Ubicacion"] as string,
-                                    latitud = (int)reader["latitud"],
-                                    longitud = (int)reader["longitud"]
+                                    latitud = (decimal)reader["latitud"],
+                                    longitud = (decimal)reader["longitud"]
 
                                 };
                             }

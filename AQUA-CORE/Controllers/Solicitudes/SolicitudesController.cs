@@ -185,6 +185,16 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 solicitud.parentesco = "";
             }
 
+            if (solicitud.NoInt == null)
+            {
+                solicitud.NoInt = "";
+            }
+
+            if (solicitud.NoInt == null)
+            {
+                solicitud.NoInt = "S/N";
+            }
+
             await _repositorioSolicitud.CrearAsync(solicitud);
 
             return RedirectToAction("Index");
@@ -253,6 +263,15 @@ namespace AQUA_CORE.Controllers.Solicitudes
             {
                 solicitud.parentesco = "";
             }
+            if (solicitud.NoInt == null)
+            {
+                solicitud.NoInt = "";
+            }
+
+            if (solicitud.NoInt == null)
+            {
+                solicitud.NoInt = "S/N";
+            }
 
             ViewBag.IDRegimenFiscal = await _repositorioRegimenFiscal.ObtenerListado();
             ViewBag.IDEstado = await _repositorioEstados.ObtenerListado();
@@ -294,7 +313,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
         // POST: Solicitudes/Edit/5
         [HttpPost]
-        public async Task<IActionResult> AsignarUbicacion(int id, Solicitud solicitud)
+        public async Task<IActionResult> AsignarUbicacion( Solicitud solicitud)
         {
 
 
@@ -303,6 +322,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
         }
 
         // GET: Solicitudes/Details/5
+        [HttpGet]
         public async Task<IActionResult> Details(int id)
         {
             var solicitud = await _repositorioSolicitud.ObtenerDetalleAsync(id);
