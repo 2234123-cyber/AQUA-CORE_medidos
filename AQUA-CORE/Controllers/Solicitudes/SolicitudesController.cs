@@ -1145,6 +1145,42 @@ namespace AQUA_CORE.Controllers.Solicitudes
         }
 
 
+        [HttpGet]
+        public async Task<IActionResult> PedirFechasAutorizado()
+        {
+            // Crear una instancia de Intervalodefecha con valores predefinidos
+            Intervalodefecha intervalo = new Intervalodefecha
+            {
+                Fechainicio = DateTime.Now.AddDays(-7),               // Fecha actual para Fechainicio
+                Fechafinal = DateTime.Now   // Fecha actual + 7 días para Fechafinal
+            };
+
+            // Pasar el modelo a la vista
+            return View(intervalo);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> PedirFechasAutorizado(Intervalodefecha intervalo)
+        {
+            if (ModelState.IsValid)
+            {
+                // Obtener las solicitudes basadas en el intervalo de fechas
+                List<vsolicitudusuario> solicitudes = (List<vsolicitudusuario>)await _repositorioSolicitud.ObtenerListadovfechasyestado(intervalo.Fechainicio, intervalo.Fechafinal,"Autorizado");
+
+                string TITULODELFILTRO = "FECHA DE INICIO: " + intervalo.Fechainicio.ToShortDateString() + "  FECHA FINAL: " + intervalo.Fechafinal.ToShortDateString() + " ESTADO:AUTORIZADO";
+                // Generar el archivo PDF y retornarlo para su descarga
+                byte[] pdfBytes = await GenerarListadoAsync(solicitudes, TITULODELFILTRO);
+
+                // Retornar el PDF para su descarga en el navegador
+                return File(pdfBytes, "application/pdf", "ListadoSolicitudes.pdf");
+            }
+
+            // Si el modelo no es válido, volver a mostrar la vista
+            return View(intervalo);
+        }
+
+
+
         // Método para generar el PDF y retornar el archivo como un arreglo de bytes
         private async Task<byte[]> GenerarListadoAsync(List<vsolicitudusuario> solicitudes, string FILTRO)
         {

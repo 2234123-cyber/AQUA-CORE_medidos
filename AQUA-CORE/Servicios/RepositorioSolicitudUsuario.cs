@@ -19,6 +19,9 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<vsolicitudusuario>> ObtenerListadov();
 
         Task<List<vsolicitudusuario>> ObtenerListadovfechas (DateTime fechainicio, DateTime fechafinal);
+
+        Task<List<vsolicitudusuario>> ObtenerListadovfechasyestado(DateTime fechainicio, DateTime fechafinal, string estado);
+
         Task<Solicitud> ObtenerDetalleAsync(int IDSolicitud);
         Task ModificarAsync(Solicitud solicitud);
         Task EliminarAsync(int IDSolicitud);
@@ -738,6 +741,94 @@ namespace AQUA_CORE.Servicios
                     {
                         selectCommand.Parameters.AddWithValue("@fechainicio", fechainicio);
                         selectCommand.Parameters.AddWithValue("@fechafinal", fechafinal);
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                vsolicitudusuario solicitud = new vsolicitudusuario
+                                {
+                                    IDSolicitud = (int)reader["IDSolicitud"],
+                                    Nombre = reader["Nombre"] as string,
+                                    SolicitadoPor = (string)reader["SolicitadoPor"],
+                                    Parentesco = reader["Parentesco"] as string,
+                                    Comunidad = reader["Comunidad"] as string,
+                                    EstadoPredio = reader["EstadoPredio"] as string,
+                                    TipoUsuario = reader["TipoUsuario"] as string,
+                                    TipoContrato = reader["TipoContrato"] as string,
+                                    Referencias = reader["Referencias"] as string,
+                                    Fecha = (DateTime)reader["Fecha"],
+                                    FechaCompromiso = (DateTime)reader["FechaCompromiso"],
+                                    RegimenFiscal = reader["RegimenFiscal"] as string,
+                                    NombrePropietario = reader["NombrePropietario"] as string,
+                                    id_calle = (int)reader["id_calle"],
+                                    Calle = reader["Calle"] as string,
+                                    NoExt = reader["NoExt"] as string,
+                                    NoInt = reader["NoInt"] as string,
+                                    NombreAsentamiento = reader["NombreAsentamiento"] as string,
+                                    Municipio = reader["Municipio"] as string,
+                                    CP = reader["CP"] as string,
+                                    Estado = reader["Estado"] as string,
+                                    Pais = reader["Pais"] as string,
+                                    Moneda = reader["Moneda"] as string,
+                                    ClaveFormaPago = reader["ClaveFormaPago"] as string,
+                                    FormaPago = reader["FormaPago"] as string,
+                                    ClaveMetodoPago = reader["ClaveMetodoPago"] as string,
+                                    MetodoPago = reader["MetodoPago"] as string,
+                                    ClaveCFDI = reader["ClaveCFDI"] as string,
+                                    UsoCFDI = reader["UsoCFDI"] as string,
+                                    Status = reader["Status"] as string,
+                                    ClaveCondicionesPago = reader["ClaveCondicionesPago"] as string,
+                                    Condiciones = reader["Condiciones"] as string,
+                                    Telefonouno = reader["Telefonouno"] as string,
+                                    Telefonodos = reader["Telefonodos"] as string,
+                                    RFC = reader["RFC"] as string,
+                                    Tasa = reader["Tasa"] as string,
+                                    CuentaContable = reader["CuentaContable"] as string,
+                                    Region = reader["Region"] as string,
+                                    Ruta = reader["Ruta"] as string,
+                                    Manzana = (int)reader["Manzana"],
+                                    Lote = (int)reader["Lote"],
+                                    Ubicacion = reader["Ubicacion"] as string,
+                                    latitud = (decimal)reader["latitud"],
+                                    longitud = (decimal)reader["longitud"],
+
+
+
+
+                                };
+
+                                listado.Add(solicitud);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        public async Task<List<vsolicitudusuario>> ObtenerListadovfechasyestado(DateTime fechainicio, DateTime fechafinal, string estado)
+        {
+
+            List<vsolicitudusuario> listado = new List<vsolicitudusuario>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vsolicitudusuario where fecha>=@fechainicio and fecha<=@fechafinal and Status=@Estado";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@fechainicio", fechainicio);
+                        selectCommand.Parameters.AddWithValue("@fechafinal", fechafinal);
+                        selectCommand.Parameters.AddWithValue("@Estado", estado);
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
                             while (await reader.ReadAsync())
