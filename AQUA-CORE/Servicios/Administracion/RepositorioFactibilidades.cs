@@ -613,7 +613,7 @@ namespace AQUA_CORE.Servicios.Administracion
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vfactibilidades where fecha_inspeccion>=@fechainicio and fecha_inspeccion<=@fechafinal and Status=@Estado";
+                    string selectQuery = "SELECT * FROM vfactibilidades where Fecha_Inspeccion>=@fechainicio and Fecha_Inspeccion<=@fechafinal and Estado=@Estado";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
