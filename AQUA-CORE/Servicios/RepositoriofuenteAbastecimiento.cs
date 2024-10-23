@@ -57,7 +57,7 @@ namespace AQUA_CORE.Servicios
                                     fechacreacion = reader.GetDateTime(reader.GetOrdinal("fechacreacion")),
                                     volumen = reader.GetInt32(reader.GetOrdinal("volumen")),
                                     medida = reader["medida"].ToString(),
-                                    flujovolumen = reader.GetDecimal(reader.GetOrdinal("flujovolumen")),
+                                    Flujovolumen = reader.GetDecimal(reader.GetOrdinal("Flujovolumen")),
                                     medidaflujo = reader["medidaflujo"].ToString(),
                                     Estatus = reader["Estatus"].ToString(),
                                     
@@ -86,7 +86,7 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string selectQuery = "SELECT id_fuente, Nombre FROM c_fuenteabastecimiento ORDER BY Nombre";
+                    string selectQuery = "SELECT id, nombre FROM c_fuenteabastecimiento ORDER BY nombre";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -96,9 +96,9 @@ namespace AQUA_CORE.Servicios
                             {
                                 listado.Add(new SelectListItem
                                 {
-                                    Value = reader["id_fuente"].ToString(),
-                                    Text = reader["NombreFuenteAbastecimiento"].ToString(),
-                                    Selected = reader.GetInt32(reader.GetOrdinal("id_fuente")) == id
+                                    Value = reader["id"].ToString(),
+                                    Text = reader["nombre"].ToString(),
+                                    Selected = reader.GetInt32(reader.GetOrdinal("id")) == id
                                 });
                             }
                         }
@@ -120,16 +120,16 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string insertQuery = "INSERT INTO c_fuenteabastecimiento (Nombre, concesion, fechacreacion, volumen, medida, flujovolumen, medidaflujo, Estatus) VALUES (@Nombre, @concesion, @fechacreacion, @volumen, @medida, @flujovolumen, @medidaflujo, @Estatus)";
+                    string insertQuery = "INSERT INTO c_fuenteabastecimiento (nombre, concesion, fechacreacion, volumen, medida, Flujovolumen, medidaflujo, Estatus) VALUES (@nombre, @concesion, @fechacreacion, @volumen, @medida, @Flujovolumen, @medidaflujo, @Estatus)";
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
-                        insertCommand.Parameters.AddWithValue("@Nombre", fuenteAbastecimiento.nombre);
+                        insertCommand.Parameters.AddWithValue("@nombre", fuenteAbastecimiento.nombre);
                         insertCommand.Parameters.AddWithValue("@concesion", fuenteAbastecimiento.concesion);
                         insertCommand.Parameters.AddWithValue("@fechacreacion", fuenteAbastecimiento.fechacreacion);
                         insertCommand.Parameters.AddWithValue("@volumen", fuenteAbastecimiento.volumen);
                         insertCommand.Parameters.AddWithValue("@medida", fuenteAbastecimiento.medida);
-                        insertCommand.Parameters.AddWithValue("@flujovolumen", fuenteAbastecimiento.flujovolumen);
+                        insertCommand.Parameters.AddWithValue("@Flujovolumen", fuenteAbastecimiento.Flujovolumen);
                         insertCommand.Parameters.AddWithValue("@medidaflujo", fuenteAbastecimiento.medidaflujo);
                         insertCommand.Parameters.AddWithValue("@Estatus", fuenteAbastecimiento.Estatus);
                         
@@ -150,17 +150,17 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string updateQuery = "UPDATE c_fuenteabastecimiento SET NombreFuenteAbastecimiento = @NombreFuenteAbastecimiento, concesion = @concesion, fechacreacion = @fechacreacion, volumen = @volumen, medida = @medida, flujovolumen = @flujovolumen, medidaflujo = @medidaflujo, Estatus = @Estatus, c_fuenteAbastecimientocol = @c_fuenteAbastecimientocol WHERE id_fuente = @id";
+                    string updateQuery = "UPDATE c_fuenteabastecimiento SET nombre = @nombre, concesion = @concesion, fechacreacion = @fechacreacion, volumen = @volumen, medida = @medida, Flujovolumen = @Flujovolumen, medidaflujo = @medidaflujo, Estatus = @Estatus, c_fuenteAbastecimientocol = @c_fuenteAbastecimientocol WHERE id_fuente = @id";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
                         updateCommand.Parameters.AddWithValue("@id", fuenteAbastecimiento.id);
-                        updateCommand.Parameters.AddWithValue("@NombreFuenteAbastecimiento", fuenteAbastecimiento.nombre);
+                        updateCommand.Parameters.AddWithValue("@nombre", fuenteAbastecimiento.nombre);
                         updateCommand.Parameters.AddWithValue("@concesion", fuenteAbastecimiento.concesion);
                         updateCommand.Parameters.AddWithValue("@fechacreacion", fuenteAbastecimiento.fechacreacion);
                         updateCommand.Parameters.AddWithValue("@volumen", fuenteAbastecimiento.volumen);
                         updateCommand.Parameters.AddWithValue("@medida", fuenteAbastecimiento.medida);
-                        updateCommand.Parameters.AddWithValue("@flujovolumen", fuenteAbastecimiento.flujovolumen);
+                        updateCommand.Parameters.AddWithValue("@Flujovolumen", fuenteAbastecimiento.Flujovolumen);
                         updateCommand.Parameters.AddWithValue("@medidaflujo", fuenteAbastecimiento.medidaflujo);
                         updateCommand.Parameters.AddWithValue("@Estatus", fuenteAbastecimiento.Estatus);
                       
@@ -182,11 +182,11 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string deleteQuery = "DELETE FROM c_fuenteabastecimiento WHERE id = @Id";
+                    string deleteQuery = "DELETE FROM c_fuenteabastecimiento WHERE id = @id";
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
                     {
-                        deleteCommand.Parameters.AddWithValue("@Id", idfuenteAbastecimiento);
+                        deleteCommand.Parameters.AddWithValue("@id", idfuenteAbastecimiento);
                         await deleteCommand.ExecuteNonQueryAsync();
                     }
                 }
@@ -206,11 +206,11 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string selectQuery = "SELECT * FROM c_fuenteabastecimiento WHERE id = @Id";
+                    string selectQuery = "SELECT * FROM c_fuenteabastecimiento WHERE id = @id";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@Id", idfuenteAbastecimiento);
+                        selectCommand.Parameters.AddWithValue("@id", idfuenteAbastecimiento);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
@@ -224,7 +224,7 @@ namespace AQUA_CORE.Servicios
                                     fechacreacion = reader.GetDateTime(reader.GetOrdinal("fechacreacion")),
                                     volumen = reader.GetInt32(reader.GetOrdinal("volumen")),
                                     medida = reader["medida"].ToString(),
-                                    flujovolumen = reader.GetDecimal(reader.GetOrdinal("flujovolumen")),
+                                    Flujovolumen = reader.GetDecimal(reader.GetOrdinal("Flujovolumen")),
                                     medidaflujo = reader["medidaflujo"].ToString(),
                                     Estatus = reader["Estatus"].ToString(),
                                    
@@ -251,11 +251,11 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string selectQuery = "SELECT * FROM c_fuenteabastecimiento WHERE id = @Id";
+                    string selectQuery = "SELECT * FROM c_fuenteabastecimiento WHERE id = @id";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@Id", idfuenteAbastecimiento);
+                        selectCommand.Parameters.AddWithValue("@id", idfuenteAbastecimiento);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
@@ -269,7 +269,7 @@ namespace AQUA_CORE.Servicios
                                     fechacreacion = reader.GetDateTime(reader.GetOrdinal("fechacreacion")),
                                     volumen = reader.GetInt32(reader.GetOrdinal("volumen")),
                                     medida = reader["medida"].ToString(),
-                                    flujovolumen = reader.GetDecimal(reader.GetOrdinal("flujovolumen")),
+                                    Flujovolumen = reader.GetDecimal(reader.GetOrdinal("Flujovolumen")),
                                     medidaflujo = reader["medidaflujo"].ToString(),
                                     Estatus = reader["Estatus"].ToString(),
 
