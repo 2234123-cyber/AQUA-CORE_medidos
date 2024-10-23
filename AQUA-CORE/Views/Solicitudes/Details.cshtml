@@ -8,6 +8,34 @@
     Layout = "~/Views/Shared/_LayoutSolicitudes.cshtml"; // Cambia al layout adecuado para solicitudes
 }
 
+<link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<!-- Navegación de Tabs -->
+<ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link active" id="tab-datos-generales" data-bs-toggle="tab" href="#datos-generales" role="tab" aria-controls="datos-generales" aria-selected="true">Datos Generales</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="tab-mapa" data-bs-toggle="tab" href="#mapa" role="tab" aria-controls="mapa" aria-selected="false">Mapa</a>
+    </li>
+</ul>
+
+
+<style>
+    #map {
+        height: 500px; /* Altura del mapa */
+        width: 100%; /* Ancho del mapa */
+    }
+</style>
+
+
+
+<!-- Contenido de Tabs -->
+<div class="tab-content" id="myTabContent" style="padding-top:20px">
+    <!-- Primera Pestaña (Datos Generales) -->
+<div class="tab-pane fade show active" id="datos-generales" role="tabpanel" aria-labelledby="tab-datos-generales">
+
 <div class="container mt-5">  
     <div class="row">
         <!-- Card 1: Datos de la Solicitud -->
@@ -49,6 +77,7 @@
                 </div>
             </div>
         </div>
+
 
         <!-- Card 2: Datos de Pago -->
         <div class="col-md-6 col-12 mb-4">
@@ -164,3 +193,66 @@
     </div>
 </div>
 
+</div>
+
+
+<!-- Segunda Pestaña (Otra Información) -->
+    <!-- Segunda Pestaña (Otra Información) -->
+    <div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="tab-mapa">
+        <h2>Marcar Ubicación en el Mapa</h2>
+        <div id="map"></div>
+
+        <input type="hidden" name="latitud" id="latitud" />
+        <input type="hidden" name="longitud" id="longitud" />
+
+    </div>
+
+    <script>
+        // Código para inicializar los tabs
+        var triggerTabList = [].slice.call(document.querySelectorAll('#myTab a'))
+        triggerTabList.forEach(function (triggerEl) {
+            var tabTrigger = new bootstrap.Tab(triggerEl)
+            triggerEl.addEventListener('click', function (event) {
+                event.preventDefault()
+                tabTrigger.show()
+            })
+        })
+    </script>
+
+
+
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCy5QGKaGeA4sghLuHbrU3gXlVnzijHyeE&callback=initMap"></script>
+
+    <script>
+        var map;
+        var marker;
+
+        function initMap() {
+            var ubicacion = { lat: 19.4326, lng: -99.1332 }; // Ciudad de México como ejemplo
+
+            // Crear el mapa
+            map = new google.maps.Map(document.getElementById('map'),
+                {
+                    zoom: 12,
+                    center: ubicacion
+                });
+
+            // Agregar un marcador
+            marker = new google.maps.Marker({
+                position: ubicacion,
+                map: map,
+                draggable: true, // Hacer que el marcador sea arrastrable
+                title: 'Arrastra para seleccionar ubicación'
+            });
+
+            // Actualizar las coordenadas al arrastrar el marcador
+            google.maps.event.addListener(marker, 'dragend', function (event) {
+                document.getElementById('latitud').value = event.latLng.lat();
+                document.getElementById('longitud').value = event.latLng.lng();
+                console.log("latitud:", event.latLng.lat(), "longitud:", event.latLng.lng());
+            });
+        }
+
+        // Inicializar el mapa cuando se cargue la ventana
+        window.onload = initMap;
+    </script>
