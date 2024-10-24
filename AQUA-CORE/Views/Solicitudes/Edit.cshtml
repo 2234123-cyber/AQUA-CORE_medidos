@@ -21,12 +21,6 @@
                 <button class="nav-link active" id="general-tab" data-bs-toggle="tab" data-bs-target="#general" type="button" role="tab" aria-controls="general" aria-selected="true">Información General</button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="nav-link" id="contacto-tab" data-bs-toggle="tab" data-bs-target="#contacto" type="button" role="tab" aria-controls="contacto" aria-selected="false">Detalles de Contacto</button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="config-tab" data-bs-toggle="tab" data-bs-target="#config" type="button" role="tab" aria-controls="config" aria-selected="false">Configuraciones Avanzadas</button>
-            </li>
-            <li class="nav-item" role="presentation">
                 <button class="nav-link" id="mapa-tab" data-bs-toggle="tab" data-bs-target="#mapa" type="button" role="tab" aria-controls="maapa" aria-selected="false">Mapa</button>
             </li>
         </ul>
@@ -385,16 +379,19 @@
             <span asp-validation-for="cuentaContable" class="text-danger"></span>
         </div>
     </div>
-
-    <div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="mapa-tab">
-        <input type="text" name="latitud" id="latitud" />
-        <input type="text" name="longitud" id="longitud" />
-           <div class="row">
-                <div id="map" style="height: 400px; width: 100%;">
-                </div>
-           </div>
-    </div>
 </div>
+
+
+            <div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="mapa-tab">
+                <input type="text" name="latitud" id="latitud" />
+                <input type="text" name="longitud" id="longitud" />
+                <div class="row">
+                    <div id="map" style="height: 400px; width: 100%;">
+                    </div>
+                </div>
+            </div>
+</div>
+
                         <!-- Botones -->
     <div class="d-flex justify-content-between">
         <a href="javascript:history.back()" class="btn btn-secondary">Cancelar</a>
