@@ -1,10 +1,11 @@
-﻿@model AQUA_CORE.Models.aspnetusers
+﻿@model AQUA_CORE.Models.Administracion.UsuarioCore
 
 @{
     ViewData["Title"] = "Detalles del Usuario";
+    Layout = "~/Views/shared/_LayoutAdministracion.cshtml";
 }
 
-<h1>@ViewData["Title"]</h1>
+
 
 <div>
     <h4>Detalles del usuario: @Model.UserName</h4>
@@ -22,14 +23,14 @@
         <dt class="col-sm-2">Número de Teléfono</dt>
         <dd class="col-sm-10">@Model.PhoneNumber</dd>
 
-        <dt class="col-sm-2">ID Departamento</dt>
-        <dd class="col-sm-10">@Model.IDDepartamento</dd>
+        <dt class="col-sm-2">Departamento</dt>
+        <dd class="col-sm-10">@ViewBag.Departamento</dd>
 
-        <dt class="col-sm-2">ID Proveedor</dt>
-        <dd class="col-sm-10">@Model.IDProveedor</dd>
+        <dt class="col-sm-2">Proveedor</dt>
+        <dd class="col-sm-10">@ViewBag.Proveedor</dd>
 
-        <dt class="col-sm-2">ID Comunidad</dt>
-        <dd class="col-sm-10">@Model.IDComunidad</dd>
+        <dt class="col-sm-2">Comunidad</dt>
+        <dd class="col-sm-10">@ViewBag.Comunidad</dd>
 
         <!-- Agrega más campos según sea necesario -->
     </dl>

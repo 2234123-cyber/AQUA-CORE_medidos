@@ -151,9 +151,14 @@ namespace AQUA_CORE.Controllers.Solicitudes
             var calle = await _repositoriocalle.ObtenerListado();
             ViewBag.id_calle = calle;
 
-          
+            var empresa = await _datosEmpresaService.ObtenerDatosAsync();
 
-            return View();
+            Solicitud nuevasolicitud= new Solicitud();
+
+            nuevasolicitud.latitud= empresa.latitud;
+            nuevasolicitud.longitud = empresa.longitud;
+
+            return View(nuevasolicitud);
         }
 
         // POST: Solicitudes/Create

@@ -248,16 +248,10 @@
             marker = new google.maps.Marker({
                 position: ubicacion,
                 map: map,
-                draggable: true, // Hacer que el marcador sea arrastrable
-                title: 'Arrastra para seleccionar ubicación'
+               
             });
 
-            // Actualizar las coordenadas al arrastrar el marcador
-            google.maps.event.addListener(marker, 'dragend', function (event) {
-                document.getElementById('latitud').value = event.latLng.lat();
-                document.getElementById('longitud').value = event.latLng.lng();
-                console.log("latitud:", event.latLng.lat(), "longitud:", event.latLng.lng());
-            });
+          
         }
 
         // Inicializar el mapa cuando se cargue la ventana

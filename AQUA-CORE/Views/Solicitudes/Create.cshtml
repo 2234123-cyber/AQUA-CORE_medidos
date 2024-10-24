@@ -438,12 +438,12 @@
     var marker;
 
     function initMap() {
-        var ubicacion = { lat: 19.4326, lng: -99.1332 }; // Ciudad de México como ejemplo
+        var ubicacion = { lat: @Model.latitud, lng: @Model.longitud }; // Ciudad de México como ejemplo
 
         // Crear el mapa
         map = new google.maps.Map(document.getElementById('map'), 
         {
-            zoom: 12,
+            zoom: 14,
             center: ubicacion
         });
 

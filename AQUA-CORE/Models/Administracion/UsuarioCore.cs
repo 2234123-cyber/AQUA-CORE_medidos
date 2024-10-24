@@ -12,6 +12,8 @@ namespace AQUA_CORE.Models.Administracion
 
         public int Cuenta { get; set; }
 
-        public string IDComunidad { get; set; }
+        public int IDComunidad { get; set; }
+
+        public bool Activo { get;set; }
     }
 }

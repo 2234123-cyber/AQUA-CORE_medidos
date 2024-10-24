@@ -1,0 +1,109 @@
+﻿@model IEnumerable<AQUA_CORE.Models.Administracion.UsuarioCore>
+
+@{
+    ViewData["Title"] = "Listado de Usuarios";
+    Layout = "~/Views/shared/_LayoutAdministracion.cshtml";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+
+<a asp-action="Create" class="btn btn-primary">Crear Nuevo Usuario</a>
+<p></p>
+
+<table class="table-vigma">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre de Usuario</th>
+            <th>Email</th>
+            <th>Nombre Completo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var usuario in Model)
+        {
+            <tr>
+                <td><h5>@usuario.Id</h5></td>
+                <td><h5>@usuario.UserName</h5></td>
+                <td><h5>@usuario.Email</h5></td>
+                <td><h5>@usuario.NombreCompleto</h5></td>
+               @*  <td>
+                    <a asp-action="Details" asp-route-id="@usuario.Id">Detalles</a> |
+                    <a asp-action="Edit" asp-route-id="@usuario.Id">Editar</a> |
+                    <a asp-action="Delete" asp-route-id="@usuario.Id">Eliminar</a>
+                </td> *@
+                <td>
+                  
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <a href="@Url.Action("Details", new { id = @usuario.Id })" class="btn btn-success btn-sm">
+                                    <i class="fa fa-archive me-2"></i> Detalles
+                                </a>
+
+                                <a href="@Url.Action("Edit", new { id = @usuario.Id })" class="btn btn-warning btn-sm">
+                                    <i class="fa fa-archive me-2"></i> Editar
+                                </a>
+
+                            <a href="@Url.Action("Mapa", new { id = @usuario.Id })" class="btn btn-dark btn-sm">
+                                <i class="fa fa-map me-2"></i> Mapa de acceso
+                            </a>
+
+                            @{
+                                if (usuario.Activo)
+                                {
+                                    <a href="@Url.Action("Inhabilitar", new { id = @usuario.Id })" class="btn btn-danger btn-sm">
+                                        <i class="fa fa-map me-2"></i> Inhabilitar
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a href="@Url.Action("Habilitar", new { id = @usuario.Id })" class="btn btn-success btn-sm">
+                                        <i class="fa fa-map me-2"></i> Habilitar
+                                    </a>
+                                }
+                            }
+                               
+                            </div>
+                        </div>
+                  
+
+
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div>
+    <nav id="pagination" aria-label="Page navigation example">
+        @if (ViewBag.TotalPages > 1)
+        {
+            <ul class="pagination justify-content-center">
+                @if (ViewBag.CurrentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage - 1)" class="btn btn-outline-primary">Regresar</a>
+                    </li>
+                }
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(ViewBag.CurrentPage == i ? " active" : "")">
+                        <a class="page-link" href="#" data-page="@i">@i</a>
+                    </li>
+                }
+                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
+                    </li>
+                }
+            </ul>
+        }
+    </nav>
+</div>

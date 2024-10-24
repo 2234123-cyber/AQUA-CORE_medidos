@@ -5,7 +5,7 @@
 
 @{
         ViewData["Title"] = "Editar Empresa";
-        Layout = "~/Views/shared/Catalogos.cshtml";
+        Layout = "~/Views/shared/_LayoutAdministracion.cshtml";
 }
 
     <form asp-action="Edit" method="post">
@@ -56,6 +56,11 @@
                                 <input asp-for="SiglasEmpresa" class="form-control" placeholder="Siglas de la empresa" />
                                 <span asp-validation-for="SiglasEmpresa" class="text-danger"></span>
                             </div>
+                            <div class="mb-3">
+                                <label asp-for="LogoEmpresa" class="form-label">Logo (opcional)</label>
+                                <input asp-for="LogoEmpresa" type="file" class="form-control" />
+                                <span asp-validation-for="LogoEmpresa" class="text-danger"></span>
+                            </div>
                         </div>
                     </div>
              
@@ -85,6 +90,17 @@
                             <input asp-for="EmailEmpresa" type="email" class="form-control" placeholder="Correo electrónico" />
                             <span asp-validation-for="EmailEmpresa" class="text-danger"></span>
                         </div>
+                        <div class="mb-3">
+                            <label asp-for="ProvinciaEmpresa" class="form-label"></label>
+                            <input asp-for="ProvinciaEmpresa" class="form-control" />
+                            <span asp-validation-for="ProvinciaEmpresa" class="text-danger"></span>
+                         </div>
+                            <div class="mb-3">
+                            <label asp-for="CodPostalEmpresa" class="form-label"></label>
+                            <input asp-for="CodPostalEmpresa" class="form-control" />
+                            <span asp-validation-for="CodPostalEmpresa" class="text-danger"></span>
+                            </div>
+
                     </div>
                 </div>
             </div>
@@ -107,11 +123,37 @@
                             <input asp-for="NumeroDeCajas" class="form-control" placeholder="Número de Cajas" />
                             <span asp-validation-for="NumeroDeCajas" class="text-danger"></span>
                         </div>
+                            <div class="mb-3">
+                                <label asp-for="NombreRecibeDinero" class="form-label"></label>
+                                <input asp-for="NombreRecibeDinero" class="form-control" />
+
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="NombreFirmaContrato" class="form-label"></label>
+                                <input asp-for="NombreFirmaContrato" class="form-control" />
+
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="NombreDirectorComercial" class="form-label"></label>
+                                <input asp-for="NombreDirectorComercial" class="form-control" />
+
+                            </div>
                         <div class="mb-3">
                             <label asp-for="FolioContrato" class="form-label"></label>
                             <input asp-for="FolioContrato" class="form-control" placeholder="Folio del Contrato" />
                             <span asp-validation-for="FolioContrato" class="text-danger"></span>
                         </div>
+                            <div class="mb-3">
+                                <label asp-for="FolioFactura" class="form-label"></label>
+                                <input asp-for="FolioFactura" class="form-control" />
+                                <span asp-validation-for="FolioFactura" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="SerieFactura" class="form-label"></label>
+                                <input asp-for="SerieFactura" class="form-control" />
+
+                            </div>
                         <!-- Campo Color de Reporte -->
                         <div class="col-md-4 mb-4">
                             <label asp-for="ColorReporte" class="form-label"></label>
@@ -135,10 +177,11 @@
             </div>
 
             <div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="mapa-tab">
+                  <input type="text" name="latitud" id="latitud" />
+                        <input type="text" name="longitud" id="longitud" />
             <div class="row">
                     <div  id="map" style="height: 400px; width: 100%;">
-                        <input type="text" name="latitud" id="latitud" />
-                        <input type="text" name="longitud" id="longitud" />
+                      
                 </div>
             </div>
         </div>
@@ -179,14 +222,19 @@
             });
 
             // Actualizar las coordenadas al arrastrar el marcador
-            google.maps.event.addListener(marker, 'dragend', function (event) {
-                document.getElementById('latitud').value = event.latLng.lat();
-                document.getElementById('longitud').value = event.latLng.lng();
-                console.log("latitud:", event.latLng.lat(), "longitud:", event.latLng.lng());
-                alert(event.latLng.lat());
-            });
+          google.maps.event.addListener(marker, 'dragend', function (event) {
+            var la = event.latLng.lat();  // Obtener la latitud
+            var lo = event.latLng.lng();  // Obtener la longitud
+    
+            // Asignar los valores a los campos 'latitud' y 'longitud'
+            document.getElementById('latitud').value = la;
+            document.getElementById('longitud').value = lo;
+    
+            console.log("latitud:", la, "longitud:", lo);
+        });
+
         }
 
         // Inicializar el mapa cuando se cargue la ventana
-        window.onload = initMap;
+    
     </script>

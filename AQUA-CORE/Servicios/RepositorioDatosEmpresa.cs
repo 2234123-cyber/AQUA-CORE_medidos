@@ -5,7 +5,7 @@ namespace AQUA_CORE.Servicios
 {
     public interface IRespositorioDatosEmpresa
     {
-        Task<IEnumerable<Empresa>> ObtenerDatosAsync();
+        Task<Empresa> ObtenerDatosAsync();
         Task<Empresa> ObtenerDatosSingletonAsync(int id);
         Task EditarEmpresaAsync(Empresa empresa,bool actualizarlogo);
         Task<IEnumerable<Empresa>> GetDatosIndexAsync();
@@ -22,9 +22,9 @@ namespace AQUA_CORE.Servicios
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
 
-        public async Task<IEnumerable<Empresa>> ObtenerDatosAsync()
+        public async Task<Empresa> ObtenerDatosAsync()
         {
-            var listado = new List<Empresa>();
+            Empresa listado = new Empresa();
 
             try
             {
@@ -32,7 +32,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    const string selectQuery = "SELECT * FROM empresa";
+                    const string selectQuery = "SELECT * FROM empresa limit 1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -69,8 +69,8 @@ namespace AQUA_CORE.Servicios
                                     latitud= reader.GetDecimal(reader.GetOrdinal("latitud")),
                                     longitud = reader.GetDecimal(reader.GetOrdinal("longitud"))
                                 };
-
-                                listado.Add(objEmpresa);
+                                listado = objEmpresa;
+                               
                             }
                         }
                     }
@@ -175,7 +175,7 @@ namespace AQUA_CORE.Servicios
                             Numero_de_cajas = @NumeroDeCajas,
                             Serie_Factura = @SerieFactura,
                             Folio_Factura = @FolioFactura,
-                            FolioContrato = @FolioContrato,ColorReporte=@ColorReporte,latitud=@latitud, longitud=@longitud";
+                            FolioContrato = @FolioContrato,ColorReporte=@ColorReporte,latitud=@latitud, longitud=@longitud,";
 
                     if (actualizarlogo)
                     {
