@@ -118,6 +118,8 @@ builder.Services.AddTransient<IRepositorioCarritoDevo, RepositorioCarritoDevo>()
 builder.Services.AddTransient<IRepositorioDetdevo, RepositorioDetdevo>();
 builder.Services.AddTransient<IFactibilidadRepositorio, RepositorioFactibilidad>();
 builder.Services.AddTransient<IRepositorioFacturaProv, RepositorioFacturaProv>();
+builder.Services.AddTransient<IRepositorioBitacora, RepositorioBitacora>();
+
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>

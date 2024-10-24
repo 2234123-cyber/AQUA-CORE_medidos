@@ -6,19 +6,15 @@ using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using System.IO;
 using AQUA_CORE.Models.Administracion;
-using AQUA_CORE.Models.Solicitud;
 
-
-namespace AQUA_CORE.Administracion
+namespace AQUA_CORE.Servicios.Administracion
 {
     public interface IRepositorioBitacora
     {
         Task CrearAsync(bitacora objbitacora);
         Task<IEnumerable<bitacora>> ObtenerListado();
         Task<IEnumerable<SelectListItem>> ObtenerComboAsync(int id);
-        Task ModificarAsync(bitacora objbitacora);
         Task<bitacora> ObtenerDetalleAsync(int idBitacora);
-        Task EliminarAsync(int id);
         Task<List<bitacora>> ObtenerListadovfechas(DateTime fechainicio, DateTime fechafinal);
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<bitacora> Bitacora, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
@@ -152,28 +148,6 @@ namespace AQUA_CORE.Administracion
         }
 
 
-        public async Task ModificarAsync(bitacora objbitacora)
-        {
-            using (MySqlConnection connection = new MySqlConnection(connectionString))
-            {
-                await connection.OpenAsync();
-
-                string updateQuery = "UPDATE bitacora SET cuenta = @cuenta, Evento = @Evento, Fecha = @Fecha, Hora = @Hora, usuario = @usuario, Motivo = @Motivo,Concepto = @Concepto,  WHERE idBitacora = @idBitacora";
-
-                using (var updateCommand = new MySqlCommand(updateQuery, connection))
-                {
-                    updateCommand.Parameters.AddWithValue("@cuenta", objbitacora.cuenta);
-                    updateCommand.Parameters.AddWithValue("@Evento", objbitacora.Evento);
-                    updateCommand.Parameters.AddWithValue("@Fecha", objbitacora.Fecha);
-                    updateCommand.Parameters.AddWithValue("@Hora", objbitacora.Hora);
-                    updateCommand.Parameters.AddWithValue("@usuario", objbitacora.usuario);
-                    updateCommand.Parameters.AddWithValue("@Motivo", objbitacora.Motivo);
-                    updateCommand.Parameters.AddWithValue("@Concepto", objbitacora.Concepto);
-
-                    await updateCommand.ExecuteNonQueryAsync();
-                }
-            }
-        }
 
         public async Task<bitacora> ObtenerDetalleAsync(int idBitacora)
         {
@@ -217,29 +191,6 @@ namespace AQUA_CORE.Administracion
             }
 
             return bitacoraDireccion;
-        }
-
-        public async Task EliminarAsync(int idBitacora)
-        {
-            try
-            {
-                using (MySqlConnection connection = new MySqlConnection(connectionString))
-                {
-                    await connection.OpenAsync();
-
-                    string deleteQuery = "DELETE FROM bitacora WHERE idBitacora = @idBitacora";
-
-                    using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
-                    {
-                        deleteCommand.Parameters.AddWithValue("@idBitacora", idBitacora);
-                        await deleteCommand.ExecuteNonQueryAsync();
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error al eliminar la bitacora: {ex.Message}");
-            }
         }
 
         public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<bitacora> Bitacora, string nombreEmpresa)
