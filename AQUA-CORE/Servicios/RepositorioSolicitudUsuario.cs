@@ -105,7 +105,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM solicitudusuario";
+                    string selectQuery = "SELECT * FROM solicitudusuario order by IDSolicitud desc";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -175,7 +175,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vsolicitudusuario";
+                    string selectQuery = "SELECT * FROM vsolicitudusuario  order by IDSolicitud desc";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -735,7 +735,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vsolicitudusuario where fecha>=@fechainicio and fecha<=@fechafinal";
+                    string selectQuery = "SELECT * FROM vsolicitudusuario where fecha>=@fechainicio and fecha<=@fechafinal  order by fecha, IDSolicitud ";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -822,7 +822,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vsolicitudusuario where fecha>=@fechainicio and fecha<=@fechafinal and Status=@Estado";
+                    string selectQuery = "SELECT * FROM vsolicitudusuario where fecha>=@fechainicio and fecha<=@fechafinal and Status=@Estado order by fecha, IDSolicitud";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {

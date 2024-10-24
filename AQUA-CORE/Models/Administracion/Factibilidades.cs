@@ -4,7 +4,8 @@ using System.ComponentModel.DataAnnotations;
 namespace AQUA_CORE.Models
 {
     public class Factibilidad
-    {
+    { 
+        public static string Descripcon { get; internal set; }
         [Display(Name = "ID de Factibilidad")]
         public int ID_Factibilidades { get; set; }
 
