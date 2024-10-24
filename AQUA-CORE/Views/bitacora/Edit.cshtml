@@ -1,0 +1,76 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+    @model AQUA_CORE.Models.caja.c_descuentos
+
+    @{
+        ViewData["Title"] = "Edit";
+        Layout = "~/Views/shared/Catalogos.cshtml";
+    }
+
+    <div class="card-mt">
+        <div class="card-header">Editar Descuento</div>
+        <div class="card-body">
+
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="idDescuento" />
+               
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="xDescrip" class="control-label">Descripción</label>
+                    <input asp-for="xDescrip" class="form-control" />
+                    <p class="help-block">Editar la Descripcion</p>
+                    <span asp-validation-for="xDescrip" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="nHastaCon" class="control-label">Desde que Consumo</label>
+                    <input asp-for="nHastaCon" class="form-control" />
+                    <p class="help-block">Editar Desde que Consumo</p>
+                    <span asp-validation-for="nHastaCon" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="nPctDsct" class="control-label">Porcentaje de Descuento</label>
+                    <input asp-for="nPctDsct" class="form-control" />
+                    <p class="help-block">Editar el porcentaje de Descuento</p>
+                    <span asp-validation-for="nPctDsct" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="nHastaCon2" class="control-label">Hasta que Consumo</label>
+                    <input asp-for="nHastaCon2" class="form-control" />
+                    <p class="help-block">Editar Hasta que Consumo </p>
+                    <span asp-validation-for="nHastaCon2" class="text-danger"></span>
+                </div>
+                 <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="nPctDstMax" class="control-label">Porcentaje de Descuento Maximo</label>
+                    <input asp-for="nPctDstMax" class="form-control" />
+                    <p class="help-block">Editar Porcentaje de Descuento Maximo </p>
+                    <span asp-validation-for="nPctDstMax" class="text-danger"></span>
+                </div>
+                 <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Aplicaencaja" class="control-label">Aplicar en Caja</label>
+                    <input asp-for="Aplicaencaja" class="form-control" type="checkbox"/>
+                    <p class="help-block">Editar Aplicar en Caja </p>
+                    <span asp-validation-for="Aplicaencaja" class="text-danger"></span>
+                </div>
+                <br />
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <input type="submit" value="Guardar" class="btn btn-primary" /> |
+                    @* <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a> *@
+                            <a href="~/c_descuentos/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+            </form>
+        </div>
+    </div>
+        </div>
+        </div>
+</div>
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+            /*se hace uso de la librería JQuery*/
+        }
+    }
+
