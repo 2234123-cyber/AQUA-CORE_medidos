@@ -18,6 +18,11 @@ namespace AQUA_CORE.Servicios.Compras
         Task<IEnumerable<Proveedor>> ObtenerListado();
 
         Task<IEnumerable<vproveedor>> ObtenerListadov();
+        Task<int> ObtenerIDPaisAsync(string codigoPais);
+
+        Task<IEnumerable<Proveedor>> ObtenerProveedoresPorPaisAsync(int idPais);
+
+
         Task<IEnumerable<SelectListItem>> GetComboProveedores();
         Task<IEnumerable<SelectListItem>> GetComboProveedores(int IDProveedor);
         Task ModificarAsync(Proveedor proveedor);
@@ -586,6 +591,147 @@ namespace AQUA_CORE.Servicios.Compras
                 throw new Exception("Error al generar el catálogo de Algoritmo en Excel", ex);
             }
         }
+
+
+
+
+
+
+        public async Task<int> ObtenerIDPaisAsync(string codigoPais)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT IDPais FROM c_paises WHERE Codigo = @codigoPais";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@codigoPais", codigoPais);
+
+                        // Ejecutar la consulta y obtener el ID del país
+                        var result = await selectCommand.ExecuteScalarAsync();
+                        return result != null ? Convert.ToInt32(result) : 0; // Devuelve 0 si no se encuentra el país
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener ID del país: {ex.Message}");
+                return 0; // Retorna 0 en caso de error
+            }
+        }
+
+
+
+
+        public async Task<IEnumerable<Proveedor>> ObtenerProveedoresPorPaisAsync(int idPais)
+        {
+            List<Proveedor> listado = new List<Proveedor>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM proveedores WHERE IDPais != @idPais ORDER BY Empresa";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@idPais", idPais);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                Proveedor proveedor = new Proveedor
+                                {
+                                    IDProveedor = (int)reader["IDProveedor"],
+                                    IDRegimenFiscal = (int)reader["IDRegimenFiscal"],
+                                    Empresa = reader["Empresa"] as string,
+                                    Calle = reader["Calle"] as string,
+                                    NoExt = reader["NoExt"] as string,
+                                    NoInt = reader["NoInt"] as string,
+                                    Colonia = reader["Colonia"] as string,
+                                    Municipio = reader["Municipio"] as string,
+                                    CP = reader["CP"] as string,
+                                    IDEstado = (int)reader["IDEstado"],
+                                    IDPais = (int)reader["IDPais"],
+                                    IDMoneda = (int)reader["IDMoneda"],
+                                    IDFormaPago = (int)reader["IDFormaPago"],
+                                    IDMetodoPago = (int)reader["IDMetodoPago"],
+                                    IDUsoCFDI = (int)reader["IDUsoCFDI"],
+                                    Status = reader["Status"] as string,
+                                    IDCondicionesPago = (int)reader["IDCondicionesPago"],
+                                    Producto = reader["Producto"] as string,
+                                    Confianza = (string)reader["Confianza"],
+                                    Servicio = (decimal)reader["Servicio"],
+                                    Tentrego = (decimal)reader["Tentrego"],
+                                    Calidad = (decimal)reader["Calidad"],
+                                    Telefonouno = (string)reader["Telefonouno"],
+                                    Telefonodos = (string)reader["Telefonodos"],
+                                    RFC = reader["RFC"] as string,
+                                    IDTipoIVA = (int)reader["IDTipoIVA"],
+                                    cuentaContable = reader["cuentaContable"] as string
+                                };
+
+                                listado.Add(proveedor);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener proveedores por país: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+
+        //public async Task<ClsDatoString> ObtenerNombreProveedorAsync(int idProveedor)
+        //{
+        //    ClsDatoString nombreProveedor = null;
+
+        //    try
+        //    {
+        //        using (MySqlConnection connection = new MySqlConnection(connectionString))
+        //        {
+        //            await connection.OpenAsync();
+
+        //            // Consulta SQL para obtener el nombre del proveedor
+        //            string selectQuery = "SELECT Empresa AS Dato FROM Proveedores WHERE IDProveedor = @IDProveedor";
+
+        //            using (MySqlCommand selectCommand = new MySqlCommand(selectQuery, connection))
+        //            {
+        //                // Parámetro para evitar SQL Injection
+        //                selectCommand.Parameters.AddWithValue("@IDProveedor", idProveedor);
+
+        //                using (var reader = await selectCommand.ExecuteReaderAsync())
+        //                {
+        //                    if (await reader.ReadAsync())
+        //                    {
+        //                        // Asignar el valor a la clase ClsDatoString
+        //                        nombreProveedor = new ClsDatoString
+        //                        {
+        //                            Dato = reader["Dato"] as string
+        //                        };
+        //                    }
+        //                }
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Console.WriteLine($"Error al obtener nombre del proveedor: {ex.Message}");
+        //    }
+
+        //    return nombreProveedor;
+        //}
 
 
     }
