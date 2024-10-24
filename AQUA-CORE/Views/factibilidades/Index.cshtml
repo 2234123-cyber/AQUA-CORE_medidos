@@ -10,14 +10,11 @@
         <div class="card-header">Factibilidades</div>
         <div class="card-body">
             <p>
-                
-                
                 <a asp-action="PedirFechas" class="btn btn-outline-warning">Imprimir Listado</a>
                 <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
             </p>
 
-            <div class="vigma-container">
-                <table class="table-vigma" style="width: 100%;">
+                <table class="table" style="width: 100%;">
                     <thead class="table-dark">
                         <tr>
                             <th scope="col">NO</th>
@@ -39,13 +36,28 @@
                                 <td>@Html.DisplayFor(modelItem => item.Estado)</td>
 
                                 <td>
-                                    <a asp-action="Edit" asp-route-id="@item.ID_Factibilidades" class="btn btn-outline-primary">Editar</a> |
-                                    <a asp-action="Details" asp-route-id="@item.ID_Factibilidades" class="btn btn-outline-secondary">Detalles</a> |
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="d-grid gap-1">
+                                    <a asp-action="Edit" asp-route-id="@item.ID_Factibilidades" class="btn btn-outline-primary">Editar</a>
+                                    <a asp-action="Details" asp-route-id="@item.ID_Factibilidades" class="btn btn-outline-secondary">Detalles</a>
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="d-grid gap-1">
                                     @if (item.Estado?.ToLower() == "activo")
                                     {
                                         <a asp-action="Suspender" asp-route-id="@item.ID_Factibilidades" class="btn btn-danger">Rechazar</a>
                                         <a asp-action="Activar" asp-route-id="@item.ID_Factibilidades" class="btn btn-success">Autorizar</a>
                                     }
+                                                <a asp-action="GenerarFactibilidadPDf" asp-route-id="@item.ID_Factibilidades" class="btn btn-outline-danger btn-sm">
+                                                    <i class="fas fa-file-pdf"></i>&nbsp; Imprimir Factibilidad
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
 
                                 </td>
                             </tr>
@@ -54,7 +66,6 @@
                 </table>
             </div>
         </div>
-    </div>
 </div>
 
 <!-- Paginación -->
@@ -89,5 +100,6 @@
         }
     </ul>
 </nav>
+
 
 
