@@ -6,7 +6,7 @@ namespace AQUA_CORE.Models
     public class aspnetusers
     {
         [Display(Name = "ID de usuario")]
-        public int Id { get; set; }
+        public string Id { get; set; }
 
         [Display(Name = "Nombre de usuario")]
         [Required]

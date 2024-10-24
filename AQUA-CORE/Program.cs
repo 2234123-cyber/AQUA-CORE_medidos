@@ -11,6 +11,7 @@ using AQUA_CORE.Servicios.Servicios_PDF_Itext7;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using AQUA_CORE.Administracion;
+using AQUA_CORE.Servicios.Cfdi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,7 +27,14 @@ builder.Services.AddTransient<IRepositorioAlgoritmos, RepositorioAlgoritmo>();
 builder.Services.AddTransient<IRepositorioSectores, RepositorioSectores>();
 builder.Services.AddTransient<IRepositoriofuenteAbastecimiento, RepositoriofuenteAbastecimiento>();
 builder.Services.AddTransient<IRepositorioSituacion, RepositorioSituacion>();
+
+
+
 builder.Services.AddSingleton<IRespositorioDatosEmpresa, RepositorioDatosEmpresa>();
+builder.Services.AddSingleton<IRepositoriocCertificados, RepositorioCertificado>();
+builder.Services.AddSingleton<IRepositorioaspnetuser, Repositorioaspnetuser>();
+
+
 builder.Services.AddTransient<IRepositorioComunidades, RepositorioComunidad>();
 builder.Services.AddTransient<IRepositorioRubros, RepositorioRubro>();
 builder.Services.AddTransient<IRepositorioTipoConcepto, RepositorioTipoConcepto>();
@@ -109,6 +117,8 @@ builder.Services.AddTransient<IRepositorioEncdevolucion, RepositorioEncdevolucio
 builder.Services.AddTransient<IRepositorioCarritoDevo, RepositorioCarritoDevo>();
 builder.Services.AddTransient<IRepositorioDetdevo, RepositorioDetdevo>();
 builder.Services.AddTransient<IFactibilidadRepositorio, RepositorioFactibilidad>();
+builder.Services.AddTransient<IRepositorioFacturaProv, RepositorioFacturaProv>();
+
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));

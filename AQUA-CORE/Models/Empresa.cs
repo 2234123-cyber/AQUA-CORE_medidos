@@ -103,9 +103,16 @@ namespace AQUA_CORE.Models
             [DisplayName("Maneja numero de contrato por comunidad")]
             public bool ContrComu { get; set; }
             [DisplayName("Color del Reporte")]
-            public string ColorReporte { get; set; }    
-        }
+            public string ColorReporte { get; set; }
+
+        [DisplayName("Latitud")]
+        public decimal latitud { get; set; }
+
+        [DisplayName("Longitud")]
+        public decimal longitud { get; set; }
+
     }
+}
 
 
 

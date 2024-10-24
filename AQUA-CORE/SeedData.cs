@@ -12,7 +12,7 @@ namespace AQUA_CORE
         {
             var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 
-            string[] roleNames = { "Admin", "User" , "Director", "Comercial", "Cajero", "Lecturista", "Tecnico", "Atencion", "Factibilidad"};
+            string[] roleNames = { "Admin", "User" , "Director", "Comercial", "Cajero", "Lecturista", "Tecnico", "Atencion", "Factibilidad","Usuario","Proveedor"};
             IdentityResult roleResult;
 
             foreach (var roleName in roleNames)

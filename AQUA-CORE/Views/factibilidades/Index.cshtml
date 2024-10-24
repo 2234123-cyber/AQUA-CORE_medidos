@@ -11,7 +11,8 @@
         <div class="card-body">
             <p>
                 
-                <a asp-action="GenerarReportePDFFactibilidades" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
+                
+                <a asp-action="PedirFechas" class="btn btn-outline-warning">Imprimir Listado</a>
                 <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
             </p>
 
@@ -34,7 +35,6 @@
                                 <td>@Html.DisplayFor(modelItem => item.ID_Factibilidades)</td>
                                 <td>@Html.DisplayFor(modelItem => item.ID_Solicitud)</td>
                                 <td>@item.Fecha_Inspeccion.ToString("dd/MM/yyyy")</td>
-
                                 <td>@Html.DisplayFor(modelItem => item.Descripcion)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Estado)</td>
 
