@@ -316,7 +316,7 @@ namespace AQUA_CORE.Servicios.Administracion
                                    Ubicacion_GPS = @Ubicacion_GPS, 
                                    Estado = @Estado,
                                    ID_FuenteAbastecimiento = @ID_FuenteAbastecimiento,
-                                   Observaciones = @Observaciones,
+                                   Observaciones = @Observaciones
 
 
                                WHERE ID_Factibilidades = @ID_Factibilidades";
