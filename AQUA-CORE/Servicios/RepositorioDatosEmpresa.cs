@@ -5,7 +5,7 @@ namespace AQUA_CORE.Servicios
 {
     public interface IRespositorioDatosEmpresa
     {
-        Task<IEnumerable<Empresa>> ObtenerDatosAsync();
+        Task<Empresa> ObtenerDatosAsync();
         Task<Empresa> ObtenerDatosSingletonAsync(int id);
         Task EditarEmpresaAsync(Empresa empresa,bool actualizarlogo);
         Task<IEnumerable<Empresa>> GetDatosIndexAsync();
@@ -22,9 +22,9 @@ namespace AQUA_CORE.Servicios
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
 
-        public async Task<IEnumerable<Empresa>> ObtenerDatosAsync()
+        public async Task<Empresa> ObtenerDatosAsync()
         {
-            var listado = new List<Empresa>();
+            Empresa listado = new Empresa();
 
             try
             {
@@ -32,7 +32,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    const string selectQuery = "SELECT * FROM empresa";
+                    const string selectQuery = "SELECT * FROM empresa limit 1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -65,10 +65,12 @@ namespace AQUA_CORE.Servicios
                                     FolioFactura = reader.GetInt32(reader.GetOrdinal("Folio_Factura")),
                                     FolioContrato =reader.GetInt32(reader.GetOrdinal("FolioContrato")),
                                     ContrComu =  reader.GetBoolean(reader.GetOrdinal("ContrComu")),
-                                    ColorReporte = reader.GetString(reader.GetOrdinal("ColorReporte"))
+                                    ColorReporte = reader.GetString(reader.GetOrdinal("ColorReporte")),
+                                    latitud= reader.GetDecimal(reader.GetOrdinal("latitud")),
+                                    longitud = reader.GetDecimal(reader.GetOrdinal("longitud"))
                                 };
-
-                                listado.Add(objEmpresa);
+                                listado = objEmpresa;
+                               
                             }
                         }
                     }
@@ -125,7 +127,9 @@ namespace AQUA_CORE.Servicios
                                     FolioFactura =  reader.GetInt32(reader.GetOrdinal("Folio_Factura")),
                                     FolioContrato = reader.GetInt32(reader.GetOrdinal("FolioContrato")),
                                     ContrComu = reader.GetBoolean(reader.GetOrdinal("ContrComu")),
-                                    ColorReporte = reader.GetString(reader.GetOrdinal("ColorReporte"))
+                                    ColorReporte = reader.GetString(reader.GetOrdinal("ColorReporte")),
+                                    latitud = reader.GetDecimal(reader.GetOrdinal("latitud")),
+                                    longitud = reader.GetDecimal(reader.GetOrdinal("longitud"))
                                 };
                             }
                         }
@@ -171,7 +175,7 @@ namespace AQUA_CORE.Servicios
                             Numero_de_cajas = @NumeroDeCajas,
                             Serie_Factura = @SerieFactura,
                             Folio_Factura = @FolioFactura,
-                            FolioContrato = @FolioContrato,ColorReporte=@ColorReporte,";
+                            FolioContrato = @FolioContrato,ColorReporte=@ColorReporte,latitud=@latitud, longitud=@longitud,";
 
                     if (actualizarlogo)
                     {
@@ -193,7 +197,8 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@EmailEmpresa", empresa.EmailEmpresa);
                         updateCommand.Parameters.AddWithValue("@RFCEmpresa", empresa.RFCEmpresa);
                         updateCommand.Parameters.AddWithValue("@ColorReporte", empresa.ColorReporte);
-
+                        updateCommand.Parameters.AddWithValue("@longitud", empresa.longitud);
+                        updateCommand.Parameters.AddWithValue("@latitud", empresa.latitud);
 
                         if (actualizarlogo)
                         {
@@ -283,7 +288,7 @@ namespace AQUA_CORE.Servicios
                 (@NombreEmpresa, @NomAdminEmpresa, @DomicilioEmpresa, @ColoniaEmpresa, @PoblacionEmpresa, 
                 @ProvinciaEmpresa, @CodPostalEmpresa, @EmailEmpresa, @RFCEmpresa, @SiglasEmpresa, @LogoEmpresa, 
                 @FolioOrdTrabajo, @ManejaComboCalle, @Activa, @NombreRecibeDinero, @NombreFirmaContrato, 
-                @NombreDirectorComercial, @NumeroDeCajas, @SerieFactura, @FolioFactura, @FolioContrato, @ContrComu, @ColorReporte);";
+                @NombreDirectorComercial, @NumeroDeCajas, @SerieFactura, @FolioFactura, @FolioContrato, @ContrComu, @ColorReporte, latitud=@latitud, longitud=@longitud);";
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
@@ -310,6 +315,10 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@FolioContrato", (object)nuevaEmpresa.FolioContrato ?? DBNull.Value);
                         insertCommand.Parameters.AddWithValue("@ContrComu", (object)nuevaEmpresa.ContrComu ?? DBNull.Value);
                         insertCommand.Parameters.AddWithValue("@ColorReporte", nuevaEmpresa.ColorReporte);
+
+                        insertCommand.Parameters.AddWithValue("@longitud", nuevaEmpresa.longitud);
+                        insertCommand.Parameters.AddWithValue("@longitud", nuevaEmpresa.latitud);
+
                         resultado = await insertCommand.ExecuteNonQueryAsync();
                     }
                 }

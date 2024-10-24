@@ -58,11 +58,13 @@
                                 Reportes
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Creadas</a></li>
-                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Autorizadas</a></li>
-                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Contratatadass</a></li>
-                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Rechazadas</a></li>
-
+                                <li><a class="dropdown-item" asp-controller="Solicitudes" asp-action="PedirFechas">Solicitudes Creadas</a></li>
+                                <li><a class="dropdown-item" asp-controller="Solicitudes" asp-action="PedirFechasAutorizado">Solicitudes Autorizadas</a></li>
+                                <li><a class="dropdown-item" asp-controller="Solicitudes" asp-action="PedirFechasContratadas">Solicitudes Contratadas</a></li>
+                                <li><a class="dropdown-item" asp-controller="Solicitudes" asp-action="PedirFechasRechazadas">Solicitudes Rechazadas</a></li>
+                                <li><a class="dropdown-item" asp-controller="factibilidades" asp-action="PedirFechas">Factibilidades Creadas</a></li>
+                                <li><a class="dropdown-item" asp-controller="factibilidades" asp-action="PedirFechasAutorizado">Factibilidades Autorizadas</a></li>
+                                <li><a class="dropdown-item" asp-controller="factibilidades" asp-action="PedirFechasRechazado">Factibilidades Rechazadas</a></li>
                             </ul>
                         </li>
                         <li class="nav-item">

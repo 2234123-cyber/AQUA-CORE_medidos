@@ -390,10 +390,7 @@
                                         <span asp-validation-for="cuentaContable" class="text-danger"></span>
                                     </div>
                                 </div>
-                                <div id="map"></div>
-
-                                <input type="hidden" name="latitud" id="latitud" />
-                                <input type="hidden" name="longitud" id="longitud" />
+                               
 
 
                             </div>
@@ -413,8 +410,12 @@
     <!-- Segunda Pestaña (Otra Información) -->
     <div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="tab-mapa">
         <h2>Marcar Ubicación en el Mapa</h2>
+         <div id="map"></div>
+
+              <input type="hidden" name="latitud" id="latitud" />
+             <input type="hidden" name="longitud" id="longitud" />
        
-</div>
+    </div>
 
 <script>
     // Código para inicializar los tabs
@@ -437,12 +438,12 @@
     var marker;
 
     function initMap() {
-        var ubicacion = { lat: 19.4326, lng: -99.1332 }; // Ciudad de México como ejemplo
+        var ubicacion = { lat: @Model.latitud, lng: @Model.longitud }; // Ciudad de México como ejemplo
 
         // Crear el mapa
         map = new google.maps.Map(document.getElementById('map'), 
         {
-            zoom: 12,
+            zoom: 14,
             center: ubicacion
         });
 

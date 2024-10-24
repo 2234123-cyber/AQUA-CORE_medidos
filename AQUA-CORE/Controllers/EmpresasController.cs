@@ -30,9 +30,11 @@ namespace AQUA_CORE.Controllers
         [HttpGet("Empresas/Index")]
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
             {
-                
+            List<Empresa> listado = new List<Empresa>();
+
             var datosEmpresa = await _repositorioEmpresa.ObtenerDatosAsync();
-                return View(datosEmpresa);
+            listado.Add(datosEmpresa);
+                return View(listado);
             }
 
             // GET: Empresas/Detalles/5
@@ -47,6 +49,8 @@ namespace AQUA_CORE.Controllers
 
                 return View(empresa);
             }
+
+
 
             // GET: Empresas/Crear
             public IActionResult Crear()

@@ -104,30 +104,10 @@
                         <div class="col-md-4"><strong>Ubicación GPS:</strong></div>
                         <div class="col-md-8">@Model.Ubicacion_GPS</div>
                     </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-12 mb-4">
-            <div class="card shadow">
-                <div class="card-header bg-secondary text-white">
-                    <h4 class="mb-0">Información Adicional</h4>
-                </div>
-                <div class="card-body">
-                    <!-- Contenido de la tarjeta 2 -->
                     <div class="row mb-4">
-                        <div class="col-md-4"><strong>Brigada:</strong></div>
-                        <div class="col-md-8">@ViewBag.Brigada</div>
+                        <div class="col-md-4"><strong>Observaciones:</strong></div>
+                        <div class="col-md-8">@Model.Observaciones</div>
                     </div>
-                    <div class="row mb-4">
-                        <div class="col-md-4"><strong>Fecha de Visita:</strong></div>
-                        <div class="col-md-8">@Model.Visita?.ToString("dd/MM/yyyy")</div>
-                    </div>
-                    <div class="row mb-4">
-                        <div class="col-md-4"><strong>Fecha de Visitas 2:</strong></div>
-                        <div class="col-md-8">@Model.Visitas_2?.ToString("dd/MM/yyyy")</div>
-                    </div>
-
                 </div>
             </div>
         </div>

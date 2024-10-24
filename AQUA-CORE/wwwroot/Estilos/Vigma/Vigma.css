@@ -1323,7 +1323,7 @@ fieldset[disabled] .navbar-Vigma-inverse .btn-link:focus {
 
 
 
-.table {
+.table-vigma {
     display: flex;
     flex-direction: column; /* Asegura que los hijos estén en columna */
     justify-content: flex-start; /* Alinea los hijos al principio del contenedor */
@@ -1337,7 +1337,7 @@ fieldset[disabled] .navbar-Vigma-inverse .btn-link:focus {
     overflow: hidden;
 }
 
-.table_header {
+.table-vigma_header {
     position: sticky;
     top: 0;
     z-index: 1; /* Asegura que el encabezado esté por encima del contenido desplazado */
@@ -1358,7 +1358,7 @@ fieldset[disabled] .navbar-Vigma-inverse .btn-link:focus {
     width: 180px; /* Ancho fijo para Número de Expediente */
 }
 
-.table_body {
+.table-vigma_body {
     overflow: auto;
     border-radius: 1rem;
 }

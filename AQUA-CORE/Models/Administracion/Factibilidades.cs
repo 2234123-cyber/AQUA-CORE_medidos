@@ -4,7 +4,8 @@ using System.ComponentModel.DataAnnotations;
 namespace AQUA_CORE.Models
 {
     public class Factibilidad
-    {
+    { 
+        public static string Descripcon { get; internal set; }
         [Display(Name = "ID de Factibilidad")]
         public int ID_Factibilidades { get; set; }
 
@@ -52,6 +53,9 @@ namespace AQUA_CORE.Models
 
         [Display(Name = "Fuente abastecimiento")]
         public int ID_FuenteAbastecimiento { get; set; }
+
+        [Display(Name = "Observaciones")]
+        public string Observaciones { get; set; }
 
 
 
@@ -133,6 +137,10 @@ namespace AQUA_CORE.Models
         [StringLength(100)]
         [Display(Name = "Fuente")]
         public string Fuente { get; set; }
+
+        [StringLength(50)]
+        [Display(Name = "Observaciones")]
+        public string Observaciones { get; set; }
 
 
     }

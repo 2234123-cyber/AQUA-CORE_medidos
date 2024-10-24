@@ -32,15 +32,15 @@ namespace YourNamespace.Controllers
         private readonly IRepositorioSolicitudUsuario _repositorioSolicitudUsuario;
         private readonly IRepositorioDiametro _repositorioDiametro;
         private readonly IRepositoriofuenteAbastecimiento _repositoriofuenteAbaste;
-       public FactibilidadesController(
-            IFactibilidadRepositorio repositorioFactibilidad,
-            IRespositorioDatosEmpresa datosEmpresaService,
-            IPdfServicioCatalogo pdfService, 
-            IRepositorioTipoUsuario repositoriotipousuario,
-            IRepositorioBrigada repositorioBrigada,
-            IRepositorioSolicitudUsuario repositorioSolicitudUsuario,
-            IRepositorioDiametro repositorioDiametro,
-            IRepositoriofuenteAbastecimiento repositoriofuenteAbaste)
+        public FactibilidadesController(
+             IFactibilidadRepositorio repositorioFactibilidad,
+             IRespositorioDatosEmpresa datosEmpresaService,
+             IPdfServicioCatalogo pdfService,
+             IRepositorioTipoUsuario repositoriotipousuario,
+             IRepositorioBrigada repositorioBrigada,
+             IRepositorioSolicitudUsuario repositorioSolicitudUsuario,
+             IRepositorioDiametro repositorioDiametro,
+             IRepositoriofuenteAbastecimiento repositoriofuenteAbaste)
         {
             _repositorioFactibilidad = repositorioFactibilidad;
             _datosEmpresaService = datosEmpresaService;
@@ -73,9 +73,9 @@ namespace YourNamespace.Controllers
         [HttpGet]
         public async Task<IActionResult> Create(int IDSolicitud)
         {
-           
+
             Factibilidad factibilidad = new Factibilidad();
-            factibilidad.ID_Solicitud= IDSolicitud;
+            factibilidad.ID_Solicitud = IDSolicitud;
             factibilidad.Fecha_Inspeccion = DateTime.Today;
             var brigada = await _repositorioBrigada.ObtenerListado();
             ViewBag.ID_Brigada = brigada;
@@ -83,7 +83,7 @@ namespace YourNamespace.Controllers
             var tipoUsuarios = await _repositoriotipousuario.ObtenerListado();
             ViewBag.ID_Tipo_Verificado = tipoUsuarios;
 
-           var diametro = await _repositorioDiametro.ObtenerListado();
+            var diametro = await _repositorioDiametro.ObtenerListado();
             ViewBag.ID_Diametro_Toma = diametro;
 
             var fuente = await _repositoriofuenteAbaste.ObtenerListado();
@@ -99,7 +99,7 @@ namespace YourNamespace.Controllers
         {
 
             factibilidad.Estado = "Activo";
-           
+
 
             await _repositorioFactibilidad.CrearAsync(factibilidad);
 
@@ -129,10 +129,10 @@ namespace YourNamespace.Controllers
 
         // POST: Factibilidades/Edit/5
         [HttpPost]
-        
+
         public async Task<IActionResult> Edit(int id, Factibilidad factibilidad)
         {
-            
+
 
             // Obtener nuevamente los listados de catálogos por si el modelo no pasa las validaciones
             ViewBag.ID_Tipo_Verificado = await _repositoriotipousuario.ObtenerListado();
@@ -143,16 +143,16 @@ namespace YourNamespace.Controllers
             factibilidad.Estado = "Activo";
 
             await _repositorioFactibilidad.ModificarAsync(factibilidad);
-                    return RedirectToAction(nameof(Index));       
+            return RedirectToAction(nameof(Index));
         }
-        
+
         public async Task<IActionResult> Details(int id)
         {
-            
+
             var Factibilidad = await _repositorioFactibilidad.ObtenerDetalleAsync(id);
 
             var tipousuario = await _repositoriotipousuario.ObtenerDetalleAsync((int)Factibilidad.ID_Tipo_Verificado);
-            var brigada = await _repositorioBrigada.ObtenerDetalleAsyncint((int)Factibilidad.ID_Brigada);           
+            var brigada = await _repositorioBrigada.ObtenerDetalleAsyncint((int)Factibilidad.ID_Brigada);
             var diametro = await _repositorioDiametro.ObtenerDetalleAsync((int)Factibilidad.ID_Diametro_Toma);
             var fuente = await _repositoriofuenteAbaste.ObtenerDetalleAsynci((int)Factibilidad.ID_FuenteAbastecimiento);
 
@@ -274,6 +274,74 @@ namespace YourNamespace.Controllers
 
                 // Retornar el PDF para su descarga en el navegador
                 return File(pdfBytes, "application/pdf", "ListadoFactibilidades.pdf");
+            }
+
+            // Si el modelo no es válido, volver a mostrar la vista
+            return View(intervalo);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> PedirFechasAutorizado()
+        {
+            // Crear una instancia de Intervalodefecha con valores predefinidos
+            Intervalodefecha intervalo = new Intervalodefecha
+            {
+                Fechainicio = DateTime.Now.AddDays(-7),               // Fecha actual para Fechainicio
+                Fechafinal = DateTime.Now   // Fecha actual + 7 días para Fechafinal
+            };
+
+            // Pasar el modelo a la vista
+            return View(intervalo);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> PedirFechasAutorizado(Intervalodefecha intervalo)
+        {
+            if (ModelState.IsValid)
+            {
+                // Obtener las solicitudes basadas en el intervalo de fechas
+                List<vfactibilidades> Factibilidad = (List<vfactibilidades>)await _repositorioFactibilidad.ObtenerListadovfechasyestado(intervalo.Fechainicio, intervalo.Fechafinal, "Autorizado");
+
+                string TITULODELFILTRO = "FECHA DE INICIO: " + intervalo.Fechainicio.ToShortDateString() + "  FECHA FINAL: " + intervalo.Fechafinal.ToShortDateString() + " ESTADO:AUTORIZADO";
+                // Generar el archivo PDF y retornarlo para su descarga
+                byte[] pdfBytes = await GenerarListadoAsync(Factibilidad, TITULODELFILTRO);
+
+                // Retornar el PDF para su descarga en el navegador
+                return File(pdfBytes, "application/pdf", "ListadoFactibilidad.pdf");
+            }
+
+            // Si el modelo no es válido, volver a mostrar la vista
+            return View(intervalo);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> PedirFechasRechazado()
+        {
+            // Crear una instancia de Intervalodefecha con valores predefinidos
+            Intervalodefecha intervalo = new Intervalodefecha
+            {
+                Fechainicio = DateTime.Now.AddDays(-7),               // Fecha actual para Fechainicio
+                Fechafinal = DateTime.Now   // Fecha actual + 7 días para Fechafinal
+            };
+
+            // Pasar el modelo a la vista
+            return View(intervalo);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> PedirFechasRechazado(Intervalodefecha intervalo)
+        {
+            if (ModelState.IsValid)
+            {
+                // Obtener las solicitudes basadas en el intervalo de fechas
+                List<vfactibilidades> Factibilidad = (List<vfactibilidades>)await _repositorioFactibilidad.ObtenerListadovfechasyestado(intervalo.Fechainicio, intervalo.Fechafinal, "Autorizado");
+
+                string TITULODELFILTRO = "FECHA DE INICIO: " + intervalo.Fechainicio.ToShortDateString() + "  FECHA FINAL: " + intervalo.Fechafinal.ToShortDateString() + " ESTADO:AUTORIZADO";
+                // Generar el archivo PDF y retornarlo para su descarga
+                byte[] pdfBytes = await GenerarListadoAsync(Factibilidad, TITULODELFILTRO);
+
+                // Retornar el PDF para su descarga en el navegador
+                return File(pdfBytes, "application/pdf", "ListadoFactibilidad.pdf");
             }
 
             // Si el modelo no es válido, volver a mostrar la vista
@@ -422,9 +490,6 @@ namespace YourNamespace.Controllers
             }
         }
 
+
     }
 }
-
-
-
-
