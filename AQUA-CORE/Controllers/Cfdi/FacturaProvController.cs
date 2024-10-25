@@ -136,7 +136,7 @@ namespace AQUA_CORE.Controllers.Cfdi
             string fecha = DateTime.Now.ToString("yyyyMMdd");
             ViewBag.fecha = fecha;
 
-            // Obtener ID del país (México) usando tu repositorio
+            // Obtener ID del país (México) usando repositorio
             var idpais = await _repositorioProveedores.ObtenerIDPaisAsync("MEX");
 
             // Obtener lista de proveedores que no pertenecen a México usando el repositorio
@@ -171,20 +171,20 @@ namespace AQUA_CORE.Controllers.Cfdi
         {
             try
             {
-                // Obtener datos adicionales mediante consultas SQL usando repositorios o ADO.NET
-                //ClsDatoString nombreProveedor = await _repositorioProveedores.ObtenerNombreProveedorAsync(modeloFactura.IDProveedor);
-                //modeloFactura.Nombre_Proveedor = nombreProveedor.Dato;
+                // Obtener datos adicionales mediante consultas SQL usando repositorios 
+                ClsDatoString nombreProveedor = await _repositorioProveedores.ObtenerNombreProveedorAsync(modeloFactura.IDProveedor);
+                modeloFactura.Nombre_Proveedor = nombreProveedor.Dato;
 
-                //ClsDatoString claveMoneda = await _repositorioMonedas.ObtenerClaveMonedaAsync(modeloFactura.IDMoneda);
-                //modeloFactura.Moneda = claveMoneda.Dato;
+                ClsDatoString claveMoneda = await _repositorioMoneda.ObtenerClaveMonedaAsync(modeloFactura.IDMoneda);
+                modeloFactura.Moneda = claveMoneda.Dato;
 
-                //int mp = modeloFactura.IDMetododepago;
-                //ClsDatoString metodoPago = await _repositorioMetodoPago.ObtenerClaveMetodoPagoAsync(mp);
-                //modeloFactura.Metododepago = metodoPago.Dato;
+                string mp = modeloFactura.Metododepago;
+                ClsDatoString metodoPago = await _repositorioMetodoPago.ObtenerClaveMetodoPagoAsync(mp);
+                modeloFactura.Metododepago = metodoPago.Dato;
 
-                //int fp = modeloFactura.IDFormadepago;
-                //ClsDatoString formaPago = await _repositorioFormaPago.ObtenerClaveFormaPagoAsync(fp);
-                //modeloFactura.Formadepago = formaPago.Dato;
+                string fp = modeloFactura.Formadepago;
+                ClsDatoString formaPago = await _repositorioFormaPago.ObtenerClaveFormaPagoAsync(fp);
+                modeloFactura.Formadepago = formaPago.Dato;
 
                 modeloFactura.Estado = "A";
                 modeloFactura.pagada = false;

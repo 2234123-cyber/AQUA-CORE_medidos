@@ -190,4 +190,13 @@ namespace AQUA_CORE.Models.Cfdi
         public string NoDocumento { get; set; }
     }
 
+
+
+    // Ruta: Models/ClsDatoString.cs (o donde prefieras organizarla)
+    public class ClsDatoString
+    {
+        public string Dato { get; set; }
+    }
+
+
 }

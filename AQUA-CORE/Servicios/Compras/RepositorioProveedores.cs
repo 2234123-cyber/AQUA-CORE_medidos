@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
 using System.Threading.Tasks;
+using AQUA_CORE.Models.Cfdi;
 
 namespace AQUA_CORE.Servicios.Compras
 {
@@ -32,7 +33,7 @@ namespace AQUA_CORE.Servicios.Compras
         Task<bool> Suspender(int IDProveedor);
 
         Task<bool> Activar(int IDProveedor);
-
+        Task<ClsDatoString> ObtenerNombreProveedorAsync(int idProveedor);
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vproveedor> proveedor, string nombreEmpresa);
 
     }
@@ -693,45 +694,45 @@ namespace AQUA_CORE.Servicios.Compras
         }
 
 
-        //public async Task<ClsDatoString> ObtenerNombreProveedorAsync(int idProveedor)
-        //{
-        //    ClsDatoString nombreProveedor = null;
+        public async Task<ClsDatoString> ObtenerNombreProveedorAsync(int idProveedor)
+        {
+            ClsDatoString nombreProveedor = null;
 
-        //    try
-        //    {
-        //        using (MySqlConnection connection = new MySqlConnection(connectionString))
-        //        {
-        //            await connection.OpenAsync();
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
 
-        //            // Consulta SQL para obtener el nombre del proveedor
-        //            string selectQuery = "SELECT Empresa AS Dato FROM Proveedores WHERE IDProveedor = @IDProveedor";
+                    // Consulta SQL para obtener el nombre del proveedor
+                    string selectQuery = "SELECT Empresa AS Dato FROM proveedores WHERE IDProveedor = @IDProveedor";
 
-        //            using (MySqlCommand selectCommand = new MySqlCommand(selectQuery, connection))
-        //            {
-        //                // Parámetro para evitar SQL Injection
-        //                selectCommand.Parameters.AddWithValue("@IDProveedor", idProveedor);
+                    using (MySqlCommand selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        // Parámetro para evitar SQL Injection
+                        selectCommand.Parameters.AddWithValue("@IDProveedor", idProveedor);
 
-        //                using (var reader = await selectCommand.ExecuteReaderAsync())
-        //                {
-        //                    if (await reader.ReadAsync())
-        //                    {
-        //                        // Asignar el valor a la clase ClsDatoString
-        //                        nombreProveedor = new ClsDatoString
-        //                        {
-        //                            Dato = reader["Dato"] as string
-        //                        };
-        //                    }
-        //                }
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Console.WriteLine($"Error al obtener nombre del proveedor: {ex.Message}");
-        //    }
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                // Asignar el valor a la clase ClsDatoString
+                                nombreProveedor = new ClsDatoString
+                                {
+                                    Dato = reader["Dato"] as string
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener nombre del proveedor: {ex.Message}");
+            }
 
-        //    return nombreProveedor;
-        //}
+            return nombreProveedor;
+        }
 
 
     }
