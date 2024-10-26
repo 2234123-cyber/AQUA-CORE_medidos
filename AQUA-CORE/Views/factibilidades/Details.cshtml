@@ -1,5 +1,5 @@
 ﻿<link rel="stylesheet" href="~/css/estilo.css">
-<link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 
 @model AQUA_CORE.Models.Factibilidad
 
@@ -21,7 +21,7 @@
                     
                     <div class="row mb-4">
                         <div class="col-md-4"><strong>Solicitud:</strong></div>
-                        <div class="col-md-8">@ViewBag.SolicitudUsuario</div>
+                        <div class="col-md-8">@Model.ID_Solicitud</div>
                     </div>
                     <div class="row mb-4">
                         <div class="col-md-4"><strong>Fecha de Inspección:</strong></div>
@@ -92,24 +92,26 @@
         <div class="col-md-6 col-12 mb-6">
             <div class="card shadow">
                 <div class="card-header bg-info text-white">
+
                     <h4 class="mb-0">Ubicación</h4>
                 </div>
                 <div class="card-body">
-
-                    <div class="row mb-6">
+                    <div class="row mb-4">
                         <div class="col-md-4"><strong>Diámetro de Toma:</strong></div>
                         <div class="col-md-8">@ViewBag.Diametro</div>
                     </div>
-                    <!-- Contenido de la tarjeta 4 -->
-                    <div class="row mb-6">
+                    <div class="row mb-4">
                         <div class="col-md-4"><strong>Ubicación GPS:</strong></div>
                         <div class="col-md-8">@Model.Ubicacion_GPS</div>
                     </div>
-                    
+                    <div class="row mb-4">
+                        <div class="col-md-4"><strong>Observaciones:</strong></div>
+                        <div class="col-md-8">@Model.Observaciones</div>
+                    </div>
                 </div>
-                
             </div>
         </div>
+
         <div class="form-group" style="margin-bottom: 15px;">
 
             <a href="~/factibilidades/Index" class="btn btn-outline-secondary">Regresar a la lista</a>

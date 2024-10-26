@@ -123,7 +123,7 @@ namespace AQUA_CORE.Administracion
                 {
                     updateCommand.Parameters.AddWithValue("@IDCertificado", objcertificado.IDCertificado);
                     updateCommand.Parameters.AddWithValue("@CertificadoCer", objcertificado.CertificadoCer);
-                    updateCommand.Parameters.AddWithValue("@CertifocadiKey", objcertificado.CertificadoKey);
+                    updateCommand.Parameters.AddWithValue("@CertificadoKey", objcertificado.CertificadoKey);
                     updateCommand.Parameters.AddWithValue("@Password", objcertificado.Password);
                     updateCommand.Parameters.AddWithValue("@UsuarioMul", objcertificado.UsuarioMul);
                     updateCommand.Parameters.AddWithValue("@PassMul", objcertificado.PassMul);

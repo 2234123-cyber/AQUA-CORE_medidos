@@ -11,26 +11,38 @@
   <ItemGroup>
     <Compile Remove="Controllers\CatalogoCartaPorte\**" />
     <Compile Remove="Migrations\**" />
+    <Compile Remove="Views\FuentesAbastecimiento\**" />
     <Compile Remove="Views\NewFolder1\**" />
+    <Compile Remove="wwwroot\Estilos\Vigma\NewFolder\**" />
     <Compile Remove="wwwroot\NewFolder\**" />
     <Content Remove="Controllers\CatalogoCartaPorte\**" />
     <Content Remove="Migrations\**" />
+    <Content Remove="Views\FuentesAbastecimiento\**" />
     <Content Remove="Views\NewFolder1\**" />
+    <Content Remove="wwwroot\Estilos\Vigma\NewFolder\**" />
     <Content Remove="wwwroot\NewFolder\**" />
     <EmbeddedResource Remove="Controllers\CatalogoCartaPorte\**" />
     <EmbeddedResource Remove="Migrations\**" />
+    <EmbeddedResource Remove="Views\FuentesAbastecimiento\**" />
     <EmbeddedResource Remove="Views\NewFolder1\**" />
+    <EmbeddedResource Remove="wwwroot\Estilos\Vigma\NewFolder\**" />
     <EmbeddedResource Remove="wwwroot\NewFolder\**" />
     <None Remove="Controllers\CatalogoCartaPorte\**" />
     <None Remove="Migrations\**" />
+    <None Remove="Views\FuentesAbastecimiento\**" />
     <None Remove="Views\NewFolder1\**" />
+    <None Remove="wwwroot\Estilos\Vigma\NewFolder\**" />
     <None Remove="wwwroot\NewFolder\**" />
     <TypeScriptCompile Remove="Controllers\CatalogoCartaPorte\**" />
     <TypeScriptCompile Remove="Migrations\**" />
+    <TypeScriptCompile Remove="Views\FuentesAbastecimiento\**" />
     <TypeScriptCompile Remove="Views\NewFolder1\**" />
+    <TypeScriptCompile Remove="wwwroot\Estilos\Vigma\NewFolder\**" />
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Remove="Controllers\FuentesAbastecimientoController.cs" />
+    <Compile Remove="Models\FuentesAbastecimiento.cs" />
     <Compile Remove="Servicios\Class.cs" />
     <Compile Remove="Views\CComunidades.cs" />
 
@@ -38,6 +50,8 @@
 
   <ItemGroup>
     <Content Remove="wwwroot\Estilos.rar" />
+    <Content Remove="wwwroot\Estilos\Vigma\mvc-grid.css" />
+    <Content Remove="wwwroot\Estilos\Vigma\StyleSheet.css" />
     <Content Remove="wwwroot\imagenes\Solicitud1.cpt" />
   </ItemGroup>
 
@@ -78,6 +92,5 @@
     <Folder Include="Servicios\Agua\" />
     <Folder Include="Servicios\caja\" />
     <Folder Include="Servicios\ordenes\" />
-    <Folder Include="wwwroot\Estilos\Vigma\NewFolder\" />
   </ItemGroup>
 </Project>

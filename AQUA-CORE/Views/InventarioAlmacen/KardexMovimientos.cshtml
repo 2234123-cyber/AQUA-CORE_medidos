@@ -7,7 +7,7 @@
         Layout = "~/Views/shared/_layoutInventario.cshtml";
     }
 
-    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 
     <div class="table-vigma-container">
     <div class="card-mt">
@@ -49,9 +49,7 @@
                                     Tipo Operación
                                 </th>
 
-                                <th scope="col" style="margin-bottom: 15px;">
-                                    Lote
-                                </th>
+                              
 
                                 <th scope="col" style="margin-bottom: 15px;">
                                     Existencia
@@ -99,9 +97,7 @@
                                         @Html.DisplayFor(modelItem => item.TipoOperacion)
                                     </td>
 
-                                    <td>
-                                        @* @Html.DisplayFor(modelItem => item.Lote) *@
-                                    </td>
+                                
 
                                     <td>
                                         @Html.DisplayFor(modelItem => item.Existencia)

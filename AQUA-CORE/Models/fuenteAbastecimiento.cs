@@ -19,7 +19,7 @@ namespace AQUA_CORE.Models
 
         public string medida { get; set; }
 
-        public Decimal flujovolumen { get; set; }
+        public Decimal Flujovolumen { get; set; }
 
         public string medidaflujo { get; set; }
 

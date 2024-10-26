@@ -5,7 +5,7 @@
         ViewData["Title"] = "Index";
         Layout = "~/Views/shared/Catalogos.cshtml";
     }
-    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
     <div class="table-vigma-container">
     <div class="card-mt" >
         <div class="card-header">Listado de Rutas</div>
@@ -17,44 +17,44 @@
                     <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
     </p>
             <div class="vigma-container">
-                <table class="table-vigma" width="100%">
-        <thead class="table-dark">
-            <tr>
+               <table class="table-vigma" width="100%">
+                        <thead class="table-dark" width: 100%;>
+                    <tr>
                 
-                <th scope="col">Ruta</th>
-                <th scope="col">ID Región</th>
-                <th scope="col">Toma Lectura</th>
-                <th scope="col">Captura</th>
-                <th scope="col">Cálculo</th>
-                <th scope="col">Aplicación</th>
-                <th scope="col">Cierre</th>
+                        <th>Ruta</th>
+                        <th>ID Región</th>
+                        <th>Toma Lectura</th>
+                        <th>Captura</th>
+                        <th>Cálculo</th>
+                        <th>Aplicación</th>
+                        <th>Cierre</th>
                 
-                <th scope="col"></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
+                        <th></th>
+                    </tr>
+                 </thead>
+                
+                    @foreach (var item in Model)
+                    {
+                        <tr>
                     
-                    <td>@Html.DisplayFor(modelItem => item.Ruta)</td>
-                    <td>@Html.DisplayFor(modelItem => item.REGION)</td>
-                    <td>@Html.DisplayFor(modelItem => item.TomaLec)</td>
-                    <td>@Html.DisplayFor(modelItem => item.Captura)</td>
-                    <td>@Html.DisplayFor(modelItem => item.Calculo)</td>
-                    <td>@Html.DisplayFor(modelItem => item.Aplicacion)</td>
-                    <td>@Html.DisplayFor(modelItem => item.Cierre)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Ruta)</td>
+                            <td>@Html.DisplayFor(modelItem => item.REGION)</td>
+                            <td>@Html.DisplayFor(modelItem => item.TomaLec)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Captura)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Calculo)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Aplicacion)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Cierre)</td>
                    
-                    <td>
-                        <a asp-action="Editar" asp-route-id="@item.id_ruta" class="btn btn-outline-primary">Editar</a> |
-                        <a asp-action="Detalles" asp-route-id="@item.id_ruta" class="btn btn-outline-secondary">Detalles</a> |
-                        <a asp-action="Eliminar" asp-route-id="@item.id_ruta" class="btn btn-outline-danger" style="margin-right: 30px;">Eliminar</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-    </div>
+                            <td>
+                                <a asp-action="Editar" asp-route-id="@item.id_ruta" class="btn btn-outline-primary">Editar</a> |
+                                <a asp-action="Detalles" asp-route-id="@item.id_ruta" class="btn btn-outline-secondary">Detalles</a> |
+                                <a asp-action="Eliminar" asp-route-id="@item.id_ruta" class="btn btn-outline-danger" style="margin-right: 30px;">Eliminar</a>
+                            </td>
+                        </tr>
+                    }
+                   
+                </table>
+            </div>
     </div>
         </div>
     </div>

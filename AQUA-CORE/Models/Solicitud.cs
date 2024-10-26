@@ -41,6 +41,10 @@ public class Solicitud
     public DateTime Fecha { get; set; }
 
     [Required]
+    [Display(Name = "Fecha Compromiso")]
+    public DateTime FechaCompromiso { get; set; }
+
+    [Required]
     [Display(Name = "Régimen Fiscal")]
     public int IDRegimenFiscal { get; set; }
 
@@ -148,12 +152,21 @@ public class Solicitud
     [Display(Name = "Ubicacion")]
     public string Ubicacion { get; set; }
 
+    [Display(Name = "latitud")]
+    public decimal latitud { get; set; }
+
+    [Display(Name = "longitud")]
+    public decimal longitud { get; set; }
 }
 
 public class vsolicitudusuario
 {
     [Key]
     public int IDSolicitud { get; set; }
+
+    [StringLength(100)]
+    [Display(Name = "Titular")]
+    public string Nombre { get; set; }
 
     [StringLength(100)]
     [Display(Name = "Solicitado Por")]
@@ -204,6 +217,10 @@ public class vsolicitudusuario
     public DateTime Fecha { get; set; }
 
     [Required]
+    [Display(Name = "FechaCompromiso")]
+    public DateTime FechaCompromiso { get; set; }
+
+    [Required]
     [Display(Name = "ID Régimen Fiscal")]
     public int IDRegimenFiscal { get; set; }
 
@@ -215,9 +232,13 @@ public class vsolicitudusuario
     [Display(Name = "Nombre del Propietario")]
     public string NombrePropietario { get; set; }
 
-    [Required]
-    [Display(Name = "Calle")]
+   
+    [Display(Name = "ID Calle")]
     public int id_calle { get; set; }
+
+
+    [Display(Name = "Calle")]
+    public string Calle { get; set; }
 
     [StringLength(100)]
     [Display(Name = "Número Exterior")]
@@ -373,5 +394,9 @@ public class vsolicitudusuario
     [Display(Name = "Ubicacion")]
     public string Ubicacion { get; set; }
 
+    [Display(Name = "latitud")]
+    public decimal latitud { get; set; }
 
+    [Display(Name = "longitud")]
+    public decimal longitud { get; set; }
 }

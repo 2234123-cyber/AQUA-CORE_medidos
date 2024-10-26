@@ -7,7 +7,14 @@
     Layout = "~/Views/Shared/_LayoutSolicitudes.cshtml"; // Cambia a un layout específico si es necesario
 }
 
-<link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+<style>
+    #map {
+        height: 500px; /* Altura del mapa */
+        width: 100%; /* Ancho del mapa */
+    }
+</style>
+
+<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
 <!-- Navegación de Tabs -->
@@ -16,7 +23,7 @@
         <a class="nav-link active" id="tab-datos-generales" data-bs-toggle="tab" href="#datos-generales" role="tab" aria-controls="datos-generales" aria-selected="true">Datos Generales</a>
     </li>
     <li class="nav-item" role="presentation">
-        <a class="nav-link" id="tab-otra-informacion" data-bs-toggle="tab" href="#otra-informacion" role="tab" aria-controls="otra-informacion" aria-selected="false">Otra Información</a>
+        <a class="nav-link" id="tab-mapa" data-bs-toggle="tab" href="#mapa" role="tab" aria-controls="mapa" aria-selected="false">Mapa</a>
     </li>
 </ul>
 
@@ -270,6 +277,15 @@
                                     </div>
                                 </div>
 
+
+                                 <div class="row">
+                                    <div class="col-md-12 mb-12">
+                                        <label asp-for="FechaCompromiso" class="form-label">Fecha Compromiso</label>
+                                        <input asp-for="FechaCompromiso" name="FechaCompromiso" id="FechaCompromiso" type="date" class="form-control" />
+                                        <span asp-validation-for="FechaCompromiso" class="text-danger"></span>
+                                    </div>
+                                </div>
+
                                 <!-- Moneda, Forma de Pago, Método de Pago -->
                                 <div class="row">
                                     <div class="col-md-4 mb-3">
@@ -374,7 +390,10 @@
                                         <span asp-validation-for="cuentaContable" class="text-danger"></span>
                                     </div>
                                 </div>
+                               
 
+
+                            </div>
                                 <!-- Botones -->
                                 <div class="form-group" style="margin-bottom: 15px;">
                                     <input type="submit" value="Agregar" class="btn btn-primary" /> |
@@ -389,13 +408,14 @@
     </div>
 
     <!-- Segunda Pestaña (Otra Información) -->
-    <div class="tab-pane fade" id="otra-informacion" role="tabpanel" aria-labelledby="tab-otra-informacion">
-        <div class="container mt-4">
-            <!-- Contenido para la segunda pestaña -->
-            <p>Aquí puedes agregar otros formularios o información adicional.</p>
-        </div>
+    <div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="tab-mapa">
+        <h2>Marcar Ubicación en el Mapa</h2>
+         <div id="map"></div>
+
+              <input type="hidden" name="latitud" id="latitud" />
+             <input type="hidden" name="longitud" id="longitud" />
+       
     </div>
-</div>
 
 <script>
     // Código para inicializar los tabs
@@ -407,4 +427,42 @@
             tabTrigger.show()
         })
     })
+</script>
+
+
+
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCy5QGKaGeA4sghLuHbrU3gXlVnzijHyeE&callback=initMap"></script>
+
+<script>
+    var map;
+    var marker;
+
+    function initMap() {
+        var ubicacion = { lat: @Model.latitud, lng: @Model.longitud }; // Ciudad de México como ejemplo
+
+        // Crear el mapa
+        map = new google.maps.Map(document.getElementById('map'), 
+        {
+            zoom: 14,
+            center: ubicacion
+        });
+
+        // Agregar un marcador
+        marker = new google.maps.Marker({
+            position: ubicacion,
+            map: map,
+            draggable: true, // Hacer que el marcador sea arrastrable
+            title: 'Arrastra para seleccionar ubicación'
+        });
+
+        // Actualizar las coordenadas al arrastrar el marcador
+        google.maps.event.addListener(marker, 'dragend', function (event) {
+            document.getElementById('latitud').value = event.latLng.lat();
+            document.getElementById('longitud').value = event.latLng.lng();
+                console.log("latitud:", event.latLng.lat(), "longitud:", event.latLng.lng());
+        });
+    }
+
+    // Inicializar el mapa cuando se cargue la ventana
+    window.onload = initMap;
 </script>

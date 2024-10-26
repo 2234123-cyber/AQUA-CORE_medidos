@@ -45,8 +45,20 @@
                         <p>No se ha cargado un logo.</p>
                     }
                 </div>
+                   
+                  
+
             </div>
+                <div>
+                    <h4>Ubicación en el Mapa</h4>
+                    <div id="map" style="height: 400px; width: 100%;"></div>
+
+               
+
+                </div>
+
         </div>
+
         <div class="card-footer text-end">
             <a asp-action="Edit" asp-route-id="@Model.CodEmpresa" class="btn btn-primary">Editar</a>
             @* <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a> *@
@@ -54,3 +66,35 @@
         </div>
     </div>
 </div>
+
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCy5QGKaGeA4sghLuHbrU3gXlVnzijHyeE&callback=initMap"></script>
+
+    <script>
+        var map;
+    
+
+        function initMap() {
+
+            var latitud = @Model.latitud;
+            var longitud = @Model.longitud;
+            var ubicacion = { lat: latitud, lng: longitud }; // Ciudad de México como ejemplo
+
+            // Crear el mapa
+            map = new google.maps.Map(document.getElementById('map'),
+                {
+                    zoom: 12,
+                    center: ubicacion
+                });
+
+            // Agregar un marcador
+            var marcador = new google.maps.Marker({
+                position: ubicacion,
+                map: map,
+                title: 'Ubicación de la ciudad'
+            });
+
+        }
+
+        // Inicializar el mapa cuando se cargue la ventana
+        window.onload = initMap;
+    </script>

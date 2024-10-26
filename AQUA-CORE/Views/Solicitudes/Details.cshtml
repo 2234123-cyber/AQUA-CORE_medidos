@@ -1,5 +1,5 @@
 ﻿<link rel="stylesheet" href="~/css/estilo.css">
-<link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 
 @model AQUA_CORE.Models.Solicitud.Solicitud
 
@@ -7,6 +7,34 @@
     ViewData["Title"] = "Detalles de la Solicitud";
     Layout = "~/Views/Shared/_LayoutSolicitudes.cshtml"; // Cambia al layout adecuado para solicitudes
 }
+
+<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<!-- Navegación de Tabs -->
+<ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <a class="nav-link active" id="tab-datos-generales" data-bs-toggle="tab" href="#datos-generales" role="tab" aria-controls="datos-generales" aria-selected="true">Datos Generales</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="tab-mapa" data-bs-toggle="tab" href="#mapa" role="tab" aria-controls="mapa" aria-selected="false">Mapa</a>
+    </li>
+</ul>
+
+
+<style>
+    #map {
+        height: 500px; /* Altura del mapa */
+        width: 100%; /* Ancho del mapa */
+    }
+</style>
+
+
+
+<!-- Contenido de Tabs -->
+<div class="tab-content" id="myTabContent" style="padding-top:20px">
+    <!-- Primera Pestaña (Datos Generales) -->
+<div class="tab-pane fade show active" id="datos-generales" role="tabpanel" aria-labelledby="tab-datos-generales">
 
 <div class="container mt-5">  
     <div class="row">
@@ -19,12 +47,16 @@
                 <div class="card-body">
                     <!-- Contenido de la tarjeta 1 -->
                     <div class="row mb-3">
+                        <div class="col-md-4"><strong>Nombre Propietario:</strong></div>
+                        <div class="col-md-8">@Model.NombrePropietario</div>
+                    </div>
+                    <div class="row mb-3">
                         <div class="col-md-4"><strong>Solicitado Por:</strong></div>
                         <div class="col-md-8">@Model.solicitadopor</div>
                     </div>
                     <div class="row mb-3">
-                        <div class="col-md-4"><strong>Nombre Propietario:</strong></div>
-                        <div class="col-md-8">@Model.NombrePropietario</div>
+                        <div class="col-md-4"><strong>Parentesco:</strong></div>
+                        <div class="col-md-8">@Model.parentesco</div>
                     </div>
                     <div class="row mb-3">
                         <div class="col-md-4"><strong>RFC:</strong></div>
@@ -42,9 +74,14 @@
                         <div class="col-md-4"><strong>Teléfono 2:</strong></div>
                         <div class="col-md-8">@Model.Telefonodos</div>
                     </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Fecha Compromiso:</strong></div>
+                        <div class="col-md-8">@Model.FechaCompromiso</div>
+                    </div>
                 </div>
             </div>
         </div>
+
 
         <!-- Card 2: Datos de Pago -->
         <div class="col-md-6 col-12 mb-4">
@@ -160,3 +197,63 @@
     </div>
 </div>
 
+</div>
+
+
+<!-- Segunda Pestaña (Otra Información) -->
+    <!-- Segunda Pestaña (Otra Información) -->
+    <div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="tab-mapa">
+        <h2>Marcar Ubicación en el Mapa</h2>
+        <div id="map"></div>
+
+        <input type="hidden" name="latitud" id="latitud" />
+        <input type="hidden" name="longitud" id="longitud" />
+
+    </div>
+
+    <script>
+        // Código para inicializar los tabs
+        var triggerTabList = [].slice.call(document.querySelectorAll('#myTab a'))
+        triggerTabList.forEach(function (triggerEl) {
+            var tabTrigger = new bootstrap.Tab(triggerEl)
+            triggerEl.addEventListener('click', function (event) {
+                event.preventDefault()
+                tabTrigger.show()
+            })
+        })
+    </script>
+
+
+
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCy5QGKaGeA4sghLuHbrU3gXlVnzijHyeE&callback=initMap"></script>
+
+    <script>
+        var map;
+        var marker;
+
+        function initMap() {
+
+            var latitud = @Model.latitud;
+            var longitud = @Model.longitud;
+            var ubicacion = { lat: latitud, lng: longitud }; // Ciudad de México como ejemplo
+
+            // Crear el mapa
+            map = new google.maps.Map(document.getElementById('map'),
+                {
+                    zoom: 20,
+                    center: ubicacion
+                });
+
+            // Agregar un marcador
+            marker = new google.maps.Marker({
+                position: ubicacion,
+                map: map,
+               
+            });
+
+          
+        }
+
+        // Inicializar el mapa cuando se cargue la ventana
+        window.onload = initMap;
+    </script>

@@ -11,12 +11,11 @@
         <div class="card-body">
             <p>
                 <a asp-action="Create" class="btn btn-outline-primary">Agregar Solicitud</a>
-                <a asp-action="GenerarReportePDFSolicitudes" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
+                <a asp-action="PedirFechas" class="btn btn-outline-warning">Imprimir Listado</a>
                 <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
             </p>
 
-            <div class="vigma-container">
-                <table class="table-vigma" style="width: 100%;">
+                <table class="table" style="width: 100%;">
                     <thead class="table-dark">
                         <tr>
                             <th scope="col">NO</th>
@@ -35,32 +34,62 @@
                     <tbody>
                         @foreach (var item in Model)
                         {
-                            <tr>
+                        var fecha = item.Fecha.ToShortDateString();
+                        <tr>
                                 <td>@Html.DisplayFor(modelItem => item.IDSolicitud)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Fecha)</td>
+
+                                <td>@fecha</td>
                                 <td>@Html.DisplayFor(modelItem => item.NombrePropietario)</td>
-                                <td>@Html.DisplayFor(modelItem => item.id_calle ) @Html.DisplayFor(modelItem => item.NoExt ) @Html.DisplayFor(modelItem => item.NoInt )  </td>
+                                <td>@Html.DisplayFor(modelItem => item.Calle ) @Html.DisplayFor(modelItem => item.NoExt ) @Html.DisplayFor(modelItem => item.NoInt )
+                                
+                                    </td>
                             
                                 <td>@Html.DisplayFor(modelItem => item.RFC)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Estado)</td>
                               
                                 <td>@Html.DisplayFor(modelItem => item.Status)</td>
-                                <td>
-                                    <a asp-action="Edit" asp-route-id="@item.IDSolicitud" class="btn btn-outline-primary">Editar</a> |
-                                    <a asp-action="Details" asp-route-id="@item.IDSolicitud" class="btn btn-outline-secondary">Detalles</a>
-                                    <a asp-action="AsignarUbicacion" asp-route-id="@item.IDSolicitud" class="btn btn-outline-secondary">Agregar Ubicacion</a>
-                                    @if (item.Status == "Activo")
-                                    {
-                                        <a asp-action="Suspender" asp-route-id="@item.IDSolicitud" class="btn btn-danger">Rechazar</a>
-                                        <a asp-action="Activar" asp-route-id="@item.IDSolicitud" class="btn btn-success">Autorizar</a>
-                                    }
-                                    <a asp-action="GenerarSolicitudPDf" asp-route-id="@item.IDSolicitud" class="btn btn-outline-danger">Imprimir</a>
-                                </td>
+                            <td>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="d-grid gap-1">
+                                                <a asp-action="Edit" asp-route-id="@item.IDSolicitud" class="btn btn-outline-primary btn-sm">Editar</a>
+                                                <a asp-action="Details" asp-route-id="@item.IDSolicitud" class="btn btn-outline-secondary btn-sm">Detalles</a>
+                                                <a asp-action="AsignarUbicacion" asp-route-id="@item.IDSolicitud" class="btn btn-outline-secondary btn-sm">Agregar Ubicación</a>
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="d-grid gap-1">
+                                                @if (item.Status == "Activo")
+                                                {
+                                                    <a asp-action="Suspender" asp-route-id="@item.IDSolicitud" class="btn btn-danger btn-sm" onclick="return confirm('¿Está seguro de que desea rechazar esta solicitud?');">Rechazar</a>
+                                                    <a asp-action="Activar" asp-route-id="@item.IDSolicitud" class="btn btn-success btn-sm" onclick="return confirm('¿Está seguro de que desea autorizar esta solicitud?');">Autorizar</a>
+                                                }
+                                                <a asp-action="GenerarSolicitudPDf" asp-route-id="@item.IDSolicitud" class="btn btn-outline-danger btn-sm">
+                                                    <i class="fas fa-file-pdf"></i>&nbsp; Imprimir Solicitud
+                                                </a>
+                                                <a asp-action="GenerarFactibilidadPDf" asp-route-IDSolicitud="@item.IDSolicitud" class="btn btn-outline-danger btn-sm">
+                                                    <i class="fas fa-file-pdf"></i>&nbsp; Imprimir Factibilidad
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="d-grid gap-1">
+                                               
+                                                <a asp-action="Create" asp-controller="Factibilidades" asp-route-id="@item.IDSolicitud" class="btn btn-outline-danger btn-sm">Crear Factibilidad</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+
+
                             </tr>
                         }
                     </tbody>
                 </table>
-            </div>
+           
         </div>
     </div>
 </div>

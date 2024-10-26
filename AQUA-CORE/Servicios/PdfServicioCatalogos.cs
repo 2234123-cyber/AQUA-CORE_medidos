@@ -29,7 +29,8 @@ namespace AQUA_CORE.Servicios
         private readonly IRepositorioCalle repositorioCalle;
         private readonly IPdfServicioCatalogo _pdfService;
         private readonly IRepositorioRegimenFiscal _repositorioRegimenFiscal;
-
+        private readonly IRepositorioColonias _repositorioColonia;
+        private readonly IRepositorioComunidades _repositorioComunidad;
         private readonly IRepositorioMetodoPago _repositorioMetodoPago;
         private readonly IRepositorioFormaPago _repositorioFormaPago;
         private readonly IRepositorioCondicionesPago _repositorioCondicionesPago;
@@ -48,7 +49,8 @@ namespace AQUA_CORE.Servicios
 
         public PdfServicioCatalogos(IRespositorioDatosEmpresa repositorioEmpresa, IRepositorioEstados repositorioEstados, IRepositorioCalle repositorioCalle, IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioMetodoPago repositorioMetodoPago,
             IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
-            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuario repositorioUsuario, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioSolicitudUsuario repositorioSolicitudUsuario, IRepositorioTipoUsuario repositoriotipousuario )
+            IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuario repositorioUsuario, IRepositorioUsoCFDI repositorioUsoCFDI, 
+            IRepositorioSolicitudUsuario repositorioSolicitudUsuario, IRepositorioTipoUsuario repositoriotipousuario, IRepositorioColonias repocol, IRepositorioComunidades repocomu )
         {
 
 
@@ -67,7 +69,8 @@ namespace AQUA_CORE.Servicios
             _repositorioUsoCFDI = repositorioUsoCFDI;
             _repositoriotipousuario = repositoriotipousuario;
             _repositorioSolicitudUsuario = repositorioSolicitudUsuario;
-
+            _repositorioColonia = repocol;
+            _repositorioComunidad = repocomu;
     }
 
 
@@ -293,15 +296,9 @@ namespace AQUA_CORE.Servicios
                         await AddClientesContent(document, data.Cast<Cliente>().ToList());
                         break;
 
-                    case nameof(Solicitud):
-                        AddTituloContent(document, "Listado de Solicitudes");
-                        await AddSolicitudContentAsync(document, data.Cast<Solicitud>().ToList());
-                        break;
+               
 
-                    case nameof(Factibilidad):
-                        AddTituloContent(document, "Listado de Factibilidades");
-                        await AddFactibilidadesContentAsync(document, data.Cast<Factibilidad>().ToList());
-                        break;
+                    
 
 
 
@@ -2248,119 +2245,8 @@ AddClientesContent(Document document, List<Cliente> ClientesList)
         }
 
 
-        private async Task AddSolicitudContentAsync(Document document, List<Solicitud> SolicitudList)
-        {
-            // Definir el tamaño de la fuente
-            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize8 = 8;
-            float fontSize7 = 7;
 
-            // Espacio para evitar superposición
-            document.Add(new Paragraph("\n").SetFontSize(12));
-            document.Add(new Paragraph("\n").SetFontSize(12));
-            document.Add(new Paragraph("\n").SetFontSize(12));
-            document.Add(new Paragraph("\n").SetFontSize(12));
-            document.Add(new Paragraph("\n").SetFontSize(12));
-            document.Add(new Paragraph("\n").SetFontSize(12));
-
-
-            // Crear una tabla con tres columnas
-            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePointArray(new float[] { 40, 60, 150, 150, 70, 70, 70 }))
-    .SetMarginLeft(10)
-    .SetMarginRight(10)
-    .UseAllAvailableWidth();
-
-            // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
-                                        .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
-
-
-
-            // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NO")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("FECHA")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NOMBRE PROPIETARIO")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("DIRECCION")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("RFC")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("ESTADO")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("STATUS")));
-
-
-
-
-            // Añadir las filas con los datos de la lista
-            foreach (var solicitud in SolicitudList)
-            {
-                table.AddCell(new Cell().Add(new Paragraph(solicitud.IDSolicitud.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(solicitud.Fecha.ToShortDateString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(solicitud.NombrePropietario.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                var calle = await repositorioCalle.ObtenerDetalleAsync(solicitud.id_calle);
-                table.AddCell(new Cell().Add(new Paragraph($"{calle.Nombre} / {solicitud.NoExt} / {solicitud.NoInt}").SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(solicitud.RFC.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                var estados = await repositorioEstados.ObtenerDetalleAsync(solicitud.IDEstado);
-                table.AddCell(new Cell().Add(new Paragraph(estados.Estado).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(solicitud.Status.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-
-                table.StartNewRow();
-            }
-
-            document.Add(table);
-
-        }
-
-        private async Task AddFactibilidadesContentAsync(Document document, List<Factibilidad> FactibilidadList)
-        {
-            // Definir el tamaño de la fuente
-            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-            float fontSize8 = 8;
-            float fontSize7 = 7;
-
-            // Espacio para evitar superposición
-            document.Add(new Paragraph("\n").SetFontSize(12));
-            document.Add(new Paragraph("\n").SetFontSize(12));
-            document.Add(new Paragraph("\n").SetFontSize(12));
-            document.Add(new Paragraph("\n").SetFontSize(12));
-            document.Add(new Paragraph("\n").SetFontSize(12));
-            document.Add(new Paragraph("\n").SetFontSize(12));
-
-
-            // Crear una tabla con tres columnas
-            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePointArray(new float[] { 80, 120, 150, 150, 100 }))
-           .SetMarginLeft(10)
-           .SetMarginRight(10)
-           .UseAllAvailableWidth();
-
-            // Encabezados
-            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
-                                        .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
-
-
-
-            // Agregar los encabezados de está tabla en particular
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NO")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("SOLICITADO POR")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("FECHA INSPECCION")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("TIPO VERIFICADO")));
-            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("ESTADO")));
-            // Añadir las filas con los datos de la lista
-            foreach (var factibilidad in FactibilidadList)
-            {
-                table.AddCell(new Cell().Add(new Paragraph(factibilidad.ID_Factibilidades.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                var solicitud = await _repositorioSolicitudUsuario.ObtenerDetalleAsync((int)factibilidad.ID_Solicitud);
-                table.AddCell(new Cell().Add(new Paragraph(solicitud.solicitadopor).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(factibilidad.Fecha_Inspeccion.ToShortDateString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                var tipoUsuarios = await _repositoriotipousuario.ObtenerDetalleAsync((int)factibilidad.ID_Tipo_Verificado);
-                table.AddCell(new Cell().Add(new Paragraph(tipoUsuarios.Descripcion).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(factibilidad.Estado).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-
-                table.StartNewRow();
-            }
-
-            document.Add(table);
-
-        }
+        
 
 
     }
