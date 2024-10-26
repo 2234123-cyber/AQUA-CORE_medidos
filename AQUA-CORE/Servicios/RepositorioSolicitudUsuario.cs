@@ -397,7 +397,8 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE solicitudusuario SET SolicitadoPor = @SolicitadoPor, Parentesco = @Parentesco, IDComunidad = @IDComunidad, IDEstadoPredio = @IDEstadoPredio, IDTipoUsuario = @IDTipoUsuario, IDTipoContrato = @IDTipoContrato, Referencias = @Referencias, Fecha = @Fecha, FechaCompromiso = @FechaCompromiso, IDRegimenFiscal = @IDRegimenFiscal, NombrePropietario = @NombrePropietario, id_calle = @id_calle, NoExt = @NoExt, NoInt = @NoInt, IDColonia = @IDColonia, IDMunicipio = @IDMunicipio, CP = @CP, IDEstado = @IDEstado, IDPais = @IDPais, IDMoneda = @IDMoneda, IDFormaPago = @IDFormaPago, IDMetodoPago = @IDMetodoPago, Status = @Status, IDCondicionesPago = @IDCondicionesPago, Telefonouno = @Telefonouno, Telefonodos = @Telefonodos, RFC = @RFC, IDTipoIVA = @IDTipoIVA, CuentaContable = @CuentaContable, IDUsoCFDI = @IDUsoCFDI, @latitud = latitud, @longitud = longitud
+                    string updateQuery = @"UPDATE solicitudusuario SET SolicitadoPor = @SolicitadoPor, Parentesco = @Parentesco, IDComunidad = @IDComunidad, IDEstadoPredio = @IDEstadoPredio, IDTipoUsuario = @IDTipoUsuario, IDTipoContrato = @IDTipoContrato, Referencias = @Referencias, Fecha = @Fecha, FechaCompromiso = @FechaCompromiso, IDRegimenFiscal = @IDRegimenFiscal, NombrePropietario = @NombrePropietario, id_calle = @id_calle, NoExt = @NoExt, NoInt = @NoInt, IDColonia = @IDColonia, IDMunicipio = @IDMunicipio, CP = @CP, IDEstado = @IDEstado, IDPais = @IDPais, IDMoneda = @IDMoneda, IDFormaPago = @IDFormaPago, IDMetodoPago = @IDMetodoPago, Status = @Status, IDCondicionesPago = @IDCondicionesPago, Telefonouno = @Telefonouno, Telefonodos = @Telefonodos, RFC = @RFC, IDTipoIVA = @IDTipoIVA, CuentaContable = @CuentaContable, IDUsoCFDI = @IDUsoCFDI, 
+                    latitud = @latitud, longitud = @longitud
                                        WHERE IDSolicitud = @IDSolicitud";
 
 
@@ -435,6 +436,7 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@IDTipoIVA", solicitud.IDTipoIVA);
                         updateCommand.Parameters.AddWithValue("@CuentaContable", solicitud.cuentaContable);
                         updateCommand.Parameters.AddWithValue("@IDUsoCFDI", solicitud.IDUsoCFDI);
+                        updateCommand.Parameters.AddWithValue("@id_calle", solicitud.id_calle);
                         updateCommand.Parameters.AddWithValue("@latitud", solicitud.latitud);
                         updateCommand.Parameters.AddWithValue("@longitud", solicitud.longitud);
 
