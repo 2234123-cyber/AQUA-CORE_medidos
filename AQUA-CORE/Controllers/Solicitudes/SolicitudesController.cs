@@ -49,8 +49,9 @@ namespace AQUA_CORE.Controllers.Solicitudes
         private readonly IRepositorioRegion _repositorioregion;
         private readonly IRepositorioRutas _repositoriorutas;
         private readonly IRepositorioCalle _repositoriocalle;
+        private readonly IRepositorioConceptos_ordenesservicio _repositorioConceptos;
 
-        public SolicitudesController(IRepositorioSolicitudUsuario repositorioSolicitud, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService,
+        public SolicitudesController(IRepositorioSolicitudUsuario repositorioSolicitud, IRepositorioConceptos_ordenesservicio repositorioConceptos, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService,
             IRepositorioRegimenFiscal repositorioRegimenFiscal, IRepositorioEstados repositorioEstados, IRepositorioMetodoPago repositorioMetodoPago,
             IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
             IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuario repositorioUsuarios, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioColonias repositorioColonias,
@@ -79,26 +80,27 @@ namespace AQUA_CORE.Controllers.Solicitudes
             _repositorioregion = repositorioregion;
             _repositoriorutas = repositoriorutas;
             _repositoriocalle = repositoriocalle;
+            _repositorioConceptos = repositorioConceptos;
+
         }
 
         [HttpGet("Solicitudes/Index")]
-        public async Task<IActionResult> Index(int? page)
+        public async Task<IActionResult> Index(string? searchstring)
         {
-            var solicitudes = await _repositorioSolicitud.ObtenerListadov();
+            ViewBag.searchstring = searchstring;
+            if (searchstring == null)
+            {
+                var solicitud = await _repositorioSolicitud.ObtenerListadov();
+                return View(solicitud);
+            }
+            else
+            {
+                var solicitud = await _repositorioSolicitud.ObtenerListadovxconcepto(searchstring);
+                return View(solicitud);
+            }
 
-            int pageSize = 10;
-            int pageNumber = page ?? 1;
-
-            var pagedSolicitudes = solicitudes
-                .Skip((pageNumber - 1) * pageSize)
-                .Take(pageSize)
-                .ToList();
-
-            ViewBag.CurrentPage = pageNumber;
-            ViewBag.TotalPages = (int)Math.Ceiling(solicitudes.Count() / (double)pageSize);
-
-            return View(pagedSolicitudes);
         }
+
 
         // GET: Solicitudes/Create
         public async Task<IActionResult> Create()
