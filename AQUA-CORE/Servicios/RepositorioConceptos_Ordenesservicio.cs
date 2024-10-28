@@ -12,6 +12,7 @@ namespace AQUA_CORE.Servicios
     {
         Task CrearAsync(conceptos_ordenesservicio objconcepto);
         Task<IEnumerable<conceptos_ordenesservicio>> ObtenerListado();
+        Task<IEnumerable<conceptos_ordenesservicio>> ObtenerListadoxconcepto(string concepto);
 
         Task ModificarAsync(conceptos_ordenesservicio objconcepto);
         Task<conceptos_ordenesservicio> ObtenerDetalleAsync(int ID);
@@ -59,6 +60,53 @@ namespace AQUA_CORE.Servicios
                                     Dias_normal = (int)reader["Dias_normal"],
                                     Dias_urgue = (int)reader["Dias_urgue"],
                                     EN_WEB = (bool)reader["EN_WEB"]
+                                };
+
+                                listado.Add(objconcepto);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el listado de descuentos: {ex.Message}");
+            }
+
+            return listado;
+        }
+        public async Task<IEnumerable<conceptos_ordenesservicio>> ObtenerListadoxconcepto(string concepto)
+        {
+            List<conceptos_ordenesservicio> listado = new List<conceptos_ordenesservicio>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM conceptos_ordenesservicio where Descripcion like @concepto order by descripcion";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@concepto", "%" + concepto + "%");
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+
+                            
+
+                            while (await reader.ReadAsync())
+                            {
+                                conceptos_ordenesservicio objconcepto = new conceptos_ordenesservicio
+                                {
+                                    ID = (int)reader["ID"],
+                                    Descripcion = reader["Descripcion"] as string,
+                                    IDDepartamento = (int)reader["IDDepartamento"],
+                                    IDDireccion = (int)reader["IDDireccion"],
+                                    Dias_normal = (int)reader["Dias_normal"],
+                                    Dias_urgue = (int)reader["Dias_urgue"],
+                                    EN_WEB = (bool)reader["EN_WEB"],
+                                    
                                 };
 
                                 listado.Add(objconcepto);

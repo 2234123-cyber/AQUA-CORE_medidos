@@ -24,10 +24,21 @@ namespace AQUA_CORE.Controllers.ordenes
 
         // GET: DescuentosController
         [HttpGet("Conceptos_ordenesservicio/Index")]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? searchstring)
         {
-            var conceptos = await _repositorioConceptos.ObtenerListado();
-            return View(conceptos);
+            ViewBag.searchstring = searchstring;
+            if (searchstring == null)
+            {
+              var  conceptos = await _repositorioConceptos.ObtenerListado();
+                return View(conceptos);
+            }
+            else
+            {
+               var conceptos = await _repositorioConceptos.ObtenerListadoxconcepto(searchstring);
+                return View(conceptos);
+            }
+
+            
         }
 
         // GET: DescuentosController/Details/5
