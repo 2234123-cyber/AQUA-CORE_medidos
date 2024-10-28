@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using AQUA_CORE.Administracion;
 using AQUA_CORE.Servicios.Cfdi;
+using AQUA_CORE.servicios.ordenes;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -119,6 +120,7 @@ builder.Services.AddTransient<IRepositorioDetdevo, RepositorioDetdevo>();
 builder.Services.AddTransient<IFactibilidadRepositorio, RepositorioFactibilidad>();
 builder.Services.AddTransient<IRepositorioFacturaProv, RepositorioFacturaProv>();
 builder.Services.AddTransient<IRepositorioBitacora, RepositorioBitacora>();
+builder.Services.AddTransient<IRepositorioc_estadosordenes, Repositorioc_estadosordenes>();
 
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
