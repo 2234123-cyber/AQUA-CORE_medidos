@@ -7,6 +7,9 @@ using MySqlConnector;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Document = iText.Layout.Document;
+using System.IO;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Hosting;
 
 namespace AQUA_CORE.Servicios.Cfdi
 {
@@ -24,6 +27,11 @@ namespace AQUA_CORE.Servicios.Cfdi
         IEnumerable<VEncFacturaProvSaldo> ObtenerFacturas(string consultaSql);
         IEnumerable<resumenfac> ObtenerResumen(string consultaSqlResumen);
         IEnumerable<Proveedor> ObtenerProveedores();
+
+        Task<encfacturaprov> ObtenerFacturaProveedorAsync(int idFactura);
+        Task InsertarContratoVsFacturaAsync(int idFactura, int idContrato, int idProveedor);
+
+        Task InsertarFacturaLicitacionAsync(int idFactura, int idLicitacion, int idProveedor);
     }
 
 
@@ -288,7 +296,71 @@ namespace AQUA_CORE.Servicios.Cfdi
 
 
 
+        public async Task<encfacturaprov> ObtenerFacturaProveedorAsync(int idFactura)
+        {
+            encfacturaprov facturaProveedor = null;
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                string query = "SELECT * FROM encfacturaprov WHERE ID = @ID";
+                using (MySqlCommand command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@ID", idFactura);
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            facturaProveedor = new encfacturaprov
+                            {
+                                ID = idFactura,
+                                IDProveedor = (int)reader["IDProveedor"]
+                            };
+                        }
+                    }
+                }
+            }
+            return facturaProveedor;
+        }
 
+
+
+        public async Task InsertarContratoVsFacturaAsync(int idFactura, int idContrato, int idProveedor)
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                string insertQuery = "INSERT INTO contratovsfactura (IDFactura, IDContrato, IDProveedor) VALUES (@IDFactura, @IDContrato, @IDProveedor)";
+                using (MySqlCommand command = new MySqlCommand(insertQuery, connection))
+                {
+                    command.Parameters.AddWithValue("@IDFactura", idFactura);
+                    command.Parameters.AddWithValue("@IDContrato", idContrato);
+                    command.Parameters.AddWithValue("@IDProveedor", idProveedor);
+
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
+        }
+
+     
+        public async Task InsertarFacturaLicitacionAsync(int idFactura, int idLicitacion, int idProveedor)
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                string insertQuery = "INSERT INTO facturalicitacion (IDFactura, IDLicitacion, IDProveedor) VALUES (@IDFactura, @IDLicitacion, @IDProveedor)";
+                using (MySqlCommand command = new MySqlCommand(insertQuery, connection))
+                {
+                    command.Parameters.AddWithValue("@IDFactura", idFactura);
+                    command.Parameters.AddWithValue("@IDLicitacion", idLicitacion);
+                    command.Parameters.AddWithValue("@IDProveedor", idProveedor);
+
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
+        }
+
+
+        
     }
 
 }

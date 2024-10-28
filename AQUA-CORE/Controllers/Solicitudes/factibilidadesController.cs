@@ -137,6 +137,7 @@ namespace YourNamespace.Controllers
             Factibilidad factibilidad = new Factibilidad();
             factibilidad.ID_Solicitud = IDSolicitud;
             factibilidad.Fecha_Inspeccion = DateTime.Today;
+
             var brigada = await _repositorioBrigada.ObtenerListado();
             ViewBag.ID_Brigada = brigada;
 
@@ -149,7 +150,7 @@ namespace YourNamespace.Controllers
             var fuente = await _repositoriofuenteAbaste.ObtenerListado();
             ViewBag.ID_FuenteAbastecimiento = fuente;
 
-
+          
 
             return View(factibilidad);
         }
@@ -159,7 +160,10 @@ namespace YourNamespace.Controllers
         {
 
             factibilidad.Estado = "Activo";
-
+            if (factibilidad.ID_Diametro_Toma==null)
+            {
+                factibilidad.ID_Diametro_Toma = 1;
+            }
 
             await _repositorioFactibilidad.CrearAsync(factibilidad);
 
@@ -659,17 +663,7 @@ namespace YourNamespace.Controllers
                 // Centramos la tabla
                 tablaFactibilidadd.SetHorizontalAlignment(HorizontalAlignment.CENTER);
 
-                // Primera fila: Número de Solicitud combinado en una sola celda
-                //tablaFactibilidadd.AddCell(new Cell(1, 2).Add(
-                //    new Paragraph("Número de Solicitud: " + Factibilidad.ID_Solicitud.ToString())
-                //    .SetBold()
-                //    .SetFontSize(10)
-                //    .SetTextAlignment(TextAlignment.CENTER)
-                //).SetBorder(Border.NO_BORDER));
-
-                // Celda vacía para espacio
                 tablaFactibilidadd.AddCell(new Cell(1, 4).Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía para crear espacio
-
 
                 // Segunda fila: Fecha de Inspección, Tipo Verificado y enumeración a partir de aquí
                 tablaFactibilidadd.AddCell(new Cell().Add(

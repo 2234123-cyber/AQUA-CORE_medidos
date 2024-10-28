@@ -1,6 +1,6 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
 
-    @model IEnumerable<AQUA_CORE.Models.Algoritmos>
+    @model IEnumerable<AQUA_CORE.Models.Cfdi.encfacturaprov>
 
     @{
         ViewData["Title"] = "Index";
@@ -11,7 +11,7 @@
 
     <div class="table-vigma-container">
     <div class="card-mt">
-        <div class="card-header">Algoritmo</div>
+        <div class="card-header">Factura de Proveedores</div>
         <div class="card-body">
 
             <p>
@@ -19,6 +19,89 @@
                     <a asp-action="GenerarReportePDFAlgoritmos" class="btn btn-outline-warning">Generar Reporte PDF</a>
 
                     <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
+                    @*Busqueda*@
+
+                    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                        <div class="container-fluid">
+                            <!-- Formulario de búsqueda -->
+                            @using (Html.BeginForm("SearchAction", "FacturaProv", FormMethod.Get))
+                            {
+                                <div class="form-group mb-3">
+                                    <div class="d-flex justify-content-start mb-3">
+                                        <a href="@Url.Action("CreatedesdeArchivo", "FacturaProv")" class="btn btn-warning me-2">
+                                            <span class="fa fa-plus fa-lg" title="Agregar Factura Proveedor"></span> Agregar
+                                        </a>
+                                        <a href="@Url.Action("ValidarProv", "FacturaProv")" class="btn btn-info me-2">
+                                            <span class="fa fa-users fa-lg" title="Validar Proveedores"></span> Validar Proveedores
+                                        </a>
+                                        <a href="@Url.Action("Create", "FacturaProv")" class="btn btn-success me-2">
+                                            <span class="fa fa-file-code-o fa-lg" title="Registrar Factura sin XML"></span> Registrar Factura
+                                        </a>
+                                       @*  <span class="align-middle">Elementos por página:</span>
+                                        <div class="ms-2">
+                                            @Html.DropDownListFor(model => model.PageSize, ViewBag.PageSizes as SelectList, new { @class = "form-select" })
+                                        </div> *@
+                                    </div>
+
+                                    <!-- Filtros de búsqueda -->
+                                    <div class="row g-3">
+                                       @*  <div class="col-md-3">
+                                            <label class="form-label">Facturas</label>
+                                            @Html.DropDownListFor(model => model.FacPag, ViewData["FacPag"] as SelectList, "Todas", new { @class = "form-select" })
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label">Proveedor</label>
+                                            @Html.TextBoxFor(model => model.ProveedorFac, new { @class = "form-control", @placeholder = "Introduce el proveedor" })
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label">Proveedor Seleccionado</label>
+                                            @Html.DropDownListFor(model => model.IdProveedor, ViewBag.proveedor as SelectList, new { @class = "form-select" })
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label">Estado</label>
+                                            @Html.DropDownListFor(model => model.Estado, ViewBag.Estados as SelectList, "Todos", new { @class = "form-select" })
+                                        </div> *@
+                                    </div>
+
+                                    <div class="row g-3 mt-3">
+                                        @* <div class="col-md-3">
+                                            <label class="form-label">Factura</label>
+                                            @Html.TextBoxFor(model => model.NumeroFactura, new { @class = "form-control" })
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label">Ticket</label>
+                                            @Html.TextBoxFor(model => model.Ticket, new { @class = "form-control" })
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label class="form-label">Fecha</label>
+                                            @Html.TextBoxFor(model => model.FechaBusqueda, new { @class = "form-control", @placeholder = "AAAA-MM-DD" })
+                                        </div>
+                                        <div class="col-md-3 d-flex align-items-end">
+                                            <button type="submit" class="btn btn-primary w-100">
+                                                <i class="fa fa-search fa-lg me-2" title="Buscar"></i> Buscar
+                                            </button>
+                                        </div> *@
+                                    </div>
+
+                                    <!-- Dropdown de Reportes -->
+                                    <div class="dropdown mt-3">
+                                        <button class="btn btn-outline-secondary dropdown-toggle w-100" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                                            Reportes de Facturas
+                                        </button>
+                                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                            <li><a class="dropdown-item" href="@Url.Action("EntreFechaFacProv")">Listado Facturas</a></li>
+                                            <li><a class="dropdown-item" href="@Url.Action("EntreFechaFacProvSinRevi")">Listado Facturas sin Revisión</a></li>
+                                            <li><a class="dropdown-item" href="@Url.Action("EntreFechaFacProvSinAcuse")">Listado Facturas sin Acuse</a></li>
+                                            <li><a class="dropdown-item" href="@Url.Action("AntiguedadSaldos")">Antigüedad de Saldos</a></li>
+                                            <li><a class="dropdown-item" href="@Url.Action("VHistorialPagoProv")">Facturas vs Pagos</a></li>
+                                            <li><a class="dropdown-item" href="@Url.Action("HistorialCortePagoProv")">Facturas Corte Mes</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </nav>
+
 
             </p>
             <div class="vigma-container">
@@ -48,7 +131,7 @@
                         {
                             <tr>
                               
-                                <td>
+                                @* <td>
                                     @Html.DisplayFor(modelItem => item.Descrip)
                                 </td>
                                 <td>
@@ -61,11 +144,11 @@
                                 <td>
                                     @Html.DisplayFor(modelItem => item.cambiarestadoa)
                                 </td>
-
+ *@
                                 <td style="margin-bottom: 15px;">
-                                    <a asp-action="Editar" asp-route-id="@item.clave" class="btn btn-outline-primary">Editar</a> |
-                                    <a asp-action="Detalles" asp-route-id="@item.clave" class="btn btn-outline-secondary">Detalles</a> |
-                                    <a asp-action="Eliminar" asp-route-id="@item.clave" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                                    <a asp-action="Editar" asp-route-id="@item.ID" class="btn btn-outline-primary">Editar</a> |
+                                    <a asp-action="Detalles" asp-route-id="@item.ID" class="btn btn-outline-secondary">Detalles</a> |
+                                    <a asp-action="Eliminar" asp-route-id="@item.ID" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                                 </td>
 
                             </tr>

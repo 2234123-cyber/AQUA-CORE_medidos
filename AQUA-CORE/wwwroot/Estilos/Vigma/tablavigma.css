@@ -16,7 +16,7 @@
     background-color: #ffffff;
     border-radius: 8px;
     overflow: hidden;
-    table-layout: fixed; /* Fuerza el ancho uniforme de columnas */
+    /*table-layout: fixed;*/ /* Fuerza el ancho uniforme de columnas */
 }
 
     /* Encabezado de la tabla */
