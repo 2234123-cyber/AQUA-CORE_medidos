@@ -92,20 +92,20 @@
                 </p>
 
                             }
-           
-           
-            <div class="form-group">
-                <label class="control-label">Proveedor</label>
-                <select id="IDProveedor" name="IDProveedor" class="form-control">
-                    <option value="0"></option>
+          
+
+            <div class="form-group mb-3">
+              @*   <label for="IDProveedor"></label>
+                <label class="control-label">Proveedor</label> *@
+                <select id="IDProveedor" name="IDProveedor" class="form-select form-select-lg shadow-sm text-secondary">
+                    <option value="" disabled selected class="text-muted">Selecciona un proveedor</option>
                     @foreach (Proveedor item in ViewBag.Proveedores)
                     {
                         <option value="@item.IDProveedor">@item.Empresa</option>
                     }
-                    <!-- Agrega más opciones según sea necesario -->
                 </select>
-                            
             </div>
+
 
             <br /> 
 
