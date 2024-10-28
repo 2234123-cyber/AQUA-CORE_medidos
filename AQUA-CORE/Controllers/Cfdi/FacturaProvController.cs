@@ -30,6 +30,11 @@ using AQUA_CORE.Servicios.Inventario;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using AQUA_CORE.Servicios.Cfdi;
 using AQUA_CORE.Models.Cfdi;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
+using System.Text;
+using AQUA_CORE.Models.caja;
 
 
 namespace AQUA_CORE.Controllers.Cfdi
@@ -41,14 +46,20 @@ namespace AQUA_CORE.Controllers.Cfdi
         private readonly IRepositorioMetodoPago _repositorioMetodoPago;
         private readonly IRepositorioFormaPago _repositorioFormaPago;
         private readonly IRepositorioMoneda _repositorioMoneda;
+        private readonly ArchivoUtilidad _archivoUtilidad;
+        private readonly IRepositorioMotivosRechazo _repositorioMotivosRechazo;
 
-        public FacturaProvController(IRepositorioFacturaProv facturaRepositorio, IRepositorioProveedores repositorioProveedores, IRepositorioMetodoPago repositorioMetodoPago, IRepositorioFormaPago repositorioFormaPago, IRepositorioMoneda repositorioMoneda)
+        public FacturaProvController(IRepositorioFacturaProv facturaRepositorio, IRepositorioProveedores repositorioProveedores, 
+            IRepositorioMetodoPago repositorioMetodoPago, IRepositorioFormaPago repositorioFormaPago, IRepositorioMoneda repositorioMoneda, 
+            ArchivoUtilidad archivoUtilidad, IRepositorioMotivosRechazo repositorioMotivosRechazo)
         {
             _facturaRepositorio = facturaRepositorio;
             _repositorioProveedores = repositorioProveedores;
             _repositorioMetodoPago = repositorioMetodoPago;
             _repositorioFormaPago = repositorioFormaPago;
             _repositorioMoneda = repositorioMoneda;
+            _archivoUtilidad = archivoUtilidad;
+            _repositorioMotivosRechazo = repositorioMotivosRechazo;
         }
 
         public ActionResult Index(string Numero, string ProveedorFac, string ClieFac, string sortOrder, string currentFilter, int? page, int? PageSize, string searchString, string FacPag, string ticket, int idProveedor = 0, string Estado = "A")
@@ -225,7 +236,67 @@ namespace AQUA_CORE.Controllers.Cfdi
 
 
 
+        // GET: CargarFacturaContrato
+        public IActionResult CargarFacturaContrato(int id)
+        {
+            return View(id);
+        }
 
+        // POST: CargarFacturaContrato
+        [HttpPost]
+        public async Task<IActionResult> CargarFacturaContrato(int id, int contrato)
+        {
+            try
+            {
+                var facturaProveedor = await _facturaRepositorio.ObtenerFacturaProveedorAsync(id);
+                if (facturaProveedor != null)
+                {
+                    await _facturaRepositorio.InsertarContratoVsFacturaAsync(id, contrato, facturaProveedor.IDProveedor);
+                    return RedirectToAction("Index");
+                }
+                ModelState.AddModelError("", "Factura no encontrada.");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al insertar: {ex.Message}");
+            }
+
+            return View(id);
+        }
+
+
+
+
+        // GET: CargarFacturaLicitacion
+        public IActionResult CargarFacturaLicitacion(int id)
+        {
+            return View(id);
+        }
+
+        // POST: CargarFacturaLicitacion
+        [HttpPost]
+        public async Task<IActionResult> CargarFacturaLicitacion(int id, int licitacion)
+        {
+            try
+            {
+                var facturaProveedor = await _facturaRepositorio.ObtenerFacturaProveedorAsync(id);
+                if (facturaProveedor != null)
+                {
+                    await _facturaRepositorio.InsertarFacturaLicitacionAsync(id, licitacion, facturaProveedor.IDProveedor);
+                    return RedirectToAction("Index");
+                }
+                ModelState.AddModelError("", "Factura no encontrada.");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al insertar: {ex.Message}");
+            }
+
+            return View(id);
+        }
+
+
+        //DETALLLES
         public async Task<IActionResult> Detalles(int idFactura)
         {
             var factura = await _facturaRepositorio.ObtenerDetalleAsync(idFactura);
@@ -235,5 +306,53 @@ namespace AQUA_CORE.Controllers.Cfdi
             }
             return View(factura);
         }
+
+
+   
+        public async Task<IActionResult> GuardarFacturaEnArchivo(string contenido, string rutaArchivo)
+        {
+            try
+            {
+                await _archivoUtilidad.EscribeEnArchivoAsync(contenido, rutaArchivo);
+                return Ok("Archivo guardado exitosamente.");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                return BadRequest($"Error al guardar el archivo: {ex.Message}");
+            }
+        }
+
+
+
+        public ActionResult MotivoRechazo(int id)
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> MotivoRechazo(int id, motivosrechazo rechazo)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    rechazo.IDFactura = id; // Asignar el ID de la factura
+                    rechazo.FechaRechazo = DateTime.Now;
+
+                    await _repositorioMotivosRechazo.CrearAsync(rechazo);
+                    return RedirectToAction("Index");
+                }
+                catch (Exception err)
+                {
+                    // Manejo de errores (opcional: puedes registrar el error)
+                    ModelState.AddModelError("", "Ocurrió un error al procesar la solicitud.");
+                }
+            }
+            return View(rechazo);
+        }
+
+
+
     }
 }

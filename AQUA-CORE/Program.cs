@@ -17,6 +17,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddTransient<ArchivoUtilidad>();
 
 builder.Services.AddTransient<IPdfServicioCatalogo, PdfServicioCatalogos>();
 builder.Services.AddTransient<IPdfServicioCompras, PdfServicioCompras>();
@@ -119,6 +120,7 @@ builder.Services.AddTransient<IRepositorioDetdevo, RepositorioDetdevo>();
 builder.Services.AddTransient<IFactibilidadRepositorio, RepositorioFactibilidad>();
 builder.Services.AddTransient<IRepositorioFacturaProv, RepositorioFacturaProv>();
 builder.Services.AddTransient<IRepositorioBitacora, RepositorioBitacora>();
+builder.Services.AddTransient<IRepositorioMotivosRechazo, RepositorioMotivoRechazo>();
 
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
