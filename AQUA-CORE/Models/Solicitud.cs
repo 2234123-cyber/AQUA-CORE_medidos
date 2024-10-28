@@ -399,4 +399,6 @@ public class vsolicitudusuario
 
     [Display(Name = "longitud")]
     public decimal longitud { get; set; }
+
+    public int? ID_Factibilidades { get; set; }
 }

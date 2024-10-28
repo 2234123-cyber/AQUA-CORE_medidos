@@ -231,8 +231,8 @@ namespace AQUA_CORE.Servicios
                                     Lote = (int)reader["Lote"],
                                     Ubicacion = reader["Ubicacion"] as string,
                                     latitud = (decimal)reader["latitud"],
-                                    longitud = (decimal)reader["longitud"]
-
+                                    longitud = (decimal)reader["longitud"],
+                                    ID_Factibilidades = reader["ID_Factibilidades"] != DBNull.Value ? (int?)reader["ID_Factibilidades"] : null
                                 };
 
                                 listado.Add(solicitud);
