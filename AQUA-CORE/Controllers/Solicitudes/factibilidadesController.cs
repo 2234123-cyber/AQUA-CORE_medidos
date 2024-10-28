@@ -131,11 +131,11 @@ namespace YourNamespace.Controllers
             return View(pagedfactibilidad);
         }
         [HttpGet]
-        public async Task<IActionResult> Create(int ID_Solicitud)
+        public async Task<IActionResult> Create(int IDSolicitud)
         {
 
             Factibilidad factibilidad = new Factibilidad();
-            factibilidad.ID_Solicitud = ID_Solicitud;
+            factibilidad.ID_Solicitud = IDSolicitud;
             factibilidad.Fecha_Inspeccion = DateTime.Today;
             var brigada = await _repositorioBrigada.ObtenerListado();
             ViewBag.ID_Brigada = brigada;
@@ -159,7 +159,10 @@ namespace YourNamespace.Controllers
         {
 
             factibilidad.Estado = "Activo";
-
+            if (factibilidad.ID_Diametro_Toma==null)
+            {
+                factibilidad.ID_Diametro_Toma = 1;
+            }
 
             await _repositorioFactibilidad.CrearAsync(factibilidad);
 
