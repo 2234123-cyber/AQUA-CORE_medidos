@@ -19,6 +19,7 @@ using SIAAPI.Reportes;
 using AQUA_CORE.Servicios;
 using AQUA_CORE.Models.Solicitud;
 using AQUA_CORE.ViewsModels;
+using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 
 namespace YourNamespace.Controllers
 {
@@ -32,6 +33,28 @@ namespace YourNamespace.Controllers
         private readonly IRepositorioSolicitudUsuario _repositorioSolicitudUsuario;
         private readonly IRepositorioDiametro _repositorioDiametro;
         private readonly IRepositoriofuenteAbastecimiento _repositoriofuenteAbaste;
+        private readonly IRepositorioSolicitudUsuario _repositorioSolicitud;
+        
+        private readonly IRepositorioRegimenFiscal _repositorioRegimenFiscal;
+        private readonly IRepositorioEstados _repositorioEstados;
+        private readonly IRepositorioMetodoPago _repositorioMetodoPago;
+        private readonly IRepositorioFormaPago _repositorioFormaPago;
+        private readonly IRepositorioCondicionesPago _repositorioCondicionesPago;
+        private readonly IRepositorioTipoIvas _repositorioTipoIva;
+        private readonly IRepositorioPaises _repositorioPaises;
+        private readonly IRepositorioMoneda _repositorioMoneda;
+        private readonly IRepositorioUsuario _repositoriousuario;
+        private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
+        private readonly IRepositorioColonias _repositorioColonias;
+        private readonly IRepositorioMunicipio _repositorioMunicipio;
+        private readonly IRepositorioTipoContrato _repositoriotipocontrato;
+        private readonly IRepositorioComunidades _repositoriocomunidades;
+        private readonly IRepositorioEstadopredio _repositorioestadoredio;
+        private readonly IRepositorioRegion _repositorioregion;
+        private readonly IRepositorioRutas _repositoriorutas;
+        private readonly IRepositorioCalle _repositoriocalle;
+
+
         public FactibilidadesController(
              IFactibilidadRepositorio repositorioFactibilidad,
              IRespositorioDatosEmpresa datosEmpresaService,
@@ -40,7 +63,26 @@ namespace YourNamespace.Controllers
              IRepositorioBrigada repositorioBrigada,
              IRepositorioSolicitudUsuario repositorioSolicitudUsuario,
              IRepositorioDiametro repositorioDiametro,
-             IRepositoriofuenteAbastecimiento repositoriofuenteAbaste)
+             IRepositoriofuenteAbastecimiento repositoriofuenteAbaste,
+             IRepositorioSolicitudUsuario repositorioSolicitud,
+             IRepositorioUsuario repositoriousuario,
+             IRepositorioRegimenFiscal repositorioRegimenFiscal,
+             IRepositorioTipoContrato repositoriotipocontrato,
+             IRepositorioEstados repositorioEstados,
+             IRepositorioMetodoPago repositorioMetodoPago,
+             IRepositorioFormaPago repositorioFormaPago,
+             IRepositorioCondicionesPago repositorioCondicionesPago,
+             IRepositorioTipoIvas repositorioTipoIva,
+             IRepositorioPaises repositorioPaises,
+             IRepositorioMoneda repositorioMoneda,
+             IRepositorioUsoCFDI repositorioUsoCFDI,
+             IRepositorioColonias repositorioColonias,
+             IRepositorioMunicipio repositorioMunicipio,
+             IRepositorioComunidades repositoriocomunidades,
+             IRepositorioEstadopredio repositorioestadoredio,
+             IRepositorioRegion repositorioregion,
+             IRepositorioRutas repositoriorutas,
+             IRepositorioCalle repositoriocalle)
         {
             _repositorioFactibilidad = repositorioFactibilidad;
             _datosEmpresaService = datosEmpresaService;
@@ -50,6 +92,24 @@ namespace YourNamespace.Controllers
             _repositorioSolicitudUsuario = repositorioSolicitudUsuario;
             _repositorioDiametro = repositorioDiametro;
             _repositoriofuenteAbaste = repositoriofuenteAbaste;
+            _repositorioSolicitud = repositorioSolicitud;
+            _repositoriotipocontrato = repositoriotipocontrato;
+            _repositorioRegimenFiscal = repositorioRegimenFiscal;
+            _repositorioEstados = repositorioEstados;
+            _repositorioMetodoPago = repositorioMetodoPago;
+            _repositorioFormaPago = repositorioFormaPago;
+            _repositorioCondicionesPago = repositorioCondicionesPago;
+            _repositorioTipoIva = repositorioTipoIva;
+            _repositorioPaises = repositorioPaises;
+            _repositorioMoneda = repositorioMoneda;
+            _repositorioUsoCFDI = repositorioUsoCFDI;
+            _repositorioColonias = repositorioColonias;
+            _repositorioMunicipio = repositorioMunicipio;
+            _repositoriocomunidades = repositoriocomunidades;
+            _repositorioestadoredio = repositorioestadoredio;
+            _repositorioregion = repositorioregion;
+            _repositoriorutas = repositoriorutas;
+            _repositoriocalle = repositoriocalle;
         }
 
         [HttpGet("Factibilidades/Index")]
@@ -156,7 +216,6 @@ namespace YourNamespace.Controllers
             var diametro = await _repositorioDiametro.ObtenerDetalleAsync((int)Factibilidad.ID_Diametro_Toma);
             var fuente = await _repositoriofuenteAbaste.ObtenerDetalleAsynci((int)Factibilidad.ID_FuenteAbastecimiento);
 
-            // Asignar las descripciones obtenidas a ViewBag para usarlas en la vista
             ViewBag.TipoUsuario = tipousuario.Descripcion;
             ViewBag.Brigada = brigada.NOMBRE;
             ViewBag.Fuente = fuente.nombre;
@@ -490,6 +549,342 @@ namespace YourNamespace.Controllers
             }
         }
 
+        [HttpGet]
+        public async Task<IActionResult> GenerarFactibilidadPDf(int id)
+        {
+            using (MemoryStream ms = new MemoryStream())
+            {
+                PdfWriter writer = new PdfWriter(ms);
+                PdfDocument pdf = new PdfDocument(writer);
+                Document document = new Document(pdf, iText.Kernel.Geom.PageSize.LETTER);
+
+                //Ajustar el margen inferior para que no se superoponga con el pié dde página
+                document.SetMargins(30, 50, 60, 20);
+
+                // Cargar la fuente
+                PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+
+                if (datosEmpresa.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
+                {
+                    // Si el logo no se carga correctamente
+                    return null;
+                }
+
+                // Cargar la imagen desde el repositorio centralizado de los datos de la empresa
+                ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
+                Image imagen = new Image(imageData);
+
+                // Ajustar la imagen
+                imagen.ScaleToFit(130, 90);
+                imagen.SetFixedPosition(1, 20, 680);
+
+                // Agregar la imagen al documento
+
+                document.Add(imagen);
+                ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
+                int r = color.Red;
+                int g = color.Green;
+                int b = color.Blue;
+                DeviceRgb ColordeReporte = new DeviceRgb(r, g, b);
+
+
+                float fontSize12 = 12;
+                float fontSize10 = 10;
+                float fontSize8 = 8;
+
+                // Crear una tabla con una columna
+                Table tableEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
+
+                Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell);
+                Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.DomicilioEmpresa}, {datosEmpresa.ColoniaEmpresa}, {datosEmpresa.CodPostalEmpresa}, {datosEmpresa.PoblacionEmpresa}").SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell2);
+                Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell3);
+                Div divEnc = new Div().Add(tableEncabezado);
+                divEnc.SetFixedPosition(160, 700, 450);
+                document.Add(divEnc);
+
+
+                // CARGAR LOS DATOS DE LA SOLICITUD
+                Table tablatitulo = new Table(UnitValue.CreatePointArray(new float[] { 600 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
+
+                tablatitulo.SetMarginTop(80f);
+                var Factibilidad = await _repositorioFactibilidad.ObtenerDetalleAsync(id);
+
+                var solicitud = await _repositorioSolicitud.ObtenerDetalleAsync((int)Factibilidad.ID_Solicitud);
+
+                // Verifica que solicitud no sea nulo antes de continuar
+                if (solicitud == null)
+                {
+                    return NotFound("No se encontró el registro de solicitud con el ID proporcionado.");
+                }
+
+                var tipousuario = await _repositoriotipousuario.ObtenerDetalleAsync((int)Factibilidad.ID_Tipo_Verificado);
+                var brigada = await _repositorioBrigada.ObtenerDetalleAsyncint((int)Factibilidad.ID_Brigada);
+                var diametro = await _repositorioDiametro.ObtenerDetalleAsync((int)Factibilidad.ID_Diametro_Toma);
+                var fuente = await _repositoriofuenteAbaste.ObtenerDetalleAsynci((int)Factibilidad.ID_FuenteAbastecimiento);
+                var estadopredio = await _repositorioestadoredio.ObtenerDetalleAsync(solicitud.IDEstadoPredio);
+                var regimenfiscal = await _repositorioRegimenFiscal.ObtenerDetalleAsync(solicitud.IDRegimenFiscal);
+                var calle = await _repositoriocalle.ObtenerDetalleAsync(solicitud.id_calle);
+                var colonia = await _repositorioColonias.ObtenerDetalleAsync(solicitud.IDColonia);
+                var comunidad = await _repositoriocomunidades.ObtenerDetalleAsync(solicitud.IDComunidad);
+                var municipio = await _repositorioMunicipio.ObtenerDetalleAsync(solicitud.IDMunicipio);
+                var pais = await _repositorioPaises.ObtenerDetalleAsync(solicitud.IDPais);
+                var estado = await _repositorioEstados.ObtenerDetalleAsync(solicitud.IDEstado);
+                var moneda = await _repositorioMoneda.ObtenerDetalleAsync(solicitud.IDMoneda);
+                var metododepago = await _repositorioMetodoPago.ObtenerDetalleAsync(solicitud.IDMetodoPago);
+                var formadepago = await _repositorioFormaPago.ObtenerDetalleAsync(solicitud.IDFormaPago);
+                var IVA = await _repositorioTipoIva.ObtenerDetalleAsync(solicitud.IDTipoIVA);
+                var tipocontrato = await _repositoriotipocontrato.ObtenerDetalleAsync(solicitud.IDTipoContrato);
+                var condicionesdepago = await _repositorioCondicionesPago.ObtenerDetalleAsync(solicitud.IDCondicionesPago);
+
+                Cell celdatitulo = new Cell().Add(new Paragraph("Factibilidad NO " + Factibilidad.ID_Factibilidades)).SetBorder(Border.NO_BORDER);
+                celdatitulo.SetFont(font);
+                celdatitulo.SetFontSize(fontSize: 7);
+                celdatitulo.SetBold();
+                celdatitulo.SetTextAlignment(TextAlignment.CENTER);
+                celdatitulo.SetBackgroundColor(ColordeReporte);
+                celdatitulo.SetFontColor(new DeviceRgb(255, 255, 255));
+
+                tablatitulo.AddHeaderCell(celdatitulo);
+                document.Add(tablatitulo);
+
+               
+                Table tablaFactibilidadd = new Table(UnitValue.CreatePercentArray(new float[] { 3, 7 })).UseAllAvailableWidth().SetPadding(5f);
+                tablaFactibilidadd.SetMarginTop(20f).SetWidth(UnitValue.CreatePercentValue(80)); // Establecer el ancho máximo al 80%
+
+                // Centramos la tabla
+                tablaFactibilidadd.SetHorizontalAlignment(HorizontalAlignment.CENTER);
+
+                // Primera fila: Número de Solicitud combinado en una sola celda
+                tablaFactibilidadd.AddCell(new Cell(1, 2).Add(
+                    new Paragraph("Número de Solicitud: " + Factibilidad.ID_Solicitud.ToString())
+                    .SetBold()
+                    .SetFontSize(10)
+                    .SetTextAlignment(TextAlignment.CENTER)
+                ).SetBorder(Border.NO_BORDER));
+
+                // Celda vacía para espacio
+                tablaFactibilidadd.AddCell(new Cell(1, 4).Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía para crear espacio
+
+
+                // Segunda fila: Fecha de Inspección, Tipo Verificado y enumeración a partir de aquí
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph("1. Fecha de Inspección:").SetBold().SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph(Factibilidad.Fecha_Inspeccion.ToString("dd/MM/yyyy")).SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph("2. Tipo Verificado:").SetBold().SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph(tipousuario.Descripcion).SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+
+                // Tercera fila: Capacidad de alberca, cisterna y tinaco
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph("3. Capacidad Alberca:").SetBold().SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph(Factibilidad.Capacidad_Alberca.ToString()).SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph("4. Capacidad Cisterna:").SetBold().SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph(Factibilidad.Capacidad_Cisterna.HasValue ? Factibilidad.Capacidad_Cisterna.ToString() : "N/A").SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph("5. Capacidad Tinaco:").SetBold().SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph(Factibilidad.Capacidad_Tinaco.ToString()).SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+
+                // Cuarta fila: Derivación, fechas de visita y brigada
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph("6. Derivación:").SetBold().SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph(Factibilidad.Derivacion.ToString()).SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph("7. Fecha de Visita:").SetBold().SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph(Factibilidad.Visita.HasValue ? Factibilidad.Visita.Value.ToString("dd/MM/yyyy") : "N/A").SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph("8. Fecha de Visita 2:").SetBold().SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph(Factibilidad.Visitas_2.HasValue ? Factibilidad.Visitas_2.Value.ToString("dd/MM/yyyy") : "N/A").SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                   new Paragraph("11. Brigada:").SetBold().SetFontSize(8)
+               ).SetBorder(Border.NO_BORDER));
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph(brigada.NOMBRE).SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+
+                // Quinta fila: Observaciones y Diámetro Toma
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph("10. Observaciones:").SetBold().SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+                tablaFactibilidadd.AddCell(new Cell(1, 5).Add(
+                    new Paragraph(Factibilidad.Observaciones != null ? Factibilidad.Observaciones : "N/A").SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph("11. Diámetro Toma:").SetBold().SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+                tablaFactibilidadd.AddCell(new Cell().Add(
+                    new Paragraph(diametro.Descripcion).SetFontSize(8)
+                ).SetBorder(Border.NO_BORDER));
+
+                // Añadir la tabla al documento
+                document.Add(tablaFactibilidadd);
+
+                Table tablaSolicitudes = new Table(UnitValue.CreatePercentArray(new float[] { 3, 3, 3, 3 })).UseAllAvailableWidth().SetPadding(5f);
+                tablaSolicitudes.SetMarginTop(20f).SetWidth(UnitValue.CreatePercentValue(80));
+                tablaSolicitudes.SetHorizontalAlignment(HorizontalAlignment.CENTER);
+
+                // Encabezado
+                tablaSolicitudes.AddCell(new Cell(1, 4).Add(
+                    new Paragraph("Datos de Solicitud")
+                    .SetBold()
+                    .SetFontSize(10)
+                    .SetTextAlignment(TextAlignment.CENTER)
+                ).SetBorder(Border.NO_BORDER));
+
+                // Celda vacía para espacio
+                tablaSolicitudes.AddCell(new Cell(1, 4).Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía para crear espacio
+
+
+                // Primera columna
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Nombre del Propietario:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.NombrePropietario ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Parentesco:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.parentesco ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Solicitado por:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.solicitadopor).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Comunidad:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(comunidad.comunidad).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Estado del Predio:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(estadopredio.Descripcion).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Tipo de Usuario:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(tipousuario.Descripcion.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Tipo de Contrato:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(tipocontrato.Descripcion).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Referencias:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.Referencias ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Fecha de Solicitud:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.Fecha.ToString("dd/MM/yyyy")).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Fecha Compromiso:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.FechaCompromiso.ToString("dd/MM/yyyy")).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Régimen Fiscal:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(regimenfiscal.Descripcion.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Calle:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(calle.Nombre.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Número Exterior:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.NoExt ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Número Interior:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.NoInt ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                // Segunda columna
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Colonia:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(colonia.NomAsentamiento.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Municipio:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(municipio.Descripcion.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Código Postal:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.CP ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Estado:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(estado.Estado.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("País:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(pais.Pais.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Moneda:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(moneda.Descripcion.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Forma de Pago:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(formadepago.Descripcion.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Método de Pago:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(metododepago.Descripcion.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Condiciones de Pago:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(condicionesdepago.Descripcion.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Teléfono 1:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.Telefonouno ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Teléfono 2:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.Telefonodos ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("RFC:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.RFC ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Tipo de IVA:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(IVA.Descripcion.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                // Nuevos campos añadidos
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Región:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.Region ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Ruta:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.Ruta ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Manzana:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.Manzana.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Lote:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.Lote.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Ubicación:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.Ubicacion ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Latitud:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.latitud.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Longitud:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.longitud.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                // Agregar tabla al documento
+                document.Add(tablaSolicitudes);
+
+                document.Close();
+                byte[] pdfBytes = ms.ToArray();
+                return File(pdfBytes, "application/pdf", "Factibilidad para solictud No " + id + ".pdf");
+            }
+
+
+        }
 
     }
 }
