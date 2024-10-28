@@ -23,6 +23,8 @@ namespace AQUA_CORE.Servicios
         Task<List<vsolicitudusuario>> ObtenerListadovfechasyestado(DateTime fechainicio, DateTime fechafinal, string estado);
 
         Task<Solicitud> ObtenerDetalleAsync(int IDSolicitud);
+
+       
         Task ModificarAsync(Solicitud solicitud);
         Task EliminarAsync(int IDSolicitud);
         Task<IEnumerable<SelectListItem>> ObtenerComboSolicitudesAsync(int IDSolicitud);
@@ -34,6 +36,7 @@ namespace AQUA_CORE.Servicios
         Task<bool> Activar(int IDProveedor);
 
         Task AsignarUbicacionAsync(Solicitud solicitud);
+        
     }
 
     public class RepositorioSolicitudUsuario : IRepositorioSolicitudUsuario
@@ -228,8 +231,8 @@ namespace AQUA_CORE.Servicios
                                     Lote = (int)reader["Lote"],
                                     Ubicacion = reader["Ubicacion"] as string,
                                     latitud = (decimal)reader["latitud"],
-                                    longitud = (decimal)reader["longitud"]
-
+                                    longitud = (decimal)reader["longitud"],
+                                    ID_Factibilidades = reader["ID_Factibilidades"] != DBNull.Value ? (int?)reader["ID_Factibilidades"] : null
                                 };
 
                                 listado.Add(solicitud);

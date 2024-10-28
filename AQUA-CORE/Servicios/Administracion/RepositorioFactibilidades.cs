@@ -110,7 +110,7 @@ namespace AQUA_CORE.Servicios.Administracion
                                 Factibilidad factibilidad = new Factibilidad
                                 {
                                     ID_Factibilidades = (int)reader["ID_Factibilidades"],
-                                    ID_Solicitud = reader["ID_Solicitud"] as int?,
+                                    ID_Solicitud = (int)reader["ID_Solicitud"],
                                     Fecha_Inspeccion = (DateTime)reader["Fecha_inspeccion"],
                                     ID_Tipo_Verificado = (int)reader["ID_tipo_verificado"],
                                     ID_Brigada = (int)reader["ID_Brigada"],
@@ -256,8 +256,8 @@ namespace AQUA_CORE.Servicios.Administracion
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = @"INSERT INTO Vfactibilidades (ID_Solicitud, Fecha_inspeccion, ID_tipo_verificado, Descripcion, ID_Brigada, NOMBRE, Visita, Visitas_2, ID_Diametro_Toma, Definicion, Capacidad_Cisterna, Derivacion, Capacidad_Alberca, Capacidad_Tinaco, Ubicacion_GPS, Estado, ID_FuenteAbastecimiento, Observaciones) 
-                                   VALUES (@ID_Solicitud, @Fecha_inspeccion, @ID_tipo_verificado, @Descripcion, @ID_Brigada, @NOMBRE, @Visita, @Visitas_2, @ID_Diametro_Toma, @Definicion, @Capacidad_Cisterna, @Derivacion, @Capacidad_Alberca, @Capacidad_Tinaco, @Ubicacion_GPS, @Estado, @ID_FuenteAbastecimiento, @Observaciones)";
+                    string insertQuery = @"INSERT INTO factibilidades (ID_Solicitud, Fecha_inspeccion, ID_tipo_verificado,  ID_Brigada,  Visita, Visitas_2, ID_Diametro_Toma,  Capacidad_Cisterna, Derivacion, Capacidad_Alberca, Capacidad_Tinaco, Estado, ID_FuenteAbastecimiento, Observaciones) 
+                                   VALUES (@ID_Solicitud, @Fecha_inspeccion, @ID_tipo_verificado, @ID_Brigada,  @Visita, @Visitas_2, @ID_Diametro_Toma,  @Capacidad_Cisterna, @Derivacion, @Capacidad_Alberca, @Capacidad_Tinaco,  @Estado, @ID_FuenteAbastecimiento, @Observaciones)";
 
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -277,7 +277,7 @@ namespace AQUA_CORE.Servicios.Administracion
                         insertCommand.Parameters.AddWithValue("@Derivacion", factibilidad.Derivacion);
                         insertCommand.Parameters.AddWithValue("@Capacidad_Alberca", factibilidad.Capacidad_Alberca);
                         insertCommand.Parameters.AddWithValue("@Capacidad_Tinaco", factibilidad.Capacidad_Tinaco);
-                        insertCommand.Parameters.AddWithValue("@Ubicacion_GPS", factibilidad.Ubicacion_GPS);
+                     
                         insertCommand.Parameters.AddWithValue("@Estado", factibilidad.Estado);
                         insertCommand.Parameters.AddWithValue("@ID_FuenteAbastecimiento", factibilidad.ID_FuenteAbastecimiento);
                         insertCommand.Parameters.AddWithValue("@Observaciones", factibilidad.Observaciones);
