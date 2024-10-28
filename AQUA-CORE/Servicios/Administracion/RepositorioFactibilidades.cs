@@ -174,7 +174,6 @@ namespace AQUA_CORE.Servicios.Administracion
                                     Derivacion = (int)reader["Derivacion"],
                                     Capacidad_Alberca = (int)reader["Capacidad_Alberca"],
                                     Capacidad_Tinaco = (int)reader["Capacidad_Tinaco"],
-                                    Ubicacion_GPS = reader["Ubicacion_GPS"] as string,
                                     Estado = reader["Estado"] as string,
                                     Fuente = reader["Descripcion"] as string,
                                     Observaciones = reader["Observaciones"] as string,
@@ -229,7 +228,6 @@ namespace AQUA_CORE.Servicios.Administracion
                                     Derivacion = reader["Derivacion"] as int?,
                                     Capacidad_Alberca = reader["Capacidad_Alberca"] as int?,
                                     Capacidad_Tinaco = reader["Capacidad_Tinaco"] as int?,
-                                    Ubicacion_GPS = (string)reader["Ubicacion_GPS"],//quitar despues 
                                     Estado = reader["Estado"] as string,  
                                     ID_FuenteAbastecimiento = (int)reader["ID_FuenteAbastecimiento"],
                                     Observaciones = reader["Observaciones"] as string,
@@ -313,7 +311,6 @@ namespace AQUA_CORE.Servicios.Administracion
                                    Derivacion = @Derivacion, 
                                    Capacidad_Alberca = @Capacidad_Alberca, 
                                    Capacidad_Tinaco = @Capacidad_Tinaco, 
-                                   Ubicacion_GPS = @Ubicacion_GPS, 
                                    Estado = @Estado,
                                    ID_FuenteAbastecimiento = @ID_FuenteAbastecimiento,
                                    Observaciones = @Observaciones
@@ -336,7 +333,6 @@ namespace AQUA_CORE.Servicios.Administracion
                         updateCommand.Parameters.AddWithValue("@Derivacion", factibilidad.Derivacion);
                         updateCommand.Parameters.AddWithValue("@Capacidad_Alberca", factibilidad.Capacidad_Alberca);
                         updateCommand.Parameters.AddWithValue("@Capacidad_Tinaco", factibilidad.Capacidad_Tinaco);
-                        updateCommand.Parameters.AddWithValue("@Ubicacion_GPS", factibilidad.Ubicacion_GPS);
                         updateCommand.Parameters.AddWithValue("@Estado", factibilidad.Estado);
                         updateCommand.Parameters.AddWithValue("@ID_FuenteAbastecimiento", factibilidad.ID_FuenteAbastecimiento);
                         updateCommand.Parameters.AddWithValue("@Observaciones", factibilidad.Observaciones);
@@ -588,7 +584,6 @@ namespace AQUA_CORE.Servicios.Administracion
                                     Derivacion = (int)reader["Derivacion"],
                                     Capacidad_Alberca = (int)reader["Capacidad_Alberca"],
                                     Capacidad_Tinaco = (int)reader["Capacidad_Tinaco"],
-                                    Ubicacion_GPS = reader["Ubicacion_GPS"] as string,
                                     Estado = reader["Estado"] as string,
                                     Fuente = reader["Descripcion"] as string,
                                     Observaciones = reader["Observaciones"] as string,
@@ -647,7 +642,6 @@ namespace AQUA_CORE.Servicios.Administracion
                                     Derivacion = (int)reader["Derivacion"],
                                     Capacidad_Alberca = (int)reader["Capacidad_Alberca"],
                                     Capacidad_Tinaco = (int)reader["Capacidad_Tinaco"],
-                                    Ubicacion_GPS = reader["Ubicacion_GPS"] as string,
                                     Estado = reader["Estado"] as string,
                                     Fuente = reader["Descripcion"] as string,
                                     Observaciones = reader["Observaciones"] as string,

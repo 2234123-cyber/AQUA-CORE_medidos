@@ -137,6 +137,7 @@ namespace YourNamespace.Controllers
             Factibilidad factibilidad = new Factibilidad();
             factibilidad.ID_Solicitud = IDSolicitud;
             factibilidad.Fecha_Inspeccion = DateTime.Today;
+
             var brigada = await _repositorioBrigada.ObtenerListado();
             ViewBag.ID_Brigada = brigada;
 
