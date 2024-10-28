@@ -131,11 +131,11 @@ namespace YourNamespace.Controllers
             return View(pagedfactibilidad);
         }
         [HttpGet]
-        public async Task<IActionResult> Create(int IDSolicitud)
+        public async Task<IActionResult> Create(int ID_Solicitud)
         {
 
             Factibilidad factibilidad = new Factibilidad();
-            factibilidad.ID_Solicitud = IDSolicitud;
+            factibilidad.ID_Solicitud = ID_Solicitud;
             factibilidad.Fecha_Inspeccion = DateTime.Today;
             var brigada = await _repositorioBrigada.ObtenerListado();
             ViewBag.ID_Brigada = brigada;
@@ -659,17 +659,7 @@ namespace YourNamespace.Controllers
                 // Centramos la tabla
                 tablaFactibilidadd.SetHorizontalAlignment(HorizontalAlignment.CENTER);
 
-                // Primera fila: Número de Solicitud combinado en una sola celda
-                //tablaFactibilidadd.AddCell(new Cell(1, 2).Add(
-                //    new Paragraph("Número de Solicitud: " + Factibilidad.ID_Solicitud.ToString())
-                //    .SetBold()
-                //    .SetFontSize(10)
-                //    .SetTextAlignment(TextAlignment.CENTER)
-                //).SetBorder(Border.NO_BORDER));
-
-                // Celda vacía para espacio
                 tablaFactibilidadd.AddCell(new Cell(1, 4).Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía para crear espacio
-
 
                 // Segunda fila: Fecha de Inspección, Tipo Verificado y enumeración a partir de aquí
                 tablaFactibilidadd.AddCell(new Cell().Add(
