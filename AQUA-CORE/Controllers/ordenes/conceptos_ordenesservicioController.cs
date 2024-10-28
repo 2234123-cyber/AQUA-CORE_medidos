@@ -21,7 +21,6 @@ namespace AQUA_CORE.Controllers.ordenes
             _repositorioConceptos = repositorioConceptos;
             _repositorioDepartamentos = repositorioDepartamentos;
         }
-
         // GET: DescuentosController
         [HttpGet("Conceptos_ordenesservicio/Index")]
         public async Task<IActionResult> Index(string? searchstring)
