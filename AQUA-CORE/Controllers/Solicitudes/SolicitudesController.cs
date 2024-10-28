@@ -974,9 +974,6 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 document.Add(tablaContraa);
 
 
-
-
-
                 ////////---------------------------------------------------------------------------
 
 

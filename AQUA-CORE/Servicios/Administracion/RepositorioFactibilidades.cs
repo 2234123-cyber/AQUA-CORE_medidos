@@ -110,7 +110,7 @@ namespace AQUA_CORE.Servicios.Administracion
                                 Factibilidad factibilidad = new Factibilidad
                                 {
                                     ID_Factibilidades = (int)reader["ID_Factibilidades"],
-                                    ID_Solicitud = reader["ID_Solicitud"] as int?,
+                                    ID_Solicitud = (int)reader["ID_Solicitud"],
                                     Fecha_Inspeccion = (DateTime)reader["Fecha_inspeccion"],
                                     ID_Tipo_Verificado = (int)reader["ID_tipo_verificado"],
                                     ID_Brigada = (int)reader["ID_Brigada"],
