@@ -660,12 +660,12 @@ namespace YourNamespace.Controllers
                 tablaFactibilidadd.SetHorizontalAlignment(HorizontalAlignment.CENTER);
 
                 // Primera fila: Número de Solicitud combinado en una sola celda
-                tablaFactibilidadd.AddCell(new Cell(1, 2).Add(
-                    new Paragraph("Número de Solicitud: " + Factibilidad.ID_Solicitud.ToString())
-                    .SetBold()
-                    .SetFontSize(10)
-                    .SetTextAlignment(TextAlignment.CENTER)
-                ).SetBorder(Border.NO_BORDER));
+                //tablaFactibilidadd.AddCell(new Cell(1, 2).Add(
+                //    new Paragraph("Número de Solicitud: " + Factibilidad.ID_Solicitud.ToString())
+                //    .SetBold()
+                //    .SetFontSize(10)
+                //    .SetTextAlignment(TextAlignment.CENTER)
+                //).SetBorder(Border.NO_BORDER));
 
                 // Celda vacía para espacio
                 tablaFactibilidadd.AddCell(new Cell(1, 4).Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía para crear espacio
@@ -761,7 +761,7 @@ namespace YourNamespace.Controllers
 
                 // Encabezado
                 tablaSolicitudes.AddCell(new Cell(1, 4).Add(
-                    new Paragraph("Datos de Solicitud")
+                     new Paragraph("Número de Solicitud: " + Factibilidad.ID_Solicitud.ToString())
                     .SetBold()
                     .SetFontSize(10)
                     .SetTextAlignment(TextAlignment.CENTER)
