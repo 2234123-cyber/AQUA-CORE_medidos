@@ -1240,19 +1240,6 @@ namespace AQUA_CORE.Controllers.Solicitudes
                .SetFont(font)
                .SetFontSize(fontSize: 6)
                .SetBorder(Border.NO_BORDER));
-
-
-
-
-
-
-
-
-
-
-
-
-
                 Table tablaTexto = new Table(UnitValue.CreatePercentArray(new float[] { 1 }))
                  .UseAllAvailableWidth().SetPadding(0).SetMargin(0)
                  .SetBorder(Border.NO_BORDER); // Sin borde para la tabla
