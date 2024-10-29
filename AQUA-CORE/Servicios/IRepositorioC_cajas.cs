@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using MySqlConnector;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 namespace AQUA_CORE.Servicios
 {
 
@@ -14,7 +13,7 @@ namespace AQUA_CORE.Servicios
 		Task<IEnumerable<C_cajas>> ObtenerListado();
 
 		Task ModificarAsync(C_cajas objcaja);
-		Task<C_cajas> ObtenerDetalleAsync(int IDCajas);
+		Task<C_cajas> ObtenerDetalleAsync(int id);
 		Task EliminarAsync(int IDCajas);
 		Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<C_cajas> cajas, string nombreEmpresa);
 		Task<byte[]> ObtenerLogotipoEmpresaAsync();
@@ -42,7 +41,7 @@ namespace AQUA_CORE.Servicios
 				{
 					await connection.OpenAsync();
 
-					string selectQuery = "SELECT * FROM C_cajas";
+					string selectQuery = "SELECT * FROM c_cajas";
 
 					using (var selectCommand = new MySqlCommand(selectQuery, connection))
 					{
@@ -56,7 +55,7 @@ namespace AQUA_CORE.Servicios
 									Caja = reader["Caja"] as string,
 									Serie = (string)reader["Serie"],
 									Folio = (int)reader["Folio"]
-									
+
 								};
 
 								listado.Add(objcaja);
@@ -83,7 +82,7 @@ namespace AQUA_CORE.Servicios
 				{
 					await connection.OpenAsync();
 
-					string selectQuery = "SELECT * FROM C_caja WHERE IDCajas = @IDCajas";
+					string selectQuery = "SELECT * FROM c_cajas WHERE IDCajas = @IDCajas";
 
 					using (var selectCommand = new MySqlCommand(selectQuery, connection))
 					{
@@ -115,11 +114,13 @@ namespace AQUA_CORE.Servicios
 
 		public async Task CrearAsync(C_cajas objcaja)
 		{
-			using (MySqlConnection connection = new MySqlConnection(connectionString))
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
 			{
 				await connection.OpenAsync();
 
-				string insertQuery = "INSERT INTO C_cajas (Caja, Serie, Folio) VALUES (@Caja, @Serie, @Folio)";
+				string insertQuery = "INSERT INTO c_cajas (Caja, Serie, Folio) VALUES (@Caja, @Serie, @Folio)";
 
 				using (var insertCommand = new MySqlCommand(insertQuery, connection))
 				{
@@ -132,13 +133,19 @@ namespace AQUA_CORE.Servicios
 			}
 		}
 
-		public async Task ModificarAsync(C_cajas objcaja)
+		 catch (Exception ex)
+            {
+                Console.WriteLine($"error al crear C_cajas : {ex.Message}");
+            }
+}
+
+public async Task ModificarAsync(C_cajas objcaja)
 		{
 			using (MySqlConnection connection = new MySqlConnection(connectionString))
 			{
 				await connection.OpenAsync();
 
-				string updateQuery = "UPDATE C_caja SET Caja = @Caja, Serie = @Serie, Folio = @Folio WHERE IDCajas = @IDCajas";
+				string updateQuery = "UPDATE c_cajas SET Caja = @Caja, Serie = @Serie, Folio = @Folio WHERE IDCajas = @IDCajas";
 
 				using (var updateCommand = new MySqlCommand(updateQuery, connection))
 				{
@@ -159,7 +166,7 @@ namespace AQUA_CORE.Servicios
 				{
 					await connection.OpenAsync();
 
-					string deleteQuery = "DELETE FROM C_caja WHERE IDCajas = @IDCajas";
+					string deleteQuery = "DELETE FROM c_cajas WHERE IDCajas = @IDCajas";
 
 					using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
 					{
