@@ -52,9 +52,9 @@ namespace AQUA_CORE.servicios.ordenes
                             {
                                 C_estadosordenes objestadosordenes = new C_estadosordenes
                                 {
-                                    IDEstadosordenes = (int)reader["IDEstadosordenes"],
-                                    Estado = (string)reader["Estado"],
-                                    Color = (string)reader["Color"]
+                                    IDEstadosordenes = reader["IDEstadosordenes"] != DBNull.Value ? (int)reader["IDEstadosordenes"] : 0,
+                                    Estado = reader["Estado"] != DBNull.Value ? reader["Estado"].ToString() : null,
+                                    Color = reader["Color"] != DBNull.Value ? reader["Color"].ToString() : null
 
 
                                 };  
@@ -120,12 +120,12 @@ namespace AQUA_CORE.servicios.ordenes
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = "INSERT INTO c_estadosordenes (Estado, Color) VALUES (@Estado, @Color)";
+                    string insertQuery = "INSERT INTO c_estadosordenes (Estado, Color) VALUES (@Value2, @Value3)";
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
-                        insertCommand.Parameters.AddWithValue("@Estado", objestadosordenes.Estado);
-                        insertCommand.Parameters.AddWithValue("@Color", objestadosordenes.Color);
+                        insertCommand.Parameters.AddWithValue("@Value2", objestadosordenes.Estado);
+                        insertCommand.Parameters.AddWithValue("@Value3", objestadosordenes.Color);
                        
 
                         await insertCommand.ExecuteNonQueryAsync();
@@ -181,10 +181,11 @@ namespace AQUA_CORE.servicios.ordenes
                             {
                                 estadosordenesDireccion = new C_estadosordenes
                                 {
-                                    IDEstadosordenes = (int)reader["IDEstadosordenes"],
-                                    Estado = (string)reader["Estado"],
-                                    Color = (string)reader["Color"]
-                                   
+                                    IDEstadosordenes = reader["IDEstadosordenes"] != DBNull.Value ? (int)reader["IDEstadosordenes"] : 0,
+                                    Estado = reader["Estado"] != DBNull.Value ? reader["Estado"].ToString() : null,
+                                    Color = reader["Color"] != DBNull.Value ? reader["Color"].ToString() : null
+
+
                                 };
                             }
                         }
