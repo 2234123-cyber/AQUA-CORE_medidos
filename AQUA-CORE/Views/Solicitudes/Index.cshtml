@@ -15,6 +15,14 @@
                 <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
             </p>
 
+            <form action="Index" method="get">
+                <div>
+                    Buscar :
+                    <input name="searchstring" id="searchsrtring" type="text" value="@ViewBag.searchstring" />
+                    <button type="submit">Buscar</button>
+                </div>
+            </form>
+
                 <table class="table" style="width: 100%;">
                     <thead class="table-dark">
                         <tr>
@@ -75,8 +83,15 @@
                                         </div>
                                         <div class="col">
                                             <div class="d-grid gap-1">
-                                               
-                                                <a asp-action="Create" asp-controller="Factibilidades" asp-route-id="@item.IDSolicitud" class="btn btn-outline-danger btn-sm">Crear Factibilidad</a>
+                                               @if (item.ID_Factibilidades==null)
+                                               {
+                                                    <a asp-action="Create" asp-controller="Factibilidades" asp-route-IDSolicitud="@item.IDSolicitud" class="btn btn-outline-danger btn-sm">Crear Factibilidad</a>
+                                                }
+                                                else
+                                                {
+                                                    <div><a href="/factibilidades/details/@item.ID_Factibilidades">Factibilidad no @item.ID_Factibilidades</a></div>
+
+                                                }
                                             </div>
                                         </div>
                                     </div>

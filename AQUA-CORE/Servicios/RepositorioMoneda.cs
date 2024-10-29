@@ -1,5 +1,6 @@
 ﻿// REPOSITORIO MONEDA
 using AQUA_CORE.Models;
+using AQUA_CORE.Models.Cfdi;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MySqlConnector;
 using OfficeOpenXml;
@@ -17,6 +18,7 @@ namespace AQUA_CORE.Servicios
         Task ModificarAsync(CMonedum objMoneda);
         Task<CMonedum> ObtenerDetalleAsync(int idMoneda);
         Task EliminarAsync(int idMoneda);
+        Task<ClsDatoString> ObtenerClaveMonedaAsync(int idMoneda);
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CMonedum> monedas, string nombreEmpresa);
     }
 
@@ -251,5 +253,46 @@ namespace AQUA_CORE.Servicios
                 throw new Exception("Error al generar el catálogo de monedas en Excel", ex);
             }
         }
+
+        public async Task<ClsDatoString> ObtenerClaveMonedaAsync(int idMoneda)
+        {
+            ClsDatoString claveMoneda = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    // Consulta SQL para obtener la clave de la moneda
+                    string selectQuery = "SELECT ClaveMoneda AS Dato FROM c_moneda WHERE Idmoneda = @IDMoneda";
+
+                    using (MySqlCommand selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        // Parámetro para evitar SQL Injection
+                        selectCommand.Parameters.AddWithValue("@IDMoneda", idMoneda);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                // Asignar el valor a la clase ClsDatoString
+                                claveMoneda = new ClsDatoString
+                                {
+                                    Dato = reader["Dato"] as string
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener clave de la moneda: {ex.Message}");
+            }
+
+            return claveMoneda;
+        }
+
     }
 }

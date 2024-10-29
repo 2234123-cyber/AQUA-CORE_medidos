@@ -1,5 +1,6 @@
 ﻿//REPOSITORIO Forma de Pago
 using AQUA_CORE.Models;
+using AQUA_CORE.Models.Cfdi;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -27,6 +28,8 @@ namespace AQUA_CORE.Servicios
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
+
+        Task<ClsDatoString> ObtenerClaveFormaPagoAsync(string idFormaPago);
 
     }
 
@@ -423,6 +426,47 @@ namespace AQUA_CORE.Servicios
             }
 
             return nombreEmpresa;
+        }
+
+
+        public async Task<ClsDatoString> ObtenerClaveFormaPagoAsync(string idFormaPago)
+        {
+            ClsDatoString claveMetodoPago = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    // Consulta SQL para obtener la clave del método de pago
+                    string selectQuery = "SELECT ClaveFormaPago AS Dato FROM c_formapago WHERE IDFormaPago = @IDFormaPago";
+
+                    using (MySqlCommand selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        // Parámetro para evitar SQL Injection
+                        selectCommand.Parameters.AddWithValue("@IDFormaPago", idFormaPago);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                // Asignar el valor a la clase ClsDatoString
+                                claveMetodoPago = new ClsDatoString
+                                {
+                                    Dato = reader["Dato"] as string
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener clave del método de pago: {ex.Message}");
+            }
+
+            return claveMetodoPago;
         }
 
 

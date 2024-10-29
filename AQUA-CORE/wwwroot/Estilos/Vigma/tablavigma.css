@@ -1,0 +1,85 @@
+﻿/* Contenedor personalizado para la tabla */
+.vigma-container {
+    padding: 1.5rem; /* Espaciado interno */
+    background-color: #f8f9fa; /* Fondo claro */
+    border-radius: 12px; /* Bordes redondeados */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); /* Sombra ligera */
+    margin: 2rem auto; /* Centramos y damos espacio vertical */
+    overflow-x: auto; /* Permite desplazamiento en pantallas pequeñas */
+    max-width: 100%; /* Ajuste de ancho completo para responsividad */
+}
+
+/* Tabla estilo Vigma */
+.table-vigma {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    /*table-layout: fixed;*/ /* Fuerza el ancho uniforme de columnas */
+}
+
+    /* Encabezado de la tabla */
+    .table-vigma thead th {
+        background-color: #343a40; /* Color de fondo oscuro */
+        color: #ffffff; /* Texto blanco */
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        text-align: left;
+        padding: 0.75rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Celdas del cuerpo de la tabla */
+    .table-vigma tbody td {
+        padding: 0.75rem;
+        border-top: 1px solid #dee2e6;
+        color: #495057;
+        white-space: nowrap; /* Previene el salto de línea */
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Alternancia de color en las filas */
+    .table-vigma tbody tr:nth-child(odd) {
+        background-color: #f8f9fa;
+    }
+
+    /* Efecto hover en filas */
+    .table-vigma tbody tr:hover {
+        background-color: #f1f3f5;
+    }
+
+    /* Botones estilizados en celdas */
+    .table-vigma .btn {
+        margin-right: 0.3rem;
+        font-size: 0.85rem;
+    }
+
+/* Ajustes responsivos */
+@media (max-width: 992px) {
+    .vigma-container {
+        padding: 1rem;
+    }
+
+    .table-vigma thead th, .table-vigma tbody td {
+        font-size: 0.8rem;
+        padding: 0.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    /* Ajuste de tabla para pantallas muy pequeñas */
+    .table-vigma thead th, .table-vigma tbody td {
+        font-size: 0.75rem;
+        padding: 0.4rem;
+    }
+
+    .table-vigma .btn {
+        padding: 0.3rem 0.5rem;
+        font-size: 0.75rem;
+    }
+}
