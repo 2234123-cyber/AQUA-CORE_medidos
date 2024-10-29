@@ -1,9 +1,8 @@
 ﻿using AQUA_CORE.Administracion;
 using AQUA_CORE.Models;
 using AQUA_CORE.Models.Administracion;
-using AQUA_CORE.Models.ordenes;
-using AQUA_CORE.Models.Solicitud;
 using AQUA_CORE.Servicios;
+using AQUA_CORE.Servicios.Administracion;
 using AQUA_CORE.ViewsModels;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
@@ -26,7 +25,7 @@ namespace AQUA_CORE.Controllers.AdminCatalog
         }
 
 
-        [HttpGet("/Index")]
+        [HttpGet("Bitacora/Index")]
         public async Task<IActionResult> Index(int? page)
         {
             var BITACORA= await _repositorioBitacora.ObtenerListado();
@@ -77,50 +76,6 @@ namespace AQUA_CORE.Controllers.AdminCatalog
             return RedirectToAction("Index");
         }
 
-        // GET:direcciones/Edit/5
-        public async Task<IActionResult> Edit(int id)
-        {
-            if (id == 0)
-            {
-                return NotFound();
-            }
-
-            var Bitacora  = await _repositorioBitacora.ObtenerDetalleAsync(id);
-            if (Bitacora == null)
-            {
-                return NotFound();
-            }
-
-            return View(Bitacora);
-        }
-
-        // POST: Almacenes/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, bitacora modelobitacora)
-        {
-            if (id != modelobitacora.idBitacora)
-            {
-                return NotFound();
-            }
-
-            if (!ModelState.IsValid)
-            {
-                return View(modelobitacora);
-            }
-
-            try
-            {
-                await _repositorioBitacora.ModificarAsync(modelobitacora);
-                return RedirectToAction(nameof(Index));
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al editar la bitacora {ex.Message}";
-                return View(modelobitacora);
-            }
-        }
-
         // GET: Almacenes/Details/5
         public async Task<IActionResult> Details(int id)
         {
@@ -154,7 +109,6 @@ namespace AQUA_CORE.Controllers.AdminCatalog
                     return NotFound();
                 }
 
-                await _repositorioBitacora.EliminarAsync(id);
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
@@ -164,36 +118,9 @@ namespace AQUA_CORE.Controllers.AdminCatalog
             }
         }
 
-        // POST: Almacenes/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ConfirmarEliminacion(int id)
-        {
-            if (id == 0)
-            {
-                return NotFound();
-            }
-
-            try
-            {
-                var bita = await _repositorioBitacora.ObtenerDetalleAsync(id);
-                if (bita == null)
-                {
-                    return NotFound();
-                }
-
-                await _repositorioBitacora.EliminarAsync(id);
-                return RedirectToAction(nameof(Index));
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al eliminar la bitacora: {ex.Message}";
-                return View("Error");
-            }
-        }
 
         // Método para generar reporte PDF
-        public async Task<IActionResult> GenerarReportePDFDirecciones()
+        public async Task<IActionResult> GenerarReportePDFBitacora()
         {
             // Obtener el listado desde el repositorio de forma asíncrona
 

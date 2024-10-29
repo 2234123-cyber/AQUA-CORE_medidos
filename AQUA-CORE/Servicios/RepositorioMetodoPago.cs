@@ -1,5 +1,6 @@
 ﻿//REPOSITORIO COMUNIDAD
 using AQUA_CORE.Models;
+using AQUA_CORE.Models.Cfdi;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -21,7 +22,7 @@ namespace AQUA_CORE.Servicios
         Task ModificarAsync(CMetodopago objMetodoPago);
         Task<CMetodopago> ObtenerDetalleAsync(int idMetodoPago);
         Task EliminarAsync(int idMetodoPago);
-
+        Task<ClsDatoString> ObtenerClaveMetodoPagoAsync(string idMetodoPago);
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CMetodopago> metodopago, string nombreEmpresa);
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
@@ -421,6 +422,47 @@ namespace AQUA_CORE.Servicios
             }
 
             return nombreEmpresa;
+        }
+
+
+        public async Task<ClsDatoString> ObtenerClaveMetodoPagoAsync(string idMetodoPago)
+        {
+            ClsDatoString claveMetodoPago = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    // Consulta SQL para obtener la clave del método de pago
+                    string selectQuery = "SELECT ClaveMetodoPago AS Dato FROM c_metodopago WHERE IDMetodopago = @IDMetodoPago";
+
+                    using (MySqlCommand selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        // Parámetro para evitar SQL Injection
+                        selectCommand.Parameters.AddWithValue("@IDMetodopago", idMetodoPago);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                // Asignar el valor a la clase ClsDatoString
+                                claveMetodoPago = new ClsDatoString
+                                {
+                                    Dato = reader["Dato"] as string
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener clave del método de pago: {ex.Message}");
+            }
+
+            return claveMetodoPago;
         }
 
 

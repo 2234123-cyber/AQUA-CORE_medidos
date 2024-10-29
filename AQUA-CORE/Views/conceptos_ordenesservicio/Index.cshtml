@@ -7,7 +7,7 @@
         Layout = "~/Views/shared/catalogos.cshtml";
     }
 
-    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 
     <div class="table-vigma-container">
     <div class="card-mt">
@@ -17,10 +17,15 @@
             <p>
                 <a asp-action="create" class="btn btn-outline-primary">Crear una nueva orden de servicio</a>
                  <a asp-action="GenerarReportePDFAlgoritmos" class="btn btn-outline-warning">Generar Reporte PDF</a>
-
                  <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a> 
 
             </p>
+            <form action="Index" method="get">
+                <div>Buscar :
+                        <input name="searchstring" id="searchsrtring" type="text" value="@ViewBag.searchstring" />
+                    <button type="submit">Buscar</button>
+                 </div>
+            </form>
             <div class="vigma-container">
                 <table class="table-vigma" width: 100%;>
                     <thead class="table-dark" width: 100%;>

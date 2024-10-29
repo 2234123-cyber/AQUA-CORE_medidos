@@ -12,11 +12,13 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using AQUA_CORE.Administracion;
 using AQUA_CORE.Servicios.Cfdi;
+using AQUA_CORE.servicios.ordenes;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddTransient<ArchivoUtilidad>();
 
 builder.Services.AddTransient<IPdfServicioCatalogo, PdfServicioCatalogos>();
 builder.Services.AddTransient<IPdfServicioCompras, PdfServicioCompras>();
@@ -118,6 +120,10 @@ builder.Services.AddTransient<IRepositorioCarritoDevo, RepositorioCarritoDevo>()
 builder.Services.AddTransient<IRepositorioDetdevo, RepositorioDetdevo>();
 builder.Services.AddTransient<IFactibilidadRepositorio, RepositorioFactibilidad>();
 builder.Services.AddTransient<IRepositorioFacturaProv, RepositorioFacturaProv>();
+builder.Services.AddTransient<IRepositorioBitacora, RepositorioBitacora>();
+builder.Services.AddTransient<IRepositorioMotivosRechazo, RepositorioMotivoRechazo>();
+builder.Services.AddTransient<IRepositorioC_cajas,RepositorioC_cajas>();
+
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>

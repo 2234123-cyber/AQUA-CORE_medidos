@@ -6,7 +6,7 @@
     ViewBag.Title = "Index";
     Layout = "~/Views/Shared/_LayoutCompras.cshtml";
 }
-
+<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 <script src="~/lib/jquery/dist/jquery.min.js"></script>
 <script type="text/javascript">
     $(document).ready(function () {
@@ -68,11 +68,12 @@
 <div class="table-vigma-container">
     <div class="card-mt">
 
-        <h6 align="right">
-            <a href="@Url.Action("Index", "GetConceptos")">
-                <span class="btn btn-primary btn-xs">Conceptos</span>
-            </a>
-        </h6>
+            <div class="d-flex justify-content-end mb-3">
+                <a href="@Url.Action("Index", "GetConceptos")" class="btn btn-primary btn-sm d-flex align-items-center gap-1 shadow-sm">
+                    <i class="fas fa-list-alt"></i> Conceptos
+                </a>
+            </div>
+
         @if (User.IsInRole("Admin"))
                             {
                 <p class="text-center">
@@ -91,20 +92,20 @@
                 </p>
 
                             }
-           
-           
-            <div class="form-group">
-                <label class="control-label">Proveedor</label>
-                <select id="IDProveedor" name="IDProveedor" class="form-control">
-                    <option value="0"></option>
+          
+
+            <div class="form-group mb-3">
+              @*   <label for="IDProveedor"></label>
+                <label class="control-label">Proveedor</label> *@
+                <select id="IDProveedor" name="IDProveedor" class="form-select form-select-lg shadow-sm text-secondary">
+                    <option value="" disabled selected class="text-muted">Selecciona un proveedor</option>
                     @foreach (Proveedor item in ViewBag.Proveedores)
                     {
                         <option value="@item.IDProveedor">@item.Empresa</option>
                     }
-                    <!-- Agrega más opciones según sea necesario -->
                 </select>
-                            
             </div>
+
 
             <br /> 
 

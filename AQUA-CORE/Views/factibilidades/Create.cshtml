@@ -7,7 +7,7 @@
     Layout = "~/Views/Shared/_layoutSolicitudes.cshtml"; // Cambia a un layout específico si es necesario
 }
 
-<link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
 <!-- Navegación de Tabs -->
@@ -151,25 +151,15 @@
                                             </select>
                                             <span asp-validation-for="ID_Diametro_Toma" class="text-danger"></span>
                                         </div>
-                                        <div class="col-md-4 mb-4">
-                                            <label asp-for="Ubicacion_GPS" class="form-label">Ubicacion_GPS</label>
-                                            <input asp-for="Ubicacion_GPS" name="Ubicacion_GPS" id="Ubicacion_GPS" class="form-control" />
-                                            <span asp-validation-for="Ubicacion_GPS" class="text-danger"></span>
-                                        </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-6 mb-6">
-                                    <label asp-for="Ubicacion_GPS" class="form-label">Ubicacion_GPS</label>
-                                    <input asp-for="Ubicacion_GPS" name="Ubicacion_GPS" id="Ubicacion_GPS" class="form-control" />
-                                    <span asp-validation-for="Ubicacion_GPS" class="text-danger"></span>
-                                </div>
-                                    <div class="col-md-6 mb-6">
+                                    <div class="col-md-4 mb-4">
                                         <label asp-for="Observaciones" class="form-label">Observaciones</label>
                                         <input asp-for="Observaciones" name="Observaciones" id="Observaciones" class="form-control" />
                                         <span asp-validation-for="Observaciones" class="text-danger"></span>
                                     </div>
+                                        
                                 </div>
 
+                            </div>
 
                                 <!-- Botones -->
                                 <div class="form-group" style="margin-bottom: 15px;">

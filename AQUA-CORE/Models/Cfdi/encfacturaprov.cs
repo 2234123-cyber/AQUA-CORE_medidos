@@ -65,18 +65,10 @@ namespace AQUA_CORE.Models.Cfdi
 
     }
 
-    public class MotivosRechazo
-    {
-        [Key]
-        public int IDMotivo { get; set; }
-        public int IDFactura { get; set; }
-        public string MotivoRechazo { get; set; }
-        public DateTime FechaRechazo { get; set; }
-    }
+    
 
 
-
-    [Table("VEncFacturaProvSaldo")]
+    [Table("vencfacturaprovsaldo")]
     public class VEncFacturaProvSaldo
     {
 
@@ -190,4 +182,29 @@ namespace AQUA_CORE.Models.Cfdi
         public string NoDocumento { get; set; }
     }
 
+
+
+    // Ruta: Models/ClsDatoString.cs (o donde prefieras organizarla)
+    public class ClsDatoString
+    {
+        public string Dato { get; set; }
+    }
+
+
+    public class contratovsfactura
+    {
+        public int IDFactura { get; set; }
+        public int IDContrato { get; set; }
+        public int IDProveedor { get; set; }
+    }
+
+    public class FacturaLicitacion
+    {
+        public int IDFactura { get; set; }
+        public int IDLicitacion { get; set; }
+        public int IDProveedor { get; set; }
+    }
+
+
+   
 }

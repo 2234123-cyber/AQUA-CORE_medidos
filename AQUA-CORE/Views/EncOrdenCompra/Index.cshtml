@@ -7,11 +7,12 @@
         ViewData["Title"] = "Index";
         Layout = "~/Views/shared/_LayoutCompras.cshtml";
     }
-
-    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/estilo.css">
+    <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 
     <div class="table-vigma-container">
-        <div class="card-mt">
+       
+            <div class="card-mt">
             <div class="card-header">Orden Compra</div>
             <div class="card-body">
 
@@ -55,143 +56,141 @@
                 }
 
                 <div class="vigma-container">
-                    <table class="table-vigma" width: 100%;>
-                        <thead class="table-dark" width: 100%;>
-                            <tr>
-                                <th scope="col">No. OCompra</th>
-                             
-                                <th scope="col">Fechas</th>
-                                
-                                <th scope="col">Proveedor</th>
-                                <th scope="col">Subtotal</th>
-                                <th scope="col">IVA</th>
-                                <th scope="col">Total</th>
-                                <th scope="col">Doc.Anterior</th>
-                                <th scope="col">Doc.Siguiente</th>
-                                <th scope="col">Acciones</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            @foreach (var item in Model)
-                            {
-                                string colortabla = "tdStatus-default";
-                                if (item.Status == "Cancelado")
-                                {
-                                    colortabla = "tdStatus-danger";
-                                }
-                                if (item.Status == "Finalizado")
-                                {
-                                    colortabla = "tdStatus-primary";
-                                }
-                                if (item.Status == "Activo")
-                                {
-                                    colortabla = "tdStatus-success";
-                                }
+                    <div class="table-responsive">
+                        <table class="table table-vigma">
+                        
+                            <thead class="table-dark">
                                 <tr>
+                                    <th scope="col">No. OCompra</th>
+                             
+                                    <th scope="col">Fechas</th>
+                                
+                                    <th scope="col">Proveedor</th>
+                                    <th scope="col">Subtotal</th>
+                                    <th scope="col">IVA</th>
+                                    <th scope="col">Total</th>
+                                    <th scope="col">Doc.Anterior</th>
+                                    <th scope="col">Doc.Siguiente</th>
+                                    <th scope="col">Acciones</th>
+                                </tr>
+                            </thead>
 
-                                    <td class="@colortabla">
-                                        @Html.DisplayFor(modelItem => item.Serie) @Html.DisplayFor(modelItem => item.Numero)
-                                        <br>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    string colortabla = "tdStatus-default";
+                                    if (item.Status == "Cancelado")
+                                    {
+                                        colortabla = "tdStatus-danger";
+                                    }
+                                    if (item.Status == "Finalizado")
+                                    {
+                                        colortabla = "tdStatus-primary";
+                                    }
+                                    if (item.Status == "Activo")
+                                    {
+                                        colortabla = "tdStatus-success";
+                                    }
+                                    <tr>
+
+                                        <td class="@colortabla">
+                                            @Html.DisplayFor(modelItem => item.Serie) @Html.DisplayFor(modelItem => item.Numero)
+                                            <br>
                                        
-                                        <strong>  @Html.DisplayFor(modelItem => item.Status)</strong>
+                                            <strong>  @Html.DisplayFor(modelItem => item.Status)</strong>
 
-                                    </td>
-                                    <td>
-                                        <table>
-                                            <tr>
-                                                <th class="tdTablaFechas-default">
-                                                    Fecha Creación
-                                                </th>
+                                        </td>
+                                        <td>
+                                            <table>
+                                                <tr>
+                                                    <th class="tdTablaFechas-default">
+                                                        Fecha Creación
+                                                    </th>
                                                
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    @Html.DisplayFor(modelItem => item.Fecha)
-                                                </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        @Html.DisplayFor(modelItem => item.Fecha)
+                                                    </td>
                                                
-                                            </tr>
-                                            <tr>
-                                                <th class="tdTablaFechas-default">
-                                                    Fecha Requerida
-                                                </th>
+                                                </tr>
+                                                <tr>
+                                                    <th class="tdTablaFechas-default">
+                                                        Fecha Requerida
+                                                    </th>
 
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    @Html.DisplayFor(modelItem => item.FechaRequiere)
-                                                </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        @Html.DisplayFor(modelItem => item.FechaRequiere)
+                                                    </td>
 
-                                            </tr>
-                                        </table>
+                                                </tr>
+                                            </table>
                                        
                                        
-                                    </td>
+                                        </td>
                                    
-                                    <td>@Html.DisplayFor(modelItem => item.Proveedor)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.Subtotal)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.IVA)</td>
-                                    <td>@Html.DisplayFor(modelItem => item.Total)</td>
-                                    <td>
-                                        @* Rastrear docSig *@
+                                        <td>@Html.DisplayFor(modelItem => item.Proveedor)</td>
+                                        <td>@Html.DisplayFor(modelItem => item.Subtotal)</td>
+                                        <td>@Html.DisplayFor(modelItem => item.IVA)</td>
+                                        <td>@Html.DisplayFor(modelItem => item.Total)</td>
+                                        <td>
+                                            @* Rastrear docSig *@
 
-                                        @{
+                                            @{
                                            
-                                            int idrequi = 0;
-                                            try
-                                            {
-                                                var DocSig = await _repositorioElementosOC.DocAnteriorRequi(item.IDOrdenCompra);
-                                                var oc = DocSig.FirstOrDefault();
-                                                if (oc != null)
+                                                int idrequi = 0;
+                                                try
                                                 {
-                                                    idrequi = oc.idrequisicion;
+                                                    var DocSig = await _repositorioElementosOC.DocAnteriorRequi(item.IDOrdenCompra);
+                                                    var oc = DocSig.FirstOrDefault();
+                                                    if (oc != null)
+                                                    {
+                                                        idrequi = oc.idrequisicion;
                                                    
+                                                    }
                                                 }
-                                            }
-                                            catch (Exception e)
-                                            {
+                                                catch (Exception e)
+                                                {
+
+                                                }
+                                                if (idrequi!=0)
+                                                {
+                                                    <strong>Requisición @idrequi</strong>
+
+                                                }
 
                                             }
-                                            if (idrequi!=0)
+
+
+                                        </td>
+
+                                        <td>
+                                            @* documento siguiente *@
+                                        </td>
+                                        <td>
+                                            <a asp-action="Detalles" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-secondary">
+                                                <i class="fas fa-info-circle"></i> Detalles
+                                            </a>
+
+                                            @if (item.Status == "Inactivo")
                                             {
-                                                <strong>Requisición @idrequi</strong>
-
-                                            }
-
-                                        }
-
-
-                                    </td>
-
-                                    <td>
-                                        @* documento siguiente *@
-                                    </td>
-                                    <td>
-                                        
-                                        <a asp-action="Detalles" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-secondary">
-                                            <i class="fas fa-info-circle"></i> Detalles
-                                        </a>
-                                        @{
-                                            if (item.Status == "Inactivo")
-                                            {
-                                                <form asp-action="Autorizar"
-                                                      asp-controller="EncOrdenCompra"
-                                                      asp-route-id="@item.IDOrdenCompra"
-                                                      method="post" class="d-inline-block">
-                                                      
+                                                <form asp-action="Autorizar" asp-controller="EncOrdenCompra" asp-route-id="@item.IDOrdenCompra" method="post" class="d-inline-block">
                                                     <button type="submit" class="btn btn-outline-success">
                                                         <i class="fas fa-check-circle me-1"></i> Autorizar Orden
                                                     </button>
                                                 </form>
                                             }
-                                            if(item.Status=="Autorizado")
+
+                                            @if (item.Status == "Autorizado")
                                             {
-                                               
                                                 <a asp-action="CrearRecepcion" asp-controller="EncRecepcion" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-success">
                                                     <i class="fas fa-plus-circle me-1"></i> Crear Recepción
                                                 </a>
                                             }
-                                            if (item.Status != "Cancelado" && item.Status!="Finalizado")
+
+                                            @if (item.Status != "Cancelado" && item.Status != "Finalizado")
                                             {
                                                 <a asp-action="Cancelar" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-danger">
                                                     <i class="fas fa-times-circle"></i> Cancelar
@@ -201,17 +200,18 @@
                                             <a asp-action="GenerarReportePDFOrdenCompra" asp-route-id="@item.IDOrdenCompra" class="btn btn-danger" title="Descargar PDF">
                                                 <i class="fas fa-file-pdf"></i>
                                             </a>
-                                        }
-                                                                                                          
-                                       
-                                    </td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
+                                        </td>
+
+                                    </tr>
+                                }
+                            </tbody>
+                    
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
+      
     </div>
 </div>
 
