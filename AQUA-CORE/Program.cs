@@ -122,6 +122,7 @@ builder.Services.AddTransient<IFactibilidadRepositorio, RepositorioFactibilidad>
 builder.Services.AddTransient<IRepositorioFacturaProv, RepositorioFacturaProv>();
 builder.Services.AddTransient<IRepositorioBitacora, RepositorioBitacora>();
 builder.Services.AddTransient<IRepositorioMotivosRechazo, RepositorioMotivoRechazo>();
+builder.Services.AddTransient<IRepositorioC_cajas,RepositorioC_cajas>();
 
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
