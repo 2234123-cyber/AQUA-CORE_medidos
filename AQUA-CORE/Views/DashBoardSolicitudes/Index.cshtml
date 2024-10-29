@@ -11,25 +11,15 @@
 
     <div class="row">
         <div class="col-md-3">
-            <div class="card text-bg-primary mb-3" style="max-width: 18rem;">
+            <div class="card mb-3" style="max-width: 18rem; background-color: #007bff !important; color: black !important;">
                 <div class="card-header">Solicitudes generadas</div>
                 <div class="card-body">
                     <h4 class="card-text">@ViewBag.Solicitudes</h4>
                 </div>
             </div>
         </div>
-
         <div class="col-md-3">
-            <div class="card text-bg-success mb-3" style="max-width: 18rem;">
-                <div class="card-header">Solicitudes canceladas</div>
-                <div class="card-body">
-                    <h4 class="card-text">@ViewBag.canceladas</h4>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="card text-bg-warning mb-3" style="max-width: 18rem;">
+            <div class="card mb-3" style="max-width: 18rem; background-color: #28a745 !important; color: black !important;">
                 <div class="card-header">Solicitudes aceptadas</div>
                 <div class="card-body">
                     <h4 class="card-text">@ViewBag.aceptadas</h4>
@@ -38,19 +28,31 @@
         </div>
 
         <div class="col-md-3">
-            <div class="card text-bg-danger mb-3" style="max-width: 18rem;">
+            <div class="card mb-3" style="max-width: 18rem; background-color: #ffc107 !important; color: black !important;">
+                <div class="card-header">Solicitudes canceladas</div>
+                <div class="card-body">
+                    <h4 class="card-text">@ViewBag.canceladas</h4>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-3">
+            <div class="card mb-3" style="max-width: 18rem; background-color: #dc3545 !important; color: black !important;">
                 <div class="card-header">Solicitudes rechazadas</div>
                 <div class="card-body">
                     <h4 class="card-text">@ViewBag.rechazadas</h4>
                 </div>
             </div>
         </div>
-        <div class="card" style="padding-left:30px;padding-right:30px">
-        <section>
-            <canvas id="miGrafica" width="400" height="200"></canvas>
-        </section>
+
+        <div class="card" style="padding-left:30px; padding-right:30px">
+            <section>
+                <canvas id="miGrafica" width="400" height="200"></canvas>
+            </section>
         </div>
     </div>
+
 </div>
 
 
@@ -91,7 +93,7 @@
             method: 'GET',
             success: function (datos) {
                 // Supongamos que `datos` es un array de objetos con `mes` y `valor`
-                alert(datos);
+               // alert(datos);
                 const labels = datos.map(d => d.mes ); // Extrae los meses
                 const valores = datos.map(d => d.cuantos); // Extrae los valores
 
