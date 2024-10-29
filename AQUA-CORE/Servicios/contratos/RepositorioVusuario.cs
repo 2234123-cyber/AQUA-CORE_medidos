@@ -31,7 +31,7 @@ namespace AQUA_CORE.Servicios
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string selectQuery = "SELECT * FROM VUsuario"; // Reemplaza con el nombre de tu vista o tabla
+                    string selectQuery = "SELECT * FROM VUsuario limit 100"; // Reemplaza con el nombre de tu vista o tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {

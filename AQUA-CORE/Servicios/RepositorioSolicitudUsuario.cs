@@ -10,6 +10,8 @@ using System;
 using AQUA_CORE.Models.Solicitud;
 using AQUA_CORE.Models.ordenes;
 using AQUA_CORE.Models;
+using AQUA_CORE.ViewsModels;
+using iText.Kernel.Pdf.Canvas.Wmf;
 
 
 namespace AQUA_CORE.Servicios
@@ -37,7 +39,9 @@ namespace AQUA_CORE.Servicios
         Task<bool> Activar(int IDProveedor);
 
         Task AsignarUbicacionAsync(Solicitud solicitud);
-        
+
+        Task<List<graficasolicitudes>> ObtenerDatosGrafica();
+
     }
 
     public class RepositorioSolicitudUsuario : IRepositorioSolicitudUsuario
@@ -109,7 +113,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM solicitudusuario order by IDSolicitud desc";
+                    string selectQuery = "SELECT * FROM solicitudusuario order by IDSolicitud desc limit 100";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -179,7 +183,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vsolicitudusuario  order by IDSolicitud desc";
+                    string selectQuery = "SELECT * FROM vsolicitudusuario  order by IDSolicitud desc limit 100";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -987,5 +991,51 @@ namespace AQUA_CORE.Servicios
 
             return listado;
         }
+
+
+       public async Task<List<graficasolicitudes>> ObtenerDatosGrafica()
+        {
+
+            List<graficasolicitudes> listado = new List<graficasolicitudes>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT valorcadmes(fecha) as mes, year(fecha) as periodo,count(IDSolicitud) as cuantos FROM solicitudusuario group by  year(fecha) desc, month(fecha) asc limit 12";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                graficasolicitudes solicitud = new graficasolicitudes
+                                {
+                                    
+                                    mes = reader["mes"] + " " + (int)reader["periodo"] as string,
+                                   
+                                    cuantos = (Int64)reader["cuantos"]
+                                   
+
+                                };
+
+                                listado.Add(solicitud);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
     }
 }
