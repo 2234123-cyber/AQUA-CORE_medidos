@@ -880,7 +880,7 @@ namespace AQUA_CORE.Controllers
                 document.Add(tableTitulo);
 
                 // Crear la tabla para el listado de solicitudes
-                Table table = new Table(UnitValue.CreatePointArray(new float[] { 40, 60, 60, 40, 40, 40, 40 }))
+                Table table = new Table(UnitValue.CreatePointArray(new float[] { 40, 80, 100, 50, 40, 40, 40 }))
                     .SetMarginLeft(10)
                     .SetMarginRight(10)
                     .SetMarginTop(10)
