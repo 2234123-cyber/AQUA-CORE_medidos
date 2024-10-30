@@ -42,22 +42,32 @@ namespace AQUA_CORE.Controllers.Almacenes
 
         }
 
-
-        public async Task<IActionResult> KardexMovimientos(int idConcepto, int idAlmacen)
+        public async Task<IActionResult> KardexMovimientos(int idConcepto, int idAlmacen, int page = 1, int pageSize = 10)
         {
             try
             {
-                // Obtener listado de movimientos, que ahora incluye desConcepto y nombreAlmacen
+                // Obtener listado de movimientos
                 var listadoMovimientos = await _repositorioMovimientosKardex.ObtenerListado(idConcepto, idAlmacen);
 
-                // Obtener la primera descripción del concepto y del almacén
+                // Asignar las descripciones de Concepto y Almacen para mostrar en la vista
                 if (listadoMovimientos.Any())
                 {
                     ViewBag.Concepto = listadoMovimientos.First().DescripcionConcepto;
                     ViewBag.Almacen = listadoMovimientos.First().NombreAlmacen;
                 }
 
-                return View(listadoMovimientos);
+                // Paginación: seleccionar elementos de la página actual
+                var elementosPaginados = listadoMovimientos
+                    .Skip((page - 1) * pageSize)
+                    .Take(pageSize)
+                    .ToList();
+
+                // Calcular el número total de elementos y páginas
+                int count = listadoMovimientos.Count(); // Total de elementos
+                ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+                ViewBag.CurrentPage = page;
+
+                return View(elementosPaginados);
             }
             catch (Exception ex)
             {
@@ -65,7 +75,6 @@ namespace AQUA_CORE.Controllers.Almacenes
                 Console.WriteLine($"Error al obtener movimientos del Kardex: {ex.Message}");
                 return View("Error");
             }
-
         }
 
 
