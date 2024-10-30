@@ -1,5 +1,6 @@
 ﻿using AQUA_CORE.Models;
 using AQUA_CORE.Models.Compras;
+using AQUA_CORE.Models.Solicitud;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using iText.StyledXmlParser.Jsoup.Select;
@@ -36,6 +37,8 @@ namespace AQUA_CORE.Servicios.Compras
         Task<encordencompra> ObtenerOrdenPorIdAsync(int id);
 
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Vencordencompra> encordencompra, string nombreEmpresa);
+
+        Task<List<Vencordencompra>> ObtenerListadovfechas(DateTime fechainicio, DateTime fechafinal);
 
 
     }
@@ -821,6 +824,73 @@ namespace AQUA_CORE.Servicios.Compras
                 throw new Exception("Error al generar el catálogo de Orden Compra en Excel", ex);
             }
         }
+
+
+
+        public async Task<List<Vencordencompra>> ObtenerListadovfechas(DateTime fechainicio, DateTime fechafinal)
+        {
+
+            List<Vencordencompra> listado = new List<Vencordencompra>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vencordencompra WHERE fecha >= @fechainicio AND fecha < DATE_ADD(@fechafinal, INTERVAL 1 DAY) ORDER BY fecha, idordenCompra";
+
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@fechainicio", fechainicio);
+                        selectCommand.Parameters.AddWithValue("@fechafinal", fechafinal);
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                Vencordencompra compra = new Vencordencompra
+                                {
+                                    IDOrdenCompra = (int)reader["idordenCompra"],
+                                    Serie = (string)reader["Serie"],
+                                    Numero = (int)reader["Numero"],
+                                    Fecha = (DateTime)reader["Fecha"],
+                                    FechaRequiere = (DateTime)reader["FechaRequiere"],
+                                    Proveedor = (string)reader["Proveedor"],
+                                    FormaPago = (string)reader["FormaPago"],
+                                    Observacion = (string)reader["Observacion"],
+                                    Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.GetDecimal(reader.GetOrdinal("Total")),
+                                    MetodoPago = (string)reader["MetodoPago"],
+                                    CondicionesPago = (string)reader["CondicionesPago"],
+                                    Status = (string)reader["Status"],
+                                    Usuario = (string)reader["Usuario"],
+                                    TipoCambio = reader.GetDecimal(reader.GetOrdinal("tipocambio")),
+                                    UsoCFDI = (string)reader["UsoCFDI"],
+                                    Entregaren = (string)reader["entregaren"],
+                                    Ticket = (string)reader["ticket"]
+
+
+
+                                };
+
+                                listado.Add(compra);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+
+
 
     }
 

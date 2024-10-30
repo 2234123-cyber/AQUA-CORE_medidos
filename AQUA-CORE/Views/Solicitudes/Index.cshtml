@@ -75,7 +75,7 @@
                                         </div>
                                         <div class="col">
                                             <div class="d-grid gap-1">
-                                               @if (item.ID_Factibilidades==null)
+                                               @* @if (item.ID_Factibilidades==null)
                                                {
                                                     <a asp-action="Create" asp-controller="Factibilidades" asp-route-IDSolicitud="@item.IDSolicitud" class="btn btn-outline-danger btn-sm">Crear Factibilidad</a>
                                                 }
@@ -83,7 +83,7 @@
                                                 {
                                                     <div><a href="/factibilidades/details/@item.ID_Factibilidades">Factibilidad no @item.ID_Factibilidades</a></div>
 
-                                                }
+                                                } *@
                                             </div>
                                         </div>
                                     </div>
