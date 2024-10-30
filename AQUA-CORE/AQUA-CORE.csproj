@@ -92,6 +92,5 @@
     <Folder Include="Models\Agua\" />
     <Folder Include="Servicios\Agua\" />
     <Folder Include="Servicios\caja\" />
-    <Folder Include="Servicios\ordenes\" />
   </ItemGroup>
 </Project>
