@@ -1,4 +1,5 @@
 ﻿using AQUA_CORE.Models.Padron;
+using AQUA_CORE.Models.Solicitud;
 using MySqlConnector;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -10,6 +11,8 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(VUsuario objVUsuario);
         Task<IEnumerable<VUsuario>> ObtenerListadoAsync();
         Task<VUsuario> ObtenerDetalleAsync(int idUsuario);
+        Task ModificarAsync(VUsuario objVUsuario);
+        Task EliminarAsync(int idUsuario);
 
     }
 
@@ -278,4 +281,9 @@ namespace AQUA_CORE.Servicios
         }
     }
 }
+
+
+
+
+
 
