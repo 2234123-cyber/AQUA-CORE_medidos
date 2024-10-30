@@ -378,7 +378,8 @@ namespace AQUA_CORE.Controllers
                                         Apartado = apartado,
                                         PorLlegar = porllegar,
                                         observacion = "",
-                                        Usuario = userId
+                                        Usuario = userId,
+                                        Acumulado= existencia
 
 
                                     };
