@@ -185,9 +185,9 @@
 
                             <td>
                                 <!-- editar -->
-                                <a class="edit" onclick="ActualizarCarritoR(@item.idcarrito,@contador )" title="Guardar">
-                                    <i class="fa fa-save"></i>
 
+                                <a class="btn btn-success btn-sm" onclick="ActualizarCarrito(@item.idcarrito, @contador)" title="Guardar Modificacón">
+                                    <i class="fa fa-save"></i>
                                 </a>
 
                                 <button onclick="eliminar(@item.idcarrito)" class="btn btn-danger btn-sm" title="Eliminar">
@@ -261,41 +261,16 @@
 
 
 <script>
-    var urledit = '@Url.Action("Edititem", "EncOrdenCompra")';
-
-    function ActualizarCarritoR(id, numero) {
-
-        var nota = document.getElementById("Nota" + numero).value;
-        var cantidad = document.getElementById("Cantidad" + numero).value;
-        var Costo = document.getElementById("Costo" + numero).value;
-
-        $.ajax({
-            url: urledit,
-            type: "POST",
-            data: {
-                id: id,
-                cantidad: cantidad,
-                nota: nota,
-                costo: Costo
-            },
-            success: function (response) {
-                if (response) {
-                    location.reload();
-
-
-                }
-            },
-            error: function (response) {
-                // manejar errores aquí si es necesario
-                console.log("Error al actualizar el carrito");
-            }
+    function ActualizarCarrito(id, numero) {
+        var nota = $("#Nota" + numero).val();
+        var cantidad = $("#Cantidad" + numero).val();
+        var precio = $("#Precio" + numero).val();
+        $.post('@Url.Action("Edititem", "EncOrdenCompra")', { id: id, cantidad: cantidad, nota: nota, precio: precio }, function (response) {
+            if (response) location.reload();
         });
     }
-
-
-
-
 </script>
+
 
 <script>
     function eliminar(id) {

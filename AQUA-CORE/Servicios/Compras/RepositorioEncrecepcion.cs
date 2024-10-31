@@ -237,7 +237,7 @@ namespace AQUA_CORE.Servicios.Compras
                                     IDRecepcion = reader["IDRecepcion"] != DBNull.Value ? (int)reader["IDRecepcion"] : 0,
                                     Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue,
                                     Observacion = reader["Observacion"] != DBNull.Value ? (string)reader["Observacion"] : string.Empty,
-                                    Usuario = reader["Usuario"] != DBNull.Value ? (string)reader["Usuario"] : 0,
+                                    //Usuario = reader["Usuario"] != DBNull.Value ? (string)reader["Usuario"] : 0,
                                     DocumentoFactura = reader["DocumentoFactura"] != DBNull.Value ? (string)reader["DocumentoFactura"] : string.Empty,
                                     Subtotal = reader["Subtotal"] != DBNull.Value ? (decimal)reader["Subtotal"] : 0m,
                                     IVA = reader["IVA"] != DBNull.Value ? (decimal)reader["IVA"] : 0m,

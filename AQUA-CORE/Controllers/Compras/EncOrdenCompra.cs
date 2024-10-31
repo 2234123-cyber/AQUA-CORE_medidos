@@ -1068,6 +1068,7 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+
         [HttpPost]
         public async Task<IActionResult> Edititem(int id, decimal cantidad, string nota, decimal precio)
         {
@@ -1080,9 +1081,11 @@ namespace AQUA_CORE.Controllers
             carrito.Cantidad = cantidad;
             carrito.Nota = nota;
 
+
+
             try
             {
- 
+                // Registro de los valores recibidos
                 await _repositorioCarritoC.ModificarAsync(carrito);
                 return Json(new { success = true });
             }

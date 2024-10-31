@@ -64,7 +64,7 @@
                         string Nota = "Nota" + contador;
                         string Cantidad = "Cantidad" + contador;
                         string Precio = "Precio" + contador;
-                        <tr>
+                        <tr id="sector_@item.idcarrito">
                             <td>@Html.DisplayFor(modelItem => item.concepto)</td>
                             <td>@Html.DisplayFor(modelItem => item.unidad)</td>
                             <td>
@@ -167,4 +167,5 @@
             }
         });
     }
+
 </script>
