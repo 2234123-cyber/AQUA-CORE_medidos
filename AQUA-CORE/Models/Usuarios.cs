@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace AQUA_CORE.Models;
 
-public partial class Usuario
+public partial class Usuarios
 {
     public int IDUsuario { get; set; }
 
@@ -69,7 +69,7 @@ public partial class Usuario
 
     public string? ressect { get; set; }
 
-    
+   
     public int IDUser { get; set; }
    
     public int? numlec { get; set; }
