@@ -9,6 +9,7 @@
         ViewData["Title"] = "Crear";
         Layout = "~/Views/shared/_LayoutCompras.cshtml";
     }
+    <div class="container">
     <form asp-action="Crear">
     <div class="card-mt">
         <div class="card-header">Crear Nueva Requisición</div>
@@ -246,6 +247,7 @@
 
 
     </form>
+    </div>
     </div>
 @section Scripts {
     @await Html.PartialAsync("_ValidationScriptsPartial")
