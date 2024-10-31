@@ -73,7 +73,7 @@ namespace AQUA_CORE.Servicios.Compras
                                     IDRecepcion = (int)reader["IDRecepcion"],
                                     Fecha = (DateTime)reader["Fecha"],
                                     Observacion = (string)reader["Observacion"],
-                                    Usuario = (int)reader["Usuario"],
+                                    Usuario = (string)reader["Usuario"],
                                     DocumentoFactura = (string)reader["DocumentoFactura"],
                                     Subtotal = (decimal)reader["Subtotal"],                                   
                                     IVA = (decimal)reader["IVA"],
@@ -174,7 +174,8 @@ namespace AQUA_CORE.Servicios.Compras
                 await connection.OpenAsync();
 
                 string insertQuery = "INSERT INTO encrecepcion ( Fecha, Observacion, Usuario, " +
-                    "DocumentoFactura,Subtotal,IVA,Total,IDProveedor,IDMetodoPago,IDFormaPago,IDCondicionesPago,IDUsoCFDI,Status) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14)";
+                    "DocumentoFactura,Subtotal,IVA,Total,IDProveedor,IDMetodoPago,IDFormaPago,IDCondicionesPago,IDUsoCFDI,Status) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14) ;  " +
+                    "SELECT LAST_INSERT_ID();";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -198,10 +199,10 @@ namespace AQUA_CORE.Servicios.Compras
 
                     //await insertCommand.ExecuteNonQueryAsync();
                     // Ejecutar el comando y obtener el ID de la fila insertada
-                    var IDRecepcion = Convert.ToInt32(await insertCommand.ExecuteScalarAsync());
+                    var idrecepcion = Convert.ToInt32(await insertCommand.ExecuteScalarAsync());
 
                     // Devolver el ID de la requisición insertada
-                    return IDRecepcion;
+                    return idrecepcion;
                 }
 
 
@@ -236,7 +237,7 @@ namespace AQUA_CORE.Servicios.Compras
                                     IDRecepcion = reader["IDRecepcion"] != DBNull.Value ? (int)reader["IDRecepcion"] : 0,
                                     Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue,
                                     Observacion = reader["Observacion"] != DBNull.Value ? (string)reader["Observacion"] : string.Empty,
-                                    Usuario = reader["Usuario"] != DBNull.Value ? (int)reader["Usuario"] : 0,
+                                    //Usuario = reader["Usuario"] != DBNull.Value ? (string)reader["Usuario"] : 0,
                                     DocumentoFactura = reader["DocumentoFactura"] != DBNull.Value ? (string)reader["DocumentoFactura"] : string.Empty,
                                     Subtotal = reader["Subtotal"] != DBNull.Value ? (decimal)reader["Subtotal"] : 0m,
                                     IVA = reader["IVA"] != DBNull.Value ? (decimal)reader["IVA"] : 0m,
@@ -311,6 +312,7 @@ namespace AQUA_CORE.Servicios.Compras
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
+                        updateCommand.Parameters.AddWithValue("@Value1", objencrecepcion.IDRecepcion);
 
                         updateCommand.Parameters.AddWithValue("@Value2", objencrecepcion.Fecha);
                         updateCommand.Parameters.AddWithValue("@Value3", objencrecepcion.Observacion);

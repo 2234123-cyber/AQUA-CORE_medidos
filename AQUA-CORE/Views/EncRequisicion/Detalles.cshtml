@@ -1,65 +1,55 @@
 ﻿@model AQUA_CORE.Models.Compras.VEncrequisicion
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalles de la Requisición";
     Layout = "~/Views/Shared/_Layoutcompras.cshtml";
 }
 <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 
-<div class="table-vigma-container">
-    <div class="card-mt">
+<div class="container my-4">
+    <div class="card shadow-sm p-4">
+        <h3 class="mb-4 text-primary">Detalles de la Requisición @Model.IDRequisicion</h3>
 
-        <h3>Detalles de la Requisición @Model.IDRequisicion</h3>
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-5"><strong>Proveedor:</strong></dt>
+                    <dd class="col-sm-7">@Model.Proveedor</dd>
 
-        <div>
-            <br />
-            <div class="row">
-                <div class="columna col-md-4 col-sm-1">
-                    <dl>
+                    <dt class="col-sm-5"><strong>Fecha:</strong></dt>
+                    <dd class="col-sm-7">@Model.Fecha</dd>
 
+                    <dt class="col-sm-5"><strong>Fecha Requiere:</strong></dt>
+                    <dd class="col-sm-7">@Model.FechaRequiere</dd>
 
+                    <dt class="col-sm-5"><strong>Uso CFDI:</strong></dt>
+                    <dd class="col-sm-7">@Model.UsoCFDI</dd>
+                </dl>
+            </div>
 
-                        <dt><strong>Proveedor</strong></dt>
-                        <dd>@Model.Proveedor</dd>
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-5"><strong>Forma de Pago:</strong></dt>
+                    <dd class="col-sm-7">@Model.FormaPago</dd>
 
-                        <dt><strong>Fecha</strong></dt>
-                        <dd>@Model.Fecha</dd>
+                    <dt class="col-sm-5"><strong>Método de Pago:</strong></dt>
+                    <dd class="col-sm-7">@Model.MetodoPago</dd>
 
-                        <dt><strong>Fecha Requiere</strong></dt>
-                        <dd>@Model.FechaRequiere</dd>
+                    <dt class="col-sm-5"><strong>Condiciones de Pago:</strong></dt>
+                    <dd class="col-sm-7">@Model.CondicionesPago</dd>
 
-                        <dt><strong>Uso CFDI</strong></dt>
-                        <dd>@Model.UsoCFDI</dd>
-                    </dl>
-                </div>
-
-                <div class="columna col-md-4 col-sm-1">
-                    <dl>
-                        <dt><strong>Forma de Pago</strong></dt>
-                        <dd>@Model.FormaPago</dd>
-
-                        <dt><strong>Método Pago</strong></dt>
-                        <dd>@Model.MetodoPago</dd>
-
-
-                        <dt><strong>Codiciones Pago</strong></dt>
-                        <dd>@Model.CondicionesPago</dd>
-
-
-                        <dt><strong>Observación</strong></dt>
-                        <dd>@Model.Observacion</dd>
-                    </dl>
-                </div>
+                    <dt class="col-sm-5"><strong>Observaciones:</strong></dt>
+                    <dd class="col-sm-7">@Model.Observacion</dd>
+                </dl>
             </div>
         </div>
 
-        <div class="table-responsive">
-            <table class="table-vigma" width: 100%;>
-                <thead class="table-dark" width: 100%;>
+        <h4 class="text-secondary">Conceptos</h4>
+        <div class="table-responsive mb-4">
+            <table class="table table-bordered">
+                <thead class="table-dark">
                     <tr>
                         <th>Concepto</th>
-
                         <th>Nota</th>
-
                         <th>Cantidad</th>
                         <th>Precio</th>
                         <th>Importe</th>
@@ -68,85 +58,50 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @{
-                        foreach (VDetrequisicion item in ViewBag.DetRequi)
-                        {
-
-
-                            <tr>
-                                <td>@item.Concepto</td>
-
-                                <td>@item.Nota</td>
-
-                                <td>@item.Cantidad</td>
-                                <td>@string.Format("{0:C}", item.Costo)</td>
-                                <td>@string.Format("{0:C}", item.Importe)</td>
-                                <td>@string.Format("{0:C}", item.ImporteIVA)</td>
-                                <td>@string.Format("{0:C}", item.ImporteTotal)</td>
-                            </tr>
-
-                        }
+                    @foreach (VDetrequisicion item in ViewBag.DetRequi)
+                    {
+                        <tr>
+                            <td>@item.Concepto</td>
+                            <td>@item.Nota</td>
+                            <td>@item.Cantidad</td>
+                            <td>@string.Format("{0:C}", item.Costo)</td>
+                            <td>@string.Format("{0:C}", item.Importe)</td>
+                            <td>@string.Format("{0:C}", item.ImporteIVA)</td>
+                            <td>@string.Format("{0:C}", item.ImporteTotal)</td>
+                        </tr>
                     }
-
                 </tbody>
             </table>
         </div>
-        <br>
 
-
-        <div class="table-responsive vigma-container">
-            <table class="table-vigma" width: 100%;>
-                <thead class="table-dark" width: 100%;>
+        <h4 class="text-secondary">Resumen</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-dark">
                     <tr>
-                        <th>
-                            Subtotal
-                        </th>
-                        <th>
-                            IVA
-                        </th>
-                        <th>
-                            Total
-                        </th>
+                        <th>Subtotal</th>
+                        <th>IVA</th>
+                        <th>Total</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach (var itemresumen in ViewBag.sumatoria)
                     {
-
                         <tr>
-
-                            <td class="col-lg-1">
-
-                                @String.Format("{0:C}", itemresumen.Subtotal)
-                            </td>
-                            <td class="col-lg-1">
-                                @String.Format("{0:C}", itemresumen.IVA)
-
-                            </td>
-                            <td class="col-lg-1">
-                                @String.Format("{0:C}", itemresumen.Total)
-
-                            </td>
-                            @*<td class="col-lg-1">
-                        @String.Format("{0:C}", itemresumen.TotalenPesos)
-                        </td>*@
-
+                            <td>@String.Format("{0:C}", itemresumen.Subtotal)</td>
+                            <td>@String.Format("{0:C}", itemresumen.IVA)</td>
+                            <td>@String.Format("{0:C}", itemresumen.Total)</td>
                         </tr>
                     }
                 </tbody>
-
-
             </table>
-
-            <h5 align="right">Elaboró: @Model.Usuario</h5>
-            <p>
-                <a asp-action="Index" asp-controller="EncRequisicion" class="btn btn-outline-primary">
-                    <span class="fa fa-arrow-left fa-3x" aria-hidden="true" title="Regresar"></span>
-                </a>
-            </p>
-
         </div>
-        
 
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <h6 class="text-muted">Elaboró: @Model.Usuario</h6>
+            <a asp-action="Index" asp-controller="EncRequisicion" class="btn btn-outline-primary">
+                <i class="fa fa-arrow-left" aria-hidden="true" title="Regresar"></i> Regresar
+            </a>
         </div>
-        </div>
+    </div>
+</div>
