@@ -28,7 +28,7 @@ using AQUA_CORE.Servicios.Compras;
 using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 using AQUA_CORE.Servicios.Inventario;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
-using AQUA_CORE.Models.Solicitud;
+
 using AQUA_CORE.ViewsModels;
 using iText.IO.Font.Constants;
 using iText.Kernel.Font;

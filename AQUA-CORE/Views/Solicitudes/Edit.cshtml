@@ -1,6 +1,6 @@
 ﻿<link rel="stylesheet" href="~/css/estilo.css">
 
-@model AQUA_CORE.Models.Solicitud.Solicitud
+@model AQUA_CORE.Models.solicitudes.Solicitud
 
 @{
     ViewData["Title"] = "Editar Solicitud";
@@ -403,7 +403,7 @@
 
 
 
-<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCy5QGKaGeA4sghLuHbrU3gXlVnzijHyeE&callback=initMap"></script>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=@ViewBag.googlemapapikey&callback=initMap"></script>
 
 <script>
     var map;

@@ -27,7 +27,7 @@ using System.Security.Claims;
 using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 using AQUA_CORE.Servicios.Inventario;
 using AQUA_CORE.Models.Padron;
-using AQUA_CORE.Models.Solicitud;
+
 using AQUA_CORE.ViewsModels;
 using iText.IO.Font.Constants;
 using iText.Kernel.Font;

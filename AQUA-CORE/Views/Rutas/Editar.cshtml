@@ -10,13 +10,31 @@
         <div class="card-header">Editar</div>
         <div class="card-body">
 
-    <h4>Ruta</h4>
+            <h4>Ruta de la Region: @ViewBag.region</h4>
+            
     <hr />
     <div class="row">
         <div class="col-md-4">
             <form asp-action="Editar">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                 <input type="hidden" asp-for="id_ruta" />
+
+
+                        @{
+
+                            List<Regiones> lista = ViewBag.Region as List<AQUA_CORE.Models.Regiones>; ;
+                        }
+                        <input asp-for="id_region" type="hidden" value="@Model.id_region" />
+                        
+                       
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="claveruta" class="control-label">Clave de la Ruta</label>
+                            <input asp-for="claveruta" class="form-control" placeholder="Ingresar la clave de la ruta" />
+                            <span asp-validation-for="claveruta" class="text-danger"></span>
+                        </div>
+                
+                
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Ruta" class="control-label">Nombre de la Ruta</label>
                     <input asp-for="Ruta" class="form-control" />
@@ -25,35 +43,7 @@
                 </div>
 
 
-                        @{
-
-                            List<Regiones> lista = ViewBag.Region as List<AQUA_CORE.Models.Regiones>; ;
-                        }
-                        <div class="form-group">
-                            <label asp-for="id_region" class="control-label">Región</label>
-                            <select id="id_region" name="id_region" class="form-control">
-                                @foreach (Regiones item in lista)
-                                {
-                                    if (Model.id_region == item.idregion)
-                                    {
-                                        <option value="@item.idregion" selected="selected">@item.Region</option>
-
-                                    }
-                                    else
-                                    {
-                                        <option value="@item.idregion">@item.Region</option>
-
-                                    }
-                                }
-                                <!-- Agrega más opciones según sea necesario -->
-                            </select>
-
-
-
-                            <span asp-validation-for="id_region" class="text-danger"></span>
-
-                        </div>
-
+                        
 
 
                         <div class="form-group" style="margin-bottom: 15px;">

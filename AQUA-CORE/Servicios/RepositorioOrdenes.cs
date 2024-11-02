@@ -6,9 +6,9 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Configuration;
 using System;
 using AQUA_CORE.Models;
-using AQUA_CORE.Models.Solicitud;
 using OfficeOpenXml.Style;
 using OfficeOpenXml;
+using AQUA_CORE.Models.solicitudes;
 
 namespace AQUA_CORE.Servicios
 {

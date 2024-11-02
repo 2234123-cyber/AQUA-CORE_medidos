@@ -102,8 +102,8 @@ namespace AQUA_CORE.Controllers
             }
 
             var ruta = await _repositoriorutas.ObtenerDetalleAsync(id);
-            IEnumerable<Regiones> listado = await _repositorioregion.ObtenerListado();
-            ViewBag.Region = listado;
+            var region = await _repositorioregion.ObtenerDetalleAsync(ruta.id_region);
+            ViewBag.region = region.Region;
 
             if (ruta == null)
             {
@@ -114,17 +114,16 @@ namespace AQUA_CORE.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Editar(int id, Rutas modeloRutas)
+        public async Task<IActionResult> Editar(Rutas modeloRutas)
         {
-            if (id != modeloRutas.id_ruta)
-            {
-                return NotFound();
-            }
-
+          
             if (!ModelState.IsValid)
             {
                 return View(modeloRutas);
             }
+
+            var regiones = await _repositorioregion.ObtenerDetalleAsync(modeloRutas.id_region);
+           
 
             await _repositoriorutas.ModificarAsync(modeloRutas);
 
@@ -274,7 +273,7 @@ namespace AQUA_CORE.Controllers
             try
             {
                 // Obtener el nombre completo del estado a partir de la clave
-                string nombreRuta = await _repositorioregion.ObtenerNombreRutaPorRegionAsync(selectedData);
+                string nombreRuta = await _repositorioregion.ObtenerNombreRegionAsync(selectedData);
 
                 // se utiliza el nombre completo del estado para obtener los municipios
                 IEnumerable<vrutas> municipiosPorRegion = await _repositoriorutas.ObtenerRutaPorRegionAsync(nombreRuta);
