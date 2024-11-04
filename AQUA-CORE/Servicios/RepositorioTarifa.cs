@@ -18,6 +18,7 @@ namespace AQUA_CORE.Servicios
 
         Task ModificarAsync(CTarifa objtarifa);
         Task<CTarifa> ObtenerDetalleAsync(string id);
+        Task<CTarifa> ObtenerDetalleAsynci(int id);
         Task EliminarAsync(string id);
 
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VistaTarifa> tarifa, string nombreEmpresa);
@@ -25,7 +26,7 @@ namespace AQUA_CORE.Servicios
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
         Task<IEnumerable<VistaTarifa>> ObtenerConceptoPorRubroAsync(string tarifa);
-
+        
     }
 
     public class RepositorioTarifa : IRepositorioTarifa
@@ -367,6 +368,76 @@ namespace AQUA_CORE.Servicios
 
 
         public async Task<CTarifa> ObtenerDetalleAsync(string id)
+        {
+            CTarifa conceptoDetalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM c_tarifas WHERE id_tarifa = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                conceptoDetalle = new CTarifa
+
+                                {
+
+                                    id_tarifa = (int)reader["id_tarifa"],
+                                    descripcion_Tarifa = (string)reader["descripcion_Tarifa"],
+                                    consumo_minimo = Convert.ToInt16(reader["consumo_minimo"]),
+                                    medido = reader.GetBoolean(reader.GetOrdinal("medido")),
+                                    Memoria = (int)reader["Memoria"],
+                                    recargos = reader.GetBoolean(reader.GetOrdinal("recargos")),
+                                    Porcentaje_Recargo = Convert.ToDouble(reader["Porcentaje_Recargo"]),
+                                    Tipo_Usuario = (int)reader["Tipo_Usuario"],
+                                    Alerta_Captura = (int)reader["Alerta_Captura"],
+                                    alcantarillado = reader.GetBoolean(reader.GetOrdinal("alcantarillado")),
+                                    alcantarillado_pporcentaje = reader.GetBoolean(reader.GetOrdinal("alcantarillado_pporcentaje")),
+                                    Porcentaje_Alcantarillado = (int)reader["Porcentaje_Alcantarillado"],
+                                    alcantarillado_porcuota = reader.GetBoolean(reader.GetOrdinal("alcantarillado_porcuota")),
+                                    alcantarillado_cuota = Convert.ToDouble(reader["alcantarillado_cuota"]),
+                                    saneamiento = reader.GetBoolean(reader.GetOrdinal("saneamiento")),
+                                    saneamiento_pporcentaje = reader.GetBoolean(reader.GetOrdinal("saneamiento_pporcentaje")),
+                                    Porcentaje_Saneamiento = (int)reader["Porcentaje_Saneamiento"],
+                                    saneamiento_pcuota = reader.GetBoolean(reader.GetOrdinal("saneamiento_pcuota")),
+                                    saneamiento_cuota = Convert.ToDouble(reader["saneamiento_cuota"]),
+                                    recargos_consumo = reader.GetBoolean(reader.GetOrdinal("recargos_consumo")),
+                                    recargos_todo = reader.GetBoolean(reader.GetOrdinal("recargos_todo")),
+                                    IVA = reader.GetBoolean(reader.GetOrdinal("IVA")),
+                                    Porcentaje_Iva = (int)reader["Porcentaje_Iva"],
+                                    iva_consumo = reader.GetBoolean(reader.GetOrdinal("iva_consumo")),
+                                    iva_alcantarillado = reader.GetBoolean(reader.GetOrdinal("iva_alcantarillado")),
+                                    iva_saneamiento = reader.GetBoolean(reader.GetOrdinal("iva_saneamiento")),
+                                    iva_recargo = reader.GetBoolean(reader.GetOrdinal("iva_recargo")),
+                                    v_uma_agua = Convert.ToDouble(reader["v_uma_agua"]),
+                                    v_uma_drenaje = Convert.ToDouble(reader["v_uma_drenaje"]),
+                                    v_uma_saneamiento = Convert.ToDouble(reader["v_uma_saneamiento"])
+
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return conceptoDetalle;
+        }
+
+        public async Task<CTarifa> ObtenerDetalleAsynci(int id)
         {
             CTarifa conceptoDetalle = null;
 

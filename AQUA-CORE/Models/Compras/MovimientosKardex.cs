@@ -66,6 +66,7 @@ namespace AQUA_CORE.Models
         [Required(ErrorMessage = "El campo Existencia es requerido")]
         public decimal Existencia { get; set; }
 
+        public decimal Acumulado { get; set; }
 
 
 

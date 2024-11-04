@@ -19,7 +19,7 @@ namespace AQUA_CORE.Models.Compras
         public string? Observacion { get; set; }
 
         [Required(ErrorMessage = "El campo Usuario es requerido")]
-        public int Usuario { get; set; }
+        public string Usuario { get; set; }
 
         [Display(Name = "Documento Factura")]
         public string DocumentoFactura { get; set; }
