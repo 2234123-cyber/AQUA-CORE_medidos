@@ -25,7 +25,7 @@ namespace AQUA_CORE.Controllers.Padron
         public async Task<IActionResult> Listado()
         {
             // Obtener listado de usuarios desde el servicio
-            var usuarios = await _repositorioVUsuario.ObtenerListadoAsync();
+            var usuarios = await _repositorioVUsuario.ObtenerListado();
 
             // Mapear a ViewModel si es necesario
 

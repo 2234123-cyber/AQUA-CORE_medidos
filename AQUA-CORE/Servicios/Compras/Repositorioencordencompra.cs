@@ -1,6 +1,7 @@
 ﻿using AQUA_CORE.Models;
 using AQUA_CORE.Models.Compras;
-
+using AQUA_CORE.Models.Solicitud;
+using AQUA_CORE.ViewsModels;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using iText.StyledXmlParser.Jsoup.Select;
@@ -39,6 +40,9 @@ namespace AQUA_CORE.Servicios.Compras
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Vencordencompra> encordencompra, string nombreEmpresa);
 
         Task<List<Vencordencompra>> ObtenerListadovfechas(DateTime fechainicio, DateTime fechafinal);
+
+        Task<List<graficasolicitudes>> ObtenerDatosGrafica();
+        Task<List<Vencordencompra>> ObtenerListadovfechasyestado(DateTime fechainicio, DateTime fechafinal, string estado);
 
 
     }
@@ -888,6 +892,119 @@ namespace AQUA_CORE.Servicios.Compras
 
             return listado;
         }
+
+
+
+
+
+        public async Task<List<Vencordencompra>> ObtenerListadovfechasyestado(DateTime fechainicio, DateTime fechafinal, string estado)
+        {
+
+            List<Vencordencompra> listado = new List<Vencordencompra>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vencordencompra where fecha>=@fechainicio and fecha<=@fechafinal and Status=@Estado order by fecha, idordenCompra";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@fechainicio", fechainicio);
+                        selectCommand.Parameters.AddWithValue("@fechafinal", fechafinal);
+                        selectCommand.Parameters.AddWithValue("@Estado", estado);
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                Vencordencompra solicitud = new Vencordencompra
+                                {
+                                    IDOrdenCompra = (int)reader["idordenCompra"],
+                                    Serie = (string)reader["Serie"],
+                                    Numero = (int)reader["Numero"],
+                                    Fecha = (DateTime)reader["Fecha"],
+                                    FechaRequiere = (DateTime)reader["FechaRequiere"],
+                                    Proveedor = (string)reader["Proveedor"],
+                                    FormaPago = (string)reader["FormaPago"],
+                                    Observacion = (string)reader["Observacion"],
+                                    Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.GetDecimal(reader.GetOrdinal("Total")),
+                                    MetodoPago = (string)reader["MetodoPago"],
+                                    CondicionesPago = (string)reader["CondicionesPago"],
+                                    Status = (string)reader["Status"],
+                                    Usuario = (string)reader["Usuario"],
+                                    TipoCambio = reader.GetDecimal(reader.GetOrdinal("tipocambio")),
+                                    UsoCFDI = (string)reader["UsoCFDI"],
+                                    Entregaren = (string)reader["entregaren"],
+                                    Ticket = (string)reader["ticket"]
+
+
+                                };
+
+                                listado.Add(solicitud);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+
+        public async Task<List<graficasolicitudes>> ObtenerDatosGrafica()
+        {
+
+            List<graficasolicitudes> listado = new List<graficasolicitudes>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT valorcadmes(fecha) as mes, year(fecha) as periodo,count(IDOrdenCompra) as cuantos FROM encordencompra group by  year(fecha) desc, month(fecha) asc limit 12";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                graficasolicitudes solicitud = new graficasolicitudes
+                                {
+
+                                    mes = reader["mes"] + " " + (int)reader["periodo"] as string,
+
+                                    cuantos = (Int64)reader["cuantos"]
+
+
+                                };
+
+                                listado.Add(solicitud);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+
+
 
 
 

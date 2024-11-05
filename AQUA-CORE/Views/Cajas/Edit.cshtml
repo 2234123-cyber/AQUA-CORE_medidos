@@ -55,13 +55,13 @@
         </div>
     </div>
         </div>
-        </div>
+    </div>
 </div>
-    @section Scripts {
-        @{
-            await Html.RenderPartialAsync("_ValidationScriptsPartial");
-            <partial name="_ValidationScriptsPartial" />
-            /*se hace uso de la librería JQuery*/
-        }
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+        /*se hace uso de la librería JQuery*/
     }
+}
 

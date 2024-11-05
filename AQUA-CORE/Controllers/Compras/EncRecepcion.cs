@@ -352,7 +352,8 @@ namespace AQUA_CORE.Controllers
                 ModelState.AddModelError(string.Empty, "Usuario no identificado.");
                 return RedirectToAction("Index");
             }
-
+            modelorecepcion.Usuario = userId;
+            //modeloEncrequisicion.IDMoneda = proveedor.IDMoneda;
             modelorecepcion.Fecha = DateTime.Now;
             modelorecepcion.Status = "Inactivo"; // Estado inicial
 
@@ -370,9 +371,9 @@ namespace AQUA_CORE.Controllers
                 }
 
                 // Inicializar variables para los totales
-                decimal totalImporte = 0;
-                decimal totalIVA = 0;
-                decimal totalConIVA = 0;
+                decimal sumaimporte = 0;
+                decimal sumaimporteIVA = 0;
+                decimal sumaimporteT = 0;
                 int IDOrdenCompra = 0;
 
                 // Procesar cada concepto del carrito
@@ -388,33 +389,40 @@ namespace AQUA_CORE.Controllers
                     }
 
                     // Obtener el detalle externo para recepcion
-                    var detalleExterno = await _repositorioDetrecepcion.ObtenerDetalleAsync(carrito.IDDetExterna);
+                    var detalleExterno = await _repositoriodetordencompra.ObtenerDetalleAsync(carrito.IDDetExterna);
 
                     // Calcular importes e IVA
-                    var importe = carrito.Cantidad * carrito.Costo;
-                    var IVA = concepto.AplicaIVA ? importe * 0.16M : 0; // Calcular IVA si aplica
-                    var importeTotal = importe + IVA;
-
+                    decimal importe = (carrito.Cantidad * carrito.Costo);
+                    decimal IVA = 0;
+                    decimal importeT = (carrito.Cantidad * carrito.Costo);
+                    if (concepto.AplicaIVA)
+                    {
+                        IVA = importe * 0.16M;
+                        importeT = importe + IVA;
+                    }
                     // Sumar a los totales
-                    totalImporte += importe;
-                    totalIVA += IVA;
-                    totalConIVA += importeTotal;
+
+                    sumaimporte += (carrito.Cantidad * carrito.Costo);
+                    sumaimporteIVA += IVA;
+                    sumaimporteT += importeT;
 
                     // Crear un nuevo detalle de recepción
                     var nuevoDetalleRecepcion = new detrecepcion
                     {
                         IDRecepcion = nuevoEncabezado,
-                        IDExterna = carrito.IDDetExterna,
+                        IDExterna = carrito.IDOrdenC,
                         IDConcepto = carrito.IDConcepto,
                         Cantidad = carrito.Cantidad,
                         Costo = carrito.Costo,
                         CantidadPedida = carrito.Cantidad,
                         Importe = importe,
                         IVA = concepto.AplicaIVA,
+                        Lote="",
                         ImporteIva = IVA,
-                        ImporteTotal = importeTotal,
+                        ImporteTotal = importeT,
                         Nota = carrito.Nota,
-                        Status = "Inactivo", // Estado inicial del detalle de recepcion
+                        IDDetExterna=carrito.IDDetExterna,
+                        Status = "Activo", // Estado inicial del detalle de recepcion
                         IDAlmacen = detalleExterno?.IDAlmacen ?? 0 // Asignar ID del almacén si existe, 0 si no
                     };
 
@@ -423,14 +431,91 @@ namespace AQUA_CORE.Controllers
 
                     // Eliminar el concepto del carrito
                     await _repositorioCarritoRe.EliminarAsync(carrito.IDCarrito);
+                    try
+                    {
+                        if (concepto.CtrlInventario)
+                        {
+                            var rutaDetalle = await _repositorioDetrecepcion.ObtenerListado(nuevoEncabezado);
+
+                            foreach (detrecepcion d in rutaDetalle)
+                            {
+                                decimal existencia = 0;
+                                decimal apartado = 0;
+                                decimal porllegar = 0;
+                                var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(carrito.IDConcepto, d.IDAlmacen);
+                                //crear o editar el Inventario
+
+                                try
+                                {
+                                    if (inventario != null)
+                                    {
+                                        existencia = inventario.Existencia;
+                                        apartado = inventario.Apartado;
+                                        porllegar = inventario.PorLlegar;
+                                    }
+                                    if (inventario == null) // modificar inventario
+                                    {
+
+                                        InventarioAlmacen inventarioAlmacen = new InventarioAlmacen
+                                        {
+
+                                            IDConcepto = d.IDConcepto,
+                                            IDAlmacen = d.IDAlmacen,
+                                            Existencia = d.Cantidad,
+                                            PorLlegar = 0,
+                                            Apartado = 0,
+                                            Disponible = d.Cantidad
+                                        };
+
+                                        await _repositorioInventario.Agregar(inventarioAlmacen);
+                                    }
+                                }
+                                catch (Exception er)
+                                {
+
+                                }
+
+                                MovimientosKardex movimientos = new MovimientosKardex
+                                {
+
+                                    FechaMovimiento = DateTime.Now,
+                                    IDConcepto = d.IDConcepto,
+                                    Accion = "Creación Recepción",
+                                    Cantidad = d.Cantidad,
+                                    Documento = "Recepción",
+                                    NoDocumento = nuevoEncabezado,
+                                    IDAlmacen = d.IDAlmacen,
+                                    TipoOperacion = "E",
+                                    Existencia = existencia,
+                                    Apartado = apartado,
+                                    PorLlegar = porllegar,
+                                    Acumulado = existencia + d.Cantidad,
+                                    observacion = "",
+                                    Usuario = userId
+
+
+                                };
+
+                                //listaresultado.Add(elementoSelect);
+                                await _repositorioKardex.CrearAsync(movimientos);
+                            }
+                        }
+
+                    }
+                    catch (Exception e)
+                    {
+
+                    }
                 }
+                var enc = await _repositorioEncrecepcion.ObtenerOrdenPorIdAsync(nuevoEncabezado);
+                enc.Total = sumaimporteT;
+                enc.Subtotal = sumaimporte;
+                enc.IVA = sumaimporteIVA;
+                await _repositorioEncrecepcion.ModificarAsync(enc);
 
-                // Actualizar totales en el encabezado de recepción
-                modelorecepcion.Total = totalConIVA;
-                modelorecepcion.Subtotal = totalImporte;
-                modelorecepcion.IVA = totalIVA;
-                await _repositorioEncrecepcion.ModificarAsync(modelorecepcion);
 
+
+                //HACER LA CONDICION DE QUE SI NO SE RECEPCIONO COMPLETO O TODOS LOS ARTICULOS, NO SE FINALICE LA OC
                 // Se Marca la orden de compra como "Finalizado"
                 var ordenCompra = await _repositorioencordencompra.ObtenerDetalle(IDOrdenCompra);
                 if (ordenCompra != null)
