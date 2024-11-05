@@ -1,6 +1,6 @@
 ﻿using AQUA_CORE.Models;
 using AQUA_CORE.Models.Compras;
-using AQUA_CORE.Models.Solicitud;
+using AQUA_CORE.Models.solicitudes;
 using AQUA_CORE.ViewsModels;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;

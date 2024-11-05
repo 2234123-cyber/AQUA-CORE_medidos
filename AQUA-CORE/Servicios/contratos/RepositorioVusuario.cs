@@ -1,6 +1,6 @@
 ﻿using AQUA_CORE.Models.Clientes;
 using AQUA_CORE.Models.Padron;
-using AQUA_CORE.Models.Solicitud;
+
 using MySqlConnector;
 using OfficeOpenXml.Style;
 using OfficeOpenXml;

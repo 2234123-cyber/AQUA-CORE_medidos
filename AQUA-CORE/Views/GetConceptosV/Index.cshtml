@@ -1,0 +1,102 @@
+﻿@using Microsoft.AspNetCore.Identity;
+
+<div style="margin-left:10px;margin-right:10px">
+    @inject UserManager<AQUA_CORE.Models.Administracion.UsuarioCore> UserManager
+    @inject SignInManager<AQUA_CORE.Models.Administracion.UsuarioCore> SignInManager
+
+    @if (User.Identity.IsAuthenticated)
+    {
+        var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        var email = User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value;
+
+        
+    }
+    @model IEnumerable<AQUA_CORE.Models.vista_conceptos>
+
+    @{
+        ViewData["Title"] = "Index";
+        Layout = "~/Views/Shared/_LayoutVentas.cshtml";
+    }
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h3 class="text-center mb-4">Conceptos</h3>
+            </div>
+            <form asp-action="Index" method="get">
+                <div class="form-group">
+                    <input type="text" name="searchString" value="@ViewBag.CurrentFilter" class="form-control" placeholder="Buscar concepto..." />
+                    <button type="submit" class="btn btn-primary">Buscar</button>
+                </div>
+            </form>
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-2 col-md-4 col-sm-6 mb-4 d-flex align-items-stretch">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h6 class="card-title text-center">@Html.DisplayFor(modelItem => item.Descripcion_concepto)</h6>
+                            <div >@item.unidadsat</div>
+                            <form method="post" asp-action="AddCarrito" asp-controller="GetConceptosV">
+
+                                <input type="hidden" name="Usuario" id="Usuario" value="@ViewBag.UsuarioR" />
+
+                                <div class="mb-3">
+                                    <label for="Cantidad" class="form-label">Cantidad</label>
+                                    <input class="form-control" type="number" value="1" min="0" step="any" data-number-to-fixed="3" data-number-stepfactor="100" name="Cantidad" id="Cantidad" required autofocus />
+                                    <input type="hidden" name="IDConcepto" value="@item.Id_Concepto">
+                                </div>
+                                <p class="text-center">
+                                    <button type="submit" class="btn btn-success btn-md">
+                                        <i class="fa fa-cart-plus"></i> Añadir al carrito
+                                    </button>
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <div>
+        <nav id="pagination" aria-label="Page navigation example">
+            @if (ViewBag.TotalPages > 1)
+            {
+                <ul class="pagination justify-content-center">
+                    @if (ViewBag.CurrentPage > 1)
+                    {
+                        <li class="page-item">
+                            <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage - 1)">Regresar</a>
+                        </li>
+                    }
+                    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                    {
+                        <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
+                            <a class="page-link" href="#" data-page="@i">@i</a>
+                        </li>
+                    }
+                    @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                    {
+                        <li class="page-item">
+                            <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última</a>
+                        </li>
+                    }
+                </ul>
+            }
+        </nav>
+    </div>
+    </div>
+
+    <script>
+        document.getElementById("pagination").addEventListener("click", function (e) {
+            if (e.target.tagName === "A") {
+                e.preventDefault();
+                var page = parseInt(e.target.getAttribute("data-page"));
+                window.location.href = "@Url.Action("Index")" + "?page=" + page;
+            }
+        });
+    </script>
+

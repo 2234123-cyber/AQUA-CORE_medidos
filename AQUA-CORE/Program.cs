@@ -13,6 +13,8 @@ using Microsoft.EntityFrameworkCore;
 using AQUA_CORE.Administracion;
 using AQUA_CORE.Servicios.Cfdi;
 using AQUA_CORE.servicios.ordenes;
+using AQUA_CORE.Servicios.solicitudes;
+using AQUA_CORE.Servicios.Ventas;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -125,6 +127,9 @@ builder.Services.AddTransient<IRepositorioMotivosRechazo, RepositorioMotivoRecha
 builder.Services.AddTransient<IRepositorioC_cajas,RepositorioC_cajas>();
 builder.Services.AddTransient<IRepositorioc_estadosordenes, Repositorioc_estadosordenes>();
 builder.Services.AddTransient<IRepositorioVUsuario, RepositorioVUsuario>();
+builder.Services.AddTransient<IRepositorioCarritoV, RepositorioCarritoV>();
+builder.Services.AddTransient<IRepositorioDetpedido, RepositorioDetpedido>();
+builder.Services.AddTransient<IRepositorioEncPedido, RepositorioEncpedido>();
 
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");

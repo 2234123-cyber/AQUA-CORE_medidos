@@ -67,7 +67,8 @@ namespace AQUA_CORE.Servicios
                                     ContrComu =  reader.GetBoolean(reader.GetOrdinal("ContrComu")),
                                     ColorReporte = reader.GetString(reader.GetOrdinal("ColorReporte")),
                                     latitud= reader.GetDecimal(reader.GetOrdinal("latitud")),
-                                    longitud = reader.GetDecimal(reader.GetOrdinal("longitud"))
+                                    longitud = reader.GetDecimal(reader.GetOrdinal("longitud")),
+                                    googlemapapikey = reader.GetString(reader.GetOrdinal("googlemapapikey"))
                                 };
                                 listado = objEmpresa;
                                
@@ -129,7 +130,8 @@ namespace AQUA_CORE.Servicios
                                     ContrComu = reader.GetBoolean(reader.GetOrdinal("ContrComu")),
                                     ColorReporte = reader.GetString(reader.GetOrdinal("ColorReporte")),
                                     latitud = reader.GetDecimal(reader.GetOrdinal("latitud")),
-                                    longitud = reader.GetDecimal(reader.GetOrdinal("longitud"))
+                                    longitud = reader.GetDecimal(reader.GetOrdinal("longitud")),
+                                    googlemapapikey = reader.GetString(reader.GetOrdinal("googlemapapikey"))
                                 };
                             }
                         }
@@ -175,7 +177,7 @@ namespace AQUA_CORE.Servicios
                             Numero_de_cajas = @NumeroDeCajas,
                             Serie_Factura = @SerieFactura,
                             Folio_Factura = @FolioFactura,
-                            FolioContrato = @FolioContrato,ColorReporte=@ColorReporte,latitud=@latitud, longitud=@longitud,";
+                            FolioContrato = @FolioContrato,ColorReporte=@ColorReporte,latitud=@latitud, longitud=@longitud,googlemapapikey=@googlemapapikey,";
 
                     if (actualizarlogo)
                     {
@@ -199,6 +201,7 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@ColorReporte", empresa.ColorReporte);
                         updateCommand.Parameters.AddWithValue("@longitud", empresa.longitud);
                         updateCommand.Parameters.AddWithValue("@latitud", empresa.latitud);
+                        updateCommand.Parameters.AddWithValue("@googlemapapikey", empresa.googlemapapikey);
 
                         if (actualizarlogo)
                         {
@@ -288,7 +291,7 @@ namespace AQUA_CORE.Servicios
                 (@NombreEmpresa, @NomAdminEmpresa, @DomicilioEmpresa, @ColoniaEmpresa, @PoblacionEmpresa, 
                 @ProvinciaEmpresa, @CodPostalEmpresa, @EmailEmpresa, @RFCEmpresa, @SiglasEmpresa, @LogoEmpresa, 
                 @FolioOrdTrabajo, @ManejaComboCalle, @Activa, @NombreRecibeDinero, @NombreFirmaContrato, 
-                @NombreDirectorComercial, @NumeroDeCajas, @SerieFactura, @FolioFactura, @FolioContrato, @ContrComu, @ColorReporte, latitud=@latitud, longitud=@longitud);";
+                @NombreDirectorComercial, @NumeroDeCajas, @SerieFactura, @FolioFactura, @FolioContrato, @ContrComu, @ColorReporte, latitud=@latitud, longitud=@longitud, googlemapapikey=@googlemapapikey);";
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
@@ -302,20 +305,21 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@EmailEmpresa", nuevaEmpresa.EmailEmpresa);
                         insertCommand.Parameters.AddWithValue("@RFCEmpresa", nuevaEmpresa.RFCEmpresa);
                         insertCommand.Parameters.AddWithValue("@SiglasEmpresa", nuevaEmpresa.SiglasEmpresa);
-                        insertCommand.Parameters.AddWithValue("@LogoEmpresa", (object)nuevaEmpresa.LogoEmpresa ?? DBNull.Value);
+                        insertCommand.Parameters.AddWithValue("@LogoEmpresa", nuevaEmpresa.LogoEmpresa );
                         insertCommand.Parameters.AddWithValue("@FolioOrdTrabajo", nuevaEmpresa.FolioOrdTrabajo);
-                        insertCommand.Parameters.AddWithValue("@ManejaComboCalle", (object)nuevaEmpresa.ManejaComboCalle ?? DBNull.Value);
-                        insertCommand.Parameters.AddWithValue("@Activa", (object)nuevaEmpresa.Activa ?? DBNull.Value);
+                        insertCommand.Parameters.AddWithValue("@ManejaComboCalle", (bool)nuevaEmpresa.ManejaComboCalle );
+                        insertCommand.Parameters.AddWithValue("@Activa", (bool)nuevaEmpresa.Activa );
                         insertCommand.Parameters.AddWithValue("@NombreRecibeDinero", nuevaEmpresa.NombreRecibeDinero);
                         insertCommand.Parameters.AddWithValue("@NombreFirmaContrato", nuevaEmpresa.NombreFirmaContrato);
                         insertCommand.Parameters.AddWithValue("@NombreDirectorComercial", nuevaEmpresa.NombreDirectorComercial);
-                        insertCommand.Parameters.AddWithValue("@NumeroDeCajas", (object)nuevaEmpresa.NumeroDeCajas ?? DBNull.Value);
+                        insertCommand.Parameters.AddWithValue("@NumeroDeCajas", nuevaEmpresa.NumeroDeCajas );
                         insertCommand.Parameters.AddWithValue("@SerieFactura", nuevaEmpresa.SerieFactura);
-                        insertCommand.Parameters.AddWithValue("@FolioFactura", (object)nuevaEmpresa.FolioFactura ?? DBNull.Value);
-                        insertCommand.Parameters.AddWithValue("@FolioContrato", (object)nuevaEmpresa.FolioContrato ?? DBNull.Value);
-                        insertCommand.Parameters.AddWithValue("@ContrComu", (object)nuevaEmpresa.ContrComu ?? DBNull.Value);
+                        insertCommand.Parameters.AddWithValue("@FolioFactura", nuevaEmpresa.FolioFactura );
+                        insertCommand.Parameters.AddWithValue("@FolioContrato", nuevaEmpresa.FolioContrato );
+                        insertCommand.Parameters.AddWithValue("@ContrComu", nuevaEmpresa.ContrComu );
                         insertCommand.Parameters.AddWithValue("@ColorReporte", nuevaEmpresa.ColorReporte);
-
+                        insertCommand.Parameters.AddWithValue("@googlemapapikey", nuevaEmpresa.googlemapapikey);
+                        
                         insertCommand.Parameters.AddWithValue("@longitud", nuevaEmpresa.longitud);
                         insertCommand.Parameters.AddWithValue("@longitud", nuevaEmpresa.latitud);
 

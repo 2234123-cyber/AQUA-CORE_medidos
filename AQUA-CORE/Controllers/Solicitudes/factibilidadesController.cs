@@ -17,9 +17,10 @@ using AQUA_CORE.Models;
 using AQUA_CORE.Servicios.Administracion;
 using SIAAPI.Reportes;
 using AQUA_CORE.Servicios;
-using AQUA_CORE.Models.Solicitud;
+
 using AQUA_CORE.ViewsModels;
 using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
+using AQUA_CORE.Servicios.solicitudes;
 
 namespace YourNamespace.Controllers
 {
@@ -726,7 +727,7 @@ namespace YourNamespace.Controllers
                 ).SetBorder(Border.NO_BORDER));
 
                 tablaFactibilidadd.AddCell(new Cell().Add(
-                   new Paragraph("11. Brigada:").SetBold().SetFontSize(8)
+                   new Paragraph("9. Brigada:").SetBold().SetFontSize(8)
                ).SetBorder(Border.NO_BORDER));
                 tablaFactibilidadd.AddCell(new Cell().Add(
                     new Paragraph(brigada.NOMBRE).SetFontSize(8)

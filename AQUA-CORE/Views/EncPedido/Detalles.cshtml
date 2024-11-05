@@ -1,0 +1,107 @@
+﻿@model AQUA_CORE.Models.Ventas.VEncpedido
+@{
+    ViewData["Title"] = "Detalles de los Pedidos";
+    Layout = "~/Views/Shared/_LayoutVentas.cshtml";
+}
+<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
+
+<div class="container my-4">
+    <div class="card shadow-sm p-4">
+        <h3 class="mb-4 text-primary">Detalles de la Requisición @Model.IDPedido</h3>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-5"><strong>Cliente:</strong></dt>
+                    <dd class="col-sm-7">@Model.Cliente</dd>
+
+                    <dt class="col-sm-5"><strong>Fecha:</strong></dt>
+                    <dd class="col-sm-7">@Model.Fecha</dd>
+
+                    <dt class="col-sm-5"><strong>Fecha Requiere:</strong></dt>
+                    <dd class="col-sm-7">@Model.FechaRequiere</dd>
+
+                    <dt class="col-sm-5"><strong>Uso CFDI:</strong></dt>
+                    <dd class="col-sm-7">@Model.UsoCFDI</dd>
+                </dl>
+            </div>
+
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-5"><strong>Forma de Pago:</strong></dt>
+                    <dd class="col-sm-7">@Model.FormaPago</dd>
+
+                    <dt class="col-sm-5"><strong>Método de Pago:</strong></dt>
+                    <dd class="col-sm-7">@Model.MetodoPago</dd>
+
+                    <dt class="col-sm-5"><strong>Condiciones de Pago:</strong></dt>
+                    <dd class="col-sm-7">@Model.CondicionesPago</dd>
+
+                    <dt class="col-sm-5"><strong>Observaciones:</strong></dt>
+                    <dd class="col-sm-7">@Model.Observacion</dd>
+                </dl>
+            </div>
+        </div>
+
+        <h4 class="text-secondary">Conceptos</h4>
+        <div class="table-responsive mb-4">
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Concepto</th>
+                        <th>Nota</th>
+                        <th>Cantidad</th>
+                        <th>Precio</th>
+                        <th>Importe</th>
+                        <th>IVA</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (VDetrequisicion item in ViewBag.DetRequi)
+                    {
+                        <tr>
+                            <td>@item.Concepto</td>
+                            <td>@item.Nota</td>
+                            <td>@item.Cantidad</td>
+                            <td>@string.Format("{0:C}", item.Costo)</td>
+                            <td>@string.Format("{0:C}", item.Importe)</td>
+                            <td>@string.Format("{0:C}", item.ImporteIVA)</td>
+                            <td>@string.Format("{0:C}", item.ImporteTotal)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <h4 class="text-secondary">Resumen</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Subtotal</th>
+                        <th>IVA</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var itemresumen in ViewBag.sumatoria)
+                    {
+                        <tr>
+                            <td>@String.Format("{0:C}", itemresumen.Subtotal)</td>
+                            <td>@String.Format("{0:C}", itemresumen.IVA)</td>
+                            <td>@String.Format("{0:C}", itemresumen.Total)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <h6 class="text-muted">Elaboró: @Model.Usuario</h6>
+            <a asp-action="Index" asp-controller="EncRequisicion" class="btn btn-outline-primary">
+                <i class="fa fa-arrow-left" aria-hidden="true" title="Regresar"></i> Regresar
+            </a>
+        </div>
+    </div>
+</div>

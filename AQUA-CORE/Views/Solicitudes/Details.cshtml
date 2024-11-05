@@ -1,12 +1,28 @@
 ﻿<link rel="stylesheet" href="~/css/estilo.css">
 <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 
-@model AQUA_CORE.Models.Solicitud.Solicitud
+@model AQUA_CORE.Models.solicitudes.Solicitud
 
 @{
     ViewData["Title"] = "Detalles de la Solicitud";
     Layout = "~/Views/Shared/_LayoutSolicitudes.cshtml"; // Cambia al layout adecuado para solicitudes
 }
+<style>
+    #map {
+        height: 500px; /* Altura del mapa */
+        width: 100%; /* Ancho del mapa */
+    }
+
+    .card-body .row {
+        margin-bottom: 0.2rem;
+        padding-top: 1px;
+        padding-bottom:2px /* Ajusta el espacio entre filas */
+    }
+
+    .card-body {
+        padding: 0.5rem; /* Ajusta el padding de la tarjeta */
+    }
+</style>
 
 <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -22,12 +38,7 @@
 </ul>
 
 
-<style>
-    #map {
-        height: 500px; /* Altura del mapa */
-        width: 100%; /* Ancho del mapa */
-    }
-</style>
+
 
 
 
@@ -46,38 +57,37 @@
                 </div>
                 <div class="card-body">
                     <!-- Contenido de la tarjeta 1 -->
-                    <div class="row mb-3">
+                   
                         <div class="col-md-4"><strong>Nombre Propietario:</strong></div>
                         <div class="col-md-8">@Model.NombrePropietario</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Solicitado Por:</strong></div>
-                        <div class="col-md-8">@Model.solicitadopor</div>
-                    </div>
-                    <div class="row mb-3">
+                  
+                   
+                        <div class="col-md-4" style="padding-top:1px;padding-bottom:1px"><strong>Solicitado Por:</strong></div>
+                                <div class="col-md-8" style="padding-top:1px;padding-bottom:1px">@Model.solicitadopor</div>
+                   
+                    
                         <div class="col-md-4"><strong>Parentesco:</strong></div>
                         <div class="col-md-8">@Model.parentesco</div>
-                    </div>
-                    <div class="row mb-3">
+                   
+                   
                         <div class="col-md-4"><strong>RFC:</strong></div>
                         <div class="col-md-8">@Model.RFC</div>
-                    </div>
-                    <div class="row mb-3">
+                   
+                    
                         <div class="col-md-4"><strong>Regimen Fiscal:</strong></div>
                         <div class="col-md-8">@ViewBag.RegimenFiscal</div>
-                    </div>
-                    <div class="row mb-3">
+                   
+                    
                         <div class="col-md-4"><strong>Teléfono 1:</strong></div>
                         <div class="col-md-8">@Model.Telefonouno</div>
-                    </div>
-                    <div class="row mb-3">
+                    
+                    
                         <div class="col-md-4"><strong>Teléfono 2:</strong></div>
                         <div class="col-md-8">@Model.Telefonodos</div>
-                    </div>
-                    <div class="row mb-3">
+                   
                         <div class="col-md-4"><strong>Fecha Compromiso:</strong></div>
                         <div class="col-md-8">@Model.FechaCompromiso</div>
-                    </div>
+                   
                 </div>
             </div>
         </div>
@@ -223,9 +233,12 @@
         })
     </script>
 
+    @{
+        var url = "https://maps.googleapis.com/maps/api/js?key=" + ViewBag.googlemapapikey + "&callback=initMap";
+       
+    }
 
-
-    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCy5QGKaGeA4sghLuHbrU3gXlVnzijHyeE&callback=initMap"></script>
+    <script async defer src="@url"></script>
 
     <script>
         var map;
