@@ -1,10 +1,12 @@
-﻿@using AQUA_CORE.Models.Compras
+﻿@using AQUA_CORE.Models.Ventas
+@using AQUA_CORE.Models.Compras
+@using AQUA_CORE.Models.Clientes
 @using Microsoft.AspNetCore.Identity
-@model IEnumerable<AQUA_CORE.Models.Compras.VCarritoV>
+@model IEnumerable<AQUA_CORE.Models.Ventas.VCarritoV>
 
 @{
     ViewBag.Title = "Index";
-    Layout = "~/Views/Shared/_LayoutCompras.cshtml";
+    Layout = "~/Views/Shared/_LayoutVentas.cshtml";
 }
 <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 <script src="~/lib/jquery/dist/jquery.min.js"></script>
@@ -22,10 +24,10 @@
     @if (User.IsInRole("Admin"))
     {
         <div class="text-center mb-4">
-           @*  <button class="btn btn-outline-info btn-lg mr-2" id="Boton">
-                <i class="fas fa-file-alt"></i> Generar Requisición
+            <button class="btn btn-outline-info btn-lg mr-2" id="Boton">
+                <i class="fas fa-file-alt"></i> Generar Pedido
             </button>
-            <button class="btn btn-outline-warning btn-lg ml-2" id="Boton2">
+            @* <button class="btn btn-outline-warning btn-lg ml-2" id="Boton2">
                 <i class="fas fa-shopping-cart"></i> Generar Orden de Compra
             </button> *@
             <a href="@Url.Action("Index", "GetConceptosV")" class="btn btn-primary btn-sm">
@@ -35,11 +37,11 @@
     }
 
     <div class="mb-4">
-        <select id="IDProveedor" name="IDProveedor" class="form-select form-select-lg shadow-sm">
-            <option value="" disabled selected>Selecciona un proveedor</option>
-            @foreach (Proveedor item in ViewBag.Proveedores)
+        <select id="IDCliente" name="IDCliente" class="form-select form-select-lg shadow-sm">
+            <option value="" disabled selected>Selecciona un cliente</option>
+            @foreach (Cliente item in ViewBag.Clientes)
             {
-                <option value="@item.IDProveedor">@item.Empresa</option>
+                <option value="@item.IDCliente">@item.Empresa</option>
             }
         </select>
     </div>
@@ -131,12 +133,12 @@
         });
 
         $("#Boton").click(function () {
-            var proveedorSeleccionado = $("#IDProveedor").val();
-            if (proveedorSeleccionado === "0") {
-                alert("Por favor, selecciona un proveedor.");
+            var clienteSeleccionado = $("#IDCliente").val();
+            if (clienteSeleccionado === "0") {
+                alert("Por favor, selecciona un cliente.");
                 return;
             }
-            window.location.href = '@Url.Action("Crear", "EncRequisicion")?IDProveedor=' + proveedorSeleccionado;
+            window.location.href = '@Url.Action("Crear", "EncPedido")?IDCliente=' + clienteSeleccionado;
         });
 
         $("#Boton2").click(function () {

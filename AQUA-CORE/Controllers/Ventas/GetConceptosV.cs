@@ -23,7 +23,10 @@ using Image = iText.Layout.Element.Image;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using iText.Commons.Actions.Contexts;
 using AQUA_CORE.Servicios.Compras;
+using AQUA_CORE.Servicios.Ventas;
 using AQUA_CORE.Models.Compras;
+using AQUA_CORE.Models.Ventas;
+using AQUA_CORE.Models.Clientes;
 using Microsoft.AspNetCore.Server.IIS.Core;
 using Microsoft.AspNetCore.Identity;
 using System.Security.Claims;
@@ -39,11 +42,14 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioConceptos _repositorioConceptos;
         private readonly IRepositorioCarritoV _repositorioCarritoV;
         private readonly IRepositorioProveedores _repositorioProveedores;
+        private readonly IRepositorioCliente _repositorioCliente;
         private readonly IRepositorioResumenT _repositorioTotales;
         private readonly UserManager<UsuarioCore> _userManager;
 
 
-        public GetConceptosVController(IRepositorioConceptos repositorioconceptos, IRepositorioCarritoV RepositorioCarritoV, SignInManager<UsuarioCore> signInManager, UserManager<UsuarioCore> userManager, IRepositorioProveedores RepositorioProveedores, IRepositorioResumenT resumenT)
+        public GetConceptosVController(IRepositorioConceptos repositorioconceptos, IRepositorioCarritoV RepositorioCarritoV,
+            SignInManager<UsuarioCore> signInManager, UserManager<UsuarioCore> userManager, IRepositorioProveedores RepositorioProveedores, 
+            IRepositorioResumenT resumenT, IRepositorioCliente RepositorioCliente)
         {
             _userManager = userManager;
            
@@ -53,6 +59,7 @@ namespace AQUA_CORE.Controllers
             //this._repositorioCompras = repositorioCompras;
             this._repositorioCarritoV = RepositorioCarritoV;
             this._repositorioProveedores = RepositorioProveedores;
+            this._repositorioCliente = RepositorioCliente;
 
         }
 
@@ -105,8 +112,8 @@ namespace AQUA_CORE.Controllers
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
             int count = listadoCarrito.OrderBy(e => e.idcarrito).Count(); // Total number of elements
-            IEnumerable<Proveedor> listado = await _repositorioProveedores.ObtenerListado();
-            ViewBag.Proveedores = listado;
+            IEnumerable<Cliente> listado = await _repositorioCliente.ObtenerListado();
+            ViewBag.Clientes = listado;
             var totales = await _repositorioTotales.ObtenerTotalesCarritoV(userId);
             ViewBag.sumatoria= totales;
             return View(listadoCarrito);

@@ -1,0 +1,83 @@
+﻿
+<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.Models.Ventas.Encpedido
+
+    @{
+        ViewData["Title"] = "Cancelar";
+        Layout = "~/Views/shared/_LayoutVentas.cshtml";
+    }
+    <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
+
+    <div class="card-mt">
+        <div class="card-header">¿Estás seguro de que deseas CANCELAR este PEDIDO?</div>
+        <div class="card-body">
+    
+    <div>
+        <hr />
+        <dl class="row">
+           
+
+            
+
+            <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Fecha)
+            </dt>
+            <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Fecha)
+            </dd>
+
+            <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Observacion)
+            </dt>
+            <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Observacion)
+            </dd>
+
+            <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Subtotal)
+            </dt>
+            <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Subtotal)
+            </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.IVA)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.IVA)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Total)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Total)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.Status)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.Status)
+                    </dd>
+        </dl>
+              
+                    <form asp-action="Cancelar" asp-route-id="@Model.IDPedido" method="post">
+                        <input type="submit" value="Cancelar" class="btn btn-danger" />
+                        @* <a asp-action="Index" class="btn btn-outline-secondary">Regresar</a> *@
+                    <a href="~/EncRequisicion/Index" class="btn btn-outline-secondary">Regresar </a>
+
+                    </form>
+               
+               
+    </div>
+</div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,5 +1,5 @@
 ﻿using AQUA_CORE.Models;
-using AQUA_CORE.Models.Compras;
+using AQUA_CORE.Models.Ventas;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -8,7 +8,7 @@ using OfficeOpenXml;
 using OfficeOpenXml.Style;
 
 
-namespace AQUA_CORE.Servicios.Compras
+namespace AQUA_CORE.Servicios.Ventas
 {
 
     public interface IRepositorioCarritoV

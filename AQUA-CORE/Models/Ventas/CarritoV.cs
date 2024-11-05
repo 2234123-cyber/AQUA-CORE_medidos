@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 
-namespace AQUA_CORE.Models.Compras
+namespace AQUA_CORE.Models.Ventas
 {
     public class CarritoV
     {
