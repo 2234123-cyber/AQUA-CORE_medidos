@@ -1,14 +1,8 @@
-﻿using AQUA_CORE.Models;
-using MySqlConnector;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using Microsoft.Extensions.Configuration;
-using AQUA_CORE.Models.Solicitud;
+﻿using MySqlConnector;
 using AQUA_CORE.Models.Padron;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using OfficeOpenXml.Style;
 using OfficeOpenXml;
-using AQUA_CORE.Models.Padron;
 
 namespace AQUA_CORE.Servicios
 {

@@ -13,6 +13,8 @@ using Microsoft.EntityFrameworkCore;
 using AQUA_CORE.Administracion;
 using AQUA_CORE.Servicios.Cfdi;
 using AQUA_CORE.servicios.ordenes;
+using AQUA_CORE.Servicios.solicitudes;
+using AQUA_CORE.Servicios.Ventas;
 
 var builder = WebApplication.CreateBuilder(args);
 
