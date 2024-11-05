@@ -14,7 +14,18 @@
     <li class="nav-item" role="presentation">
         <a class="nav-link active" id="tab-datos-generales" data-bs-toggle="tab" href="#datos-generales" role="tab" aria-controls="datos-generales" aria-selected="true">Datos Generales</a>
     </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="tab-mapa" data-bs-toggle="tab" href="#mapa" role="tab" aria-controls="mapa" aria-selected="false">Mapa</a>
+    </li>
 </ul>
+
+
+<style>
+    #map {
+        height: 500px; /* Altura del mapa */
+        width: 100%; /* Ancho del mapa */
+    }
+</style>
 
 <!-- Contenido de Tabs -->
 <div class="tab-content" id="myTabContent" style="padding-top:20px">
@@ -39,11 +50,11 @@
                             </div>
                             <div class="row mb-3">
                                 <div class="col-md-4"><strong>Giro:</strong></div>
-                                <div class="col-md-8">@Model.IDGiro</div>
+                                <div class="col-md-8">@ViewBag.Giro</div>
                             </div>
                             <div class="row mb-3">
                                 <div class="col-md-4"><strong>Tarifa:</strong></div>
-                                <div class="col-md-8">@Model.IDTarifa</div>
+                                <div class="col-md-8">@ViewBag.Tarifa</div>
                             </div>
                         </div>
                     </div>
@@ -84,23 +95,23 @@
                         <div class="card-body">
                             <div class="row mb-3">
                                 <div class="col-md-4"><strong>Calle:</strong></div>
-                                <div class="col-md-8">@Model.IDCalle</div>
+                                <div class="col-md-8">@ViewBag.Calle</div>
                             </div>
                             <div class="row mb-3">
                                 <div class="col-md-4"><strong>Colonia:</strong></div>
-                                <div class="col-md-8">@Model.IDColonia</div>
+                                <div class="col-md-8">@ViewBag.Colonia</div>
                             </div>
                             <div class="row mb-3">
                                 <div class="col-md-4"><strong>Municipio:</strong></div>
-                                <div class="col-md-8">@Model.IDMunicipio</div>
+                                <div class="col-md-8">@ViewBag.Municipio</div>
                             </div>
                             <div class="row mb-3">
                                 <div class="col-md-4"><strong>Estado:</strong></div>
-                                <div class="col-md-8">@Model.IDEstado</div>
+                                <div class="col-md-8">@ViewBag.Estado</div>
                             </div>
                             <div class="row mb-3">
                                 <div class="col-md-4"><strong>País:</strong></div>
-                                <div class="col-md-8">@Model.IDPais</div>
+                                <div class="col-md-8">@ViewBag.Pais</div>
                             </div>
                             <div class="row mb-3">
                                 <div class="col-md-4"><strong>Código Postal:</strong></div>
@@ -134,6 +145,61 @@
                                 <div class="col-md-4"><strong>Pregunta Secreta:</strong></div>
                                 <div class="col-md-8">@Model.pregsect</div>
                             </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Material Calle:</strong></div>
+                                <div class="col-md-8">@ViewBag.MCalle</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Material Banqueta:</strong></div>
+                                <div class="col-md-8">@ViewBag.MBanqueta</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Material Toma:</strong></div>
+                                <div class="col-md-8">@ViewBag.MToma</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Alto consumidor:</strong></div>
+                                <div class="col-md-8">@Model.altoconsumidor</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-12 mb-4">
+                    <div class="card shadow">
+                        <div class="card-header bg-secondary text-white">
+                            @if (ViewBag.Region == "")
+                            {
+                                <h4 class="mb-0" style="background-color:red">Sin ubicar</h4>
+                            }
+                            else
+                            {
+                                <h4 class="mb-0">Datos de Ubicacion</h4>
+                            }
+
+                        </div>
+                        <div class="card-body">
+                            <!-- Contenido de la tarjeta 5 -->
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Region:</strong></div>
+                                <div class="col-md-8">@ViewBag.Region</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Ruta:</strong></div>
+                                <div class="col-md-8">@ViewBag.Ruta</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Manzana:</strong></div>
+                                <div class="col-md-8">@Model.Manzana</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Lote:</strong></div>
+                                <div class="col-md-8">@Model.Lote</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Ubicacion:</strong></div>
+                                <div class="col-md-8">@Model.Ubicacion</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -149,6 +215,17 @@
 </div>
 
     
+
+
+<!-- Segunda Pestaña (Otra Información) -->
+<!-- Segunda Pestaña (Otra Información) -->
+<div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="tab-mapa">
+    <h2>Marcar Ubicación en el Mapa</h2>
+    <div id="map"></div>
+
+    <input type="hidden" name="latitud" id="latitud" />
+    <input type="hidden" name="longitud" id="longitud" />
+
 </div>
 
 <script>
@@ -162,3 +239,4 @@
         })
     })
 </script>
+</div>

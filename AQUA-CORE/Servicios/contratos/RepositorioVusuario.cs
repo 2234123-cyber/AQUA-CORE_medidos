@@ -71,7 +71,7 @@ namespace AQUA_CORE.Servicios
                                     email = reader["email"] as string,
                                     password = reader["password"] as string,
                                     pregsect = reader["pregsect"] as string,
-                                    ASressect = reader["ASressect"] as string,
+                                    ressect = reader["ressect"] as string,
                                     IDUser = reader["IDUser"] as string,
                                     numlec = (int)reader["numlec"],
                                     Numlec = (int)reader["Numlec"]
@@ -135,7 +135,7 @@ namespace AQUA_CORE.Servicios
                                     email = reader["email"]?.ToString(),
                                     password = reader["password"]?.ToString(),
                                     pregsect = reader["pregsect"]?.ToString(),
-                                    ASressect = reader["ASressect"]?.ToString(),
+                                    ressect = reader["ressect"]?.ToString(),
                                     IDUser = reader["IDUser"] as string,
                                     numlec = (int)reader["numlec"],
                                     Numlec = (int)reader["Numlec"]
@@ -192,7 +192,7 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@email", VUsuario.email);
                         insertCommand.Parameters.AddWithValue("@password", VUsuario.password);
                         insertCommand.Parameters.AddWithValue("@pregsect", VUsuario.pregsect);
-                        insertCommand.Parameters.AddWithValue("@ASressect", VUsuario.ASressect);
+                        insertCommand.Parameters.AddWithValue("@ASressect", VUsuario.ressect);
                         insertCommand.Parameters.AddWithValue("@IDUser", VUsuario.IDUser);
                         insertCommand.Parameters.AddWithValue("@numlec", VUsuario.numlec);
 
@@ -248,7 +248,7 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@email", VUsuario.email);
                         updateCommand.Parameters.AddWithValue("@password", VUsuario.password);
                         updateCommand.Parameters.AddWithValue("@pregsect", VUsuario.pregsect);
-                        updateCommand.Parameters.AddWithValue("@ASressect", VUsuario.ASressect);
+                        updateCommand.Parameters.AddWithValue("@ASressect", VUsuario.ressect);
                         updateCommand.Parameters.AddWithValue("@numlec", VUsuario.numlec);
 
                         await updateCommand.ExecuteNonQueryAsync();

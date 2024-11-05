@@ -220,6 +220,7 @@ namespace YourNamespace.Controllers
             var diametro = await _repositorioDiametro.ObtenerDetalleAsync((int)Factibilidad.ID_Diametro_Toma);
             var fuente = await _repositoriofuenteAbaste.ObtenerDetalleAsynci((int)Factibilidad.ID_FuenteAbastecimiento);
 
+
             ViewBag.TipoUsuario = tipousuario.Descripcion;
             ViewBag.Brigada = brigada.NOMBRE;
             ViewBag.Fuente = fuente.nombre;

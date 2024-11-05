@@ -20,6 +20,9 @@
             <li class="nav-item" role="presentation">
                 <button class="nav-link active" id="general-tab" data-bs-toggle="tab" data-bs-target="#general" type="button" role="tab" aria-controls="general" aria-selected="true">Información General</button>
             </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="mapa-tab" data-bs-toggle="tab" data-bs-target="#mapa" type="button" role="tab" aria-controls="maapa" aria-selected="false">Mapa</button>
+            </li>
         </ul>
 
         <!-- Tab content -->
@@ -191,7 +194,50 @@
                         <span asp-validation-for="IDTarifa" class="text-danger"></span>
                     </div>
                 </div>
-
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="IDMatcalle" class="form-label"></label>
+                        <select asp-for="IDMatcalle" class="form-select" name="IDMatcalle">
+                            <option value="">Seleccione un material</option>
+                            @if (ViewBag.IDMatcalle != null)
+                            {
+                                foreach (AQUA_CORE.Models.MCalle item in ViewBag.IDMatcalle)
+                                {
+                                    <option value="@item.id_materialcalle">@item.material</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="IDMatcalle" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="IDMatbanqueta" class="form-label"></label>
+                        <select asp-for="IDMatbanqueta" class="form-select" name="IDMatbanqueta">
+                            <option value="">Seleccione un material</option>
+                            @if (ViewBag.IDMatbanqueta != null)
+                            {
+                                foreach (AQUA_CORE.Models.MBanqueta item in ViewBag.IDMatbanqueta)
+                                {
+                                    <option value="@item.id_materialbanqueta">@item.material</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="IDMatbanqueta" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="IDMattoma" class="form-label"></label>
+                        <select asp-for="IDMattoma" class="form-select" name="IDMattoma">
+                            <option value="">Seleccione un material</option>
+                            @if (ViewBag.IDMattoma != null)
+                            {
+                                foreach (AQUA_CORE.Models.MToma item in ViewBag.IDMattoma)
+                                {
+                                    <option value="@item.id_materialtoma">@item.material</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="IDMattoma" class="text-danger"></span>
+                    </div>
+                </div>
                 <!-- Referencias, Teléfonos, Email -->
                 
                 <div class="row">
@@ -232,16 +278,21 @@
                 </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-6 mb-4">
+                    <div class="col-md-4 mb-4">
                     <label asp-for="IDUser" class="form-label"></label>
                     <input asp-for="IDUser" class="form-control" />
                     <span asp-validation-for="IDUser" class="text-danger"></span>
                 </div>
-                <div class="col-md-6 mb-4">
+                <div class="col-md-4 mb-4">
                     <label asp-for="numlec" class="form-label"></label>
                     <input asp-for="numlec" class="form-control" />
                     <span asp-validation-for="numlec" class="text-danger"></span>
                 </div>
+                    <div class="col-md-4 mb-4">
+                        <label asp-for="altoconsumidor" class="form-label"></label>
+                        <input asp-for="altoconsumidor" class="form-control" />
+                        <span asp-validation-for="altoconsumidor" class="text-danger"></span>
+                    </div>
                 </div>
                     <div class="mb-3">
                         <label asp-for="referencias" class="form-label"></label>
@@ -249,15 +300,64 @@
                         <span asp-validation-for="referencias" class="text-danger"></span>
                     </div>
 
-                <!-- Botones -->
-                <div class="d-flex justify-content-between">
-                    <a href="javascript:history.back()" class="btn btn-secondary">Cancelar</a>
-                    <button type="submit" class="btn btn-primary">Guardar</button>
-                </div>
-
             </div>
-        </div>    
+            <div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="mapa-tab">
+                <input type="text" name="latitud" id="latitud" />
+                <input type="text" name="longitud" id="longitud" />
+                <div class="row">
+                    <div id="map" style="height: 400px; width: 100%;">
+                    </div>
+                </div>
+            </div>
+        </div> 
+        <div class="d-flex justify-content-between">
+            <a href="javascript:history.back()" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
     </form>
+
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCy5QGKaGeA4sghLuHbrU3gXlVnzijHyeE&callback=initMap"></script>
+
+    <script>
+        var map;
+        var marker;
+
+        function initMap() {
+            var ubicacion = { lat: @Model.latitud, lng: @Model.longitud };
+
+            // Crear el mapa
+            map = new google.maps.Map(document.getElementById('map'),
+                {
+                    zoom: 12,
+                    center: ubicacion
+                });
+
+            // Agregar un marcador
+            marker = new google.maps.Marker({
+                position: ubicacion,
+                map: map,
+                draggable: true, // Hacer que el marcador sea arrastrable
+                title: 'Arrastra para seleccionar ubicación'
+            });
+
+            // Actualizar las coordenadas al arrastrar el marcador
+            google.maps.event.addListener(marker, 'dragend', function (event) {
+                var la = event.latLng.lat();  // Obtener la latitud
+                var lo = event.latLng.lng();  // Obtener la longitud
+
+                // Asignar los valores a los campos 'latitud' y 'longitud'
+                document.getElementById('latitud').value = la;
+                document.getElementById('longitud').value = lo;
+
+                console.log("latitud:", la, "longitud:", lo);
+            });
+
+        }
+
+        // Inicializar el mapa cuando se cargue la ventana
+
+    </script>
+
 </div>
         
         

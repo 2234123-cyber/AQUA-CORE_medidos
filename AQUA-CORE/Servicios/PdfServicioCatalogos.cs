@@ -19,6 +19,7 @@ using AQUA_CORE.Models.Compras;
 using Microsoft.AspNetCore.Components;
 using OfficeOpenXml;
 using SIAAPI.Reportes;
+using AQUA_CORE.Models.Padron;
 
 namespace AQUA_CORE.Servicios
 {
@@ -296,9 +297,11 @@ namespace AQUA_CORE.Servicios
                         await AddClientesContent(document, data.Cast<Cliente>().ToList());
                         break;
 
-               
-
                     
+
+
+
+
 
 
 
@@ -2166,7 +2169,7 @@ namespace AQUA_CORE.Servicios
 
         private async
         Task
-AddClientesContent(Document document, List<Cliente> ClientesList)
+        AddClientesContent(Document document, List<Cliente> ClientesList)
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
@@ -2232,22 +2235,12 @@ AddClientesContent(Document document, List<Cliente> ClientesList)
                 table.AddCell(new Cell().Add(new Paragraph(moneda.ClaveMoneda + "\nForma:" + formadepago.ClaveFormaPago + "\nMetodo:" + metododepago.ClaveMetodoPago + "\n" + condicionesdepago.Descripcion + "\nUso:" + uso.ClaveCFDI).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
 
                 table.AddCell(new Cell().Add(new Paragraph(clientes.Status).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-
-
-
-
-
             }
 
             document.Add(table);
-
-
         }
 
-
-
         
-
 
     }
 
