@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 using AQUA_CORE.Models.caja;
+using OfficeOpenXml;
 
 namespace AQUA_CORE.Servicios
 {
@@ -49,11 +50,12 @@ namespace AQUA_CORE.Servicios
 									IDCajas = (int)reader["IDCajas"],
 									Caja = reader["Caja"] as string,
 									Serie = (string)reader["Serie"],
-									Folio = (int)reader["Folio"]
+									Folio = (int)reader["Folio"],
+									Tipo = (string)reader["Tipo"]
 
 								};
 
-                                listado.Add(objCaja);
+                                listado.Add(objcaja);
                             }
                         }
                     }
@@ -92,8 +94,9 @@ namespace AQUA_CORE.Servicios
 									IDCajas = (int)reader["IDCajas"],
 									Caja = reader["Caja"] as string,
 									Serie = (string)reader["Serie"],
-									Folio = (int)reader["Folio"]
-								};
+									Folio = (int)reader["Folio"],
+									Tipo = (string)reader["Tipo"]
+                                };
 							}
 						}
 					}
@@ -107,7 +110,7 @@ namespace AQUA_CORE.Servicios
             return cajaDetalle;
         }
 
-        public async Task CrearAsync(C_cajas objCaja)
+        public async Task CrearAsync(C_cajas objcaja)
         {
             try
             {
@@ -134,24 +137,28 @@ namespace AQUA_CORE.Servicios
             }
         }
 
-        public async Task ModificarAsync(C_cajas objCaja)
-        {
-            try
-            {
-                using (MySqlConnection connection = new MySqlConnection(connectionString))
-                {
-                    await connection.OpenAsync();
-
-				string updateQuery = "UPDATE c_cajas SET Caja = @Caja, Serie = @Serie, Folio = @Folio WHERE IDCajas = @IDCajas";
-
-				using (var updateCommand = new MySqlCommand(updateQuery, connection))
+		public async Task ModificarAsync(C_cajas objcaja)
+		{
+			try
+			{
+				using (MySqlConnection connection = new MySqlConnection(connectionString))
 				{
-					updateCommand.Parameters.AddWithValue("@Caja", objcaja.Caja);
-					updateCommand.Parameters.AddWithValue("@Serie", objcaja.Serie);
-					updateCommand.Parameters.AddWithValue("@Folio", objcaja.Folio);
+					await connection.OpenAsync();
 
-					await updateCommand.ExecuteNonQueryAsync();
+					string updateQuery = "UPDATE c_cajas SET Caja = @Caja, Serie = @Serie, Folio = @Folio WHERE IDCajas = @IDCajas";
+
+					using (var updateCommand = new MySqlCommand(updateQuery, connection))
+					{
+						updateCommand.Parameters.AddWithValue("@Caja", objcaja.Caja);
+						updateCommand.Parameters.AddWithValue("@Serie", objcaja.Serie);
+						updateCommand.Parameters.AddWithValue("@Folio", objcaja.Folio);
+
+						await updateCommand.ExecuteNonQueryAsync();
+					}
 				}
+			}
+			catch (Exception ex)
+			{
 			}
 		}
 
@@ -178,35 +185,7 @@ namespace AQUA_CORE.Servicios
 			}
 		}
 
-        public async Task EliminarAsync(int id)
-        {
-            try
-            {
-                using (MySqlConnection connection = new MySqlConnection(connectionString))
-                {
-                    await connection.OpenAsync();
-
-                    string deleteQuery = "DELETE FROM c_cajas WHERE IDCajas = @ID";
-
-					using (var selectCommand = new MySqlCommand(selectQuery, connection))
-					{
-						using (var reader = await selectCommand.ExecuteReaderAsync())
-						{
-							if (await reader.ReadAsync())
-							{
-								logotipo = (byte[])reader["Logo_Empresa"];
-							}
-						}
-					}
-				}
-			}
-			catch (Exception ex)
-			{
-				Console.WriteLine($"Error al obtener el logotipo de la empresa: {ex.Message}");
-			}
-
-			return logotipo;
-		}
+        
 
 
 		// Agregar una nueva función en el servicio para obtener el nombre de la empresa
