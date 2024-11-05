@@ -35,7 +35,9 @@
                             <th scope="col" style="margin-bottom: 15px;">
                                Folio
                             </th>
-
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    Tipo
+                                </th>
                                 <th></th>
  
                         </tr>
@@ -53,7 +55,9 @@
                                 <td>
                                     @Html.DisplayFor(modelItem => item.Folio)
                                 </td>
-
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Tipo)
+                                    </td>
                                 <td style="margin-bottom: 15px;">
                                     <a asp-action="Edit" asp-route-id="@item.IDCajas" class="btn btn-outline-primary">Editar</a> |
                                     <a asp-action="Details" asp-route-id="@item.IDCajas" class="btn btn-outline-secondary">Detalles</a> |

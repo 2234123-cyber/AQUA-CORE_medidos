@@ -41,7 +41,7 @@ namespace AQUA_CORE.Servicios
 				{
 					await connection.OpenAsync();
 
-					string selectQuery = "SELECT * FROM c_cajas";
+					string selectQuery = "SELECT * FROM c_cajas order by IDCajas";
 
 					using (var selectCommand = new MySqlCommand(selectQuery, connection))
 					{
@@ -54,9 +54,11 @@ namespace AQUA_CORE.Servicios
 									IDCajas = (int)reader["IDCajas"],
 									Caja = reader["Caja"] as string,
 									Serie = (string)reader["Serie"],
-									Folio = (int)reader["Folio"]
+									Folio = (int)reader["Folio"],
 
-								};
+                                    Tipo = (string)reader["Tipo"]
+
+                                };
 
 								listado.Add(objcaja);
 							}
@@ -97,8 +99,9 @@ namespace AQUA_CORE.Servicios
 									IDCajas = (int)reader["IDCajas"],
 									Caja = reader["Caja"] as string,
 									Serie = (string)reader["Serie"],
-									Folio = (int)reader["Folio"]
-								};
+									Folio = (int)reader["Folio"],
+									Tipo = (string)reader["Tipo"]
+                                };
 							}
 						}
 					}
@@ -120,15 +123,15 @@ namespace AQUA_CORE.Servicios
 			{
 				await connection.OpenAsync();
 
-				string insertQuery = "INSERT INTO c_cajas (Caja, Serie, Folio) VALUES (@Caja, @Serie, @Folio)";
+				string insertQuery = "INSERT INTO c_cajas (Caja, Serie, Folio, Tipo) VALUES (@Caja, @Serie, @Folio, @Tipo)";
 
 				using (var insertCommand = new MySqlCommand(insertQuery, connection))
 				{
 					insertCommand.Parameters.AddWithValue("@Caja", objcaja.Caja);
 					insertCommand.Parameters.AddWithValue("@Serie", objcaja.Serie);
 					insertCommand.Parameters.AddWithValue("@Folio", objcaja.Folio);
-
-					await insertCommand.ExecuteNonQueryAsync();
+                        insertCommand.Parameters.AddWithValue("@Tipo", objcaja.Tipo);
+                        await insertCommand.ExecuteNonQueryAsync();
 				}
 			}
 		}
@@ -145,15 +148,16 @@ public async Task ModificarAsync(C_cajas objcaja)
 			{
 				await connection.OpenAsync();
 
-				string updateQuery = "UPDATE c_cajas SET Caja = @Caja, Serie = @Serie, Folio = @Folio WHERE IDCajas = @IDCajas";
+				string updateQuery = "UPDATE c_cajas SET Caja = @Caja, Serie = @Serie, Folio = @Folio, Tipo=@Tipo WHERE IDCajas = @IDCajas";
 
 				using (var updateCommand = new MySqlCommand(updateQuery, connection))
 				{
 					updateCommand.Parameters.AddWithValue("@Caja", objcaja.Caja);
 					updateCommand.Parameters.AddWithValue("@Serie", objcaja.Serie);
 					updateCommand.Parameters.AddWithValue("@Folio", objcaja.Folio);
-
-					await updateCommand.ExecuteNonQueryAsync();
+                    updateCommand.Parameters.AddWithValue("@Tipo", objcaja.Tipo);
+                    updateCommand.Parameters.AddWithValue("@IDCajas", objcaja.IDCajas);
+                    await updateCommand.ExecuteNonQueryAsync();
 				}
 			}
 		}
@@ -273,9 +277,10 @@ public async Task ModificarAsync(C_cajas objcaja)
 					worksheet.Cells[5, 2].Value = "Caja";
 					worksheet.Cells[5, 3].Value = "Serie";
 					worksheet.Cells[5, 4].Value = "Folio";
+                    worksheet.Cells[5, 5].Value = "Tipo";
 
-					// Estilo
-					worksheet.Cells["A1:C1"].Style.Font.Bold = true;
+                    // Estilo
+                    worksheet.Cells["A1:C1"].Style.Font.Bold = true;
 					worksheet.Cells["A5:C5"].Style.Font.Bold = true;
 
 					// Datos
@@ -285,8 +290,9 @@ public async Task ModificarAsync(C_cajas objcaja)
 						worksheet.Cells[row, 1].Value = caja.IDCajas;
 						worksheet.Cells[row, 2].Value = caja.Caja;
 						worksheet.Cells[row, 3].Value = caja.Serie;
-						worksheet.Cells[row, 1].Value = caja.Folio;
-						row++;
+						worksheet.Cells[row, 4].Value = caja.Folio;
+                        worksheet.Cells[row, 5].Value = caja.Tipo;
+                        row++;
 					}
 
 					worksheet.Cells.AutoFitColumns();

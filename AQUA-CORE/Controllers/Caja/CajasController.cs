@@ -44,17 +44,16 @@ namespace AQUA_CORE.Controllers.caja
 
 		// POST: DescuentosController/Create
 		[HttpPost]
-		[ValidateAntiForgeryToken]
-		public async Task<IActionResult> Create(C_cajas caja)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(C_cajas caja)
 		{
 			try
 			{
-				if (ModelState.IsValid)
-				{
+				
 					await _repositorioCajas.CrearAsync(caja);
 					return RedirectToAction(nameof(Index));
-				}
-				return View(caja);
+				
+				
 			}
 			catch (Exception ex)
 			{
@@ -77,20 +76,14 @@ namespace AQUA_CORE.Controllers.caja
 		// POST: DescuentosController/Edit/5
 		[HttpPost]
 		[ValidateAntiForgeryToken]
-		public async Task<IActionResult> Edit(int id, C_cajas caja)
+		public async Task<IActionResult> Edit(C_cajas caja)
 		{
 			try
 			{
-				if (id != caja.IDCajas)
-				{
-					return NotFound();
-				}
-
-				if (ModelState.IsValid)
-				{
+				
 					await _repositorioCajas.ModificarAsync(caja);
 					return RedirectToAction(nameof(Index));
-				}
+				
 				return View(caja);
 			}
 			catch (Exception ex)
@@ -104,10 +97,7 @@ namespace AQUA_CORE.Controllers.caja
 		public async Task<IActionResult> Delete(int id)
 		{
 			var caja = await _repositorioCajas.ObtenerDetalleAsync(id);
-			if (caja == null)
-			{
-				return NotFound();
-			}
+			
 			return View(caja);
 		}
 
