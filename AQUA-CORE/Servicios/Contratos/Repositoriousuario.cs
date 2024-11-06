@@ -12,7 +12,8 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<Usuario>> ObtenerListado();
         Task<IEnumerable<VUsuario>> ObtenerListadov();
         Task<Usuario> ObtenerDetalleAsync(int idUsuario);
-        Task ModificarAsync(Usuario objUsuario);
+        Task ModificarAsync(Usuario objUsuario); 
+        Task PedirNom(int id, string Nombre);
         Task EliminarAsync(int idUsuario);
         Task<IEnumerable<SelectListItem>> ObtenerComboListadoContratoAsync(int IDUsuario);
         Task<Usuario> ObtenerUsuarioPorCuenta(int id);
@@ -23,7 +24,7 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<VUsuario>> ObtenerListadovxconcepto(string concepto);
         Task AsignarUbicacionAsync(Usuario objUsuario);
         Task<List<VUsuario>> ObtenerListadovfechas(DateTime fechainicio, DateTime fechafinal);
-
+         
         Task<bool> Activar(int IDUsuario);
     }
 
@@ -35,6 +36,7 @@ namespace AQUA_CORE.Servicios
         {
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
+
 
         public async Task<bool> Suspender(int IDUsuario)
         {
@@ -471,6 +473,8 @@ namespace AQUA_CORE.Servicios
             return usuario;
         }
 
+
+
         public async Task CrearAsync(Usuario objUsuario)
         {
             try
@@ -530,6 +534,33 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex)
             {
                 Console.WriteLine($"Error al crear el usuario: {ex.Message}");
+            }
+        }
+
+        public async Task PedirNom(int id, string Nombre)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string updateQuery = "UPDATE usuario SET  NOMBRE = @NOMBRE " +
+                                         "WHERE IDUsuario = @ID";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@ID", id);
+  
+                        updateCommand.Parameters.AddWithValue("@NOMBRE",Nombre);
+                       
+
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al modificar el usuario: {ex.Message}");
             }
         }
 

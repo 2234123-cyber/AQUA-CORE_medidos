@@ -1,8 +1,10 @@
 ﻿using AQUA_CORE.Models;
+using AQUA_CORE.Models.Administracion;
 using AQUA_CORE.Models.Clientes;
 using AQUA_CORE.Models.Padron;
 
 using AQUA_CORE.Servicios;
+using AQUA_CORE.Servicios.Administracion;
 using AQUA_CORE.Servicios.Servicios_PDF_Itext7;
 using AQUA_CORE.ViewsModels;
 using iText.Commons.Utils;
@@ -19,6 +21,7 @@ using iText.Layout.Element;
 using iText.Layout.Properties;
 using Microsoft.AspNetCore.Mvc;
 using SIAAPI.Reportes;
+using System;
 
 
 namespace AQUA_CORE.Controllers.Padron
@@ -42,13 +45,14 @@ namespace AQUA_CORE.Controllers.Padron
         private readonly IRepositorioMCalle _repositorioMCalle;
         private readonly IRepositorioToma _repositorioMToma;
         private readonly IRepositorioBanqueta _RepositorioMBanqueta;
+        private readonly IRepositorioBitacora _RepositorioBitacora;
 
         public ListadoContratoController(IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService,
             IRepositorioCalle repositoriocalle, IRepositorioColonias repositorioColonias, IRepositorioComunidades repositoriocomunidades, IRepositorioMunicipio repositorioMunicipio, IRepositorioEstados repositorioEstados,
             IRepositorioPaises repositorioPaises, IRepositorioTarifa repositorioTarifa, IRepositorioUsuario repositorioUsuario, IRepositorioGiro repositorioGiro, IRepositorioRegion repositorioregion, IRepositorioRutas repositoriorutas,
-            IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta)
+            IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta, IRepositorioBitacora _RepositorioBitacora)
         {
-           
+
             _datosEmpresaService = datosEmpresaService;
             _pdfService = pdfService;
             _repositoriocalle = repositoriocalle;
@@ -65,11 +69,13 @@ namespace AQUA_CORE.Controllers.Padron
             _repositorioMCalle = repositorioMCalle;
             _repositorioMToma = repositorioMToma;
             _RepositorioMBanqueta = RepositorioMBanqueta;
-        }
+            _RepositorioBitacora = _RepositorioBitacora;
 
-        // GET: ListadoContrato/Index
+    }
 
-        [HttpGet("ListadoContrato/Index")]
+    // GET: ListadoContrato/Index
+
+    [HttpGet("ListadoContrato/Index")]
         public async Task<IActionResult> Index(string searchstring)
         {
             ViewBag.searchstring = searchstring;
@@ -123,6 +129,9 @@ namespace AQUA_CORE.Controllers.Padron
             var materialtoma = await _repositorioMToma.ObtenerListado();
             ViewBag.IDMattoma = materialtoma;
 
+            var listaBitacora = await _RepositorioBitacora.ObtenerListado();
+            ViewBag.IDbitacora = listaBitacora;
+
             var empresa = await _datosEmpresaService.ObtenerDatosAsync();
 
             Usuario nuevaListaContrato = new Usuario();
@@ -144,6 +153,54 @@ namespace AQUA_CORE.Controllers.Padron
             return RedirectToAction("Index");
         }
 
+        [HttpGet]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> PedirNom(int id)
+        {
+            try
+            { var usuario = await _repositorioUsuario.ObtenerDetalleAsync(id);
+
+                Pedirnombre pedir = new Pedirnombre();
+                pedir.id = id;
+                pedir.Nombre = usuario.NOMBRE;
+
+                return View(pedir);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al editar el descuento: {ex.Message}");
+                return RedirectToAction("Index");
+            }
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> PedirNom(Pedirnombre cambio)
+        {
+            try
+            {
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(cambio.id);
+
+                await _repositorioUsuario.PedirNom(cambio.id, cambio.Nombre);
+                bitacora bit = new bitacora();
+                bit.Concepto = "Modifica el nombre Antes:" + usuario.NOMBRE + " Ahora:" + cambio.Nombre;
+                bit.Fecha = DateTime.Now;
+                bit.cuenta = usuario.cuenta;
+                bit.Hora = DateTime.Now.Hour +":" + DateTime.Now.Minute;
+                bit.Motivo = cambio.Motivo;
+                    
+
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al editar el descuento: {ex.Message}");
+                return RedirectToAction("Index");
+            }
+        }
+
+
         // GET: ListadoContrato/Edit/5
         public async Task<IActionResult> Edit(int id)
         {
@@ -164,6 +221,7 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.IDMatcalle = await _repositorioMCalle.ObtenerListado();
             ViewBag.IDMatbanqueta = await _RepositorioMBanqueta.ObtenerListado();
             ViewBag.IDMattoma = await _repositorioMToma.ObtenerListado();
+
 
             return View(contrato);
         }
@@ -295,6 +353,8 @@ namespace AQUA_CORE.Controllers.Padron
 
             return View(contrato);
         }
+
+        
 
         // POST: ListadoContrato/Delete/5
         [HttpPost, ActionName("Delete")]

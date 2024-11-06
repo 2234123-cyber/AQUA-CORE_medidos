@@ -17,6 +17,7 @@ namespace AQUA_CORE.Servicios
         Task ModificarAsync(VUsuario VUsuario);
         Task EliminarAsync(int idUsuario);
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VUsuario> VUsuario, string nombreEmpresa);
+       
     }
 
     public class RepositorioVUsuario : IRepositorioVUsuario
@@ -206,6 +207,8 @@ namespace AQUA_CORE.Servicios
             }
         }
 
+      
+
         public async Task ModificarAsync(VUsuario VUsuario)
         {
             try
@@ -261,6 +264,7 @@ namespace AQUA_CORE.Servicios
             }
         }
 
+    
         public async Task EliminarAsync(int idUsuario)
         {
             try
