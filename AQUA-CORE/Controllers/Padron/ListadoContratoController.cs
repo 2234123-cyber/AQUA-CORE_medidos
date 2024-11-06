@@ -19,6 +19,7 @@ using iText.Layout.Element;
 using iText.Layout.Properties;
 using Microsoft.AspNetCore.Mvc;
 using SIAAPI.Reportes;
+using System.Diagnostics.Contracts;
 
 
 namespace AQUA_CORE.Controllers.Padron
@@ -42,11 +43,12 @@ namespace AQUA_CORE.Controllers.Padron
         private readonly IRepositorioMCalle _repositorioMCalle;
         private readonly IRepositorioToma _repositorioMToma;
         private readonly IRepositorioBanqueta _RepositorioMBanqueta;
+        private readonly IRepositorioUsuarioPredio _repositorioUsuarioPredio;
 
         public ListadoContratoController(IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService,
             IRepositorioCalle repositoriocalle, IRepositorioColonias repositorioColonias, IRepositorioComunidades repositoriocomunidades, IRepositorioMunicipio repositorioMunicipio, IRepositorioEstados repositorioEstados,
             IRepositorioPaises repositorioPaises, IRepositorioTarifa repositorioTarifa, IRepositorioUsuario repositorioUsuario, IRepositorioGiro repositorioGiro, IRepositorioRegion repositorioregion, IRepositorioRutas repositoriorutas,
-            IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta)
+            IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta, IRepositorioUsuarioPredio repositorioUsuarioPredio)
         {
            
             _datosEmpresaService = datosEmpresaService;
@@ -65,26 +67,29 @@ namespace AQUA_CORE.Controllers.Padron
             _repositorioMCalle = repositorioMCalle;
             _repositorioMToma = repositorioMToma;
             _RepositorioMBanqueta = RepositorioMBanqueta;
+            _repositorioUsuarioPredio = repositorioUsuarioPredio;
         }
 
         // GET: ListadoContrato/Index
-
         [HttpGet("ListadoContrato/Index")]
-        public async Task<IActionResult> Index(string searchstring)
+        public async Task<IActionResult> Index(string searchstring, int page = 1, int pageSize = 10)
         {
             ViewBag.searchstring = searchstring;
-            if (searchstring == null)
-            {
-                var contrato = await _repositorioUsuario.ObtenerListadov();
-                return View(contrato);
-            }
-            else
-            {
-                var contrato = await _repositorioUsuario.ObtenerListadovxconcepto(searchstring);
-                return View(contrato);
-            }
+            var contrato = string.IsNullOrEmpty(searchstring)
+                ? await _repositorioUsuario.ObtenerListadov()
+                : await _repositorioUsuario.ObtenerListadovxconcepto(searchstring);
 
+            // Paginación
+            int count = contrato.Count(); // Total number of elements
+            var elementosPag = contrato.Skip((page - 1) * pageSize).Take(pageSize);
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+
+            return View(elementosPag);
         }
+
+
 
         // GET: ListadoContrato/Create
         public async Task<IActionResult> Create()
@@ -147,12 +152,14 @@ namespace AQUA_CORE.Controllers.Padron
         // GET: ListadoContrato/Edit/5
         public async Task<IActionResult> Edit(int id)
         {
+            // Obtener los datos del contrato (usuario)
             var contrato = await _repositorioUsuario.ObtenerDetalleAsync(id);
             if (contrato == null)
             {
                 return NotFound();
             }
-            
+
+            // Obtener los datos adicionales para las listas desplegables
             ViewBag.IDCalle = await _repositoriocalle.ObtenerListado();
             ViewBag.IDColonia = await _repositorioColonias.ObtenerListado();
             ViewBag.IDComunidad = await _repositoriocomunidades.ObtenerListado();
@@ -165,13 +172,20 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.IDMatbanqueta = await _RepositorioMBanqueta.ObtenerListado();
             ViewBag.IDMattoma = await _repositorioMToma.ObtenerListado();
 
-            return View(contrato);
+            // Obtener el modelo adicional para la vista parcial (Usuariopredio)
+            var usuariopredio = await _repositorioUsuarioPredio.ObtenerDetalleAsync(id);  // Aquí obtienes el dato adicional
+
+            // Pasar el modelo adicional a la vista parcial
+            ViewData["usuariopredio"] = usuariopredio;
+
+            return View(contrato);  // Pasas el modelo contrato (Usuario) a la vista principal
         }
 
         // POST: ListadoContrato/Edit/5
         [HttpPost]
         public async Task<IActionResult> Edit(int id, Usuario contrato)
         {
+            // Obtener las listas desplegables
             ViewBag.IDCalle = await _repositoriocalle.ObtenerListado();
             ViewBag.IDColonia = await _repositorioColonias.ObtenerListado();
             ViewBag.IDComunidad = await _repositoriocomunidades.ObtenerListado();
@@ -184,12 +198,16 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.IDMatbanqueta = await _RepositorioMBanqueta.ObtenerListado();
             ViewBag.IDMattoma = await _repositorioMToma.ObtenerListado();
 
+            // Establecer el estado del contrato
             contrato.Status = "Activo";
 
+            // Modificar los datos del contrato
             await _repositorioUsuario.ModificarAsync(contrato);
-                return RedirectToAction("Index");
 
+            // Redirigir al índice después de la modificación
+            return RedirectToAction("Index");
         }
+
 
         public async Task<IActionResult> AsignarUbicacion(int id)
         {
@@ -262,7 +280,7 @@ namespace AQUA_CORE.Controllers.Padron
             }
             else
             {
-                ViewBag.Ruta = region.Region;
+                ViewBag.Ruta = ruta.Ruta;
             }
 
 
@@ -495,6 +513,15 @@ namespace AQUA_CORE.Controllers.Padron
                 // Retornar el PDF como un arreglo de bytes
                 return ms.ToArray();
             }
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> Rutasxregion(int idregion)
+        {
+            var region = await _repositorioregion.ObtenerDetalleAsync(idregion);
+            var datos = await _repositorioregion.ObtenerRutasxRegion(region.Region);
+            return Json(datos);
         }
 
 

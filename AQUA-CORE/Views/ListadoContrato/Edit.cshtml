@@ -23,6 +23,9 @@
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="mapa-tab" data-bs-toggle="tab" data-bs-target="#mapa" type="button" role="tab" aria-controls="maapa" aria-selected="false">Mapa</button>
             </li>
+            <li class="nav-item" role="presentation">
+        <button class="nav-link" id="usumed-tab" data-bs-toggle="tab" data-bs-target="#usumed" type="button" role="tab" aria-controls="usumed" aria-selected="false">Usuario de predio</button>
+    </li>
         </ul>
 
         <!-- Tab content -->
@@ -39,9 +42,9 @@
 
                 <div class="mb-3">
                     <label for="NOMBRE" class="form-label">Nombre</label>
-                    <input asp-for="NOMBRE" class="form-control" />
-                    <span asp-validation-for="NOMBRE" class="text-danger"></span>
+                    <span class="form-control">@Model.NOMBRE</span>
                 </div>
+
 
                 <!-- Dirección -->
                 <div class="row">
@@ -181,18 +184,23 @@
                     </div>
                     <div class="col-md-6 mb-6">
                         <label asp-for="IDTarifa" class="form-label"></label>
-                        <select asp-for="IDTarifa" class="form-select" name="IDTarifa">
-                            <option value="">Seleccione una tarifa</option>
-                            @if (ViewBag.IDTarifa != null)
-                            {
-                                foreach (AQUA_CORE.Models.CTarifa item in ViewBag.IDTarifa)
+                        <span class="form-control">
+                            @{
+                                var tarifas = ViewBag.IDTarifa as IEnumerable<AQUA_CORE.Models.CTarifa>;
+                                var tarifaSeleccionada = tarifas?.FirstOrDefault(t => t.id_tarifa == Model.IDTarifa);
+
+                                if (tarifaSeleccionada != null)
                                 {
-                                    <option value="@item.id_tarifa">@item.descripcion_Tarifa</option>
+                                    @tarifaSeleccionada.descripcion_Tarifa
+                                }
+                                else
+                                {
+                                    @:N/A
                                 }
                             }
-                        </select>
-                        <span asp-validation-for="IDTarifa" class="text-danger"></span>
+                        </span>
                     </div>
+
                 </div>
                 <div class="row">
                     <div class="col-md-4 mb-3">
@@ -315,6 +323,8 @@
             <button type="submit" class="btn btn-primary">Guardar</button>
         </div>
     </form>
+
+   
 
     <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCy5QGKaGeA4sghLuHbrU3gXlVnzijHyeE&callback=initMap"></script>
 

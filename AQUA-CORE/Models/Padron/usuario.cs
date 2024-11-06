@@ -73,15 +73,15 @@ namespace AQUA_CORE.Models.Padron;
 
     [Display(Name = "Region")]
     public int IDRegion { get; set; }
-    [StringLength(20)]
+    
     [Display(Name = "Region")]
-    public String Region { get; set; }
+    public string Region { get; set; }
 
     [Display(Name = "Ruta")]
     public int IDRuta { get; set; }
-    [StringLength(20)]
+    
     [Display(Name = "Ruta")]
-    public String Ruta { get; set; }
+    public string Ruta { get; set; }
 
 
     [Display(Name = "Manzana")]
