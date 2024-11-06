@@ -10,7 +10,6 @@ public partial class usuariopredio
 
     public int IDUsuario { get; set; }
 
-    public int CUENTA { get; set; }
 
     public string? clave_predial { get; set; }
 
