@@ -1,5 +1,5 @@
 ﻿using AQUA_CORE.Models;
-using AQUA_CORE.Models.Solicitud;
+
 using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Mvc;
 using System;

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace AQUA_CORE.Models.Solicitud;
+namespace AQUA_CORE.Models.solicitudes;
 
 public class Solicitud
 {
@@ -132,7 +132,7 @@ public class Solicitud
 
     [StringLength(20)]
     [Display(Name = "Region")]
-    public String Region { get; set; }
+    public string Region { get; set; }
 
 
     [Display(Name = "Ruta")]
@@ -140,7 +140,7 @@ public class Solicitud
 
     [StringLength(20)]
     [Display(Name = "Ruta")]
-    public String Ruta { get; set; }
+    public string Ruta { get; set; }
 
     [Display(Name = "Manzana")]
     public int Manzana { get; set; }
@@ -232,7 +232,7 @@ public class vsolicitudusuario
     [Display(Name = "Nombre del Propietario")]
     public string NombrePropietario { get; set; }
 
-   
+
     [Display(Name = "ID Calle")]
     public int id_calle { get; set; }
 
@@ -373,7 +373,7 @@ public class vsolicitudusuario
 
     [StringLength(20)]
     [Display(Name = "Region")]
-    public String Region { get; set; }
+    public string Region { get; set; }
 
 
     [Display(Name = "Ruta")]
@@ -381,7 +381,7 @@ public class vsolicitudusuario
 
     [StringLength(20)]
     [Display(Name = "Ruta")]
-    public String Ruta { get; set; }
+    public string Ruta { get; set; }
 
 
     [Display(Name = "Manzana")]

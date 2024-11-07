@@ -1,13 +1,28 @@
 ﻿using AQUA_CORE.Models;
+using AQUA_CORE.Models.Administracion;
 using AQUA_CORE.Models.Clientes;
 using AQUA_CORE.Models.Padron;
+
 using AQUA_CORE.Servicios;
+using AQUA_CORE.Servicios.Administracion;
+using AQUA_CORE.Servicios.Servicios_PDF_Itext7;
+using AQUA_CORE.ViewsModels;
+using iText.Commons.Utils;
+using iText.IO.Font.Constants;
+using iText.IO.Image;
+using iText.Kernel.Colors;
+using iText.Kernel.Events;
+using iText.Kernel.Font;
+using iText.Kernel.Pdf;
+using iText.Kernel.Pdf.Colorspace;
+using iText.Layout;
+using iText.Layout.Borders;
+using iText.Layout.Element;
+using iText.Layout.Properties;
 using Microsoft.AspNetCore.Mvc;
+using SIAAPI.Reportes;
 using System;
-using System.Collections.Generic;
-using System.Diagnostics.Contracts;
-using System.Linq;
-using System.Threading.Tasks;
+
 
 namespace AQUA_CORE.Controllers.Padron
 {
@@ -25,12 +40,21 @@ namespace AQUA_CORE.Controllers.Padron
         private readonly IRepositorioPaises _repositorioPaises;
         private readonly IRepositorioTarifa _repositorioTarifa;
         private readonly IRepositorioGiro _repositorioGiro;
+        private readonly IRepositorioRegion _repositorioregion;
+        private readonly IRepositorioRutas _repositoriorutas;
+        private readonly IRepositorioMCalle _repositorioMCalle;
+        private readonly IRepositorioToma _repositorioMToma;
+        private readonly IRepositorioBanqueta _RepositorioMBanqueta;
+        private readonly IRepositorioBitacora _RepositorioBitacora;
+        private int page;
+        private int pageSize;
 
         public ListadoContratoController(IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService,
             IRepositorioCalle repositoriocalle, IRepositorioColonias repositorioColonias, IRepositorioComunidades repositoriocomunidades, IRepositorioMunicipio repositorioMunicipio, IRepositorioEstados repositorioEstados,
-            IRepositorioPaises repositorioPaises, IRepositorioTarifa repositorioTarifa, IRepositorioUsuario repositorioUsuario, IRepositorioGiro repositorioGiro)
+            IRepositorioPaises repositorioPaises, IRepositorioTarifa repositorioTarifa, IRepositorioUsuario repositorioUsuario, IRepositorioGiro repositorioGiro, IRepositorioRegion repositorioregion, IRepositorioRutas repositoriorutas,
+            IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta, IRepositorioBitacora _RepositorioBitacora)
         {
-           
+
             _datosEmpresaService = datosEmpresaService;
             _pdfService = pdfService;
             _repositoriocalle = repositoriocalle;
@@ -42,26 +66,36 @@ namespace AQUA_CORE.Controllers.Padron
             _repositorioTarifa = repositorioTarifa;
             _repositorioUsuario = repositorioUsuario;
             _repositorioGiro = repositorioGiro;
-        }
+            _repositorioregion = repositorioregion;
+            _repositoriorutas = repositoriorutas;
+            _repositorioMCalle = repositorioMCalle;
+            _repositorioMToma = repositorioMToma;
+            _RepositorioMBanqueta = RepositorioMBanqueta;
+            _RepositorioBitacora = _RepositorioBitacora;
 
-        // GET: ListadoContrato/Index
+    }
 
-        [HttpGet("ListadoContrato/Index")]
+    // GET: ListadoContrato/Index
+
+    [HttpGet("ListadoContrato/Index")]
         public async Task<IActionResult> Index(string searchstring)
         {
             ViewBag.searchstring = searchstring;
-            if (searchstring == null)
-            {
-                var contrato = await _repositorioUsuario.ObtenerListadov();
-                return View(contrato);
-            }
-            else
-            {
-                var contrato = await _repositorioUsuario.ObtenerListadovxconcepto(searchstring);
-                return View(contrato);
-            }
+            var contrato = string.IsNullOrEmpty(searchstring)
+                ? await _repositorioUsuario.ObtenerListadov()
+                : await _repositorioUsuario.ObtenerListadovxconcepto(searchstring);
 
+            // Paginación
+            int count = contrato.Count(); // Total number of elements
+            var elementosPag = contrato.Skip((page - 1) * pageSize).Take(pageSize);
+
+            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            ViewBag.CurrentPage = page;
+
+            return View(elementosPag);
         }
+
+
 
         // GET: ListadoContrato/Create
         public async Task<IActionResult> Create()
@@ -91,54 +125,109 @@ namespace AQUA_CORE.Controllers.Padron
             var listaTarifa = await _repositorioTarifa.ObtenerListado();
             ViewBag.IDTarifa = listaTarifa;
 
-            
+            var materialcalle = await _repositorioMCalle.ObtenerListado();
+            ViewBag.IDMatcalle = materialcalle;
 
-            return View();
+            var materialbanqueta = await _RepositorioMBanqueta.ObtenerListado();
+            ViewBag.IDMatbanqueta = materialbanqueta;
+
+            var materialtoma = await _repositorioMToma.ObtenerListado();
+            ViewBag.IDMattoma = materialtoma;
+
+
+            var empresa = await _datosEmpresaService.ObtenerDatosAsync();
+
+            Usuario nuevaListaContrato = new Usuario();
+
+            nuevaListaContrato.latitud = empresa.latitud;
+            nuevaListaContrato.longitud = empresa.longitud;
+
+            return View(nuevaListaContrato);
         }
 
         // POST: ListadoContrato/Create
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Usuario contrato)
         {
+            contrato.Status = "Activo";
 
             await _repositorioUsuario.CrearAsync(contrato);
 
             return RedirectToAction("Index");
         }
 
+        [HttpGet]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> PedirNom(int Id)
+        {
+            try
+            { var usuario = await _repositorioUsuario.ObtenerDetalleAsync(Id);
+
+                Pedirnombre pedir = new Pedirnombre();
+                pedir.Id = Id;
+                pedir.Nombre = usuario.NOMBRE;
+
+                return View(pedir);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al editar el descuento: {ex.Message}");
+                return RedirectToAction("Index");
+            }
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> PedirNom(Pedirnombre cambio)
+        {
+            try
+            {
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(cambio.Id);
+
+                await _repositorioUsuario.PedirNom(cambio.Id, cambio.Nombre);
+                bitacora bit = new bitacora();
+                bit.Concepto = "Modifica el nombre Antes:" + usuario.NOMBRE + " Ahora:" + cambio.Nombre;
+                bit.Fecha = DateTime.Now;
+                bit.cuenta = usuario.cuenta;
+                bit.Hora = DateTime.Now.Hour +":" + DateTime.Now.Minute;
+                bit.Motivo = cambio.Motivo;
+                    
+
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al editar el descuento: {ex.Message}");
+                return RedirectToAction("Index");
+
+                //_repositorioBitacora.GuardarBitacora(bit)
+            }
+        }
+       
+
         // GET: ListadoContrato/Edit/5
         public async Task<IActionResult> Edit(int id)
         {
-            var listaCalles = await _repositoriocalle.ObtenerListado();
-            ViewBag.IDCalle = listaCalles;
-
-            var listaColonias = await _repositorioColonias.ObtenerListado();
-            ViewBag.IDColonia = listaColonias;
-
-            var listaComunidades = await _repositoriocomunidades.ObtenerListado();
-            ViewBag.IDComunidad = listaComunidades;
-
-            var listaMunicipios = await _repositorioMunicipio.ObtenerListado();
-            ViewBag.IDMunicipio = listaMunicipios;
-
-            var listaEstados = await _repositorioEstados.ObtenerListado();
-            ViewBag.IDEstado = listaEstados;
-
-            var listaPaises = await _repositorioPaises.ObtenerListado();
-            ViewBag.IDPais = listaPaises;
-
-            var listaTarifa = await _repositorioTarifa.ObtenerListado();
-            ViewBag.IDTarifa = listaTarifa;
-
-            var listaGiro = await _repositorioGiro.ObtenerListado();
-            ViewBag.IDGiro = listaGiro;
-
+            // Obtener los datos del contrato (usuario)
             var contrato = await _repositorioUsuario.ObtenerDetalleAsync(id);
             if (contrato == null)
             {
                 return NotFound();
             }
+
+            // Obtener los datos adicionales para las listas desplegables
+            ViewBag.IDCalle = await _repositoriocalle.ObtenerListado();
+            ViewBag.IDColonia = await _repositorioColonias.ObtenerListado();
+            ViewBag.IDComunidad = await _repositoriocomunidades.ObtenerListado();
+            ViewBag.IDMunicipio = await _repositorioMunicipio.ObtenerListado();
+            ViewBag.IDEstado = await _repositorioEstados.ObtenerListado();
+            ViewBag.IDPais = await _repositorioPaises.ObtenerListado();
+            ViewBag.IDTarifa = await _repositorioTarifa.ObtenerListado();
+            ViewBag.IDGiro = await _repositorioGiro.ObtenerListado();
+            ViewBag.IDMatcalle = await _repositorioMCalle.ObtenerListado();
+            ViewBag.IDMatbanqueta = await _RepositorioMBanqueta.ObtenerListado();
+            ViewBag.IDMattoma = await _repositorioMToma.ObtenerListado();
 
             return View(contrato);
         }
@@ -147,10 +236,53 @@ namespace AQUA_CORE.Controllers.Padron
         [HttpPost]
         public async Task<IActionResult> Edit(int id, Usuario contrato)
         {
-           
-                await _repositorioUsuario.ModificarAsync(contrato);
-                return RedirectToAction("Index");
+            // Obtener las listas desplegables
+            ViewBag.IDCalle = await _repositoriocalle.ObtenerListado();
+            ViewBag.IDColonia = await _repositorioColonias.ObtenerListado();
+            ViewBag.IDComunidad = await _repositoriocomunidades.ObtenerListado();
+            ViewBag.IDMunicipio = await _repositorioMunicipio.ObtenerListado();
+            ViewBag.IDEstado = await _repositorioEstados.ObtenerListado();
+            ViewBag.IDPais = await _repositorioPaises.ObtenerListado();
+            ViewBag.IDTarifa = await _repositorioTarifa.ObtenerListado();
+            ViewBag.IDGiro = await _repositorioGiro.ObtenerListado();
+            ViewBag.IDMatcalle = await _repositorioMCalle.ObtenerListado();
+            ViewBag.IDMatbanqueta = await _RepositorioMBanqueta.ObtenerListado();
+            ViewBag.IDMattoma = await _repositorioMToma.ObtenerListado();
 
+            // Establecer el estado del contrato
+            contrato.Status = "Activo";
+
+            // Modificar los datos del contrato
+            await _repositorioUsuario.ModificarAsync(contrato);
+
+            // Redirigir al índice después de la modificación
+            return RedirectToAction("Index");
+        }
+
+
+        public async Task<IActionResult> AsignarUbicacion(int id)
+        {
+            var contrato = await _repositorioUsuario.ObtenerDetalleAsync(id);
+
+            if (contrato == null)
+            {
+                return NotFound();
+            }
+
+            ViewBag.IDRegion = await _repositorioregion.ObtenerListado();
+            ViewBag.IDRuta = await _repositoriorutas.ObtenerListado();
+
+            return View(contrato);
+        }
+
+        // POST: contrato/Edit/5
+        [HttpPost]
+        public async Task<IActionResult> AsignarUbicacion(Usuario objUsuario)
+        {
+
+
+            await _repositorioUsuario.AsignarUbicacionAsync(objUsuario);
+            return RedirectToAction("Index");
         }
 
 
@@ -167,7 +299,11 @@ namespace AQUA_CORE.Controllers.Padron
             var pais = await _repositorioPaises.ObtenerDetalleAsync(usuarioDetalle.IDPais);
             var tarifa = await _repositorioTarifa.ObtenerDetalleAsynci(usuarioDetalle.IDTarifa);
             var giro = await _repositorioGiro.ObtenerDetalleAsync(usuarioDetalle.IDGiro);
-
+            var mcalle = await _repositorioMCalle.ObtenerDetalleAsync(usuarioDetalle.IDMatcalle);
+            var banqueta = await _RepositorioMBanqueta.ObtenerDetalleAsync(usuarioDetalle.IDMatbanqueta);
+            var toma = await _repositorioMToma.ObtenerDetalleAsync(usuarioDetalle.IDMattoma);
+            var region = await _repositorioregion.ObtenerDetalleAsync(usuarioDetalle.IDGiro);
+            var ruta = await _repositoriorutas.ObtenerDetalleAsync(usuarioDetalle.IDRuta);
 
             ViewBag.Calle = calle.Nombre;
             ViewBag.Colonia = colonia.NomAsentamiento;
@@ -177,6 +313,30 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.Pais = pais.Pais;
             ViewBag.Tarifa = tarifa.descripcion_Tarifa;
             ViewBag.Giro = giro.codgir;
+            ViewBag.MCalle = mcalle.material;
+            ViewBag.MBanqueta = banqueta.material;
+            ViewBag.MToma = toma.material;
+           
+            if (region == null)
+            {
+                ViewBag.Region = "";
+            }
+            else
+            {
+                ViewBag.Region = region.Region;
+            }
+            if (ruta == null)
+            {
+                ViewBag.Ruta = "";
+            }
+            else
+            {
+                ViewBag.Ruta = ruta.Ruta;
+            }
+
+
+            ViewBag.calle = calle.Nombre;
+            ViewData["calle2"] = calle.Nombre;
 
             if (usuarioDetalle == null)
             {
@@ -205,6 +365,8 @@ namespace AQUA_CORE.Controllers.Padron
             return View(contrato);
         }
 
+        
+
         // POST: ListadoContrato/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
@@ -226,6 +388,195 @@ namespace AQUA_CORE.Controllers.Padron
                 return View("Error");
             }
         }
+
+        [HttpGet]
+        public async Task<IActionResult>PedirFechas()
+        {
+            // Crear una instancia de Intervalodefecha con valores predefinidos
+            Intervalodefecha intervalo = new Intervalodefecha
+            {
+                Fechainicio = DateTime.Now.AddDays(-7),               // Fecha actual para Fechainicio
+                Fechafinal = DateTime.Now   // Fecha actual + 7 días para Fechafinal
+            };
+
+            // Pasar el modelo a la vista
+            return View(intervalo);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult>PedirFechas(Intervalodefecha intervalo)
+        {
+            if (ModelState.IsValid)
+            {
+                // Obtener las solicitudes basadas en el intervalo de fechas
+                List<VUsuario> usuario = (List<VUsuario>)await _repositorioUsuario.ObtenerListadovfechas(intervalo.Fechainicio, intervalo.Fechafinal);
+
+                string TITULODELFILTRO = "FECHA DE INICIO: " + intervalo.Fechainicio.ToShortDateString() + "  FECHA FINAL: " + intervalo.Fechafinal.ToShortDateString();
+                // Generar el archivo PDF y retornarlo para su descarga
+                byte[] pdfBytes = await GenerarListadoAsync(usuario, TITULODELFILTRO);
+
+                // Retornar el PDF para su descarga en el navegador
+                return File(pdfBytes, "application/pdf", "ListadoUsuario.pdf");
+            }
+
+            // Si el modelo no es válido, volver a mostrar la vista
+            return View(intervalo);
+        }
+
+
+        private async Task<byte[]> GenerarListadoAsync(List<VUsuario> usuario, string FILTRO)
+        {
+            using (MemoryStream ms = new MemoryStream())
+            {
+                PdfWriter writer = new PdfWriter(ms);
+                PdfDocument pdf = new PdfDocument(writer);
+                Document document = new Document(pdf, iText.Kernel.Geom.PageSize.LETTER);
+
+                // Ajustar márgenes
+                document.SetMargins(50, 50, 70, 50);
+
+                // Definir el tamaño de la fuente
+                PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+                float fontSize12 = 12;
+                float fontSize10 = 10;
+                float fontSize8 = 8;
+                float fontSize7 = 7;
+                float fontSize5 = 5;
+
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+
+                if (datosEmpresa.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
+                {
+                    return null; // Si no hay logo, no generamos el PDF
+                }
+
+                // Agregar el logo
+                ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
+                Image imagen = new Image(imageData);
+                imagen.ScaleToFit(100, 70);
+                imagen.SetFixedPosition(1, 20, 670);
+                document.Add(imagen);
+
+                ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
+                DeviceRgb ColordeReporte = new DeviceRgb(color.Red, color.Green, color.Blue);
+
+
+
+                // Crear una tabla con una columna
+                Table tableEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
+
+                // Agregar los encabezados de esta tabla en particular
+                Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell);
+
+                Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.DomicilioEmpresa}, {datosEmpresa.ColoniaEmpresa}, {datosEmpresa.CodPostalEmpresa}, {datosEmpresa.PoblacionEmpresa}").SetFont(font).SetFontSize(fontSize10).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell2);
+
+                Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell3);
+
+                // Se crea un contenedor al que se agrega la tabla y después se agrega el contenedor al documento
+                //  Div divEnc = new Div().Add(tableEncabezado);
+                // divEnc.SetFixedPosition(160, 680, 450); // X, Y, Width (ajustar según sea necesario)
+
+                document.Add(tableEncabezado);
+                // Definir tamaños de fuente
+
+
+
+                // Crear la tabla del título
+                Table tableTitulo = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1 })).UseAllAvailableWidth();
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph("").SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER));
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph("Listado de Factibilidades").SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER));
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph("").SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER));
+                String fechaActual = DateTime.Now.ToLongDateString();
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph(FILTRO).SetFont(font).SetFontSize(fontSize5).SetTextAlignment(TextAlignment.LEFT)).SetBorder(Border.NO_BORDER));
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph("").SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER));
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph($"Fecha de impresión: {fechaActual}").SetFont(font).SetFontSize(fontSize7).SetTextAlignment(TextAlignment.LEFT)).SetBorder(Border.NO_BORDER));
+
+
+                // Agregar el título al documento
+                //  Div divTit = new Div().Add(tableTitulo).SetFixedPosition(20, 640, 600);
+                document.Add(tableTitulo);
+
+                // Crear la tabla para el listado de solicitudes
+                Table table = new Table(UnitValue.CreatePointArray(new float[] { 40, 120, 100, 90, 50, 40 }))
+                    .SetMarginLeft(10)
+                    .SetMarginRight(10)
+                    .SetMarginTop(10)
+                    .UseAllAvailableWidth();
+
+                // Encabezados
+                Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
+                    .SetFont(font).SetFontSize(fontSize7).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NO")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NOMBRE")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NOMBRE ASENTAMIENTO")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("COMUNIDAD")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("FECHA")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("Status")));
+
+                int totalRegistros = usuario.Count;
+                var conteoPorEstado = usuario.GroupBy(s => s.Status)
+                                                 .Select(g => new { Status = g.Key, Conteo = g.Count() })
+                                                 .ToList();
+                // Llenar las filas con los datos
+                foreach (var Usuario in usuario)
+                {
+
+
+                    table.AddCell(new Cell().Add(new Paragraph(Usuario.IDUsuario.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(Usuario.NOMBRE.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(Usuario.NombreAsentamiento).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(Usuario.Comunidad).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(Usuario.Fecha.ToShortDateString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(Usuario.Status).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+
+                    table.StartNewRow();
+                }
+                document.Add(table);
+
+                Table resumenTable = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1 })).UseAllAvailableWidth();
+                resumenTable.AddHeaderCell(new Cell(1, 2).Add(new Paragraph("Resumen").SetFont(font).SetFontSize(fontSize7).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBackgroundColor(ColordeReporte).SetFontColor(ColorConstants.WHITE));
+                resumenTable.AddCell(new Cell().Add(new Paragraph("Total de Registros:").SetFont(font).SetFontSize(fontSize7)));
+                resumenTable.AddCell(new Cell().Add(new Paragraph(totalRegistros.ToString()).SetFont(font).SetFontSize(fontSize7)));
+
+                // Agregar la tabla de resumen al documento
+                document.Add(resumenTable);
+
+                // **Tabla de resumen (Conteo por Estado)**
+                Table estadoTable = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1 })).UseAllAvailableWidth();
+                estadoTable.AddHeaderCell(new Cell(1, 2).Add(new Paragraph("Conteo por Estado").SetFont(font).SetFontSize(fontSize7).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBackgroundColor(ColordeReporte).SetFontColor(ColorConstants.WHITE));
+
+                // Añadir las filas del conteo por estado
+                foreach (var item in conteoPorEstado)
+                {
+                    estadoTable.AddCell(new Cell().Add(new Paragraph(item.Status).SetFont(font).SetFontSize(fontSize7)));
+                    estadoTable.AddCell(new Cell().Add(new Paragraph(item.Conteo.ToString()).SetFont(font).SetFontSize(fontSize7)));
+                }
+
+                // Agregar la tabla de conteo por estado al documento
+                document.Add(estadoTable);
+
+                // Agregar la tabla al documento
+
+                document.Close();
+
+                // Retornar el PDF como un arreglo de bytes
+                return ms.ToArray();
+            }
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> Rutasxregion(int idregion)
+        {
+            var region = await _repositorioregion.ObtenerDetalleAsync(idregion);
+            var datos = await _repositorioregion.ObtenerRutasxRegion(region.Region);
+            return Json(datos);
+        }
+
 
 
         public async Task<IActionResult> ImprimirCatalogoExcel()

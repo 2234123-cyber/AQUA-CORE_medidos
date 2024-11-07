@@ -14,7 +14,7 @@ using iText.Kernel.Events;
 using iText.Kernel.Geom;
 using AQUA_CORE.Controllers;
 using AQUA_CORE.Models.Clientes;
-using AQUA_CORE.Models.Solicitud;
+
 using AQUA_CORE.Models.Compras;
 using Microsoft.AspNetCore.Components;
 using OfficeOpenXml;

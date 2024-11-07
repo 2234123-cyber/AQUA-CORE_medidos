@@ -111,6 +111,8 @@ namespace AQUA_CORE.Models
         [DisplayName("Longitud")]
         public decimal longitud { get; set; }
 
+        public string googlemapapikey { get; set; }
+
     }
 }
 

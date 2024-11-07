@@ -5,12 +5,14 @@ namespace AQUA_CORE.Models.Padron;
 
     public class Usuario
     {
-        public int IDUsuario { get; set; }
+    internal object Estado;
 
-        [Display(Name = "necesitas una cuenta")]
+    public int IDUsuario { get; set; }
+
+        [Display(Name = "Cuenta")]
         public int cuenta { get; set; }
 
-        [Display(Name = "Coloca un nombre")]
+        [Display(Name = "Nombre")]
         public string NOMBRE { get; set; }
 
         [Display(Name = "Calle")]
@@ -26,7 +28,6 @@ namespace AQUA_CORE.Models.Padron;
 
 
         [Display(Name = "Estado")]
-
         public int IDEstado { get; set; }
 
 
@@ -49,7 +50,8 @@ namespace AQUA_CORE.Models.Padron;
         [Display(Name = "Num Interior")]
         public string Numint { get; set; }
 
-        public string referencias { get; set; }
+    [Display(Name = "referencias")]
+    public string referencias { get; set; }
 
         public string Telefono { get; set; }
 
@@ -60,36 +62,63 @@ namespace AQUA_CORE.Models.Padron;
 
         [Display(Name = "Contraseña")]
         public string password { get; set; }
+
         [Display(Name = "Pregunta Secreta")]
         public string pregsect { get; set; }
 
-        public string ressect { get; set; }
-
+    [Display(Name = "Respuesta Secreta")]
+    public string ressect { get; set; }
 
         public string IDUser { get; set; }
 
         public int numlec { get; set; }
 
-        public int? IDRegion { get; set; }
+    [Display(Name = "Region")]
+    public int IDRegion { get; set; }
+    
+    [Display(Name = "Region")]
+    public string Region { get; set; }
 
-        public int? IDRuta { get; set; }
+    [Display(Name = "Ruta")]
+    public int IDRuta { get; set; }
+    
+    [Display(Name = "Ruta")]
+    public string Ruta { get; set; }
 
-        public int Manzana { get; set; }
 
-        public int Lote { get; set; }
+    [Display(Name = "Manzana")]
+    public int Manzana { get; set; }
 
-        public string Ubicacion { get; set; }
+    [Display(Name = "Lote")]
+    public int Lote { get; set; }
+    
 
-        public int IDMatcalle { get; set; }
+    [StringLength(255)]
+    [Display(Name = "Ubicacion")]
+    public string Ubicacion { get; set; }
 
-        public int IDMatbanqueta { get; set; }
+    [Display(Name = "calle")]
+    public int IDMatcalle { get; set; }
+    [Display(Name = "Banqueta")]
+    public int IDMatbanqueta { get; set; }
 
-        public int IDMattoma { get; set; }
+    [Display(Name = "Toma")]
+    public int IDMattoma { get; set; }
 
-        public int altoconsumidor { get; set; }
+    [Display(Name = "Alto Consumidor")]
+    public bool altoconsumidor { get; set; }
+
 
     [Display(Name = "Status")]
     public string Status { get; set; }
+    [Display(Name = "latitud")]
+    public decimal latitud { get; set; }
+
+    [Display(Name = "longitud")]
+    public decimal longitud { get; set; }
+    [Required]
+    [Display(Name = "Fecha")]
+    public DateTime Fecha { get; set; }
 }
     public class VUsuario
     {
@@ -161,7 +190,7 @@ namespace AQUA_CORE.Models.Padron;
         public string pregsect { get; set; } // Pregunta de seguridad
 
         [StringLength(255)]
-        public string ASressect { get; set; } // Respuesta de seguridad
+        public string ressect { get; set; } // Respuesta de seguridad
 
         public string IDUser { get; set; } // ID del usuario en la tabla 'user'
 
@@ -169,8 +198,60 @@ namespace AQUA_CORE.Models.Padron;
 
         public int Numlec { get; set; } // Número de lecturas
 
+    [Display(Name = "Region")]
+    public int IDRegion { get; set; }
+
+    public string Region { get; set; }
+
     [Display(Name = "Status")]
     public string Status { get; set; }
+
+
+    [Display(Name = "Ruta")]
+    public int IDRuta { get; set; }
+
+    [StringLength(20)]
+    [Display(Name = "Ruta")]
+    public string Ruta { get; set; }
+
+
+    [Display(Name = "Manzana")]
+    public int Manzana { get; set; }
+
+    [Display(Name = "Lote")]
+    public int Lote { get; set; }
+
+    [StringLength(255)]
+    [Display(Name = "Ubicacion")]
+    public string Ubicacion { get; set; }
+
+    [Display(Name = "latitud")]
+    public decimal latitud { get; set; }
+
+    [Display(Name = "longitud")]
+    public decimal longitud { get; set; }
+
+
+    [Display(Name = "Alto consumiddor")]
+    public bool altoconsumidor { get; set; }
+
+    public int IDMatcalle { get; set; }
+
+    [StringLength(255)]
+    public string Calle { get; set; }
+
+    public int IDMatbanqueta { get; set; }
+
+    [StringLength(255)]
+    public string Banqueta { get; set; }
+
+    public int IDMattoma { get; set; }
+
+    [StringLength(255)]
+    public string Toma { get; set; }
+    [Required]
+    [Display(Name = "Fecha")]
+    public DateTime Fecha { get; set; }
 }
 
 

@@ -1,0 +1,48 @@
+﻿
+    @model AQUA_CORE.ViewsModels.Pedirnombre
+
+    @{
+        ViewData["Title"] = "PedirNom";
+        Layout = "~/Views/shared/Padron.cshtml";
+    }
+<div style="margin-left:10px;margin-right:10px">
+    <div class="card-mt">
+        <div class="card-header">Cambio de Nombre</div>
+        <div class="card-body">
+
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="PedirNom" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+              <input name="Id" Id="Id" value="@Model.Id" type="hidden" />
+
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="Nombre" class="control-label">Nombre</label>
+                    <input asp-for="Nombre" class="form-control" placeholder="Ingresa el Nuevo Nombre" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                     <input type="hidden" asp-for="Id" name="Id" id="Id" value="Id" />
+                </div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Motivo" class="control-label">Descripcion</label>
+                            <input asp-for="Motivo" class="form-control" placeholder="Ingresa el motivo del cambio" />
+                            <span asp-validation-for="Motivo" class="text-danger"></span>
+                            <input type="hidden" asp-for="Id" name="Id" Id="Id" value="Id" />
+                        </div>
+
+                        <input type="submit" value="Grabar" class="btn btn-primary" />
+
+                      </form>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+        /*se hace uso de la librería JQuery*/
+    }
+}

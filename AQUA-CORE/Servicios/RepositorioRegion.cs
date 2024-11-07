@@ -24,9 +24,9 @@ namespace AQUA_CORE.Servicios
 
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Regiones> comunidades, string nombreEmpresa);
 
-        Task<string> ObtenerNombreRutaPorRegionAsync(string claveRegion);
+        Task<string> ObtenerNombreRegionAsync(string claveRegion);
 
-
+        Task<List<Rutas>> ObtenerRutasxRegion(string nombrederegion);
     }
 
     public class RepositorioRegion : IRepositorioRegion
@@ -227,6 +227,55 @@ namespace AQUA_CORE.Servicios
             return regionDetalle;
         }
 
+        public async Task<List<Rutas>> ObtenerRutasxRegion(string nombrederegion)
+        {
+            List<Rutas> listado = new List<Rutas>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vrutas where region=@region order by Ruta"; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@region",nombrederegion);
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                Rutas ruta = new Rutas
+                                {
+                                    id_ruta = (int)reader["id_ruta"],
+                                    claveruta = (string)reader["claveruta"],
+                                    Ruta = (string)reader["Ruta"],
+                                    id_region = (int)reader["id_region"],
+                                    TomaLec = (string)reader["TomaLec"],
+                                    Captura = (string)reader["Captura"],
+                                    Calculo = (string)reader["Calculo"],
+                                    Aplicacion = (string)reader["Aplicacion"],
+                                    Cierre = (string)reader["Cierre"]
+                                };
+
+                                listado.Add(ruta);
+                            }
+
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
 
         public async Task EliminarAsync(int idregion)
         {
@@ -347,7 +396,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        public async Task<string> ObtenerNombreRutaPorRegionAsync(string claveRegion)
+        public async Task<string> ObtenerNombreRegionAsync(string claveRegion)
         {
             string nombreRegion = string.Empty;
 

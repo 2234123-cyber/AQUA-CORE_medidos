@@ -59,13 +59,14 @@ namespace AQUA_CORE.Servicios
                                 Rutas objRutas = new Rutas
                                 {
                                     id_ruta = (int)reader["id_ruta"],
+                                    claveruta = reader["claveruta"] as string,
                                     Ruta = (string)reader["Ruta"],
                                     id_region = (int)reader["id_region"],
-                                    TomaLec = (TomaLecEnum)Enum.Parse(typeof(TomaLecEnum), (string)reader["TomaLec"]),
-                                    Captura = (CapturaEnum)Enum.Parse(typeof(CapturaEnum), (string)reader["Captura"]),
-                                    Calculo = (CalculoEnum)Enum.Parse(typeof(CalculoEnum), (string)reader["Calculo"]),
-                                    Aplicacion = (AplicacionEnum)Enum.Parse(typeof(AplicacionEnum), (string)reader["Aplicacion"]),
-                                    Cierre = (CierreEnum)Enum.Parse(typeof(CierreEnum), (string)reader["Cierre"])
+                                    TomaLec =  (string)reader["TomaLec"],
+                                    Captura =  (string)reader["Captura"],
+                                    Calculo =  (string)reader["Calculo"],
+                                    Aplicacion = (string)reader["Aplicacion"],
+                                    Cierre =  (string)reader["Cierre"]
                                     
                                 };
 
@@ -94,7 +95,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM rutas order by "; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM rutas order by id_region,claveruta "; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -145,7 +146,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vrutas"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM vrutas order by Region,claveruta"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -157,7 +158,9 @@ namespace AQUA_CORE.Servicios
                                 {
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
                                     id_ruta = (int)reader["id_ruta"],
+                                    claveruta = (string)reader["claveruta"],
                                     Ruta = (string)reader["Ruta"],
+                                    id_region = (int)reader["id_region"],
                                     REGION = (string)reader["REGION"],
                                     TomaLec = (vTomaLecEnum)Enum.Parse(typeof(vTomaLecEnum), (string)reader["TomaLec"]),
                                     Captura = (vCapturaEnum)Enum.Parse(typeof(vCapturaEnum), (string)reader["Captura"]),
@@ -205,6 +208,7 @@ namespace AQUA_CORE.Servicios
                                 ruta.Add(new vrutas
                                 {
                                     id_ruta = (int)reader["id_ruta"],
+                                    claveruta = (string)reader["claveruta"],
                                     Ruta = (string)reader["Ruta"],
                                     REGION = (string)reader["REGION"],
                                     TomaLec = (vTomaLecEnum)Enum.Parse(typeof(vTomaLecEnum), (string)reader["TomaLec"]),
@@ -235,18 +239,19 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO rutas (Ruta, id_region, TomaLec, Captura, Calculo, Aplicacion, Cierre) VALUES (@Value2, @Value3, @Value4, @Value5, @Value6, @Value7, @Value8)";
+                string insertQuery = "INSERT INTO rutas (Ruta, id_region, claveruta, TomaLec, Captura, Calculo, Aplicacion, Cierre) VALUES (@Value2, @Value3,@claveruta, @Value4, @Value5, @Value6, @Value7, @Value8)";
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
                     // Convertir enums a string
                     insertCommand.Parameters.AddWithValue("@Value2", objRutas.Ruta);
+                    insertCommand.Parameters.AddWithValue("@claveruta", objRutas.claveruta);
                     insertCommand.Parameters.AddWithValue("@Value3", objRutas.id_region);
-                    insertCommand.Parameters.AddWithValue("@Value4", objRutas.TomaLec.ToString()); // Convertir a string asi se asegura que se inserten los datos correctamente
-                    insertCommand.Parameters.AddWithValue("@Value5", objRutas.Captura.ToString());  
-                    insertCommand.Parameters.AddWithValue("@Value6", objRutas.Calculo.ToString());  
-                    insertCommand.Parameters.AddWithValue("@Value7", objRutas.Aplicacion.ToString());
-                    insertCommand.Parameters.AddWithValue("@Value8", objRutas.Cierre.ToString()); 
+                    insertCommand.Parameters.AddWithValue("@Value4", "N"); // Convertir a string asi se asegura que se inserten los datos correctamente
+                    insertCommand.Parameters.AddWithValue("@Value5","N");  
+                    insertCommand.Parameters.AddWithValue("@Value6","N");  
+                    insertCommand.Parameters.AddWithValue("@Value7","N");
+                    insertCommand.Parameters.AddWithValue("@Value8","N"); 
 
                     await insertCommand.ExecuteNonQueryAsync();
                 }
@@ -261,20 +266,21 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE rutas SET Ruta = @Value2, id_region = @Value3, TomaLec = @Value4,Captura = @Value5, Calculo = @Value6,Aplicacion = @Value7, Cierre = @Value8 WHERE id_ruta = @Value1";
+                    string updateQuery = "UPDATE rutas SET Ruta = @Value2, id_region = @Value3, claveruta=@claveruta, TomaLec = @Value4,Captura = @Value5, Calculo = @Value6,Aplicacion = @Value7, Cierre = @Value8 WHERE id_ruta = @Value1";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
 
                         updateCommand.Parameters.AddWithValue("@Value1", objRutas.id_ruta);
+                        updateCommand.Parameters.AddWithValue("@claveruta", objRutas.claveruta);
                         updateCommand.Parameters.AddWithValue("@Value2", objRutas.Ruta);
-                        updateCommand.Parameters.AddWithValue("@Value3", objRutas.id_region.ToString());
-                        updateCommand.Parameters.AddWithValue("@Value4", objRutas.TomaLec.ToString());
-                        updateCommand.Parameters.AddWithValue("@Value5", objRutas.Captura.ToString());
-                        updateCommand.Parameters.AddWithValue("@Value6", objRutas.Calculo.ToString());
-                        updateCommand.Parameters.AddWithValue("@Value7", objRutas.Aplicacion.ToString());
-                        updateCommand.Parameters.AddWithValue("@Value8", objRutas.Cierre.ToString());
+                        updateCommand.Parameters.AddWithValue("@Value3", objRutas.id_region);
+                        updateCommand.Parameters.AddWithValue("@Value4", objRutas.TomaLec);
+                        updateCommand.Parameters.AddWithValue("@Value5", objRutas.Captura);
+                        updateCommand.Parameters.AddWithValue("@Value6", objRutas.Calculo);
+                        updateCommand.Parameters.AddWithValue("@Value7", objRutas.Aplicacion);
+                        updateCommand.Parameters.AddWithValue("@Value8", objRutas.Cierre);
 
 
 
@@ -336,12 +342,13 @@ namespace AQUA_CORE.Servicios
                                 {
                                     id_ruta = (int)reader["id_ruta"],
                                     Ruta = (string)reader["Ruta"],
+                                    claveruta = (string)reader["claveruta"],
                                     id_region = (int)reader["id_region"],
-                                    TomaLec = (TomaLecEnum)Enum.Parse(typeof(TomaLecEnum), (string)reader["TomaLec"]),
-                                    Captura = (CapturaEnum)Enum.Parse(typeof(CapturaEnum), (string)reader["Captura"]),
-                                    Calculo = (CalculoEnum)Enum.Parse(typeof(CalculoEnum), (string)reader["Calculo"]),
-                                    Aplicacion = (AplicacionEnum)Enum.Parse(typeof(AplicacionEnum), (string)reader["Aplicacion"]),
-                                    Cierre = (CierreEnum)Enum.Parse(typeof(CierreEnum), (string)reader["Cierre"]),
+                                    TomaLec = (string)reader["TomaLec"],
+                                    Captura = (string)reader["Captura"],
+                                    Calculo = (string)reader["Calculo"],
+                                    Aplicacion =  (string)reader["Aplicacion"],
+                                    Cierre =     (string)reader["Cierre"],
                                     
                                 };
                             }
@@ -397,13 +404,14 @@ namespace AQUA_CORE.Servicios
 
                     // Encabezados de columnas
                     worksheet.Cells[5, 1].Value = "ID Ruta";
-                    worksheet.Cells[5, 2].Value = "Ruta";
-                    worksheet.Cells[5, 3].Value = "Región";
-                    worksheet.Cells[5, 4].Value = "Toma de Lectura";
-                    worksheet.Cells[5, 5].Value = "Captura";
-                    worksheet.Cells[5, 6].Value = "Calculo";
-                    worksheet.Cells[5, 7].Value = "Aplicación";
-                    worksheet.Cells[5, 8].Value = "Cierre";
+                    worksheet.Cells[5, 2].Value = "Clave";
+                    worksheet.Cells[5, 3].Value = "Ruta";
+                    worksheet.Cells[5, 4].Value = "Región";
+                    worksheet.Cells[5, 5].Value = "Toma de Lectura";
+                    worksheet.Cells[5, 6].Value = "Captura";
+                    worksheet.Cells[5, 7].Value = "Calculo";
+                    worksheet.Cells[5, 8].Value = "Aplicación";
+                    worksheet.Cells[5, 9].Value = "Cierre";
 
                     // Establecer estilo para el encabezado
                     using (var range = worksheet.Cells["A5:H5"])
@@ -421,13 +429,14 @@ namespace AQUA_CORE.Servicios
                     foreach (var ruta in rutas)
                     {
                         worksheet.Cells[row, 1].Value = ruta.id_ruta;
-                        worksheet.Cells[row, 2].Value = ruta.Ruta;
-                        worksheet.Cells[row, 3].Value = ruta.REGION;
-                        worksheet.Cells[row, 4].Value = ruta.TomaLec;
-                        worksheet.Cells[row, 5].Value = ruta.Captura;
-                        worksheet.Cells[row, 6].Value = ruta.Calculo;
-                        worksheet.Cells[row, 7].Value = ruta.Aplicacion;
-                        worksheet.Cells[row, 8].Value = ruta.Cierre;
+                        worksheet.Cells[row, 2].Value = ruta.claveruta;
+                        worksheet.Cells[row, 3].Value = ruta.Ruta;
+                        worksheet.Cells[row, 4].Value = ruta.REGION;
+                        worksheet.Cells[row, 5].Value = ruta.TomaLec;
+                        worksheet.Cells[row, 6].Value = ruta.Captura;
+                        worksheet.Cells[row, 7].Value = ruta.Calculo;
+                        worksheet.Cells[row, 8].Value = ruta.Aplicacion;
+                        worksheet.Cells[row, 9].Value = ruta.Cierre;
 
                         row++;
                     }

@@ -20,9 +20,10 @@
                <table class="table-vigma" width="100%">
                         <thead class="table-dark" width: 100%;>
                     <tr>
-                
+                                <th>Región</th>
+                        <th>Clave</th>
                         <th>Ruta</th>
-                        <th>ID Región</th>
+                        
                         <th>Toma Lectura</th>
                         <th>Captura</th>
                         <th>Cálculo</th>
@@ -36,9 +37,10 @@
                     @foreach (var item in Model)
                     {
                         <tr>
-                    
+                                <td>@Html.DisplayFor(modelItem => item.REGION)</td>
+                                <td>@Html.DisplayFor(modelItem => item.claveruta)</td>
                             <td>@Html.DisplayFor(modelItem => item.Ruta)</td>
-                            <td>@Html.DisplayFor(modelItem => item.REGION)</td>
+                            
                             <td>@Html.DisplayFor(modelItem => item.TomaLec)</td>
                             <td>@Html.DisplayFor(modelItem => item.Captura)</td>
                             <td>@Html.DisplayFor(modelItem => item.Calculo)</td>

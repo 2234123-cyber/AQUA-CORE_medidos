@@ -42,30 +42,25 @@ namespace AQUA_CORE.Controllers
             return View();
         }
 
-        // POST: Cajas/Create
-        [HttpPost]
+		// POST: DescuentosController/Create
+		[HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(C_cajas modeloCaja)
-        {
-            if (!ModelState.IsValid)
-            {
-                return View(modeloCaja);
-            }
-
-            try
-            {
-                await _repositorioCajas.CrearAsync(modeloCaja);
-                Console.WriteLine("Caja creada correctamente");
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error al crear caja: {ex.Message}");
-                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
-                return View(modeloCaja);
-            }
-
-            return RedirectToAction("Index");
-        }
+        public async Task<IActionResult> Create(C_cajas caja)
+		{
+			try
+			{
+				
+					await _repositorioCajas.CrearAsync(caja);
+					return RedirectToAction(nameof(Index));
+				
+				
+			}
+			catch (Exception ex)
+			{
+				ModelState.AddModelError("", $"Error al crear la caja: {ex.Message}");
+				return View(caja);
+			}
+		}
 
         // GET: Cajas/Edit/5
         public async Task<IActionResult> Edit(int id)
@@ -84,75 +79,42 @@ namespace AQUA_CORE.Controllers
             return View(caja);
         }
 
-        // POST: Cajas/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, C_cajas modeloCaja)
-        {
-            if (id != modeloCaja.IDCajas)
-            {
-                return NotFound();
-            }
+		// POST: DescuentosController/Edit/5
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		public async Task<IActionResult> Edit(int id, C_cajas caja)
+		{
+			try
+			{
+				if (id != caja.IDCajas)
+				{
+					return NotFound();
+				}
 
-            if (!ModelState.IsValid)
-            {
-                return View(modeloCaja);
-            }
+				if (ModelState.IsValid)
+				{
+					await _repositorioCajas.ModificarAsync(caja);
+					return RedirectToAction(nameof(Index));
+				}
+				return View(caja);
+			}
+			catch (Exception ex)
+			{
+				ModelState.AddModelError("", $"Error al editar la caja : {ex.Message}");
+				return View(caja);
+			}
+		}
 
-            try
-            {
-                await _repositorioCajas.ModificarAsync(modeloCaja);
-                return RedirectToAction(nameof(Index));
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al editar la caja: {ex.Message}";
-                return View(modeloCaja);
-            }
-        }
-
-        // GET: Cajas/Details/5
-        public async Task<IActionResult> Details(int id)
-        {
-            if (id == 0)
-            {
-                return NotFound();
-            }
-
-            var caja = await _repositorioCajas.ObtenerDetalleAsync(id);
-            if (caja == null)
-            {
-                return NotFound();
-            }
-
-            return View(caja);
-        }
-
-        // GET: Cajas/Delete/5
-        public async Task<IActionResult> Deleted(int id)
-        {
-            if (id == 0)
-            {
-                return NotFound();
-            }
-
-            try
-            {
-                var caja = await _repositorioCajas.ObtenerDetalleAsync(id);
-                if (caja == null)
-                {
-                    return NotFound();
-                }
-
-                await _repositorioCajas.EliminarAsync(id);
-                return RedirectToAction(nameof(Index));
-            }
-            catch (Exception ex)
-            {
-                ViewBag.ErrorMessage = $"Error al intentar cargar la caja para eliminación: {ex.Message}";
-                return View("Error");
-            }
-        }
+		// GET: DescuentosController/Delete/5
+		public async Task<IActionResult> Delete(int id)
+		{
+			var caja = await _repositorioCajas.ObtenerDetalleAsync(id);
+			if (caja == null)
+			{
+				return NotFound();
+			}
+			return View(caja);
+		}
 
         // POST: Cajas/Delete/5
         [HttpPost, ActionName("Delete")]
