@@ -165,7 +165,7 @@ namespace AQUA_CORE.Controllers.Almacenes
             try
             {
                 // Usamos el método ObtenerComboAsync para obtener la lista de almacenes
-                var almacenes = await _repositorioAlmacenes.ObtenerComboAsync(0); // 0 es el id por defecto, o puedes pasarlo dinámicamente si lo necesitas
+                var almacenes = await _repositorioAlmacenes.ObtenerComboAsync(0); // 0 es el id por defecto
 
                 // Verifica que la lista de almacenes no esté vacía
                 if (almacenes == null || !almacenes.Any())
@@ -176,8 +176,8 @@ namespace AQUA_CORE.Controllers.Almacenes
 
                 var modelo = new GenerarReporteExcel
                 {
-                    ItemsList = new SelectList(almacenes, "Value", "Text"), // Asignamos la lista de almacenes al modelo
-                    selectedData = null // Inicializa con valor nulo, o puedes asignar un valor predeterminado
+                    ItemsList = new SelectList(almacenes, "Value", "Text"), 
+                    selectedData = null // Inicializa con valor nulo
                 };
 
                 return View(modelo);
@@ -270,13 +270,13 @@ namespace AQUA_CORE.Controllers.Almacenes
         {
             try
             {
-                // Obtener el nombre completo del estado a partir de la clave
+                // Obtener el nombre completo del almacen a partir del id
                 string nombrealmacen = await _repositorioAlmacenes.ObtenerNombreAlmacenPorInventarioAsync(selectedData);
 
-                // se utiliza el nombre completo del estado para obtener los municipios
+                // se utiliza el nombre completo del inventario para obtener los almacenes
                 IEnumerable<vinventarioalmacen> municipiosPorRegion = await _RepositorioInventario.ObtenerInventarioPorAlmacenAsync(nombrealmacen);
 
-                // Verificar si se encontraron municipios
+                // Verificar si se encontraron almacenes
                 if (!municipiosPorRegion.Any())
                 {
                     throw new Exception($"No se encontraron : {nombrealmacen}");
@@ -285,7 +285,7 @@ namespace AQUA_CORE.Controllers.Almacenes
                 // Convertir a lista
                 List<vinventarioalmacen> listadoRuta = municipiosPorRegion.ToList();
 
-                // Generar el PDF con los municipios obtenidos
+                // Generar el PDF con los almacenes obtenidos
                 byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoRuta);
 
                 if (pdfBytes == null || pdfBytes.Length == 0)
