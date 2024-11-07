@@ -19,6 +19,8 @@ namespace AQUA_CORE.Servicios
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CAlmacenes> almacenes, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
+
+        Task<string> ObtenerNombreAlmacenPorInventarioAsync(string claveAlmacen);
     }
 
     public class RepositorioAlmacenes : IRepositorioAlmacenes
@@ -325,6 +327,34 @@ namespace AQUA_CORE.Servicios
             }
 
             return nombreEmpresa;
+        }
+
+
+
+        public async Task<string> ObtenerNombreAlmacenPorInventarioAsync(string claveAlmacen)
+        {
+            string nombreRegion = string.Empty;
+
+            using (var connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                string query = "SELECT Nombre_almacen FROM c_almacenes WHERE IDAlmacenes = @IDAlmacenes";
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@IDAlmacenes", claveAlmacen);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            nombreRegion = reader.GetString("Nombre_almacen");
+                        }
+                    }
+                }
+            }
+
+            return nombreRegion;
         }
 
 
