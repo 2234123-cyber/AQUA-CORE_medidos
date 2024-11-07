@@ -1,0 +1,42 @@
+﻿    @model AQUA_CORE.ViewsModels.quitar
+
+@{
+    ViewData["Title"] = "quitar";
+    Layout = "~/Views/shared/Padron.cshtml";
+}
+<div style="margin-left:10px;margin-right:10px">
+    <div class="card-mt">
+        <div class="card-header">Suspendido</div>
+        <div class="card-body">
+
+            <hr />
+            <div class="row">
+                <div class="col-md-4">
+                    <form asp-action="Quitar" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input name="id" id="id" value="@Model.id" type="hidden" />
+
+                      
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Motivo" class="control-label">Descripcion</label>
+                            <input asp-for="Motivo" class="form-control" placeholder="Ingresa el motivo de la Suspencion " />
+                            <span asp-validation-for="Motivo" class="text-danger"></span>
+                            <input type="hidden" asp-for="id" name="id" id="id" value="id" />
+                        </div>
+
+                        <input type="submit" value="Grabar" class="btn btn-primary" />
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+        /*se hace uso de la librería JQuery*/
+    }
+}

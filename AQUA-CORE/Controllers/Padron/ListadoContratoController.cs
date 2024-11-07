@@ -45,6 +45,9 @@ namespace AQUA_CORE.Controllers.Padron
         private readonly IRepositorioMCalle _repositorioMCalle;
         private readonly IRepositorioToma _repositorioMToma;
         private readonly IRepositorioBanqueta _RepositorioMBanqueta;
+        private readonly IRepositorioBitacora _RepositorioBitacora;
+        private int page;
+        private int pageSize;
 
         public ListadoContratoController(IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService,
             IRepositorioCalle repositoriocalle, IRepositorioColonias repositorioColonias, IRepositorioComunidades repositoriocomunidades, IRepositorioMunicipio repositorioMunicipio, IRepositorioEstados repositorioEstados,
@@ -131,8 +134,6 @@ namespace AQUA_CORE.Controllers.Padron
             var materialtoma = await _repositorioMToma.ObtenerListado();
             ViewBag.IDMattoma = materialtoma;
 
-            var listaBitacora = await _RepositorioBitacora.ObtenerListado();
-            ViewBag.IDbitacora = listaBitacora;
 
             var empresa = await _datosEmpresaService.ObtenerDatosAsync();
 
@@ -157,13 +158,13 @@ namespace AQUA_CORE.Controllers.Padron
 
         [HttpGet]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> PedirNom(int id)
+        public async Task<IActionResult> PedirNom(int Id)
         {
             try
-            { var usuario = await _repositorioUsuario.ObtenerDetalleAsync(id);
+            { var usuario = await _repositorioUsuario.ObtenerDetalleAsync(Id);
 
                 Pedirnombre pedir = new Pedirnombre();
-                pedir.id = id;
+                pedir.Id = Id;
                 pedir.Nombre = usuario.NOMBRE;
 
                 return View(pedir);
@@ -182,9 +183,9 @@ namespace AQUA_CORE.Controllers.Padron
         {
             try
             {
-                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(cambio.id);
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(cambio.Id);
 
-                await _repositorioUsuario.PedirNom(cambio.id, cambio.Nombre);
+                await _repositorioUsuario.PedirNom(cambio.Id, cambio.Nombre);
                 bitacora bit = new bitacora();
                 bit.Concepto = "Modifica el nombre Antes:" + usuario.NOMBRE + " Ahora:" + cambio.Nombre;
                 bit.Fecha = DateTime.Now;
@@ -199,9 +200,11 @@ namespace AQUA_CORE.Controllers.Padron
             {
                 ModelState.AddModelError("", $"Error al editar el descuento: {ex.Message}");
                 return RedirectToAction("Index");
+
+                //_repositorioBitacora.GuardarBitacora(bit)
             }
         }
-
+       
 
         // GET: ListadoContrato/Edit/5
         public async Task<IActionResult> Edit(int id)

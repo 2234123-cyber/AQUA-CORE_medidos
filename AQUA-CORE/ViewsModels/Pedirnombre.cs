@@ -4,7 +4,7 @@ namespace AQUA_CORE.ViewsModels
 {
     public class Pedirnombre
     {
-       public int id {  get; set; }
+       public int Id {  get; set; }
 
        public string Nombre { get; set; }
 

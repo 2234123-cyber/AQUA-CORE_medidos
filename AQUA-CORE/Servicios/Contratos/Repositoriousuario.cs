@@ -13,7 +13,8 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<VUsuario>> ObtenerListadov();
         Task<Usuario> ObtenerDetalleAsync(int idUsuario);
         Task ModificarAsync(Usuario objUsuario); 
-        Task PedirNom(int id, string Nombre);
+        Task PedirNom(int Id, string Nombre);
+        Task Quitar(int id, string Estad);
         Task EliminarAsync(int idUsuario);
         Task<IEnumerable<SelectListItem>> ObtenerComboListadoContratoAsync(int IDUsuario);
         Task<Usuario> ObtenerUsuarioPorCuenta(int id);
@@ -537,7 +538,7 @@ namespace AQUA_CORE.Servicios
             }
         }
 
-        public async Task PedirNom(int id, string Nombre)
+        public async Task PedirNom(int Id, string Nombre)
         {
             try
             {
@@ -549,10 +550,37 @@ namespace AQUA_CORE.Servicios
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                        updateCommand.Parameters.AddWithValue("@ID", id);
+                        updateCommand.Parameters.AddWithValue("@ID", Id);
   
                         updateCommand.Parameters.AddWithValue("@NOMBRE",Nombre);
                        
+
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al modificar el usuario: {ex.Message}");
+            }
+        }
+
+        public async Task Quitar(int id, string Estad)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string updateQuery = "UPDATE usuario SET  Estad = @Estad " +
+                                         "WHERE id = @id";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@id", id);
+
+                        updateCommand.Parameters.AddWithValue("@Estad", Estad);
+
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
