@@ -22,6 +22,7 @@ using iText.Layout.Properties;
 using Microsoft.AspNetCore.Mvc;
 using SIAAPI.Reportes;
 using System;
+using System.Diagnostics.Contracts;
 
 
 namespace AQUA_CORE.Controllers.Padron
@@ -75,30 +76,33 @@ namespace AQUA_CORE.Controllers.Padron
 
     }
 
-    // GET: ListadoContrato/Index
 
-    [HttpGet("ListadoContrato/Index")]
-        public async Task<IActionResult> Index(string searchstring)
+        [HttpGet("ListadoContrato/Index")]
+        public async Task<IActionResult> Index(string searchstring, int page = 1, int pageSize = 10)
         {
             ViewBag.searchstring = searchstring;
+
+            // Filtra la lista de contratos según el valor de búsqueda
             var contrato = string.IsNullOrEmpty(searchstring)
                 ? await _repositorioUsuario.ObtenerListadov()
                 : await _repositorioUsuario.ObtenerListadovxconcepto(searchstring);
 
-            // Paginación
-            int count = contrato.Count(); // Total number of elements
-            var elementosPag = contrato.Skip((page - 1) * pageSize).Take(pageSize);
+            // Paginación: selecciona los elementos para la página actual
+            var elementosPaginados = contrato.Skip((page - 1) * pageSize).Take(pageSize).ToList();
 
+            // Calcula el total de páginas
+            int count = contrato.Count();
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
 
-            return View(elementosPag);
+            return View(elementosPaginados);
         }
 
+    
 
 
-        // GET: ListadoContrato/Create
-        public async Task<IActionResult> Create()
+    // GET: ListadoContrato/Create
+    public async Task<IActionResult> Create()
         {
 
             var listaCalles = await _repositoriocalle.ObtenerListado();

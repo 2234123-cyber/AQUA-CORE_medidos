@@ -125,7 +125,7 @@ namespace AQUA_CORE.Servicios
                                     Telefono = reader["Telefono"] as string,
                                     Telefono2 = reader["Telefono2"] as string,
                                     email = reader["email"] as string,
-                                    password = reader["password"] as string ?? string.Empty,
+                                    password = reader["password"] as string,
                                     pregsect = reader["pregsect"] as string,
                                     ressect = reader["ressect"] as string,
                                     IDUser = reader["IDUser"] as string,
@@ -175,54 +175,57 @@ namespace AQUA_CORE.Servicios
                         {
                             while (await reader.ReadAsync())
                             {
-                                var VUsuario = new VUsuario
+                                 VUsuario usuario = new VUsuario
                                 {
-                                    IDUsuario = (int)reader["IDUsuario"],
-                                    cuenta = (int)reader["cuenta"],
-                                    NOMBRE = reader["NOMBRE"] as string,
-                                    IDCalle = (int)reader["IDCalle"],
-                                    Nombres = reader["Nombres"] as string,
-                                    IDColonia = (int)reader["IDColonia"],
-                                    NombreAsentamiento = reader["NombreAsentamiento"] as string,
-                                    IDComunidad = (int)reader["IDComunidad"],
-                                    Comunidad = reader["Comunidad"] as string,
-                                    IDMunicipio = (int)reader["IDMunicipio"],
-                                    Descripcion = reader["Descripcion"] as string,
-                                    IDEstado = (int)reader["IDEstado"],
-                                    Estado = reader["Estado"] as string,
-                                    IDPais = (int)reader["IDPais"],
-                                    Pais = reader["Pais"] as string,
-                                    Cp = reader["Cp"] as string,
-                                    numext = reader["numext"] as string,
-                                    numint = reader["numint"] as string,
-                                    referencias = reader["referencias"] as string,
-                                    telefono = reader["telefono"] as string,
-                                    TELEFONO2 = reader["TELEFONO2"] as string,
-                                    email = reader["email"] as string,
-                                    password = reader["password"] as string,
-                                    pregsect = reader["pregsect"] as string,
-                                    ressect = reader["ressect"] as string,
-                                    IDUser = reader["IDUser"] as string,
-                                    numlec = (int)reader["numlec"],
-                                    Numlec = (int)reader["Numlec"],
-                                    Status = reader["Status"] as string,
-                                    Region = reader["Region"] as string,
-                                    Ruta = reader["Ruta"] as string,
-                                    Manzana = (int)reader["Manzana"],
-                                    Lote = (int)reader["Lote"],
-                                    Ubicacion = reader["Ubicacion"] as string,
-                                    latitud = (decimal)reader["latitud"],
-                                    longitud = (decimal)reader["longitud"],
-                                    IDMatcalle = (int)reader["IDMatcalle"],
-                                    Calle = reader["Calle"] as string,
-                                    IDMatbanqueta = (int)reader["IDMatbanqueta"],
-                                    Banqueta = reader["Banqueta"] as string,
-                                    IDMattoma = (int)reader["IDMattoma"],
-                                    Toma = reader["Toma"] as string,
-                                    Fecha = (DateTime)reader["Fecha"]
+                                     IDUsuario = (int)reader["IDUsuario"],
+                                     cuenta = (int)reader["cuenta"],
+                                     NOMBRE = reader["NOMBRE"] as string,
+                                     IDCalle = (int)reader["IDCalle"],
+                                     Nombres = reader["Nombres"] as string,
+                                     IDColonia = (int)reader["IDColonia"],
+                                     NombreAsentamiento = reader["NombreAsentamiento"] as string,
+                                     IDComunidad = (int)reader["IDComunidad"],
+                                     Comunidad = reader["Comunidad"] as string,
+                                     IDMunicipio = (int)reader["IDMunicipio"],
+                                     Descripcion = reader["Descripcion"] as string,
+                                     IDEstado = (int)reader["IDEstado"],
+                                     Estado = reader["Estado"] as string,
+                                     IDPais = (int)reader["IDPais"],
+                                     Pais = reader["Pais"] as string,
+                                     Cp = reader["Cp"] as string,
+                                     numext = reader["numext"] as string,
+                                     numint = reader["numint"] as string,
+                                     referencias = reader["referencias"] as string,
+                                     telefono = reader["telefono"] as string,
+                                     TELEFONO2 = reader["TELEFONO2"] as string,
+                                     email = reader["email"] as string,
+                                     password = reader["password"] as string,
+                                     pregsect = reader["pregsect"] as string,
+                                     ressect = reader["ressect"] as string,
+                                     IDUser = reader["IDUser"] as string,
+                                     numlec = (int)reader["numlec"],
+                                     IDGiro = (int)reader["IDGiro"],
+                                     Giro = reader["Giro"] as string,
+                                     IDTarifa = (int)reader["IDTarifa"],
+                                     Tarifa = reader["Tarifa"] as string,
+                                     Status = reader["Status"] as string,
+                                     Region = reader["Region"] as string,
+                                     Ruta = reader["Ruta"] as string,
+                                     Manzana = (int)reader["Manzana"],
+                                     Lote = (int)reader["Lote"],
+                                     Ubicacion = reader["Ubicacion"] as string,
+                                     latitud = (decimal)reader["latitud"],
+                                     longitud = (decimal)reader["longitud"],
+                                     IDMatcalle = (int)reader["IDMatcalle"],
+                                     Calle = reader["Calle"] as string,
+                                     IDMatbanqueta = (int)reader["IDMatbanqueta"],
+                                     Banqueta = reader["Banqueta"] as string,
+                                     IDMattoma = (int)reader["IDMattoma"],
+                                     Toma = reader["Toma"] as string,
+                                     Fecha = (DateTime)reader["Fecha"]
 
-                                };
-                                listado.Add(VUsuario);
+                                 };
+                                listado.Add(usuario);
                             }
                         }
                     }
@@ -232,9 +235,6 @@ namespace AQUA_CORE.Servicios
             {
                 Console.WriteLine($"Error al obtener el listado de usuarios: {ex.Message}");
             }
-
-
-
             return listado;
         }
 
@@ -287,7 +287,10 @@ namespace AQUA_CORE.Servicios
                                     ressect = reader["ressect"] as string,
                                     IDUser = reader["IDUser"] as string,
                                     numlec = (int)reader["numlec"],
-                                    Numlec = (int)reader["Numlec"],
+                                    IDGiro = (int)reader["IDGiro"],
+                                    Giro = reader["Giro"] as string,
+                                    IDTarifa = (int)reader["IDTarifa"],
+                                    Tarifa = reader["Tarifa"] as string,
                                     Status = reader["Status"] as string,
                                     Region = reader["Region"] as string,
                                     Ruta = reader["Ruta"] as string,
@@ -369,7 +372,6 @@ namespace AQUA_CORE.Servicios
                                     ressect = reader["ressect"] as string,
                                     IDUser = reader["IDUser"] as string,
                                     numlec = (int)reader["numlec"],
-                                    Numlec = (int)reader["Numlec"],
                                     Status = reader["Status"] as string,
                                     Region = reader["Region"] as string,
                                     Ruta = reader["Ruta"] as string,

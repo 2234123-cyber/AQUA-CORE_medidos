@@ -43,7 +43,9 @@
                 <div class="mb-3">
                     <label for="NOMBRE" class="form-label">Nombre</label>
                     <span class="form-control">@Model.NOMBRE</span>
+                    <input type="hidden" name="NOMBRE" value="@Model.NOMBRE" />
                 </div>
+
 
 
                 <!-- Dirección -->
@@ -199,7 +201,9 @@
                                 }
                             }
                         </span>
+                        <input type="hidden" name="IDTarifa" value="@Model.IDTarifa" />
                     </div>
+
 
                 </div>
                 <div class="row">
