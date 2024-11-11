@@ -12,6 +12,7 @@ namespace AQUA_CORE.Servicios
         Task<usuariopredio> ObtenerDetalleAsync(int idUsuMed);
         Task ModificarAsync(usuariopredio objUsuarioPredio);
         Task EliminarAsync(int idUsuMed);
+        Task<usuariopredio> ObtenerPorIDUsuarioAsync(int IDUsuario);
     }
 
     public class RepositorioUsuarioPredio : IRepositorioUsuarioPredio
@@ -75,11 +76,11 @@ namespace AQUA_CORE.Servicios
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string selectQuery = "SELECT * FROM usuariopredio WHERE IDUsuMed = @ID";
+                    string selectQuery = "SELECT * FROM usuariopredio WHERE IDUsuMed = @IDUsuMed";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@ID", idUsuMed);
+                        selectCommand.Parameters.AddWithValue("@IDUsuMed", idUsuMed);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
@@ -89,13 +90,13 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDUsuMed = (int)reader["IDUsuMed"],
                                     IDUsuario = (int)reader["IDUsuario"],
-                                    clave_predial = reader["clave_predial"]?.ToString(),
-                                    Cedula_Catastral = reader["Cedula_Catastral"]?.ToString(),
-                                    escritura = reader["escritura"]?.ToString(),
+                                    clave_predial = reader["clave_predial"] as string,
+                                    Cedula_Catastral = reader["Cedula_Catastral"] as string,
+                                    escritura = reader["escritura"] as string,
                                     escrituraNo = (int)reader["escrituraNo"],
-                                    PredioaNombreDe = reader["PredioaNombreDe"]?.ToString(),
+                                    PredioaNombreDe = reader["PredioaNombreDe"] as string,
                                     id_EstadoPredio = (int)reader["id_EstadoPredio"],
-                                    IDUser = reader["IDUser"]?.ToString()
+                                    IDUser = reader["IDUser"] as string
                                 };
                             }
                         }
@@ -176,6 +177,52 @@ namespace AQUA_CORE.Servicios
                 Console.WriteLine($"Error al modificar el predio: {ex.Message}");
             }
         }
+
+        public async Task<usuariopredio> ObtenerPorIDUsuarioAsync(int IDUsuario)
+        {
+            usuariopredio usuarioPredio = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string selectQuery = "SELECT * FROM usuariopredio WHERE IDUsuario = @IDUsuario";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@IDUsuario", IDUsuario);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                usuarioPredio = new usuariopredio
+                                {
+                                    IDUsuMed = (int)reader["IDUsuMed"],
+                                    IDUsuario = (int)reader["IDUsuario"],
+                                    clave_predial = reader["clave_predial"] as string,
+                                    Cedula_Catastral = reader["Cedula_Catastral"] as string,
+                                    escritura = reader["escritura"] as string,
+                                    escrituraNo = reader["escrituraNo"] != DBNull.Value ? (int)reader["escrituraNo"] : 0,
+                                    PredioaNombreDe = reader["PredioaNombreDe"] as string,
+                                    id_EstadoPredio = (int)reader["id_EstadoPredio"],
+                                    IDUser = reader["IDUser"] as string
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el detalle de UsuarioPredio: {ex.Message}");
+            }
+
+            return usuarioPredio;
+        }
+
+
 
         public async Task EliminarAsync(int idUsuMed)
         {

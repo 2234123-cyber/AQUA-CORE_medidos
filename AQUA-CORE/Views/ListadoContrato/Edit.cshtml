@@ -7,9 +7,7 @@
     Layout = "~/Views/Shared/Padron.cshtml";
 }
 
-
 <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
-
 
 <!-- Formulario de Edición de Usuario -->
 <div class="container mt-4">
@@ -21,12 +19,13 @@
                 <button class="nav-link active" id="general-tab" data-bs-toggle="tab" data-bs-target="#general" type="button" role="tab" aria-controls="general" aria-selected="true">Información General</button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="nav-link" id="mapa-tab" data-bs-toggle="tab" data-bs-target="#mapa" type="button" role="tab" aria-controls="maapa" aria-selected="false">Mapa</button>
+                <button class="nav-link" id="mapa-tab" data-bs-toggle="tab" data-bs-target="#mapa" type="button" role="tab" aria-controls="mapa" aria-selected="false">Mapa</button>
             </li>
             <li class="nav-item" role="presentation">
-        <button class="nav-link" id="usumed-tab" data-bs-toggle="tab" data-bs-target="#usumed" type="button" role="tab" aria-controls="usumed" aria-selected="false">Usuario de predio</button>
-    </li>
+                <button class="nav-link" id="predioTab" data-bs-toggle="tab" data-bs-target="#predio" type="button" role="tab" aria-controls="predio" aria-selected="false">Editar Usuario Predio</button>
+            </li>
         </ul>
+
 
         <!-- Tab content -->
         <div class="tab-content mt-4" id="empresaTabsContent">
@@ -311,8 +310,14 @@
                         <input asp-for="referencias" class="form-control" />
                         <span asp-validation-for="referencias" class="text-danger"></span>
                     </div>
-
+                <div class="d-flex justify-content-between">
+                    <a href="javascript:history.back()" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
             </div>
+        
+    
+
             <div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="mapa-tab">
                 <input type="text" name="latitud" id="latitud" />
                 <input type="text" name="longitud" id="longitud" />
@@ -320,59 +325,84 @@
                     <div id="map" style="height: 400px; width: 100%;">
                     </div>
                 </div>
-            </div>
-        </div> 
-        <div class="d-flex justify-content-between">
-            <a href="javascript:history.back()" class="btn btn-secondary">Cancelar</a>
-            <button type="submit" class="btn btn-primary">Guardar</button>
+            
+           @*  <div class="tab-pane fade" id="usumed" role="tabpanel" aria-labelledby="usumed-tab">
+                @Html.Partial("~/Views/UsuarioPredio/Edit.cshtml", new  AQUA_CORE.Models.usuariopredio())
+            </div> *@
+
+
+            <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCy5QGKaGeA4sghLuHbrU3gXlVnzijHyeE&callback=initMap"></script>
+
+
+            <script>
+                var map;
+                var marker;
+
+                function initMap() {
+                    var ubicacion = { lat: @Model.latitud, lng: @Model.longitud };
+
+                    // Crear el mapa
+                    map = new google.maps.Map(document.getElementById('map'),
+                        {
+                            zoom: 12,
+                            center: ubicacion
+                        });
+
+                    // Agregar un marcador
+                    marker = new google.maps.Marker({
+                        position: ubicacion,
+                        map: map,
+                        draggable: true, // Hacer que el marcador sea arrastrable
+                        title: 'Arrastra para seleccionar ubicación'
+                    });
+
+                    // Actualizar las coordenadas al arrastrar el marcador
+                    google.maps.event.addListener(marker, 'dragend', function (event) {
+                        var la = event.latLng.lat();  // Obtener la latitud
+                        var lo = event.latLng.lng();  // Obtener la longitud
+
+                        // Asignar los valores a los campos 'latitud' y 'longitud'
+                        document.getElementById('latitud').value = la;
+                        document.getElementById('longitud').value = lo;
+
+                        console.log("latitud:", la, "longitud:", lo);
+                    });
+                }
+            </script>
         </div>
+     </div>
     </form>
 
-   
-
-    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCy5QGKaGeA4sghLuHbrU3gXlVnzijHyeE&callback=initMap"></script>
-
-    <script>
-        var map;
-        var marker;
-
-        function initMap() {
-            var ubicacion = { lat: @Model.latitud, lng: @Model.longitud };
-
-            // Crear el mapa
-            map = new google.maps.Map(document.getElementById('map'),
-                {
-                    zoom: 12,
-                    center: ubicacion
-                });
-
-            // Agregar un marcador
-            marker = new google.maps.Marker({
-                position: ubicacion,
-                map: map,
-                draggable: true, // Hacer que el marcador sea arrastrable
-                title: 'Arrastra para seleccionar ubicación'
-            });
-
-            // Actualizar las coordenadas al arrastrar el marcador
-            google.maps.event.addListener(marker, 'dragend', function (event) {
-                var la = event.latLng.lat();  // Obtener la latitud
-                var lo = event.latLng.lng();  // Obtener la longitud
-
-                // Asignar los valores a los campos 'latitud' y 'longitud'
-                document.getElementById('latitud').value = la;
-                document.getElementById('longitud').value = lo;
-
-                console.log("latitud:", la, "longitud:", lo);
-            });
-
-        }
-
-        // Inicializar el mapa cuando se cargue la ventana
-
-    </script>
-
 </div>
+      <div class="tab-pane fade" id="predio" role="tabpanel" aria-labelledby="predioTab">
+        <!-- Aquí se cargará el formulario de UsuarioPredio -->
+        <div id="predioContent">
+            @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
+        </div>
+    
+        <script>
+        document.getElementById('predioTab').addEventListener('click', function () {
+            var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
+            var url = '@Url.Action("Edit", "UsuarioPredio", new { IDUsuario = "__IDUsuario__" })';
+            url = url.replace("__IDUsuario__", @Model.IDUsuario); // Reemplaza __IDUsuario__ con el valor real de IDUsuario
+
+            // Realiza la solicitud AJAX
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('predioContent').innerHTML = html; // Inserta el contenido de la vista parcial
+                })
+                .catch(error => console.error('Error al cargar el contenido:', error));
+        });
+
+        </script>
+
+      </div>
+
+    
+        
+    
+
         
         
  

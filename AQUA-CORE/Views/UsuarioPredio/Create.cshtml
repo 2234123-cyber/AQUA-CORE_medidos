@@ -1,0 +1,65 @@
+﻿@model AQUA_CORE.Models.usuariopredio
+
+<div class="container mt-4">
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input name="IDUsuMed" id="IDUsuMed" value="@Model.IDUsuMed" type="hidden" />
+
+        <!-- Contenido de la pestaña única -->
+        <div class="mb-3">
+            <label asp-for="IDUsuario" class="form-label">ID Usuario</label>
+            <input asp-for="IDUsuario" class="form-control" />
+            <span asp-validation-for="IDUsuario" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="clave_predial" class="form-label">Clave Predial</label>
+            <input asp-for="clave_predial" class="form-control" />
+            <span asp-validation-for="clave_predial" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Cedula_Catastral" class="form-label">Cédula Catastral</label>
+            <input asp-for="Cedula_Catastral" class="form-control" />
+            <span asp-validation-for="Cedula_Catastral" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="escritura" class="form-label">Escritura</label>
+            <input asp-for="escritura" class="form-control" />
+            <span asp-validation-for="escritura" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="escrituraNo" class="form-label">Número de Escritura</label>
+            <input asp-for="escrituraNo" class="form-control" />
+            <span asp-validation-for="escrituraNo" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PredioaNombreDe" class="form-label">Predio a Nombre De</label>
+            <input asp-for="PredioaNombreDe" class="form-control" />
+            <span asp-validation-for="PredioaNombreDe" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="id_EstadoPredio" class="form-label">Estado del Predio</label>
+            <input asp-for="id_EstadoPredio" class="form-control" />
+            <span asp-validation-for="id_EstadoPredio" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="IDUser" class="form-label">ID Usuario de Registro</label>
+            <input asp-for="IDUser" class="form-control" />
+            <span asp-validation-for="IDUser" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a href="javascript:history.back()" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+    </form>
+</div>
+
+
+

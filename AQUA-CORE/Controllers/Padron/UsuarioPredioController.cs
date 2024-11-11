@@ -23,13 +23,6 @@ namespace AQUA_CORE.Controllers.Padron
             _repositorioestadopredio = repositorioestadopredio;
         }
 
-        
-
-
-
-
-
-
         // GET: UsuarioPredioController
         public ActionResult Index()
         {
@@ -43,71 +36,97 @@ namespace AQUA_CORE.Controllers.Padron
         }
 
         // GET: UsuarioPredioController/Create
-        public ActionResult Create()
+        [HttpGet]
+        public async Task<IActionResult> Create(int IDUsuario)
         {
-            return View();
+            usuariopredio usuario = new usuariopredio();
+            usuario.IDUsuario = IDUsuario;
+
+         var predio =   await _repositorioestadopredio.ObtenerListado();
+            ViewBag.id_EstadoPredio = predio;
+
+            return View(usuario);
         }
 
         // POST: UsuarioPredioController/Create
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
+        public async Task<IActionResult> Create(usuariopredio usuario)
         {
-            try
-            {
+            
+            await _repositorioUsuarioPredio.CrearAsync(usuario);
                 return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
+            
         }
 
-        // GET: UsuarioPredioController/Edit/5
-        public async Task<IActionResult> Edit(int id)
+        public async Task<IActionResult> Edit(int IDUsuario)
         {
-            var predio = await _repositorioUsuarioPredio.ObtenerDetalleAsync(id);
+            // Intenta obtener el registro existente en la base de datos
+            var predio = await _repositorioUsuarioPredio.ObtenerPorIDUsuarioAsync(IDUsuario);
 
+            // Si no existe el registro, crea uno nuevo con el IDUsuario establecido
             if (predio == null)
             {
-                return NotFound();
+                predio = new usuariopredio
+                {
+                    IDUsuario = IDUsuario
+                    // Inicializa otros valores por defecto aquí si es necesario
+                };
             }
 
-              ViewBag.id_EstadoPredio = await _repositorioestadopredio.ObtenerListado();
-        
+            // Carga el listado de estados para la vista, si es necesario
+            ViewBag.id_EstadoPredio = await _repositorioestadopredio.ObtenerListado();
+            return PartialView(predio);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(int IDUsuario, usuariopredio predio)
+        {
+            if (ModelState.IsValid)
+            {
+                // Verifica si el registro ya existe
+                var registroExistente = await _repositorioUsuarioPredio.ObtenerPorIDUsuarioAsync(predio.IDUsuario);
+
+                if (registroExistente == null)
+                {
+                    // Si no existe, crea uno nuevo
+                    await _repositorioUsuarioPredio.CrearAsync(predio);
+                }
+                else
+                {
+                    // Si existe, actualiza el registro
+                    await _repositorioUsuarioPredio.ModificarAsync(predio);
+                }
+
+                return RedirectToAction("Index", "ListadoContrato");
+            }
+
+            // Si el modelo no es válido, vuelve a cargar los datos necesarios para la vista
+            ViewBag.id_EstadoPredio = await _repositorioestadopredio.ObtenerListado();
             return View(predio);
         }
 
-        // POST: UsuarioPredioController/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, usuariopredio predio)
-        {
-            await _repositorioUsuarioPredio.ModificarAsync(predio);
-            return RedirectToAction("Index");
 
-        }
     }
 
-        //// GET: UsuarioPredioController/Delete/5
-        //public ActionResult Delete(int id)
-        //{
-        //    return View();
-        //}
+    //// GET: UsuarioPredioController/Delete/5
+    //public ActionResult Delete(int id)
+    //{
+    //    return View();
+    //}
 
-        //// POST: UsuarioPredioController/Delete/5
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //public ActionResult Delete(int id, IFormCollection collection)
-        //{
-        //    try
-        //    {
-        //        return RedirectToAction(nameof(Index));
-        //    }
-        //    catch
-        //    {
-        //        return View();
-        //    }
-        //}
+    //// POST: UsuarioPredioController/Delete/5
+    //[HttpPost]
+    //[ValidateAntiForgeryToken]
+    //public ActionResult Delete(int id, IFormCollection collection)
+    //{
+    //    try
+    //    {
+    //        return RedirectToAction(nameof(Index));
+    //    }
+    //    catch
+    //    {
+    //        return View();
+    //    }
+    //}
 }
 

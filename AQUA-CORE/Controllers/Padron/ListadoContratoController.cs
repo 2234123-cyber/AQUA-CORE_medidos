@@ -47,13 +47,15 @@ namespace AQUA_CORE.Controllers.Padron
         private readonly IRepositorioToma _repositorioMToma;
         private readonly IRepositorioBanqueta _RepositorioMBanqueta;
         private readonly IRepositorioBitacora _RepositorioBitacora;
+        private readonly IRepositorioUsuarioPredio _repositorioUsuarioPredio;
+        private readonly IRepositorioEstadopredio _repositorioestadopredio;
         private int page;
         private int pageSize;
 
         public ListadoContratoController(IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService,
             IRepositorioCalle repositoriocalle, IRepositorioColonias repositorioColonias, IRepositorioComunidades repositoriocomunidades, IRepositorioMunicipio repositorioMunicipio, IRepositorioEstados repositorioEstados,
             IRepositorioPaises repositorioPaises, IRepositorioTarifa repositorioTarifa, IRepositorioUsuario repositorioUsuario, IRepositorioGiro repositorioGiro, IRepositorioRegion repositorioregion, IRepositorioRutas repositoriorutas,
-            IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta, IRepositorioBitacora _RepositorioBitacora)
+            IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta, IRepositorioBitacora _RepositorioBitacora, IRepositorioUsuarioPredio repositorioUsuarioPredio, IRepositorioEstadopredio repositorioestadopredio)
         {
 
             _datosEmpresaService = datosEmpresaService;
@@ -71,9 +73,10 @@ namespace AQUA_CORE.Controllers.Padron
             _repositoriorutas = repositoriorutas;
             _repositorioMCalle = repositorioMCalle;
             _repositorioMToma = repositorioMToma;
+            _repositorioUsuarioPredio = repositorioUsuarioPredio;
             _RepositorioMBanqueta = RepositorioMBanqueta;
             _RepositorioBitacora = _RepositorioBitacora;
-
+            _repositorioestadopredio = repositorioestadopredio;
     }
 
 
@@ -208,13 +211,14 @@ namespace AQUA_CORE.Controllers.Padron
                 //_repositorioBitacora.GuardarBitacora(bit)
             }
         }
-       
+
 
         // GET: ListadoContrato/Edit/5
         public async Task<IActionResult> Edit(int id)
         {
             // Obtener los datos del contrato (usuario)
             var contrato = await _repositorioUsuario.ObtenerDetalleAsync(id);
+           
             if (contrato == null)
             {
                 return NotFound();
@@ -232,6 +236,9 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.IDMatcalle = await _repositorioMCalle.ObtenerListado();
             ViewBag.IDMatbanqueta = await _RepositorioMBanqueta.ObtenerListado();
             ViewBag.IDMattoma = await _repositorioMToma.ObtenerListado();
+
+            ViewBag.id_EstadoPredio = await _repositorioestadopredio.ObtenerListado();
+            
 
             return View(contrato);
         }
@@ -275,6 +282,8 @@ namespace AQUA_CORE.Controllers.Padron
 
             ViewBag.IDRegion = await _repositorioregion.ObtenerListado();
             ViewBag.IDRuta = await _repositoriorutas.ObtenerListado();
+
+            
 
             return View(contrato);
         }

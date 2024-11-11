@@ -131,6 +131,7 @@ builder.Services.AddTransient<IRepositorioVUsuario, RepositorioVUsuario>();
 builder.Services.AddTransient<IRepositorioCarritoV, RepositorioCarritoV>();
 builder.Services.AddTransient<IRepositorioDetpedido, RepositorioDetpedido>();
 builder.Services.AddTransient<IRepositorioEncPedido, RepositorioEncpedido>();
+builder.Services.AddTransient<IRepositorioUsuarioPredio, RepositorioUsuarioPredio>();
 
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
