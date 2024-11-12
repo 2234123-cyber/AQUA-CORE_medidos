@@ -162,55 +162,79 @@ namespace AQUA_CORE.Controllers.Padron
 
             return RedirectToAction("Index");
         }
-
         [HttpGet]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> PedirNom(int Id)
+        public async Task<IActionResult> PedirNom(int id)
         {
             try
-            { var usuario = await _repositorioUsuario.ObtenerDetalleAsync(Id);
+            {
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(id);
 
-                Pedirnombre pedir = new Pedirnombre();
-                pedir.Id = Id;
-                pedir.Nombre = usuario.NOMBRE;
+                if (usuario == null)
+                {
+                    // Usuario no encontrado, puedes agregar un mensaje o redirigir a otra acción
+                    ModelState.AddModelError("", "El usuario no fue encontrado.");
+                    return RedirectToAction("Index"); // O muestra un mensaje de error
+                }
+
+                Pedirnombre pedir = new Pedirnombre
+                {
+                    Id = id,
+                    Nombre = usuario.NOMBRE
+                };
 
                 return View(pedir);
             }
             catch (Exception ex)
             {
-                ModelState.AddModelError("", $"Error al editar el descuento: {ex.Message}");
+                ModelState.AddModelError("", $"Error al cargar los detalles del usuario: {ex.Message}");
                 return RedirectToAction("Index");
             }
         }
 
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> PedirNom(Pedirnombre cambio)
+        public async Task<IActionResult> PedirNom(Pedirnombre cambio, int Id, string Nombre, string Motivo)
         {
+            if (!ModelState.IsValid)
+            {
+                // Si el modelo no es válido, devolver la vista con los datos actuales
+                ViewBag.Id = Id;
+                ViewBag.Nombre = Nombre;
+                ViewBag.Motivo = Motivo;
+                return View(cambio);
+            }
+
+            ViewBag.Id = Id;
+            ViewBag.Nombre = Nombre;
+            ViewBag.Motivo = Motivo;
+
             try
             {
                 var usuario = await _repositorioUsuario.ObtenerDetalleAsync(cambio.Id);
 
+                // Modificar el nombre
                 await _repositorioUsuario.PedirNom(cambio.Id, cambio.Nombre);
-                bitacora bit = new bitacora();
-                bit.Concepto = "Modifica el nombre Antes:" + usuario.NOMBRE + " Ahora:" + cambio.Nombre;
-                bit.Fecha = DateTime.Now;
-                bit.cuenta = usuario.cuenta;
-                bit.Hora = DateTime.Now.Hour +":" + DateTime.Now.Minute;
-                bit.Motivo = cambio.Motivo;
-                    
+
+                // Registrar en bitácora
+                bitacora bit = new bitacora
+                {
+                    Concepto = $"Modifica el nombre. Antes: {usuario.NOMBRE} Ahora: {cambio.Nombre}",
+                    Fecha = DateTime.Now,
+                    cuenta = usuario.cuenta,
+                    Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
+                    Motivo = cambio.Motivo
+                };
+
 
                 return RedirectToAction("Index");
             }
             catch (Exception ex)
             {
-                ModelState.AddModelError("", $"Error al editar el descuento: {ex.Message}");
-                return RedirectToAction("Index");
-
-                //_repositorioBitacora.GuardarBitacora(bit)
+                ModelState.AddModelError("", $"Error al modificar el nombre del usuario: {ex.Message}");
+                return View(cambio); // Devuelve a la vista para revisar el error
             }
         }
+
 
 
         // GET: ListadoContrato/Edit/5
