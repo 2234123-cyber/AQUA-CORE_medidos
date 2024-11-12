@@ -985,13 +985,13 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE usuario SET  NOMBRE = @NOMBRE " +
+                    string updateQuery = "UPDATE usuario SET  Status = @Status " +
                                          "WHERE IDUsuario = @ID"; 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
                         updateCommand.Parameters.AddWithValue("@id", Id);
-                        updateCommand.Parameters.AddWithValue("@Status", status);
+                        updateCommand.Parameters.AddWithValue("@status", status);
                         updateCommand.ExecuteNonQuery();
                         sehizo |= true;
                     }

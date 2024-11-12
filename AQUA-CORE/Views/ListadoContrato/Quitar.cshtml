@@ -1,42 +1,49 @@
-﻿    @model AQUA_CORE.ViewsModels.quitar
-
-@{
+﻿@{
     ViewData["Title"] = "quitar";
     Layout = "~/Views/shared/Padron.cshtml";
 }
-<div style="margin-left:10px;margin-right:10px">
-    <div class="card-mt">
-        <div class="card-header">Suspendido</div>
+
+@model AQUA_CORE.ViewsModels.quitar 
+
+<div class="container my-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Cambio Estado</h5>
+        </div>
         <div class="card-body">
+            <table class="table table-striped table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Id</th>
+                        <th>Estad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@Html.DisplayFor(model => model.id)</td>
+                        <td>@Html.DisplayFor(model => model.Estad)</td>
+                    </tr>
+                </tbody>
+            </table>
 
-            <hr />
-            <div class="row">
-                <div class="col-md-4">
-                    <form asp-action="Quitar" method="post">
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                        <input name="id" id="id" value="@Model.id" type="hidden" />
+            <!-- Formulario para solicitar cambio de nombre -->
+            <form asp-action="PedirNom" method="post" class="mt-4">
+                <input type="hidden" name="id" value="@Model.id" />
 
-                      
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Motivo" class="control-label">Descripcion</label>
-                            <input asp-for="Motivo" class="form-control" placeholder="Ingresa el motivo de la Suspencion " />
-                            <span asp-validation-for="Motivo" class="text-danger"></span>
-                            <input type="hidden" asp-for="id" name="id" id="id" value="id" />
-                        </div>
-
-                        <input type="submit" value="Grabar" class="btn btn-primary" />
-
-                    </form>
+                <div class="mb-3">
+                    <label for="Nombre" class="form-label">Nuevo nombre del titular de la toma de agua</label>
+                    <input type="text" id="Nombre" name="Nombre" value="@Model.Estad" class="form-control" placeholder="Escribe su Estado" required>
                 </div>
-            </div>
+
+                <div class="mb-3">
+                    <label for="Motivo" class="form-label">Motivo del cambio</label>
+                    <input type="text" id="Motivo" name="Motivo" value="@Model.Motivo" class="form-control" placeholder="Escribe el motivo" required>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary">Enviar</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
-
-@section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-        <partial name="_ValidationScriptsPartial" />
-        /*se hace uso de la librería JQuery*/
-    }
-}

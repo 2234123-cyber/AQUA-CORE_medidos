@@ -691,6 +691,39 @@ namespace AQUA_CORE.Controllers.Padron
             }
         }
 
+        [HttpGet]
+        public async Task<IActionResult> quitar(int id)
+        {
+            try
+            {
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(id);
+
+                if (usuario == null)
+                {
+                    ModelState.AddModelError("", "El usuario no fue encontrado.");
+                    return RedirectToAction("Index"); // O muestra un mensaje de error
+                }
+
+                // Preparar el modelo para la vista
+                quitar Usurio = new quitar
+                {
+                    id = id,
+                    //Estad = usuario.estado,
+                    Motivo = string.Empty // Aquí se puede dejar vacío para que el usuario ingrese el motivo
+                };
+
+                // Opcional: si tienes alguna lista de estados válidos, los puedes pasar a la vista
+                ViewBag.Estados = new List<string> { "Activo", "Inactivo", "Suspendido", "Baja" };
+
+                return View(Usurio);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al cargar los detalles del usuario: {ex.Message}");
+                return RedirectToAction("Index");
+            }
+        }
+
     }
 }
 
