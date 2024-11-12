@@ -59,6 +59,7 @@ namespace AQUA_CORE.Controllers
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
         private readonly IPdfServicioCompras _pdfService;
         private readonly IRepositorioMotivoCancelaciones _repositorioMotivoCancelaciones;
+        private readonly IRepositorioOrdenCompraRequisicion _repositorioOrdenCompraRequisicion;
 
         public EncOrdenCompraController(IRepositorioProveedores RepositorioProveedor, IRepositorioencordencompra Repositorioencordencompra, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion Repositoriodetrequisicion,
             IRepositorioCarritoC RepositorioCarritoC, IRepositoriodetordencompra Repositoriodetordencompra, 
@@ -66,7 +67,7 @@ namespace AQUA_CORE.Controllers
             IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioResumenT repositorioTotales, 
             IRepositorioConceptos repositorioConceptos, IRepositorioCarritoRequi repositorioCarritoR, IRepositorioInventario repositorioInventario, IRepositorioMovimientosKardex movimientosKardex, 
             IRepositorioFolioCompras repositorioFolioCompras, IRepositorioElementosOC repositorioElementosOC,
-            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCompras pdfService, IRespositorioDatosEmpresa datosEmpresaService, IRepositorioMotivoCancelaciones RepositorioMotivoCancelaciones)
+            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCompras pdfService, IRespositorioDatosEmpresa datosEmpresaService, IRepositorioMotivoCancelaciones RepositorioMotivoCancelaciones, IRepositorioOrdenCompraRequisicion RepositorioOrdenCompraRequisicion)
         {
 
             this._repositorioInventario = repositorioInventario;
@@ -90,6 +91,7 @@ namespace AQUA_CORE.Controllers
             this._datosEmpresaService = repositorioEmpresa;
             _pdfService = pdfService;
             _repositorioMotivoCancelaciones = RepositorioMotivoCancelaciones;
+            _repositorioOrdenCompraRequisicion = RepositorioOrdenCompraRequisicion;
         }
 
 
@@ -983,6 +985,15 @@ namespace AQUA_CORE.Controllers
                         IDRequisicion = grupo.ConceptoDetalles.IDRequisicion;
                         var concepto = await _repositorioConceptos.ObtenerDetalleAsync(grupo.IDConcepto);
                         var detrequi = await _repositoriodetrequisicion.ObtenerDetalleAsync(grupo.ConceptoDetalles.IDDetExterna);
+
+                        // Guardar cada requisición relacionada en la tabla intermedia
+                        ordencomprarequisicion ordenCompraRequisicion = new ordencomprarequisicion
+                        {
+                            IDOrdenCompra = nuevoRegistro,
+                            IDRequisicion = detrequi.IDRequisicion
+                        };
+                        await _repositorioOrdenCompraRequisicion.CrearAsync(ordenCompraRequisicion);
+
 
                         decimal importe = (grupo.CantidadTotal * grupo.ConceptoDetalles.Costo);
                         decimal IVA = 0;
