@@ -5,9 +5,9 @@ namespace AQUA_CORE.Models.Padron;
 
     public class Usuario
     {
-    internal object Estado;
+        internal object Estado;
 
-    public int IDUsuario { get; set; }
+        public int IDUsuario { get; set; }
 
         [Display(Name = "Cuenta")]
         public int cuenta { get; set; }

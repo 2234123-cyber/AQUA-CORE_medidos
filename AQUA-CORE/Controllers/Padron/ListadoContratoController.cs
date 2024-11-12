@@ -19,6 +19,7 @@ using iText.Layout;
 using iText.Layout.Borders;
 using iText.Layout.Element;
 using iText.Layout.Properties;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using SIAAPI.Reportes;
 using System;
@@ -29,7 +30,7 @@ namespace AQUA_CORE.Controllers.Padron
 {
     public class ListadoContratoController : Controller
     {
-       
+
         private readonly IRepositorioUsuario _repositorioUsuario;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
         private readonly IPdfServicioCatalogo _pdfService;
@@ -49,13 +50,15 @@ namespace AQUA_CORE.Controllers.Padron
         private readonly IRepositorioBitacora _RepositorioBitacora;
         private readonly IRepositorioUsuarioPredio _repositorioUsuarioPredio;
         private readonly IRepositorioEstadopredio _repositorioestadopredio;
+        private readonly UserManager<UsuarioCore> _userManager;
+
         private int page;
         private int pageSize;
 
         public ListadoContratoController(IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService,
             IRepositorioCalle repositoriocalle, IRepositorioColonias repositorioColonias, IRepositorioComunidades repositoriocomunidades, IRepositorioMunicipio repositorioMunicipio, IRepositorioEstados repositorioEstados,
             IRepositorioPaises repositorioPaises, IRepositorioTarifa repositorioTarifa, IRepositorioUsuario repositorioUsuario, IRepositorioGiro repositorioGiro, IRepositorioRegion repositorioregion, IRepositorioRutas repositoriorutas,
-            IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta, IRepositorioBitacora _RepositorioBitacora, IRepositorioUsuarioPredio repositorioUsuarioPredio, IRepositorioEstadopredio repositorioestadopredio)
+            IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta, IRepositorioBitacora _RepoBitacora, IRepositorioUsuarioPredio repositorioUsuarioPredio, IRepositorioEstadopredio repositorioestadopredio, UserManager<UsuarioCore> userManager)
         {
 
             _datosEmpresaService = datosEmpresaService;
@@ -75,9 +78,10 @@ namespace AQUA_CORE.Controllers.Padron
             _repositorioMToma = repositorioMToma;
             _repositorioUsuarioPredio = repositorioUsuarioPredio;
             _RepositorioMBanqueta = RepositorioMBanqueta;
-            _RepositorioBitacora = _RepositorioBitacora;
+            _RepositorioBitacora = _RepoBitacora;
             _repositorioestadopredio = repositorioestadopredio;
-    }
+            _userManager = userManager;
+        }
 
 
         [HttpGet("ListadoContrato/Index")]
@@ -101,11 +105,11 @@ namespace AQUA_CORE.Controllers.Padron
             return View(elementosPaginados);
         }
 
-    
 
 
-    // GET: ListadoContrato/Create
-    public async Task<IActionResult> Create()
+
+        // GET: ListadoContrato/Create
+        public async Task<IActionResult> Create()
         {
 
             var listaCalles = await _repositoriocalle.ObtenerListado();
@@ -195,18 +199,18 @@ namespace AQUA_CORE.Controllers.Padron
         [HttpPost]
         public async Task<IActionResult> PedirNom(Pedirnombre cambio, int Id, string Nombre, string Motivo)
         {
-            if (!ModelState.IsValid)
-            {
-                // Si el modelo no es válido, devolver la vista con los datos actuales
-                ViewBag.Id = Id;
-                ViewBag.Nombre = Nombre;
-                ViewBag.Motivo = Motivo;
-                return View(cambio);
-            }
-
             ViewBag.Id = Id;
             ViewBag.Nombre = Nombre;
             ViewBag.Motivo = Motivo;
+
+            if (!ModelState.IsValid)
+            {
+                // Si el modelo no es válido, devolver la vista con los datos actuales
+
+                return View(cambio);
+            }
+
+
 
             try
             {
@@ -215,15 +219,21 @@ namespace AQUA_CORE.Controllers.Padron
                 // Modificar el nombre
                 await _repositorioUsuario.PedirNom(cambio.Id, cambio.Nombre);
 
+
+
                 // Registrar en bitácora
                 bitacora bit = new bitacora
                 {
                     Concepto = $"Modifica el nombre. Antes: {usuario.NOMBRE} Ahora: {cambio.Nombre}",
                     Fecha = DateTime.Now,
+                    Evento = "Cambio de Nombre",
                     cuenta = usuario.cuenta,
                     Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
-                    Motivo = cambio.Motivo
+                    Motivo = cambio.Motivo,
+
                 };
+
+                await _RepositorioBitacora.CrearAsync(bit);
 
 
                 return RedirectToAction("Index");
@@ -242,7 +252,7 @@ namespace AQUA_CORE.Controllers.Padron
         {
             // Obtener los datos del contrato (usuario)
             var contrato = await _repositorioUsuario.ObtenerDetalleAsync(id);
-           
+
             if (contrato == null)
             {
                 return NotFound();
@@ -262,7 +272,7 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.IDMattoma = await _repositorioMToma.ObtenerListado();
 
             ViewBag.id_EstadoPredio = await _repositorioestadopredio.ObtenerListado();
-            
+
 
             return View(contrato);
         }
@@ -307,7 +317,7 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.IDRegion = await _repositorioregion.ObtenerListado();
             ViewBag.IDRuta = await _repositoriorutas.ObtenerListado();
 
-            
+
 
             return View(contrato);
         }
@@ -353,7 +363,7 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.MCalle = mcalle.material;
             ViewBag.MBanqueta = banqueta.material;
             ViewBag.MToma = toma.material;
-           
+
             if (region == null)
             {
                 ViewBag.Region = "";
@@ -402,7 +412,7 @@ namespace AQUA_CORE.Controllers.Padron
             return View(contrato);
         }
 
-        
+
 
         // POST: ListadoContrato/Delete/5
         [HttpPost, ActionName("Delete")]
@@ -427,7 +437,7 @@ namespace AQUA_CORE.Controllers.Padron
         }
 
         [HttpGet]
-        public async Task<IActionResult>PedirFechas()
+        public async Task<IActionResult> PedirFechas()
         {
             // Crear una instancia de Intervalodefecha con valores predefinidos
             Intervalodefecha intervalo = new Intervalodefecha
@@ -441,7 +451,7 @@ namespace AQUA_CORE.Controllers.Padron
         }
 
         [HttpPost]
-        public async Task<IActionResult>PedirFechas(Intervalodefecha intervalo)
+        public async Task<IActionResult> PedirFechas(Intervalodefecha intervalo)
         {
             if (ModelState.IsValid)
             {
@@ -646,5 +656,41 @@ namespace AQUA_CORE.Controllers.Padron
             await _repositorioUsuario.Activar(id);
             return RedirectToAction(nameof(Index));
         }
+
+
+        [HttpGet]
+        public async Task<IActionResult> Baja(int id)
+        {
+            try
+            {
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(id);
+
+                if (usuario == null)
+                {
+                    ModelState.AddModelError("", "El usuario no fue encontrado.");
+                    return RedirectToAction("Index"); // O muestra un mensaje de error
+                }
+
+                // Preparar el modelo para la vista
+                Baja Usurio = new Baja
+                {
+                    Id = id,
+                    status = usuario.Status,
+                    motivo = string.Empty // Aquí se puede dejar vacío para que el usuario ingrese el motivo
+                };
+
+                // Opcional: si tienes alguna lista de estados válidos, los puedes pasar a la vista
+                ViewBag.Estados = new List<string> { "Activo", "Inactivo", "Suspendido", "Baja" };
+
+                return View(Usurio);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al cargar los detalles del usuario: {ex.Message}");
+                return RedirectToAction("Index");
+            }
+        }
+
     }
 }
+

@@ -45,6 +45,7 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDUsuMed = (int)reader["IDUsuMed"],
                                     IDUsuario = (int)reader["IDUsuario"],
+                                   
                                     clave_predial = reader["clave_predial"]?.ToString(),
                                     Cedula_Catastral = reader["Cedula_Catastral"]?.ToString(),
                                     escritura = reader["escritura"]?.ToString(),
@@ -90,9 +91,10 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDUsuMed = (int)reader["IDUsuMed"],
                                     IDUsuario = (int)reader["IDUsuario"],
-                                    clave_predial = reader["clave_predial"] as string,
-                                    Cedula_Catastral = reader["Cedula_Catastral"] as string,
-                                    escritura = reader["escritura"] as string,
+                                   
+                                    clave_predial = reader["clave_predial"]?.ToString(),
+                                    Cedula_Catastral = reader["Cedula_Catastral"]?.ToString(),
+                                    escritura = reader["escritura"]?.ToString(),
                                     escrituraNo = (int)reader["escrituraNo"],
                                     PredioaNombreDe = reader["PredioaNombreDe"] as string,
                                     id_EstadoPredio = (int)reader["id_EstadoPredio"],
@@ -126,6 +128,7 @@ namespace AQUA_CORE.Servicios
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
                         insertCommand.Parameters.AddWithValue("@IDUsuario", objUsuarioPredio.IDUsuario);
+
                         insertCommand.Parameters.AddWithValue("@clave_predial", objUsuarioPredio.clave_predial);
                         insertCommand.Parameters.AddWithValue("@Cedula_Catastral", objUsuarioPredio.Cedula_Catastral);
                         insertCommand.Parameters.AddWithValue("@escritura", objUsuarioPredio.escritura);
@@ -151,7 +154,7 @@ namespace AQUA_CORE.Servicios
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string updateQuery = "UPDATE usuariopredio SET IDUsuario = @IDUsuario, clave_predial = @clave_predial, " +
+                    string updateQuery = "UPDATE usuariopredio SET IDUsuario = @IDUsuario,  clave_predial = @clave_predial, " +
                                          "Cedula_Catastral = @Cedula_Catastral, escritura = @escritura, escrituraNo = @escrituraNo, " +
                                          "PredioaNombreDe = @PredioaNombreDe, id_EstadoPredio = @id_EstadoPredio, IDUser = @IDUser " +
                                          "WHERE IDUsuMed = @IDUsuMed";
@@ -160,6 +163,7 @@ namespace AQUA_CORE.Servicios
                     {
                         updateCommand.Parameters.AddWithValue("@IDUsuMed", objUsuarioPredio.IDUsuMed);
                         updateCommand.Parameters.AddWithValue("@IDUsuario", objUsuarioPredio.IDUsuario);
+    
                         updateCommand.Parameters.AddWithValue("@clave_predial", objUsuarioPredio.clave_predial);
                         updateCommand.Parameters.AddWithValue("@Cedula_Catastral", objUsuarioPredio.Cedula_Catastral);
                         updateCommand.Parameters.AddWithValue("@escritura", objUsuarioPredio.escritura);
