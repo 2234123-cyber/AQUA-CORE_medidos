@@ -551,7 +551,7 @@ namespace AQUA_CORE.Servicios.solicitudes
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE solicitudusuario SET idregion=@idregion,id_ruta=@idruta, manzana=@manzana, Lote=@lote, ubicacion=@ubicacion  WHERE IDSolicitud = @IDSolicitud";
+                    string updateQuery = @"UPDATE solicitudusuario SET idregion=@idregion,id_ruta=@id_ruta, manzana=@manzana, Lote=@lote, ubicacion=@ubicacion  WHERE IDSolicitud = @IDSolicitud";
 
 
 
@@ -559,7 +559,7 @@ namespace AQUA_CORE.Servicios.solicitudes
                     {
                         updateCommand.Parameters.AddWithValue("@IDSolicitud", solicitud.IDSolicitud);
                         updateCommand.Parameters.AddWithValue("@idregion", solicitud.idregion);
-                        updateCommand.Parameters.AddWithValue("@idruta", solicitud.id_ruta);
+                        updateCommand.Parameters.AddWithValue("@id_ruta", solicitud.id_ruta);
                         updateCommand.Parameters.AddWithValue("@manzana", solicitud.Manzana);
                         updateCommand.Parameters.AddWithValue("@lote", solicitud.Lote);
                         updateCommand.Parameters.AddWithValue("@ubicacion", solicitud.Ubicacion);

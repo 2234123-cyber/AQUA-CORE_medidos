@@ -5,7 +5,9 @@ namespace AQUA_CORE.Models.Padron;
 
     public class Usuario
     {
-        public int IDUsuario { get; set; }
+    internal object Estado;
+
+    public int IDUsuario { get; set; }
 
         [Display(Name = "Cuenta")]
         public int cuenta { get; set; }
@@ -73,15 +75,15 @@ namespace AQUA_CORE.Models.Padron;
 
     [Display(Name = "Region")]
     public int IDRegion { get; set; }
-    [StringLength(20)]
+    
     [Display(Name = "Region")]
-    public String Region { get; set; }
+    public string Region { get; set; }
 
     [Display(Name = "Ruta")]
     public int IDRuta { get; set; }
-    [StringLength(20)]
+    
     [Display(Name = "Ruta")]
-    public String Ruta { get; set; }
+    public string Ruta { get; set; }
 
 
     [Display(Name = "Manzana")]
@@ -132,7 +134,7 @@ namespace AQUA_CORE.Models.Padron;
 
         public int IDCalle { get; set; }
 
-        [StringLength(255)]
+        
         public string Nombres { get; set; } // Nombre de la calle
 
         public int IDColonia { get; set; }
@@ -160,7 +162,17 @@ namespace AQUA_CORE.Models.Padron;
         [StringLength(255)]
         public string Pais { get; set; } // País
 
-        [StringLength(5)]
+    [Display(Name = "Giro")]
+    public int IDGiro { get; set; }
+
+    public string Giro { get; set; }
+
+    [Display(Name = "Tarifa")]
+    public int IDTarifa { get; set; }
+
+    public string Tarifa { get; set; }
+
+    [StringLength(5)]
         public string Cp { get; set; } // Código Postal
 
         [StringLength(10)]
@@ -192,9 +204,9 @@ namespace AQUA_CORE.Models.Padron;
 
         public string IDUser { get; set; } // ID del usuario en la tabla 'user'
 
-        public int numlec { get; set; }
+        public int numlec { get; set; } 
 
-        public int Numlec { get; set; } // Número de lecturas
+        
 
     [Display(Name = "Region")]
     public int IDRegion { get; set; }

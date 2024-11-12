@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "PedirNom";
+    Layout = "~/Views/shared/Padron.cshtml";
+}
+
+@model IEnumerable<AQUA_CORE.ViewsModels.Pedirnombre>
+
+<div style="margin-left:10px; margin-right:10px">
+    <div class="card-mt">
+        <div class="card-header">Cambio de Nombre</div>
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Nombre</th>
+                        <th>Motivo</th>
+                      
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.Id)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Motivo)</td>
+                            <td>
+                                <!-- Botón para pasar el Id al controlador -->
+                                <form asp-action="PedirNom" method="post">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <input type="hidden" name="Nombre" value="@item.Nombre" />
+                                    <input type="hidden" name="Motivo" value="@item.Motivo" />
+                                    <button type="submit" class="btn btn-primary">Enviar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

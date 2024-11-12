@@ -24,6 +24,7 @@ builder.Services.AddTransient<ArchivoUtilidad>();
 
 builder.Services.AddTransient<IPdfServicioCatalogo, PdfServicioCatalogos>();
 builder.Services.AddTransient<IPdfServicioCompras, PdfServicioCompras>();
+builder.Services.AddTransient<IPdfServicioInventario, PdfServicioInventario>();
 
 // Se copia una línea igual a está pero reemplazando el parametro de la interfaz y el nombre de la clase que contiene los métodos
 builder.Services.AddTransient<IRepositorioRegion, RepositorioRegion>();
@@ -130,6 +131,7 @@ builder.Services.AddTransient<IRepositorioVUsuario, RepositorioVUsuario>();
 builder.Services.AddTransient<IRepositorioCarritoV, RepositorioCarritoV>();
 builder.Services.AddTransient<IRepositorioDetpedido, RepositorioDetpedido>();
 builder.Services.AddTransient<IRepositorioEncPedido, RepositorioEncpedido>();
+builder.Services.AddTransient<IRepositorioUsuarioPredio, RepositorioUsuarioPredio>();
 
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");

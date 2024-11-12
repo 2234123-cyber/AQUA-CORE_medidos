@@ -8,7 +8,15 @@
 <link rel="stylesheet" href="~/css/estilo.css">
 <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<p>
+   <a asp-action="PedirNom" id=id class="btn btn-outline-primary">Cambiar Nombre</a> |
+    <a asp-action="Quitar" class="btn btn-warning star-btn circle-btn">Suspender</a>
+    <a asp-action="ImprimirCatalogoExcel" class="btn btn-success star-btn circle-btn">Conectar</a>
+    <a asp-action="Create" class="btn btn-info star-btn circle-btn">Baja Temporal</a>
+    <a asp-action="PedirFechas" class="btn btn-primary star-btn circle-btn">Baja Definitiva</a>
+    <a asp-action="ImprimirCatalogoExcel" class="btn btn-dark star-btn circle-btn">Activar Cuenta</a>
 
+</p>
 <!-- Navegación de Tabs -->
 <ul class="nav nav-tabs" id="myTab" role="tablist">
     <li class="nav-item" role="presentation">

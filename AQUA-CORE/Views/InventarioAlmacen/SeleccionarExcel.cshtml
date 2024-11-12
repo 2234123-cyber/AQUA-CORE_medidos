@@ -1,0 +1,60 @@
+﻿@model AQUA_CORE.Models.GenerarReporteExcel
+
+@{
+    ViewData["Title"] = "Generar Reporte Excel";
+    Layout = "~/Views/shared/_layoutInventario.cshtml";
+}
+
+<div class="card-mt">
+    <div class="card-header text-center text-black font-weight-bold d-flex align-items-center justify-content-center">
+        <i></i> Generar Reporte Excel
+    </div>
+
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <!-- Formulario para seleccionar un almacén y generar el reporte excel -->
+                <form asp-action="ImprimirCatalogoExcelPorAlmacen" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label asp-for="selectedData" class="control-label font-weight-bold">Seleccionar Almacén</label>
+                        @Html.DropDownListFor(model => model.selectedData, Model.ItemsList, "Selecciona un Almacén", new { @class = "form-control" })
+
+                        <span asp-validation-for="selectedData" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-success w-95 font-weight-bold">
+                            <i class="fas fa-file-excel mr-2"></i> Generar EXCEL del Almacén Seleccionado
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-md-6">
+                <!-- Formulario para generar un excel con todos los estados -->
+                <form asp-action="ImprimirCatalogoExcel" method="post">
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <button type="submit" class="btn btn-success w-50 font-weight-bold">
+                            <i class="fas fa-file-excel mr-2"></i> Generar EXCEL General
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Separador -->
+        <hr class="my-4" />
+        <!-- Botón de regreso -->
+        <div class="d-flex justify-content-end">
+            <a asp-action="Index" class="btn btn-outline-secondary font-weight-bold">
+                <i class="fas fa-arrow-left mr-2"></i> Regresar a la lista
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

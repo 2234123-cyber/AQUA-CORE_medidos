@@ -12,7 +12,9 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<Usuario>> ObtenerListado();
         Task<IEnumerable<VUsuario>> ObtenerListadov();
         Task<Usuario> ObtenerDetalleAsync(int idUsuario);
-        Task ModificarAsync(Usuario objUsuario);
+        Task ModificarAsync(Usuario objUsuario); 
+        Task PedirNom(int Id, string Nombre);
+        Task Quitar(int id, string Estad);
         Task EliminarAsync(int idUsuario);
         Task<IEnumerable<SelectListItem>> ObtenerComboListadoContratoAsync(int IDUsuario);
         Task<Usuario> ObtenerUsuarioPorCuenta(int id);
@@ -23,7 +25,7 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<VUsuario>> ObtenerListadovxconcepto(string concepto);
         Task AsignarUbicacionAsync(Usuario objUsuario);
         Task<List<VUsuario>> ObtenerListadovfechas(DateTime fechainicio, DateTime fechafinal);
-
+         
         Task<bool> Activar(int IDUsuario);
     }
 
@@ -35,6 +37,7 @@ namespace AQUA_CORE.Servicios
         {
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
+
 
         public async Task<bool> Suspender(int IDUsuario)
         {
@@ -122,7 +125,7 @@ namespace AQUA_CORE.Servicios
                                     Telefono = reader["Telefono"] as string,
                                     Telefono2 = reader["Telefono2"] as string,
                                     email = reader["email"] as string,
-                                    password = reader["password"] as string ?? string.Empty,
+                                    password = reader["password"] as string,
                                     pregsect = reader["pregsect"] as string,
                                     ressect = reader["ressect"] as string,
                                     IDUser = reader["IDUser"] as string,
@@ -172,54 +175,57 @@ namespace AQUA_CORE.Servicios
                         {
                             while (await reader.ReadAsync())
                             {
-                                var VUsuario = new VUsuario
+                                 VUsuario usuario = new VUsuario
                                 {
-                                    IDUsuario = (int)reader["IDUsuario"],
-                                    cuenta = (int)reader["cuenta"],
-                                    NOMBRE = reader["NOMBRE"] as string,
-                                    IDCalle = (int)reader["IDCalle"],
-                                    Nombres = reader["Nombres"] as string,
-                                    IDColonia = (int)reader["IDColonia"],
-                                    NombreAsentamiento = reader["NombreAsentamiento"] as string,
-                                    IDComunidad = (int)reader["IDComunidad"],
-                                    Comunidad = reader["Comunidad"] as string,
-                                    IDMunicipio = (int)reader["IDMunicipio"],
-                                    Descripcion = reader["Descripcion"] as string,
-                                    IDEstado = (int)reader["IDEstado"],
-                                    Estado = reader["Estado"] as string,
-                                    IDPais = (int)reader["IDPais"],
-                                    Pais = reader["Pais"] as string,
-                                    Cp = reader["Cp"] as string,
-                                    numext = reader["numext"] as string,
-                                    numint = reader["numint"] as string,
-                                    referencias = reader["referencias"] as string,
-                                    telefono = reader["telefono"] as string,
-                                    TELEFONO2 = reader["TELEFONO2"] as string,
-                                    email = reader["email"] as string,
-                                    password = reader["password"] as string,
-                                    pregsect = reader["pregsect"] as string,
-                                    ressect = reader["ressect"] as string,
-                                    IDUser = reader["IDUser"] as string,
-                                    numlec = (int)reader["numlec"],
-                                    Numlec = (int)reader["Numlec"],
-                                    Status = reader["Status"] as string,
-                                    Region = reader["Region"] as string,
-                                    Ruta = reader["Ruta"] as string,
-                                    Manzana = (int)reader["Manzana"],
-                                    Lote = (int)reader["Lote"],
-                                    Ubicacion = reader["Ubicacion"] as string,
-                                    latitud = (decimal)reader["latitud"],
-                                    longitud = (decimal)reader["longitud"],
-                                    IDMatcalle = (int)reader["IDMatcalle"],
-                                    Calle = reader["Calle"] as string,
-                                    IDMatbanqueta = (int)reader["IDMatbanqueta"],
-                                    Banqueta = reader["Banqueta"] as string,
-                                    IDMattoma = (int)reader["IDMattoma"],
-                                    Toma = reader["Toma"] as string,
-                                    Fecha = (DateTime)reader["Fecha"]
+                                     IDUsuario = (int)reader["IDUsuario"],
+                                     cuenta = (int)reader["cuenta"],
+                                     NOMBRE = reader["NOMBRE"] as string,
+                                     IDCalle = (int)reader["IDCalle"],
+                                     Nombres = reader["Nombres"] as string,
+                                     IDColonia = (int)reader["IDColonia"],
+                                     NombreAsentamiento = reader["NombreAsentamiento"] as string,
+                                     IDComunidad = (int)reader["IDComunidad"],
+                                     Comunidad = reader["Comunidad"] as string,
+                                     IDMunicipio = (int)reader["IDMunicipio"],
+                                     Descripcion = reader["Descripcion"] as string,
+                                     IDEstado = (int)reader["IDEstado"],
+                                     Estado = reader["Estado"] as string,
+                                     IDPais = (int)reader["IDPais"],
+                                     Pais = reader["Pais"] as string,
+                                     Cp = reader["Cp"] as string,
+                                     numext = reader["numext"] as string,
+                                     numint = reader["numint"] as string,
+                                     referencias = reader["referencias"] as string,
+                                     telefono = reader["telefono"] as string,
+                                     TELEFONO2 = reader["TELEFONO2"] as string,
+                                     email = reader["email"] as string,
+                                     password = reader["password"] as string,
+                                     pregsect = reader["pregsect"] as string,
+                                     ressect = reader["ressect"] as string,
+                                     IDUser = reader["IDUser"] as string,
+                                     numlec = (int)reader["numlec"],
+                                     IDGiro = (int)reader["IDGiro"],
+                                     Giro = reader["Giro"] as string,
+                                     IDTarifa = (int)reader["IDTarifa"],
+                                     Tarifa = reader["Tarifa"] as string,
+                                     Status = reader["Status"] as string,
+                                     Region = reader["Region"] as string,
+                                     Ruta = reader["Ruta"] as string,
+                                     Manzana = (int)reader["Manzana"],
+                                     Lote = (int)reader["Lote"],
+                                     Ubicacion = reader["Ubicacion"] as string,
+                                     latitud = (decimal)reader["latitud"],
+                                     longitud = (decimal)reader["longitud"],
+                                     IDMatcalle = (int)reader["IDMatcalle"],
+                                     Calle = reader["Calle"] as string,
+                                     IDMatbanqueta = (int)reader["IDMatbanqueta"],
+                                     Banqueta = reader["Banqueta"] as string,
+                                     IDMattoma = (int)reader["IDMattoma"],
+                                     Toma = reader["Toma"] as string,
+                                     Fecha = (DateTime)reader["Fecha"]
 
-                                };
-                                listado.Add(VUsuario);
+                                 };
+                                listado.Add(usuario);
                             }
                         }
                     }
@@ -229,9 +235,6 @@ namespace AQUA_CORE.Servicios
             {
                 Console.WriteLine($"Error al obtener el listado de usuarios: {ex.Message}");
             }
-
-
-
             return listado;
         }
 
@@ -284,7 +287,10 @@ namespace AQUA_CORE.Servicios
                                     ressect = reader["ressect"] as string,
                                     IDUser = reader["IDUser"] as string,
                                     numlec = (int)reader["numlec"],
-                                    Numlec = (int)reader["Numlec"],
+                                    IDGiro = (int)reader["IDGiro"],
+                                    Giro = reader["Giro"] as string,
+                                    IDTarifa = (int)reader["IDTarifa"],
+                                    Tarifa = reader["Tarifa"] as string,
                                     Status = reader["Status"] as string,
                                     Region = reader["Region"] as string,
                                     Ruta = reader["Ruta"] as string,
@@ -366,7 +372,6 @@ namespace AQUA_CORE.Servicios
                                     ressect = reader["ressect"] as string,
                                     IDUser = reader["IDUser"] as string,
                                     numlec = (int)reader["numlec"],
-                                    Numlec = (int)reader["Numlec"],
                                     Status = reader["Status"] as string,
                                     Region = reader["Region"] as string,
                                     Ruta = reader["Ruta"] as string,
@@ -471,6 +476,8 @@ namespace AQUA_CORE.Servicios
             return usuario;
         }
 
+
+
         public async Task CrearAsync(Usuario objUsuario)
         {
             try
@@ -530,6 +537,60 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex)
             {
                 Console.WriteLine($"Error al crear el usuario: {ex.Message}");
+            }
+        }
+
+        public async Task PedirNom(int Id, string Nombre)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string updateQuery = "UPDATE usuario SET  NOMBRE = @NOMBRE " +
+                                         "WHERE IDUsuario = @ID";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@ID", Id);
+  
+                        updateCommand.Parameters.AddWithValue("@NOMBRE",Nombre);
+                       
+
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al modificar el usuario: {ex.Message}");
+            }
+        }
+
+        public async Task Quitar(int id, string Estad)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string updateQuery = "UPDATE usuario SET  Estad = @Estad " +
+                                         "WHERE id = @id";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@id", id);
+
+                        updateCommand.Parameters.AddWithValue("@Estad", Estad);
+
+
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al modificar el usuario: {ex.Message}");
             }
         }
 
@@ -670,51 +731,17 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE usuario SET cuenta = @cuenta, NOMBRE = @NOMBRE, IDCalle = @IDCalLe, IDColonia = @IDColonia, IDComunidad = @IDComunidad, " +
-                                         "IDMunicipio = @IDMunicipio, IDEstado = @IDEstado, IDPais = @IDPais, IDGiro = @IDGiro, IDTarifa = @IDTarifa, Cp = @Cp, " +
-                                         "Numext = @Numext, Numint = @Numint, referencias = @referencias, Telefono = @Telefono, Telefono2 = @Telefono2, " +
-                                         "email = @email, password = @password, pregsect = @pregsect, ressect = @ressect, IDUser = @IDUser, numlec = @numlec, " +
-                                         "IDRegion = @IDRegion, IDRuta = @IDRuta, Manzana = @Manzana, Lote = @Lote, Ubicacion = @Ubicacion, Status = @Status, " +
-                                         "IDMatcalle = @IDMatcalle, IDMatbanqueta = @IDMatbanqueta, IDMattoma = @IDMattoma, latitud = @latitud, longitud = @longitud, altoconsumidor = @altoconsumidor " +
-                                         "WHERE IDUsuario = @IDUsuario";
+                    string updateQuery = @"UPDATE usuario SET IDRegion = @IDRegion, IDRuta = @IDRuta, Manzana = @Manzana, Lote = @Lote, Ubicacion = @Ubicacion  WHERE IDUsuario = @IDUsuario";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
                         updateCommand.Parameters.AddWithValue("@IDUsuario", objUsuario.IDUsuario);
-                        updateCommand.Parameters.AddWithValue("@cuenta", objUsuario.cuenta);
-                        updateCommand.Parameters.AddWithValue("@NOMBRE", objUsuario.NOMBRE);
-                        updateCommand.Parameters.AddWithValue("@IDCalLe", objUsuario.IDCalle);
-                        updateCommand.Parameters.AddWithValue("@IDColonia", objUsuario.IDColonia);
-                        updateCommand.Parameters.AddWithValue("@IDComunidad", objUsuario.IDComunidad);
-                        updateCommand.Parameters.AddWithValue("@IDMunicipio", objUsuario.IDMunicipio);
-                        updateCommand.Parameters.AddWithValue("@IDEstado", objUsuario.IDEstado);
-                        updateCommand.Parameters.AddWithValue("@IDPais", objUsuario.IDPais);
-                        updateCommand.Parameters.AddWithValue("@IDGiro", objUsuario.IDGiro);
-                        updateCommand.Parameters.AddWithValue("@IDTarifa", objUsuario.IDTarifa);
-                        updateCommand.Parameters.AddWithValue("@Cp", objUsuario.Cp);
-                        updateCommand.Parameters.AddWithValue("@Numext", objUsuario.Numext);
-                        updateCommand.Parameters.AddWithValue("@Numint", objUsuario.Numint);
-                        updateCommand.Parameters.AddWithValue("@referencias", objUsuario.referencias);
-                        updateCommand.Parameters.AddWithValue("@Telefono", objUsuario.Telefono);
-                        updateCommand.Parameters.AddWithValue("@Telefono2", objUsuario.Telefono2);
-                        updateCommand.Parameters.AddWithValue("@email", objUsuario.email);
-                        updateCommand.Parameters.AddWithValue("@password", objUsuario.password);
-                        updateCommand.Parameters.AddWithValue("@pregsect", objUsuario.pregsect);
-                        updateCommand.Parameters.AddWithValue("@ressect", objUsuario.ressect);
-                        updateCommand.Parameters.AddWithValue("@IDUser", objUsuario.IDUser);
-                        updateCommand.Parameters.AddWithValue("@numlec", objUsuario.numlec);
                         updateCommand.Parameters.AddWithValue("@IDRegion", objUsuario.IDRegion);
                         updateCommand.Parameters.AddWithValue("@IDRuta", objUsuario.IDRuta);
                         updateCommand.Parameters.AddWithValue("@Manzana", objUsuario.Manzana);
                         updateCommand.Parameters.AddWithValue("@Lote", objUsuario.Lote);
                         updateCommand.Parameters.AddWithValue("@Ubicacion", objUsuario.Ubicacion);
-                        updateCommand.Parameters.AddWithValue("@IDMatcalle", objUsuario.IDMatcalle);
-                        updateCommand.Parameters.AddWithValue("@IDMatbanqueta", objUsuario.IDMatbanqueta);
-                        updateCommand.Parameters.AddWithValue("@IDMattoma", objUsuario.IDMattoma);
-                        updateCommand.Parameters.AddWithValue("@altoconsumidor", objUsuario.altoconsumidor);
-                        updateCommand.Parameters.AddWithValue("@Status", objUsuario.Status);
-                        updateCommand.Parameters.AddWithValue("@latitud", objUsuario.latitud);
-                        updateCommand.Parameters.AddWithValue("@longitud", objUsuario.longitud);
+                      
 
 
                         await updateCommand.ExecuteNonQueryAsync();
@@ -723,7 +750,7 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al crear el usuario: {ex.Message}");
+                Console.WriteLine($"Error al modificar el usuario: {ex.Message}");
             }
         }
 

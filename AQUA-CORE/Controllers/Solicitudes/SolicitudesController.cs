@@ -340,8 +340,6 @@ namespace AQUA_CORE.Controllers.Solicitudes
         [HttpPost]
         public async Task<IActionResult> AsignarUbicacion( Solicitud solicitud)
         {
-
-
             await _repositorioSolicitud.AsignarUbicacionAsync(solicitud);
             return RedirectToAction("Index");
         }
