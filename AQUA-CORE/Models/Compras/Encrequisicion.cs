@@ -92,6 +92,12 @@ namespace AQUA_CORE.Models.Compras
         [Display(Name = "Uso CFDI ")]
         [Required(ErrorMessage = "El campo ID Uso CFDI es requerido")]
         public int IDUsoCFDI { get; set; }
+
+        // Relación con encordencompra
+        public int IDOrdenCompra { get; set; }
+        public encordencompra OrdenCompra { get; set; }
+
+        public ICollection<ordencomprarequisicion> ordencomprarequisiciones { get; set; }
     }
 
     public class VEncrequisicion
