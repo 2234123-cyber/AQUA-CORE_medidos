@@ -25,7 +25,8 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<VUsuario>> ObtenerListadovxconcepto(string concepto);
         Task AsignarUbicacionAsync(Usuario objUsuario);
         Task<List<VUsuario>> ObtenerListadovfechas(DateTime fechainicio, DateTime fechafinal);
-         
+        Task<bool> Baja(int Id, string status);
+
         Task<bool> Activar(int IDUsuario);
     }
 
@@ -973,6 +974,32 @@ namespace AQUA_CORE.Servicios
             }
 
             return nombreEmpresa;
+        }
+        public async Task<bool> Baja(int Id, string status)
+        {
+            bool sehizo = false;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = "UPDATE usuario SET  NOMBRE = @NOMBRE " +
+                                         "WHERE IDUsuario = @ID"; 
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@id", Id);
+                        updateCommand.Parameters.AddWithValue("@Status", status);
+                        updateCommand.ExecuteNonQuery();
+                        sehizo |= true;
+                    }
+
+                }
+            }
+            catch (Exception ex) { Console.WriteLine(ex.ToString()); }
+            return sehizo;
         }
     }
 }
