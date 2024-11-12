@@ -19,6 +19,7 @@ using iText.Layout;
 using iText.Layout.Borders;
 using iText.Layout.Element;
 using iText.Layout.Properties;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using SIAAPI.Reportes;
 using System;
@@ -49,13 +50,15 @@ namespace AQUA_CORE.Controllers.Padron
         private readonly IRepositorioBitacora _RepositorioBitacora;
         private readonly IRepositorioUsuarioPredio _repositorioUsuarioPredio;
         private readonly IRepositorioEstadopredio _repositorioestadopredio;
+        private readonly UserManager<UsuarioCore> _userManager;
+
         private int page;
         private int pageSize;
 
         public ListadoContratoController(IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService,
             IRepositorioCalle repositoriocalle, IRepositorioColonias repositorioColonias, IRepositorioComunidades repositoriocomunidades, IRepositorioMunicipio repositorioMunicipio, IRepositorioEstados repositorioEstados,
             IRepositorioPaises repositorioPaises, IRepositorioTarifa repositorioTarifa, IRepositorioUsuario repositorioUsuario, IRepositorioGiro repositorioGiro, IRepositorioRegion repositorioregion, IRepositorioRutas repositoriorutas,
-            IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta, IRepositorioBitacora _RepositorioBitacora, IRepositorioUsuarioPredio repositorioUsuarioPredio, IRepositorioEstadopredio repositorioestadopredio)
+            IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta, IRepositorioBitacora _RepoBitacora, IRepositorioUsuarioPredio repositorioUsuarioPredio, IRepositorioEstadopredio repositorioestadopredio, UserManager<UsuarioCore> userManager)
         {
 
             _datosEmpresaService = datosEmpresaService;
@@ -75,9 +78,10 @@ namespace AQUA_CORE.Controllers.Padron
             _repositorioMToma = repositorioMToma;
             _repositorioUsuarioPredio = repositorioUsuarioPredio;
             _RepositorioMBanqueta = RepositorioMBanqueta;
-            _RepositorioBitacora = _RepositorioBitacora;
+            _RepositorioBitacora = _RepoBitacora;
             _repositorioestadopredio = repositorioestadopredio;
-    }
+            _userManager = userManager;
+        }
 
 
         [HttpGet("ListadoContrato/Index")]
@@ -195,18 +199,18 @@ namespace AQUA_CORE.Controllers.Padron
         [HttpPost]
         public async Task<IActionResult> PedirNom(Pedirnombre cambio, int Id, string Nombre, string Motivo)
         {
-            if (!ModelState.IsValid)
-            {
-                // Si el modelo no es válido, devolver la vista con los datos actuales
-                ViewBag.Id = Id;
-                ViewBag.Nombre = Nombre;
-                ViewBag.Motivo = Motivo;
-                return View(cambio);
-            }
-
             ViewBag.Id = Id;
             ViewBag.Nombre = Nombre;
             ViewBag.Motivo = Motivo;
+
+            if (!ModelState.IsValid)
+            {
+                // Si el modelo no es válido, devolver la vista con los datos actuales
+               
+                return View(cambio);
+            }
+
+         
 
             try
             {
@@ -215,15 +219,21 @@ namespace AQUA_CORE.Controllers.Padron
                 // Modificar el nombre
                 await _repositorioUsuario.PedirNom(cambio.Id, cambio.Nombre);
 
+               
+
                 // Registrar en bitácora
                 bitacora bit = new bitacora
                 {
                     Concepto = $"Modifica el nombre. Antes: {usuario.NOMBRE} Ahora: {cambio.Nombre}",
                     Fecha = DateTime.Now,
+                    Evento ="Cambio de Nombre",
                     cuenta = usuario.cuenta,
                     Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
-                    Motivo = cambio.Motivo
+                    Motivo = cambio.Motivo,
+                    
                 };
+
+                await _RepositorioBitacora.CrearAsync(bit);
 
 
                 return RedirectToAction("Index");
