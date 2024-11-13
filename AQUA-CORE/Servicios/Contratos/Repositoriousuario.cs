@@ -3,6 +3,7 @@ using AQUA_CORE.Models.Padron;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using OfficeOpenXml.Style;
 using OfficeOpenXml;
+using AQUA_CORE.Models;
 
 namespace AQUA_CORE.Servicios
 {
@@ -25,9 +26,10 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<VUsuario>> ObtenerListadovxconcepto(string concepto);
         Task AsignarUbicacionAsync(Usuario objUsuario);
         Task<List<VUsuario>> ObtenerListadovfechas(DateTime fechainicio, DateTime fechafinal);
-         
+        Task<bool> Baja(int Id, string status);
+
         Task<bool> Activar(int IDUsuario);
-        Task ObtenerDetalleAsync(string v);
+        Task<bool> Acti(int id, int Cuenta, string MOTIVO);
     }
 
     public class RepositorioUsuario : IRepositorioUsuario
@@ -1017,11 +1019,6 @@ namespace AQUA_CORE.Servicios
             }
 
             return nombreEmpresa;
-        }
-
-        public Task ObtenerDetalleAsync(string v)
-        {
-            throw new NotImplementedException();
         }
     }
 }
