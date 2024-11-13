@@ -50,6 +50,10 @@ namespace AQUA_CORE.Controllers.Padron
         private readonly IRepositorioBitacora _RepositorioBitacora;
         private readonly IRepositorioUsuarioPredio _repositorioUsuarioPredio;
         private readonly IRepositorioEstadopredio _repositorioestadopredio;
+        private readonly IRepositorioUsuarioMedidor _repositoriousuariomedidor;
+        private readonly IRepositorioDiametro _repositorioDiametro;
+        private readonly IRepositorioMarcaMedidor _repositoriomarcamedidor;
+        private readonly IRepositorioUbicacionMedidor _reposisotorioubmedidor;
         private readonly UserManager<UsuarioCore> _userManager;
 
         private int page;
@@ -58,7 +62,9 @@ namespace AQUA_CORE.Controllers.Padron
         public ListadoContratoController(IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService,
             IRepositorioCalle repositoriocalle, IRepositorioColonias repositorioColonias, IRepositorioComunidades repositoriocomunidades, IRepositorioMunicipio repositorioMunicipio, IRepositorioEstados repositorioEstados,
             IRepositorioPaises repositorioPaises, IRepositorioTarifa repositorioTarifa, IRepositorioUsuario repositorioUsuario, IRepositorioGiro repositorioGiro, IRepositorioRegion repositorioregion, IRepositorioRutas repositoriorutas,
-            IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta, IRepositorioBitacora _RepoBitacora, IRepositorioUsuarioPredio repositorioUsuarioPredio, IRepositorioEstadopredio repositorioestadopredio, UserManager<UsuarioCore> userManager)
+            IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta, IRepositorioBitacora _RepoBitacora, IRepositorioUsuarioPredio repositorioUsuarioPredio,
+            IRepositorioEstadopredio repositorioestadopredio, UserManager<UsuarioCore> userManager, IRepositorioUsuarioMedidor repomed,
+            IRepositorioDiametro diame, IRepositorioMarcaMedidor marmed, IRepositorioUbicacionMedidor reposisotorioubmedidor)
         {
 
             _datosEmpresaService = datosEmpresaService;
@@ -80,7 +86,11 @@ namespace AQUA_CORE.Controllers.Padron
             _RepositorioMBanqueta = RepositorioMBanqueta;
             _RepositorioBitacora = _RepoBitacora;
             _repositorioestadopredio = repositorioestadopredio;
+            _repositoriousuariomedidor = repomed;
+            _repositorioDiametro = diame;
+            _repositoriomarcamedidor = marmed;
             _userManager = userManager;
+            _reposisotorioubmedidor = reposisotorioubmedidor;
         }
 
 
@@ -246,36 +256,53 @@ namespace AQUA_CORE.Controllers.Padron
         }
 
         [HttpGet]
-        public async Task<IActionResult> cammcammedidor(int id)
+        public async Task<IActionResult> cammedidor(int id)
         {
             try
             {
                 // Obtener los detalles del medidor según el ID
+                var diametros = await _repositorioDiametro.ObtenerListado();
+                var marcas = await _repositoriomarcamedidor.ObtenerListado();
+
+                var ubicaciones =await _reposisotorioubmedidor.ObtenerListado();
+
                 var usuario = await _repositorioUsuario.ObtenerDetalleAsync(id);
 
-                if (usuario == null)
+                var yatienemedidor = await _repositoriousuariomedidor.ObtenerDetalleAsync(usuario.IDUsuario);
+                ViewBag.usuario = usuario;
+                ViewBag.marcas = marcas;
+                ViewBag.diametros = diametros;
+                ViewBag.ubicaciones = ubicaciones;
+
+
+
+
+                if (yatienemedidor == null)
                 {
-                    // Medidor o usuario no encontrado, puedes agregar un mensaje o redirigir a otra acción
-                    ModelState.AddModelError("", "El medidor no fue encontrado.");
-                    return RedirectToAction("Index"); // O muestra un mensaje de error
+                    cammcammedidor cammedidor1 = new cammcammedidor();
+
+                    return View(cammedidor1);
                 }
-
-                // Crear una nueva instancia del modelo cammcammedidor
-                cammcammedidor cammedidor = new cammcammedidor
+                else
                 {
-                    Id = id,
-                    IDUsuMed = usuario.IDUsuMed,        // Asignar el valor de IDUsuMed
-                      
-                    idmarca = (string)usuario.idmarca,          // Asignar el valor de idmarca
-                    nodemedidor = usuario.nodemedidor,  // Asignar el valor de nodemedidor
-                    id_Diametro = usuario.id_Diametro,  // Asignar el valor de id_Diametro
-                    EstadoMedidor = usuario.EstadoMedidor, // Asignar el valor de EstadoMedidor
-                    ubmedidor = usuario.ubmedidor,      // Asignar el valor de ubmedidor
-                    IDUser = usuario.IDUser             // Asignar el valor de IDUser
-                };
+                    // Crear una nueva instancia del modelo cammcammedidor
+                    cammcammedidor cammedidor = new cammcammedidor
+                    {
 
+                        IDUsuMed = yatienemedidor.IDUsuMed,        // Asignar el valor de IDUsuMed
+
+                        idmarca = yatienemedidor.idmarca,          // Asignar el valor de idmarca
+                        nodemedidor = yatienemedidor.nodemedidor,  // Asignar el valor de nodemedidor
+                        id_Diametro = yatienemedidor.id_Diametro,  // Asignar el valor de id_Diametro
+                        EstadoMedidor = yatienemedidor.EstadoMedidor, // Asignar el valor de EstadoMedidor
+                        ubmedidor = yatienemedidor.ubmedidor,      // Asignar el valor de ubmedidor
+                        IDUser = yatienemedidor.IDUser             // Asignar el valor de IDUser
+
+                    };
+                    return View(cammedidor);
+                }
                 // Retornar la vista con el modelo cammcammedidor
-                return View(cammedidor);
+
             }
             catch (Exception ex)
             {
@@ -286,12 +313,11 @@ namespace AQUA_CORE.Controllers.Padron
         }
 
         [HttpPost]
-        public async Task<IActionResult> cammcammedidor(cammcammedidor cambio, int Id, string Nombre, string Motivo)
+        public async Task<IActionResult> cammedidor(cammcammedidor cambio,  string _Motivo)
         {
             // Enviar los valores necesarios a la vista mediante ViewBag
-            ViewBag.Id = Id;
-            ViewBag.Nombre = Nombre;
-            ViewBag.Motivo = Motivo;
+        
+            ViewBag.Motivo = _Motivo;
 
             // Verificar si el modelo es válido
             if (!ModelState.IsValid)
@@ -303,28 +329,23 @@ namespace AQUA_CORE.Controllers.Padron
             try
             {
                 // Obtener el detalle del medidor según el Id
-                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(cambio.Id);
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(cambio.IDUsuario);
+                var usuariomed = await _repositoriousuariomedidor.ObtenerDetalleAsync(cambio.IDUsuario);
 
-                if (usuario == null)
-                {
-                    // Si no se encuentra el medidor o usuario
-                    ModelState.AddModelError("", "El medidor no fue encontrado.");
-                    return View(cambio); // O podrías redirigir a otra página
-                }
-
+               // await _repositoriousuariomedidor.ModificarAsync
                 // Modificar los datos del medidor
                 // Suponiendo que "PedirNom" es un método que modifica la marca del medidor (o puedes adaptarlo según tus necesidades)
-                await _repositorioUsuario.PedirNom(cambio.Id, cambio.idmarca);  // Asumimos que "PedirNom" cambia el nombre o marca del medidor
+                //await _repositorioUsuario.PedirNom(cambio.Id, cambio.idmarca);  // Asumimos que "PedirNom" cambia el nombre o marca del medidor
 
                 // Registrar el cambio en la bitácora
                 bitacora bit = new bitacora
                 {
-                    Concepto = $"Modifica el medidor. Antes: {usuario.idmarca} Ahora: {cambio.idmarca}",
+                    Concepto = $"Modifica el medidor. nomedidor: {usuariomed.nodemedidor} Ahora: {cambio.nodemedidor}",
                     Fecha = DateTime.Now,
                     Evento = "Cambio de Medidor",
                     cuenta = usuario.cuenta,
                     Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
-                    Motivo = cambio.EstadoMedidor, // Usamos EstadoMedidor como motivo, puedes cambiarlo si prefieres otro campo
+                    Motivo = _Motivo
                 };
 
                 // Crear el registro en la bitácora

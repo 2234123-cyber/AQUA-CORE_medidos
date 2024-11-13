@@ -44,18 +44,16 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDUsuMed = (int)reader["IDUsuMed"],
                                     IDUsuario = (int)reader["IDUsuario"],
-                                    CUENTA = reader["CUENTA"]?.ToString(),
-                                    NumLec = reader["NumLec"]?.ToString(),
-                                    nodemedidor = reader["nodemedidor"]?.ToString(),
-                                    idmarca = reader["idmarca"]?.ToString(),
-                                    modelomedidor = reader["modelomedidor"]?.ToString(),
-                                    annofabricacion = (int)reader["annofabricacion"],
-                                    id_Diametro = reader["id_Diametro"]?.ToString(),
-                                    EstadoMedidor = (int)reader["EstadoMedidor"],
-                                    diametrotoma = (int)reader["diametrotoma"],
-                                    ubmedidor = reader["ubmedidor"]?.ToString(),
-                                    CamMed = (int)reader["CamMed"],
-                                    IDUser = (int)reader["IDUser"]
+                                   
+                                    nodemedidor =(string) reader["nodemedidor"],
+                                    idmarca = (int) reader["idmarca"],
+                                   
+                                    id_Diametro =(int) reader["id_Diametro"],
+                                    EstadoMedidor = (string)reader["EstadoMedidor"],
+                                   
+                                    ubmedidor =(int) reader["ubmedidor"],
+                                   
+                                    IDUser = (string)reader["IDUser"]
                                 };
                                 listado.Add(objUsuarioMedidor);
                             }
@@ -94,18 +92,16 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDUsuMed = (int)reader["IDUsuMed"],
                                     IDUsuario = (int)reader["IDUsuario"],
-                                    CUENTA = reader["CUENTA"]?.ToString(),
-                                    NumLec = reader["NumLec"]?.ToString(),
                                     nodemedidor = reader["nodemedidor"]?.ToString(),
                                     idmarca = reader["idmarca"]?.ToString(),
-                                    modelomedidor = reader["modelomedidor"]?.ToString(),
-                                    annofabricacion = (int)reader["annofabricacion"],
+                                   
+                                   
                                     id_Diametro = reader["id_Diametro"]?.ToString(),
-                                    EstadoMedidor = (int)reader["EstadoMedidor"],
-                                    diametrotoma = (int)reader["diametrotoma"],
-                                    ubmedidor = reader["ubmedidor"]?.ToString(),
-                                    CamMed = (int)reader["CamMed"],
-                                    IDUser = (int)reader["IDUser"]
+                                    EstadoMedidor = reader["EstadoMedidor"].ToString(),
+                                   
+                                    ubmedidor =(int) reader["ubmedidor"],
+                                   
+                                    IDUser = (string)reader["IDUser"]
                                 };
                             }
                         }
