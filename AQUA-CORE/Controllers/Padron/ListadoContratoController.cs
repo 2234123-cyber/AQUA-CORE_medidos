@@ -245,6 +245,92 @@ namespace AQUA_CORE.Controllers.Padron
             }
         }
 
+        [HttpGet]
+        public async Task<IActionResult> cambiomedior(int id)
+        {
+            try
+            {
+                // Obtener los detalles del medidor (o usuario) según el ID
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(id);
+
+                if (usuario == null)
+                {
+                    // Usuario o medidor no encontrado, puedes agregar un mensaje o redirigir a otra acción
+                    ModelState.AddModelError("", "El usuario no fue encontrado.");
+                    return RedirectToAction("Index"); // O muestra un mensaje de error
+                }
+
+                // Crear una nueva instancia del modelo Cammedidor
+                Cammedidor cammedidor = new Cammedidor
+                {
+                    Id = id,
+                    maracmedidor = (string)usuario.maracmedidor,   // Asumiendo que el usuario tiene un campo maracmedidor
+                    cambiomedidor = usuario.cambiomedidor, // Si es relevante tener este dato
+                    numeromedidor = usuario.numeromedidor, // Y también el número de medidor, si es necesario
+                    Motivo = "" // Inicializar el motivo, puede ser editado por el usuario
+                };
+
+                // Retornar la vista con el modelo Cammedidor
+                return View(cammedidor);
+            }
+            catch (Exception ex)
+            {
+                // Si ocurre un error al obtener los detalles
+                ModelState.AddModelError("", $"Error al cargar los detalles del medidor: {ex.Message}");
+                return RedirectToAction("Index");
+            }
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> cambiomedidor(Cammedidor cambio, int Id, string Nombre, string Motivo)
+        {
+            ViewBag.Id = Id;
+            ViewBag.Nombre = Nombre;
+            ViewBag.Motivo = Motivo;
+
+            // Verificar si el modelo es válido
+            if (!ModelState.IsValid)
+            {
+                // Si el modelo no es válido, devolver la vista con los datos actuales
+                return View(cambio);
+            }
+
+            try
+            {
+                // Obtener el detalle del usuario (o medidor) según el Id
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(cambio.Id);
+
+                // Modificar el nombre o información del medidor (esto se adaptaría según lo que necesites)
+                // Aquí sería el cambio del nombre del medidor o alguna propiedad, como 'marcamedidor' o 'numeromedidor'
+                await _repositorioUsuario.PedirNom(cambio.Id, cambio.maracmedidor);  // Suponiendo que "PedirNom" cambia el nombre del medidor
+
+                // Registrar en bitácora
+                bitacora bit = new bitacora
+                {
+                    Concepto = $"Modifica el medidor. Antes: {usuario.maracmedidor} Ahora: {cambio.maracmedidor}",
+                    Fecha = DateTime.Now,
+                    Evento = "Cambio de Medidor",
+                    cuenta = usuario.cuenta,
+                    Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
+                    Motivo = cambio.Motivo,
+                };
+
+                // Crear el registro en la bitácora
+                await _RepositorioBitacora.CrearAsync(bit);
+
+                // Redirigir al índice después de guardar los cambios
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                // Si ocurre un error, agregar el mensaje al ModelState
+                ModelState.AddModelError("", $"Error al modificar el medidor: {ex.Message}");
+                return View(cambio); // Devolver a la vista para revisar el error
+            }
+        }
+
+
 
 
         // GET: ListadoContrato/Edit/5

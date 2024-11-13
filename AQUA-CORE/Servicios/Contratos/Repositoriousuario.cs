@@ -596,6 +596,35 @@ namespace AQUA_CORE.Servicios
                 Console.WriteLine($"Error al modificar el usuario: {ex.Message}");
             }
         }
+        public async Task cammedidor(int Id, string numeromedidor, string marcamedidor)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string updateQuery = "UPDATE usuario SET  numeromedidor = @NOMBRE " +
+                                         "WHERE IDUsuario = @ID";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@ID", Id);
+
+                        updateCommand.Parameters.AddWithValue("@NOMBRE", numeromedidor);
+
+                        updateCommand.Parameters.AddWithValue("@marca", marcamedidor);
+
+
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al modificar el usuario: {ex.Message}");
+            }
+        }
+
 
         public async Task ModificarAsync(Usuario objUsuario)
         {

@@ -2,10 +2,13 @@
 
 namespace AQUA_CORE.ViewsModels
 {
-    public class cammedidor
+    public class Cammedidor
+
     {
         public int Id { get; set; }
         public string maracmedidor { get; set; }
+
+        public string cambiomedidor { get; set; }
 
         public string numeromedidor  { get; set; }
 
