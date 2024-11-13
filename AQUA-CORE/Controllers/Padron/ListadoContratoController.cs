@@ -314,7 +314,6 @@ namespace AQUA_CORE.Controllers.Padron
                
                 usuario.IDTarifa = cambio.TarifaNueva;
 
-                var martin = await _repositorioUsuario
 
               
                 bitacora bit = new bitacora

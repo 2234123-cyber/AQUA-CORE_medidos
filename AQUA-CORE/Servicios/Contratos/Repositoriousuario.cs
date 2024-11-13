@@ -1020,5 +1020,15 @@ namespace AQUA_CORE.Servicios
 
             return nombreEmpresa;
         }
+
+        public Task<bool> Baja(int Id, string status)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<bool> Acti(int id, int Cuenta, string MOTIVO)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
