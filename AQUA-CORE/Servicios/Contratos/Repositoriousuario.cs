@@ -3,6 +3,7 @@ using AQUA_CORE.Models.Padron;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using OfficeOpenXml.Style;
 using OfficeOpenXml;
+using AQUA_CORE.Models;
 
 namespace AQUA_CORE.Servicios
 {
@@ -28,6 +29,7 @@ namespace AQUA_CORE.Servicios
         Task<bool> Baja(int Id, string status);
 
         Task<bool> Activar(int IDUsuario);
+        Task<bool> Acti(int id, int Cuenta, string MOTIVO);
     }
 
     public class RepositorioUsuario : IRepositorioUsuario
@@ -568,6 +570,49 @@ namespace AQUA_CORE.Servicios
             }
         }
 
+        public async Task CambiodeTarifa(int Id, string Tarifaactual, string TarifaNueva)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                   
+                    await connection.OpenAsync();
+
+                  
+                    string updateQuery = "UPDATE usuario SET Tarifa = @TarifaNueva " +
+                                         "WHERE IDUsuario = @ID AND Tarifa = @Tarifaactual";
+
+                   
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                       
+                        updateCommand.Parameters.AddWithValue("@ID", Id);
+                        updateCommand.Parameters.AddWithValue("@TarifaNueva", TarifaNueva);
+                        updateCommand.Parameters.AddWithValue("@Tarifaactual", Tarifaactual);
+
+                       
+                        int rowsAffected = await updateCommand.ExecuteNonQueryAsync();
+
+                       
+                        if (rowsAffected == 0)
+                        {
+                            Console.WriteLine("No se encontró un usuario con la tarifa actual especificada.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("La tarifa fue actualizada correctamente.");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al modificar la tarifa: {ex.Message}");
+            }
+        }
+
+
         public async Task Quitar(int id, string Estad)
         {
             try
@@ -594,6 +639,35 @@ namespace AQUA_CORE.Servicios
                 Console.WriteLine($"Error al modificar el usuario: {ex.Message}");
             }
         }
+        public async Task cammedidor(int Id, string numeromedidor, string marcamedidor)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string updateQuery = "UPDATE usuario SET  numeromedidor = @NOMBRE " +
+                                         "WHERE IDUsuario = @ID";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@ID", Id);
+
+                        updateCommand.Parameters.AddWithValue("@NOMBRE", numeromedidor);
+
+                        updateCommand.Parameters.AddWithValue("@marca", marcamedidor);
+
+
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al modificar el usuario: {ex.Message}");
+            }
+        }
+
 
         public async Task ModificarAsync(Usuario objUsuario)
         {
@@ -975,31 +1049,15 @@ namespace AQUA_CORE.Servicios
 
             return nombreEmpresa;
         }
-        public async Task<bool> Baja(int Id, string status)
+
+        public Task<bool> Baja(int Id, string status)
         {
-            bool sehizo = false;
+            throw new NotImplementedException();
+        }
 
-            try
-            {
-                using (MySqlConnection connection = new MySqlConnection(connectionString))
-                {
-                    await connection.OpenAsync();
-
-                    string updateQuery = "UPDATE usuario SET  NOMBRE = @NOMBRE " +
-                                         "WHERE IDUsuario = @ID"; 
-
-                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
-                    {
-                        updateCommand.Parameters.AddWithValue("@id", Id);
-                        updateCommand.Parameters.AddWithValue("@Status", status);
-                        updateCommand.ExecuteNonQuery();
-                        sehizo |= true;
-                    }
-
-                }
-            }
-            catch (Exception ex) { Console.WriteLine(ex.ToString()); }
-            return sehizo;
+        public Task<bool> Acti(int id, int Cuenta, string MOTIVO)
+        {
+            throw new NotImplementedException();
         }
     }
 }

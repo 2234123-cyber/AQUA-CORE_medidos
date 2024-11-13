@@ -143,36 +143,36 @@
                                         <td>@Html.DisplayFor(modelItem => item.Subtotal)</td>
                                         <td>@Html.DisplayFor(modelItem => item.IVA)</td>
                                         <td>@Html.DisplayFor(modelItem => item.Total)</td>
-                                        <td>
-                                            @* Rastrear docSig *@
-
-                                            @{
-                                           
-                                                int idrequi = 0;
-                                                try
-                                                {
-                                                    var DocSig = await _repositorioElementosOC.DocAnteriorRequi(item.IDOrdenCompra);
-                                                    var oc = DocSig.FirstOrDefault();
-                                                    if (oc != null)
+                                            <td>
+                                                @{
+                                                    try
                                                     {
-                                                        idrequi = oc.idrequisicion;
-                                                   
+                                                        // Llama al repositorio para obtener todas las requisiciones asociadas
+                                                        var docAnteriores = await _repositorioElementosOC.DocAnteriorRequi(item.IDOrdenCompra);
+
+                                                        // Se verifica si existen requisiciones previas
+                                                        if (docAnteriores != null && docAnteriores.Any())
+                                                        {
+                                                            // <strong>Requisiciones:</strong>
+                                                            <ul>
+                                                                @foreach (var requisicion in docAnteriores)
+                                                                {
+                                                                    <li>Requisición @requisicion.idrequisicion</li>
+                                                                }
+                                                            </ul>
+                                                        }
+                                                        else
+                                                        {
+                                                            <strong>No hay requisiciones previas</strong>
+                                                        }
+                                                    }
+                                                    catch (Exception e)
+                                                    {
+                                                    // Manejo de errores
+                                                        <strong>Error al cargar requisiciones</strong>
                                                     }
                                                 }
-                                                catch (Exception e)
-                                                {
-
-                                                }
-                                                if (idrequi!=0)
-                                                {
-                                                    <strong>Requisición @idrequi</strong>
-
-                                                }
-
-                                            }
-
-
-                                        </td>
+                                            </td>
 
                                         <td>
                                             @* documento siguiente *@

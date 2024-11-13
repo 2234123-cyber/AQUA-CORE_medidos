@@ -66,7 +66,7 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
-        public async Task<usuariomedidor> ObtenerDetalleAsync(int idUsuMed)
+        public async Task<usuariomedidor> ObtenerDetalleAsync(int IdUsuario)
         {
             usuariomedidor usuarioMedidor = null;
 
@@ -75,11 +75,11 @@ namespace AQUA_CORE.Servicios
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string selectQuery = "SELECT * FROM usuariomedidor WHERE IDUsuMed = @ID";
+                    string selectQuery = "SELECT * FROM usuariomedidor WHERE IDUSario = @ID";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@ID", idUsuMed);
+                        selectCommand.Parameters.AddWithValue("@ID", IdUsuario);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {

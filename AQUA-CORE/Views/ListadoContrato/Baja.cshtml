@@ -1,33 +1,50 @@
-﻿@* @model Baja
-
-@{
-    ViewData["Title"] = "Dar de Baja al Usuario";
+﻿@{
+    ViewData["Title"] = "Baja";
+    Layout = "~/Views/shared/Padron.cshtml";
 }
 
-<h2>@ViewData["Title"]</h2>
+@model AQUA_CORE.ViewsModels.Baja
 
-<form asp-action="Baja" method="post">
-    <div class="form-group">
-        <label for="status">Estado Actual:</label>
-        <input type="text" class="form-control" id="status" name="status" value="@Model.status" readonly />
-    </div>
+<div class="container my-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Cambio de status</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Id</th>
+                        <th>status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@Html.DisplayFor(model => model.Id)</td>
+                        <td>@Html.DisplayFor(model => model.status)</td>
+                    </tr>
+                </tbody>
+            </table>
 
-    <div class="form-group">
-        <label for="motivo">Motivo de la Baja:</label>
-        <textarea class="form-control" id="motivo" name="motivo" rows="3">@Model.Motivo</textarea>
-    </div>
+            <!-- Formulario para solicitar cambio de nombre -->
+            <form asp-action="Baja" method="post" class="mt-4">
+                <input type="hidden" name="id" value="@Model.Id" />
+
+                <div class="mb-3">
+                    <label for="status" class="form-label">Estado del Cliente</label>
+                    <input type="text" id="status" name="status" value="@Model.status" class="form-control" placeholder="Escribe su status" required>
+                </div>
 
     <div class="form-group">
         <label for="newStatus">Nuevo Estado:</label>
         <select class="form-control" id="newStatus" name="status">
             @foreach (var estado in ViewBag.Estados)
             {
-                @* <option value="@estado" @(estado == Model.status ? "selected" : "")>@status</option> *@
-      @*       }
+                <option value="@estado" @(estado == Model.status ? "selected" : "")>@status</option>
+            }
         </select>
     </div>
 
     <input type="hidden" name="Id" value="@Model.Id" />
     <button type="submit" class="btn btn-primary">Confirmar Baja</button>
 </form>
- *@ 
