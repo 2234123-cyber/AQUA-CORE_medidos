@@ -7,23 +7,28 @@
 
 <div class="container my-4">
     <div class="card shadow-sm">
+
         <div class="card-header bg-primary text-white">
             <h5 class="mb-0">Cambio de medidor</h5>
         </div>
         <div class="card-body">
             <table class="table table-striped table-bordered">
                 <thead class="table-light">
-                    <tr>
-                        <th>Id</th>
-                        <th>numeromedidor</th>
-                        <th>maracmedidor</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>@Html.DisplayFor(model => model.Id)</td>
-                        <td>@Html.DisplayFor(model => model.numeromedidor)</td>
-                    </tr>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Número de Medidor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>@Html.DisplayFor(model => model.Id)</td>
+                                <td>@Html.DisplayFor(model => model.numeromedidor)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
                 </tbody>
             </table>
 

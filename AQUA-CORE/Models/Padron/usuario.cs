@@ -9,6 +9,10 @@ namespace AQUA_CORE.Models.Padron;
     internal object maracmedidor;
     internal string cambiomedidor;
     internal string numeromedidor;
+    internal object idmarca;
+    internal string ubmedidor;
+    internal string id_Diametro;
+    internal string nodemedidor;
 
     public int IDUsuario { get; set; }
 
@@ -122,6 +126,8 @@ namespace AQUA_CORE.Models.Padron;
     [Required]
     [Display(Name = "Fecha")]
     public DateTime Fecha { get; set; }
+    public string IDUsuMed { get; internal set; }
+    public string EstadoMedidor { get; internal set; }
 }
     public class VUsuario
     {
