@@ -10,6 +10,7 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <p>
     <a asp-action="PedirNom" id="PedirNom" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Nombre</a> |
+    <a asp-action="CambioTarifa" id="CambioTarifa" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambio de tarifa</a>
     <a asp-action="Quitar" class="btn btn-warning star-btn circle-btn">Suspender</a>
     <a asp-action="ImprimirCatalogoExcel" class="btn btn-success star-btn circle-btn">Conectar</a>
     <a asp-action="Create" class="btn btn-info star-btn circle-btn">Baja Temporal</a>
@@ -42,6 +43,7 @@
     <div class="tab-pane fade show active" id="datos-generales" role="tabpanel" aria-labelledby="tab-datos-generales">
         <div class="container mt-5">
             <div class="row">
+                
                 <!-- Card 1: Datos Generales -->
                 <div class="col-md-6 col-12 mb-4">
                     <div class="card shadow">

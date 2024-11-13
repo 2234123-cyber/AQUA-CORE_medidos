@@ -27,12 +27,12 @@
             </table>
 
             <!-- Formulario para solicitar cambio de nombre -->
-            <form asp-action="PedirNom" method="post" class="mt-4">
+            <form asp-action="Quitar" method="post" class="mt-4">
                 <input type="hidden" name="id" value="@Model.id" />
 
                 <div class="mb-3">
-                    <label for="Nombre" class="form-label">Nuevo nombre del titular de la toma de agua</label>
-                    <input type="text" id="Nombre" name="Nombre" value="@Model.Estad" class="form-control" placeholder="Escribe su Estado" required>
+                    <label for="Estad" class="form-label">Nuevo nombre del titular de la toma de agua</label>
+                    <input type="text" id="Estad" name="Estad" value="@Model.Estad" class="form-control" placeholder="Escribe su Estado" required>
                 </div>
 
                 <div class="mb-3">

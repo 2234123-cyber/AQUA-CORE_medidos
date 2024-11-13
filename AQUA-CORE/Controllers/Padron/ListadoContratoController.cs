@@ -333,6 +333,102 @@ namespace AQUA_CORE.Controllers.Padron
 
 
 
+
+
+        [HttpGet]
+        public async Task<IActionResult> CambioTarifa(int Id)
+        {
+            try
+            {
+               
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(Id);
+
+                
+                var cuotas = await _repositorioTarifa.ObtenerListado();
+
+                var otarifa = await _repositorioTarifa.ObtenerDetalleAsynci(usuario.IDTarifa);
+                var descripcion = otarifa.descripcion_Tarifa;
+
+                ViewBag.Tarifas = cuotas;
+                ViewBag.Descripcion = descripcion;
+
+                CambiodeTarifa model = new CambiodeTarifa
+                {
+                    Id = Id,
+                    Tarifaactual = usuario.IDTarifa,
+                    
+                    Motivodecambio = string.Empty 
+                };
+
+               
+                return View(model);
+            }
+            catch (Exception ex)
+            {
+              
+                ModelState.AddModelError("", $"Error al cargar los detalles del usuario: {ex.Message}");
+                return RedirectToAction("Index");
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CambioTarifa(CambiodeTarifa cambio)
+        {
+            ViewBag.Id = cambio.Id;
+            ViewBag.TarifaActual =cambio.Tarifaactual;
+            
+        
+
+        
+            if (!ModelState.IsValid)
+            {
+                return View(cambio); 
+            }
+
+            try
+            {
+                
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(cambio.Id);
+
+                if (usuario == null)
+                {
+                  
+                    ModelState.AddModelError("", "El usuario no fue encontrado.");
+                    return RedirectToAction("Index");
+                }
+
+               
+                usuario.IDTarifa = cambio.TarifaNueva;
+
+
+              
+                bitacora bit = new bitacora
+                {
+                    Concepto = $"Cambio de tarifa. Antes: {cambio.Tarifaactual} Ahora: {cambio.TarifaNueva}",
+                    Fecha = DateTime.Now,
+                    Evento = "Cambio de Tarifa",
+                    Hora = DateTime.Now.ToString("HH:mm"),
+                    Motivo = cambio.Motivodecambio
+                };
+
+                
+                await _RepositorioBitacora.CrearAsync(bit);
+
+               
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+            
+                ModelState.AddModelError("", $"Error al modificar la tarifa del usuario: {ex.Message}");
+                return View(cambio);
+            }
+        }
+
+
+
+
+
         // GET: ListadoContrato/Edit/5
         public async Task<IActionResult> Edit(int id)
         {
@@ -753,27 +849,73 @@ namespace AQUA_CORE.Controllers.Padron
 
                 if (usuario == null)
                 {
+                    // Usuario no encontrado, puedes agregar un mensaje o redirigir a otra acción
                     ModelState.AddModelError("", "El usuario no fue encontrado.");
                     return RedirectToAction("Index"); // O muestra un mensaje de error
                 }
 
-                // Preparar el modelo para la vista
-                Baja Usuario = new Baja
+                Baja pedir = new Baja
                 {
                     Id = id,
                     status = usuario.Status,
-                    motivo = string.Empty // Aquí se puede dejar vacío para que el usuario ingrese el motivo
                 };
 
-                // Opcional: si tienes alguna lista de estados válidos, los puedes pasar a la vista
-                ViewBag.Estados = new List<string> { "Activo", "Inactivo", "Suspendido", "Baja" };
-
-                return View(Usuario);
+                return View(pedir);
             }
             catch (Exception ex)
             {
                 ModelState.AddModelError("", $"Error al cargar los detalles del usuario: {ex.Message}");
                 return RedirectToAction("Index");
+            }
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> Baja(Baja cambio, int Id, string status, string motivo)
+        {
+            ViewBag.Id = Id;
+            ViewBag.status = status;
+            ViewBag.motivo = motivo;
+
+            if (!ModelState.IsValid)
+            {
+                // Si el modelo no es válido, devolver la vista con los datos actuales
+
+                return View(cambio);
+            }
+
+
+
+            try
+            {
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(cambio.Id);
+
+                // Modificar el nombre
+                await _repositorioUsuario.Baja(cambio.Id, cambio.status);
+
+
+
+                // Registrar en bitácora
+                bitacora bit = new bitacora
+                {
+                    Concepto = $"Modifica el nombre. Antes: {usuario.Status} Ahora: {cambio.status}",
+                    Fecha = DateTime.Now,
+                    Evento = "Cambio de status",
+                    cuenta = usuario.cuenta,
+                    Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
+                    Motivo = cambio.motivo,
+
+                };
+
+                await _RepositorioBitacora.CrearAsync(bit);
+
+
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al modificar el nombre del usuario: {ex.Message}");
+                return View(cambio); // Devuelve a la vista para revisar el error
             }
         }
 
@@ -794,7 +936,7 @@ namespace AQUA_CORE.Controllers.Padron
                 quitar Usurio = new quitar
                 {
                     id = id,
-                    //Estad = usuario.estado,
+                    //Estad = usuario.Estado,
                     Motivo = string.Empty // Aquí se puede dejar vacío para que el usuario ingrese el motivo
                 };
 
@@ -809,6 +951,56 @@ namespace AQUA_CORE.Controllers.Padron
                 return RedirectToAction("Index");
             }
         }
+
+        [HttpPost]
+        public async Task<IActionResult> Quitar(quitar cambio, int id, string Estad, string Motivo)
+        {
+            ViewBag.Id = id;
+            ViewBag.Estad = Estad;
+            ViewBag.Motivo = Motivo;
+
+            if (!ModelState.IsValid)
+            {
+                // Si el modelo no es válido, devolver la vista con los datos actuales
+
+                return View(cambio);
+            }
+
+
+
+            try
+            {
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(cambio.id);
+
+                // Modificar el nombre
+                await _repositorioUsuario.Quitar(cambio.id, cambio.Estad);
+
+
+
+                // Registrar en bitácora
+                bitacora bit = new bitacora
+                {
+                    Concepto = $"Modifica el nombre. Antes: {usuario.Estado} Ahora: {cambio.Estad}",
+                    Fecha = DateTime.Now,
+                    Evento = "Cambio de status",
+                    cuenta = usuario.cuenta,
+                    Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
+                    Motivo = cambio.Motivo,
+
+                };
+
+                await _RepositorioBitacora.CrearAsync(bit);
+
+
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al modificar el nombre del usuario: {ex.Message}");
+                return View(cambio); // Devuelve a la vista para revisar el error
+            }
+        }
+
 
         [HttpGet]
         public async Task<IActionResult> Acti(int id)

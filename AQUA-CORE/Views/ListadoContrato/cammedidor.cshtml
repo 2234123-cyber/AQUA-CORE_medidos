@@ -31,7 +31,10 @@
             <form asp-action="cammedidor" method="post" class="mt-4">
                 <input type="hidden" name="id" value="@Model.Id" />
 
- 
+                <div class="mb-3">
+                    <label for="Nombre" class="form-label">Nuevo nombre del titular de la toma de agua</label>
+                    <input type="text" id="Nombre" name="Nombre" value="@Model.Nombre" class="form-control" placeholder="Escribe el nuevo nombre" required>
+                </div>
 
                 <div class="mb-3">
                     <label for="Motivo" class="form-label">Motivo del cambio</label>

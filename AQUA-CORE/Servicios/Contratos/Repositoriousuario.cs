@@ -570,6 +570,49 @@ namespace AQUA_CORE.Servicios
             }
         }
 
+        public async Task CambiodeTarifa(int Id, string Tarifaactual, string TarifaNueva)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                   
+                    await connection.OpenAsync();
+
+                  
+                    string updateQuery = "UPDATE usuario SET Tarifa = @TarifaNueva " +
+                                         "WHERE IDUsuario = @ID AND Tarifa = @Tarifaactual";
+
+                   
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                       
+                        updateCommand.Parameters.AddWithValue("@ID", Id);
+                        updateCommand.Parameters.AddWithValue("@TarifaNueva", TarifaNueva);
+                        updateCommand.Parameters.AddWithValue("@Tarifaactual", Tarifaactual);
+
+                       
+                        int rowsAffected = await updateCommand.ExecuteNonQueryAsync();
+
+                       
+                        if (rowsAffected == 0)
+                        {
+                            Console.WriteLine("No se encontró un usuario con la tarifa actual especificada.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("La tarifa fue actualizada correctamente.");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al modificar la tarifa: {ex.Message}");
+            }
+        }
+
+
         public async Task Quitar(int id, string Estad)
         {
             try
@@ -1006,72 +1049,15 @@ namespace AQUA_CORE.Servicios
 
             return nombreEmpresa;
         }
-        public async Task<bool> Baja(int Id, string status)
+
+        public Task<bool> Baja(int Id, string status)
         {
-            bool sehizo = false;
-
-            try
-            {
-                using (MySqlConnection connection = new MySqlConnection(connectionString))
-                {
-                    await connection.OpenAsync();
-
-                    string updateQuery = "UPDATE usuario SET  Status = @Status " +
-                                         "WHERE IDUsuario = @ID"; 
-
-                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
-                    {
-                        updateCommand.Parameters.AddWithValue("@id", Id);
-                        updateCommand.Parameters.AddWithValue("@status", status);
-                        updateCommand.ExecuteNonQuery();
-                        sehizo |= true;
-                    }
-
-                }
-            }
-            catch (Exception ex) { Console.WriteLine(ex.ToString()); }
-            return sehizo;
+            throw new NotImplementedException();
         }
 
-        public async Task<bool> Acti(int id, int cuenta, string MOTIVO)
+        public Task<bool> Acti(int id, int Cuenta, string MOTIVO)
         {
-            bool sehizo = false;
-
-            try
-            {
-                using (MySqlConnection connection = new MySqlConnection(connectionString))
-                {
-                    await connection.OpenAsync();
-
-                    // Actualizar el estado de la cuenta y registrar el motivo en la base de datos
-                    string updateQuery = "UPDATE usuario SET cuenta = @cuenta, Status = 'Activo' " +
-                                         "WHERE IDUsuario = @ID";
-
-                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
-                    {
-                        // Parámetros para el ID, cuenta y motivo
-                        updateCommand.Parameters.AddWithValue("@ID", id);
-                        updateCommand.Parameters.AddWithValue("@cuenta", cuenta);
-                        updateCommand.Parameters.AddWithValue("@Motivo", MOTIVO);
-
-                        // Ejecutar el comando
-                        int rowsAffected = await updateCommand.ExecuteNonQueryAsync();
-
-                        // Si se afectaron filas, la operación fue exitosa
-                        if (rowsAffected > 0)
-                        {
-                            sehizo = true;
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error al activar la cuenta: {ex.Message}");
-            }
-
-            return sehizo;
+            throw new NotImplementedException();
         }
-
     }
 }
