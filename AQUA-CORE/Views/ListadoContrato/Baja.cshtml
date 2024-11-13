@@ -1,4 +1,4 @@
-﻿@model Baja
+﻿@* @model Baja
 
 @{
     ViewData["Title"] = "Dar de Baja al Usuario";
@@ -22,11 +22,12 @@
         <select class="form-control" id="newStatus" name="status">
             @foreach (var estado in ViewBag.Estados)
             {
-                <option value="@estado" @(estado == Model.status ? "selected" : "")>@status</option>
-            }
+                @* <option value="@estado" @(estado == Model.status ? "selected" : "")>@status</option> *@
+      @*       }
         </select>
     </div>
 
     <input type="hidden" name="Id" value="@Model.Id" />
     <button type="submit" class="btn btn-primary">Confirmar Baja</button>
 </form>
+ *@ 
