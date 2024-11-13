@@ -992,8 +992,8 @@ namespace AQUA_CORE.Servicios
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                        updateCommand.Parameters.AddWithValue("@id", Id);
-                        updateCommand.Parameters.AddWithValue("@status", status);
+                        updateCommand.Parameters.AddWithValue("@ID", Id);
+                        updateCommand.Parameters.AddWithValue("@Status", status);
                         updateCommand.ExecuteNonQuery();
                         sehizo |= true;
                     }
