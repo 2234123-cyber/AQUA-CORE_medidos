@@ -50,6 +50,7 @@ namespace AQUA_CORE.Controllers.Padron
         private readonly IRepositorioBitacora _RepositorioBitacora;
         private readonly IRepositorioUsuarioPredio _repositorioUsuarioPredio;
         private readonly IRepositorioEstadopredio _repositorioestadopredio;
+        private readonly IRepositorioUsuarioMedidor _repositorioUsuarioMedidor;
         private readonly UserManager<UsuarioCore> _userManager;
 
         private int page;
@@ -58,7 +59,8 @@ namespace AQUA_CORE.Controllers.Padron
         public ListadoContratoController(IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService,
             IRepositorioCalle repositoriocalle, IRepositorioColonias repositorioColonias, IRepositorioComunidades repositoriocomunidades, IRepositorioMunicipio repositorioMunicipio, IRepositorioEstados repositorioEstados,
             IRepositorioPaises repositorioPaises, IRepositorioTarifa repositorioTarifa, IRepositorioUsuario repositorioUsuario, IRepositorioGiro repositorioGiro, IRepositorioRegion repositorioregion, IRepositorioRutas repositoriorutas,
-            IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta, IRepositorioBitacora _RepoBitacora, IRepositorioUsuarioPredio repositorioUsuarioPredio, IRepositorioEstadopredio repositorioestadopredio, UserManager<UsuarioCore> userManager)
+            IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta, IRepositorioBitacora _RepoBitacora, IRepositorioUsuarioPredio repositorioUsuarioPredio,
+            IRepositorioEstadopredio repositorioestadopredio, UserManager<UsuarioCore> userManager, IRepositorioUsuarioMedidor repomed )
         {
 
             _datosEmpresaService = datosEmpresaService;
@@ -80,6 +82,7 @@ namespace AQUA_CORE.Controllers.Padron
             _RepositorioMBanqueta = RepositorioMBanqueta;
             _RepositorioBitacora = _RepoBitacora;
             _repositorioestadopredio = repositorioestadopredio;
+            _repositorioUsuarioMedidor = repomed;
             _userManager = userManager;
         }
 
@@ -253,13 +256,16 @@ namespace AQUA_CORE.Controllers.Padron
                 // Obtener los detalles del medidor (o usuario) según el ID
                 var usuario = await _repositorioUsuario.ObtenerDetalleAsync(id);
 
-                if (usuario == null)
-                {
-                    // Usuario o medidor no encontrado, puedes agregar un mensaje o redirigir a otra acción
-                    ModelState.AddModelError("", "El usuario no fue encontrado.");
-                    return RedirectToAction("Index"); // O muestra un mensaje de error
-                }
+                var cambiomedidor = await _repositorioUsuarioMedidor.ObtenerDetalleAsync(usuario.IDUsuario);
 
+                if (cambiomedidor == null)
+                {
+
+                }
+                else
+                {
+
+                }
                 // Crear una nueva instancia del modelo Cammedidor
                 Cammedidor cammedidor = new Cammedidor
                 {
