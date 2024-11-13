@@ -27,6 +27,7 @@ namespace AQUA_CORE.Servicios
         Task<List<VUsuario>> ObtenerListadovfechas(DateTime fechainicio, DateTime fechafinal);
          
         Task<bool> Activar(int IDUsuario);
+        Task ObtenerDetalleAsync(string v);
     }
 
     public class RepositorioUsuario : IRepositorioUsuario
@@ -567,6 +568,49 @@ namespace AQUA_CORE.Servicios
             }
         }
 
+        public async Task CambiodeTarifa(int Id, string Tarifaactual, string TarifaNueva)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                   
+                    await connection.OpenAsync();
+
+                  
+                    string updateQuery = "UPDATE usuario SET Tarifa = @TarifaNueva " +
+                                         "WHERE IDUsuario = @ID AND Tarifa = @Tarifaactual";
+
+                   
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                       
+                        updateCommand.Parameters.AddWithValue("@ID", Id);
+                        updateCommand.Parameters.AddWithValue("@TarifaNueva", TarifaNueva);
+                        updateCommand.Parameters.AddWithValue("@Tarifaactual", Tarifaactual);
+
+                       
+                        int rowsAffected = await updateCommand.ExecuteNonQueryAsync();
+
+                       
+                        if (rowsAffected == 0)
+                        {
+                            Console.WriteLine("No se encontró un usuario con la tarifa actual especificada.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("La tarifa fue actualizada correctamente.");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al modificar la tarifa: {ex.Message}");
+            }
+        }
+
+
         public async Task Quitar(int id, string Estad)
         {
             try
@@ -973,6 +1017,11 @@ namespace AQUA_CORE.Servicios
             }
 
             return nombreEmpresa;
+        }
+
+        public Task ObtenerDetalleAsync(string v)
+        {
+            throw new NotImplementedException();
         }
     }
 }

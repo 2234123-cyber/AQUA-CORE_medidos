@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "PedirNom";
+    Layout = "~/Views/shared/Padron.cshtml";
+}
+
+@model AQUA_CORE.ViewsModels.CambiodeTarifa
+
+<div class="container my-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Cambio de Tarifa</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Tarifa Actual</th>
+                        <th>Descripcion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@Html.DisplayFor(model => model.Tarifaactual)</td>
+                        <td>@ViewBag.Descripcion</td>
+                      
+                    </tr>
+                </tbody>
+            </table>
+
+           
+            <form asp-action="CambioTarifa" method="post" class="mt-4">
+                <input type="hidden" name="Id" value="@Model.Id" />
+@* 
+                 Combo para seleccionar la Tarifa Actual  *@
+                <div class="mb-3">
+                    <label for="TarifaActual" class="form-label">Tarifa Actual</label>
+                    <input name="Tarifaactual" id="Tarifaactual" value="@Model.Tarifaactual" type="hidden" />
+                   @Model.Tarifaactual
+                </div>
+
+                <!-- Combo para seleccionar la Tarifa Nueva -->
+                <div class="mb-3">
+                    <label for="TarifaNueva" class="form-label">Tarifa Nueva</label>
+                    <select asp-for="TarifaNueva" class="form-select" name="TarifaNueva">
+
+                        @foreach (var tarifa in ViewBag.Tarifas)
+                        {
+                            <option value="@tarifa.id_tarifa">
+                                @tarifa.descripcion_Tarifa
+                            </option>
+                        }
+                    </select>
+                </div>
+
+              
+                <div class="mb-3">
+                    <label for="Motivo" class="form-label">Motivo del cambio</label>
+                    <input type="text" id="Motivo" name="Motivo" value="@Model.Motivodecambio" class="form-control" placeholder="Escribe el motivo del cambio" required>
+                </div>
+
+                
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary">Enviar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -205,7 +205,7 @@ namespace AQUA_CORE.Controllers.Padron
 
             if (!ModelState.IsValid)
             {
-                // Si el modelo no es válido, devolver la vista con los datos actuales
+                // Si el modelo no es válido, devolver la vista con los datoz
                
                 return View(cambio);
             }
@@ -244,6 +244,103 @@ namespace AQUA_CORE.Controllers.Padron
                 return View(cambio); // Devuelve a la vista para revisar el error
             }
         }
+
+
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> CambioTarifa(int Id)
+        {
+            try
+            {
+               
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(Id);
+
+                
+                var cuotas = await _repositorioTarifa.ObtenerListado();
+
+                var otarifa = await _repositorioTarifa.ObtenerDetalleAsynci(usuario.IDTarifa);
+                var descripcion = otarifa.descripcion_Tarifa;
+
+                ViewBag.Tarifas = cuotas;
+                ViewBag.Descripcion = descripcion;
+
+                CambiodeTarifa model = new CambiodeTarifa
+                {
+                    Id = Id,
+                    Tarifaactual = usuario.IDTarifa,
+                    
+                    Motivodecambio = string.Empty 
+                };
+
+               
+                return View(model);
+            }
+            catch (Exception ex)
+            {
+              
+                ModelState.AddModelError("", $"Error al cargar los detalles del usuario: {ex.Message}");
+                return RedirectToAction("Index");
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CambioTarifa(CambiodeTarifa cambio)
+        {
+            ViewBag.Id = cambio.Id;
+            ViewBag.TarifaActual =cambio.Tarifaactual;
+            
+        
+
+        
+            if (!ModelState.IsValid)
+            {
+                return View(cambio); 
+            }
+
+            try
+            {
+                
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(cambio.Id);
+
+                if (usuario == null)
+                {
+                  
+                    ModelState.AddModelError("", "El usuario no fue encontrado.");
+                    return RedirectToAction("Index");
+                }
+
+               
+                usuario.IDTarifa = cambio.TarifaNueva;
+
+                var martin = await _repositorioUsuario
+
+              
+                bitacora bit = new bitacora
+                {
+                    Concepto = $"Cambio de tarifa. Antes: {cambio.Tarifaactual} Ahora: {cambio.TarifaNueva}",
+                    Fecha = DateTime.Now,
+                    Evento = "Cambio de Tarifa",
+                    Hora = DateTime.Now.ToString("HH:mm"),
+                    Motivo = cambio.Motivodecambio
+                };
+
+                
+                await _RepositorioBitacora.CrearAsync(bit);
+
+               
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+            
+                ModelState.AddModelError("", $"Error al modificar la tarifa del usuario: {ex.Message}");
+                return View(cambio);
+            }
+        }
+
+
 
 
 
