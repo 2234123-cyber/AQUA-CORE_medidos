@@ -3,6 +3,7 @@ using AQUA_CORE.Models.Padron;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using OfficeOpenXml.Style;
 using OfficeOpenXml;
+using AQUA_CORE.Models;
 
 namespace AQUA_CORE.Servicios
 {
@@ -28,6 +29,7 @@ namespace AQUA_CORE.Servicios
         Task<bool> Baja(int Id, string status);
 
         Task<bool> Activar(int IDUsuario);
+        Task<bool> Acti(int id, int Cuenta, string MOTIVO);
     }
 
     public class RepositorioUsuario : IRepositorioUsuario
@@ -1001,5 +1003,46 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex) { Console.WriteLine(ex.ToString()); }
             return sehizo;
         }
+
+        public async Task<bool> Acti(int id, int cuenta, string MOTIVO)
+        {
+            bool sehizo = false;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    // Actualizar el estado de la cuenta y registrar el motivo en la base de datos
+                    string updateQuery = "UPDATE usuario SET cuenta = @cuenta, Status = 'Activo' " +
+                                         "WHERE IDUsuario = @ID";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        // Parámetros para el ID, cuenta y motivo
+                        updateCommand.Parameters.AddWithValue("@ID", id);
+                        updateCommand.Parameters.AddWithValue("@cuenta", cuenta);
+                        updateCommand.Parameters.AddWithValue("@Motivo", MOTIVO);
+
+                        // Ejecutar el comando
+                        int rowsAffected = await updateCommand.ExecuteNonQueryAsync();
+
+                        // Si se afectaron filas, la operación fue exitosa
+                        if (rowsAffected > 0)
+                        {
+                            sehizo = true;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al activar la cuenta: {ex.Message}");
+            }
+
+            return sehizo;
+        }
+
     }
 }

@@ -672,7 +672,7 @@ namespace AQUA_CORE.Controllers.Padron
                 }
 
                 // Preparar el modelo para la vista
-                Baja Usurio = new Baja
+                Baja Usuario = new Baja
                 {
                     Id = id,
                     status = usuario.Status,
@@ -682,7 +682,7 @@ namespace AQUA_CORE.Controllers.Padron
                 // Opcional: si tienes alguna lista de estados válidos, los puedes pasar a la vista
                 ViewBag.Estados = new List<string> { "Activo", "Inactivo", "Suspendido", "Baja" };
 
-                return View(Usurio);
+                return View(Usuario);
             }
             catch (Exception ex)
             {
@@ -724,6 +724,79 @@ namespace AQUA_CORE.Controllers.Padron
             }
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Acti(int id)
+        {
+            try
+            {
+                
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(id);
+
+                if (usuario == null)
+                {
+                    ModelState.AddModelError("", "El usuario no fue encontrado.");
+                    return RedirectToAction("Index"); // Redirigir o mostrar un mensaje de error
+                }
+
+      
+                Activar activarModel = new Activar
+                {
+                    id = id,
+                    Cuenta = usuario.cuenta,
+                    MOTIVO = string.Empty 
+                };
+
+                ViewBag.Estados = new List<string> { "Activo", "Inactivo", "Suspendido", "Baja" };
+
+                return View(activarModel);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al cargar los detalles del usuario: {ex.Message}");
+                return RedirectToAction("Index");
+            }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Acti(Activar model)
+        {
+            try
+            {
+               
+                if (model.ConfirmarActivacion == "true")  // Confirmar que el usuario eligió "Sí"
+                {
+                    
+                    bool resultado = await _repositorioUsuario.Acti(model.id, model.Cuenta, model.MOTIVO);
+
+                    if (resultado)
+                    {
+                       
+                        return RedirectToAction("Index"); 
+                    }
+                    else
+                    {
+                       
+                        ModelState.AddModelError("", "No se pudo activar la cuenta.");
+                        return View(model);  
+                    }
+                }
+                else
+                {
+                    ModelState.AddModelError("", "La activación de la cuenta fue cancelada.");
+                    return View(model); 
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ModelState.AddModelError("", $"Error al activar la cuenta: {ex.Message}");
+                return View(model);  // Devolver a la vista para mostrar el error
+            }
+        }
+
+
     }
+
 }
+
 
