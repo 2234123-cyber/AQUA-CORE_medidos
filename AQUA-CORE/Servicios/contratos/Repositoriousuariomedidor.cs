@@ -93,18 +93,12 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDUsuMed = (int)reader["IDUsuMed"],
                                     IDUsuario = (int)reader["IDUsuario"],
-                                    CUENTA = reader["CUENTA"]?.ToString(),
-                                    NumLec = reader["NumLec"]?.ToString(),
-                                    nodemedidor = reader["nodemedidor"]?.ToString(),
-                                    idmarca = reader["idmarca"]?.ToString(),
-                                    modelomedidor = reader["modelomedidor"]?.ToString(),
-                                    annofabricacion = (int)reader["annofabricacion"],
-                                    id_Diametro = reader["id_Diametro"]?.ToString(),
-                                    EstadoMedidor = (int)reader["EstadoMedidor"],
-                                    diametrotoma = (int)reader["diametrotoma"],
-                                    ubmedidor = reader["ubmedidor"]?.ToString(),
-                                    CamMed = (int)reader["CamMed"],
-                                    IDUser = (int)reader["IDUser"]
+                                    idmarca = (int)reader["idmarca"],
+                                    nodemedidor = reader["nodemedidor"] as string,
+                                    id_Diametro = (int)reader["id_Diametro"],
+                                    EstadoMedidor = reader["EstadoMedidor"] as string,
+                                    ubmedidor = (int)reader["ubmedidor"],
+                                    IDUser = reader["IDUser"] as string
                                 };
                             }
                         }
@@ -131,6 +125,7 @@ namespace AQUA_CORE.Servicios
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
+                        
                         insertCommand.Parameters.AddWithValue("@IDUsuario", objUsuarioMedidor.IDUsuario);
                         insertCommand.Parameters.AddWithValue("@idmarca", objUsuarioMedidor.idmarca);
                         insertCommand.Parameters.AddWithValue("@nodemedidor", objUsuarioMedidor.nodemedidor);
@@ -202,11 +197,11 @@ namespace AQUA_CORE.Servicios
                     await connection.OpenAsync();
                     string updateQuery = "UPDATE usuariomedidor SET IDUsuario = @IDUsuario, idmarca = @idmarca, nodemedidor = @nodemedidor, " +
                                          "id_Diametro = @id_Diametro, EstadoMedidor = @EstadoMedidor, ubmedidor = @ubmedidor, IDUser = @IDUser " +
-                                         "WHERE IDUsuMed = @ID";
+                                         "WHERE IDUsuMed = @IDUsuMed";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                        updateCommand.Parameters.AddWithValue("@ID", objUsuarioMedidor.IDUsuMed);
+                        updateCommand.Parameters.AddWithValue("@IDUsuMed", objUsuarioMedidor.IDUsuMed);
                         updateCommand.Parameters.AddWithValue("@IDUsuario", objUsuarioMedidor.IDUsuario);
                         updateCommand.Parameters.AddWithValue("@idmarca", objUsuarioMedidor.idmarca);
                         updateCommand.Parameters.AddWithValue("@nodemedidor", objUsuarioMedidor.nodemedidor);
