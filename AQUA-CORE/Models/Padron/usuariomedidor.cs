@@ -14,13 +14,25 @@ public partial class usuariomedidor
 
     public string nodemedidor { get; set; }
 
-    public int id_Diametro { get; set; }
+    public string? nodemedidor { get; set; }
 
-    public string EstadoMedidor { get; set; }
+    public string? idmarca { get; set; }
 
-    public int ubmedidor { get; set; }
+    public string? modelomedidor { get; set; }
 
-    public string IDUser { get; set; }
+    public int annofabricacion { get; set; }
+
+    public string? id_Diametro { get; set; }
+
+    public int EstadoMedidor { get; set; }
+
+    public int diametrotoma { get; set; }
+
+    public string? ubmedidor { get; set; }
+
+    public int CamMed { get; set; }
+
+    public int IDUser { get; set; }
 
 }
 

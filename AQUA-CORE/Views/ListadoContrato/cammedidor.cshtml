@@ -17,13 +17,14 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>Id</th>
+                                <th>Nombre del usuario</th>
+                                
                                 <th>Número de Medidor</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>@Html.DisplayFor(model => model.Id)</td>
+                                <th>@ViewBag.usuario.Nombre</th>
                                 <td>@Html.DisplayFor(model => model.numeromedidor)</td>
                             </tr>
                         </tbody>
