@@ -8,12 +8,6 @@
         <input name="IDUsuMed" id="IDUsuMed" value="@Model.IDUsuMed" type="hidden" />
         <input asp-for="IDUsuario" type="hidden" />
 
-        <div class="mb-3">
-            <label asp-for="PredioaNombreDe" class="form-label">Nombre a quien esta el predio:</label>
-            <input asp-for="PredioaNombreDe" class="form-control" />
-            <span asp-validation-for="PredioaNombreDe" class="text-danger"></span>
-        </div>
-
         <!-- Estado del Predio -->
         <div class="mb-3">
             <label for="id_EstadoPredio" class="form-label">Estado predio</label>
@@ -57,11 +51,7 @@
             </div>
         </div>
 
-        <div class="mb-3">
-            <label asp-for="IDUser" class="form-label">Usuario</label>
-            <input asp-for="IDUser" class="form-control" />
-            <span asp-validation-for="IDUser" class="text-danger"></span>
-        </div>
+        <input type="hidden" asp-for="IDUser" value="0" />
 
         <!-- Botones de acción -->
         <div class="d-flex justify-content-between">
