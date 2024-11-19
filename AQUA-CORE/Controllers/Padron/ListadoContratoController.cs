@@ -904,19 +904,13 @@ namespace AQUA_CORE.Controllers.Padron
 
 
         [HttpPost]
-        public async Task<IActionResult> Baja(Baja cambio, int Id, string status, string motivo)
+        public async Task<IActionResult> Baja(Baja cambio)
         {
-            ViewBag.Id = Id;
-            ViewBag.status = status;
-            ViewBag.motivo = motivo;
+            ViewBag.Id = cambio.Id;
+            ViewBag.status = cambio.status;
+            ViewBag.motivo = cambio.motivo;
 
-            if (!ModelState.IsValid)
-            {
-                // Si el modelo no es válido, devolver la vista con los datos actuales
-
-                return View(cambio);
-            }
-
+            
 
 
             try
@@ -931,7 +925,7 @@ namespace AQUA_CORE.Controllers.Padron
                 // Registrar en bitácora
                 bitacora bit = new bitacora
                 {
-                    Concepto = $"Modifica el nombre. Antes: {usuario.Status} Ahora: {cambio.status}",
+                    Concepto = $"Modifica el estado. Antes: {usuario.Status} Ahora: {cambio.status}",
                     Fecha = DateTime.Now,
                     Evento = "Cambio de status",
                     cuenta = usuario.cuenta,
