@@ -171,7 +171,7 @@ namespace AQUA_CORE.Controllers
         public async Task<IActionResult> Crear(int IDOrdenCompra)
         {
 
-            var oc = await _repositorioencordencompra.ObtenerDetalle(IDOrdenCompra);
+            var oc = await _repositorioEncrecepcion.ObtenerDetalle(IDOrdenCompra);
             encrecepcion re = new encrecepcion();
             re.Fecha = DateTime.Now;
             re.IDProveedor= oc.IDProveedor;
@@ -198,7 +198,7 @@ namespace AQUA_CORE.Controllers
 
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            var detalleOC = await _repositoriodetordencompra.ObtenerListado(oc.IDOrdenCompra);
+            var detalleOC = await _repositorioDetrecepcion.ObtenerListado(oc.IDRecepcion);
 
             //foreach (detordencompra d in detalleOC)
             //{
@@ -328,7 +328,7 @@ namespace AQUA_CORE.Controllers
 
 
                 // Obtener el total del carrito
-                var totales = await _repositorioTotales.ObtenerTotalesCarritoR(userId);
+                var totales = await _repositorioTotales.ObtenerTotalesCarritoRecep(userId);
                 ViewBag.sumatoria = totales;
 
                 return View(orden);
@@ -359,16 +359,33 @@ namespace AQUA_CORE.Controllers
 
             try
             {
+                // Validar el modelo antes de enviarlo al repositorio
+                if (modelorecepcion == null)
+                {
+                    throw new Exception("El modelo de recepción es nulo.");
+                }
+                if (string.IsNullOrEmpty(modelorecepcion.Usuario))
+                {
+                    throw new Exception("El usuario no está asignado al modelo de recepción.");
+                }
+
                 // Crear encabezado de recepción
                 var nuevoEncabezado = await _repositorioEncrecepcion.CrearAsync(modelorecepcion);
+                if (nuevoEncabezado <= 0)
+                {
+                    throw new Exception("No se pudo crear el encabezado de recepción.");
+                }
+                Console.WriteLine($"Encabezado de recepción creado con ID: {nuevoEncabezado}");
 
                 // Obtener los conceptos del carrito del usuario
                 var conceptosCarrito = await _repositorioCarritoRe.ObtenerListado(userId);
                 if (conceptosCarrito == null || !conceptosCarrito.Any())
                 {
+                    Console.WriteLine("No hay conceptos en el carrito para procesar.");
                     ModelState.AddModelError(string.Empty, "No hay conceptos en el carrito para procesar.");
                     return View(modelorecepcion);
                 }
+                Console.WriteLine($"Se encontraron {conceptosCarrito.Count()} conceptos en el carrito.");
 
                 // Inicializar variables para los totales
                 decimal sumaimporte = 0;
@@ -389,7 +406,7 @@ namespace AQUA_CORE.Controllers
                     }
 
                     // Obtener el detalle externo para recepcion
-                    var detalleExterno = await _repositoriodetordencompra.ObtenerDetalleAsync(carrito.IDDetExterna);
+                    var detalleExterno = await _repositorioDetrecepcion.ObtenerDetalleAsync(carrito.IDDetExterna);
 
                     // Calcular importes e IVA
                     decimal importe = (carrito.Cantidad * carrito.Costo);
@@ -840,6 +857,7 @@ namespace AQUA_CORE.Controllers
 
             return View(enc);
         }
+      
 
 
         public async Task<IActionResult> ImprimirCatalogoExcel()
