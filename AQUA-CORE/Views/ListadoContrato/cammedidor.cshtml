@@ -3,7 +3,7 @@
     Layout = "~/Views/shared/Padron.cshtml";
 }
 
-@model AQUA_CORE.ViewsModels.Cammedidor
+@model AQUA_CORE.ViewsModels.cammcammedidor
 
 <div class="container my-4">
     <div class="card shadow-sm">
@@ -25,7 +25,7 @@
                         <tbody>
                             <tr>
                                 <th>@ViewBag.usuario.Nombre</th>
-                                <td>@Html.DisplayFor(model => model.numeromedidor)</td>
+                                <td>@Html.DisplayFor(model => model.nodemedidor)</td>
                             </tr>
                         </tbody>
                     </table>
@@ -35,7 +35,7 @@
 
             <!-- Formulario para solicitar cambio de nombre -->
             <form asp-action="cammedidor" method="post" class="mt-4">
-                <input type="hidden" name="id" value="@Model.Id" />
+               @*  <input type="hidden" name="id" value="@Model.IDUsuMed" />
 
                 <div class="mb-3">
                     <label for="Nombre" class="form-label">Nuevo nombre del titular de la toma de agua</label>
@@ -49,7 +49,7 @@
 
                 <div class="d-grid gap-2">
                     <button type="submit" class="btn btn-primary">Enviar</button>
-                </div>
+                </div> *@
             </form>
         </div>
     </div>

@@ -9,6 +9,7 @@ namespace AQUA_CORE.Servicios.Compras
         
         Task<List<ResumenT>> ObtenerTotalesCarrito(string usuario);
         Task<List<ResumenT>> ObtenerTotalesCarritoR(string usuario);
+        Task<List<ResumenT>> ObtenerTotalesCarritoRecep(string usuario);
         Task<List<ResumenT>> ObtenerTotalesRequi(int idrequi);
         Task<List<ResumenT>> ObtenerTotalesCompra(int idcompra);
         Task<List<ResumenT>> ObtenerTotalesDevolucion(int iddevo);
@@ -176,7 +177,12 @@ namespace AQUA_CORE.Servicios.Compras
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT SUM(subquery.importe) AS Subtotal, SUM(subquery.importeiva) AS IVA, SUM(subquery.importetotal) AS Total FROM (SELECT (c.costo * c.cantidad) AS importe, CASE WHEN cx.aplicaiva THEN ((c.costo * c.cantidad) * 0.16) ELSE 0 END AS importeiva, ((c.costo * c.cantidad) + CASE WHEN cx.aplicaiva THEN ((c.costo * c.cantidad) * 0.16) ELSE 0 END) AS importetotal FROM carritorequi AS c INNER JOIN conceptoscxc AS cx ON cx.Id_Concepto = c.IDConcepto WHERE c.usuario = @id) AS subquery;";
+                    string selectQuery = "SELECT SUM(subquery.importe) AS Subtotal, SUM(subquery.importeiva) AS IVA, " +
+                        "SUM(subquery.importetotal) AS Total FROM (SELECT (c.costo * c.cantidad) AS importe, " +
+                        "CASE WHEN cx.aplicaiva THEN ((c.costo * c.cantidad) * 0.16) ELSE 0 END AS importeiva, " +
+                        "((c.costo * c.cantidad) + CASE WHEN cx.aplicaiva THEN ((c.costo * c.cantidad) * 0.16) ELSE 0 END)" +
+                        " AS importetotal FROM carritorequi AS c INNER JOIN conceptoscxc AS cx ON cx.Id_Concepto = c.IDConcepto" +
+                        " WHERE c.usuario = @id) AS subquery;";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -207,6 +213,51 @@ namespace AQUA_CORE.Servicios.Compras
             return resumenes;
         }
 
+        public async Task<List<ResumenT>> ObtenerTotalesCarritoRecep(string id)
+        {
+            List<ResumenT> resumenes = new List<ResumenT>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT SUM(subquery.importe) AS Subtotal, SUM(subquery.importeiva) AS IVA," +
+                        " SUM(subquery.importetotal) AS Total FROM (SELECT (c.Costo * c.Cantidad) AS importe, " +
+                        "CASE WHEN cx.aplicaiva THEN ((c.Costo * c.Cantidad) * 0.16) ELSE 0 END AS importeiva, " +
+                        "((c.Costo * c.Cantidad) + CASE WHEN cx.aplicaiva THEN ((c.Costo * c.Cantidad) * 0.16) ELSE 0 END) " +
+                        "AS importetotal FROM carritorecepcion AS c INNER JOIN conceptoscxc AS cx ON cx.Id_Concepto = c.IDConcepto WHERE c.usuario = @id) " +
+                        "AS subquery;";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@id", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                var resumenT = new ResumenT
+                                {
+                                    Subtotal = reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.GetDecimal(reader.GetOrdinal("Total"))
+                                };
+
+                                resumenes.Add(resumenT);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener totales del carrito: {ex.Message}");
+            }
+
+            return resumenes;
+        }
 
 
         public async Task<List<ResumenT>> ObtenerTotalesCompra(int idcompra)

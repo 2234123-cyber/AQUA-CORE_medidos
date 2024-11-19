@@ -93,10 +93,10 @@ namespace AQUA_CORE.Servicios
                                     IDUsuMed = (int)reader["IDUsuMed"],
                                     IDUsuario = (int)reader["IDUsuario"],
                                     nodemedidor = reader["nodemedidor"]?.ToString(),
-                                    idmarca = reader["idmarca"]?.ToString(),
+                                    //idmarca = reader["idmarca"]?.ToString(),
                                    
                                    
-                                    id_Diametro = reader["id_Diametro"]?.ToString(),
+                                    //id_Diametro = reader["id_Diametro"]?.ToString(),
                                     EstadoMedidor = reader["EstadoMedidor"].ToString(),
                                    
                                     ubmedidor =(int) reader["ubmedidor"],
@@ -128,19 +128,19 @@ namespace AQUA_CORE.Servicios
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
-                        insertCommand.Parameters.AddWithValue("@IDUsuario", objUsuarioMedidor.IDUsuario);
-                        insertCommand.Parameters.AddWithValue("@CUENTA", objUsuarioMedidor.CUENTA);
-                        insertCommand.Parameters.AddWithValue("@NumLec", objUsuarioMedidor.NumLec);
-                        insertCommand.Parameters.AddWithValue("@nodemedidor", objUsuarioMedidor.nodemedidor);
-                        insertCommand.Parameters.AddWithValue("@idmarca", objUsuarioMedidor.idmarca);
-                        insertCommand.Parameters.AddWithValue("@modelomedidor", objUsuarioMedidor.modelomedidor);
-                        insertCommand.Parameters.AddWithValue("@annofabricacion", objUsuarioMedidor.annofabricacion);
-                        insertCommand.Parameters.AddWithValue("@id_Diametro", objUsuarioMedidor.id_Diametro);
-                        insertCommand.Parameters.AddWithValue("@EstadoMedidor", objUsuarioMedidor.EstadoMedidor);
-                        insertCommand.Parameters.AddWithValue("@diametrotoma", objUsuarioMedidor.diametrotoma);
-                        insertCommand.Parameters.AddWithValue("@ubmedidor", objUsuarioMedidor.ubmedidor);
-                        insertCommand.Parameters.AddWithValue("@CamMed", objUsuarioMedidor.CamMed);
-                        insertCommand.Parameters.AddWithValue("@IDUser", objUsuarioMedidor.IDUser);
+                        //insertCommand.Parameters.AddWithValue("@IDUsuario", objUsuarioMedidor.IDUsuario);
+                        //insertCommand.Parameters.AddWithValue("@CUENTA", objUsuarioMedidor.CUENTA);
+                        //insertCommand.Parameters.AddWithValue("@NumLec", objUsuarioMedidor.NumLec);
+                        //insertCommand.Parameters.AddWithValue("@nodemedidor", objUsuarioMedidor.nodemedidor);
+                        //insertCommand.Parameters.AddWithValue("@idmarca", objUsuarioMedidor.idmarca);
+                        //insertCommand.Parameters.AddWithValue("@modelomedidor", objUsuarioMedidor.modelomedidor);
+                        //insertCommand.Parameters.AddWithValue("@annofabricacion", objUsuarioMedidor.annofabricacion);
+                        //insertCommand.Parameters.AddWithValue("@id_Diametro", objUsuarioMedidor.id_Diametro);
+                        //insertCommand.Parameters.AddWithValue("@EstadoMedidor", objUsuarioMedidor.EstadoMedidor);
+                        //insertCommand.Parameters.AddWithValue("@diametrotoma", objUsuarioMedidor.diametrotoma);
+                        //insertCommand.Parameters.AddWithValue("@ubmedidor", objUsuarioMedidor.ubmedidor);
+                        //insertCommand.Parameters.AddWithValue("@CamMed", objUsuarioMedidor.CamMed);
+                        //insertCommand.Parameters.AddWithValue("@IDUser", objUsuarioMedidor.IDUser);
 
                         await insertCommand.ExecuteNonQueryAsync();
                     }
@@ -166,20 +166,20 @@ namespace AQUA_CORE.Servicios
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                        updateCommand.Parameters.AddWithValue("@ID", objUsuarioMedidor.IDUsuMed);
-                        updateCommand.Parameters.AddWithValue("@IDUsuario", objUsuarioMedidor.IDUsuario);
-                        updateCommand.Parameters.AddWithValue("@CUENTA", objUsuarioMedidor.CUENTA);
-                        updateCommand.Parameters.AddWithValue("@NumLec", objUsuarioMedidor.NumLec);
-                        updateCommand.Parameters.AddWithValue("@nodemedidor", objUsuarioMedidor.nodemedidor);
-                        updateCommand.Parameters.AddWithValue("@idmarca", objUsuarioMedidor.idmarca);
-                        updateCommand.Parameters.AddWithValue("@modelomedidor", objUsuarioMedidor.modelomedidor);
-                        updateCommand.Parameters.AddWithValue("@annofabricacion", objUsuarioMedidor.annofabricacion);
-                        updateCommand.Parameters.AddWithValue("@id_Diametro", objUsuarioMedidor.id_Diametro);
-                        updateCommand.Parameters.AddWithValue("@EstadoMedidor", objUsuarioMedidor.EstadoMedidor);
-                        updateCommand.Parameters.AddWithValue("@diametrotoma", objUsuarioMedidor.diametrotoma);
-                        updateCommand.Parameters.AddWithValue("@ubmedidor", objUsuarioMedidor.ubmedidor);
-                        updateCommand.Parameters.AddWithValue("@CamMed", objUsuarioMedidor.CamMed);
-                        updateCommand.Parameters.AddWithValue("@IDUser", objUsuarioMedidor.IDUser);
+                        //updateCommand.Parameters.AddWithValue("@ID", objUsuarioMedidor.IDUsuMed);
+                        //updateCommand.Parameters.AddWithValue("@IDUsuario", objUsuarioMedidor.IDUsuario);
+                        //updateCommand.Parameters.AddWithValue("@CUENTA", objUsuarioMedidor.CUENTA);
+                        //updateCommand.Parameters.AddWithValue("@NumLec", objUsuarioMedidor.NumLec);
+                        //updateCommand.Parameters.AddWithValue("@nodemedidor", objUsuarioMedidor.nodemedidor);
+                        //updateCommand.Parameters.AddWithValue("@idmarca", objUsuarioMedidor.idmarca);
+                        //updateCommand.Parameters.AddWithValue("@modelomedidor", objUsuarioMedidor.modelomedidor);
+                        //updateCommand.Parameters.AddWithValue("@annofabricacion", objUsuarioMedidor.annofabricacion);
+                        //updateCommand.Parameters.AddWithValue("@id_Diametro", objUsuarioMedidor.id_Diametro);
+                        //updateCommand.Parameters.AddWithValue("@EstadoMedidor", objUsuarioMedidor.EstadoMedidor);
+                        //updateCommand.Parameters.AddWithValue("@diametrotoma", objUsuarioMedidor.diametrotoma);
+                        //updateCommand.Parameters.AddWithValue("@ubmedidor", objUsuarioMedidor.ubmedidor);
+                        //updateCommand.Parameters.AddWithValue("@CamMed", objUsuarioMedidor.CamMed);
+                        //updateCommand.Parameters.AddWithValue("@IDUser", objUsuarioMedidor.IDUser);
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
