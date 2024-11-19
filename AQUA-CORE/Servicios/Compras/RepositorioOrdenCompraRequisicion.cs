@@ -87,7 +87,7 @@ namespace AQUA_CORE.Servicios.Compras
             {
                 await connection.OpenAsync();
 
-                string insertQuery = @"INSERT INTO encordencompra ( IDOrdenCompra, IDRequisicion) 
+                string insertQuery = @"INSERT INTO ordencomprarequisicion ( IDOrdenCompra, IDRequisicion) 
                 VALUES ( @Value2, @Value3);
                 SELECT LAST_INSERT_ID(); ";
                 // Agregar @values según sea el caso

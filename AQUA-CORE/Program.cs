@@ -116,7 +116,7 @@ builder.Services.AddTransient<IRepositorioUsuario, RepositorioUsuario>();
 builder.Services.AddTransient<IRepositorioUsuarioAudiencia, RepositorioUsuarioAudiencia>();
 builder.Services.AddTransient<IRepositorioUsuarioContrato, RepositorioUsuarioContrato>();
 builder.Services.AddTransient<IRepositorioUsuarioMedidor, RepositorioUsuarioMedidor>();
-builder.Services.AddTransient<IRepositorioUsuarioMedidorCambio, RepositorioUsuarioMedidorCambio>();
+
 builder.Services.AddTransient<IRepositorioUsuarioPredio, RepositorioUsuarioPredio>();
 builder.Services.AddTransient<IRepositorioEncdevolucion, RepositorioEncdevolucion>();
 builder.Services.AddTransient<IRepositorioCarritoDevo, RepositorioCarritoDevo>();

@@ -1,7 +1,10 @@
 ﻿using AQUA_CORE.Models;
+using AQUA_CORE.Models.Administracion;
 using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace AQUA_CORE.Controllers.Padron
 {
@@ -15,8 +18,12 @@ namespace AQUA_CORE.Controllers.Padron
         private readonly IRepositorioDiametro _repositoriodiametro;
         private readonly IRepositorioUbicacionMedidor _repositorioUbicacionMedidor;
         private readonly IRepositorioMarcaMedidor _repositoriomarcamedidor;
-
-        public UsuarioMedidorController(IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService, IRepositorioUsuarioMedidor repositorioUsuarioMedidor, IRepositorioDiametro repositorioDiametro, IRepositorioUbicacionMedidor repositorioUbicacionMedidor, IRepositorioMarcaMedidor repositoriomarcamedidor)
+        private readonly UserManager<UsuarioCore> _userManager;
+        private readonly IHttpContextAccessor _httpContextAccessor;
+        public UsuarioMedidorController(IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService,
+            IRepositorioUsuarioMedidor repositorioUsuarioMedidor, IRepositorioDiametro repositorioDiametro,
+            IRepositorioUbicacionMedidor repositorioUbicacionMedidor, IRepositorioMarcaMedidor repositoriomarcamedidor, 
+            UserManager<UsuarioCore> userManager,IHttpContextAccessor httpContextAccessor)
         
         {
             _datosEmpresaService = datosEmpresaService;
@@ -25,6 +32,8 @@ namespace AQUA_CORE.Controllers.Padron
             _repositoriodiametro = repositorioDiametro;
             _repositorioUbicacionMedidor = repositorioUbicacionMedidor;
             _repositoriomarcamedidor = repositoriomarcamedidor;
+            _userManager = userManager;
+            _httpContextAccessor = httpContextAccessor;
         }
             // GET: UsuarioMedidorController
             public ActionResult Index()
@@ -87,8 +96,12 @@ namespace AQUA_CORE.Controllers.Padron
         [HttpPost]
         public async Task<IActionResult> Edit(int IDUsuario, usuariomedidor medidor)
         {
-            if (ModelState.IsValid)
-            {
+            var userId = _httpContextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier);
+            UsuarioCore user = await _userManager.FindByIdAsync(userId);
+            medidor.IDUser = user.NombreCompleto;
+
+
+           
                 // Verifica si el registro ya existe
                 var registroExistente = await _repositorioUsuarioMedidor.ObtenerPorIDUsuarioAsync(medidor.IDUsuario);
 
@@ -104,7 +117,7 @@ namespace AQUA_CORE.Controllers.Padron
                 }
 
                 return RedirectToAction("Index", "ListadoContrato");
-            }
+           
 
             // Si el modelo no es válido, vuelve a cargar los datos necesarios para la vista
             ViewBag.idmarca = await _repositoriomarcamedidor.ObtenerListado();

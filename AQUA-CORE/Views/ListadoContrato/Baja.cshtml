@@ -32,18 +32,13 @@
 
                 <div class="mb-3">
                     <label for="status" class="form-label">Estado del Cliente</label>
-                    <input type="text" id="status" name="status" value="@Model.status" class="form-control" placeholder="Escribe su status" required>
+                    <input type="text" id="status" name="status" value="@Model.status" class="form-control" disabled>
                 </div>
 
-    <div class="form-group">
-        <label for="newStatus">Nuevo Estado:</label>
-        <select class="form-control" id="newStatus" name="status">
-            @foreach (var estado in ViewBag.Estados)
-            {
-                <option value="@estado" @(estado == Model.status ? "selected" : "")>@status</option>
-            }
-        </select>
-    </div>
+                <div class="form-group">
+                    <label>Escribe un motivo:</label>
+                    <input name="Motivo" id="Motivo" value="" placeholder="Escribe el motivo de la baja"/>
+                </div>
 
     <input type="hidden" name="Id" value="@Model.Id" />
     <button type="submit" class="btn btn-primary">Confirmar Baja</button>
