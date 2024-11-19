@@ -30,9 +30,17 @@ namespace AQUA_CORE.Controllers.Padron
         }
 
         // GET: UsuarioPredioController/Details/5
-        public ActionResult Details(int id)
+        public async Task<IActionResult> Details(int IDUsuario)
         {
-            return View();
+            var predio = await _repositorioUsuarioPredio.ObtenerPorIDUsuarioAsync(IDUsuario);
+            // Carga el listado de estados para la vista, si es necesario
+            ViewBag.id_EstadoPredio = await _repositorioestadopredio.ObtenerListado();
+
+            if (predio == null)
+            {
+                return Content("     Sin registros disponibles.");
+            }
+            return PartialView(predio);
         }
 
         // GET: UsuarioPredioController/Create

@@ -1,5 +1,72 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
+﻿@model AQUA_CORE.Models.usuariopredio
+
+<div class="container mt-4">
+    <form asp-controller="UsuarioPredio" asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+
+        <!-- Campos ocultos -->
+        <input name="IDUsuMed" id="IDUsuMed" value="@Model.IDUsuMed" type="hidden" />
+        <input asp-for="IDUsuario" type="hidden" />
+
+        <!-- Estado del Predio -->
+        <div class="mb-3">
+            <label for="id_EstadoPredio" class="form-label">Estado predio</label>
+            <select asp-for="id_EstadoPredio" class="form-select" name="id_EstadoPredio" disabled>
+                <option value="">Seleccione un material</option>
+                @if (ViewBag.id_EstadoPredio != null)
+                {
+                    foreach (AQUA_CORE.Models.CEstadopredio item in ViewBag.id_EstadoPredio)
+                    {
+                        <option value="@item.idEstado_Predio">@item.Descripcion</option>
+                    }
+                }
+            </select>
+            <span asp-validation-for="id_EstadoPredio" class="text-danger"></span>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="clave_predial" class="form-label">Clave Predial</label>
+                <input asp-for="clave_predial" class="form-control" disabled />
+                <span asp-validation-for="clave_predial" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Cedula_Catastral" class="form-label">Cédula Catastral</label>
+                <input asp-for="Cedula_Catastral" class="form-control" disabled />
+                <span asp-validation-for="Cedula_Catastral" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Fila para Escritura y Número de Escritura -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="escritura" class="form-label">Escritura</label>
+                <input asp-for="escritura" class="form-control" disabled />
+                <span asp-validation-for="escritura" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="escrituraNo" class="form-label">Número de Escritura</label>
+                <input asp-for="escrituraNo" class="form-control" disabled />
+                <span asp-validation-for="escrituraNo" class="text-danger"></span>
+            </div>
+        </div>
+
+        <input type="hidden" asp-for="IDUser" value="0" />
+
+        <!-- Botones de acción -->
+        <div class="form-group" style="margin-bottom: 15px;">
+
+            <a href="~/listadocontrato/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+        </div>
+
+        <style>
+            /* Estilo para ocultar la flecha en el select */
+            .custom-select {
+                appearance: none; /* Para otros navegadores */
+                background-image: none; /* Elimina la flecha */
+                background-color: #f8f9fa; /* Fondo personalizado (opcional) */
+                padding-right: 30px; /* Espacio adicional para el fondo o posible personalización */
+            }
+        </style>
+    </form>
+</div>

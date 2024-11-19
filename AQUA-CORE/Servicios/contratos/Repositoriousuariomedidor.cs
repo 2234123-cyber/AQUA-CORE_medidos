@@ -79,11 +79,11 @@ namespace AQUA_CORE.Servicios
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string selectQuery = "SELECT * FROM usuariomedidor WHERE IDUSario = @ID";
+                    string selectQuery = "SELECT * FROM usuariomedidor WHERE IDUsuario = @IDUsuario";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@ID", IdUsuario);
+                        selectCommand.Parameters.AddWithValue("@IDUsuario", IdUsuario);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
@@ -93,16 +93,12 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDUsuMed = (int)reader["IDUsuMed"],
                                     IDUsuario = (int)reader["IDUsuario"],
-                                    nodemedidor = reader["nodemedidor"]?.ToString(),
-                                    idmarca =(int) reader["idmarca"],
-                                   
-                                   
-                                    id_Diametro =(int) reader["id_Diametro"],
-                                    EstadoMedidor = reader["EstadoMedidor"].ToString(),
-                                   
-                                    ubmedidor =(int) reader["ubmedidor"],
-                                   
-                                    IDUser = (string)reader["IDUser"]
+                                    idmarca = (int)reader["idmarca"],
+                                    nodemedidor = reader["nodemedidor"] as string,
+                                    id_Diametro = (int)reader["id_Diametro"],
+                                    EstadoMedidor = reader["EstadoMedidor"] as string,
+                                    ubmedidor = (int)reader["ubmedidor"],
+                                    IDUser = reader["IDUser"] as string
                                 };
                             }
                         }

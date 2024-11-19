@@ -1,5 +1,89 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
+﻿@model AQUA_CORE.Models.usuariomedidor
+
+<div class="container mt-4">
+    <form asp-controller="UsuarioMedidor" asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+
+        <!-- Campos ocultos -->
+        <input name="IDUsuMed" id="IDUsuMed" value="@Model.IDUsuMed" type="hidden" />
+        <input asp-for="IDUsuario" type="hidden" />
+
+        <!-- Fila para Marca y Número de Medidor -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="idmarca" class="form-label">Marca</label>
+                <select asp-for="idmarca" class="form-select" disabled>
+                    <option value="">Seleccione una marca</option>
+                    @if (ViewBag.idmarca != null)
+                    {
+                        foreach (AQUA_CORE.Models.CMarcasmedidor item in ViewBag.idmarca)
+                        {
+                            <option value="@item.IdMarcaMedidor">@item.descripcion</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="idmarca" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="nodemedidor" class="form-label">Número de Medidor</label>
+                <input asp-for="nodemedidor" class="form-control" disabled />
+                <span asp-validation-for="nodemedidor" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Fila para Diámetro y Estado del Medidor -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="id_Diametro" class="form-label">Diámetro</label>
+                <select asp-for="id_Diametro" class="form-select" disabled>
+                    <option value="">Seleccione un diámetro</option>
+                    @if (ViewBag.id_Diametro != null)
+                    {
+                        foreach (AQUA_CORE.Models.CDiametro item in ViewBag.id_Diametro)
+                        {
+                            <option value="@item.Iddiam">@item.Descripcion</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="id_Diametro" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="EstadoMedidor" class="form-label">Estado del Medidor</label>
+                <input asp-for="EstadoMedidor" class="form-control" disabled />
+                <span asp-validation-for="EstadoMedidor" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Fila para Ubicación del Medidor -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="ubmedidor" class="form-label">Ubicación del Medidor</label>
+                <select asp-for="ubmedidor" class="form-select" disabled>
+                    <option value="">Seleccione una ubicación</option>
+                    @if (ViewBag.ubmedidor != null)
+                    {
+                        foreach (AQUA_CORE.Models.CUbicacionMedidor item in ViewBag.ubmedidor)
+                        {
+                            <option value="@item.id_ubiMedidor">@item.Descripcion</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="ubmedidor" class="text-danger"></span>
+            </div>
+
+            <!-- Espacio vacío para mantener el formato en dos columnas -->
+            <div class="col-md-6"></div>
+        </div>
+
+        <!-- Campo oculto para IDUser -->
+        <input type="hidden" asp-for="IDUser" />
+
+        <!-- Botones de acción -->
+        <div class="form-group" style="margin-bottom: 15px;">
+
+            <a href="~/listadocontrato/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+        </div>
+    </form>
+</div>
