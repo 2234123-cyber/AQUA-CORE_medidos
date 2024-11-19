@@ -18,7 +18,6 @@ public partial class usuariopredio
 
     public int escrituraNo { get; set; }
 
-    public string PredioaNombreDe { get; set; }
 
     public int id_EstadoPredio { get; set; }
 
@@ -38,8 +37,6 @@ public class vusuariopredio
     public string escritura { get; set; }
 
     public int escrituraNo { get; set; }
-
-    public string PredioaNombreDe { get; set; }
 
     public int id_EstadoPredio { get; set; }
     
