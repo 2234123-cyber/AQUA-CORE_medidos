@@ -42,9 +42,24 @@ namespace AQUA_CORE.Controllers.Padron
         }
 
         // GET: UsuarioMedidorController/Details/5
-        public ActionResult Details(int id)
+        public async Task<IActionResult> Details(int IDUsuario)
         {
-            return View();
+
+            var medidor = await _repositorioUsuarioMedidor.ObtenerPorIDUsuarioAsync(IDUsuario);
+
+        
+
+            // Carga el listado de estados para la vista, si es necesario
+            ViewBag.idmarca = await _repositoriomarcamedidor.ObtenerListado();
+            ViewBag.id_Diametro = await _repositoriodiametro.ObtenerListado();
+            ViewBag.ubmedidor = await _repositorioUbicacionMedidor.ObtenerListado();
+
+            if (medidor == null)
+            {
+                return Content("     Sin registros disponibles.");
+            }
+
+            return PartialView(medidor);
         }
 
         // GET: UsuarioMedidorController/Create

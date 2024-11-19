@@ -8,17 +8,10 @@
 <link rel="stylesheet" href="~/css/estilo.css">
 <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<p>
-    <a asp-action="PedirNom" id="PedirNom" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Nombre</a> |
-    <a asp-action="CambioTarifa" id="CambioTarifa" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambio de tarifa</a>
-    <a asp-action="Quitar" class="btn btn-warning star-btn circle-btn">Suspender</a>
-    <a asp-action="ImprimirCatalogoExcel" class="btn btn-success star-btn circle-btn">Conectar</a>
-    <a asp-action="Create" class="btn btn-info star-btn circle-btn">Baja Temporal</a>
-    <a asp-action="Baja" id="Baja" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Baja Definitiba</a> 
-    <a asp-action="ImprimirCatalogoExcel" class="btn btn-dark star-btn circle-btn">Activar Cuenta</a>
-    <a asp-action="cambiomedidor" id="cammcammedidor" asp-route-id="@Model.IDUsuario" class="btn btn-darks star-btn circle-btn">cambio de medidor </a>
-  <a asp-action= "cambiomedidor" class="btn btn-darks star-btn circle-btn">reguistro de medidor  </a>
-</p>
+<div style="font-weight: bold; margin-bottom: 15px; text-align: center;">
+    Nombre: <span style="color: green;">@Model.NOMBRE</span>
+</div>
+
 <!-- Navegación de Tabs -->
 <ul class="nav nav-tabs" id="myTab" role="tablist">
     <li class="nav-item" role="presentation">
@@ -26,6 +19,12 @@
     </li>
     <li class="nav-item" role="presentation">
         <a class="nav-link" id="tab-mapa" data-bs-toggle="tab" href="#mapa" role="tab" aria-controls="mapa" aria-selected="false">Mapa</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="predioTab" data-bs-toggle="tab" href="#predio" role="tab" aria-controls="predio" aria-selected="false">Predio</a>
+    </li>
+    <li class="nav-item" role="presentation">
+        <a class="nav-link" id="medidorTab" data-bs-toggle="tab" href="#medidor" role="tab" aria-controls="medidor" aria-selected="false">Medidor</a>
     </li>
 </ul>
 
@@ -42,6 +41,16 @@
     <!-- Primera Pestaña (Datos Generales) -->
     <div class="tab-pane fade show active" id="datos-generales" role="tabpanel" aria-labelledby="tab-datos-generales">
         <div class="container mt-5">
+            <p>
+    <a asp-action="PedirNom" id="PedirNom" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Nombre</a> |
+    <a asp-action="CambioTarifa" id="CambioTarifa" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambio de tarifa</a>
+    <a asp-action="Quitar" class="btn btn-warning star-btn circle-btn">Suspender</a>
+    <a asp-action="ImprimirCatalogoExcel" class="btn btn-success star-btn circle-btn">Conectar</a>
+    <a asp-action="Create" class="btn btn-info star-btn circle-btn">Baja Temporal</a>
+    <a asp-action="Baja" id="Baja" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Baja Definitiva</a> 
+    <a asp-action="ImprimirCatalogoExcel" class="btn btn-dark star-btn circle-btn">Activar Cuenta</a>
+    <a asp-action="cambiomedidor" id="cammcammedidor" asp-route-id="@Model.IDUsuario" class="btn btn-darks star-btn circle-btn">cambio de medidor </a>
+ </p>
             <div class="row">
                 
                 <!-- Card 1: Datos Generales -->
@@ -220,13 +229,7 @@
                 </div>
             </div>
         </div>
-        
-        
     </div>
-</div>
-
-    
-
 
 <!-- Segunda Pestaña (Otra Información) -->
 <!-- Segunda Pestaña (Otra Información) -->
@@ -238,7 +241,6 @@
     <input type="hidden" name="longitud" id="longitud" />
 
 </div>
-
 <script>
     // Código para inicializar los tabs
     var triggerTabList = [].slice.call(document.querySelectorAll('#myTab a'))
@@ -250,4 +252,52 @@
         })
     })
 </script>
+<div class="tab-pane fade" id="predio" role="tabpanel" aria-labelledby="predioTab">
+    <!-- Aquí se cargará el formulario de UsuarioPredio -->
+    <div id="predioContent">
+        @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
+    </div>
+
+    <script>
+        document.getElementById('predioTab').addEventListener('click', function () {
+            var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
+            var url = '@Url.Action("Details", "UsuarioPredio", new { IDUsuario = "__IDUsuario__" })';
+            url = url.replace("__IDUsuario__", @Model.IDUsuario); // Reemplaza __IDUsuario__ con el valor real de IDUsuario
+
+            // Realiza la solicitud AJAX
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('predioContent').innerHTML = html; // Inserta el contenido de la vista parcial
+                })
+                .catch(error => console.error('Error al cargar el contenido:', error));
+        });
+
+    </script>
+
+</div>
+<div class="tab-pane fade" id="medidor" role="tabpanel" aria-labelledby="medidorTab">
+    <!-- Aquí se cargará el formulario de UsuarioPredio -->
+    <div id="medidorContent">
+        @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
+    </div>
+
+    <script>
+        document.getElementById('medidorTab').addEventListener('click', function () {
+            var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
+            var url = '@Url.Action("Details", "UsuarioMedidor", new { IDUsuario = "__IDUsuario__" })';
+            url = url.replace("__IDUsuario__", @Model.IDUsuario); // Reemplaza __IDUsuario__ con el valor real de IDUsuario
+
+            // Realiza la solicitud AJAX
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('medidorContent').innerHTML = html; // Inserta el contenido de la vista parcial
+                })
+                .catch(error => console.error('Error al cargar el contenido:', error));
+        });
+
+    </script>
+
+    </div>
 </div>
