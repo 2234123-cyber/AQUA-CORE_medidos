@@ -22,7 +22,10 @@
                 <button class="nav-link" id="mapa-tab" data-bs-toggle="tab" data-bs-target="#mapa" type="button" role="tab" aria-controls="mapa" aria-selected="false">Mapa</button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="nav-link" id="predioTab" data-bs-toggle="tab" data-bs-target="#predio" type="button" role="tab" aria-controls="predio" aria-selected="false">Editar Usuario Predio</button>
+                <button class="nav-link" id="predioTab" data-bs-toggle="tab" data-bs-target="#predio" type="button" role="tab" aria-controls="predio" aria-selected="false">Predio</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="medidorTab" data-bs-toggle="tab" data-bs-target="#medidor" type="button" role="tab" aria-controls="medidor" aria-selected="false">Medidor</button>
             </li>
         </ul>
 
@@ -289,27 +292,32 @@
                 </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-4 mb-4">
-                    <label asp-for="IDUser" class="form-label"></label>
-                    <input asp-for="IDUser" class="form-control" />
-                    <span asp-validation-for="IDUser" class="text-danger"></span>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <label asp-for="numlec" class="form-label"></label>
-                    <input asp-for="numlec" class="form-control" />
-                    <span asp-validation-for="numlec" class="text-danger"></span>
-                </div>
-                    <div class="col-md-4 mb-4">
+
+                    <div class="form-group col-md-6 mb-4">
                         <label asp-for="altoconsumidor" class="form-label"></label>
-                        <input asp-for="altoconsumidor" class="form-control" />
+                        <div class="form-check">
+                            <input asp-for="altoconsumidor" type="radio" class="form-check-input" value="true" id="altoconsumidorTrue" />
+                            <label class="form-check-label" for="altoconsumidorTrue">Verdadero</label>
+                        </div>
+                        <div class="form-check">
+                            <input asp-for="altoconsumidor" type="radio" class="form-check-input" value="false" id="altoconsumidorFalse" />
+                            <label class="form-check-label" for="altoconsumidorFalse">Falso</label>
+                        </div>
                         <span asp-validation-for="altoconsumidor" class="text-danger"></span>
                     </div>
+
+
+                    <div class="col-md-6 mb-4">
+                    <label asp-for="referencias" class="form-label"></label>
+                    <input asp-for="referencias" class="form-control" />
+                    <span asp-validation-for="referencias" class="text-danger"></span>
                 </div>
-                    <div class="mb-3">
-                        <label asp-for="referencias" class="form-label"></label>
-                        <input asp-for="referencias" class="form-control" />
-                        <span asp-validation-for="referencias" class="text-danger"></span>
-                    </div>
+                </div>
+
+                    <input type="hidden" asp-for="IDUser" value="0" />
+
+                    <input type="hidden" asp-for="numlec" value="0" />
+
                 <div class="d-flex justify-content-between">
                     <a href="javascript:history.back()" class="btn btn-secondary">Cancelar</a>
                     <button type="submit" class="btn btn-primary">Guardar</button>
@@ -398,8 +406,29 @@
         </script>
 
       </div>
+    <div class="tab-pane fade" id="medidor" role="tabpanel" aria-labelledby="medidorTab">
+    <!-- Aquí se cargará el formulario de UsuarioPredio -->
+    <div id="medidorContent">
+        @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
+    </div>
 
-    
+    <script>
+        document.getElementById('medidorTab').addEventListener('click', function () {
+            var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
+            var url = '@Url.Action("Edit", "UsuarioMedidor", new { IDUsuario = "__IDUsuario__" })';
+            url = url.replace("__IDUsuario__", @Model.IDUsuario); // Reemplaza __IDUsuario__ con el valor real de IDUsuario
+
+            // Realiza la solicitud AJAX
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('medidorContent').innerHTML = html; // Inserta el contenido de la vista parcial
+                })
+                .catch(error => console.error('Error al cargar el contenido:', error));
+        });
+
+    </script>
+    </div>
         
     
 
