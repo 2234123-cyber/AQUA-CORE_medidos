@@ -14,6 +14,7 @@ namespace AQUA_CORE.Models.Padron;
     internal string id_Diametro;
     internal string nodemedidor;
 
+    public int IDdescuento { get; set; }
     public int IDUsuario { get; set; }
 
         [Display(Name = "Cuenta")]

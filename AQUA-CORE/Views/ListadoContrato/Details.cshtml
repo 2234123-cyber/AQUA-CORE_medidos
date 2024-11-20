@@ -43,26 +43,30 @@
         </li>
     </ul>
 
-    <!-- Contenido de Tabs -->
-    <div class="tab-content" id="myTabContent" style="padding-top: 20px;">
-        <!-- Primera Pestaña (Datos Generales) -->
-        <div class="tab-pane fade show active" id="datos-generales" role="tabpanel" aria-labelledby="tab-datos-generales">
-            <div class="container mt-5">
-                <p>
-                    <a asp-action="PedirNom" id="PedirNom" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Nombre</a>
-                    <a asp-action="CambioTarifa" id="CambioTarifa" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambio de tarifa</a>
-                    <a asp-action="Quitar" class="btn btn-warning star-btn circle-btn">Suspender</a>
-                    <a asp-action="ImprimirCatalogoExcel" class="btn btn-success star-btn circle-btn">Conectar</a>
-                    <a asp-action="Create" class="btn btn-info star-btn circle-btn">Baja Temporal</a>
-                    <a asp-action="Baja" id="Baja" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Baja Definitiva</a>
-                    <a asp-action="ImprimirCatalogoExcel" class="btn btn-dark star-btn circle-btn">Activar Cuenta</a>
-                    <a asp-action="cambiomedidor" id="cammcammedidor" asp-route-id="@Model.IDUsuario" class="btn btn-warning star-btn circle-btn">Cambio de medidor</a>
-                </p>
-            </div>
-        </div>
-    </div>
-</div>
 
+<style>
+    #map {
+        height: 500px; /* Altura del mapa */
+        width: 100%; /* Ancho del mapa */
+    }
+</style>
+
+<!-- Contenido de Tabs -->
+<div class="tab-content" id="myTabContent" style="padding-top:20px">
+    <!-- Primera Pestaña (Datos Generales) -->
+    <div class="tab-pane fade show active" id="datos-generales" role="tabpanel" aria-labelledby="tab-datos-generales">
+        <div class="container mt-5">
+            <p>
+    <a asp-action="PedirNom" id="PedirNom" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Nombre</a> |
+    <a asp-action="CambioTarifa" id="CambioTarifa" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambio de tarifa</a>
+    <a asp-action="Quitar" class="btn btn-warning star-btn circle-btn">Suspender</a>
+    <a asp-action="ImprimirCatalogoExcel" class="btn btn-success star-btn circle-btn">Conectar</a>
+    <a asp-action="Create" class="btn btn-info star-btn circle-btn">Baja Temporal</a>
+    <a asp-action="Baja" id="Baja" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Baja Definitiva</a> 
+    <a asp-action="ImprimirCatalogoExcel" class="btn btn-dark star-btn circle-btn">Activar Cuenta</a>
+    <a asp-action="cambiomedidor" id="cammcammedidor" asp-route-id="@Model.IDUsuario" class="btn btn-darks star-btn circle-btn">cambio de medidor </a>
+     <a asp-action="Descuento" id="Descuento" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Descuento</a>
+ </p>
             <div class="row">
                 
                 <!-- Card 1: Datos Generales -->
