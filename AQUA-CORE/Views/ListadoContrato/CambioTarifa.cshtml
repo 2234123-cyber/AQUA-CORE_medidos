@@ -30,13 +30,7 @@
            
             <form asp-action="CambioTarifa" method="post" class="mt-4">
                 <input type="hidden" name="Id" value="@Model.Id" />
-@* 
-                 Combo para seleccionar la Tarifa Actual  *@
-                <div class="mb-3">
-                    <label for="TarifaActual" class="form-label">Tarifa Actual</label>
-                    <input name="Tarifaactual" id="Tarifaactual" value="@Model.Tarifaactual" type="hidden" />
-                   @Model.Tarifaactual
-                </div>
+
 
                 <!-- Combo para seleccionar la Tarifa Nueva -->
                 <div class="mb-3">

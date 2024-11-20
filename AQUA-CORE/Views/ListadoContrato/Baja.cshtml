@@ -21,7 +21,7 @@
                 <tbody>
                     <tr>
                         <td>@Html.DisplayFor(model => model.Id)</td>
-                        <td>@Html.DisplayFor(model => model.status)</td>
+                        <td style="background-color:@ViewBag.color">@ViewBag.Estadotoma</td>
                     </tr>
                 </tbody>
             </table>
@@ -32,7 +32,7 @@
 
                 <div class="mb-3">
                     <label for="status" class="form-label">Estado del Cliente</label>
-                    <input type="text" id="status" name="status" value="@Model.status" class="form-control" disabled>
+                    <input type="text" id="status" name="status" value="@ViewBag.Estadotoma" class="form-control" disabled>
                 </div>
 
                 <div class="form-group">
