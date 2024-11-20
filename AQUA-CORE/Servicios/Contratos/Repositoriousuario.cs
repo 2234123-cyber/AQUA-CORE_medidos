@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using OfficeOpenXml.Style;
 using OfficeOpenXml;
 using AQUA_CORE.Models;
+using AQUA_CORE.ViewsModels;
 
 namespace AQUA_CORE.Servicios
 {
@@ -30,6 +31,8 @@ namespace AQUA_CORE.Servicios
 
         Task<bool> Activar(int IDUsuario);
         Task<bool> Acti(int id, int Cuenta, string MOTIVO);
+        Task Descuento(int Id, int Iddescuento);
+
     }
 
     public class RepositorioUsuario : IRepositorioUsuario
@@ -145,7 +148,8 @@ namespace AQUA_CORE.Servicios
                                     Status = reader["Status"] as string,
                                     latitud = (decimal)reader["latitud"],
                                     longitud = (decimal)reader["longitud"],
-                                    Fecha = (DateTime)reader["Fecha"]
+                                    Fecha = (DateTime)reader["Fecha"],
+                                 
                                 };
                                 listado.Add(objUsuario);
                             }
@@ -225,8 +229,8 @@ namespace AQUA_CORE.Servicios
                                      Banqueta = reader["Banqueta"] as string,
                                      IDMattoma = (int)reader["IDMattoma"],
                                      Toma = reader["Toma"] as string,
-                                     Fecha = (DateTime)reader["Fecha"]
-
+                                     Fecha = (DateTime)reader["Fecha"],
+                                     
                                  };
                                 listado.Add(usuario);
                             }
@@ -308,8 +312,8 @@ namespace AQUA_CORE.Servicios
                                     Banqueta = reader["Banqueta"] as string,
                                     IDMattoma = (int)reader["IDMattoma"],
                                     Toma = reader["Toma"] as string,
-                                    Fecha = (DateTime)reader["Fecha"]
-
+                                    Fecha = (DateTime)reader["Fecha"],
+                                   
                                 };
                                 listado.Add(VUsuario);
                             }
@@ -391,6 +395,7 @@ namespace AQUA_CORE.Servicios
                                     IDMattoma = (int)reader["IDMattoma"],
                                     Toma = reader["Toma"] as string,
                                     Fecha = (DateTime)reader["Fecha"]
+                                  
                                 };
                                 listado.Add(VUsuario);
                             }
@@ -464,7 +469,8 @@ namespace AQUA_CORE.Servicios
                                     altoconsumidor = (bool)reader["altoconsumidor"],
                                     latitud = (decimal)reader["latitud"],
                                     longitud = (decimal)reader["longitud"],
-                                    Fecha = (DateTime)reader["Fecha"]
+                                    Fecha = (DateTime)reader["Fecha"],
+                                  
                                 };
                             }
                         }
@@ -532,6 +538,7 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@latitud", objUsuario.latitud);
                         insertCommand.Parameters.AddWithValue("@longitud", objUsuario.longitud);
                         insertCommand.Parameters.AddWithValue("@Fecha", cadenafecha);
+                      
 
                         await insertCommand.ExecuteNonQueryAsync();
                     }
@@ -612,8 +619,50 @@ namespace AQUA_CORE.Servicios
             }
         }
 
+        public async Task Descuento(int Id, int Iddescuento)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
 
-        public async Task Quitar(int id, string Estad)
+                    await connection.OpenAsync();
+
+
+                    string updateQuery = "UPDATE usuario SET Iddescuento = @Iddescuento " +
+                                         "WHERE IDUsuario = @ID AND IDdescuento = @IDdescuento";
+
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+
+                        updateCommand.Parameters.AddWithValue("@ID", Id);
+                        updateCommand.Parameters.AddWithValue("@Iddescuento", Iddescuento); 
+
+
+                        int rowsAffected = await updateCommand.ExecuteNonQueryAsync();
+
+
+                        if (rowsAffected == 0)
+                        {
+                            Console.WriteLine("No se encontró un usuario con la tarifa actual especificada.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("La tarifa fue actualizada correctamente.");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al modificar la tarifa: {ex.Message}");
+            }
+
+        }
+
+
+            public async Task Quitar(int id, string Estad)
         {
             try
             {
@@ -726,6 +775,7 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@latitud", objUsuario.latitud);
                         updateCommand.Parameters.AddWithValue("@longitud", objUsuario.longitud);
                         updateCommand.Parameters.AddWithValue("@Fecha", cadenafecha);
+                      
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
@@ -1060,4 +1110,6 @@ namespace AQUA_CORE.Servicios
             throw new NotImplementedException();
         }
     }
-}
+    
+    }
+
