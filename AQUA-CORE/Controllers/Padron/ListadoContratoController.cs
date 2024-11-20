@@ -1113,22 +1113,22 @@ namespace AQUA_CORE.Controllers.Padron
         }
 
         [HttpGet]
-        public async Task<IActionResult> Descuento(int Id)
+        public async Task<IActionResult> Descuento(int id)
         {
             try
             {
-                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(Id);
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(id);
 
                 var descuentos = await _repositorioDescuentos.ObtenerListado();  
                 var odescuento = await _repositorioDescuentos.ObtenerDetalleAsync(usuario.IDdescuento); 
-                var descripcion = odescuento.idDescuento;
+                var descripcion = odescuento.xDescrip;
 
                 ViewBag.Descuentos = descuentos;
                 ViewBag.Descripcion = descripcion;
 
                 descuento model = new descuento
                 {
-                    Id = Id,
+                    Id = id,
                     Motivo = string.Empty,
                     Iddescuento = usuario.IDdescuento,
                    
@@ -1151,27 +1151,21 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.Id = descuento.Id;
             ViewBag.IDdescuento = descuento.Iddescuento;
 
-            if (!ModelState.IsValid)
-            {
-                return View(descuento);
-            }
+          
 
             try
             {
                 var usuario = await _repositorioUsuario.ObtenerDetalleAsync(descuento.Id);
-
-                if (usuario == null)
-                {
-                    ModelState.AddModelError("", "El usuario no fue encontrado.");
-                    return RedirectToAction("Index");
-                }
+                var tenia = await _repositorioDescuentos.ObtenerDetalleAsync(usuario.IDUsuario);
+                var tiene = await _repositorioDescuentos.ObtenerDetalleAsync(descuento.Iddescuento);
 
                 usuario.IDdescuento = descuento.Iddescuento;
 
+                await _repositorioUsuario.Descuento(usuario.IDUsuario, descuento.Iddescuento);
                 // Registrar en la bitácora
                 var bitacora = new bitacora
                 {
-                    Concepto = $"Aplicación de descuento. Descuento: {usuario.IDdescuento}, Monto: {descuento.Iddescuento}",
+                    Concepto = $" Tenia: {tenia.xDescrip}, Tiene: {tiene.xDescrip}",
                     Fecha = DateTime.Now,
                     Evento = "Aplicación de Descuento",
                     Hora = DateTime.Now.ToString("HH:mm"),
