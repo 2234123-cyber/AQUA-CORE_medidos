@@ -98,17 +98,17 @@ namespace AQUA_CORE.Servicios
                                     id_Diametro = (int)reader["id_Diametro"],
                                     EstadoMedidor = reader["EstadoMedidor"] as string,
                                     ubmedidor = (int)reader["ubmedidor"],
-                                    IDUser = reader["IDUser"] as string
-                                    nodemedidor = reader["nodemedidor"]?.ToString(),
+                                    IDUser = reader["IDUser"] as string,
+                                    //nodemedidor = reader["nodemedidor"]?.ToString(),
                                     //idmarca = reader["idmarca"]?.ToString(),
                                    
                                    
                                     //id_Diametro = reader["id_Diametro"]?.ToString(),
-                                    EstadoMedidor = reader["EstadoMedidor"].ToString(),
+                                    //EstadoMedidor = reader["EstadoMedidor"].ToString(),
                                    
-                                    ubmedidor =(int) reader["ubmedidor"],
+                                    //ubmedidor =(int) reader["ubmedidor"],
                                    
-                                    IDUser = (string)reader["IDUser"]
+                                    //IDUser = (string)reader["IDUser"]
                                 };
                             }
                         }
