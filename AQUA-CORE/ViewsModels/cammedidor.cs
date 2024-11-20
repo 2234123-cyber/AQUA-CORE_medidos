@@ -2,7 +2,7 @@
 
 namespace AQUA_CORE.ViewsModels
 {
-    public class cammcammedidor
+    public class cammedidor
 
     {
       

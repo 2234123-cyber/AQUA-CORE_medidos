@@ -8,26 +8,6 @@
 <link rel="stylesheet" href="~/css/estilo.css">
 <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<div style="font-weight: bold; margin-bottom: 15px; text-align: center;">
-    Nombre: <span style="color: green;">@Model.NOMBRE</span>
-</div>
-
-<!-- Navegación de Tabs -->
-<ul class="nav nav-tabs" id="myTab" role="tablist">
-    <li class="nav-item" role="presentation">
-        <a class="nav-link active" id="tab-datos-generales" data-bs-toggle="tab" href="#datos-generales" role="tab" aria-controls="datos-generales" aria-selected="true">Datos Generales</a>
-    </li>
-    <li class="nav-item" role="presentation">
-        <a class="nav-link" id="tab-mapa" data-bs-toggle="tab" href="#mapa" role="tab" aria-controls="mapa" aria-selected="false">Mapa</a>
-    </li>
-    <li class="nav-item" role="presentation">
-        <a class="nav-link" id="predioTab" data-bs-toggle="tab" href="#predio" role="tab" aria-controls="predio" aria-selected="false">Predio</a>
-    </li>
-    <li class="nav-item" role="presentation">
-        <a class="nav-link" id="medidorTab" data-bs-toggle="tab" href="#medidor" role="tab" aria-controls="medidor" aria-selected="false">Medidor</a>
-    </li>
-</ul>
-
 
 <style>
     #map {
@@ -36,19 +16,96 @@
     }
 </style>
 
-<!-- Contenido de Tabs -->
-<div class="tab-content" id="myTabContent" style="padding-top:20px">
-    <!-- Primera Pestaña (Datos Generales) -->
-    <div class="tab-pane fade show active" id="datos-generales" role="tabpanel" aria-labelledby="tab-datos-generales">
-        <div class="container mt-5">
-            <p>
+<div style="display: flex; justify-content: space-between; align-items: center; font-weight: bold; margin-bottom: 15px; width: 100%;">
+    <!-- Esto no debe estar aquí -->
+    <div style="flex-grow: 1; text-align: center;">
+        Nombre: <span style="color: green;">@Model.NOMBRE</span>
+    </div>
+</div>
+<table style="width: 100%; table-layout: fixed; border-spacing: 0;">
+    <tr>
+        <td style="width: 20%; vertical-align: top; background-color: white; padding-right: 20px;">
+            <div style="text-align: center;">
+                <!-- Botón 1 -->
+                <a href="#tab-datos-generales"
+                   style="display: block; text-decoration: none; color: black; padding: 10px; border: 1px solid black; background-color: white;"
+                   data-bs-toggle="tab"
+                   onmouseover="this.style.backgroundColor='gray';"
+                   onmouseout="this.style.backgroundColor='white';">Imprimir contrato agua</a>
+
+                <!-- Botón 2 -->
+                <a href="#mapa"
+                   style="display: block; text-decoration: none; color: black; padding: 10px; border: 1px solid black; background-color: white;"
+                   data-bs-toggle="tab"
+                   onmouseover="this.style.backgroundColor='gray';"
+                   onmouseout="this.style.backgroundColor='white';">Imprimir contrato alcantarillado</a>
+
+                <!-- Botón 3 -->
+                <a href="#predio"
+                   style="display: block; text-decoration: none; color: black; padding: 10px; border: 1px solid black; background-color: white;"
+                   data-bs-toggle="tab"
+                   onmouseover="this.style.backgroundColor='gray';"
+                   onmouseout="this.style.backgroundColor='white';">Imprimir contrato cambio de nombre</a>
+
+                <!-- Botón 4 -->
+                <a href="#medidor"
+                   style="display: block; text-decoration: none; color: black; padding: 10px; border: 1px solid black; background-color: white;"
+                   data-bs-toggle="tab"
+                   onmouseover="this.style.backgroundColor='gray';"
+                   onmouseout="this.style.backgroundColor='white';">Imprimir constancia de No adeudo</a>
+
+                <!-- Botón 5 -->
+                <a href="#cambio"
+                   style="display: block; text-decoration: none; color: black; padding: 10px; border: 1px solid black; background-color: white;"
+                   data-bs-toggle="tab"
+                   onmouseover="this.style.backgroundColor='gray';"
+                   onmouseout="this.style.backgroundColor='white';">Imprimir formato de baja temporal</a>
+
+                <!-- Botón 6 -->
+                <a href="#historial"
+                   style="display: block; text-decoration: none; color: black; padding: 10px; border: 1px solid black; background-color: white;"
+                   data-bs-toggle="tab"
+                   onmouseover="this.style.backgroundColor='gray';"
+                   onmouseout="this.style.backgroundColor='white';">Imprimir formato de baja definitiva</a>
+            </div>
+        </td>
+
+        <!-- Columna 2: Tabs y Contenido -->
+        <td style="width: 80%; vertical-align: top;">
+            <ul class="nav nav-tabs" id="myTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link active" id="tab-datos-generales" data-bs-toggle="tab" href="#datos-generales" role="tab" aria-controls="datos-generales" aria-selected="true">Datos Generales</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="tab-mapa" data-bs-toggle="tab" href="#mapa" role="tab" aria-controls="mapa" aria-selected="false">Mapa</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="predioTab" data-bs-toggle="tab" href="#predio" role="tab" aria-controls="predio" aria-selected="false">Predio</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="medidorTab" data-bs-toggle="tab" href="#medidor" role="tab" aria-controls="medidor" aria-selected="false">Medidor</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="medidorTab" data-bs-toggle="tab" href="#medidor" role="tab" aria-controls="medidor" aria-selected="false">Facturación</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="medidorTab" data-bs-toggle="tab" href="#medidor" role="tab" aria-controls="medidor" aria-selected="false">Cobranza</a>
+                </li>
+            </ul>
+
+            <!-- Contenido de Tabs -->
+            <div class="tab-content" id="myTabContent" style="padding-top:20px">
+                <!-- Primera Pestaña (Datos Generales) -->
+                <div class="tab-pane fade show active" id="datos-generales" role="tabpanel" aria-labelledby="tab-datos-generales">
+                    <div class="container mt-5">
+                        <p>
     <a asp-action="PedirNom" id="PedirNom" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Nombre</a> |
     <a asp-action="CambioTarifa" id="CambioTarifa" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambio de tarifa</a>
-    <a asp-action="Quitar" class="btn btn-warning star-btn circle-btn">Suspender</a>
-    <a asp-action="ImprimirCatalogoExcel" class="btn btn-success star-btn circle-btn">Conectar</a>
-    <a asp-action="Create" class="btn btn-info star-btn circle-btn">Baja Temporal</a>
-    <a asp-action="Baja" id="Baja" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Baja Definitiva</a> 
-    <a asp-action="ImprimirCatalogoExcel" class="btn btn-dark star-btn circle-btn">Activar Cuenta</a>
+                    <a asp-action="Quitar" id="Quitar" asp-route-id="@Model.IDUsuario" class="btn btn-warning star-btn circle-btn">Suspender</a>
+                    <a asp-action="Acti" asp-route-id="@Model.IDUsuario" class="btn btn-success star-btn circle-btn">Conectar</a>
+                    <a asp-action="BajaTemporal" asp-route-id="@Model.IDUsuario" class="btn btn-info star-btn circle-btn">Baja Temporal</a>
+    <a asp-action="Baja"  asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Baja Definitiva</a> 
+    <a asp-action="Acti" asp-route-id="@Model.IDUsuario" class="btn btn-dark star-btn circle-btn">Activar Cuenta</a>
     <a asp-action="cambiomedidor" id="cammcammedidor" asp-route-id="@Model.IDUsuario" class="btn btn-darks star-btn circle-btn">cambio de medidor </a>
      <a asp-action="Descuento" id="Descuento" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Descuento</a>
  </p>
@@ -230,9 +287,8 @@
                 </div>
             </div>
         </div>
-    </div>
-
-<!-- Segunda Pestaña (Otra Información) -->
+      </div>
+    
 <!-- Segunda Pestaña (Otra Información) -->
 <div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="tab-mapa">
     <h2>Marcar Ubicación en el Mapa</h2>
@@ -242,6 +298,7 @@
     <input type="hidden" name="longitud" id="longitud" />
 
 </div>
+            
 <script>
     // Código para inicializar los tabs
     var triggerTabList = [].slice.call(document.querySelectorAll('#myTab a'))
@@ -302,3 +359,17 @@
 
     </div>
 </div>
+
+<script>
+function toggleNav() {
+    var sidenav = document.getElementById("mySidenav");
+    if (sidenav.style.width === "250px") {
+        sidenav.style.width = "0";
+    } else {
+        sidenav.style.width = "250px";
+    }
+}
+</script>
+            </div>
+        </td>
+</table>

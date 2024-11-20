@@ -117,8 +117,8 @@ namespace AQUA_CORE.Models.Padron;
     public bool altoconsumidor { get; set; }
 
 
-    [Display(Name = "Status")]
-    public string Status { get; set; }
+    [Display(Name = "Estado de la toma")]
+    public int IDEstadotoma { get; set; }
     [Display(Name = "latitud")]
     public decimal latitud { get; set; }
 
@@ -272,6 +272,16 @@ namespace AQUA_CORE.Models.Padron;
     [Required]
     [Display(Name = "Fecha")]
     public DateTime Fecha { get; set; }
+
+    public int IDEstadotoma { get; set; }
+
+    public string EstadoToma { get; set; }
+
+    public bool Mostrar {  get; set; }
+
+
+    public string Colorestado { get; set; }
+
 }
 
 

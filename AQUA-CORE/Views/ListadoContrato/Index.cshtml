@@ -45,7 +45,7 @@
                             <td>@Html.DisplayFor(modelItem => item.NombreAsentamiento)</td>
                             <td>@Html.DisplayFor(modelItem => item.Comunidad)</td>
                             <td>@fecha</td>
-                            <td>@Html.DisplayFor(modelItem => item.Status)</td>
+                            <td style="background-color:@item.Colorestado">@Html.DisplayFor(modelItem => item.EstadoToma)</td>
                             <td>
                                 <div class="card-body">
                                     <div class="row">
