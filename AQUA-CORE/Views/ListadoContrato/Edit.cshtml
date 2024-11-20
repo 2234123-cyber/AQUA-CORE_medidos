@@ -387,7 +387,6 @@
         <div id="predioContent">
             @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
         </div>
-    
         <script>
         document.getElementById('predioTab').addEventListener('click', function () {
             var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
@@ -404,20 +403,18 @@
         });
 
         </script>
-
       </div>
-    <div class="tab-pane fade" id="medidor" role="tabpanel" aria-labelledby="medidorTab">
-    <!-- Aquí se cargará el formulario de UsuarioPredio -->
-    <div id="medidorContent">
-        @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
-    </div>
 
-    <script>
+     <div class="tab-pane fade" id="medidor" role="tabpanel" aria-labelledby="medidorTab">
+    <!-- Aquí se cargará el formulario de UsuarioPredio -->
+        <div id="medidorContent">
+           @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
+        </div>
+       <script>
         document.getElementById('medidorTab').addEventListener('click', function () {
             var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
             var url = '@Url.Action("Edit", "UsuarioMedidor", new { IDUsuario = "__IDUsuario__" })';
             url = url.replace("__IDUsuario__", @Model.IDUsuario); // Reemplaza __IDUsuario__ con el valor real de IDUsuario
-
             // Realiza la solicitud AJAX
             fetch(url)
                 .then(response => response.text())
@@ -426,8 +423,7 @@
                 })
                 .catch(error => console.error('Error al cargar el contenido:', error));
         });
-
-    </script>
+       </script>
     </div>
         
     
