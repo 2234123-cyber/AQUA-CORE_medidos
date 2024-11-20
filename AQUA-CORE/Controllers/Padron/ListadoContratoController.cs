@@ -1077,12 +1077,12 @@ namespace AQUA_CORE.Controllers.Padron
                
                 if (model.ConfirmarActivacion == "true")  // Confirmar que el usuario eligió "Sí"
                 {
-                    
+                    var usuario = await _repositorioUsuario.ObtenerDetalleVAsync(model.id);
                     bool resultado = await _repositorioUsuario.Acti(model.id, model.Cuenta, model.MOTIVO);
 
                     if (resultado)
                     {
-                        var usuario = await _repositorioUsuario.ObtenerDetalleVAsync(model.id);
+                       
                         // Registrar en bitácora
                         bitacora bit = new bitacora
                         {
@@ -1194,6 +1194,81 @@ namespace AQUA_CORE.Controllers.Padron
             {
                 ModelState.AddModelError("", $"Error al aplicar el descuento al usuario: {ex.Message}");
                 return View(descuento);
+            }
+        }
+        [HttpGet]
+        public async Task<IActionResult> BajaTemporal(int ID)
+        {
+            try
+            {
+                var usuario = await _repositorioUsuario.ObtenerDetalleVAsync(ID);
+
+                if (usuario == null)
+                {
+                    // Usuario no encontrado, puedes agregar un mensaje o redirigir a otra acción
+                    ModelState.AddModelError("", "El usuario no fue encontrado.");
+                    return RedirectToAction("Index"); // O muestra un mensaje de error
+                }
+
+                ViewBag.Estado = usuario.EstadoToma;
+                ViewBag.color = usuario.Colorestado;
+
+                Temporal pedir = new Temporal
+                {
+                    ID = ID,
+                    motivo = string.Empty
+                };
+
+                return View(pedir);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al cargar los detalles del usuario: {ex.Message}");
+                return RedirectToAction("Index");
+            }
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> BajaTemporal(Temporal cambio)
+        {
+            ViewBag.ID = cambio.ID;
+
+            ViewBag.motivo = cambio.motivo;
+
+
+
+
+            try
+            {
+                var usuario = await _repositorioUsuario.ObtenerDetalleVAsync(cambio.ID);
+
+                // Modificar el nombre
+                await _repositorioUsuario.BajaTemporal(cambio.ID);
+
+
+
+                // Registrar en bitácora
+                bitacora bit = new bitacora
+                {
+                    Concepto = $"Modifica el estado. Antes: {usuario.EstadoToma} Ahora: Baja Temporal",
+                    Fecha = DateTime.Now,
+                    Evento = "Cambio de status",
+                    cuenta = usuario.cuenta,
+                    Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
+                    Motivo = cambio.motivo,
+
+                };
+
+                await _RepositorioBitacora.CrearAsync(bit);
+
+
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al modificar el nombre del usuario: {ex.Message}");
+                return View(cambio); // Devuelve a la vista para revisar el error
             }
         }
 
