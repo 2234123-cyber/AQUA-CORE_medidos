@@ -1,27 +1,27 @@
 ﻿@{
-    ViewData["Title"] = "quitar";
+    ViewData["Title"] = "Baja";
     Layout = "~/Views/shared/Padron.cshtml";
 }
 
-@model AQUA_CORE.ViewsModels.quitar 
+@model AQUA_CORE.ViewsModels.quitar
 
 <div class="container my-4">
     <div class="card shadow-sm">
         <div class="card-header bg-primary text-white">
-            <h5 class="mb-0">Cambio Estado</h5>
+            <h5 class="mb-0">Cambio de Estado</h5>
         </div>
         <div class="card-body">
             <table class="table table-striped table-bordered">
                 <thead class="table-light">
                     <tr>
-                        <th>Id</th>
-                        <th>Estad</th>
+                        <th>id</th>
+                        <th>Estado</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td>@Html.DisplayFor(model => model.id)</td>
-                        <td>@Html.DisplayFor(model => model.Estad)</td>
+                        <td style="background-color:@ViewBag.color">@ViewBag.Estadotoma</td>
                     </tr>
                 </tbody>
             </table>
@@ -31,19 +31,15 @@
                 <input type="hidden" name="id" value="@Model.id" />
 
                 <div class="mb-3">
-                    <label for="Estad" class="form-label">Nuevo nombre del titular de la toma de agua</label>
-                    <input type="text" id="Estad" name="Estad" value="@Model.Estad" class="form-control" placeholder="Escribe su Estado" required>
+                    <label for="status" class="form-label">Estado del Cliente</label>
+                    <input type="text" id="status" name="status" value="@ViewBag.Estadotoma" class="form-control" disabled>
                 </div>
 
-                <div class="mb-3">
-                    <label for="Motivo" class="form-label">Motivo del cambio</label>
-                    <input type="text" id="Motivo" name="Motivo" value="@Model.Motivo" class="form-control" placeholder="Escribe el motivo" required>
+                <div class="form-group">
+                    <label>Escribe un motivo:</label>
+                    <input name="Motivo" id="Motivo" value="" placeholder="Escribe el motivo de suspender" />
                 </div>
 
-                <div class="d-grid gap-2">
-                    <button type="submit" class="btn btn-primary">Enviar</button>
-                </div>
+                <input type="hidden" name="Id" value="@Model.id" />
+                <button type="submit" class="btn btn-primary">Confirmar suspencion</button>
             </form>
-        </div>
-    </div>
-</div>

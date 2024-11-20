@@ -19,7 +19,6 @@ namespace AQUA_CORE.Servicios
 
         Task ModificarAsync(Usuario objUsuario); 
         Task PedirNom(int Id, string Nombre);
-        Task Quitar(int id, string Estad);
         Task EliminarAsync(int idUsuario);
         Task<IEnumerable<SelectListItem>> ObtenerComboListadoContratoAsync(int IDUsuario);
         Task<Usuario> ObtenerUsuarioPorCuenta(int id);
@@ -36,6 +35,7 @@ namespace AQUA_CORE.Servicios
         Task<bool> Acti(int id, int Cuenta, string MOTIVO);
         Task Descuento(int Id, int Iddescuento);
         Task<bool> Cambiotarifa(int IDUsuario, int tarifanueva);
+        Task<bool> Quitar(int id);
     }
 
     public class RepositorioUsuario : IRepositorioUsuario
@@ -758,32 +758,32 @@ namespace AQUA_CORE.Servicios
         }
 
 
-            public async Task Quitar(int id, string Estad)
+        public async Task<bool> Quitar(int id)
         {
+            bool sehizo = false;
+
             try
             {
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string updateQuery = "UPDATE usuario SET  Estad = @Estad " +
-                                         "WHERE id = @id";
+
+                    string updateQuery = @"UPDATE usuario SET IDEstadotoma = 5 WHERE IDUsuario = @IDUsuario";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                        updateCommand.Parameters.AddWithValue("@id", id);
-
-                        updateCommand.Parameters.AddWithValue("@Estad", Estad);
-
-
-                        await updateCommand.ExecuteNonQueryAsync();
+                        updateCommand.Parameters.AddWithValue("@IDUsuario", id);
+                        updateCommand.ExecuteNonQuery();
+                        sehizo |= true;
                     }
                 }
             }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error al modificar el usuario: {ex.Message}");
-            }
+            catch (Exception ex) { Console.WriteLine(ex.ToString()); }
+            return sehizo;
         }
+
+
+
         public async Task cammedidor(int Id, string numeromedidor, string marcamedidor)
         {
             try
@@ -1247,6 +1247,7 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex) { Console.WriteLine(ex.ToString()); }
             return sehizo;
         }
+
 
         public async Task<bool> Acti(int id, int Cuenta, string MOTIVO)
         {
