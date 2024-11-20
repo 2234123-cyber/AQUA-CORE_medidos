@@ -451,7 +451,7 @@ namespace AQUA_CORE.Servicios.Compras
                                 {
                                     IDRecepcion = reader["idrecepcion"] != DBNull.Value ? (int)reader["idrecepcion"] : 0, // Valor por defecto 0 para int
                                     Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue, // Valor por defecto para fechas
-                                    IDProveedor = reader["IDProveedor"] != DBNull.Value ? (int)reader["Proveedor"] : 0, // Valor por defecto vacío para strings
+                                    IDProveedor = reader["IDProveedor"] != DBNull.Value ? (int)reader["IDProveedor"] : 0, // Valor por defecto vacío para strings
                                     IDFormaPago = reader["IDFormaPago"] != DBNull.Value ? (int)reader["IDFormaPago"] : 0,
                                     Observacion = reader["Observacion"] != DBNull.Value ? (string)reader["Observacion"] : string.Empty,
                                     Subtotal = reader["Subtotal"] != DBNull.Value ? (decimal)reader["Subtotal"] : 0, // Valor por defecto 0 para decimal
