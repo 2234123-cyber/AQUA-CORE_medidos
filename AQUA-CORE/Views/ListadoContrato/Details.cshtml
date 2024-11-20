@@ -8,25 +8,40 @@
 <link rel="stylesheet" href="~/css/estilo.css">
 <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<div style="font-weight: bold; margin-bottom: 15px; text-align: center;">
-    Nombre: <span style="color: green;">@Model.NOMBRE</span>
+
+<!-- Barra lateral fija -->
+<div id="mySidenav" style="height: 100%; width: 250px; position: fixed; z-index: 1; top: 0; left: 0; background-color: #111; padding-top: 60px;">
+    <a href="#" style="padding: 10px 15px; text-decoration: none; font-size: 20px; color: #fff; display: block;">1</a>
+    <a href="#" style="padding: 10px 15px; text-decoration: none; font-size: 20px; color: #fff; display: block;">2</a>
+    <a href="#" style="padding: 10px 15px; text-decoration: none; font-size: 20px; color: #fff; display: block;">3</a>
+    <a href="#" style="padding: 10px 15px; text-decoration: none; font-size: 20px; color: #fff; display: block;">4</a>
 </div>
 
-<!-- Navegación de Tabs -->
-<ul class="nav nav-tabs" id="myTab" role="tablist">
-    <li class="nav-item" role="presentation">
-        <a class="nav-link active" id="tab-datos-generales" data-bs-toggle="tab" href="#datos-generales" role="tab" aria-controls="datos-generales" aria-selected="true">Datos Generales</a>
-    </li>
-    <li class="nav-item" role="presentation">
-        <a class="nav-link" id="tab-mapa" data-bs-toggle="tab" href="#mapa" role="tab" aria-controls="mapa" aria-selected="false">Mapa</a>
-    </li>
-    <li class="nav-item" role="presentation">
-        <a class="nav-link" id="predioTab" data-bs-toggle="tab" href="#predio" role="tab" aria-controls="predio" aria-selected="false">Predio</a>
-    </li>
-    <li class="nav-item" role="presentation">
-        <a class="nav-link" id="medidorTab" data-bs-toggle="tab" href="#medidor" role="tab" aria-controls="medidor" aria-selected="false">Medidor</a>
-    </li>
-</ul>
+<!-- Contenedor principal ajustado -->
+<div style="margin-left: 250px; padding: 20px;">
+    <!-- Contenedor para alinear el nombre -->
+    <div style="display: flex; justify-content: space-between; align-items: center; font-weight: bold; margin-bottom: 15px; width: 100%;">
+        <!-- Nombre centrado -->
+        <div style="flex-grow: 1; text-align: center;">
+            Nombre: <span style="color: green;">@Model.NOMBRE</span>
+        </div>
+    </div>
+
+    <!-- Navegación de Tabs -->
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <a class="nav-link active" id="tab-datos-generales" data-bs-toggle="tab" href="#datos-generales" role="tab" aria-controls="datos-generales" aria-selected="true">Datos Generales</a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link" id="tab-mapa" data-bs-toggle="tab" href="#mapa" role="tab" aria-controls="mapa" aria-selected="false">Mapa</a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link" id="predioTab" data-bs-toggle="tab" href="#predio" role="tab" aria-controls="predio" aria-selected="false">Predio</a>
+        </li>
+        <li class="nav-item" role="presentation">
+            <a class="nav-link" id="medidorTab" data-bs-toggle="tab" href="#medidor" role="tab" aria-controls="medidor" aria-selected="false">Medidor</a>
+        </li>
+    </ul>
 
 
 <style>
@@ -302,3 +317,14 @@
 
     </div>
 </div>
+
+<script>
+function toggleNav() {
+    var sidenav = document.getElementById("mySidenav");
+    if (sidenav.style.width === "250px") {
+        sidenav.style.width = "0";
+    } else {
+        sidenav.style.width = "250px";
+    }
+}
+</script>
