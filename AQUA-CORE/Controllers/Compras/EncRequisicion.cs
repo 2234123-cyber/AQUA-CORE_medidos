@@ -275,6 +275,7 @@ namespace AQUA_CORE.Controllers
                                             existencia = inventario.Existencia;
                                             apartado = inventario.Apartado;
                                             porllegar = inventario.PorLlegar;
+                                          
                                         }
                                         if (inventario == null) // modificar inventario
                                         {
@@ -375,6 +376,7 @@ namespace AQUA_CORE.Controllers
 
             var rutaDetalle = await _repositoriorequisicion.VObtenerDetalleAsync(id);
             ViewBag.DetRequi = rutaDetalle;
+
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var totales = await _repositorioTotales.ObtenerTotalesRequi(id);
             ViewBag.sumatoria = totales;

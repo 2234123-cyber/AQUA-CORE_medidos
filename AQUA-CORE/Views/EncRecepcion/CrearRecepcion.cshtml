@@ -286,7 +286,8 @@
     }
 
 
-
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="your-script.js"></script>
 <script>
     var urledit = '@Url.Action("Edititem", "EncRecepcion")';
 
@@ -294,7 +295,7 @@
 
         var nota = document.getElementById("Nota" + numero).value;
         var cantidad = document.getElementById("Cantidad" + numero).value;
-        var Precio = document.getElementById("Precio" + numero).value;
+        var Precio = document.getElementById("Costo" + numero).value;
 
         $.ajax({
             url: urledit,

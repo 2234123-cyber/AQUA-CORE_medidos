@@ -693,7 +693,7 @@ namespace AQUA_CORE.Controllers
                                         Existencia = existencia,
                                         Apartado = apartado,
                                         PorLlegar = porllegar,
-                                        observacion = "",
+                                        observacion = "Viene de la requisición no."+ IDRequisicion,
                                         Usuario = userId
 
                                     };
@@ -1352,7 +1352,11 @@ namespace AQUA_CORE.Controllers
                                         existencia = inventario.Existencia;
                                         apartado = inventario.Apartado;
                                         porllegar = inventario.PorLlegar + d.Cantidad;
-                                    }
+
+                                    inventario.PorLlegar= inventario.PorLlegar + d.Cantidad;
+
+                                    await _repositorioInventario.Actualizar(inventario);
+                                }
                                     if (inventario == null) // modificar inventario
                                     {
 
@@ -1369,7 +1373,7 @@ namespace AQUA_CORE.Controllers
 
                                         await _repositorioInventario.Agregar(inventarioAlmacen);
                                     }
-                                }
+                            }
                                 catch (Exception er)
                                 {
 

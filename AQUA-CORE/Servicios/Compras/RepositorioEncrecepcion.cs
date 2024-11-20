@@ -449,8 +449,21 @@ namespace AQUA_CORE.Servicios.Compras
                             {
                                 orden = new encrecepcion
                                 {
-                                    IDRecepcion = (int)reader["IDRecepcion"]
-                                    // Mapea las demás propiedades
+                                    IDRecepcion = reader["idrecepcion"] != DBNull.Value ? (int)reader["idrecepcion"] : 0, // Valor por defecto 0 para int
+                                    Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue, // Valor por defecto para fechas
+                                    IDProveedor = reader["IDProveedor"] != DBNull.Value ? (int)reader["Proveedor"] : 0, // Valor por defecto vacío para strings
+                                    IDFormaPago = reader["IDFormaPago"] != DBNull.Value ? (int)reader["IDFormaPago"] : 0,
+                                    Observacion = reader["Observacion"] != DBNull.Value ? (string)reader["Observacion"] : string.Empty,
+                                    Subtotal = reader["Subtotal"] != DBNull.Value ? (decimal)reader["Subtotal"] : 0, // Valor por defecto 0 para decimal
+                                    IVA = reader["IVA"] != DBNull.Value ? (decimal)reader["IVA"] : 0,
+                                    Total = reader["Total"] != DBNull.Value ? (decimal)reader["Total"] : 0,
+                                    IDMetodoPago = reader["IDMetodoPago"] != DBNull.Value ? (int)reader["IDMetodoPago"] : 0,
+                                    IDCondicionesPago = reader["IDCondicionesPago"] != DBNull.Value ? (int)reader["IDCondicionesPago"] : 0,
+                                    Status = reader["Status"] != DBNull.Value ? (string)reader["Status"] : string.Empty,
+                                    Usuario = reader["Usuario"] != DBNull.Value ? (string)reader["Usuario"] : string.Empty,
+                                    DocumentoFactura = reader["documentofactura"] != DBNull.Value ? (string)reader["documentofactura"] : string.Empty,
+                                    IDUsoCFDI = reader["IDUsoCFDI"] != DBNull.Value ? (int)reader["IDUsoCFDI"] : 0
+
                                 };
                             }
                         }
