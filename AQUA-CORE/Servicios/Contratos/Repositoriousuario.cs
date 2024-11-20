@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using OfficeOpenXml.Style;
 using OfficeOpenXml;
 using AQUA_CORE.Models;
+using AQUA_CORE.ViewsModels;
+using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 
 namespace AQUA_CORE.Servicios
 {
@@ -13,9 +15,10 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<Usuario>> ObtenerListado();
         Task<IEnumerable<VUsuario>> ObtenerListadov();
         Task<Usuario> ObtenerDetalleAsync(int idUsuario);
+        Task<VUsuario> ObtenerDetalleVAsync(int idUsuario);
+
         Task ModificarAsync(Usuario objUsuario); 
         Task PedirNom(int Id, string Nombre);
-        Task Quitar(int id, string Estad);
         Task EliminarAsync(int idUsuario);
         Task<IEnumerable<SelectListItem>> ObtenerComboListadoContratoAsync(int IDUsuario);
         Task<Usuario> ObtenerUsuarioPorCuenta(int id);
@@ -26,10 +29,13 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<VUsuario>> ObtenerListadovxconcepto(string concepto);
         Task AsignarUbicacionAsync(Usuario objUsuario);
         Task<List<VUsuario>> ObtenerListadovfechas(DateTime fechainicio, DateTime fechafinal);
-        Task<bool> Baja(int Id, string status);
-
+        Task<bool> Baja(int Id);
+        Task<bool> BajaTemporal(int Id);
         Task<bool> Activar(int IDUsuario);
         Task<bool> Acti(int id, int Cuenta, string MOTIVO);
+        Task Descuento(int Id, int Iddescuento);
+        Task<bool> Cambiotarifa(int IDUsuario, int tarifanueva);
+        Task<bool> Quitar(int id);
     }
 
     public class RepositorioUsuario : IRepositorioUsuario
@@ -52,7 +58,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE usuario SET Status = 'Rechazado' WHERE IDUsuario = @IDUsuario";
+                    string updateQuery = @"UPDATE usuario SET IDEstadotoma = 53 WHERE IDUsuario = @IDUsuario";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
@@ -77,7 +83,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE usuario SET Status = 'Autorizado' WHERE IDUsuario = @IDUsuario";
+                    string updateQuery = @"UPDATE usuario SET IDEstadotoma = 54 WHERE IDUsuario = @IDUsuario";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
@@ -142,10 +148,11 @@ namespace AQUA_CORE.Servicios
                                     IDMatbanqueta = (int)reader["IDMatbanqueta"],
                                     IDMattoma = (int)reader["IDMattoma"],
                                     altoconsumidor = (bool)reader["altoconsumidor"],
-                                    Status = reader["Status"] as string,
+                                    IDEstadotoma = (int)reader["IDEstadotoma"],
                                     latitud = (decimal)reader["latitud"],
                                     longitud = (decimal)reader["longitud"],
-                                    Fecha = (DateTime)reader["Fecha"]
+                                    Fecha = (DateTime)reader["Fecha"],
+                                 
                                 };
                                 listado.Add(objUsuario);
                             }
@@ -211,7 +218,10 @@ namespace AQUA_CORE.Servicios
                                      Giro = reader["Giro"] as string,
                                      IDTarifa = (int)reader["IDTarifa"],
                                      Tarifa = reader["Tarifa"] as string,
-                                     Status = reader["Status"] as string,
+                                     IDEstadotoma= (int)reader["IDEstadotoma"],
+                                     EstadoToma = reader["EstadoToma"] as string,
+                                     Colorestado = reader["Colorestado"] as string,
+                                     Mostrar = (bool)reader["Mostrar"] ,
                                      Region = reader["Region"] as string,
                                      Ruta = reader["Ruta"] as string,
                                      Manzana = (int)reader["Manzana"],
@@ -225,8 +235,8 @@ namespace AQUA_CORE.Servicios
                                      Banqueta = reader["Banqueta"] as string,
                                      IDMattoma = (int)reader["IDMattoma"],
                                      Toma = reader["Toma"] as string,
-                                     Fecha = (DateTime)reader["Fecha"]
-
+                                     Fecha = (DateTime)reader["Fecha"],
+                                     
                                  };
                                 listado.Add(usuario);
                             }
@@ -294,7 +304,10 @@ namespace AQUA_CORE.Servicios
                                     Giro = reader["Giro"] as string,
                                     IDTarifa = (int)reader["IDTarifa"],
                                     Tarifa = reader["Tarifa"] as string,
-                                    Status = reader["Status"] as string,
+                                    IDEstadotoma = (int)reader["IDEstadotoma"],
+                                    EstadoToma = reader["EstadoToma"] as string,
+                                    Colorestado = reader["Colorestado"] as string,
+                                    Mostrar = (bool)reader["Mostrar"],
                                     Region = reader["Region"] as string,
                                     Ruta = reader["Ruta"] as string,
                                     Manzana = (int)reader["Manzana"],
@@ -308,8 +321,8 @@ namespace AQUA_CORE.Servicios
                                     Banqueta = reader["Banqueta"] as string,
                                     IDMattoma = (int)reader["IDMattoma"],
                                     Toma = reader["Toma"] as string,
-                                    Fecha = (DateTime)reader["Fecha"]
-
+                                    Fecha = (DateTime)reader["Fecha"],
+                                   
                                 };
                                 listado.Add(VUsuario);
                             }
@@ -327,7 +340,7 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
-        public async Task<IEnumerable<VUsuario>> ObtenerListadovxconcepto(string concepto)
+        public async Task<IEnumerable<VUsuario>> ObtenerListadovxconcepto(string nombre)
         {
             List<VUsuario> listado = new List<VUsuario>();
 
@@ -336,12 +349,12 @@ namespace AQUA_CORE.Servicios
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string selectQuery = "SELECT * FROM vusuario where NOMBRE like @concepto order by NOMBRE"; // Reemplaza con el nombre de tu vista o tabla
+                    string selectQuery = "SELECT * FROM vusuario where NOMBRE like @nombre order by NOMBRE"; // Reemplaza con el nombre de tu vista o tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
 
-                        selectCommand.Parameters.AddWithValue("@concepto", "%" + concepto + "%");
+                        selectCommand.Parameters.AddWithValue("@nombre", "%" + nombre + "%");
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
                             while (await reader.ReadAsync())
@@ -375,7 +388,10 @@ namespace AQUA_CORE.Servicios
                                     ressect = reader["ressect"] as string,
                                     IDUser = reader["IDUser"] as string,
                                     numlec = (int)reader["numlec"],
-                                    Status = reader["Status"] as string,
+                                    IDEstadotoma = (int)reader["IDEstadotoma"],
+                                    EstadoToma = reader["EstadoToma"] as string,
+                                    Colorestado = reader["Colorestado"] as string,
+                                    Mostrar = (bool)reader["Mostrar"],
                                     Region = reader["Region"] as string,
                                     Ruta = reader["Ruta"] as string,
                                     Manzana = (int)reader["Manzana"],
@@ -391,6 +407,7 @@ namespace AQUA_CORE.Servicios
                                     IDMattoma = (int)reader["IDMattoma"],
                                     Toma = reader["Toma"] as string,
                                     Fecha = (DateTime)reader["Fecha"]
+                                  
                                 };
                                 listado.Add(VUsuario);
                             }
@@ -406,8 +423,92 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
-        
 
+        public async Task<VUsuario> ObtenerDetalleVAsync(int idUsuario)
+        {
+            VUsuario usuario = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string selectQuery = "SELECT * FROM vusuario WHERE IDUsuario = @IDUsuario";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@IDUsuario", idUsuario);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            
+                              {
+                                 usuario = new VUsuario
+                                {
+                                    IDUsuario = (int)reader["IDUsuario"],
+                                    cuenta = (int)reader["cuenta"],
+                                    NOMBRE = reader["NOMBRE"] as string,
+                                    IDCalle = (int)reader["IDCalle"],
+                                    Nombres = reader["Nombres"] as string,
+                                    IDColonia = (int)reader["IDColonia"],
+                                    NombreAsentamiento = reader["NombreAsentamiento"] as string,
+                                    IDComunidad = (int)reader["IDComunidad"],
+                                    Comunidad = reader["Comunidad"] as string,
+                                    IDMunicipio = (int)reader["IDMunicipio"],
+                                    Descripcion = reader["Descripcion"] as string,
+                                    IDEstado = (int)reader["IDEstado"],
+                                    Estado = reader["Estado"] as string,
+                                    IDPais = (int)reader["IDPais"],
+                                    Pais = reader["Pais"] as string,
+                                    Cp = reader["Cp"] as string,
+                                    numext = reader["numext"] as string,
+                                    numint = reader["numint"] as string,
+                                    referencias = reader["referencias"] as string,
+                                    telefono = reader["telefono"] as string,
+                                    TELEFONO2 = reader["TELEFONO2"] as string,
+                                    email = reader["email"] as string,
+                                    password = reader["password"] as string,
+                                    pregsect = reader["pregsect"] as string,
+                                    ressect = reader["ressect"] as string,
+                                    IDUser = reader["IDUser"] as string,
+                                    numlec = (int)reader["numlec"],
+                                    IDGiro = (int)reader["IDGiro"],
+                                    Giro = reader["Giro"] as string,
+                                    IDTarifa = (int)reader["IDTarifa"],
+                                    Tarifa = reader["Tarifa"] as string,
+                                    IDEstadotoma = (int)reader["IDEstadotoma"],
+                                    EstadoToma = reader["EstadoToma"] as string,
+                                    Colorestado = reader["Colorestado"] as string,
+                                    Mostrar = (bool)reader["Mostrar"],
+                                    Region = reader["Region"] as string,
+                                    Ruta = reader["Ruta"] as string,
+                                    Manzana = (int)reader["Manzana"],
+                                    Lote = (int)reader["Lote"],
+                                    Ubicacion = reader["Ubicacion"] as string,
+                                    latitud = (decimal)reader["latitud"],
+                                    longitud = (decimal)reader["longitud"],
+                                    IDMatcalle = (int)reader["IDMatcalle"],
+                                    Calle = reader["Calle"] as string,
+                                    IDMatbanqueta = (int)reader["IDMatbanqueta"],
+                                    Banqueta = reader["Banqueta"] as string,
+                                    IDMattoma = (int)reader["IDMattoma"],
+                                    Toma = reader["Toma"] as string,
+                                    Fecha = (DateTime)reader["Fecha"],
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el detalle del usuario: {ex.Message}");
+            }
+
+            return usuario;
+        }
         public async Task<Usuario> ObtenerDetalleAsync(int idUsuario)
         {
             Usuario usuario = null;
@@ -452,7 +553,7 @@ namespace AQUA_CORE.Servicios
                                     ressect = reader["ressect"] as string,
                                     IDUser = reader["IDUser"] as string,
                                     numlec = (int)reader["numlec"],
-                                    Status = reader["Status"] as string,
+                                    IDEstadotoma =(int) reader["IDEstadotoma"] ,
                                     IDRegion = (int)reader["IDRegion"],
                                     IDRuta = (int)reader["IDRuta"],
                                     Manzana = (int)reader["Manzana"],
@@ -464,7 +565,8 @@ namespace AQUA_CORE.Servicios
                                     altoconsumidor = (bool)reader["altoconsumidor"],
                                     latitud = (decimal)reader["latitud"],
                                     longitud = (decimal)reader["longitud"],
-                                    Fecha = (DateTime)reader["Fecha"]
+                                    Fecha = (DateTime)reader["Fecha"],
+                                  
                                 };
                             }
                         }
@@ -528,10 +630,11 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@IDMatbanqueta", objUsuario.IDMatbanqueta);
                         insertCommand.Parameters.AddWithValue("@IDMattoma", objUsuario.IDMattoma);
                         insertCommand.Parameters.AddWithValue("@altoconsumidor", objUsuario.altoconsumidor);
-                        insertCommand.Parameters.AddWithValue("@Status", objUsuario.Status);
+                        insertCommand.Parameters.AddWithValue("@IDEstadotoma", 12);
                         insertCommand.Parameters.AddWithValue("@latitud", objUsuario.latitud);
                         insertCommand.Parameters.AddWithValue("@longitud", objUsuario.longitud);
                         insertCommand.Parameters.AddWithValue("@Fecha", cadenafecha);
+                      
 
                         await insertCommand.ExecuteNonQueryAsync();
                     }
@@ -612,33 +715,75 @@ namespace AQUA_CORE.Servicios
             }
         }
 
-
-        public async Task Quitar(int id, string Estad)
+        public async Task Descuento(int Id, int Iddescuento)
         {
             try
             {
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
+
                     await connection.OpenAsync();
-                    string updateQuery = "UPDATE usuario SET  Estad = @Estad " +
-                                         "WHERE id = @id";
+
+
+                    string updateQuery = "UPDATE usuario SET Iddescuento = @Iddescuento " +
+                                         "WHERE IDUsuario = @ID AND IDdescuento = @IDdescuento";
+
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                        updateCommand.Parameters.AddWithValue("@id", id);
 
-                        updateCommand.Parameters.AddWithValue("@Estad", Estad);
+                        updateCommand.Parameters.AddWithValue("@ID", Id);
+                        updateCommand.Parameters.AddWithValue("@Iddescuento", Iddescuento); 
 
 
-                        await updateCommand.ExecuteNonQueryAsync();
+                        int rowsAffected = await updateCommand.ExecuteNonQueryAsync();
+
+
+                        if (rowsAffected == 0)
+                        {
+                            Console.WriteLine("No se encontró un usuario con la tarifa actual especificada.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("La tarifa fue actualizada correctamente.");
+                        }
                     }
                 }
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al modificar el usuario: {ex.Message}");
+                Console.WriteLine($"Error al modificar la tarifa: {ex.Message}");
             }
+
         }
+
+
+        public async Task<bool> Quitar(int id)
+        {
+            bool sehizo = false;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = @"UPDATE usuario SET IDEstadotoma = 5 WHERE IDUsuario = @IDUsuario";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@IDUsuario", id);
+                        updateCommand.ExecuteNonQuery();
+                        sehizo |= true;
+                    }
+                }
+            }
+            catch (Exception ex) { Console.WriteLine(ex.ToString()); }
+            return sehizo;
+        }
+
+
+
         public async Task cammedidor(int Id, string numeromedidor, string marcamedidor)
         {
             try
@@ -722,10 +867,11 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@IDMatbanqueta", objUsuario.IDMatbanqueta);
                         updateCommand.Parameters.AddWithValue("@IDMattoma", objUsuario.IDMattoma);
                         updateCommand.Parameters.AddWithValue("@altoconsumidor", objUsuario.altoconsumidor);
-                        updateCommand.Parameters.AddWithValue("@Status", objUsuario.Status);
+                        updateCommand.Parameters.AddWithValue("@IDEstadotoma", objUsuario.IDEstadotoma);
                         updateCommand.Parameters.AddWithValue("@latitud", objUsuario.latitud);
                         updateCommand.Parameters.AddWithValue("@longitud", objUsuario.longitud);
                         updateCommand.Parameters.AddWithValue("@Fecha", cadenafecha);
+                      
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
@@ -872,7 +1018,7 @@ namespace AQUA_CORE.Servicios
                                     pregsect = reader["pregsect"]?.ToString(),
                                     ressect = reader["ressect"]?.ToString(),
                                     IDUser = reader["IDUser"] as string,
-                                    Status = reader["Status"] as string,
+                                    IDEstadotoma = (int)reader["IDEstadotoma"] ,
                                     numlec = (int)reader["numlec"],
                                     IDRegion = (int)reader["IDRegion"],
                                     IDRuta = (int)reader["IDRuta"],
@@ -1050,14 +1196,108 @@ namespace AQUA_CORE.Servicios
             return nombreEmpresa;
         }
 
-        public Task<bool> Baja(int Id, string status)
+
+
+        public async Task<bool> BajaTemporal(int Id)
         {
-            throw new NotImplementedException();
+
+            bool sehizo = false;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = @"UPDATE usuario SET IDEstadotoma = 2 WHERE IDUsuario = @IDUsuario";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@IDUsuario", Id);
+                        updateCommand.ExecuteNonQuery();
+                        sehizo |= true;
+                    }
+                }
+            }
+            catch (Exception ex) { Console.WriteLine(ex.ToString()); }
+            return sehizo;
         }
 
-        public Task<bool> Acti(int id, int Cuenta, string MOTIVO)
+
+        public async Task<bool> Baja(int Id)
         {
-            throw new NotImplementedException();
+            bool sehizo = false;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = @"UPDATE usuario SET IDEstadotoma = 7 WHERE IDUsuario = @IDUsuario";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@IDUsuario", Id);
+                        updateCommand.ExecuteNonQuery();
+                        sehizo |= true;
+                    }
+                }
+            }
+            catch (Exception ex) { Console.WriteLine(ex.ToString()); }
+            return sehizo;
+        }
+
+
+        public async Task<bool> Acti(int id, int Cuenta, string MOTIVO)
+        {
+            bool sehizo = false;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = @"UPDATE usuario SET IDEstadotoma = 1 WHERE IDUsuario = @IDUsuario";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@IDUsuario", id);
+                        updateCommand.ExecuteNonQuery();
+                        sehizo |= true;
+                    }
+                }
+            }
+            catch (Exception ex) { Console.WriteLine(ex.ToString()); }
+            return sehizo;
+        }
+
+        public async Task<bool> Cambiotarifa(int IDUsuario, int tarifanueva)
+        {
+            bool sehizo = false;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = @"UPDATE usuario SET IDTarifa = @tarifa WHERE IDUsuario = @IDUsuario";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@IDUsuario", IDUsuario);
+                        updateCommand.Parameters.AddWithValue("@tarifa", tarifanueva);
+                        updateCommand.ExecuteNonQuery();
+                        sehizo |= true;
+                    }
+                }
+            }
+            catch (Exception ex) { Console.WriteLine(ex.ToString()); }
+            return sehizo;
         }
     }
-}
+    
+    }
+

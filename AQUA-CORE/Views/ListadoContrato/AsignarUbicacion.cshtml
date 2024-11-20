@@ -1,6 +1,6 @@
 ﻿<link rel="stylesheet" href="~/css/estilo.css">
 
-@model AQUA_CORE.Models.Padron.Usuario
+@model AQUA_CORE.Models.Padron.VUsuario
 
 @{
     ViewData["Title"] = "Editar Listado de contrato";
@@ -23,11 +23,11 @@
                         @* Campos ocultos *@
                         @* Verifica que estos campos ocultos sean necesarios y que estén bien implementados *@
                         <input name="IDUsuario" id="IDUsuario" value="@Model.IDUsuario" type="hidden" />
-                        <input name="Status" id="Status" value="@Model.Status" type="hidden" />
+                        <input name="Status" id="Status" value="@Model.EstadoToma" type="hidden" />
                         <!-- Revisa si necesitas todos los inputs de tipo hidden -->
 
-                        <div style="font-weight: bold; margin-bottom: 15px;">
-                            Estado del contrato <span style="color: green;">@Model.Status</span>
+                        <div style="font-weight: bold; margin-bottom: 15px;background-color;@Model.Colorestado">
+                            Estado del contrato <span style="color: green;">@Model.EstadoToma</span>
                         </div>
 
                         <div class="row">

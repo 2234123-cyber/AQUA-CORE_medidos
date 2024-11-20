@@ -1345,6 +1345,7 @@ namespace AQUA_CORE.Controllers
                                 var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(d.IDConcepto, d.IDAlmacen);
                                 //crear o editar el Inventario
 
+
                                 try
                                 {
                                     if (inventario != null)
