@@ -79,11 +79,11 @@ namespace AQUA_CORE.Servicios
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string selectQuery = "SELECT * FROM usuariomedidor WHERE IDUSario = @ID";
+                    string selectQuery = "SELECT * FROM usuariomedidor WHERE IDUsuario = @IDUsuario";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@ID", IdUsuario);
+                        selectCommand.Parameters.AddWithValue("@IDUsuario", IdUsuario);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
@@ -98,17 +98,7 @@ namespace AQUA_CORE.Servicios
                                     id_Diametro = (int)reader["id_Diametro"],
                                     EstadoMedidor = reader["EstadoMedidor"] as string,
                                     ubmedidor = (int)reader["ubmedidor"],
-                                    IDUser = reader["IDUser"] as string,
-                                    //nodemedidor = reader["nodemedidor"]?.ToString(),
-                                    //idmarca = reader["idmarca"]?.ToString(),
-                                   
-                                   
-                                    //id_Diametro = reader["id_Diametro"]?.ToString(),
-                                    //EstadoMedidor = reader["EstadoMedidor"].ToString(),
-                                   
-                                    //ubmedidor =(int) reader["ubmedidor"],
-                                   
-                                    //IDUser = (string)reader["IDUser"]
+                                    IDUser = reader["IDUser"] as string
                                 };
                             }
                         }
@@ -137,11 +127,15 @@ namespace AQUA_CORE.Servicios
                     {
                         
                         insertCommand.Parameters.AddWithValue("@IDUsuario", objUsuarioMedidor.IDUsuario);
-                        insertCommand.Parameters.AddWithValue("@idmarca", objUsuarioMedidor.idmarca);
+            
                         insertCommand.Parameters.AddWithValue("@nodemedidor", objUsuarioMedidor.nodemedidor);
+                        insertCommand.Parameters.AddWithValue("@idmarca", objUsuarioMedidor.idmarca);
+               
                         insertCommand.Parameters.AddWithValue("@id_Diametro", objUsuarioMedidor.id_Diametro);
                         insertCommand.Parameters.AddWithValue("@EstadoMedidor", objUsuarioMedidor.EstadoMedidor);
+      
                         insertCommand.Parameters.AddWithValue("@ubmedidor", objUsuarioMedidor.ubmedidor);
+                   
                         insertCommand.Parameters.AddWithValue("@IDUser", objUsuarioMedidor.IDUser);
                         //insertCommand.Parameters.AddWithValue("@IDUsuario", objUsuarioMedidor.IDUsuario);
                         //insertCommand.Parameters.AddWithValue("@CUENTA", objUsuarioMedidor.CUENTA);
@@ -226,11 +220,15 @@ namespace AQUA_CORE.Servicios
                     {
                         updateCommand.Parameters.AddWithValue("@IDUsuMed", objUsuarioMedidor.IDUsuMed);
                         updateCommand.Parameters.AddWithValue("@IDUsuario", objUsuarioMedidor.IDUsuario);
-                        updateCommand.Parameters.AddWithValue("@idmarca", objUsuarioMedidor.idmarca);
+                
                         updateCommand.Parameters.AddWithValue("@nodemedidor", objUsuarioMedidor.nodemedidor);
+                        updateCommand.Parameters.AddWithValue("@idmarca", objUsuarioMedidor.idmarca);
+                   
                         updateCommand.Parameters.AddWithValue("@id_Diametro", objUsuarioMedidor.id_Diametro);
                         updateCommand.Parameters.AddWithValue("@EstadoMedidor", objUsuarioMedidor.EstadoMedidor);
+                
                         updateCommand.Parameters.AddWithValue("@ubmedidor", objUsuarioMedidor.ubmedidor);
+            
                         updateCommand.Parameters.AddWithValue("@IDUser", objUsuarioMedidor.IDUser);
                         //updateCommand.Parameters.AddWithValue("@ID", objUsuarioMedidor.IDUsuMed);
                         //updateCommand.Parameters.AddWithValue("@IDUsuario", objUsuarioMedidor.IDUsuario);

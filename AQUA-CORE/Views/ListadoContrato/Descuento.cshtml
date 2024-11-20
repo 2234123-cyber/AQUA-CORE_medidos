@@ -1,0 +1,62 @@
+﻿@{
+    ViewData["Title"] = "Descuento";
+    Layout = "~/Views/shared/Padron.cshtml";
+}
+
+@model AQUA_CORE.ViewsModels.descuento
+
+<div class="container my-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Descuento</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Descuento</th>
+                        <th>Descripcion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@Html.DisplayFor(model => model.Iddescuento)</td>
+                        <td>@ViewBag.Descripcion</td>
+
+                    </tr>
+                </tbody>
+            </table>
+
+
+            <form asp-action="Descuento" method="post" class="mt-4">
+                <input type="hidden" name="Id" value="@Model.Id" />
+                @*
+                Combo para seleccionar la Tarifa Actual  *@
+                <div class="mb-3">
+                    <label for="Iddescuento" class="form-label">Descuento</label>
+                    <input name="Iddescuento" id="IDdescuento" value="@Model.Iddescuento" type="hidden" />
+                    @Model.Iddescuento
+                </div>
+
+                <!-- Combo para seleccionar la Tarifa Nueva -->
+                <div class="mb-3">
+                    <label for="Iddescuento" class="form-label">Descuento</label>
+                    <select asp-for="Iddescuento" class="form-select" name="Iddescuento">
+
+                    </select>
+                </div>
+
+
+                <div class="mb-3">
+                    <label for="Motivo" class="form-label">Motivo del cambio</label>
+                    <input type="text" id="Motivo" name="Motivo" value="@Model.Motivo" class="form-control" placeholder="Escribe el motivo del cambio" required>
+                </div>
+
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary">Enviar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

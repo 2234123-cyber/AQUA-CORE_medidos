@@ -5,6 +5,9 @@ namespace AQUA_CORE.ViewsModels
     public class cammcammedidor
 
     {
+      
+
+      
         public int IDUsuMed { get; set; }
 
         public int IDUsuario { get; set; }
@@ -21,6 +24,6 @@ namespace AQUA_CORE.ViewsModels
 
         public string IDUser { get; set; }
 
-       
+        public string Motivo { get; set; }
     }
 }

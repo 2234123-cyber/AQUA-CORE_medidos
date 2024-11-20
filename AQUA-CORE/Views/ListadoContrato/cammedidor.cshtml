@@ -35,21 +35,18 @@
 
             <!-- Formulario para solicitar cambio de nombre -->
             <form asp-action="cammedidor" method="post" class="mt-4">
-               @*  <input type="hidden" name="id" value="@Model.IDUsuMed" />
+                <input type="hidden" name="id" value="@Model.IDUsuMed" />
 
-                <div class="mb-3">
-                    <label for="Nombre" class="form-label">Nuevo nombre del titular de la toma de agua</label>
-                    <input type="text" id="Nombre" name="Nombre" value="@Model.Nombre" class="form-control" placeholder="Escribe el nuevo nombre" required>
-                </div>
+               
 
-                <div class="mb-3">
+                @* <div class="mb-3">
                     <label for="Motivo" class="form-label">Motivo del cambio</label>
                     <input type="text" id="Motivo" name="Motivo" value="@Model.Motivo" class="form-control" placeholder="Escribe el motivo" required>
                 </div>
 
                 <div class="d-grid gap-2">
                     <button type="submit" class="btn btn-primary">Enviar</button>
-                </div> *@
+                </div> 
             </form>
         </div>
     </div>

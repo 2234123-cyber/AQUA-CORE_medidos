@@ -54,6 +54,7 @@ namespace AQUA_CORE.Controllers.Padron
         private readonly IRepositorioDiametro _repositorioDiametro;
         private readonly IRepositorioMarcaMedidor _repositoriomarcamedidor;
         private readonly IRepositorioUbicacionMedidor _reposisotorioubmedidor;
+        private readonly IRepositorioc_descuentos _repositorioDescuentos;
         private readonly UserManager<UsuarioCore> _userManager;
 
         private int page;
@@ -64,7 +65,7 @@ namespace AQUA_CORE.Controllers.Padron
             IRepositorioPaises repositorioPaises, IRepositorioTarifa repositorioTarifa, IRepositorioUsuario repositorioUsuario, IRepositorioGiro repositorioGiro, IRepositorioRegion repositorioregion, IRepositorioRutas repositoriorutas,
             IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta, IRepositorioBitacora _RepoBitacora, IRepositorioUsuarioPredio repositorioUsuarioPredio,
             IRepositorioEstadopredio repositorioestadopredio, UserManager<UsuarioCore> userManager, IRepositorioUsuarioMedidor repomed,
-            IRepositorioDiametro diame, IRepositorioMarcaMedidor marmed, IRepositorioUbicacionMedidor reposisotorioubmedidor)
+            IRepositorioDiametro diame, IRepositorioMarcaMedidor marmed, IRepositorioUbicacionMedidor reposisotorioubmedidor, IRepositorioc_descuentos repositorioDescuentos)
         {
 
             _datosEmpresaService = datosEmpresaService;
@@ -91,6 +92,7 @@ namespace AQUA_CORE.Controllers.Padron
             _repositoriomarcamedidor = marmed;
             _userManager = userManager;
             _reposisotorioubmedidor = reposisotorioubmedidor;
+            _repositorioDescuentos = repositorioDescuentos;
         }
 
 
@@ -904,19 +906,13 @@ namespace AQUA_CORE.Controllers.Padron
 
 
         [HttpPost]
-        public async Task<IActionResult> Baja(Baja cambio, int Id, string status, string motivo)
+        public async Task<IActionResult> Baja(Baja cambio)
         {
-            ViewBag.Id = Id;
-            ViewBag.status = status;
-            ViewBag.motivo = motivo;
+            ViewBag.Id = cambio.Id;
+            ViewBag.status = cambio.status;
+            ViewBag.motivo = cambio.motivo;
 
-            if (!ModelState.IsValid)
-            {
-                // Si el modelo no es válido, devolver la vista con los datos actuales
-
-                return View(cambio);
-            }
-
+            
 
 
             try
@@ -931,7 +927,7 @@ namespace AQUA_CORE.Controllers.Padron
                 // Registrar en bitácora
                 bitacora bit = new bitacora
                 {
-                    Concepto = $"Modifica el nombre. Antes: {usuario.Status} Ahora: {cambio.status}",
+                    Concepto = $"Modifica el estado. Antes: {usuario.Status} Ahora: {cambio.status}",
                     Fecha = DateTime.Now,
                     Evento = "Cambio de status",
                     cuenta = usuario.cuenta,
@@ -1105,9 +1101,90 @@ namespace AQUA_CORE.Controllers.Padron
             }
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Descuento(int Id)
+        {
+            try
+            {
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(Id);
+
+                var descuentos = await _repositorioDescuentos.ObtenerListado();  
+                var odescuento = await _repositorioDescuentos.ObtenerDetalleAsync(usuario.IDdescuento); 
+                var descripcion = odescuento.idDescuento;
+
+                ViewBag.Descuentos = descuentos;
+                ViewBag.Descripcion = descripcion;
+
+                descuento model = new descuento
+                {
+                    Id = Id,
+                    Motivo = string.Empty,
+                    Iddescuento = usuario.IDdescuento,
+                   
+
+                };
+
+                return View(model);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al cargar los detalles del usuario: {ex.Message}");
+                return RedirectToAction("Index");
+            }
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> Descuento(descuento descuento)
+        {
+            ViewBag.Id = descuento.Id;
+            ViewBag.IDdescuento = descuento.Iddescuento;
+
+            if (!ModelState.IsValid)
+            {
+                return View(descuento);
+            }
+
+            try
+            {
+                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(descuento.Id);
+
+                if (usuario == null)
+                {
+                    ModelState.AddModelError("", "El usuario no fue encontrado.");
+                    return RedirectToAction("Index");
+                }
+
+                usuario.IDdescuento = descuento.Iddescuento;
+
+                // Registrar en la bitácora
+                var bitacora = new bitacora
+                {
+                    Concepto = $"Aplicación de descuento. Descuento: {usuario.IDdescuento}, Monto: {descuento.Iddescuento}",
+                    Fecha = DateTime.Now,
+                    Evento = "Aplicación de Descuento",
+                    Hora = DateTime.Now.ToString("HH:mm"),
+                    Motivo = descuento.Descripcion
+                };
+
+                await _RepositorioBitacora.CrearAsync(bitacora);
+
+                // Redirigir al índice o donde sea necesario
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al aplicar el descuento al usuario: {ex.Message}");
+                return View(descuento);
+            }
+        }
+
+
+
 
     }
 
 }
+
 
 
