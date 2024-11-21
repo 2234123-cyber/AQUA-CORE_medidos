@@ -134,6 +134,7 @@ namespace AQUA_CORE.Controllers.Padron
                 document.Add(new Paragraph($"Nombre: {datosUsuario.NOMBRE}").SetFontSize(12));
                 document.Add(new Paragraph($"Domicilio: {datosUsuario.Calle} {datosUsuario.numext} {datosUsuario.numint} {datosUsuario.Comunidad}").SetFontSize(12));
 
+
                 // Cierre del documento
                 document.Add(new Paragraph("\n\nFirma del Usuario: ____________________________").SetFontSize(12).SetBold());
                 document.Add(new Paragraph("Firma del Representante: ______________________").SetFontSize(12).SetBold());
@@ -143,11 +144,9 @@ namespace AQUA_CORE.Controllers.Padron
                 // aqui no mover
                 document.Close();
             }
-
-
-        
-            // Leer el archivo generado para devolverlo como respuesta
-            var fileBytes = System.IO.File.ReadAllBytes(rutaArchivo);
+           
+                // Leer el archivo generado para devolverlo como respuesta
+                var fileBytes = System.IO.File.ReadAllBytes(rutaArchivo);
 
             // Eliminar el archivo temporal después de leerlo
             System.IO.File.Delete(rutaArchivo);
@@ -155,6 +154,7 @@ namespace AQUA_CORE.Controllers.Padron
             // Devolver el archivo al navegador
             return File(fileBytes, "application/pdf", nombreArchivo);
         }
+
 
 
         private async Task AgregarLogoAsync(Document document)
@@ -210,6 +210,7 @@ namespace AQUA_CORE.Controllers.Padron
             Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
             tableEncabezado.AddHeaderCell(cell3);
 
+
             // X, Y, Width (ajustar según sea necesario)
 
             document.Add(tableEncabezado);
@@ -247,6 +248,168 @@ namespace AQUA_CORE.Controllers.Padron
 
             tableTitulo.SetPaddingBottom(10);
             
+            document.Add(tableTitulo);
+
+        }
+
+        public async Task<IActionResult> BajaTemporal(int IDUsuario)
+        {
+
+            // Obtener datos del organismo
+            var datosOrganismo = await _repositorioempresa.ObtenerDatosSingletonAsync(1);
+
+            // Obtener datos del usuario
+            var datosUsuario = await _repositorioUsuario.ObtenerDetalleVAsync(IDUsuario);
+
+            // Nombre del archivo temporal
+            string nombreArchivo = $"Contrato_{datosUsuario.cuenta}.pdf";
+            string rutaArchivo = Path.Combine(Path.GetTempPath(), nombreArchivo);
+
+            // Crear el PDF
+            using (var writer = new PdfWriter(rutaArchivo))
+            using (var pdf = new PdfDocument(writer))
+            {
+                Document document = new Document(pdf);
+
+
+                await AgregarLogoAsync(document);
+
+                await AddEncabezadoEmpresaConten(document);
+
+                AddTituloConten(document, "Contrato de Baja Temporal  ");
+                // Título del documento
+
+                /// de aqui para abajo modificar
+
+
+                // Información del usuario
+                document.Add(new Paragraph("\nDatos del Usuario:").SetFontSize(14).SetBold());
+                document.Add(new Paragraph($"Contrato No. {datosUsuario.Toma}").SetFontSize(12));
+                document.Add(new Paragraph($"Nombre del Solicitante: {datosUsuario.NOMBRE}").SetFontSize(12));
+                document.Add(new Paragraph($"Domicilio : {datosUsuario.Calle}").SetFontSize(12));
+
+
+                document.Add(new Paragraph("\nDatos de la Toma de Agua:").SetFontSize(14).SetBold());
+                document.Add(new Paragraph($"Municipio. {datosUsuario.IDMunicipio} Localidad. {datosUsuario.IDComunidad}").SetFontSize(12));
+                document.Add(new Paragraph($"Calle: {datosUsuario.IDCalle}").SetFontSize(12));
+                document.Add(new Paragraph($"Entre la calle de. {datosUsuario.Calle} y la calle. {datosUsuario.Calle}").SetFontSize(12));
+
+                // Cierre del documento
+                document.Add(new Paragraph("\n\nFirma del Usuario: ____________________________").SetFontSize(12).SetBold());
+                document.Add(new Paragraph("Firma del Representante: ______________________").SetFontSize(12).SetBold());
+
+
+
+                // aqui no mover
+                document.Close();
+            }
+
+            // Leer el archivo generado para devolverlo como respuesta
+            var fileBytes = System.IO.File.ReadAllBytes(rutaArchivo);
+
+            // Eliminar el archivo temporal después de leerlo
+            System.IO.File.Delete(rutaArchivo);
+
+            // Devolver el archivo al navegador
+            return File(fileBytes, "application/pdf", nombreArchivo);
+        }
+
+
+
+        private async Task AgregarLogoAsyn(Document document)
+        {
+            var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+
+            if (datosEmpresa.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
+            {
+                // Si el logo no se carga correctamente
+                return;
+            }
+
+            // Cargar la imagen desde el repositorio centralizado de los datos de la empresa
+            ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
+            Image imagen = new Image(imageData);
+
+            // Ajustar la imagen
+            imagen.ScaleToFit(100, 70);
+            imagen.SetFixedPosition(1, 20, 720);
+
+            // Agregar la imagen al documento
+            ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
+            document.Add(imagen);
+            int r = color.Red;
+            int g = color.Green;
+            int b = color.Blue;
+            ColordeReporte = new DeviceRgb(r, g, b);
+        }
+
+        private async Task AddEncabezadoEmpresaConten(Document document)
+        {
+            var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+
+            // Verifica que ColorReporte no sea NULL antes de crear la instancia de ClsColoresReporte
+
+
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize12 = 12;
+            float fontSize10 = 10;
+            float fontSize8 = 8;
+
+            // Crear una tabla con una columna
+            Table tableEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
+
+            // Agregar los encabezados de esta tabla en particular
+            Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+            tableEncabezado.AddHeaderCell(cell);
+
+            Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.DomicilioEmpresa}, {datosEmpresa.ColoniaEmpresa}, {datosEmpresa.CodPostalEmpresa}, {datosEmpresa.PoblacionEmpresa}").SetFont(font).SetFontSize(fontSize10).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+            tableEncabezado.AddHeaderCell(cell2);
+
+            Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+            tableEncabezado.AddHeaderCell(cell3);
+
+
+            // X, Y, Width (ajustar según sea necesario)
+
+            document.Add(tableEncabezado);
+        }
+
+
+
+
+        private void AddTituloConten(Document document, string tituloReporte)
+        {
+
+
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize12 = 12;
+            float fontSize10 = 10;
+            float fontSize8 = 8;
+            float fontSize6 = 6;
+            float fontSize7 = 7;
+
+            // Crear una tabla con una columna
+
+            Table tableTitulo = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1 })).UseAllAvailableWidth();
+
+            // Agregar los encabezados de está tabla en particular
+            Cell cell = new Cell().Add(new Paragraph("").SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+            tableTitulo.AddHeaderCell(cell);
+
+
+            Cell cell2 = new Cell().Add(new Paragraph(tituloReporte).SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER); // Centrando el texto
+            tableTitulo.AddHeaderCell(cell2);
+
+            String fechaActual = DateTime.Now.ToLongDateString();
+
+            Cell cell3 = new Cell().Add(new Paragraph($"Fecha de impresión: {fechaActual}").SetFont(font).SetFontSize(fontSize6).SetTextAlignment(TextAlignment.LEFT)).SetBorder(Border.NO_BORDER); // Centrando el texto
+            cell3.SetHorizontalAlignment(HorizontalAlignment.LEFT);
+            tableTitulo.AddHeaderCell(cell3);
+
+            tableTitulo.SetPaddingBottom(10);
+
             document.Add(tableTitulo);
 
         }
