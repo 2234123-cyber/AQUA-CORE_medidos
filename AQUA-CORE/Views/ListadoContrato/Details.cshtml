@@ -37,12 +37,7 @@
                    onmouseover="this.style.backgroundColor='gray';"
                    onmouseout="this.style.backgroundColor='white';">Imprimir contrato alcantarillado</a>
 
-                <!-- Botón 3 -->
-                <a href="#predio"
-                   style="display: block; text-decoration: none; color: black; padding: 10px; border: 1px solid black; background-color: white;"
-                   data-bs-toggle="tab"
-                   onmouseover="this.style.backgroundColor='gray';"
-                   onmouseout="this.style.backgroundColor='white';">Imprimir contrato cambio de nombre</a>
+                 <a asp-action="ContratoNom" asp-controller="Contratos" id="ContratoNom" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Imprimir Cambio de Nombre</a> |
 
                 <!-- Botón 4 -->
                 <a href="#medidor"
@@ -52,18 +47,10 @@
                    onmouseout="this.style.backgroundColor='white';">Imprimir constancia de No adeudo</a>
 
                 <!-- Botón 5 -->
-                <a href="#cambio"
-                   style="display: block; text-decoration: none; color: black; padding: 10px; border: 1px solid black; background-color: white;"
-                   data-bs-toggle="tab"
-                   onmouseover="this.style.backgroundColor='gray';"
-                   onmouseout="this.style.backgroundColor='white';">Imprimir formato de baja temporal</a>
+                <a asp-action="BajaTemporal" asp-controller="Contratos" id="BajaTemporal" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Imprimir Baja Temporal</a> |
 
                 <!-- Botón 6 -->
-                <a href="#historial"
-                   style="display: block; text-decoration: none; color: black; padding: 10px; border: 1px solid black; background-color: white;"
-                   data-bs-toggle="tab"
-                   onmouseover="this.style.backgroundColor='gray';"
-                   onmouseout="this.style.backgroundColor='white';">Imprimir formato de baja definitiva</a>
+                <a asp-action="BajaDefinitiva" asp-controller="Contratos" id="BajaDefinitiva" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Imprimir Baja Definitiva</a> |
             </div>
         </td>
 
