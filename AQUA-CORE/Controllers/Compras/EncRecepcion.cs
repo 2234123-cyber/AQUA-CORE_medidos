@@ -355,7 +355,7 @@ namespace AQUA_CORE.Controllers
             modelorecepcion.Usuario = userId;
             //modeloEncrequisicion.IDMoneda = proveedor.IDMoneda;
             modelorecepcion.Fecha = DateTime.Now;
-            modelorecepcion.Status = "Inactivo"; // Estado inicial
+            modelorecepcion.Status = "Activo"; // Estado inicial
 
             try
             {
@@ -469,6 +469,11 @@ namespace AQUA_CORE.Controllers
                                         existencia = inventario.Existencia;
                                         apartado = inventario.Apartado;
                                         porllegar = inventario.PorLlegar;
+
+                                        inventario.PorLlegar = inventario.PorLlegar - d.Cantidad;
+                                        inventario.Existencia = inventario.Existencia + d.Cantidad;
+
+                                        await _repositorioInventario.Actualizar(inventario);
                                     }
                                     if (inventario == null) // modificar inventario
                                     {
