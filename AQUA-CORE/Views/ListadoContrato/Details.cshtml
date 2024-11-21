@@ -27,11 +27,8 @@
         <td style="width: 20%; vertical-align: top; background-color: white; padding-right: 20px;">
             <div style="text-align: center;">
                 <!-- Botón 1 -->
-                <a href="#tab-datos-generales"
-                   style="display: block; text-decoration: none; color: black; padding: 10px; border: 1px solid black; background-color: white;"
-                   data-bs-toggle="tab"
-                   onmouseover="this.style.backgroundColor='gray';"
-                   onmouseout="this.style.backgroundColor='white';">Imprimir contrato agua</a>
+                <a asp-action="ContratoAgua" asp-controller="Contratos" id="ContratoAgua" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Imprimir contrato Agua</a> |
+              
 
                 <!-- Botón 2 -->
                 <a href="#mapa"
