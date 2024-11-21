@@ -93,6 +93,7 @@ namespace AQUA_CORE.Controllers.Padron
             _repositorioDescuentos = repositorioDescuentos;
             _repositorioEstadoToma = repoedotoma;
             _repositorioempresa = repositorioempresa;
+            _repositorioColonias = repositorioColonias;
         }
 
 
@@ -250,6 +251,76 @@ namespace AQUA_CORE.Controllers.Padron
 
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Contratonoadeudo(int IDUsuario)
+        {
+
+
+            // Obtener datos del organismo
+            var datosOrganismo = await _repositorioempresa.ObtenerDatosSingletonAsync(1);
+
+            // Obtener datos del usuario
+            var datosUsuario = await _repositorioUsuario.ObtenerDetalleVAsync(IDUsuario);
+
+            // Nombre del archivo temporal
+            string nombreArchivo = $"Contrato_{datosUsuario.cuenta}.pdf";
+            string rutaArchivo = Path.Combine(Path.GetTempPath(), nombreArchivo);
+
+            // Crear el PDF
+            using (var writer = new PdfWriter(rutaArchivo))
+            using (var pdf = new PdfDocument(writer))
+            {
+                Document document = new Document(pdf);
+
+
+                await AgregarLogoAsync(document);
+
+                await AddEncabezadoEmpresaContent(document);
+
+                AddTituloContent(document, "CONSTANCIA DE NO ADEUDO");
+                // Título del documento
+
+                /// de aqui para abajo modificar
+
+
+                // Información del usuario
+                document.Add(new Paragraph("\nA QUIEN CORRESPONDA:").SetFontSize(14).SetBold());
+                document.Add(new Paragraph($"PRESENTE: ").SetFontSize(14).SetBold());
+                document.Add(new Paragraph($" QUIEN SUSCRIBE, ING. ALDO DAVID PEREZ CEDILLO, JEFE DEL ÁREA COMERCIAL DE LA COMISIÓN DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE PROGRESO DE ÁLVARO OBREGÓN HIDALGO. \r\n").SetFontSize(12));
+                document.Add(new Paragraph($"").SetFontSize(14).SetBold());
+                document.Add(new Paragraph($"").SetFontSize(14).SetBold());
+                document.Add(new Paragraph($"DESPUES DE REVISAR EL INMUEBLE 175, A NOMBRE DE {datosUsuario.NOMBRE}, UBICADO {datosUsuario.numext} {datosUsuario.numint} {datosUsuario.Comunidad},{datosUsuario.C_CodigoPostal}  HIDALGO, EL MENCIONADO CONTRATO SE ENCUENTRA AL CORRIENTE Y CUBIERTA LA TOTALIDAD DEL PAGO POR SERVICIO DE AGUA POTABLE asta la fecha {datosUsuario.Fecha}.\r\n").SetFontSize(12));
+                document.Add(new Paragraph($"").SetFontSize(14).SetBold());
+                document.Add(new Paragraph($"").SetFontSize(14));
+                document.Add(new Paragraph($"SE EXTIENDE LA PRESENTE CONSTANCIA DE NO ADEUDO A LOS 17 DIAS {datosUsuario.Fecha}; PARA LOS FINES LEGALES QUE AL INTERESADO CONVENGA EN PROGRESO DE OBREGÓN HIDALGO.\r\n").SetFontSize(12));
+                document.Add(new Paragraph($"").SetFontSize(14).SetBold());
+                document.Add(new Paragraph($"").SetFontSize(14).SetBold());
+                document.Add(new Paragraph($"").SetFontSize(14).SetBold());
+                document.Add(new Paragraph($"").SetFontSize(14).SetBold());
+                document.Add(new Paragraph($"").SetFontSize(14).SetBold());
+                document.Add(new Paragraph($"\r\nA T E N T A M E N T E.\r\n").SetFontSize(14).SetBold().SetTextAlignment(TextAlignment.CENTER));
+                document.Add(new Paragraph($"").SetFontSize(14).SetBold());
+                document.Add(new Paragraph($"\r\nÁREA COMERCIAL\r\n").SetFontSize(14).SetBold().SetBold().SetTextAlignment(TextAlignment.CENTER));
+                // Cierre del documento
+               
+
+
+
+                // aqui no mover
+                document.Close();
+            }
+
+
+
+            // Leer el archivo generado para devolverlo como respuesta
+            var fileBytes = System.IO.File.ReadAllBytes(rutaArchivo);
+
+            // Eliminar el archivo temporal después de leerlo
+            System.IO.File.Delete(rutaArchivo);
+
+            // Devolver el archivo al navegador
+            return File(fileBytes, "application/pdf", nombreArchivo);
+        }
     }
 
 }
