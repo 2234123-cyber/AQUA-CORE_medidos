@@ -726,7 +726,7 @@ namespace AQUA_CORE.Servicios
 
 
                     string updateQuery = "UPDATE usuario SET Iddescuento = @Iddescuento " +
-                                         "WHERE IDUsuario = @ID AND IDdescuento = @IDdescuento";
+                                         "WHERE IDUsuario = @ID ";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
