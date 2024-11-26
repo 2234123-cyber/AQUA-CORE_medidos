@@ -40,11 +40,7 @@
                  <a asp-action="ContratoNom" asp-controller="Contratos" id="ContratoNom" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Imprimir Cambio de Nombre</a> |
 
                 <!-- Botón 4 -->
-                <a href="#medidor"
-                   style="display: block; text-decoration: none; color: black; padding: 10px; border: 1px solid black; background-color: white;"
-                   data-bs-toggle="tab"
-                   onmouseover="this.style.backgroundColor='gray';"
-                   onmouseout="this.style.backgroundColor='white';">Imprimir constancia de No adeudo</a>
+                <a asp-action="Contratonoadeudo" asp-controller="Contratos" id="Contratonoadeudo" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">IMPRIMER  CONSTANCIA DE NO ADEUDO</a> |
 
                 <!-- Botón 5 -->
                 <a asp-action="BajaTemporal" asp-controller="Contratos" id="BajaTemporal" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Imprimir Baja Temporal</a> |

@@ -93,6 +93,7 @@ namespace AQUA_CORE.Controllers.Padron
             _repositorioDescuentos = repositorioDescuentos;
             _repositorioEstadoToma = repoedotoma;
             _repositorioempresa = repositorioempresa;
+            _repositorioColonias = repositorioColonias;
         }
 
 
@@ -495,73 +496,10 @@ namespace AQUA_CORE.Controllers.Padron
             document.Add(tableTitulo);
 
         }
-        //public async Task<IActionResult> Baja(int IDUsuario)
-       // {
 
-            // Obtener datos del organismo
-            //
-            // Obtener datos del usuario
-            //var datosUsuario = await _repositorioUsuario.ObtenerDetalleVAsync(IDUsuario);
-
-            // Nombre del archivo temporal
-            //string nombreArchivo = $"Contrato_{datosUsuario.cuenta}.pdf";
-            //string rutaArchivo = Path.Combine(Path.GetTempPath(), nombreArchivo);
-
-            // Crear el PDF
-            //using (var writer = new PdfWriter(rutaArchivo))
-            //using (var pdf = new PdfDocument(writer))
-            //{
-                //// <summary>
-                /// Document document = new Document(pdf);
-                /// </summary>
-                /// <param name=""></param>
-                /// <returns></returns>
-
-
-                //await AgregarLogoAsync(document);
-
-              //  await AddEncabezadoEmpresaConten(document);
-
-                //AddTituloConten(document, "Contrato de Baja ");
-                // Título del documento
-
-                /// de aqui para abajo modificar
-
-
-                // Información del usuario
-               // document.Add(new Paragraph("\nA QUIEN CORRESPONDA:").SetFontSize(14).SetBold());
-               // document.Add(new Paragraph("\nPRESENTE:").SetFontSize(14));
-
-
-                //document.Add(new Paragraph("\n\nQUIEN SUSCRIBE, ING. ALDO DAVID PEREZ CEDILLO, JEFE DEL ÁREA COMERCIAL DE LA COMISIÓN DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE PROGRESO DE ÁLVARO OBREGÓN HIDALGO." +
-                   // " \r\n\r\nDESPUES DE REVISAR EL INMUEBLE 175, A NOMBRE DE INES GASPAR RECENDIZ, UBICADO EN CALLE 16 DE SEPTIEMBRE 50, COL. CENTRO,        C.P. 42730; EN PROGRESO DE OBREGÓN; HIDALGO, EL MENCIONADO CONTRATO SE ENCUENTRA AL CORRIENTE Y CUBIERTA LA TOTALIDAD DEL PAGO POR SERVICIO DE AGUA POTABLE HASTA EL MES DE SEPTIEMBRE DEL 2024." +
-                   // "\r\nSE EXTIENDE LA PRESENTE CONSTANCIA DE NO ADEUDO A LOS 17 DIAS DEL MES DE OCTUBRE DEL AÑO 2024; PARA LOS FINES LEGALES QUE AL INTERESADO CONVENGA EN PROGRESO DE OBREGÓN HIDALGO.").SetFontSize(12).SetBold());
-
-                //// Cierre del documento
-                //document.Add(new Paragraph("\n\nATENTAMENTE")
-                // .SetFontSize(14)
-                  //  .SetBold()
-                  //  .SetTextAlignment(TextAlignment.CENTER));
-               // document.Add(new Paragraph("AREA COMERCIAL")
-                   // .SetFontSize(14)
-                  //  .SetBold()
-                  //  .SetTextAlignment(TextAlignment.CENTER));
-
-
-
-                // aqui no mover
-               // document.Close();
-            //}
-
-            // Leer el archivo generado para devolverlo como respuesta
-            //var fileBytes = System.IO.File.ReadAllBytes(rutaArchivo);
-        
-            // Eliminar el archivo temporal después de leerlo
-            //System.IO.File.Delete(rutaArchivo);
 
             // Devolver el archivo al navegador
-            //return File(fileBytes, "application/pdf", nombreArchivo);
-        //}
+            return File(fileBytes, "application/pdf", nombreArchivo);
         }
     }
 
