@@ -99,7 +99,7 @@ namespace AQUA_CORE.Controllers.Padron
 
         [HttpGet]
         public async Task<IActionResult> ContratoAgua(int IDUsuario)
-          
+            
 
         {
 
@@ -218,9 +218,22 @@ namespace AQUA_CORE.Controllers.Padron
                     new Paragraph("Firma del Representante: ______________________")
                         .SetFontSize(8)
                         .SetTextAlignment(TextAlignment.RIGHT)
+
+
+
+
                 );
-                // aqui no mover
-                document.Close();
+
+
+
+               
+
+
+
+
+                        // aqui no mover
+                        document.Close();
+
             
             }
 
