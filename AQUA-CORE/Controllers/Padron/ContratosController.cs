@@ -53,7 +53,7 @@ namespace AQUA_CORE.Controllers.Padron
         private readonly IRespositorioDatosEmpresa _repositorioempresa;
         private readonly UserManager<UsuarioCore> _userManager;
 
-       
+
 
         DeviceRgb ColordeReporte;
 
@@ -103,12 +103,14 @@ namespace AQUA_CORE.Controllers.Padron
 
         {
 
-         
+
             // Obtener datos del organismo
             var datosOrganismo = await _repositorioempresa.ObtenerDatosSingletonAsync(1);
 
             // Obtener datos del usuario
             var datosUsuario = await _repositorioUsuario.ObtenerDetalleVAsync(IDUsuario);
+
+            var datUsuario = await _repositorioUsuario.ObtenerDetalleAsync(IDUsuario);
 
             // Nombre del archivo temporal
             string nombreArchivo = $"Contrato_{datosUsuario.cuenta}.pdf";
@@ -135,7 +137,7 @@ namespace AQUA_CORE.Controllers.Padron
 
                 document.Add(new Paragraph("\n____________________________________________________CLAUSULAS______________________________________________________").SetFontSize(8).SetTextAlignment(TextAlignment.CENTER));
 
-                
+
                 document.Add(new Paragraph("\nPRIMERA.- El servicio será proporcionado al predio ubicado en: ENTRADA DE CHAPULTEPEC S/N ACTUALMENTE NÚMERO 11, DE LA CALLE DE CHURUBUSCO, colonia OBRERA ACTOPAN").SetFontSize(8).SetTextAlignment(TextAlignment.JUSTIFIED));
 
                 // Segunda cláusula
@@ -163,16 +165,16 @@ namespace AQUA_CORE.Controllers.Padron
                 document.Add(new Paragraph("\nNOVENA.- “EL USUARIO” se obliga a permitir el acceso al inmueble en el que se instale la toma a fin de que el personal de LA COMISION realice las verificaciones y mantenimiento correspondientes.").SetFontSize(8).SetTextAlignment(TextAlignment.JUSTIFIED));
 
 
-               ;
+                ;
 
                 document.Add(new AreaBreak(AreaBreakType.NEXT_PAGE));
-              
-              
 
 
 
 
-             
+
+
+
                 await AddEncabezadoEmpresaContent(document);
                 AddTituloContent(document, "Contrato para servicio de agua y alcantarillado");
                 document.Add(new Paragraph("\n___________________________________________________________________").SetFontSize(14).SetBold());
@@ -223,22 +225,13 @@ namespace AQUA_CORE.Controllers.Padron
 
 
                 );
-
-
-
-               
-
-
-
-
-                        // aqui no mover
-                        document.Close();
-
+                // aqui no mover
+                document.Close();
             
             }
 
 
-        
+
             // Leer el archivo generado para devolverlo como respuesta
             var fileBytes = System.IO.File.ReadAllBytes(rutaArchivo);
 
@@ -260,10 +253,10 @@ namespace AQUA_CORE.Controllers.Padron
                 // Si el logo no se carga correctamente
                 return;
             }
-           
 
-                // Cargar la imagen desde el repositorio centralizado de los datos de la empresa
-                ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
+
+            // Cargar la imagen desde el repositorio centralizado de los datos de la empresa
+            ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
             Image imagen = new Image(imageData);
 
             // Ajustar la imagen
@@ -342,7 +335,7 @@ namespace AQUA_CORE.Controllers.Padron
             tableTitulo.AddHeaderCell(cell3);
 
             tableTitulo.SetPaddingBottom(10);
-            
+
             document.Add(tableTitulo);
 
         }
@@ -378,16 +371,97 @@ namespace AQUA_CORE.Controllers.Padron
 
 
                 // Información del usuario
-                document.Add(new Paragraph("\nDatos del Usuario:").SetFontSize(14).SetBold());
+                document.Add(new Paragraph("\nDatos del Usuario:")
+                    .SetFontSize(14)
+                    .SetBold()
+                    .SetTextAlignment(TextAlignment.CENTER));
                 document.Add(new Paragraph($"Contrato No. {datosUsuario.Toma}").SetFontSize(12));
                 document.Add(new Paragraph($"Nombre del Solicitante: {datosUsuario.NOMBRE}").SetFontSize(12));
                 document.Add(new Paragraph($"Domicilio : {datosUsuario.Calle}").SetFontSize(12));
 
 
-                document.Add(new Paragraph("\nDatos de la Toma de Agua:").SetFontSize(14).SetBold());
+                document.Add(new Paragraph("\nDatos de la Toma de Agua:")
+                    .SetFontSize(14)
+                    .SetBold()
+                   .SetTextAlignment(TextAlignment.CENTER));
                 document.Add(new Paragraph($"Municipio. {datosUsuario.IDMunicipio} Localidad. {datosUsuario.IDComunidad}").SetFontSize(12));
                 document.Add(new Paragraph($"Calle: {datosUsuario.IDCalle}").SetFontSize(12));
                 document.Add(new Paragraph($"Entre la calle de. {datosUsuario.Calle} y la calle. {datosUsuario.Calle}").SetFontSize(12));
+                document.Add(new Paragraph("\nDatos de la Toma de Agua:").SetFontSize(14).SetBold());
+                document.Add(new Paragraph($"Municipio. {datosUsuario.IDMunicipio} Localidad. {datosUsuario.IDComunidad}").SetFontSize(12));
+
+                document.Add(new Paragraph("\n\nCon base en el Articulo No. 33 fracción I, II y III de la Ley del Agua y Alcantarillado del Estado de Hidalgo, a partir del mes de ___ del año ___\r\nMe comprometo a cumplir con una la cuota mensual vigente de: $_____\r\n(___________), correspondiente al 50% del pago normal por concepto de mantenimiento de la red de distribución en tanto no haga uso del servicio de agua potable de la toma cuyo número de contrato es el anteriormente mencionado. De igual manera me doy por enterado que de hacer uso del servicio sin previo aviso a este Organismo CAAMPAO, me haré acreedor a las sanciones y multas correspondientes al artículo No. 91, 92, 93 y 94 de la citada Ley.\r\nNota: La CAAMPAO realizará revisiones domiciliarias periódicas").SetFontSize(12));
+
+                // Cierre del documento
+                document.Add(new Paragraph("\n\nFirma del Usuario: ____________________________").SetFontSize(12).SetBold());
+                document.Add(new Paragraph("Firma del Representante: ______________________").SetFontSize(12).SetBold());
+
+
+
+                // aqui no mover
+                document.Close();
+            }
+
+            // Leer el archivo generado para devolverlo como respuesta
+            var fileBytes = System.IO.File.ReadAllBytes(rutaArchivo);
+
+            // Eliminar el archivo temporal después de leerlo
+            System.IO.File.Delete(rutaArchivo);
+
+            // Devolver el archivo al navegador
+            return File(fileBytes, "application/pdf", nombreArchivo);
+        }
+
+        public async Task<IActionResult> BajaDefinitiva(int IDUsuario)
+        {
+
+            // Obtener datos del organismo
+            var datosOrganismo = await _repositorioempresa.ObtenerDatosSingletonAsync(1);
+
+            // Obtener datos del usuario
+            var datosUsuario = await _repositorioUsuario.ObtenerDetalleVAsync(IDUsuario);
+
+            // Nombre del archivo temporal
+            string nombreArchivo = $"Contrato_{datosUsuario.cuenta}.pdf";
+            string rutaArchivo = Path.Combine(Path.GetTempPath(), nombreArchivo);
+
+            // Crear el PDF
+            using (var writer = new PdfWriter(rutaArchivo))
+            using (var pdf = new PdfDocument(writer))
+            {
+                Document document = new Document(pdf);
+
+
+                await AgregarLogoAsync(document);
+
+                await AddEncabezadoEmpresaConten(document);
+
+                AddTituloConten(document, "Contrato de Baja Definitiva ");
+                // Título del documento
+
+                /// de aqui para abajo modificar
+
+
+                // Información del usuario
+                document.Add(new Paragraph("\nDatos del Usuario:")
+                    .SetFontSize(14)
+                    .SetBold()
+                    .SetTextAlignment(TextAlignment.CENTER));
+                document.Add(new Paragraph($"Contrato No. {datosUsuario.Toma}").SetFontSize(12));
+                document.Add(new Paragraph($"Nombre del Solicitante: {datosUsuario.NOMBRE}").SetFontSize(12));
+                document.Add(new Paragraph($"Domicilio : {datosUsuario.Calle}").SetFontSize(12));
+
+
+                document.Add(new Paragraph("\nDatos de la Toma de Agua:")
+                    .SetFontSize(14)
+                    .SetBold()
+                   .SetTextAlignment(TextAlignment.CENTER));
+                document.Add(new Paragraph($"Municipio. {datosUsuario.IDMunicipio} Localidad. {datosUsuario.IDComunidad}").SetFontSize(12));
+                document.Add(new Paragraph($"Calle: {datosUsuario.IDCalle}").SetFontSize(12));
+                document.Add(new Paragraph($"Entre la calle de. {datosUsuario.Calle} y la calle. {datosUsuario.Calle}").SetFontSize(12));
+
+
+                document.Add(new Paragraph("\n\nCon base en el Articulo No. 33 fracción I, II y III de la Ley del Agua y Alcantarillado del Estado de Hidalgo, a partir del mes de ___ del año ___\r\nMe comprometo a cumplir con una la cuota mensual vigente de: $_____\r\n(___________), correspondiente al 50% del pago normal por concepto de mantenimiento de la red de distribución en tanto no haga uso del servicio de agua potable de la toma cuyo número de contrato es el anteriormente mencionado. De igual manera me doy por enterado que de hacer uso del servicio sin previo aviso a este Organismo CAAMPAO, me haré acreedor a las sanciones y multas correspondientes al artículo No. 91, 92, 93 y 94 de la citada Ley.\r\nNota: La CAAMPAO realizará revisiones domiciliarias periódicas").SetFontSize(12));
 
                 // Cierre del documento
                 document.Add(new Paragraph("\n\nFirma del Usuario: ____________________________").SetFontSize(12).SetBold());
@@ -509,6 +583,8 @@ namespace AQUA_CORE.Controllers.Padron
 
         }
 
+
+        // Devolver el archivo al navegador
         [HttpGet]
         public async Task<IActionResult> Contratonoadeudo(int IDUsuario)
         {
@@ -560,7 +636,7 @@ namespace AQUA_CORE.Controllers.Padron
                 document.Add(new Paragraph($"").SetFontSize(14).SetBold());
                 document.Add(new Paragraph($"\r\nÁREA COMERCIAL\r\n").SetFontSize(14).SetBold().SetBold().SetTextAlignment(TextAlignment.CENTER));
                 // Cierre del documento
-               
+
 
 
 
@@ -580,8 +656,9 @@ namespace AQUA_CORE.Controllers.Padron
             return File(fileBytes, "application/pdf", nombreArchivo);
         }
     }
-
 }
+
+
         
     
 
