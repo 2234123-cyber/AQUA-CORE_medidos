@@ -6,59 +6,60 @@
 <link rel="stylesheet" href="~/css/estilo.css">
 <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 
-<div class="table-vigma-container">
-    <div class="card-mt">
+<div class="container my-4">
+    <div class="card shadow-sm p-4">
 
-        <h3>Detalles de la OCompra @Model.Serie @Model.Numero</h3>
+        <h3 class="mb-4 text-primary">Detalles de la OCompra @Model.Serie @Model.Numero</h3>
 
-        <div>
-            <br />
-            <div class="row">
-                <div class="columna col-md-4 col-sm-1">
-                    <dl>
+        <div class="row mb-4">
+            <div class="col-md-6">
 
+                    <dl class="row">
 
 
-                        <dt><strong>Proveedor</strong></dt>
-                        <dd>@Model.Proveedor</dd>
 
-                        <dt><strong>Fecha</strong></dt>
-                        <dd>@Model.Fecha</dd>
+                        <dt class ="col-sm-5"><strong>Proveedor</strong></dt>
+                        <dd class="col-sm-7">@Model.Proveedor</dd>
 
-                        <dt><strong>Fecha Requiere</strong></dt>
-                        <dd>@Model.FechaRequiere</dd>
+                        <dt class="col-sm-5"><strong>Fecha</strong></dt>
+                        <dd class="col-sm-7">@Model.Fecha</dd>
 
-                        <dt><strong>Uso CFDI</strong></dt>
-                        <dd>@Model.UsoCFDI</dd>
+                        <dt class="col-sm-5"><strong>Fecha Requiere</strong></dt>
+                        <dd class="col-sm-7">@Model.FechaRequiere</dd>
 
-                        <dt><strong>Entregaren</strong></dt>
-                        <dd>@Model.Entregaren</dd>
+                        <dt class="col-sm-5"><strong>Uso CFDI</strong></dt>
+                        <dd class="col-sm-7">@Model.UsoCFDI</dd>
+
+                        <dt class="col-sm-5"><strong>Entregaren</strong></dt>
+                        <dd class="col-sm-7">@Model.Entregaren</dd>
                     </dl>
-                </div>
+            </div>  
 
-                <div class="columna col-md-4 col-sm-1">
-                    <dl>
-                        <dt><strong>Forma de Pago</strong></dt>
-                        <dd>@Model.FormaPago</dd>
+            <div class="col-md-6">
+                <dl class="row">
+                    <dt class="col-sm-5"><strong>Forma de Pago</strong></dt>
+                    <dd class="col-sm-7">@Model.FormaPago</dd>
 
-                        <dt><strong>Método Pago</strong></dt>
-                        <dd>@Model.MetodoPago</dd>
-
-
-                        <dt><strong>Codiciones Pago</strong></dt>
-                        <dd>@Model.CondicionesPago</dd>
+                    <dt class="col-sm-5"><strong>Método Pago</strong></dt>
+                    <dd class="col-sm-7">@Model.MetodoPago</dd>
 
 
-                        <dt><strong>Observación</strong></dt>
-                        <dd>@Model.Observacion</dd>
-                    </dl>
-                </div>
+                    <dt class="col-sm-5"><strong>Codiciones Pago</strong></dt>
+                    <dd class="col-sm-7">@Model.CondicionesPago</dd>
+
+
+                    <dt class="col-sm-5"><strong>Observación</strong></dt>
+                    <dd class="col-sm-7">@Model.Observacion</dd>
+                </dl>
             </div>
+            
         </div>
 
-        <div class="table-responsive">
-            <table class="table-vigma" width: 100%;>
-                <thead class="table-dark" width: 100%;>
+        <h4 class="text-secondary">Conceptos</h4>
+
+        <div class="table-responsive mb-4">
+            <table class="table table-bordered">
+                <thead class="table-dark">
                     <tr>
                         <th>Concepto</th>
 
@@ -96,12 +97,12 @@
             </table>
         </div>
 
-        <br>
+        <h4 class="text-secondary">Resumen</h4>
 
 
-        <div class="table-responsive vigma-container">
-            <table class="table-vigma" width: 100%;>
-                <thead class="table-dark" width: 100%;>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-dark">
                     <tr>
                         <th>
                             Subtotal
@@ -143,16 +144,14 @@
 
             </table>
 
-            <h5 align="right">Elaboró: @Model.Usuario</h5>
-            <p>
-                <a asp-action="Index" asp-controller="EncOrdenCompra" class="btn btn-outline-primary">
-                    <span class="fa fa-arrow-left fa-3x" aria-hidden="true" title="Regresar"></span>
-                </a>
-            </p>
-
         </div>
 
-        
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <h6 class="text-muted">Elaboró: @Model.Usuario</h6>
+            <a asp-action="Index" asp-controller="EncOrdenCompra" class="btn btn-outline-primary">
+                <i class="fa fa-arrow-left" aria-hidden="true" title="Regresar"></i> Regresar
+            </a>
+        </div>
 
     </div>
 </div>
