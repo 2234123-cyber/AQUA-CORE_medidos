@@ -30,19 +30,19 @@
 
             <form asp-action="Descuento" method="post" class="mt-4">
                 <input type="hidden" name="Id" value="@Model.Id" />
-                @*
-                Combo para seleccionar la Tarifa Actual  *@
-                <div class="mb-3">
-                    <label for="Iddescuento" class="form-label">Descuento</label>
-                    <input name="Iddescuento" id="IDdescuento" value="@Model.Iddescuento" type="hidden" />
-                    @Model.Iddescuento
-                </div>
+            
+                
 
-                <!-- Combo para seleccionar la Tarifa Nueva -->
+               
                 <div class="mb-3">
                     <label for="Iddescuento" class="form-label">Descuento</label>
                     <select asp-for="Iddescuento" class="form-select" name="Iddescuento">
-
+                        @foreach (var descuento in ViewBag.Descuentos)
+                        {
+                            <option value="@descuento.idDescuento">
+                                @descuento.xDescrip
+                            </option>
+                        }
                     </select>
                 </div>
 
