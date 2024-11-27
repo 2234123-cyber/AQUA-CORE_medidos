@@ -187,7 +187,6 @@ namespace AQUA_CORE.Controllers.ordenes
 
             return RedirectToAction("Index", "ListadoContrato");
 
-
             // Si el modelo no es válido, vuelve a cargar los datos necesarios para la vista
             ViewBag.IDDireccion = await _repositorioc_direccion.ObtenerListado();
             ViewBag.IDDepartamento = await _repositoridepartamentos.ObtenerListado();
