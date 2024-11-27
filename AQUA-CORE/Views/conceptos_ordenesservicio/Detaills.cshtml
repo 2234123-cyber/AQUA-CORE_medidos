@@ -1,0 +1,78 @@
+﻿@model AQUA_CORE.Models.ordenes.conceptos_ordenesservicio
+
+<div class="container mt-4">
+    <form asp-controller="conceptos_ordenesservicio" asp-action="Edita" method="post">
+        @Html.AntiForgeryToken()
+
+        <!-- Campo oculto -->
+        <input type="hidden" asp-for="ID" />
+        <input asp-for="IDUsuario" type="hidden" />
+
+        <div class="row">
+            <!-- Descripción -->
+            <div class="col-md-6 mb-3">
+                <label asp-for="Descripcion" class="form-label">Descripción</label>
+                <input asp-for="Descripcion" class="form-control" disabled />
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+
+            <!-- Número de Departamento -->
+            <div class="col-md-6 mb-3">
+                <label asp-for="IDDepartamento" class="form-label">Departamento</label>
+                <select asp-for="IDDepartamento" class="form-select" name="IDMattoma" disabled>
+                    <option value="">Seleccione un departamento</option>
+                    <!-- Las opciones no se muestran aquí -->
+                </select>
+                <span asp-validation-for="IDDepartamento" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Dirección -->
+            <div class="col-md-6 mb-3">
+                <label asp-for="IDDireccion" class="form-label">Dirección</label>
+                <select asp-for="IDDireccion" class="form-select" name="IDMattoma" disabled>
+                    <option value="">Seleccione una dirección</option>
+                    <!-- Las opciones no se muestran aquí -->
+                </select>
+                <span asp-validation-for="IDDireccion" class="text-danger"></span>
+            </div>
+
+            <!-- Hasta que Consumo -->
+            <div class="col-md-6 mb-3">
+                <label asp-for="Dias_normal" class="form-label">Días normal</label>
+                <input asp-for="Dias_normal" class="form-control" disabled />
+                <span asp-validation-for="Dias_normal" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Porcentaje de Descuento Máximo -->
+            <div class="col-md-6 mb-3">
+                <label asp-for="Dias_urgue" class="form-label">Días urge</label>
+                <input asp-for="Dias_urgue" class="form-control" disabled />
+                <p class="form-text">Editar Días urge</p>
+                <span asp-validation-for="Dias_urgue" class="text-danger"></span>
+            </div>
+
+            <!-- Aplicar en Caja -->
+            <div class="col-md-6 mb-3">
+                <label asp-for="EN_WEB" class="form-label">WEB</label>
+                <div class="form-check">
+                    <input asp-for="EN_WEB" type="radio" class="form-check-input" value="true" id="EN_WEBTrue" disabled />
+                    <label class="form-check-label" for="EN_WEBTrue">Sí</label>
+                </div>
+                <div class="form-check">
+                    <input asp-for="EN_WEB" type="radio" class="form-check-input" value="false" id="EN_WEBFalse" disabled />
+                    <label class="form-check-label" for="EN_WEBFalse">No</label>
+                </div>
+                <span asp-validation-for="EN_WEB" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="form-group" style="margin-bottom: 15px;">
+            <a href="~/listadocontrato/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+        </div>
+    </form>
+</div>

@@ -86,10 +86,13 @@
                     <a class="nav-link" id="medidorTab" data-bs-toggle="tab" href="#medidor" role="tab" aria-controls="medidor" aria-selected="false">Medidor</a>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <a class="nav-link" id="medidorTab" data-bs-toggle="tab" href="#medidor" role="tab" aria-controls="medidor" aria-selected="false">Facturación</a>
+                    <a class="nav-link" id="facturacionTab" data-bs-toggle="tab" href="#facturacion" role="tab" aria-controls="facturacion" aria-selected="false">Facturación</a>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <a class="nav-link" id="medidorTab" data-bs-toggle="tab" href="#medidor" role="tab" aria-controls="medidor" aria-selected="false">Cobranza</a>
+                    <a class="nav-link" id="cobranzaTab" data-bs-toggle="tab" href="#cobranza" role="tab" aria-controls="cobranza" aria-selected="false">Cobranza</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="ordenesTab" data-bs-toggle="tab" href="#ordenes" role="tab" aria-controls="ordenes" aria-selected="false">Ordenes de servicio</a>
                 </li>
             </ul>
 
@@ -358,6 +361,54 @@
     </script>
 
     </div>
+                <div class="tab-pane fade" id="cobranza" role="tabpanel" aria-labelledby="cobranzaTab">
+                    <!-- Aquí se cargará el formulario de UsuarioPredio -->
+                    <div id="cobranzaContent">
+                        @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
+                    </div>
+
+                    <script>
+                        document.getElementById('cobranzaTab').addEventListener('click', function () {
+                            var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
+                            var url = '@Url.Action("Details", "Cobranza", new { IDUsuario = "__IDUsuario__" })';
+                            url = url.replace("__IDUsuario__", @Model.IDUsuario); // Reemplaza __IDUsuario__ con el valor real de IDUsuario
+
+                            // Realiza la solicitud AJAX
+                            fetch(url)
+                                .then(response => response.text())
+                                .then(html => {
+                                    document.getElementById('cobranzaContent').innerHTML = html; // Inserta el contenido de la vista parcial
+                                })
+                                .catch(error => console.error('Error al cargar el contenido:', error));
+                        });
+
+                    </script>
+
+                </div>
+                <div class="tab-pane fade" id="ordenes" role="tabpanel" aria-labelledby="ordenesTab">
+                    <!-- Aquí se cargará el formulario de UsuarioPredio -->
+                    <div id="ordenesContent">
+                        @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
+                    </div>
+
+                    <script>
+                        document.getElementById('ordenesTab').addEventListener('click', function () {
+                            var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
+                            var url = '@Url.Action("Detaills", "conceptos_ordenesservicio", new { IDUsuario = "__IDUsuario__" })';
+                            url = url.replace("__IDUsuario__", @Model.IDUsuario); // Reemplaza __IDUsuario__ con el valor real de IDUsuario
+
+                            // Realiza la solicitud AJAX
+                            fetch(url)
+                                .then(response => response.text())
+                                .then(html => {
+                                    document.getElementById('ordenesContent').innerHTML = html; // Inserta el contenido de la vista parcial
+                                })
+                                .catch(error => console.error('Error al cargar el contenido:', error));
+                        });
+
+                    </script>
+
+                </div>
 </div>
 
 <script>
