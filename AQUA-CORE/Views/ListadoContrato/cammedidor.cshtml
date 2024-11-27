@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "cambiomedidor";
+    Layout = "~/Views/shared/Padron.cshtml";
+}
+
+@model AQUA_CORE.ViewsModels.cammedidor
+
+<div class="container my-4">
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Cambio de medidor</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped table-bordered">
+                <thead class="table-light">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre del usuario</th>
+                                
+                                <th>Número de Medidor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>@ViewBag.usuario.Nombre</th>
+                                <td>@Html.DisplayFor(model => model.nodemedidor)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </tbody>
+            </table>
+
+            <!-- Formulario para solicitar cambio de nombre -->
+          <form asp-action="cammedidor" method="post" class="mt-4">
+                <input type="hidden" name="id" value="@Model.IDUsuMed" />
+
+                   <<<<<<< HEAD
+             <div class="mb-3">=======
+                    <div class="mb-3"> >>>>>>> e0287748aaa0cb72722c9169cc8b1972f4339433
+                        <label for="Motivo" class="form-label">Motivo del cambio</label>
+                        <input type="text" id="Motivo" name="Motivo" value="@Model.Motivo" class="form-control" placeholder="Escribe el motivo" required>
+                    </div> 
+
+               <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Enviar</button>
+                    </div> 
+            </form> 
+        </div>
+    </div>
+</div>
