@@ -144,54 +144,9 @@ namespace AQUA_CORE.Controllers.ordenes
             }
         }
 
-        // GET: DescuentosController/Edit/5
-        public async Task<IActionResult> Edita(int IDUsuario)
-        {
-            var descuento = await _repositorioConceptos.ObtenerPorIDUsuarioAsync(IDUsuario);
-
-            if (descuento == null)
-            {
-                descuento= new conceptos_ordenesservicio
-                    {
-                    IDUsuario = IDUsuario
-                };
-            }
-
-            ViewBag.IDDireccion = await _repositorioc_direccion.ObtenerListado();
-            ViewBag.IDDepartamento = await _repositoridepartamentos.ObtenerListado();
-
-            return PartialView(descuento);
-        }
-
-        // POST: DescuentosController/Edit/5
+       
         [HttpPost]
-        public async Task<IActionResult> Edita(int ID, conceptos_ordenesservicio concepto)
-        {
-            var userId = _httpContextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier);
-            UsuarioCore user = await _userManager.FindByIdAsync(userId);
-            concepto.IDUser = user.NombreCompleto;
-
-            // Verifica si el registro ya existe
-            var registroExistente = await _repositorioConceptos.ObtenerPorIDUsuarioAsync(concepto.IDUsuario);
-
-            if (registroExistente == null)
-            {
-                // Si no existe, crea uno nuevo
-                await _repositorioConceptos.CrearAsync(concepto);
-            }
-            else
-            {
-                // Si existe, actualiza el registro
-                await _repositorioConceptos.ModificarAsync(concepto);
-            }
-
-            return RedirectToAction("Index", "ListadoContrato");
-
-            // Si el modelo no es válido, vuelve a cargar los datos necesarios para la vista
-            ViewBag.IDDireccion = await _repositorioc_direccion.ObtenerListado();
-            ViewBag.IDDepartamento = await _repositoridepartamentos.ObtenerListado();
-            return View(concepto);
-        }
+        
 
         // GET: DescuentosController/Delete/5
         public async Task<IActionResult> Delete(int ID)
