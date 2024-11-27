@@ -1,0 +1,79 @@
+﻿@model AQUA_CORE.Models.Comercial.OtrosCobros
+
+<div class="container mt-4">
+    <form asp-controller="Cobranza" asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+
+        <!-- Campos ocultos -->
+        <input name="ID" id="ID" value="@Model.ID" type="hidden" />
+        <input asp-for="IDUsuario" type="hidden" />
+
+        <!-- Fila para Concepto y Tiene IVA -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="IDconcepto" class="form-label">Concepto</label>
+                <select asp-for="IDconcepto" class="form-select" name="IDconcepto">
+                    <option value="">Seleccione un material</option>
+                    @if (ViewBag.IDconcepto != null)
+                    {
+                        foreach (AQUA_CORE.Models.CConceptos item in ViewBag.IDconcepto)
+                        {
+                            <option value="@item.Id_Concepto">@item.Descripcion</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="IDconcepto" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label for="Tieneiva" class="form-label">Tiene_IVA?</label>
+                <div class="form-check">
+                    <input asp-for="Tieneiva" type="radio" class="form-check-input" value="true" id="TieneivaTrue" />
+                    <label class="form-check-label" for="TieneivaTrue">Verdadero</label>
+                </div>
+                <div class="form-check">
+                    <input asp-for="Tieneiva" type="radio" class="form-check-input" value="false" id="TieneivaFalse" />
+                    <label class="form-check-label" for="TieneivaFalse">Falso</label>
+                </div>
+                <span asp-validation-for="Tieneiva" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Fila para Subtotal y Total -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="Subtotal" class="form-label">Subtotal</label>
+                <input asp-for="Subtotal" class="form-control" step="0.01" placeholder="0,00" />
+                <span asp-validation-for="Subtotal" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Total" class="form-label">Total</label>
+                <input asp-for="Total" class="form-control" step="0.01" placeholder="0,00" />
+                <span asp-validation-for="Total" class="text-danger"></span>
+            </div>
+        </div>
+
+
+        <!-- Fila para Subtotal Resta y Total Resta -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="Subtotalresta" class="form-label">Subtotal Resta</label>
+                <input asp-for="Subtotalresta" class="form-control" step="0.01" placeholder="0,00" />
+                <span asp-validation-for="Subtotalresta" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Totalresta" class="form-label">Total Resta</label>
+                <input asp-for="Totalresta" class="form-control" step="0.01" placeholder="0,00" />
+                <span asp-validation-for="Totalresta" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="d-flex justify-content-between">
+            <a href="javascript:history.back()" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+    </form>
+</div>

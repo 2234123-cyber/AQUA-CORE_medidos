@@ -11,13 +11,19 @@
 
     <div class="row">
         <div class="col-md-3">
+<<<<<<< HEAD
             <div class="card mb-3" style="max-width: 18rem; background-color: #28a745; color: black ">
+=======
+            <div class="card mb-3" style="max-width18rem;  background-color:#0dcaf0 !important; color: black !important"
+            <div class="card text-bg-primary mb-3" style="max-width: 18rem;">
+>>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
                 <div class="card-header">Solicitudes generadas</div>
                 <div class="card-body">
                     <h4 class="card-text">@ViewBag.Solicitudes</h4>
                 </div>
             </div>
         </div>
+<<<<<<< HEAD
 
         <div class="col-md-3">
             <div class="card mb-3" style="max-width: 18rem; background-color: #6f42c1 !important; color: black !important;">
@@ -31,6 +37,12 @@
 
         <div class="col-md-3">
             <div class="card mb-3" style="max-width: 18rem; background-color: #20c997 !important; color: black !important;">
+=======
+
+            <div class="col-md-3">
+                <div class="card mb-3" style="max-width18rem;  background-color:#dc3545 !important; color: black !important"
+            <div class="card text-bg-success mb-3" style="max-width: 18rem;">
+>>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
                 <div class="card-header">Solicitudes canceladas</div>
                 <div class="card-body">
                     <h4 class="card-text">@ViewBag.canceladas</h4>
@@ -38,32 +50,46 @@
             </div>
         </div>
 
+                <div class="col-md-3">
+                    <div class="card mb-3" style="max-width18rem;  background-color:#198754 !important; color: black !important"
+            <div class="card text-bg-warning mb-3" style="max-width: 18rem;">
+                <div class="card-header">Solicitudes aceptadas</div>
+                <div class="card-body">
+                    <h4 class="card-text">@ViewBag.aceptadas</h4>
+                </div>
+            </div>
+        </div>
 
+<<<<<<< HEAD
         <div class="col-md-3">
             <div class="card mb-3" style="max-width: 18rem; background-color:  #ffc107 !important; color: black !important;">
+=======
+                    <div class="col-md-3">
+                        <div class="card mb-3" style="max-width18rem;  background-color:#ffc107 !important; color: black !important"
+            <div class="card text-bg-danger mb-3" style="max-width: 18rem;">
+>>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
                 <div class="card-header">Solicitudes rechazadas</div>
                 <div class="card-body">
                     <h4 class="card-text">@ViewBag.rechazadas</h4>
                 </div>
             </div>
         </div>
-
-        <div class="card" style="padding-left:30px; padding-right:30px">
-            <section>
-                <canvas id="miGrafica" width="400" height="200"></canvas>
-            </section>
-        </div>
-    </div>
-
-</div>
+                        <div class="card" style="padding-left:100px;padding-right:100px">
+                            <section>
+                                <canvas id="miGrafica" width="200" height="100"></canvas>
+                            </section>
+                        </div>
+                    </div>
+                </div>
 
 
-<script>
-    // Datos de ejemplo
-    $(document).ready(function () {
-        // Crear el contexto de la gráfica
-        const ctx = document.getElementById('miGrafica').getContext('2d');
+                <script>
+                    // Datos de ejemplo
+                    $(document).ready(function () {
+                        // Crear el contexto de la gráfica
+                        const ctx = document.getElementById('miGrafica').getContext('2d');
 
+<<<<<<< HEAD
         // Configuración inicial de la gráfica
         const miGrafica = new Chart(ctx, {
             type: 'pie',
@@ -88,25 +114,51 @@
                 }
             }
         });
+=======
+                        // Configuración inicial de la gráfica
+                        const miGrafica = new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: [], // Etiquetas iniciales (vacías)
+                                datasets: [{
+                                    label: 'No de solicitudes mensuales del ultimo año',
+                                    data: [], // Datos iniciales (vacíos)
+                                    backgroundColor: 'rgba(54, 162, 235, 1',
+                                    borderColor: 'rgba(54, 162, 235, 1)',
+                                    borderWidth: 1
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                scales: {
+                                    yAxes: [{
+                                        ticks: {
+                                            beginAtZero: true
+                                        }
+                                    }]
+                                }
+                            }
+                        });
+>>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
 
-        // Llamada AJAX para obtener datos
-        $.ajax({
-            url: '/DashBoardSolicitudes/DatosAGraficar', // Cambia "TuControlador" al nombre correcto de tu controlador
-            method: 'GET',
-            success: function (datos) {
-                // Supongamos que `datos` es un array de objetos con `mes` y `valor`
-               // alert(datos);
-                const labels = datos.map(d => d.mes ); // Extrae los meses
-                const valores = datos.map(d => d.cuantos); // Extrae los valores
+                        // Llamada AJAX para obtener datos
+                        $.ajax({
+                            url: '/DashBoardSolicitudes/DatosAGraficar', // Cambia "TuControlador" al nombre correcto de tu controlador
+                            method: 'GET',
+                            success: function (datos) {
+                                // Supongamos que `datos` es un array de objetos con `mes` y `valor`
 
-                // Actualiza los datos de la gráfica
-                miGrafica.data.labels = labels;
-                miGrafica.data.datasets[0].data = valores;
-                miGrafica.update(); // Refresca la gráfica
-            },
-            error: function (xhr, status, error) {
-                console.error('Error al obtener los datos:', error);
-            }
-        });
-    });
-</script>
+                                const labels = datos.map(d => d.mes); // Extrae los meses
+                                const valores = datos.map(d => d.cuantos); // Extrae los valores
+
+                                // Actualiza los datos de la gráfica
+                                miGrafica.data.labels = labels;
+                                miGrafica.data.datasets[0].data = valores;
+                                miGrafica.update(); // Refresca la gráfica
+                            },
+                            error: function (xhr, status, error) {
+                                console.error('Error al obtener los datos:', error);
+                            }
+                        });
+                    });
+                </script>

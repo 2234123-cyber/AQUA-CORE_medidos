@@ -32,6 +32,9 @@ namespace AQUA_CORE.Servicios.Compras
 
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<vencrecepcion> encrecepcion, string nombreEmpresa);
 
+        Task<List<vencrecepcion>> ObtenerListadovfechas(DateTime fechainicio, DateTime fechafinal);
+
+        Task<encrecepcion> ObtenerDetalle(int id);
     }
 
     public class RepositorioEncrecepcion : IRepositorioEncrecepcion
@@ -70,7 +73,7 @@ namespace AQUA_CORE.Servicios.Compras
                                     IDRecepcion = (int)reader["IDRecepcion"],
                                     Fecha = (DateTime)reader["Fecha"],
                                     Observacion = (string)reader["Observacion"],
-                                    Usuario = (int)reader["Usuario"],
+                                    Usuario = (string)reader["Usuario"],
                                     DocumentoFactura = (string)reader["DocumentoFactura"],
                                     Subtotal = (decimal)reader["Subtotal"],                                   
                                     IVA = (decimal)reader["IVA"],
@@ -164,49 +167,102 @@ namespace AQUA_CORE.Servicios.Compras
         }
 
 
+        //public async Task<int> CrearAsync(encrecepcion objencrecepcion)
+        //{
+        //    using (MySqlConnection connection = new MySqlConnection(connectionString))
+        //    {
+        //        await connection.OpenAsync();
+
+        //        string insertQuery = "INSERT INTO encrecepcion (Fecha, Observacion, Usuario, " +
+        //            "DocumentoFactura, Subtotal, IVA, Total, IDProveedor, IDMetodoPago, IDFormaPago, " +
+        //            "IDCondicionesPago, IDUsoCFDI, Status) VALUES (@Value2, @Value3, @Value4, @Value5, " +
+        //            "@Value6, @Value7, @Value8, @Value9, @Value10, @Value11, @Value12, @Value13, @Value14);";
+
+        //        using (var insertCommand = new MySqlCommand(insertQuery, connection))
+        //        {
+        //            insertCommand.Parameters.AddWithValue("@Value2", objencrecepcion.Fecha);
+        //            insertCommand.Parameters.AddWithValue("@Value3", objencrecepcion.Observacion);
+        //            insertCommand.Parameters.AddWithValue("@Value4", objencrecepcion.Usuario);
+        //            insertCommand.Parameters.AddWithValue("@Value5", objencrecepcion.DocumentoFactura);
+        //            insertCommand.Parameters.AddWithValue("@Value6", objencrecepcion.Subtotal);
+        //            insertCommand.Parameters.AddWithValue("@Value7", objencrecepcion.IVA);
+        //            insertCommand.Parameters.AddWithValue("@Value8", objencrecepcion.Total);
+        //            insertCommand.Parameters.AddWithValue("@Value9", objencrecepcion.IDProveedor);
+        //            insertCommand.Parameters.AddWithValue("@Value10", objencrecepcion.IDMetodoPago);
+        //            insertCommand.Parameters.AddWithValue("@Value11", objencrecepcion.IDFormaPago);
+        //            insertCommand.Parameters.AddWithValue("@Value12", objencrecepcion.IDCondicionesPago);
+        //            insertCommand.Parameters.AddWithValue("@Value13", objencrecepcion.IDUsoCFDI);
+        //            insertCommand.Parameters.AddWithValue("@Value14", objencrecepcion.Status);
+
+        //            // Ejecutar la inserción
+        //            await insertCommand.ExecuteNonQueryAsync();
+        //        }
+
+        //        // Recuperar el último ID insertado
+        //        using (var idCommand = new MySqlCommand("SELECT LAST_INSERT_ID();", connection))
+        //        {
+        //            var idrecepcion = Convert.ToInt32(await idCommand.ExecuteScalarAsync());
+        //            return idrecepcion;
+        //        }
+        //    }
+        //}
+
+
+
+
         public async Task<int> CrearAsync(encrecepcion objencrecepcion)
         {
-            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            try
             {
-                await connection.OpenAsync();
-
-                string insertQuery = "INSERT INTO encrecepcion ( Fecha, Observacion, Usuario, " +
-                    "DocumentoFactura,Subtotal,IVA,Total,IDProveedor,IDMetodoPago,IDFormaPago,IDCondicionesPago,IDUsoCFDI,Status) VALUES ( @Value2, @Value3, @Value4, @Value5,@Value6,@Value7,@Value8,@Value9,@Value10,@Value11,@Value12,@Value13,@Value14)";
-                // Agregar @values según sea el caso
-
-                using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
-                    //Reemplazar con el modelo recibido de acuerdo al caso
+                    await connection.OpenAsync();
 
-                    insertCommand.Parameters.AddWithValue("@Value2", objencrecepcion.Fecha);
-                    insertCommand.Parameters.AddWithValue("@Value3", objencrecepcion.Observacion);
-                    insertCommand.Parameters.AddWithValue("@Value4", objencrecepcion.Usuario);
-                    insertCommand.Parameters.AddWithValue("@Value5", objencrecepcion.DocumentoFactura);
-                    insertCommand.Parameters.AddWithValue("@Value6", objencrecepcion.Subtotal);
-                    insertCommand.Parameters.AddWithValue("@Value7", objencrecepcion.IVA);
-                    insertCommand.Parameters.AddWithValue("@Value8", objencrecepcion.Total);
-                    insertCommand.Parameters.AddWithValue("@Value9", objencrecepcion.IDProveedor);
-                    insertCommand.Parameters.AddWithValue("@Value10", objencrecepcion.IDMetodoPago);
-                    insertCommand.Parameters.AddWithValue("@Value11", objencrecepcion.IDFormaPago);
-                    insertCommand.Parameters.AddWithValue("@Value12", objencrecepcion.IDCondicionesPago);
-                    insertCommand.Parameters.AddWithValue("@Value13", objencrecepcion.IDUsoCFDI);
-                    insertCommand.Parameters.AddWithValue("@Value14", objencrecepcion.Status);
+                    string insertQuery = "INSERT INTO encrecepcion (Fecha, Observacion, Usuario, " +
+                        "DocumentoFactura, Subtotal, IVA, Total, IDProveedor, IDMetodoPago, IDFormaPago, " +
+                        "IDCondicionesPago, IDUsoCFDI, Status) VALUES (@Value2, @Value3, @Value4, @Value5, " +
+                        "@Value6, @Value7, @Value8, @Value9, @Value10, @Value11, @Value12, @Value13, @Value14);";
 
+                    using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                    {
+                        insertCommand.Parameters.AddWithValue("@Value2", objencrecepcion.Fecha);
+                        insertCommand.Parameters.AddWithValue("@Value3", objencrecepcion.Observacion);
+                        insertCommand.Parameters.AddWithValue("@Value4", objencrecepcion.Usuario);
+                        insertCommand.Parameters.AddWithValue("@Value5", objencrecepcion.DocumentoFactura);
+                        insertCommand.Parameters.AddWithValue("@Value6", objencrecepcion.Subtotal);
+                        insertCommand.Parameters.AddWithValue("@Value7", objencrecepcion.IVA);
+                        insertCommand.Parameters.AddWithValue("@Value8", objencrecepcion.Total);
+                        insertCommand.Parameters.AddWithValue("@Value9", objencrecepcion.IDProveedor);
+                        insertCommand.Parameters.AddWithValue("@Value10", objencrecepcion.IDMetodoPago);
+                        insertCommand.Parameters.AddWithValue("@Value11", objencrecepcion.IDFormaPago);
+                        insertCommand.Parameters.AddWithValue("@Value12", objencrecepcion.IDCondicionesPago);
+                        insertCommand.Parameters.AddWithValue("@Value13", objencrecepcion.IDUsoCFDI);
+                        insertCommand.Parameters.AddWithValue("@Value14", objencrecepcion.Status);
 
-                    //await insertCommand.ExecuteNonQueryAsync();
-                    // Ejecutar el comando y obtener el ID de la fila insertada
-                    var IDRecepcion = Convert.ToInt32(await insertCommand.ExecuteScalarAsync());
+                        // Ejecutar la inserción
+                        await insertCommand.ExecuteNonQueryAsync();
+                    }
 
-                    // Devolver el ID de la requisición insertada
-                    return IDRecepcion;
+                    // Recuperar el último ID insertado
+                    using (var idCommand = new MySqlCommand("SELECT LAST_INSERT_ID();", connection))
+                    {
+                        var idrecepcion = Convert.ToInt32(await idCommand.ExecuteScalarAsync());
+                        return idrecepcion;
+                    }
                 }
-
-
             }
+            catch (Exception ex)
+            {
+                // Log de error (opcional, si tienes un sistema de logs)
+                Console.WriteLine($"Error en CrearAsync: {ex.Message}");
 
+                // Opcionalmente puedes lanzar la excepción para manejarla en un nivel superior
+                throw new Exception("Error al crear la recepción en la base de datos.", ex);
+            }
         }
 
-    
+
+
         public async Task<encrecepcion> ObtenerDetalleAsync(int id)
         {
             encrecepcion Detalle = null;
@@ -233,7 +289,7 @@ namespace AQUA_CORE.Servicios.Compras
                                     IDRecepcion = reader["IDRecepcion"] != DBNull.Value ? (int)reader["IDRecepcion"] : 0,
                                     Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue,
                                     Observacion = reader["Observacion"] != DBNull.Value ? (string)reader["Observacion"] : string.Empty,
-                                    Usuario = reader["Usuario"] != DBNull.Value ? (int)reader["Usuario"] : 0,
+                                    //Usuario = reader["Usuario"] != DBNull.Value ? (string)reader["Usuario"] : 0,
                                     DocumentoFactura = reader["DocumentoFactura"] != DBNull.Value ? (string)reader["DocumentoFactura"] : string.Empty,
                                     Subtotal = reader["Subtotal"] != DBNull.Value ? (decimal)reader["Subtotal"] : 0m,
                                     IVA = reader["IVA"] != DBNull.Value ? (decimal)reader["IVA"] : 0m,
@@ -308,6 +364,7 @@ namespace AQUA_CORE.Servicios.Compras
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
+                        updateCommand.Parameters.AddWithValue("@Value1", objencrecepcion.IDRecepcion);
 
                         updateCommand.Parameters.AddWithValue("@Value2", objencrecepcion.Fecha);
                         updateCommand.Parameters.AddWithValue("@Value3", objencrecepcion.Observacion);
@@ -392,8 +449,21 @@ namespace AQUA_CORE.Servicios.Compras
                             {
                                 orden = new encrecepcion
                                 {
-                                    IDRecepcion = (int)reader["IDRecepcion"]
-                                    // Mapea las demás propiedades
+                                    IDRecepcion = reader["idrecepcion"] != DBNull.Value ? (int)reader["idrecepcion"] : 0, // Valor por defecto 0 para int
+                                    Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue, // Valor por defecto para fechas
+                                    IDProveedor = reader["IDProveedor"] != DBNull.Value ? (int)reader["IDProveedor"] : 0, // Valor por defecto vacío para strings
+                                    IDFormaPago = reader["IDFormaPago"] != DBNull.Value ? (int)reader["IDFormaPago"] : 0,
+                                    Observacion = reader["Observacion"] != DBNull.Value ? (string)reader["Observacion"] : string.Empty,
+                                    Subtotal = reader["Subtotal"] != DBNull.Value ? (decimal)reader["Subtotal"] : 0, // Valor por defecto 0 para decimal
+                                    IVA = reader["IVA"] != DBNull.Value ? (decimal)reader["IVA"] : 0,
+                                    Total = reader["Total"] != DBNull.Value ? (decimal)reader["Total"] : 0,
+                                    IDMetodoPago = reader["IDMetodoPago"] != DBNull.Value ? (int)reader["IDMetodoPago"] : 0,
+                                    IDCondicionesPago = reader["IDCondicionesPago"] != DBNull.Value ? (int)reader["IDCondicionesPago"] : 0,
+                                    Status = reader["Status"] != DBNull.Value ? (string)reader["Status"] : string.Empty,
+                                    Usuario = reader["Usuario"] != DBNull.Value ? (string)reader["Usuario"] : string.Empty,
+                                    DocumentoFactura = reader["documentofactura"] != DBNull.Value ? (string)reader["documentofactura"] : string.Empty,
+                                    IDUsoCFDI = reader["IDUsoCFDI"] != DBNull.Value ? (int)reader["IDUsoCFDI"] : 0
+
                                 };
                             }
                         }
@@ -408,6 +478,58 @@ namespace AQUA_CORE.Servicios.Compras
             return orden;
         }
 
+
+        public async Task<encrecepcion> ObtenerDetalle(int id)
+        {
+            encrecepcion encrequi = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM encrecepcion WHERE IDRecepcion = @Value1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Value1", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                encrequi = new encrecepcion
+
+                                {
+                                    IDRecepcion = (int)reader["IDRecepcion"],
+                                    Fecha = (DateTime)reader["Fecha"],
+                                    Observacion = (string)reader["Observacion"],
+                                    Usuario = (string)reader["Usuario"],
+                                    DocumentoFactura = (string)reader["DocumentoFactura"],
+                                    Subtotal = (decimal)reader["Subtotal"],
+                                    IVA = (decimal)reader["IVA"],
+                                    Total = (decimal)reader["Total"],
+                                    IDProveedor = (int)reader["IDProveedor"],
+                                    IDMetodoPago = (int)reader["IDMetodoPago"],
+                                    IDFormaPago = (int)reader["IDFormaPago"],
+                                    IDCondicionesPago = (int)reader["IDCondicionesPago"],
+                                    IDUsoCFDI = (int)reader["IDUsoCFDI"],
+                                    Status = (string)reader["Status"]
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de ruta: {ex.Message}");
+            }
+
+            return encrequi;
+        }
 
 
 
@@ -478,7 +600,7 @@ namespace AQUA_CORE.Servicios.Compras
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vdetrecepcion WHERE idrecepcion =" + id;
+                    string selectQuery = "SELECT * FROM vdetrecepcion WHERE iddetrecepcion =" + id;
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
                         using (var reader = await selectCommand.ExecuteReaderAsync())
@@ -500,7 +622,6 @@ namespace AQUA_CORE.Servicios.Compras
                                     importeiva = reader.GetDecimal(reader.GetOrdinal("importeiva")),
                                     importetotal = reader.GetDecimal(reader.GetOrdinal("importetotal")),
                                     nota = (string)reader["nota"],
-                                    almacen = (string)reader["almacen"],
                                     suministro = reader.GetDecimal(reader.GetOrdinal("suministro")),
                                     status = (string)reader["status"]
 
@@ -627,6 +748,68 @@ namespace AQUA_CORE.Servicios.Compras
                 throw new Exception("Error al generar el catálogo de Recepción en Excel", ex);
             }
         }
+
+
+
+
+        public async Task<List<vencrecepcion>> ObtenerListadovfechas(DateTime fechainicio, DateTime fechafinal)
+        {
+
+            List<vencrecepcion> listado = new List<vencrecepcion>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vencrecepcion where fecha >= @fechainicio AND fecha < DATE_ADD(@fechafinal, INTERVAL 1 DAY)  order by fecha, idrecepcion ";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@fechainicio", fechainicio);
+                        selectCommand.Parameters.AddWithValue("@fechafinal", fechafinal);
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                vencrecepcion compra = new vencrecepcion
+                                {
+                                    idrecepcion = reader.IsDBNull(reader.GetOrdinal("idrecepcion")) ? 0 : (int)reader["idrecepcion"],
+                                    Fecha = (DateTime)reader["Fecha"],
+                                    Observacion = reader.IsDBNull(reader.GetOrdinal("Observacion")) ? string.Empty : (string)reader["Observacion"],
+                                    Usuario = reader.IsDBNull(reader.GetOrdinal("Usuario")) ? string.Empty : (string)reader["Usuario"],
+                                    documentofactura = reader.IsDBNull(reader.GetOrdinal("documentofactura")) ? string.Empty : (string)reader["documentofactura"],
+                                    Subtotal = reader.IsDBNull(reader.GetOrdinal("Subtotal")) ? 0 : reader.GetDecimal(reader.GetOrdinal("Subtotal")),
+                                    IVA = reader.IsDBNull(reader.GetOrdinal("IVA")) ? 0 : reader.GetDecimal(reader.GetOrdinal("IVA")),
+                                    Total = reader.IsDBNull(reader.GetOrdinal("Total")) ? 0 : reader.GetDecimal(reader.GetOrdinal("Total")),
+                                    Proveedor = reader.IsDBNull(reader.GetOrdinal("Proveedor")) ? string.Empty : (string)reader["Proveedor"],
+                                    MetodoPago = reader.IsDBNull(reader.GetOrdinal("MetodoPago")) ? string.Empty : (string)reader["MetodoPago"],
+                                    FormaPago = reader.IsDBNull(reader.GetOrdinal("FormaPago")) ? string.Empty : (string)reader["FormaPago"],
+                                    CondicionesPago = reader.IsDBNull(reader.GetOrdinal("CondicionesPago")) ? string.Empty : (string)reader["CondicionesPago"],
+                                    UsoCFDI = reader.IsDBNull(reader.GetOrdinal("UsoCFDI")) ? string.Empty : (string)reader["UsoCFDI"],
+                                    Status = reader.IsDBNull(reader.GetOrdinal("Status")) ? string.Empty : (string)reader["Status"]
+
+
+
+                                };
+
+                                listado.Add(compra);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+
+
 
 
     }

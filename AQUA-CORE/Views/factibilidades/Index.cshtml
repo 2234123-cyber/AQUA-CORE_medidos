@@ -13,6 +13,13 @@
                 <a asp-action="PedirFechas" class="btn btn-outline-warning">Imprimir Listado</a>
                 <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
             </p>
+            <form action="Index" method="get">
+                <div>
+                    Buscar :
+                    <input name="searchstring" id="searchsrtring" type="text" value="@ViewBag.searchstring" />
+                    <button type="submit">Buscar</button>
+                </div>
+            </form>
 
                 <table class="table" style="width: 100%;">
                     <thead class="table-dark">

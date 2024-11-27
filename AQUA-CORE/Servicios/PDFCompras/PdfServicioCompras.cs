@@ -14,7 +14,7 @@ using iText.Kernel.Events;
 using iText.Kernel.Geom;
 using AQUA_CORE.Controllers;
 using AQUA_CORE.Models.Clientes;
-using AQUA_CORE.Models.Solicitud;
+
 using AQUA_CORE.Models.Compras;
 using Microsoft.AspNetCore.Components;
 using OfficeOpenXml;
@@ -126,6 +126,9 @@ namespace AQUA_CORE.Servicios
 
                     // Agregar totales de la requisición
                     AddTotalesContent(document, requisicion);
+
+                    // Agregar información adicional
+                    AddObservacionesContent(document, requisicion);
                 }
 
                 pdf.AddEventHandler(PdfDocumentEvent.END_PAGE, new FooterEventHandler(document, font, 10));
@@ -179,6 +182,9 @@ namespace AQUA_CORE.Servicios
 
                     // Agregar totales de la requisición
                     AddTotalesContent(document, compra);
+
+                    // Agregar información adicional
+                    AddObservacionesContent(document, compra);
                 }
 
                 pdf.AddEventHandler(PdfDocumentEvent.END_PAGE, new FooterEventHandler(document, font, 10));
@@ -188,10 +194,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-
-
-
-
+      
         public async Task<byte[]> CreatePdfRecepcion(List<vencrecepcion> recepciones, List<vdetrecepcion> detrecep)
         {
             using (MemoryStream ms = new MemoryStream())
@@ -237,6 +240,9 @@ namespace AQUA_CORE.Servicios
 
                     // Agregar totales de la requisición
                     AddTotalesContent(document, recep);
+
+                    // Agregar información adicional
+                    AddObservacionesContent(document, recep);
                 }
 
                 pdf.AddEventHandler(PdfDocumentEvent.END_PAGE, new FooterEventHandler(document, font, 10));
@@ -291,6 +297,9 @@ namespace AQUA_CORE.Servicios
 
                     // Agregar totales de la devolucion
                     AddTotalesDevolucionContent(document, devolucion);
+
+                    // Agregar información adicional
+                    AddObservacionesContent(document, devolucion);
                 }
 
                 pdf.AddEventHandler(PdfDocumentEvent.END_PAGE, new FooterEventHandler(document, font, 10));
@@ -406,8 +415,59 @@ namespace AQUA_CORE.Servicios
             document.Add(divTit);
 
         }
-        
-       
+
+
+        private string ConvertirImporteALetra(decimal importe)
+        {
+            if (importe <= 0) return "CERO PESOS";
+
+            // Convertimos el número a letras
+            var entero = (int)Math.Floor(importe);
+            var decimales = (int)((importe - entero) * 100);
+
+            return $"{ConvertirNumeroALetra(entero).ToUpper()} PESOS {decimales:D2}/100";
+        }
+
+        private string ConvertirNumeroALetra(int numero)
+        {
+            string[] unidades = { "", "UNO", "DOS", "TRES", "CUATRO", "CINCO", "SEIS", "SIETE", "OCHO", "NUEVE" };
+            string[] decenas = { "", "DIEZ", "VEINTE", "TREINTA", "CUARENTA", "CINCUENTA", "SESENTA", "SETENTA", "OCHENTA", "NOVENTA" };
+            string[] especiales = { "DIEZ", "ONCE", "DOCE", "TRECE", "CATORCE", "QUINCE", "DIECI", "VEINTI", "VEINTI" };
+            string[] centenas = { "", "CIENTO", "DOSCIENTOS", "TRESCIENTOS", "CUATROCIENTOS", "QUINIENTOS", "SEISCIENTOS", "SETECIENTOS", "OCHOCIENTOS", "NOVECIENTOS" };
+
+            if (numero == 100) return "CIEN";
+            if (numero == 0) return "CERO";
+
+            string letras = "";
+            if (numero >= 1000)
+            {
+                int miles = numero / 1000;
+                letras += (miles > 1 ? ConvertirNumeroALetra(miles) : "") + " MIL ";
+                numero %= 1000;
+            }
+            if (numero >= 100)
+            {
+                int centenasIndex = numero / 100;
+                letras += centenas[centenasIndex] + " ";
+                numero %= 100;
+            }
+            if (numero >= 10 && numero < 20)
+            {
+                letras += especiales[numero - 10] + " ";
+                return letras.Trim();
+            }
+            else if (numero >= 20)
+            {
+                int decenasIndex = numero / 10;
+                letras += decenas[decenasIndex] + (numero % 10 != 0 ? " Y " : "") + unidades[numero % 10] + " ";
+            }
+            else
+            {
+                letras += unidades[numero] + " ";
+            }
+
+            return letras.Trim();
+        }
 
         private void AddProveedoresContent(Document document, List<vproveedor> proveedorList)
         {
@@ -577,26 +637,81 @@ namespace AQUA_CORE.Servicios
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
             float fontSize9 = 9;
 
-            // Espacio para evitar superposición con el contenido anterior
-            document.Add(new Paragraph("\n").SetFontSize(12));
+            // Convertir el importe total en letras
+            string importeEnLetra = ConvertirImporteALetra(requisicion.Total);
 
-            // Párrafo para el Subtotal
-            Paragraph subtotalParagraph = new Paragraph("Subtotal: " + requisicion.Subtotal.ToString("C")).SetFont(font).SetFontSize(fontSize9)
-                .SetTextAlignment(TextAlignment.RIGHT) // Alineado a la derecha
-                .SetBold();
-            document.Add(subtotalParagraph);
+            // Crear una tabla con dos columnas
+            Table table = new Table(2).UseAllAvailableWidth();
 
-           
-            Paragraph ivaParagraph = new Paragraph("IVA: " + requisicion.IVA.ToString("C")).SetFont(font).SetFontSize(fontSize9).SetTextAlignment(TextAlignment.RIGHT).SetBold();
-            document.Add(ivaParagraph);
+            // Columna izquierda: Importe en letra con título en negrita
+            Cell cellImporteLetra = new Cell()
+                .Add(new Paragraph().Add(new Text("IMPORTE CON LETRA: ").SetFont(font).SetFontSize(fontSize9).SetBold()).Add(new Text(importeEnLetra.ToUpper()).SetFont(font).SetFontSize(fontSize9)))
+                .SetBorder(Border.NO_BORDER)
+                .SetTextAlignment(TextAlignment.LEFT);
 
-         
-            Paragraph totalParagraph = new Paragraph("Total: " + requisicion.Total.ToString("C")).SetFont(font).SetFontSize(fontSize9).SetTextAlignment(TextAlignment.RIGHT).SetBold();
-            document.Add(totalParagraph);
+            // Columna derecha: Subtotal, IVA, y Total 
+            Cell cellTotales = new Cell()
+                .Add(new Paragraph()
+                    .Add(new Text("Subtotal: ").SetFont(font).SetFontSize(fontSize9).SetBold()) // Título en negrita
+                    .Add(new Text(requisicion.Subtotal.ToString("C")).SetFont(font).SetFontSize(fontSize9))) // Valor normal
+                .Add(new Paragraph()
+                    .Add(new Text("IVA: ").SetFont(font).SetFontSize(fontSize9).SetBold())
+                    .Add(new Text(requisicion.IVA.ToString("C")).SetFont(font).SetFontSize(fontSize9)))
+                .Add(new Paragraph()
+                    .Add(new Text("Total: ").SetFont(font).SetFontSize(fontSize9).SetBold())
+                    .Add(new Text(requisicion.Total.ToString("C")).SetFont(font).SetFontSize(fontSize9)))
+                .SetBorder(Border.NO_BORDER)
+                .SetTextAlignment(TextAlignment.RIGHT);
+
+            // Agregar las celdas a la tabla
+            table.AddCell(cellImporteLetra);
+            table.AddCell(cellTotales);
+
+            // Añadir la tabla al documento
+            document.Add(table);
 
             // Espacio adicional al final
             document.Add(new Paragraph("\n").SetFontSize(12));
         }
+
+
+
+        private void AddObservacionesContent(Document document, VEncrequisicion requisicion)
+        {
+            // Crear tabla para Observaciones, Autoriza y Solicitante
+            Table table = new Table(new float[] { 1, 1, 1 });
+            table.SetWidth(UnitValue.CreatePercentValue(100));
+
+            // Celda de Observaciones
+            Cell observacionesCell = new Cell(1, 3) // Colspan 3 para que ocupe toda la fila
+                .Add(new Paragraph("OBSERVACIONES:").SetBold().SetFontSize(10)).Add(new Paragraph(requisicion.Observacion ?? "").SetFontSize(10));
+            observacionesCell.SetBorder(Border.NO_BORDER);
+            table.AddCell(observacionesCell);
+
+            // Añadir un espacio adicional entre Observaciones y la fila de Autoriza/ Solicitante
+            table.AddCell(new Cell(1, 3).Add(new Paragraph("\n")).SetBorder(Border.NO_BORDER));
+
+            // Fila para Autoriza y Solicitante
+            Cell autorizaCell = new Cell()
+                .Add(new Paragraph("AUTORIZA").SetBold().SetFontSize(10)).SetTextAlignment(TextAlignment.CENTER);
+            autorizaCell.SetBorder(Border.NO_BORDER);
+            table.AddCell(autorizaCell);
+
+            // Celda en blanco para espacio entre Autoriza y Solicitante
+            Cell emptyCell = new Cell().SetBorder(Border.NO_BORDER);
+            table.AddCell(emptyCell);
+
+            // Celda de Solicitante
+            Cell solicitanteCell = new Cell()
+                .Add(new Paragraph("SOLICITANTE").SetBold().SetFontSize(10)).SetTextAlignment(TextAlignment.CENTER);
+            solicitanteCell.SetBorder(Border.NO_BORDER);
+            table.AddCell(solicitanteCell);
+
+
+            document.Add(table);
+        }
+
+
 
 
 
@@ -712,33 +827,87 @@ namespace AQUA_CORE.Servicios
 
         }
 
-
         private void AddTotalesContent(Document document, Vencordencompra compra)
         {
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
             float fontSize9 = 9;
 
-            // Espacio para evitar superposición con el contenido anterior
-            document.Add(new Paragraph("\n").SetFontSize(12));
+            // Convertir el importe total en letras
+            string importeEnLetra = ConvertirImporteALetra(compra.Total);
 
-            // Párrafo para el Subtotal
-            Paragraph subtotalParagraph = new Paragraph("Subtotal: " + compra.Subtotal.ToString("C")).SetFont(font).SetFontSize(fontSize9)
-                .SetTextAlignment(TextAlignment.RIGHT) // Alineado a la derecha
-                .SetBold();
-            document.Add(subtotalParagraph);
+            // Crear una tabla con dos columnas
+            Table table = new Table(2).UseAllAvailableWidth();
 
+            // Columna izquierda: Importe en letra con título en negrita
+            Cell cellImporteLetra = new Cell()
+                .Add(new Paragraph()
+                    .Add(new Text("IMPORTE CON LETRA: ").SetFont(font).SetFontSize(fontSize9).SetBold())
+                    .Add(new Text(importeEnLetra.ToUpper()).SetFont(font).SetFontSize(fontSize9))) 
+                .SetBorder(Border.NO_BORDER)
+                .SetTextAlignment(TextAlignment.LEFT);
 
-            Paragraph ivaParagraph = new Paragraph("IVA: " + compra.IVA.ToString("C")).SetFont(font).SetFontSize(fontSize9).SetTextAlignment(TextAlignment.RIGHT).SetBold();
-            document.Add(ivaParagraph);
+            // Columna derecha: Subtotal, IVA, y Total 
+            Cell cellTotales = new Cell()
+                .Add(new Paragraph()
+                    .Add(new Text("Subtotal: ").SetFont(font).SetFontSize(fontSize9).SetBold()) // Título en negrita
+                    .Add(new Text(compra.Subtotal.ToString("C")).SetFont(font).SetFontSize(fontSize9))) // Valor normal
+                .Add(new Paragraph()
+                    .Add(new Text("IVA: ").SetFont(font).SetFontSize(fontSize9).SetBold()) 
+                    .Add(new Text(compra.IVA.ToString("C")).SetFont(font).SetFontSize(fontSize9))) 
+                .Add(new Paragraph()
+                    .Add(new Text("Total: ").SetFont(font).SetFontSize(fontSize9).SetBold()) 
+                    .Add(new Text(compra.Total.ToString("C")).SetFont(font).SetFontSize(fontSize9))) 
+                .SetBorder(Border.NO_BORDER)
+                .SetTextAlignment(TextAlignment.RIGHT);
 
+            // Agregar las celdas a la tabla
+            table.AddCell(cellImporteLetra);
+            table.AddCell(cellTotales);
 
-            Paragraph totalParagraph = new Paragraph("Total: " + compra.Total.ToString("C")).SetFont(font).SetFontSize(fontSize9).SetTextAlignment(TextAlignment.RIGHT).SetBold();
-            document.Add(totalParagraph);
+            // Añadir la tabla al documento
+            document.Add(table);
 
             // Espacio adicional al final
             document.Add(new Paragraph("\n").SetFontSize(12));
         }
 
+
+
+        private void AddObservacionesContent(Document document, Vencordencompra compra)
+        {
+            // Crear tabla para Observaciones, Autoriza y Solicitante
+            Table table = new Table(new float[] { 1, 1, 1 });
+            table.SetWidth(UnitValue.CreatePercentValue(100));
+
+            // Celda de Observaciones
+            Cell observacionesCell = new Cell(1, 3) // Colspan 3 para que ocupe toda la fila
+                .Add(new Paragraph("OBSERVACIONES:").SetBold().SetFontSize(10)).Add(new Paragraph(compra.Observacion ?? "")
+                .SetFontSize(10));
+            observacionesCell.SetBorder(Border.NO_BORDER);
+            table.AddCell(observacionesCell);
+
+            // Añadir un espacio adicional entre Observaciones y la fila de Autoriza/ Solicitante
+             table.AddCell(new Cell(1, 3).Add(new Paragraph("\n")).SetBorder(Border.NO_BORDER));
+
+            // Fila para Autoriza y Solicitante
+            Cell autorizaCell = new Cell()
+                .Add(new Paragraph("AUTORIZA").SetBold().SetFontSize(10)).SetTextAlignment(TextAlignment.CENTER);
+            autorizaCell.SetBorder(Border.NO_BORDER);
+            table.AddCell(autorizaCell);
+
+            // Celda en blanco para espacio entre Autoriza y Solicitante
+            Cell emptyCell = new Cell().SetBorder(Border.NO_BORDER);
+            table.AddCell(emptyCell);
+
+            // Celda de Solicitante
+            Cell solicitanteCell = new Cell()
+                .Add(new Paragraph("SOLICITANTE").SetBold().SetFontSize(10)).SetTextAlignment(TextAlignment.CENTER);
+            solicitanteCell.SetBorder(Border.NO_BORDER);
+            table.AddCell(solicitanteCell);
+
+           
+            document.Add(table);
+        }
 
 
 
@@ -857,27 +1026,80 @@ namespace AQUA_CORE.Servicios
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
             float fontSize9 = 9;
 
-            // Espacio para evitar superposición con el contenido anterior
-            document.Add(new Paragraph("\n").SetFontSize(12));
+            // Convertir el importe total en letras
+            string importeEnLetra = ConvertirImporteALetra(recepcion.Total);
 
-            // Párrafo para el Subtotal
-            Paragraph subtotalParagraph = new Paragraph("Subtotal: " + recepcion.Subtotal.ToString("C")).SetFont(font).SetFontSize(fontSize9)
-                .SetTextAlignment(TextAlignment.RIGHT) // Alineado a la derecha
-                .SetBold();
-            document.Add(subtotalParagraph);
+            // Crear una tabla con dos columnas
+            Table table = new Table(2).UseAllAvailableWidth();
 
+            // Columna izquierda: Importe en letra con título en negrita
+            Cell cellImporteLetra = new Cell()
+                .Add(new Paragraph()
+                    .Add(new Text("IMPORTE CON LETRA: ").SetFont(font).SetFontSize(fontSize9).SetBold())
+                    .Add(new Text(importeEnLetra.ToUpper()).SetFont(font).SetFontSize(fontSize9)))
+                .SetBorder(Border.NO_BORDER)
+                .SetTextAlignment(TextAlignment.LEFT);
 
-            Paragraph ivaParagraph = new Paragraph("IVA: " + recepcion.IVA.ToString("C")).SetFont(font).SetFontSize(fontSize9).SetTextAlignment(TextAlignment.RIGHT).SetBold();
-            document.Add(ivaParagraph);
+            // Columna derecha: Subtotal, IVA, y Total 
+            Cell cellTotales = new Cell()
+                .Add(new Paragraph()
+                    .Add(new Text("Subtotal: ").SetFont(font).SetFontSize(fontSize9).SetBold()) // Título en negrita
+                    .Add(new Text(recepcion.Subtotal.ToString("C")).SetFont(font).SetFontSize(fontSize9))) // Valor normal
+                .Add(new Paragraph()
+                    .Add(new Text("IVA: ").SetFont(font).SetFontSize(fontSize9).SetBold())
+                    .Add(new Text(recepcion.IVA.ToString("C")).SetFont(font).SetFontSize(fontSize9)))
+                .Add(new Paragraph()
+                    .Add(new Text("Total: ").SetFont(font).SetFontSize(fontSize9).SetBold())
+                    .Add(new Text(recepcion.Total.ToString("C")).SetFont(font).SetFontSize(fontSize9)))
+                .SetBorder(Border.NO_BORDER)
+                .SetTextAlignment(TextAlignment.RIGHT);
 
+            // Agregar las celdas a la tabla
+            table.AddCell(cellImporteLetra);
+            table.AddCell(cellTotales);
 
-            Paragraph totalParagraph = new Paragraph("Total: " + recepcion.Total.ToString("C")).SetFont(font).SetFontSize(fontSize9).SetTextAlignment(TextAlignment.RIGHT).SetBold();
-            document.Add(totalParagraph);
+            // Añadir la tabla al documento
+            document.Add(table);
 
             // Espacio adicional al final
             document.Add(new Paragraph("\n").SetFontSize(12));
         }
 
+
+        private void AddObservacionesContent(Document document, vencrecepcion recepcion)
+        {
+            // Crear tabla para Observaciones, Autoriza y Solicitante
+            Table table = new Table(new float[] { 1, 1, 1 });
+            table.SetWidth(UnitValue.CreatePercentValue(100));
+
+            // Celda de Observaciones
+            Cell observacionesCell = new Cell(1, 3) // Colspan 3 para que ocupe toda la fila
+                .Add(new Paragraph("OBSERVACIONES:").SetBold().SetFontSize(10)).Add(new Paragraph(recepcion.Observacion ?? "").SetFontSize(10));
+            observacionesCell.SetBorder(Border.NO_BORDER);
+            table.AddCell(observacionesCell);
+
+            // Añadir un espacio adicional entre Observaciones y la fila de Autoriza/ Solicitante
+            table.AddCell(new Cell(1, 3).Add(new Paragraph("\n")).SetBorder(Border.NO_BORDER));
+
+            // Fila para Autoriza y Solicitante
+            Cell autorizaCell = new Cell()
+                .Add(new Paragraph("AUTORIZA").SetBold().SetFontSize(10)).SetTextAlignment(TextAlignment.CENTER);
+            autorizaCell.SetBorder(Border.NO_BORDER);
+            table.AddCell(autorizaCell);
+
+            // Celda en blanco para espacio entre Autoriza y Solicitante
+            Cell emptyCell = new Cell().SetBorder(Border.NO_BORDER);
+            table.AddCell(emptyCell);
+
+            // Celda de Solicitante
+            Cell solicitanteCell = new Cell()
+                .Add(new Paragraph("SOLICITANTE").SetBold().SetFontSize(10)).SetTextAlignment(TextAlignment.CENTER);
+            solicitanteCell.SetBorder(Border.NO_BORDER);
+            table.AddCell(solicitanteCell);
+
+
+            document.Add(table);
+        }
 
 
 
@@ -999,25 +1221,78 @@ namespace AQUA_CORE.Servicios
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
             float fontSize9 = 9;
 
-            // Espacio para evitar superposición con el contenido anterior
-            document.Add(new Paragraph("\n").SetFontSize(12));
+            // Convertir el importe total en letras
+            string importeEnLetra = ConvertirImporteALetra(devolucion.Total);
 
-            // Párrafo para el Subtotal
-            Paragraph subtotalParagraph = new Paragraph("Subtotal: " + devolucion.Subtotal.ToString("C")).SetFont(font).SetFontSize(fontSize9)
-                .SetTextAlignment(TextAlignment.RIGHT) // Alineado a la derecha
-                .SetBold();
-            document.Add(subtotalParagraph);
+            // Crear una tabla con dos columnas
+            Table table = new Table(2).UseAllAvailableWidth();
 
+            // Columna izquierda: Importe en letra con título en negrita
+            Cell cellImporteLetra = new Cell()
+                .Add(new Paragraph()
+                    .Add(new Text("IMPORTE CON LETRA: ").SetFont(font).SetFontSize(fontSize9).SetBold())
+                    .Add(new Text(importeEnLetra.ToUpper()).SetFont(font).SetFontSize(fontSize9)))
+                .SetBorder(Border.NO_BORDER)
+                .SetTextAlignment(TextAlignment.LEFT);
 
-            Paragraph ivaParagraph = new Paragraph("IVA: " + devolucion.IVA.ToString("C")).SetFont(font).SetFontSize(fontSize9).SetTextAlignment(TextAlignment.RIGHT).SetBold();
-            document.Add(ivaParagraph);
+            // Columna derecha: Subtotal, IVA, y Total 
+            Cell cellTotales = new Cell()
+                .Add(new Paragraph()
+                    .Add(new Text("Subtotal: ").SetFont(font).SetFontSize(fontSize9).SetBold()) // Título en negrita
+                    .Add(new Text(devolucion.Subtotal.ToString("C")).SetFont(font).SetFontSize(fontSize9))) // Valor normal
+                .Add(new Paragraph()
+                    .Add(new Text("IVA: ").SetFont(font).SetFontSize(fontSize9).SetBold())
+                    .Add(new Text(devolucion.IVA.ToString("C")).SetFont(font).SetFontSize(fontSize9)))
+                .Add(new Paragraph()
+                    .Add(new Text("Total: ").SetFont(font).SetFontSize(fontSize9).SetBold())
+                    .Add(new Text(devolucion.Total.ToString("C")).SetFont(font).SetFontSize(fontSize9)))
+                .SetBorder(Border.NO_BORDER)
+                .SetTextAlignment(TextAlignment.RIGHT);
 
+            // Agregar las celdas a la tabla
+            table.AddCell(cellImporteLetra);
+            table.AddCell(cellTotales);
 
-            Paragraph totalParagraph = new Paragraph("Total: " + devolucion.Total.ToString("C")).SetFont(font).SetFontSize(fontSize9).SetTextAlignment(TextAlignment.RIGHT).SetBold();
-            document.Add(totalParagraph);
+            // Añadir la tabla al documento
+            document.Add(table);
 
             // Espacio adicional al final
             document.Add(new Paragraph("\n").SetFontSize(12));
+        }
+
+        private void AddObservacionesContent(Document document, vencdevolucion devolucion)
+        {
+            // Crear tabla para Observaciones, Autoriza y Solicitante
+            Table table = new Table(new float[] { 1, 1, 1 });
+            table.SetWidth(UnitValue.CreatePercentValue(100));
+
+            // Celda de Observaciones
+            Cell observacionesCell = new Cell(1, 3) // Colspan 3 para que ocupe toda la fila
+                .Add(new Paragraph("OBSERVACIONES:").SetBold().SetFontSize(10)).Add(new Paragraph(devolucion.Observacion ?? "").SetFontSize(10));
+            observacionesCell.SetBorder(Border.NO_BORDER);
+            table.AddCell(observacionesCell);
+
+            // Añadir un espacio adicional entre Observaciones y la fila de Autoriza/ Solicitante
+            table.AddCell(new Cell(1, 3).Add(new Paragraph("\n")).SetBorder(Border.NO_BORDER));
+
+            // Fila para Autoriza y Solicitante
+            Cell autorizaCell = new Cell()
+                .Add(new Paragraph("AUTORIZA").SetBold().SetFontSize(10)).SetTextAlignment(TextAlignment.CENTER);
+            autorizaCell.SetBorder(Border.NO_BORDER);
+            table.AddCell(autorizaCell);
+
+            // Celda en blanco para espacio entre Autoriza y Solicitante
+            Cell emptyCell = new Cell().SetBorder(Border.NO_BORDER);
+            table.AddCell(emptyCell);
+
+            // Celda de Solicitante
+            Cell solicitanteCell = new Cell()
+                .Add(new Paragraph("SOLICITANTE").SetBold().SetFontSize(10)).SetTextAlignment(TextAlignment.CENTER);
+            solicitanteCell.SetBorder(Border.NO_BORDER);
+            table.AddCell(solicitanteCell);
+
+
+            document.Add(table);
         }
 
 

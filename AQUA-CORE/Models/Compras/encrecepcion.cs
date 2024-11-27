@@ -19,10 +19,10 @@ namespace AQUA_CORE.Models.Compras
         public string? Observacion { get; set; }
 
         [Required(ErrorMessage = "El campo Usuario es requerido")]
-        public int Usuario { get; set; }
+        public string Usuario { get; set; }
 
         [Display(Name = "Documento Factura")]
-        public string DocumentoFactura { get; set; }
+        public string? DocumentoFactura { get; set; }
 
         [Required(ErrorMessage = "El campo Subtotal es requerido")]
        
@@ -82,7 +82,7 @@ namespace AQUA_CORE.Models.Compras
         public string Usuario { get; set; }
 
         [Display(Name = "Documento Factura")]
-        public string documentofactura { get; set; }
+        public string? documentofactura { get; set; }
 
         [Required(ErrorMessage = "El campo Subtotal es requerido")]
 

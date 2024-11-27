@@ -29,6 +29,11 @@ using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 using AQUA_CORE.Servicios.Inventario;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
+using AQUA_CORE.ViewsModels;
+using iText.IO.Font.Constants;
+using iText.Kernel.Font;
+using SIAAPI.Reportes;
+
 namespace AQUA_CORE.Controllers
 {
     public class EncOrdenCompraController : Controller
@@ -54,6 +59,7 @@ namespace AQUA_CORE.Controllers
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
         private readonly IPdfServicioCompras _pdfService;
         private readonly IRepositorioMotivoCancelaciones _repositorioMotivoCancelaciones;
+        private readonly IRepositorioOrdenCompraRequisicion _repositorioOrdenCompraRequisicion;
 
         public EncOrdenCompraController(IRepositorioProveedores RepositorioProveedor, IRepositorioencordencompra Repositorioencordencompra, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion Repositoriodetrequisicion,
             IRepositorioCarritoC RepositorioCarritoC, IRepositoriodetordencompra Repositoriodetordencompra, 
@@ -61,7 +67,7 @@ namespace AQUA_CORE.Controllers
             IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioResumenT repositorioTotales, 
             IRepositorioConceptos repositorioConceptos, IRepositorioCarritoRequi repositorioCarritoR, IRepositorioInventario repositorioInventario, IRepositorioMovimientosKardex movimientosKardex, 
             IRepositorioFolioCompras repositorioFolioCompras, IRepositorioElementosOC repositorioElementosOC,
-            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCompras pdfService, IRespositorioDatosEmpresa datosEmpresaService, IRepositorioMotivoCancelaciones RepositorioMotivoCancelaciones)
+            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCompras pdfService, IRespositorioDatosEmpresa datosEmpresaService, IRepositorioMotivoCancelaciones RepositorioMotivoCancelaciones, IRepositorioOrdenCompraRequisicion RepositorioOrdenCompraRequisicion)
         {
 
             this._repositorioInventario = repositorioInventario;
@@ -85,6 +91,7 @@ namespace AQUA_CORE.Controllers
             this._datosEmpresaService = repositorioEmpresa;
             _pdfService = pdfService;
             _repositorioMotivoCancelaciones = RepositorioMotivoCancelaciones;
+            _repositorioOrdenCompraRequisicion = RepositorioOrdenCompraRequisicion;
         }
 
 
@@ -373,7 +380,8 @@ namespace AQUA_CORE.Controllers
                                         Apartado = apartado,
                                         PorLlegar = porllegar,
                                         observacion = "",
-                                        Usuario = userId
+                                        Usuario = userId,
+                                        Acumulado= existencia
 
 
                                     };
@@ -685,7 +693,7 @@ namespace AQUA_CORE.Controllers
                                         Existencia = existencia,
                                         Apartado = apartado,
                                         PorLlegar = porllegar,
-                                        observacion = "",
+                                        observacion = "Viene de la requisición no."+ IDRequisicion,
                                         Usuario = userId
 
                                     };
@@ -978,6 +986,15 @@ namespace AQUA_CORE.Controllers
                         var concepto = await _repositorioConceptos.ObtenerDetalleAsync(grupo.IDConcepto);
                         var detrequi = await _repositoriodetrequisicion.ObtenerDetalleAsync(grupo.ConceptoDetalles.IDDetExterna);
 
+                        // Guardar cada requisición relacionada en la tabla intermedia
+                        ordencomprarequisicion ordenCompraRequisicion = new ordencomprarequisicion
+                        {
+                            IDOrdenCompra = nuevoRegistro,
+                            IDRequisicion = detrequi.IDRequisicion
+                        };
+                        await _repositorioOrdenCompraRequisicion.CrearAsync(ordenCompraRequisicion);
+
+
                         decimal importe = (grupo.CantidadTotal * grupo.ConceptoDetalles.Costo);
                         decimal IVA = 0;
                         decimal importeT = (grupo.CantidadTotal * grupo.ConceptoDetalles.Costo);
@@ -1062,6 +1079,7 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+
         [HttpPost]
         public async Task<IActionResult> Edititem(int id, decimal cantidad, string nota, decimal precio)
         {
@@ -1074,9 +1092,11 @@ namespace AQUA_CORE.Controllers
             carrito.Cantidad = cantidad;
             carrito.Nota = nota;
 
+
+
             try
             {
- 
+                // Registro de los valores recibidos
                 await _repositorioCarritoC.ModificarAsync(carrito);
                 return Json(new { success = true });
             }
@@ -1325,6 +1345,7 @@ namespace AQUA_CORE.Controllers
                                 var inventario = await _repositorioInventario.ObtenerPorConceptoAlmacen(d.IDConcepto, d.IDAlmacen);
                                 //crear o editar el Inventario
 
+
                                 try
                                 {
                                     if (inventario != null)
@@ -1332,7 +1353,11 @@ namespace AQUA_CORE.Controllers
                                         existencia = inventario.Existencia;
                                         apartado = inventario.Apartado;
                                         porllegar = inventario.PorLlegar + d.Cantidad;
-                                    }
+
+                                    inventario.PorLlegar= inventario.PorLlegar + d.Cantidad;
+
+                                    await _repositorioInventario.Actualizar(inventario);
+                                }
                                     if (inventario == null) // modificar inventario
                                     {
 
@@ -1349,7 +1374,7 @@ namespace AQUA_CORE.Controllers
 
                                         await _repositorioInventario.Agregar(inventarioAlmacen);
                                     }
-                                }
+                            }
                                 catch (Exception er)
                                 {
 
@@ -1486,6 +1511,203 @@ namespace AQUA_CORE.Controllers
                 return View("Error");
             }
         }
+
+
+        [HttpGet]
+        public async Task<IActionResult> GenerarReportePDFPorFecha()
+        {
+            // Crear una instancia de Intervalodefecha con valores predefinidos
+            Intervalodefecha intervalo = new Intervalodefecha
+            {
+                Fechainicio = DateTime.Now.AddDays(-7),               // Fecha actual para Fechainicio
+                Fechafinal = DateTime.Now   // Fecha actual + 7 días para Fechafinal
+            };
+
+            // Pasar el modelo a la vista
+            return View(intervalo);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReportePDFPorFecha(Intervalodefecha intervalo)
+        {
+            if (ModelState.IsValid)
+            {
+                // Obtener las solicitudes basadas en el intervalo de fechas
+                List<Vencordencompra> compra = (List<Vencordencompra>)await _repositorioencordencompra.ObtenerListadovfechas(intervalo.Fechainicio, intervalo.Fechafinal);
+
+                string TITULODELFILTRO = "FECHA DE INICIO: " + intervalo.Fechainicio.ToShortDateString() + "  FECHA FINAL: " + intervalo.Fechafinal.ToShortDateString();
+                // Generar el archivo PDF y retornarlo para su descarga
+                byte[] pdfBytes = await GenerarListadoAsync(compra, TITULODELFILTRO);
+
+                // Retornar el PDF para su descarga en el navegador
+                return File(pdfBytes, "application/pdf", "ListadoOrdenCompra.pdf");
+            }
+
+            // Si el modelo no es válido, volver a mostrar la vista
+            return View(intervalo);
+        }
+
+
+
+
+
+
+        //Método para generar el PDF y retornar el archivo como un arreglo de bytes
+
+        private async Task<byte[]> GenerarListadoAsync(List<Vencordencompra> compra, string FILTRO)
+        {
+
+            using (MemoryStream ms = new MemoryStream())
+            {
+                PdfWriter writer = new PdfWriter(ms);
+                PdfDocument pdf = new PdfDocument(writer);
+                Document document = new Document(pdf, iText.Kernel.Geom.PageSize.LETTER);
+
+                // Ajustar márgenes
+                document.SetMargins(50, 50, 70, 50);
+
+                // Definir el tamaño de la fuente
+                PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+                float fontSize12 = 12;
+                float fontSize10 = 10;
+                float fontSize8 = 8;
+                float fontSize7 = 7;
+                float fontSize5 = 5;
+
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+
+                if (datosEmpresa.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
+                {
+                    return null; // Si no hay logo, no generamos el PDF
+                }
+
+                // Agregar el logo
+                ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
+                Image imagen = new Image(imageData);
+                imagen.ScaleToFit(100, 70);
+                imagen.SetFixedPosition(1, 20, 670);
+                document.Add(imagen);
+
+                ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
+                DeviceRgb ColordeReporte = new DeviceRgb(color.Red, color.Green, color.Blue);
+
+
+
+                // Crear una tabla con una columna
+                Table tableEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
+
+                // Agregar los encabezados de esta tabla en particular
+                Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell);
+
+                Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.DomicilioEmpresa}, {datosEmpresa.ColoniaEmpresa}, {datosEmpresa.CodPostalEmpresa}, {datosEmpresa.PoblacionEmpresa}").SetFont(font).SetFontSize(fontSize10).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell2);
+
+                Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
+                tableEncabezado.AddHeaderCell(cell3);
+
+                // Se crea un contenedor al que se agrega la tabla y después se agrega el contenedor al documento
+                //  Div divEnc = new Div().Add(tableEncabezado);
+                // divEnc.SetFixedPosition(160, 680, 450); // X, Y, Width (ajustar según sea necesario)
+
+                document.Add(tableEncabezado);
+                // Definir tamaños de fuente
+
+
+
+                // Crear la tabla del título
+                Table tableTitulo = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1 })).UseAllAvailableWidth();
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph("").SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER));
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph("Listado de Orden Compra").SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER));
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph("").SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER));
+                String fechaActual = DateTime.Now.ToLongDateString();
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph(FILTRO).SetFont(font).SetFontSize(fontSize5).SetTextAlignment(TextAlignment.LEFT)).SetBorder(Border.NO_BORDER));
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph("").SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER));
+                tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph($"Fecha de impresión: {fechaActual}").SetFont(font).SetFontSize(fontSize7).SetTextAlignment(TextAlignment.LEFT)).SetBorder(Border.NO_BORDER));
+
+
+                // Agregar el título al documento
+                //  Div divTit = new Div().Add(tableTitulo).SetFixedPosition(20, 640, 600);
+                document.Add(tableTitulo);
+
+                // Crear la tabla para el listado de solicitudes
+                Table table = new Table(UnitValue.CreatePointArray(new float[] { 40, 60, 60, 100, 120, 40, 40,40,40 }))
+                    .SetMarginLeft(10)
+                    .SetMarginRight(10)
+                    .SetMarginTop(10)
+                    .UseAllAvailableWidth();
+
+                // Encabezados
+                Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
+                    .SetFont(font).SetFontSize(fontSize7).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("NO")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("FECHA")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("FECHA REQUIERE")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("PROVEEDOR")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("ENTREGAREN")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("SUBTOTAL")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("IVA")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("TOTAL")));
+                table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("STATUS")));
+
+                int totalRegistros = compra.Count;
+                var conteoPorEstado = compra.GroupBy(s => s.Status)
+                                                 .Select(g => new { Estado = g.Key, Conteo = g.Count() })
+                                                 .ToList();
+                // Llenar las filas con los datos
+                foreach (var solicitud in compra)
+                {
+
+
+                    table.AddCell(new Cell().Add(new Paragraph(solicitud.IDOrdenCompra.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(solicitud.Fecha.ToShortDateString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(solicitud.FechaRequiere.ToShortDateString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(solicitud.Proveedor.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(solicitud.Entregaren.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(solicitud.Subtotal.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(solicitud.IVA.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(solicitud.Total.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(solicitud.Status.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+
+
+
+                    table.StartNewRow();
+                }
+                document.Add(table);
+
+                Table resumenTable = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1 })).UseAllAvailableWidth();
+                resumenTable.AddHeaderCell(new Cell(1, 2).Add(new Paragraph("Resumen").SetFont(font).SetFontSize(fontSize7).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBackgroundColor(ColordeReporte).SetFontColor(ColorConstants.WHITE));
+                resumenTable.AddCell(new Cell().Add(new Paragraph("Total de Registros:").SetFont(font).SetFontSize(fontSize7)));
+                resumenTable.AddCell(new Cell().Add(new Paragraph(totalRegistros.ToString()).SetFont(font).SetFontSize(fontSize7)));
+
+                // Agregar la tabla de resumen al documento
+                document.Add(resumenTable);
+
+                // **Tabla de resumen (Conteo por Estado)**
+                Table estadoTable = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1 })).UseAllAvailableWidth();
+                estadoTable.AddHeaderCell(new Cell(1, 2).Add(new Paragraph("Conteo por Estado").SetFont(font).SetFontSize(fontSize7).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBackgroundColor(ColordeReporte).SetFontColor(ColorConstants.WHITE));
+
+                //// Añadir las filas del conteo por estado
+                foreach (var item in conteoPorEstado)
+                {
+                    estadoTable.AddCell(new Cell().Add(new Paragraph(item.Estado).SetFont(font).SetFontSize(fontSize7)));
+                    estadoTable.AddCell(new Cell().Add(new Paragraph(item.Conteo.ToString()).SetFont(font).SetFontSize(fontSize7)));
+                }
+
+                //// Agregar la tabla de conteo por estado al documento
+                document.Add(estadoTable);
+
+                //// Agregar la tabla al documento
+
+                document.Close();
+
+                // Retornar el PDF como un arreglo de bytes
+                return ms.ToArray();
+            }
+        }
+
+
 
 
     }

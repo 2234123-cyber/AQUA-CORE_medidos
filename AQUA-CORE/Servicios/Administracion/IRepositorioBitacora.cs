@@ -6,6 +6,9 @@ using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using System.IO;
 using AQUA_CORE.Models.Administracion;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Http;
+using System.Security.Claims;
 
 namespace AQUA_CORE.Servicios.Administracion
 {
@@ -24,10 +27,14 @@ namespace AQUA_CORE.Servicios.Administracion
     public class RepositorioBitacora : IRepositorioBitacora
     {
         private readonly string connectionString;
+        private readonly UserManager<UsuarioCore> _userManager;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public RepositorioBitacora(IConfiguration configuration)
+        public RepositorioBitacora(IConfiguration configuration, UserManager<UsuarioCore> userManager, IHttpContextAccessor httpContextAccessor)
         {
             connectionString = configuration.GetConnectionString("ConexionMySql");
+            _userManager = userManager;
+            _httpContextAccessor = httpContextAccessor;
         }
 
         public async Task<IEnumerable<bitacora>> ObtenerListado()
@@ -119,6 +126,19 @@ namespace AQUA_CORE.Servicios.Administracion
 
         public async Task CrearAsync(bitacora objbitacora)
         {
+            var userId = _httpContextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier);
+            string Nombrecompleto = "No identificado";
+            
+            
+
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user != null) { 
+            Nombrecompleto = user.NombreCompleto;
+            }
+
+
+
+
             try
             {
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
@@ -133,7 +153,7 @@ namespace AQUA_CORE.Servicios.Administracion
                         insertCommand.Parameters.AddWithValue("@Evento", objbitacora.Evento);
                         insertCommand.Parameters.AddWithValue("@Fecha", objbitacora.Fecha);
                         insertCommand.Parameters.AddWithValue("@Hora", objbitacora.Hora);
-                        insertCommand.Parameters.AddWithValue("@usuario", objbitacora.usuario);
+                        insertCommand.Parameters.AddWithValue("@usuario", Nombrecompleto);
                         insertCommand.Parameters.AddWithValue("@Motivo", objbitacora.Motivo);
                         insertCommand.Parameters.AddWithValue("@Concepto", objbitacora.Concepto);
 

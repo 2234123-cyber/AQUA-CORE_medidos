@@ -1,8 +1,9 @@
 ﻿using AQUA_CORE.Models;
 using AQUA_CORE.Models.Clientes;
-using AQUA_CORE.Models.Solicitud;
+using AQUA_CORE.Models.solicitudes;
 using AQUA_CORE.Servicios;
 using AQUA_CORE.Servicios.Servicios_PDF_Itext7;
+using AQUA_CORE.Servicios.solicitudes;
 using AQUA_CORE.ViewsModels;
 using iText.Commons.Utils;
 using iText.IO.Font.Constants;
@@ -160,7 +161,11 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
             nuevasolicitud.latitud= empresa.latitud;
             nuevasolicitud.longitud = empresa.longitud;
+            nuevasolicitud.Fecha =DateTime.Now;
+            nuevasolicitud.RFC = "XAXX010101000";
 
+
+            ViewBag.googlemapapikey = empresa.googlemapapikey;
             return View(nuevasolicitud);
         }
 
@@ -168,7 +173,8 @@ namespace AQUA_CORE.Controllers.Solicitudes
         [HttpPost]
         public async Task<IActionResult> Create(Solicitud solicitud)
         {
-
+            var empresa = await _datosEmpresaService.ObtenerDatosAsync();
+            ViewBag.googlemapapikey = empresa.googlemapapikey;
             solicitud.Status = "Activo";
             if (solicitud.cuentaContable == "")
             {
@@ -211,6 +217,9 @@ namespace AQUA_CORE.Controllers.Solicitudes
         // GET: Solicitudes/Edit/5
         public async Task<IActionResult> Edit(int id)
         {
+            var empresa = await _datosEmpresaService.ObtenerDatosAsync();
+            ViewBag.googlemapapikey = empresa.googlemapapikey;
+
             var solicitud = await _repositorioSolicitud.ObtenerDetalleAsync(id);
 
             if (solicitud == null)
@@ -234,7 +243,11 @@ namespace AQUA_CORE.Controllers.Solicitudes
             ViewBag.IDComunidad = await _repositoriocomunidades.ObtenerListado();
             ViewBag.IDEstadoPredio = await _repositorioestadoredio.ObtenerListado();
             ViewBag.id_calle = await _repositoriocalle.ObtenerListado();
-
+            if (solicitud.latitud == 0)
+            {
+                solicitud.latitud = empresa.latitud;
+                solicitud.longitud = empresa.longitud;
+            }
 
             return View(solicitud);
         }
@@ -243,6 +256,8 @@ namespace AQUA_CORE.Controllers.Solicitudes
         [HttpPost]
         public async Task<IActionResult> Edit(int id, Solicitud solicitud)
         {
+            var empresa = await _datosEmpresaService.ObtenerDatosAsync();
+            ViewBag.googlemapapikey = empresa.googlemapapikey;
 
             if (solicitud.cuentaContable == "")
             {
@@ -297,6 +312,8 @@ namespace AQUA_CORE.Controllers.Solicitudes
             ViewBag.IDComunidad = await _repositoriocomunidades.ObtenerListado();
             ViewBag.IDEstadoPredio = await _repositorioestadoredio.ObtenerListado();
 
+            
+
 
 
             await _repositorioSolicitud.ModificarAsync(solicitud);
@@ -323,8 +340,6 @@ namespace AQUA_CORE.Controllers.Solicitudes
         [HttpPost]
         public async Task<IActionResult> AsignarUbicacion( Solicitud solicitud)
         {
-
-
             await _repositorioSolicitud.AsignarUbicacionAsync(solicitud);
             return RedirectToAction("Index");
         }
@@ -383,7 +398,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
             }
             else
             {
-                ViewBag.Ruta = Region.Region;
+                ViewBag.Ruta = Ruta.Ruta;
             }
 
 
@@ -394,6 +409,8 @@ namespace AQUA_CORE.Controllers.Solicitudes
             {
                 return NotFound();
             }
+            var empresa = await _datosEmpresaService.ObtenerDatosAsync();
+            ViewBag.googlemapapikey = empresa.googlemapapikey;
 
             return View(solicitud);
         }
@@ -425,6 +442,16 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
             await _repositorioSolicitud.EliminarAsync(id);
             return RedirectToAction(nameof(Index));
+        }
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> Rutasxregion(int  idregion)
+        {
+           var region = await _repositorioregion.ObtenerDetalleAsync(idregion);
+            var datos = await _repositorioregion.ObtenerRutasxRegion(region.Region);
+            return Json(datos);
         }
 
 
@@ -1287,7 +1314,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
                    .SetBorder(Border.NO_BORDER));
 
                 nuevaTabla.AddCell(new Cell().Add(
-                   new Paragraph("nueva")
+                   new Paragraph("nueva   __")
 
                )
                     .SetFont(font)
@@ -1295,7 +1322,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
                     .SetBorder(Border.NO_BORDER));
 
                 nuevaTabla.AddCell(new Cell().Add(
-                  new Paragraph("preparada")
+                  new Paragraph("preparada  __")
 
               )
               .SetFont(font)
@@ -1303,32 +1330,33 @@ namespace AQUA_CORE.Controllers.Solicitudes
               .SetBorder(Border.NO_BORDER));
 
                 nuevaTabla.AddCell(new Cell().Add(
-                   new Paragraph("instalada")
+                   new Paragraph("instalada  __")
                )
                .SetFont(font)
                .SetFontSize(fontSize: 6)
                .SetBorder(Border.NO_BORDER));
-                Table tablaTexto = new Table(UnitValue.CreatePercentArray(new float[] { 1 }))
+    
+         Table tablaTexto = new Table(UnitValue.CreatePercentArray(new float[] { 1,1,1 }))
                  .UseAllAvailableWidth().SetPadding(0).SetMargin(0)
                  .SetBorder(Border.NO_BORDER); // Sin borde para la tabla
 
 
                 Cell celdatexto = new Cell()
-    .SetBorder(new SolidBorder(ColorConstants.BLACK, 1)) // Borde simple negro de 1 punto
-    .Add(new Paragraph("Fechas de visitas")
-        .SetFontSize(7) // Cambia el tamaño aquí
-        .Add(new Text("1ra:____/____/____/  Hora:____")
-            .SetFontSize(7) // Asegúrate de que este también tenga el mismo tamaño
-            .SetFont(font)
-            .SetBold()))
-    .Add(new Paragraph(" ")) // Párrafo vacío para el salto de línea
-    .Add(new Paragraph("Fechas de visitas")
-        .SetFontSize(7) // Cambia el tamaño aquí también
-        .Add(new Text("2ra:____/____/____/  Hora:____")
-            .SetFontSize(7) // Asegúrate de que este tenga el mismo tamaño
-            .SetFont(font)
-            .SetBold()))
-    .SetTextAlignment(TextAlignment.JUSTIFIED);
+                    .SetBorder(new SolidBorder(ColorConstants.BLACK, 1)) // Borde simple negro de 1 punto
+    .           Add(new Paragraph("Fechas de visitas")
+                    .SetFontSize(7) // Cambia el tamaño aquí
+                    .Add(new Text("1ra:____/____/____/  Hora:____")
+                    .SetFontSize(7) // Asegúrate de que este también tenga el mismo tamaño
+                    .SetFont(font)
+                    .SetBold()))
+                    .Add(new Paragraph(" ")) // Párrafo vacío para el salto de línea
+    .               Add(new Paragraph("Fechas de visitas")
+                    .SetFontSize(7) // Cambia el tamaño aquí también
+                    .Add(new Text("2ra:____/____/____/  Hora:____")
+                .SetFontSize(7) // Asegúrate de que este tenga el mismo tamaño
+                .SetFont(font)
+                .SetBold()))
+                    .SetTextAlignment(TextAlignment.JUSTIFIED);
 
 
 
@@ -1336,26 +1364,26 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
                 // Segunda celda: Tipo de las tuberías
                 Cell celdatextos = new Cell()
-    .SetBorder(new SolidBorder(ColorConstants.BLACK, 1))
-    .Add(new Paragraph("Tipo de las tuberías: ")
-    .SetFontSize(7)
-        .Add(new Text("______")
-            .SetFontSize(7)
-            .SetFont(font)
-            .SetBold()))
-    .Add(new Paragraph("DIÁMETRO DE LA TUBERÍA:  ")
-        .SetFontSize(7)
-        .Add(new Text("______")
-            .SetFontSize(7)
-            .SetFont(font)
-            .SetBold()))
-    .Add(new Paragraph("DIÁMETRO DE LA TOMA: ")
-    .SetFontSize(7)
-        .Add(new Text("______")
-            .SetFontSize(7)
-            .SetFont(font)
-            .SetBold()))
-    .SetTextAlignment(TextAlignment.JUSTIFIED);
+                    .SetBorder(new SolidBorder(ColorConstants.BLACK, 1))
+                    .Add(new Paragraph("Tipo de las tuberías: ")
+                    .SetFontSize(7)
+                        .Add(new Text("______")
+                        .SetFontSize(7)
+                        .SetFont(font)
+                        .SetBold()))
+                .Add(new Paragraph("DIÁMETRO DE LA TUBERÍA:  ")
+                    .SetFontSize(7)
+                    .Add(new Text("______")
+                        .SetFontSize(7)
+                        .SetFont(font)
+                        .SetBold()))
+                .Add(new Paragraph("DIÁMETRO DE LA TOMA: ")
+                .SetFontSize(7)
+                    .Add(new Text("______")
+                        .SetFontSize(7)
+                        .SetFont(font)
+                        .SetBold()))
+                .SetTextAlignment(TextAlignment.JUSTIFIED);
 
 
                 tablaTexto.AddCell(celdatextos);
@@ -1381,7 +1409,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
                             .SetFontSize(6)
                             .SetFont(font)
                             .SetBold()))
-                     .Add(new Paragraph("niveles de const: ")
+                     .Add(new Paragraph("niveles de construccion: ")
                     .SetFontSize(7)
                         .Add(new Text("_________")
                             .SetFontSize(6)
@@ -1395,35 +1423,33 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
 
 
-                //tablaTexto.AddCell(celdatexto);
-                //tablaTexto.AddCell(celdafirma);
 
-                Table tablainterna = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
+                Table tablainterna = new Table(UnitValue.CreatePercentArray(new float[] { 1,1,1 })).UseAllAvailableWidth();
 
                 // Solo mostrar 3 cuadros
-                for (int i = 0; i < 3; i++)
-                {
-                    Table tablapequena = new Table(UnitValue.CreatePercentArray(new float[] { 1 }))
-                        .UseAllAvailableWidth()
-                        .SetPadding(0)
-                        .SetMargin(0)
-                        .SetWidth(UnitValue.CreatePercentValue(100))
-                        .SetHeight(70);
+                            for (int i = 0; i < 3; i++)
+                            {
+                                Table tablapequena = new Table(UnitValue.CreatePercentArray(new float[] { 1 }))
+                                    .UseAllAvailableWidth()
+                                    .SetPadding(0)
+                                    .SetMargin(0)
+                                    .SetWidth(UnitValue.CreatePercentValue(100))
+                                    .SetHeight(70);
 
-                    //Border bordeTablapequena = new SolidBorder(ColorConstants.BLACK, 1f);
-                    //tablapequena.SetBorder(bordeTablapequena);
+                                //Border bordeTablapequena = new SolidBorder(ColorConstants.BLACK, 1f);
+                                //tablapequena.SetBorder(bordeTablapequena);
 
-                    tablapequena.AddCell(new Cell()
-                        .Add(new Paragraph(" "))
-                        .SetFontSize(10)
-                        .SetBold()
-                        .SetBorder(Border.NO_BORDER));
+                                tablapequena.AddCell(new Cell()
+                                    .Add(new Paragraph(" "))
+                                    .SetFontSize(10)
+                                    .SetBold()
+                                    .SetBorder(Border.NO_BORDER));
 
-                    Cell celdaTablaPequena = new Cell().Add(tablapequena).SetBorder(Border.NO_BORDER);
-                    tablainterna.AddCell(celdaTablaPequena);
-                }
+                                Cell celdaTablaPequena = new Cell().Add(tablapequena).SetBorder(Border.NO_BORDER);
+                                tablainterna.AddCell(celdaTablaPequena);
+                            }
 
-                tablaCentral.AddCell(new Cell().Add(tablainterna).SetBorder(Border.NO_BORDER));
+                            tablaCentral.AddCell(new Cell().Add(tablainterna).SetBorder(Border.NO_BORDER));
 
 
                 Table tablaPrincipal = new Table(UnitValue.CreatePercentArray(new float[] { 200, 150, 150 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
@@ -1448,11 +1474,11 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 document.Add(tablaTexto);
 
 
-                Table tablaEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
+                Table tablaEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1,1,1 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
 
 
 
-                Table tablaCentrales = new Table(1);
+                Table tablaCentrales = new Table(1).SetBorder(new SolidBorder(ColorConstants.BLACK, 1));
 
                 Cell cellx4 = new Cell()
                     .Add(new Paragraph("Distancia en metros lineales").SetBold())
@@ -1462,10 +1488,13 @@ namespace AQUA_CORE.Controllers.Solicitudes
                     .SetBorder(Border.NO_BORDER);
                 tablaCentrales.AddCell(cellx4);
 
-                Table tablaEncabezados = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1, 1, 1 }))
+                Table tablaEncabezados = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1, 1, 1,1,1,1,1,1 }))
                     .UseAllAvailableWidth()
                     .SetPadding(0)
+                    
+                    
                     .SetMarginTop(20f);
+                
 
                 Cell cellx3 = new Cell()
                     .Add(new Paragraph("Terracería: __________")
@@ -1483,10 +1512,33 @@ namespace AQUA_CORE.Controllers.Solicitudes
                     .SetBorder(Border.NO_BORDER);
                 tablaEncabezados.AddCell(cellx2);
 
+                Cell cellx1 = new Cell()
+                  .Add(new Paragraph("Pav. Asfaltico: __________")
+                  .SetFont(font)
+                  .SetFontSize(6)
+                  .SetTextAlignment(TextAlignment.RIGHT))
+                  .SetBorder(Border.NO_BORDER);
+                tablaEncabezados.AddCell(cellx1);
+
+                Cell cellespacioss = new Cell()
+                   .Add(new Paragraph(""))
+                   .SetBorder(Border.NO_BORDER);
+                tablaEncabezados.AddCell(cellespacioss);
+
+
+                Cell cellx5 = new Cell()
+                    .Add(new Paragraph("Empedrado: __________")
+                    .SetFont(font)
+                    .SetFontSize(6)
+                    .SetTextAlignment(TextAlignment.LEFT))
+                    .SetBorder(Border.NO_BORDER);
+                tablaEncabezados.AddCell(cellx5);
+
                 Cell cellespacio = new Cell()
                      .Add(new Paragraph(""))
                      .SetBorder(Border.NO_BORDER);
                 tablaEncabezados.AddCell(cellespacio);
+
 
                 Cell cellxnueva1 = new Cell()
                     .Add(new Paragraph("Capacidad de Tinaco: __________")
@@ -1512,41 +1564,26 @@ namespace AQUA_CORE.Controllers.Solicitudes
                     .SetBorder(Border.NO_BORDER);
                 tablaEncabezados.AddCell(cellxnueva3);
 
-                Cell cellx1 = new Cell()
-                    .Add(new Paragraph("Pav. Asfaltico: __________")
-                    .SetFont(font)
-                    .SetFontSize(6)
-                    .SetTextAlignment(TextAlignment.RIGHT))
-                    .SetBorder(Border.NO_BORDER);
-                tablaEncabezados.AddCell(cellx1);
+              
 
-                Cell cellespacioss = new Cell()
-                   .Add(new Paragraph(""))
-                   .SetBorder(Border.NO_BORDER);
+               
                 tablaEncabezados.AddCell(cellespacioss);
 
+              
 
-                Cell cellx5 = new Cell()
-                    .Add(new Paragraph("Empedrado: __________")
-                    .SetFont(font)
-                    .SetFontSize(6)
-                    .SetTextAlignment(TextAlignment.LEFT))
-                    .SetBorder(Border.NO_BORDER);
-                tablaEncabezados.AddCell(cellx5);
+                //Cell celdaEncabezados = new Cell().Add(tablaEncabezados).SetBorder(new SolidBorder(ColorConstants.BLACK, 1));
+                tablaCentrales.AddCell(tablaEncabezados);
 
-                Cell celdaEncabezados = new Cell().Add(tablaEncabezados).SetBorder(new SolidBorder(ColorConstants.BLACK, 1));
-                tablaCentrales.AddCell(celdaEncabezados);
+                //Table tablaCentraleses = new Table(1);
+                //Table tablaPrincipaleses = new Table(UnitValue.CreatePercentArray(new float[] { 300, 300 })).UseAllAvailableWidth().SetPadding(0);
 
-                Table tablaCentraleses = new Table(1);
-                Table tablaPrincipaleses = new Table(UnitValue.CreatePercentArray(new float[] { 300, 300 })).UseAllAvailableWidth().SetPadding(0);
+                //Cell celdaTablaCentrales = new Cell().Add(tablaCentrales).SetBorder(Border.NO_BORDER);
+                //tablaPrincipaleses.AddCell(celdaTablaCentrales);
 
-                Cell celdaTablaCentrales = new Cell().Add(tablaCentrales).SetBorder(Border.NO_BORDER);
-                tablaPrincipaleses.AddCell(celdaTablaCentrales);
+                //Cell celdaTablaCentraleses = new Cell().Add(tablaCentraleses).SetBorder(Border.NO_BORDER);
+                //tablaPrincipaleses.AddCell(celdaTablaCentraleses);
 
-                Cell celdaTablaCentraleses = new Cell().Add(tablaCentraleses).SetBorder(Border.NO_BORDER);
-                tablaPrincipaleses.AddCell(celdaTablaCentraleses);
-
-                document.Add(tablaPrincipaleses);
+                document.Add(tablaCentrales);
 
 
 
@@ -1561,10 +1598,11 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
 
 
-                Table tablaequis2 = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1, 1, 1, 1 }))
+                Table tablaequis2 = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1, 1, 1, 1}))
                    .UseAllAvailableWidth()
                    .SetPadding(0)
                    .SetMargin(0)
+                   
                    .SetMarginTop(20f);
 
 
@@ -1691,21 +1729,19 @@ namespace AQUA_CORE.Controllers.Solicitudes
                    
                     .Add(new Paragraph("_____________________")
                         .SetFontSize(7)
-                        .Add(new Text("Nombre y firma del inspector: ")
-                            .SetFontSize(6)
+                        
                             .SetFont(font)
-                            .SetBold()))
+                            .SetBold())
                     .SetTextAlignment(TextAlignment.CENTER)
                    .SetBorder(Border.NO_BORDER);
 
                 Cell celdaDepartamento = new Cell()
                     
                     .Add(new Paragraph("_____________________")
-                        .SetFontSize(7)
-                        .Add(new Text("Departamento de Distribución: ")
+                       
                             .SetFontSize(6)
                             .SetFont(font)
-                            .SetBold()))
+                            .SetBold())
                     .SetTextAlignment(TextAlignment.CENTER)
                     .SetBorder(Border.NO_BORDER);
 
@@ -1713,10 +1749,9 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
                     .Add(new Paragraph("_____________________")
                         .SetFontSize(7)
-                        .Add(new Text("Lecturista: ")
-                            .SetFontSize(6)
+                       
                             .SetFont(font)
-                            .SetBold()))
+                            .SetBold())
                     .SetTextAlignment(TextAlignment.CENTER) 
                      .SetBorder(Border.NO_BORDER);
 
@@ -1725,7 +1760,41 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 tablafirma.AddCell(celdaDepartamento);
                 tablafirma.AddCell(celdaLecturista);
 
-               
+                 celdaInspector = new Cell().Add(new Paragraph("Nombre y firma del inspector: ")
+                            .SetFontSize(6)
+                            .SetFont(font)
+                            .SetBold())
+                    .SetTextAlignment(TextAlignment.CENTER)
+                   .SetBorder(Border.NO_BORDER);
+
+                 celdaDepartamento = new Cell().SetFontSize(7)
+                        .Add(new Paragraph("Departamento de Distribución: ")
+                            .SetFontSize(6)
+                            .SetFont(font)
+                            .SetBold())
+                    .SetTextAlignment(TextAlignment.CENTER)
+                    .SetBorder(Border.NO_BORDER);
+
+                 celdaLecturista = new Cell()
+
+                   
+                        .Add(new Paragraph("Lecturista: ")
+                            .SetFontSize(6)
+                            .SetFont(font)
+                            .SetBold())
+                    .SetTextAlignment(TextAlignment.CENTER)
+                     .SetBorder(Border.NO_BORDER);
+
+
+
+                tablafirma.AddCell(celdaInspector);
+                tablafirma.AddCell(celdaDepartamento);
+                tablafirma.AddCell(celdaLecturista);
+
+
+
+
+
                 document.Add(tablafirma);
 
 

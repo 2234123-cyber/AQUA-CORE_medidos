@@ -21,7 +21,7 @@ namespace AQUA_CORE.Servicios
         
         Task<IEnumerable<vista_conceptos>> ObtenerListadoV();
         Task<IEnumerable<vista_conceptos>> ObtenerListadoCarritoC();
-        
+        Task<IEnumerable<vista_conceptos>> ObtenerListadoCarritoV();
         Task ModificarAsync(CConceptos objConceptos);
         Task<CConceptos> ObtenerDetalleAsync(int id);
         Task EliminarAsync(int id);
@@ -323,6 +323,68 @@ namespace AQUA_CORE.Servicios
 
             return listado;
         }
+
+
+
+
+
+        public async Task<IEnumerable<vista_conceptos>> ObtenerListadoCarritoV()
+        {
+            List<vista_conceptos> listado = new List<vista_conceptos>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vista_conceptos where sistema='0' order by Descripcion_concepto "; // Reemplaza con el nombre de tu vista o tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                vista_conceptos objConceptos = new vista_conceptos
+                                {
+                                    Id_Concepto = (int)reader["Id_Concepto"],
+
+                                    Descripcion_concepto = reader["Descripcion_concepto"] as string,
+                                    Monto_Inicial = Convert.ToDouble(reader["Monto_Inicial"]),
+                                    Descripcion_rubro = reader["Descripcion_rubro"] as string,
+                                    Sistema = reader.GetBoolean(reader.GetOrdinal("Sistema")),
+
+                                    AplicaIVA = reader.GetBoolean(reader.GetOrdinal("AplicaIVA")),
+                                    cta_cont = reader["cta_cont"] as string,
+                                    vsm = Convert.ToDouble(reader["vsm"]),
+                                    obsoleto = reader.GetBoolean(reader.GetOrdinal("obsoleto")),
+                                    unidadsat = reader["unidadsat"] as string,
+                                    clavesat = reader["clavesat"] as string,
+
+
+                                    porcentaje = Convert.ToDouble(reader["porcentaje"])
+                                };
+
+                                listado.Add(objConceptos);
+
+                                // Depuración: Imprimir datos recuperados
+                                //Console.WriteLine($"Id_Concepto: {objConceptos.Id_Concepto}, Descripcion_concepto: {objConceptos.Descripcion_concepto}, Monto_Inicial: {objConceptos.Monto_Inicial}");
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+
 
 
         public async Task<IEnumerable<vista_conceptos>> ObtenerConceptoPorRubroAsync(string concepto)

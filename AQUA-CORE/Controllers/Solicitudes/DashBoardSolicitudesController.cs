@@ -1,4 +1,4 @@
-﻿using AQUA_CORE.Servicios;
+﻿using AQUA_CORE.Servicios.solicitudes;
 using AQUA_CORE.ViewsModels;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;

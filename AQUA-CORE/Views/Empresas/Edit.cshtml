@@ -176,15 +176,22 @@
                 </div>
             </div>
 
-            <div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="mapa-tab">
-                  <input type="text" name="latitud" id="latitud" />
-                        <input type="text" name="longitud" id="longitud" />
-            <div class="row">
-                    <div  id="map" style="height: 400px; width: 100%;">
-                      
+                <div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="mapa-tab">
+                    <label for="latitud">Latitud</label>
+                    <input type="text" name="latitud" id="latitud" value="@Model.latitud" />
+
+                    <label for="longitud">Longitud</label>
+                    <input type="text" name="longitud" id="longitud" value="@Model.longitud"/>
+
+                    <label for="googlemapapikey">Google Maps API Key</label>
+                    <input type="text" name="googlemapapikey" id="googlemapapikey" value="@Model.googlemapapikey" />
+
+                    <div class="row">
+                        <div id="map" style="height: 400px; width: 100%;"></div>
+                    </div>
                 </div>
-            </div>
-        </div>
+
+        
 
         </div>
 
@@ -197,7 +204,7 @@
 
     </form>
 
-    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCy5QGKaGeA4sghLuHbrU3gXlVnzijHyeE&callback=initMap"></script>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=@ViewBag.googleapikey&callback=initMap"></script>
 
     <script>
         var map;

@@ -1,12 +1,28 @@
 ﻿<link rel="stylesheet" href="~/css/estilo.css">
 <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 
-@model AQUA_CORE.Models.Solicitud.Solicitud
+@model AQUA_CORE.Models.solicitudes.Solicitud
 
 @{
     ViewData["Title"] = "Detalles de la Solicitud";
     Layout = "~/Views/Shared/_LayoutSolicitudes.cshtml"; // Cambia al layout adecuado para solicitudes
 }
+<style>
+    #map {
+        height: 500px; /* Altura del mapa */
+        width: 100%; /* Ancho del mapa */
+    }
+
+    .card-body .row {
+        margin-bottom: 0.2rem;
+        padding-top: 1px;
+        padding-bottom:2px /* Ajusta el espacio entre filas */
+    }
+
+    .card-body {
+        padding: 0.5rem; /* Ajusta el padding de la tarjeta */
+    }
+</style>
 
 <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -27,18 +43,24 @@
     </li>
 </ul>
 
+<<<<<<< HEAD
 <style>
     #map {
         height: 500px; /* Altura del mapa */
         width: 100%; /* Ancho del mapa */
     }
 </style>
+=======
+
+
+>>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
 
 <!-- Contenido de Tabs -->
 <div class="tab-content" id="myTabContent" style="padding-top:20px">
     <!-- Primera Pestaña (Datos Generales) -->
     <div class="tab-pane fade show active" id="datos-generales" role="tabpanel" aria-labelledby="tab-datos-generales">
 
+<<<<<<< HEAD
         <div class="container mt-5">
             <div class="row">
                 <!-- Card 1: Datos de la Solicitud -->
@@ -83,6 +105,49 @@
                             </div>
                         </div>
                     </div>
+=======
+<div class="container mt-5">  
+    <div class="row">
+        <!-- Card 1: Datos de la Solicitud -->
+        <div class="col-md-6 col-12 mb-4">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Datos de la Solicitud</h4>
+                </div>
+                <div class="card-body">
+                    <!-- Contenido de la tarjeta 1 -->
+                   
+                        <div class="col-md-4"><strong>Nombre Propietario:</strong></div>
+                        <div class="col-md-8">@Model.NombrePropietario</div>
+                  
+                   
+                        <div class="col-md-4" style="padding-top:1px;padding-bottom:1px"><strong>Solicitado Por:</strong></div>
+                                <div class="col-md-8" style="padding-top:1px;padding-bottom:1px">@Model.solicitadopor</div>
+                   
+                    
+                        <div class="col-md-4"><strong>Parentesco:</strong></div>
+                        <div class="col-md-8">@Model.parentesco</div>
+                   
+                   
+                        <div class="col-md-4"><strong>RFC:</strong></div>
+                        <div class="col-md-8">@Model.RFC</div>
+                   
+                    
+                        <div class="col-md-4"><strong>Regimen Fiscal:</strong></div>
+                        <div class="col-md-8">@ViewBag.RegimenFiscal</div>
+                   
+                    
+                        <div class="col-md-4"><strong>Teléfono 1:</strong></div>
+                        <div class="col-md-8">@Model.Telefonouno</div>
+                    
+                    
+                        <div class="col-md-4"><strong>Teléfono 2:</strong></div>
+                        <div class="col-md-8">@Model.Telefonodos</div>
+                   
+                        <div class="col-md-4"><strong>Fecha Compromiso:</strong></div>
+                        <div class="col-md-8">@Model.FechaCompromiso</div>
+                   
+>>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
                 </div>
 
                 <!-- Card 2: Datos de Pago -->
@@ -223,6 +288,7 @@
     })
 </script>
 
+<<<<<<< HEAD
 <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCy5QGKaGeA4sghLuHbrU3gXlVnzijHyeE&callback=initMap"></script>
 
 <script>
@@ -233,6 +299,14 @@
         var latitud = @Model.latitud;
         var longitud = @Model.longitud;
         var ubicacion = { lat: latitud, lng: longitud }; // Ciudad de México como ejemplo
+=======
+    @{
+        var url = "https://maps.googleapis.com/maps/api/js?key=" + ViewBag.googlemapapikey + "&callback=initMap";
+       
+    }
+
+    <script async defer src="@url"></script>
+>>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
 
         // Crear el mapa
         map = new google.maps.Map(document.getElementById('map'),

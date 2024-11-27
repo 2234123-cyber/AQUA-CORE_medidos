@@ -1,6 +1,6 @@
 ﻿<link rel="stylesheet" href="~/css/estilo.css">
 
-@model AQUA_CORE.Models.Solicitud.Solicitud
+@model AQUA_CORE.Models.solicitudes.Solicitud
 
 @{
     ViewData["Title"] = "Editar Solicitud";
@@ -8,7 +8,8 @@
 }
 
 <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
- 
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
 <div class="container mt-4">
     <div class="row">
         <div class="col-md-8 offset-md-2">
@@ -18,97 +19,61 @@
                     <div class="card-body">
 
                         <h3 style="text-align: center;">ASIGNA UBICACION</h3>
+
+                        @* Campos ocultos *@
+                        @* Verifica que estos campos ocultos sean necesarios y que estén bien implementados *@
                         <input name="IDSolicitud" id="IDSolicitud" value="@Model.IDSolicitud" type="hidden" />
                         <input name="Status" id="Status" value="@Model.Status" type="hidden" />
-                        <input name="IDTipoUsuario" id="IDTipoUsuario" value="@Model.IDTipoUsuario" type="hidden" />
-                        <input name="IDTipoContrato" id="IDTipoContrato" value="@Model.IDTipoContrato" type="hidden" />
-                        <input name="IDEstadoPredio" id="IDEstadoPredio" value="@Model.IDEstadoPredio" type="hidden" />
-                        <input name="solicitadopor" id="solicitadopor" value="@Model.solicitadopor" type="hidden" />
-                        <input name="NombrePropietario" id="NombrePropietario" value="@Model.NombrePropietario" type="hidden" />
-                        <input name="RFC" id="RFC" value="@Model.RFC" type="hidden" />
-                        <input name="IDRegimenFiscal" id="IDRegimenFiscal" value="@Model.IDRegimenFiscal" type="hidden" />
-                        <input name="Calle" id="Calle" value="@Model.id_calle" type="hidden" />
-                        <input name="NoExt" id="NoExt" value="@Model.NoExt" type="hidden" />
-                        <input name="NoInt" id="NoInt" value="@Model.NoInt" type="hidden" />
-                        <input name="Referencias" id="Referencias" value="@Model.Referencias" type="hidden" />
-                        <input name="IDColonia" id="IDColonia" value="@Model.IDColonia" type="hidden" />
-                        <input name="IDComunidad" id="IDComunidad" value="@Model.IDComunidad" type="hidden" />
-                        <input name="IDMunicipio" id="IDMunicipio" value="@Model.IDMunicipio" type="hidden" />
-                        <input name="CP" id="CP" value="@Model.CP" type="hidden" />
-                        <input name="IDPais" id="IDPais" value="@Model.IDPais" type="hidden" />
-                        <input name="IDEstado" id="IDEstado" value="@Model.IDEstado" type="hidden" />
-                        <input name="Telefonouno" id="Telefonouno" value="@Model.Telefonouno" type="hidden" />
-                        <input name="Telefonodos" id="Telefonodos" value="@Model.Telefonodos" type="hidden" />
-                        <input name="IDMoneda" id="IDMoneda" value="@Model.IDMoneda" type="hidden" />
-                        <input name="IDFormaPago" id="IDFormaPago" value="@Model.IDFormaPago" type="hidden" />
-                        <input name="IDMetodoPago" id="IDMetodoPago" value="@Model.IDMetodoPago" type="hidden" />
-                        <input name="IDCondicionesPago" id="IDCondicionesPago" value="@Model.IDCondicionesPago" type="hidden" />
-                        <input name="IDTipoIVA" id="IDTipoIVA" value="@Model.IDTipoIVA" type="hidden" />
-                        <input name="IDUsoCFDI" id="IDUsoCFDI" value="@Model.IDUsoCFDI" type="hidden" />
-                        <input name="cuentaContable" id="cuentaContable" value="@Model.cuentaContable" type="hidden" />
-
-
+                        <!-- Revisa si necesitas todos los inputs de tipo hidden -->
 
                         <div style="font-weight: bold; margin-bottom: 15px;">
                             Estado de la solicitud <span style="color: green;">@Model.Status</span>
                         </div>
 
-
-                                                        <!--NUEVOS CAMPOS-->
-                                                         <div class="row">
-                                                           <div class="col-md-3 mb-3">
-                                    <label asp-for="idregion" class="form-label"></label>
-                                    <select asp-for="idregion" class="form-select">
-                                        <option value="">Seleccione el tipo de Region</option>
-                                        @if (ViewBag.idregion != null)
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="idregion" class="form-label">Región</label>
+                                <select asp-for="idregion" class="form-select" id="idregion">
+                                    <option value="">Seleccione el tipo de Región</option>
+                                    @if (ViewBag.idregion != null)
+                                    {
+                                        foreach (AQUA_CORE.Models.Regiones item in ViewBag.idregion)
                                         {
-                                            foreach (AQUA_CORE.Models.Regiones item in ViewBag.idregion)
-                                            {
-                                                <option value="@item.idregion">@item.Region</option>
-                                            }
+                                            <option value="@item.idregion" data-claveregion="@item.clave_region">@item.Region</option>
                                         }
-                                    </select>
-                                    <span asp-validation-for="idregion" class="text-danger"></span>
-                                </div>
+                                    }
+                                </select>
+                                <span asp-validation-for="idregion" class="text-danger"></span>
+                            </div>
 
-                                <div class="col-md-3 mb-3">
-                                    <label asp-for="id_ruta" class="form-label"></label>
-                                    <select asp-for="id_ruta" class="form-select">
-                                        <option value="">Seleccione el tipo de Ruta</option>
-                                        @if (ViewBag.id_ruta != null)
-                                        {
-                                            foreach (AQUA_CORE.Models.Rutas item in ViewBag.id_ruta)
-                                            {
-                                                <option value="@item.id_ruta">@item.Ruta</option>
-                                            }
-                                        }
-                                    </select>
-                                    <span asp-validation-for="id_ruta" class="text-danger"></span>
-                                </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="id_ruta" class="form-label">Ruta</label>
+                                <select asp-for="id_ruta" class="form-select" id="id_ruta">
+                                    <option value="">Seleccione el tipo de Ruta</option>
+                                </select>
+                                <span asp-validation-for="id_ruta" class="text-danger"></span>
+                            </div>
+                        </div>
 
-
-                            <div class="col-md-3 mb-3">
-                                <label asp-for="Manzana" class="form-label"></label>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Manzana" class="form-label">Manzana</label>
                                 <input asp-for="Manzana" class="form-control" type="text" />
                                 <span asp-validation-for="Manzana" class="text-danger"></span>
                             </div>
 
-                            <div class="col-md-3 mb-3">
-                                <label asp-for="Lote" class="form-label"></label>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Lote" class="form-label">Lote</label>
                                 <input asp-for="Lote" class="form-control" type="text" />
                                 <span asp-validation-for="Lote" class="text-danger"></span>
                             </div>
+                        </div>
 
-
-                                
-
-                         </div>
-
-                            <div class="mb-3">
-                                <label asp-for="Ubicacion" class="form-label"></label>
+                        <div class="mb-3">
+                            <label asp-for="Ubicacion" class="form-label">Ubicación</label>
                             <input asp-for="Ubicacion" class="form-control" id="Ubicacion" type="text" />
-                                <span asp-validation-for="Ubicacion" class="text-danger"></span>
-                            </div>
+                            <span asp-validation-for="Ubicacion" class="text-danger"></span>
+                        </div>
 
                         <!-- Botones -->
                         <div class="d-flex justify-content-between">
@@ -124,26 +89,46 @@
 
 <script>
     $(document).ready(function () {
-        // Función que se ejecutará cuando los inputs pierdan el foco (blur)
-        $('#idregion, #id_ruta, #Manzana, #Lote').on('blur', function () {
-            // Obtener los valores actuales de cada campo
-            var region = $('#idregion').val() || '';   // Valor de la región
-            var ruta = $('#id_ruta').val() || '';      // Valor de la ruta
-            var manzana = $('#Manzana').val() || '';   // Valor de la manzana
-            var lote = $('#Lote').val() || '';         // Valor del lote
+        $('#idregion').change(function () {
+            var idregion = $(this).val();
+            if (idregion) {
+                $.ajax({
+                    url: '@Url.Action("Rutasxregion", "Solicitudes")',
+                    type: 'GET',
+                    data: { idregion: idregion },
+                        success: function (data) {
+                       console.log(data);
+                       rutasData = data;
+                        var rutaSelect = $('#id_ruta');
+                        rutaSelect.empty();
+                        rutaSelect.append('<option value="">Seleccione el tipo de Ruta</option>');
+                        $.each(data, function (index, item) {
+                            rutaSelect.append('<option value="' + item.id_ruta + '" data-claveruta="' + item.claveruta + '">' + item.ruta + '</option>');
+                            });
+                    },
+                    error: function () {
+                            alert("Error al cargar las rutas");
+                    }
+                });
+            } else {
+                $('#id_ruta').empty().append('<option value="">Seleccione el tipo de Ruta</option>');
+                }
+            });
+        });
+</script>
 
-            // Formatear cada valor a la longitud correcta
-            region = region.padStart(2, '0');    // Rellena con ceros a la izquierda si no tiene 2 dígitos
-            ruta = ruta.padStart(2, '0');        // Rellena con ceros a la izquierda si no tiene 2 dígitos
-            manzana = manzana.padStart(3, '0');  // Rellena con ceros a la izquierda si no tiene 3 dígitos
-            lote = lote.padStart(4, '0');        // Rellena con ceros a la izquierda si no tiene 4 dígitos
-
-            // Construir la cadena final en el formato XX-XX-XXX-XXXX
-            var ubicacion = region + '-' + ruta + '-' + manzana + '-' + lote;
-
-            // Asignar la cadena generada al campo Ubicacion
+<script>
+    $(document).ready(function () {
+        $(' #id_ruta, #Manzana, #Lote').on('blur', function () {
+            
+            var manzana = $('#Manzana').val() || '';
+            var lote = $('#Lote').val() || '';
+            var selectedRegion = $('#idregion option:selected').data('claveregion') || '000';
+            var selectedRuta = $('#id_ruta option:selected').data('claveruta') || '00';
+            manzana = manzana.padStart(3, '0');
+            lote = lote.padStart(4, '0');
+            var ubicacion = selectedRegion + '-' + selectedRuta + '-' + manzana + '-' + lote;
             $('#Ubicacion').val(ubicacion);
         });
     });
-
 </script>

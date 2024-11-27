@@ -1,47 +1,43 @@
 ﻿using AQUA_CORE.Models;
-using AQUA_CORE.Models.caja;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using MySqlConnector;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Collections.Generic;
+using System.IO;
+using System.Threading.Tasks;
+using AQUA_CORE.Models.caja;
 using OfficeOpenXml;
-using OfficeOpenXml.Style;
+
 namespace AQUA_CORE.Servicios
 {
+    public interface IRepositorioC_cajas
+    {
+        Task CrearAsync(C_cajas objCaja);
+        Task<IEnumerable<C_cajas>> ObtenerListado();
+        Task<C_cajas> ObtenerDetalleAsync(int id);
+        Task ModificarAsync(C_cajas objCaja);
+        Task EliminarAsync(int id);
+    }
 
-	public interface IRepositorioC_cajas
-	{
-		Task CrearAsync(C_cajas objcaja);
-		Task<IEnumerable<C_cajas>> ObtenerListado();
+    public class RepositorioC_cajas : IRepositorioC_cajas
+    {
+        private readonly string connectionString;
 
-		Task ModificarAsync(C_cajas objcaja);
-		Task<C_cajas> ObtenerDetalleAsync(int id);
-		Task EliminarAsync(int IDCajas);
-		Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<C_cajas> cajas, string nombreEmpresa);
-		Task<byte[]> ObtenerLogotipoEmpresaAsync();
-		Task<string> ObtenerNombreEmpresaAsync();
+        public RepositorioC_cajas(IConfiguration configuration)
+        {
+            connectionString = configuration.GetConnectionString("ConexionMySql");
+        }
 
+        public async Task<IEnumerable<C_cajas>> ObtenerListado()
+        {
+            List<C_cajas> listado = new List<C_cajas>();
 
-	}
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
 
-	public class RepositorioC_cajas : IRepositorioC_cajas
-	{
-		private readonly string connectionString;
-
-		public RepositorioC_cajas(IConfiguration configuration)
-		{
-			connectionString = configuration.GetConnectionString("ConexionMySql");
-		}
-
-		public async Task<IEnumerable<C_cajas>> ObtenerListado()
-		{
-			List<C_cajas> listado = new List<C_cajas>();
-
-			try
-			{
-				using (MySqlConnection connection = new MySqlConnection(connectionString))
-				{
-					await connection.OpenAsync();
-
-					string selectQuery = "SELECT * FROM c_cajas";
+					string selectQuery = "SELECT * FROM c_cajas order by IDCajas";
 
 					using (var selectCommand = new MySqlCommand(selectQuery, connection))
 					{
@@ -54,39 +50,40 @@ namespace AQUA_CORE.Servicios
 									IDCajas = (int)reader["IDCajas"],
 									Caja = reader["Caja"] as string,
 									Serie = (string)reader["Serie"],
-									Folio = (int)reader["Folio"]
+									Folio = (int)reader["Folio"],
+									Tipo = (string)reader["Tipo"]
 
 								};
 
-								listado.Add(objcaja);
-							}
-						}
-					}
-				}
-			}
-			catch (Exception ex)
-			{
-				Console.WriteLine($"Error al obtener el listado de caja: {ex.Message}");
-			}
+                                listado.Add(objcaja);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el listado: {ex.Message}");
+            }
 
-			return listado;
-		}
+            return listado;
+        }
 
-		public async Task<C_cajas> ObtenerDetalleAsync(int IDCajas)
-		{
-			C_cajas cajaDetalle = null;
+        public async Task<C_cajas> ObtenerDetalleAsync(int id)
+        {
+            C_cajas cajaDetalle = null;
 
-			try
-			{
-				using (MySqlConnection connection = new MySqlConnection(connectionString))
-				{
-					await connection.OpenAsync();
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
 
-					string selectQuery = "SELECT * FROM c_cajas WHERE IDCajas = @IDCajas";
+                    string selectQuery = "SELECT * FROM c_cajas WHERE IDCajas = @ID";
 
-					using (var selectCommand = new MySqlCommand(selectQuery, connection))
-					{
-						selectCommand.Parameters.AddWithValue("@IDCajas", IDCajas);
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@ID", id);
 
 						using (var reader = await selectCommand.ExecuteReaderAsync())
 						{
@@ -97,8 +94,9 @@ namespace AQUA_CORE.Servicios
 									IDCajas = (int)reader["IDCajas"],
 									Caja = reader["Caja"] as string,
 									Serie = (string)reader["Serie"],
-									Folio = (int)reader["Folio"]
-								};
+									Folio = (int)reader["Folio"],
+									Tipo = (string)reader["Tipo"]
+                                };
 							}
 						}
 					}
@@ -109,16 +107,16 @@ namespace AQUA_CORE.Servicios
 				Console.WriteLine($"Error al obtener el detalle del descuento: {ex.Message}");
 			}
 
-			return cajaDetalle;
-		}
+            return cajaDetalle;
+        }
 
-		public async Task CrearAsync(C_cajas objcaja)
-		{
+        public async Task CrearAsync(C_cajas objcaja)
+        {
             try
             {
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
-			{
-				await connection.OpenAsync();
+                {
+                    await connection.OpenAsync();
 
 				string insertQuery = "INSERT INTO c_cajas (Caja, Serie, Folio) VALUES (@Caja, @Serie, @Folio)";
 
@@ -135,26 +133,32 @@ namespace AQUA_CORE.Servicios
 
 		 catch (Exception ex)
             {
-                Console.WriteLine($"error al crear C_cajas : {ex.Message}");
+                Console.WriteLine($"Error al crear caja: {ex.Message}");
             }
-}
+        }
 
-public async Task ModificarAsync(C_cajas objcaja)
+		public async Task ModificarAsync(C_cajas objcaja)
 		{
-			using (MySqlConnection connection = new MySqlConnection(connectionString))
+			try
 			{
-				await connection.OpenAsync();
-
-				string updateQuery = "UPDATE c_cajas SET Caja = @Caja, Serie = @Serie, Folio = @Folio WHERE IDCajas = @IDCajas";
-
-				using (var updateCommand = new MySqlCommand(updateQuery, connection))
+				using (MySqlConnection connection = new MySqlConnection(connectionString))
 				{
-					updateCommand.Parameters.AddWithValue("@Caja", objcaja.Caja);
-					updateCommand.Parameters.AddWithValue("@Serie", objcaja.Serie);
-					updateCommand.Parameters.AddWithValue("@Folio", objcaja.Folio);
+					await connection.OpenAsync();
 
-					await updateCommand.ExecuteNonQueryAsync();
+					string updateQuery = "UPDATE c_cajas SET Caja = @Caja, Serie = @Serie, Folio = @Folio WHERE IDCajas = @IDCajas";
+
+					using (var updateCommand = new MySqlCommand(updateQuery, connection))
+					{
+						updateCommand.Parameters.AddWithValue("@Caja", objcaja.Caja);
+						updateCommand.Parameters.AddWithValue("@Serie", objcaja.Serie);
+						updateCommand.Parameters.AddWithValue("@Folio", objcaja.Folio);
+
+						await updateCommand.ExecuteNonQueryAsync();
+					}
 				}
+			}
+			catch (Exception ex)
+			{
 			}
 		}
 
@@ -181,37 +185,7 @@ public async Task ModificarAsync(C_cajas objcaja)
 			}
 		}
 
-		public async Task<byte[]> ObtenerLogotipoEmpresaAsync()
-		{
-			byte[] logotipo = null;
-
-			try
-			{
-				using (MySqlConnection connection = new MySqlConnection(connectionString))
-				{
-					await connection.OpenAsync();
-
-					string selectQuery = "SELECT Logo_Empresa FROM empresa";
-
-					using (var selectCommand = new MySqlCommand(selectQuery, connection))
-					{
-						using (var reader = await selectCommand.ExecuteReaderAsync())
-						{
-							if (await reader.ReadAsync())
-							{
-								logotipo = (byte[])reader["Logo_Empresa"];
-							}
-						}
-					}
-				}
-			}
-			catch (Exception ex)
-			{
-				Console.WriteLine($"Error al obtener el logotipo de la empresa: {ex.Message}");
-			}
-
-			return logotipo;
-		}
+        
 
 
 		// Agregar una nueva función en el servicio para obtener el nombre de la empresa

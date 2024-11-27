@@ -107,6 +107,8 @@ namespace AQUA_CORE.Controllers
 
             // Obtén la información de la empresa
             var empresa = await _repositorioEmpresa.ObtenerDatosSingletonAsync(id);
+
+            ViewBag.googleapikey = empresa.googlemapapikey;
             if (empresa == null)
             {
                 return NotFound();
@@ -137,10 +139,10 @@ namespace AQUA_CORE.Controllers
             [ValidateAntiForgeryToken]
             public async Task<IActionResult> Edit( Empresa empresa)
             {
-                
-                    
-                
-                    try
+
+            ViewBag.googleapikey = empresa.googlemapapikey;
+
+                try
                     {
                 if (empresa.NomAdminEmpresa== null)
                 {

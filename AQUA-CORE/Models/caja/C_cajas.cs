@@ -10,6 +10,6 @@
 
 		public int Folio { get; set; }
 
-		
+		public string Tipo { get; set; }
 	}
 }

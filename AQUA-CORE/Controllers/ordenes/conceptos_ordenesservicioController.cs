@@ -7,6 +7,9 @@ using System;
 using System.Threading.Tasks;
 using AQUA_CORE.Models;
 using AQUA_CORE.Models.ordenes;
+using AQUA_CORE.Models.Administracion;
+using Microsoft.AspNetCore.Identity;
+using System.Security.Claims;
 
 namespace AQUA_CORE.Controllers.ordenes
 {
@@ -14,12 +17,24 @@ namespace AQUA_CORE.Controllers.ordenes
     {
         private readonly IRepositorioConceptos_ordenesservicio _repositorioConceptos;
         private readonly IRepositorioDepartamentos _repositorioDepartamentos;
-       
-
-        public conceptos_ordenesserviciocontroller(IRepositorioConceptos_ordenesservicio repositorioConceptos, IRepositorioDepartamentos repositorioDepartamentos)
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
+        private readonly IRepositorioDepartamentos _repositoridepartamentos;
+        private readonly IRepositorioc_direccion _repositorioc_direccion;
+        private readonly UserManager<UsuarioCore> _userManager;
+        private readonly IHttpContextAccessor _httpContextAccessor;
+        public conceptos_ordenesserviciocontroller(IRepositorioConceptos_ordenesservicio repositorioConceptos, IRepositorioDepartamentos repositorioDepartamentos,
+            IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService, IRepositorioDepartamentos repoitorioDepartamentos, IRepositorioc_direccion repositorioc_direccion,
+            UserManager<UsuarioCore> userManager, IHttpContextAccessor httpContextAccessor)
         {
             _repositorioConceptos = repositorioConceptos;
             _repositorioDepartamentos = repositorioDepartamentos;
+            _datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
+            _repositoridepartamentos = repoitorioDepartamentos;
+            _repositorioc_direccion = repositorioc_direccion;
+            _userManager = userManager;
+            _httpContextAccessor = httpContextAccessor;
         }
         // GET: DescuentosController
         [HttpGet("Conceptos_ordenesservicio/Index")]
@@ -49,6 +64,20 @@ namespace AQUA_CORE.Controllers.ordenes
                 return NotFound();
             }
             return View(concepto);
+        }
+
+        public async Task<IActionResult> Detaills(int IDUsuario)
+        {
+
+            var cobranza = await _repositorioConceptos.ObtenerDetalleAsync(IDUsuario);
+
+            if (cobranza == null)
+            {
+                return Content("     Sin registros disponibles.");
+            }
+
+            ViewBag.IDconcepto = await _repositorioConceptos.ObtenerListado();
+            return PartialView(cobranza);
         }
 
         // GET: DescuentosController/Create
@@ -113,6 +142,55 @@ namespace AQUA_CORE.Controllers.ordenes
                 ModelState.AddModelError("", $"Error al editar el descuento: {ex.Message}");
                 return View(concepto);
             }
+        }
+
+        // GET: DescuentosController/Edit/5
+        public async Task<IActionResult> Edita(int IDUsuario)
+        {
+            var descuento = await _repositorioConceptos.ObtenerPorIDUsuarioAsync(IDUsuario);
+
+            if (descuento == null)
+            {
+                descuento= new conceptos_ordenesservicio
+                    {
+                    IDUsuario = IDUsuario
+                };
+            }
+
+            ViewBag.IDDireccion = await _repositorioc_direccion.ObtenerListado();
+            ViewBag.IDDepartamento = await _repositoridepartamentos.ObtenerListado();
+
+            return PartialView(descuento);
+        }
+
+        // POST: DescuentosController/Edit/5
+        [HttpPost]
+        public async Task<IActionResult> Edita(int ID, conceptos_ordenesservicio concepto)
+        {
+            var userId = _httpContextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier);
+            UsuarioCore user = await _userManager.FindByIdAsync(userId);
+            concepto.IDUser = user.NombreCompleto;
+
+            // Verifica si el registro ya existe
+            var registroExistente = await _repositorioConceptos.ObtenerPorIDUsuarioAsync(concepto.IDUsuario);
+
+            if (registroExistente == null)
+            {
+                // Si no existe, crea uno nuevo
+                await _repositorioConceptos.CrearAsync(concepto);
+            }
+            else
+            {
+                // Si existe, actualiza el registro
+                await _repositorioConceptos.ModificarAsync(concepto);
+            }
+
+            return RedirectToAction("Index", "ListadoContrato");
+
+            // Si el modelo no es válido, vuelve a cargar los datos necesarios para la vista
+            ViewBag.IDDireccion = await _repositorioc_direccion.ObtenerListado();
+            ViewBag.IDDepartamento = await _repositoridepartamentos.ObtenerListado();
+            return View(concepto);
         }
 
         // GET: DescuentosController/Delete/5

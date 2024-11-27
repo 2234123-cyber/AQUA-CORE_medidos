@@ -337,3 +337,25 @@
         })
     })
 </script>
+
+
+<script>
+    $(document).ready(function () {
+        $("#miFormulario").on("submit", function (event) {
+            let todosLlenos = true;
+
+            $("select").each(function () {
+                if ($(this).val() === "") {
+                    todosLlenos = false;
+                    $(this).focus(); // Poner el foco en el combo vacío
+                    alert("Por favor, selecciona una opción en todos los campos.");
+                    return false; // Salir del bucle each
+                }
+            });
+
+            if (!todosLlenos) {
+                event.preventDefault(); // Evitar el envío del formulario
+            }
+        });
+    });
+</script>

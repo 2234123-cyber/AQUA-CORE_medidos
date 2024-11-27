@@ -13,6 +13,9 @@ using Microsoft.EntityFrameworkCore;
 using AQUA_CORE.Administracion;
 using AQUA_CORE.Servicios.Cfdi;
 using AQUA_CORE.servicios.ordenes;
+using AQUA_CORE.Servicios.solicitudes;
+using AQUA_CORE.Servicios.Ventas;
+using AQUA_CORE.Servicios.Comercial;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +25,7 @@ builder.Services.AddTransient<ArchivoUtilidad>();
 
 builder.Services.AddTransient<IPdfServicioCatalogo, PdfServicioCatalogos>();
 builder.Services.AddTransient<IPdfServicioCompras, PdfServicioCompras>();
+builder.Services.AddTransient<IPdfServicioInventario, PdfServicioInventario>();
 
 // Se copia una línea igual a está pero reemplazando el parametro de la interfaz y el nombre de la clase que contiene los métodos
 builder.Services.AddTransient<IRepositorioRegion, RepositorioRegion>();
@@ -113,7 +117,7 @@ builder.Services.AddTransient<IRepositorioUsuario, RepositorioUsuario>();
 builder.Services.AddTransient<IRepositorioUsuarioAudiencia, RepositorioUsuarioAudiencia>();
 builder.Services.AddTransient<IRepositorioUsuarioContrato, RepositorioUsuarioContrato>();
 builder.Services.AddTransient<IRepositorioUsuarioMedidor, RepositorioUsuarioMedidor>();
-builder.Services.AddTransient<IRepositorioUsuarioMedidorCambio, RepositorioUsuarioMedidorCambio>();
+
 builder.Services.AddTransient<IRepositorioUsuarioPredio, RepositorioUsuarioPredio>();
 builder.Services.AddTransient<IRepositorioEncdevolucion, RepositorioEncdevolucion>();
 builder.Services.AddTransient<IRepositorioCarritoDevo, RepositorioCarritoDevo>();
@@ -124,6 +128,13 @@ builder.Services.AddTransient<IRepositorioBitacora, RepositorioBitacora>();
 builder.Services.AddTransient<IRepositorioMotivosRechazo, RepositorioMotivoRechazo>();
 builder.Services.AddTransient<IRepositorioC_cajas,RepositorioC_cajas>();
 builder.Services.AddTransient<IRepositorioc_estadosordenes, Repositorioc_estadosordenes>();
+builder.Services.AddTransient<IRepositorioVUsuario, RepositorioVUsuario>();
+builder.Services.AddTransient<IRepositorioCarritoV, RepositorioCarritoV>();
+builder.Services.AddTransient<IRepositorioDetpedido, RepositorioDetpedido>();
+builder.Services.AddTransient<IRepositorioEncPedido, RepositorioEncpedido>();
+builder.Services.AddTransient<IRepositorioUsuarioPredio, RepositorioUsuarioPredio>();
+builder.Services.AddTransient<IRepositorioOrdenCompraRequisicion, RepositorioOrdenCompraRequisicion>();
+builder.Services.AddTransient<IRepositorioOtrosCobros, RepositorioOtrosCobros>();
 
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");

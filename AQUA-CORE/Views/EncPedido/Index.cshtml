@@ -1,0 +1,312 @@
+﻿@using AQUA_CORE.Servicios.Compras;
+@using AQUA_CORE.Servicios.Ventas;
+<div style="margin-left:10px;margin-right:10px">
+
+    @model IEnumerable<AQUA_CORE.Models.Ventas.VEncpedido>
+    @inject IRepositorioElementosOC _repositorioElementosOC
+    @inject IRepositorioencordencompra _repositorioOC  
+    @{
+        ViewData["Title"] = "Index";
+        Layout = "~/Views/shared/_LayoutVentas.cshtml";
+   
+    }
+
+    <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
+    <div class="container">
+
+    <div class="table-vigma-container">
+        <div class="card-mt">
+            <div class="card-header">Pedido</div>
+            <div class="card-body">
+
+                <div class="mt-3">
+
+                     
+                        <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success btn-lg ml-2">
+                        <i class="fas fa-file-excel"></i> Excel
+                    </a>
+                        <a asp-action="GenerarReportePDFPorFecha" class="btn btn-outline-danger btn-lg ml-2" title="Descargar PDF">
+                        <i class="fas fa-file-pdf"></i>  PDF
+                    </a>
+                </div>
+                <br />
+                @using (Html.BeginForm("Index", "EncPedido", FormMethod.Get))
+                {
+                    <div class="row mb-3">
+                       
+                        <div class="col-md-3">
+                            <label for="searchString">No.Requisición</label>
+                            <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label for="searchFecha">Fecha</label>
+                            <input type="date" name="searchFecha" value="@ViewData["CurrentFecha"]" class="form-control" />
+                        </div>
+                        <div class="col-md-3">
+                            <label for="searchStatus">Status</label>
+                            @Html.DropDownList("searchStatus", ViewBag.StatusList as SelectList, "--Selecciona Status--", new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-primary">Buscar</button>
+                            <a href="@Url.Action("Index", "EncOrdenCompra")" class="btn btn-secondary">Limpiar Filtros</a>
+                        </div>
+                    </div>
+                }
+
+
+
+                <div class="vigma-container">
+                    <table class="table-vigma" width: 100%;>
+                        <thead class="table-dark" width: 100%;>
+                            <tr>
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    No.Pedido
+                                </th>
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    Fechas
+                                </th>
+                               
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    Cliente
+                                </th>
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    Subtotal
+                                </th>
+
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    IVA
+                                </th>
+
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    Total
+                                </th>
+                                <th scope="col" style="margin-bottom: 15px;">
+                                    Doc. Siguiente
+                                </th>
+                             
+
+                                <th></th>
+
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                         
+                                @{
+                                    var contador = 0;
+                                }
+                         @foreach (var item in Model)
+                                {
+
+                                string colortabla = "tdStatus-default";
+                                if (item.Status=="Cancelado")
+                                {
+                                    colortabla = "tdStatus-danger";
+                                }
+                                if (item.Status == "Finalizado")
+                                {
+                                    colortabla = "tdStatus-primary";
+                                }
+                                if (item.Status == "Activo")
+                                {
+                                    colortabla = "tdStatus-success";
+                                }
+                                <tr>
+
+                                    <td class="@colortabla">
+                                            @Html.DisplayFor(modelItem => item.IDPedido)
+                                            <br>
+                                            <strong>  @Html.DisplayFor(modelItem => item.Status)</strong>
+                                        </td>
+                                    <td>
+                                        <table class="table-vigma">
+                                            <tr>
+                                                <th class="tdTablaFechas-default">
+                                                    Fecha Creación
+                                                </th>
+
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    @Html.DisplayFor(modelItem => item.Fecha)
+                                                </td>
+
+                                            </tr>
+                                            <tr>
+                                                <th class="tdTablaFechas-default ">
+                                                    Fecha Requerida
+                                                </th>
+
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    @Html.DisplayFor(modelItem => item.FechaRequiere)
+                                                </td>
+
+                                            </tr>
+                                        </table>
+
+
+                                    </td>
+
+                                   
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Cliente)
+                                        </td>
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Subtotal)
+                                        </td>
+
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.IVA)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Total)
+                                        </td>
+                                        <td>
+                                           @* Rastrear docSig *@
+
+                                            @{
+                                                string OrdenC = "";
+                                                int idorden = 0;
+                                                try
+                                                {
+                                                    var DocSig = await _repositorioElementosOC.DocSiguienteRequi(item.IDPedido);
+                                                    var oc = DocSig.FirstOrDefault();
+                                                    if(oc!=null)
+                                                    {
+                                                        idorden = oc.idordencompra;
+                                                        try
+                                                        {
+                                                            var docorden = await _repositorioOC.ObtenerDetalleAsync(idorden);
+                                                            OrdenC = docorden.Serie + " " + docorden.Numero;
+
+                                                        }
+                                                        catch (Exception er)
+                                                        {
+
+                                                        }
+                                                    }
+
+                                                   
+                                                      
+                                                }
+                                                catch (Exception e)
+                                                {
+
+                                                }
+                                                if (OrdenC!="")
+                                                {
+                                                    <strong>O.Compra   @OrdenC</strong>
+                                                  
+                                                }
+                                               
+                                           }
+                                           
+                                           
+                                        </td>
+
+                                         <td style="margin-bottom: 15px;">
+
+
+                                            <a asp-action="Detalles" asp-route-id="@item.IDPedido" class="btn btn-outline-secondary">
+                                                <i class="fas fa-info-circle me-1"></i> Detalles
+                                            </a>
+
+                                            <a asp-action="GenerarReportePDFRequisicion" asp-route-id="@item.IDPedido" class="btn btn-danger" title="Descargar PDF">
+                                                <i class="fas fa-file-pdf"></i>
+                                            </a>
+                                            <br>
+                                
+                                            @{
+                                                
+                                                if (item.Status=="Activo")
+                                                {
+                                                     <a asp-action="CrearOC" asp-controller="EncOrdenCompra" asp-route-id="@item.IDPedido" class="btn btn-outline-success">
+                                                        <i class="fas fa-plus-circle me-1"></i> Crear OC
+                                                    </a>
+
+
+                                                }
+                                                if (item.Status != "Finalizado" && item.Status!="Cancelado")
+                                                {
+
+                                                    <a asp-action="Cancelar" asp-route-id="@item.IDPedido" class="btn btn-outline-danger">
+                                                        <i class="fas fa-times-circle"></i> Cancelar
+                                                    </a>
+                                                }
+                                            }
+
+
+                                         </td>
+
+                                          
+
+                                    </tr>
+                                }
+                           
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+
+<div>
+    <nav id="pagination" aria-label="Page navigation example">
+        @if (ViewBag.TotalPages > 1)
+        {
+            <ul class="pagination justify-content-center">
+                @if (ViewBag.CurrentPage > 1)
+                {
+                    
+
+                    <li class="page-item">
+
+                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage - 1)"
+                        >
+                            Regresar
+                        </a>
+
+                    </li>
+                }
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(ViewBag.CurrentPage == i ? " active"
+                : "" )">
+                        <a class="page-link" href="#" data-page="@i">@i</a>
+                    </li>
+                }
+                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
+                    </li>
+                }
+            </ul>
+        }
+    </nav>
+</div>
+
+<script>
+    // Manejar clics en los enlaces de paginación
+    document.getElementById("pagination").addEventListener("click", function (e) {
+        if (e.target.tagName === "A") {
+            e.preventDefault();
+            var page = parseInt(e.target.getAttribute("data-page"));
+            window.location.href = "@Url.Action("Index")" + "?page=" + page;
+        }
+    });
+</script>
+

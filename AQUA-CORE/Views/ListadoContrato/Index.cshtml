@@ -1,0 +1,110 @@
+﻿@model IEnumerable<AQUA_CORE.Models.Padron.VUsuario>
+
+@{
+    ViewBag.Title = "Listado de Contratos";
+    Layout = "Padron"; // Asegúrate de tener un Layout adecuado para solicitudes
+}
+
+<div class="table-vigma-container">
+    <div class="card-mt">
+        <div class="card-header">Contratos</div>
+        <div class="card-body">
+            <p>
+                <a asp-action="Create" class="btn btn-outline-primary">Agregar Contrato</a>
+                <a asp-action="PedirFechas" class="btn btn-outline-warning">Imprimir Listado</a>
+                <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
+            </p>
+            <form action="Index" method="get">
+                <div>
+                    Buscar :
+                    <input name="searchstring" id="searchsrtring" type="text" value="@ViewBag.searchstring" />
+                    <button type="submit">Buscar</button>
+                </div>
+            </form>
+
+            <table class="table" style="width: 100%;">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">No</th>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Nombre del Propietario</th>
+                        <th scope="col">Comunidad</th>
+                        <th scope="col">Fecha</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var fecha = item.Fecha.ToShortDateString();
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.IDUsuario)</td>
+                            <td>@Html.DisplayFor(modelItem => item.NOMBRE)</td>
+                            <td>@Html.DisplayFor(modelItem => item.NombreAsentamiento)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Comunidad)</td>
+                            <td>@fecha</td>
+                            <td style="background-color:@item.Colorestado">@Html.DisplayFor(modelItem => item.EstadoToma)</td>
+                            <td>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="d-grid gap-1">
+                                                <a asp-action="Edit" asp-route-id="@item.IDUsuario" class="btn btn-outline-primary btn-sm">Editar</a>
+                                                <a asp-action="Details" asp-route-id="@item.IDUsuario" class="btn btn-outline-secondary btn-sm">Detalles</a>
+                                                <a asp-action="AsignarUbicacion" asp-route-id="@item.IDUsuario" class="btn btn-outline-secondary btn-sm">Agregar Ubicación</a>
+                                            </div>
+                                        </div>
+                                        <div class="col">
+                                            <div class="d-grid gap-1">
+                                                @if (item.Status == "Activo")
+                                                {
+                                                    <a asp-action="Suspender" asp-route-id="@item.IDUsuario" class="btn btn-danger btn-sm" onclick="return confirm('¿Está seguro de que desea rechazar esta solicitud?');">Rechazar</a>
+                                                    <a asp-action="Activar" asp-route-id="@item.IDUsuario" class="btn btn-success btn-sm" onclick="return confirm('¿Está seguro de que desea autorizar esta solicitud?');">Autorizar</a>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Paginación -->
+<nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center">
+        @if (ViewBag.TotalPages > 1)
+        {
+            @if (ViewBag.CurrentPage > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1 })" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+            }
+
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
+                    <a class="page-link" href="@Url.Action("Index", new { page = i })">@i</a>
+                </li>
+            }
+
+            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1 })" aria-label="Next">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+            }
+        }
+    </ul>
+</nav>

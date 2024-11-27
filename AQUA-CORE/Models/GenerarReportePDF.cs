@@ -15,4 +15,16 @@ namespace AQUA_CORE.Models
         public int selectedData { get; set; }
 
     }
+
+    public class GenerarReporteExcel
+    {
+        // Lista de elementos para seleccionar (puede ser algoritmos, rubros, etc.)
+        public IEnumerable<SelectListItem> ItemsList { get; set; }
+
+        // Elemento seleccionado
+        public int? selectedData { get; set; }
+
+    }
+
+
 }

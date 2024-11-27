@@ -1,0 +1,493 @@
+﻿<link rel="stylesheet" href="~/css/estilo.css">
+
+@model AQUA_CORE.Models.Padron.Usuario
+
+@{
+    ViewData["Title"] = "Editar Usuario";
+    Layout = "~/Views/Shared/Padron.cshtml";
+}
+
+<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
+
+<!-- Formulario de Edición de Usuario -->
+<div class="container mt-4">
+    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+        <input name="IDUsuario" id="IDUsuario" value="@Model.IDUsuario" type="hidden" />
+        <ul class="nav nav-tabs" id="empresaTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="general-tab" data-bs-toggle="tab" data-bs-target="#general" type="button" role="tab" aria-controls="general" aria-selected="true">Información General</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="mapa-tab" data-bs-toggle="tab" data-bs-target="#mapa" type="button" role="tab" aria-controls="mapa" aria-selected="false">Mapa</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="predioTab" data-bs-toggle="tab" data-bs-target="#predio" type="button" role="tab" aria-controls="predio" aria-selected="false">Predio</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="medidorTab" data-bs-toggle="tab" data-bs-target="#medidor" type="button" role="tab" aria-controls="medidor" aria-selected="false">Medidor</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="facturacionTab" data-bs-toggle="tab" data-bs-target="#facturacion" type="button" role="tab" aria-controls="facturacion" aria-selected="false">Facturacion</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="cobranzaTab" data-bs-toggle="tab" data-bs-target="#cobranza" type="button" role="tab" aria-controls="cobranza" aria-selected="false">Cobranza</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="ordenesTab" data-bs-toggle="tab" data-bs-target="#ordenes" type="button" role="tab" aria-controls="ordenes" aria-selected="false">Ordenes de servicio</button>
+            </li>
+        </ul>
+
+
+        <!-- Tab content -->
+        <div class="tab-content mt-4" id="empresaTabsContent">
+            <!-- Información General -->
+            <div class="tab-pane fade show active" id="general" role="tabpanel" aria-labelledby="general-tab">
+
+                <!-- Campos Generales -->
+                <div class="mb-3">
+                    <label for="cuenta" class="form-label">Cuenta</label>
+                    <input asp-for="cuenta" class="form-control" />
+                    <span asp-validation-for="cuenta" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label for="NOMBRE" class="form-label">Nombre</label>
+                    <span class="form-control">@Model.NOMBRE</span>
+                    <input type="hidden" name="NOMBRE" value="@Model.NOMBRE" />
+                </div>
+
+
+
+                <!-- Dirección -->
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <label asp-for="IDCalle" class="form-label"></label>
+                        <select asp-for="IDCalle" class="form-select" name="IDCalle">
+                            <option value="">Seleccione una calle</option>
+
+                            @if (ViewBag.IDCalle != null)
+                            {
+                                foreach (AQUA_CORE.Models.CCalle item in ViewBag.IDCalle)
+                                {
+                                    <option value="@item.id">@item.Nombre</option>
+                                }
+                            }
+
+                        </select>
+                        <span asp-validation-for="IDCalle" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Numext" class="form-label"></label>
+                        <input asp-for="Numext" class="form-control" />
+                        <span asp-validation-for="Numext" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Numint" class="form-label"></label>
+                        <input asp-for="Numint" class="form-control" />
+                        <span asp-validation-for="Numint" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Colonia, Comunidad, Municipio -->
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <label asp-for="IDColonia" class="form-label"></label>
+                        <select asp-for="IDColonia" class="form-select" name="IDColonia">
+                            <option value="">Seleccione una colonia</option>
+
+                            @if (ViewBag.IDColonia != null)
+                            {
+                                foreach (AQUA_CORE.Models.CColonias item in ViewBag.IDColonia)
+                                {
+                                    <option value="@item.IDColonia">@item.NomAsentamiento</option>
+                                }
+                            }
+
+                        </select>
+                        <span asp-validation-for="IDColonia" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <label asp-for="IDComunidad" class="form-label"></label>
+                        <select asp-for="IDComunidad" class="form-select" name="IDComunidad">
+                            <option value="">Seleccione una comunidad</option>
+
+                            @if (ViewBag.IDComunidad != null)
+                            {
+                                foreach (AQUA_CORE.Models.CComunidades item in ViewBag.IDComunidad)
+                                {
+                                    <option value="@item.id_comunidad">@item.comunidad</option>
+                                }
+                            }
+
+                        </select>
+                        <span asp-validation-for="IDComunidad" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <label asp-for="IDMunicipio" class="form-label"></label>
+                        <select asp-for="IDMunicipio" class="form-select" name="IDMunicipio">
+                            <option value="">Seleccione un municipio</option>
+                            @if (ViewBag.IDMunicipio != null)
+                            {
+                                foreach (AQUA_CORE.Models.CMunicipio item in ViewBag.IDMunicipio)
+                                {
+                                    <option value="@item.IDMunicipio">@item.Descripcion</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="IDMunicipio" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Estado, País, CP -->
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <label asp-for="IDPais" class="form-label"></label>
+                        <select asp-for="IDPais" class="form-select" name="IDPais">
+                            <option value="">Seleccione un país</option>
+                            @if (ViewBag.IDPais != null)
+                            {
+                                foreach (AQUA_CORE.Models.CPaise item in ViewBag.IDPais)
+                                {
+                                    <option value="@item.IDPais">@item.Pais</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="IDPais" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <label asp-for="IDEstado" class="form-label"></label>
+                        <select asp-for="IDEstado" class="form-select" name="IDEstado">
+                            <option value="">Seleccione un estado</option>
+                            @if (ViewBag.IDEstado != null)
+                            {
+                                foreach (AQUA_CORE.Models.CEstado item in ViewBag.IDEstado)
+                                {
+                                    <option value="@item.IDEstado">@item.Estado</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="IDEstado" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Cp" class="form-label"></label>
+                        <input asp-for="Cp" class="form-control" />
+                        <span asp-validation-for="Cp" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Giro, Tarifa -->
+                <div class="row">
+                    <div class="col-md-6 mb-6">
+                        <label asp-for="IDGiro" class="form-label"></label>
+                        <select asp-for="IDGiro" class="form-select" name="IDGiro">
+                            <option value="">Seleccione un giro</option>
+                            @if (ViewBag.IDGiro != null)
+                            {
+                                foreach (AQUA_CORE.Models.CGiro item in ViewBag.IDGiro)
+                                {
+                                    <option value="@item.IDCodGir">@item.codgir</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="IDGiro" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-6">
+                        <label asp-for="IDTarifa" class="form-label"></label>
+                        <span class="form-control">
+                            @{
+                                var tarifas = ViewBag.IDTarifa as IEnumerable<AQUA_CORE.Models.CTarifa>;
+                                var tarifaSeleccionada = tarifas?.FirstOrDefault(t => t.id_tarifa == Model.IDTarifa);
+
+                                if (tarifaSeleccionada != null)
+                                {
+                                    @tarifaSeleccionada.descripcion_Tarifa
+                                }
+                                else
+                                {
+                                    @:N/A
+                                }
+                            }
+                        </span>
+                        <input type="hidden" name="IDTarifa" value="@Model.IDTarifa" />
+                    </div>
+
+
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="IDMatcalle" class="form-label"></label>
+                        <select asp-for="IDMatcalle" class="form-select" name="IDMatcalle">
+                            <option value="">Seleccione un material</option>
+                            @if (ViewBag.IDMatcalle != null)
+                            {
+                                foreach (AQUA_CORE.Models.MCalle item in ViewBag.IDMatcalle)
+                                {
+                                    <option value="@item.id_materialcalle">@item.material</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="IDMatcalle" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="IDMatbanqueta" class="form-label"></label>
+                        <select asp-for="IDMatbanqueta" class="form-select" name="IDMatbanqueta">
+                            <option value="">Seleccione un material</option>
+                            @if (ViewBag.IDMatbanqueta != null)
+                            {
+                                foreach (AQUA_CORE.Models.MBanqueta item in ViewBag.IDMatbanqueta)
+                                {
+                                    <option value="@item.id_materialbanqueta">@item.material</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="IDMatbanqueta" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="IDMattoma" class="form-label"></label>
+                        <select asp-for="IDMattoma" class="form-select" name="IDMattoma">
+                            <option value="">Seleccione un material</option>
+                            @if (ViewBag.IDMattoma != null)
+                            {
+                                foreach (AQUA_CORE.Models.MToma item in ViewBag.IDMattoma)
+                                {
+                                    <option value="@item.id_materialtoma">@item.material</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="IDMattoma" class="text-danger"></span>
+                    </div>
+                </div>
+                <!-- Referencias, Teléfonos, Email -->
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Telefono" class="form-label"></label>
+                        <input asp-for="Telefono" class="form-control" />
+                        <span asp-validation-for="Telefono" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Telefono2" class="form-label"></label>
+                        <input asp-for="Telefono2" class="form-control" />
+                        <span asp-validation-for="Telefono2" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                    <label asp-for="email" class="form-label"></label>
+                    <input asp-for="email" class="form-control" />
+                    <span asp-validation-for="email" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                    <label asp-for="password" class="form-label"></label>
+                    <input asp-for="password" class="form-control" type="password" />
+                    <span asp-validation-for="password" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                    <label asp-for="pregsect" class="form-label"></label>
+                    <input asp-for="pregsect" class="form-control" />
+                    <span asp-validation-for="pregsect" class="text-danger"></span>
+                </div>
+
+                 <div class="col-md-6 mb-4">
+                    <label asp-for="ressect" class="form-label"></label>
+                    <input asp-for="ressect" class="form-control" />
+                    <span asp-validation-for="ressect" class="text-danger"></span>
+                </div>
+                </div>
+                <div class="row">
+
+                    <div class="form-group col-md-6 mb-4">
+                        <label asp-for="altoconsumidor" class="form-label"></label>
+                        <div class="form-check">
+                            <input asp-for="altoconsumidor" type="radio" class="form-check-input" value="true" id="altoconsumidorTrue" />
+                            <label class="form-check-label" for="altoconsumidorTrue">Verdadero</label>
+                        </div>
+                        <div class="form-check">
+                            <input asp-for="altoconsumidor" type="radio" class="form-check-input" value="false" id="altoconsumidorFalse" />
+                            <label class="form-check-label" for="altoconsumidorFalse">Falso</label>
+                        </div>
+                        <span asp-validation-for="altoconsumidor" class="text-danger"></span>
+                    </div>
+
+
+                    <div class="col-md-6 mb-4">
+                    <label asp-for="referencias" class="form-label"></label>
+                    <input asp-for="referencias" class="form-control" />
+                    <span asp-validation-for="referencias" class="text-danger"></span>
+                </div>
+                </div>
+
+                    <input type="hidden" asp-for="IDUser" value="0" />
+
+                    <input type="hidden" asp-for="numlec" value="0" />
+
+                <div class="d-flex justify-content-between">
+                    <a href="javascript:history.back()" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </div>
+        
+    
+
+            <div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="mapa-tab">
+                <input type="text" name="latitud" id="latitud" />
+                <input type="text" name="longitud" id="longitud" />
+                <div class="row">
+                    <div id="map" style="height: 400px; width: 100%;">
+                    </div>
+                </div>
+            
+           @*  <div class="tab-pane fade" id="usumed" role="tabpanel" aria-labelledby="usumed-tab">
+                @Html.Partial("~/Views/UsuarioPredio/Edit.cshtml", new  AQUA_CORE.Models.usuariopredio())
+            </div> *@
+
+
+            <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCy5QGKaGeA4sghLuHbrU3gXlVnzijHyeE&callback=initMap"></script>
+
+
+            <script>
+                var map;
+                var marker;
+
+                function initMap() {
+                    var ubicacion = { lat: @Model.latitud, lng: @Model.longitud };
+
+                    // Crear el mapa
+                    map = new google.maps.Map(document.getElementById('map'),
+                        {
+                            zoom: 12,
+                            center: ubicacion
+                        });
+
+                    // Agregar un marcador
+                    marker = new google.maps.Marker({
+                        position: ubicacion,
+                        map: map,
+                        draggable: true, // Hacer que el marcador sea arrastrable
+                        title: 'Arrastra para seleccionar ubicación'
+                    });
+
+                    // Actualizar las coordenadas al arrastrar el marcador
+                    google.maps.event.addListener(marker, 'dragend', function (event) {
+                        var la = event.latLng.lat();  // Obtener la latitud
+                        var lo = event.latLng.lng();  // Obtener la longitud
+
+                        // Asignar los valores a los campos 'latitud' y 'longitud'
+                        document.getElementById('latitud').value = la;
+                        document.getElementById('longitud').value = lo;
+
+                        console.log("latitud:", la, "longitud:", lo);
+                    });
+                }
+            </script>
+        </div>
+     </div>
+    </form>
+
+</div>
+      <div class="tab-pane fade" id="predio" role="tabpanel" aria-labelledby="predioTab">
+        <!-- Aquí se cargará el formulario de UsuarioPredio -->
+        <div id="predioContent">
+            @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
+        </div>
+        <script>
+        document.getElementById('predioTab').addEventListener('click', function () {
+            var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
+            var url = '@Url.Action("Edit", "UsuarioPredio", new { IDUsuario = "__IDUsuario__" })';
+            url = url.replace("__IDUsuario__", @Model.IDUsuario); // Reemplaza __IDUsuario__ con el valor real de IDUsuario
+
+            // Realiza la solicitud AJAX
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('predioContent').innerHTML = html; // Inserta el contenido de la vista parcial
+                })
+                .catch(error => console.error('Error al cargar el contenido:', error));
+        });
+
+        </script>
+      </div>
+
+     <div class="tab-pane fade" id="medidor" role="tabpanel" aria-labelledby="medidorTab">
+    <!-- Aquí se cargará el formulario de UsuarioPredio -->
+        <div id="medidorContent">
+           @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
+        </div>
+       <script>
+        document.getElementById('medidorTab').addEventListener('click', function () {
+            var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
+            var url = '@Url.Action("Edit", "UsuarioMedidor", new { IDUsuario = "__IDUsuario__" })';
+            url = url.replace("__IDUsuario__", @Model.IDUsuario); // Reemplaza __IDUsuario__ con el valor real de IDUsuario
+            // Realiza la solicitud AJAX
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('medidorContent').innerHTML = html; // Inserta el contenido de la vista parcial
+                })
+                .catch(error => console.error('Error al cargar el contenido:', error));
+        });
+       </script>
+    </div>
+    <div class="tab-pane fade" id="cobranza" role="tabpanel" aria-labelledby="cobranzaTab">
+    <!-- Aquí se cargará el formulario de UsuarioPredio -->
+    <div id="cobranzaContent">
+        @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
+    </div>
+    <script>
+        document.getElementById('cobranzaTab').addEventListener('click', function () {
+            var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
+            var url = '@Url.Action("Edit", "Cobranza", new { IDUsuario = "__IDUsuario__" })';
+            url = url.replace("__IDUsuario__", @Model.IDUsuario); // Reemplaza __IDUsuario__ con el valor real de IDUsuario
+
+            // Realiza la solicitud AJAX
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('cobranzaContent').innerHTML = html; // Inserta el contenido de la vista parcial
+                })
+                .catch(error => console.error('Error al cargar el contenido:', error));
+        });
+
+    </script>
+</div>
+<div class="tab-pane fade" id="ordenes" role="tabpanel" aria-labelledby="ordenesTab">
+    <!-- Aquí se cargará el formulario de UsuarioPredio -->
+    <div id="ordenesContent">
+        @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
+    </div>
+    <script>
+        document.getElementById('ordenesTab').addEventListener('click', function () {
+            var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
+            var url = '@Url.Action("Edita", "conceptos_ordenesservicio", new { IDUsuario = "__IDUsuario__" })';
+            url = url.replace("__IDUsuario__", @Model.IDUsuario); // Reemplaza __IDUsuario__ con el valor real de IDUsuario
+
+            // Realiza la solicitud AJAX
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('ordenesContent').innerHTML = html; // Inserta el contenido de la vista parcial
+                })
+                .catch(error => console.error('Error al cargar el contenido:', error));
+        });
+
+    </script>
+</div>
+        
+    
+
+        
+        
+ 
+
+
+
+
+
+
+
