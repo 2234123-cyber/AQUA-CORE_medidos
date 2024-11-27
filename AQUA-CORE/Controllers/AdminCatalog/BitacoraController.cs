@@ -192,5 +192,40 @@ namespace AQUA_CORE.Controllers.AdminCatalog
             return View(intervalo);
         }
 
+           
+            public async Task<IActionResult> XUsuario(int IDUsuario, int pageNumber = 1)
+            {
+                var BITACORA = await _repositorioBitacora.ObtenerListadoXusuario(IDUsuario);
+
+                // Número de elementos por página
+                int pageSize = 10;
+
+               
+                if (pageNumber <= 0)
+                {
+                    pageNumber = 1; // Si el número de página no es válido, lo establecemos en 1
+                }
+
+              
+                var pagedBITACORA = BITACORA
+                    .Skip((pageNumber - 1) * pageSize) 
+                    .Take(pageSize) 
+                    .ToList();
+
+                
+                ViewBag.CurrentPage = pageNumber;
+                ViewBag.TotalPages = (int)Math.Ceiling(BITACORA.Count() / (double)pageSize);
+
+                // Retornar la vista con los registros paginados
+                return View(pagedBITACORA);
+            }
+
+            public IActionResult XUsuario()
+            {
+                return View();
+            }
+        }
+
+
     }
-}
+

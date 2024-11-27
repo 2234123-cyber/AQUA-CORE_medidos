@@ -9,6 +9,7 @@ using AQUA_CORE.Models.Administracion;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Http;
 using System.Security.Claims;
+using AQUA_CORE.Models.Padron;
 
 namespace AQUA_CORE.Servicios.Administracion
 {
@@ -20,6 +21,7 @@ namespace AQUA_CORE.Servicios.Administracion
         Task<bitacora> ObtenerDetalleAsync(int idBitacora);
         Task<List<bitacora>> ObtenerListadovfechas(DateTime fechainicio, DateTime fechafinal);
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<bitacora> Bitacora, string nombreEmpresa);
+        Task<IEnumerable<bitacora>> ObtenerListadoXusuario(int IDUsuario);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
     }
@@ -392,6 +394,54 @@ namespace AQUA_CORE.Servicios.Administracion
             catch (Exception ex)
             {
                 Console.WriteLine($"Error al obtener listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        public async Task<IEnumerable<bitacora>> ObtenerListadoXusuario(int idBitacora)
+        {
+            List<bitacora> listado = new List<bitacora>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+
+                    string selectQuery = "SELECT * FROM bitacora WHERE IDUsuario = @IDUsuario";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        // Agregar el parámetro de usuario a la consulta
+                        selectCommand.Parameters.AddWithValue("@idbitacora", idBitacora);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                bitacora objbitacora = new bitacora
+                                {
+                                    idBitacora = (int)reader["idBitacora"],
+                                    cuenta = (int)reader["cuenta"],
+                                    Evento = (string)reader["Evento"],
+                                    Fecha = (DateTime)reader["Fecha"],
+                                    Hora = (string)reader["Hora"],
+                                    usuario = (string)reader["usuario"],
+                                    Motivo = (string)reader["Motivo"],
+                                    Concepto = (string)reader["Concepto"]
+                                };
+
+                                listado.Add(objbitacora);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el listado: {ex.Message}");
             }
 
             return listado;
