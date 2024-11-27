@@ -35,6 +35,7 @@ using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 using System.Text;
 using AQUA_CORE.Models.caja;
+using AQUA_CORE.Models.Padron;
 
 
 namespace AQUA_CORE.Controllers.Cfdi
@@ -295,6 +296,61 @@ namespace AQUA_CORE.Controllers.Cfdi
             return View(id);
         }
 
+        public async Task<IActionResult> Edit(int id)
+        {
+            // Obtener los datos del contrato (usuario)
+            var contrato = await _facturaRepositorio.ObtenerDetalleAsync(id);
+
+            if (contrato == null)
+            {
+                return NotFound();
+            }
+
+            //// Obtener los datos adicionales para las listas desplegables
+            //ViewBag.IDCalle = await _repositoriocalle.ObtenerListado();
+            //ViewBag.IDColonia = await _repositorioColonias.ObtenerListado();
+            //ViewBag.IDComunidad = await _repositoriocomunidades.ObtenerListado();
+            //ViewBag.IDMunicipio = await _repositorioMunicipio.ObtenerListado();
+            //ViewBag.IDEstado = await _repositorioEstados.ObtenerListado();
+            //ViewBag.IDPais = await _repositorioPaises.ObtenerListado();
+            //ViewBag.IDTarifa = await _repositorioTarifa.ObtenerListado();
+            //ViewBag.IDGiro = await _repositorioGiro.ObtenerListado();
+            //ViewBag.IDMatcalle = await _repositorioMCalle.ObtenerListado();
+            //ViewBag.IDMatbanqueta = await _RepositorioMBanqueta.ObtenerListado();
+            //ViewBag.IDMattoma = await _repositorioMToma.ObtenerListado();
+
+            //ViewBag.id_EstadoPredio = await _repositorioestadopredio.ObtenerListado();
+
+
+            return View(contrato);
+        }
+
+        // POST: ListadoContrato/Edit/5
+        [HttpPost]
+        public async Task<IActionResult> Edit(int id, Usuario contrato)
+        {
+            // Obtener las listas desplegables
+            //ViewBag.IDCalle = await _repositoriocalle.ObtenerListado();
+            //ViewBag.IDColonia = await _repositorioColonias.ObtenerListado();
+            //ViewBag.IDComunidad = await _repositoriocomunidades.ObtenerListado();
+            //ViewBag.IDMunicipio = await _repositorioMunicipio.ObtenerListado();
+            //ViewBag.IDEstado = await _repositorioEstados.ObtenerListado();
+            //ViewBag.IDPais = await _repositorioPaises.ObtenerListado();
+            //ViewBag.IDTarifa = await _repositorioTarifa.ObtenerListado();
+            //ViewBag.IDGiro = await _repositorioGiro.ObtenerListado();
+            //ViewBag.IDMatcalle = await _repositorioMCalle.ObtenerListado();
+            //ViewBag.IDMatbanqueta = await _RepositorioMBanqueta.ObtenerListado();
+            //ViewBag.IDMattoma = await _repositorioMToma.ObtenerListado();
+
+            //// Establecer el estado del contrato
+            //// contrato.IDEstadotoma = 1;
+
+            //// Modificar los datos del contrato
+            //await _repositorioUsuario.ModificarAsync(contrato);
+
+            // Redirigir al índice después de la modificación
+            return RedirectToAction("Index");
+        }
 
         //DETALLLES
         public async Task<IActionResult> Detalles(int idFactura)

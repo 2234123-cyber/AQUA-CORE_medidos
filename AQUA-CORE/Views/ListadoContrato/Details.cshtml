@@ -38,10 +38,13 @@
                     <a class="nav-link" id="medidorTab" data-bs-toggle="tab" href="#medidor" role="tab" aria-controls="medidor" aria-selected="false">Medidor</a>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <a class="nav-link" id="facturacionTab" data-bs-toggle="tab" href="#medidor" role="tab" aria-controls="medidor" aria-selected="false">Facturación</a>
+                    <a class="nav-link" id="medidorTab" data-bs-toggle="tab" href="#medidor" role="tab" aria-controls="medidor" aria-selected="false">Facturación</a>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <a class="nav-link" id="cobranzaTab" data-bs-toggle="tab" href="#medidor" role="tab" aria-controls="medidor" aria-selected="false">Cobranza</a>
+                    <a class="nav-link" id="medidorTab" data-bs-toggle="tab" href="#medidor" role="tab" aria-controls="medidor" aria-selected="false">Cobranza</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="ordenesTab" data-bs-toggle="tab" href="#ordenes" role="tab" aria-controls="ordenes" aria-selected="false">Ordenes de servicio</a>
                 </li>
             </ul>
 
@@ -49,43 +52,19 @@
             <div class="tab-content" id="myTabContent" style="padding-top:20px">
                 <!-- Primera Pestaña (Datos Generales) -->
                 <div class="tab-pane fade show active" id="datos-generales" role="tabpanel" aria-labelledby="tab-datos-generales">
-                    <table style="width: 100%; table-layout: fixed; border-spacing: 0;">
-                    <tr>
-                    <td style="width: 10%; vertical-align: top; background-color: white; padding-right: 20px;">
-                        <div style="text-align: center;">
-                            <!-- Botón 1 -->
-                            <a asp-action="ContratoAgua" asp-controller="Contratos" id="ContratoAgua" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Contrato de Agua</a> 
-
-
-                            <a asp-action="ContratoNom" asp-controller="Contratos" id="ContratoNom" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">     Cambio de Nombre</a> 
-
-                            <!-- Botón 4 -->
-                            <a asp-action="Contratonoadeudo" asp-controller="Contratos" id="Contratonoadeudo" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Constancia de no Adeudo</a> 
-
-                            <!-- Botón 5 -->
-                            <a asp-action="BajaTemporal" asp-controller="Contratos" id="BajaTemporal" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Baja Temporal</a> 
-
-                            <!-- Botón 6 -->
-                            <a asp-action="BajaDefinitiva" asp-controller="Contratos" id="BajaDefinitiva" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Baja Definitiva</a> 
-                        </div>
-                    </td>
-
-                    <!-- Columna 2: Tabs y Contenido -->
-                    <td style="width: 90%; vertical-align: top; background-color: white; padding-right: 20px;">
-                        <div class="container mt-5">
-                            <p>
-                        <a asp-action="PedirNom" id="PedirNom" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Nombre</a> |
-                        <a asp-action="CambioTarifa" id="CambioTarifa" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambio de tarifa</a>
-                        <a asp-action="Quitar" id="Quitar" asp-route-id="@Model.IDUsuario" class="btn btn-warning star-btn circle-btn">Suspender</a>
-                        <a asp-action="Acti" asp-route-id="@Model.IDUsuario" class="btn btn-success star-btn circle-btn">Conectar</a>
-                        <a asp-action="BajaTemporal" asp-route-id="@Model.IDUsuario" class="btn btn-info star-btn circle-btn">Baja Temporal</a>
-                        <a asp-action="Baja"  asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Baja Definitiva</a> 
-                        <a asp-action="Acti" asp-route-id="@Model.IDUsuario" class="btn btn-dark star-btn circle-btn">Activar Cuenta</a>
-                        <a asp-action="cambiomedidor" id="cammcammedidor" asp-route-id="@Model.IDUsuario" class="btn btn-darks star-btn circle-btn">cambio de medidor </a>
-                         <a asp-action="Descuento" id="Descuento" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Descuento</a>
-                        </p>
-                        </div>
-                        <div class="row">
+                    <div class="container mt-5">
+                        <p>
+    <a asp-action="PedirNom" id="PedirNom" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Nombre</a> |
+    <a asp-action="CambioTarifa" id="CambioTarifa" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambio de tarifa</a>
+                    <a asp-action="Quitar" id="Quitar" asp-route-id="@Model.IDUsuario" class="btn btn-warning star-btn circle-btn">Suspender</a>
+                    <a asp-action="Acti" asp-route-id="@Model.IDUsuario" class="btn btn-success star-btn circle-btn">Conectar</a>
+                    <a asp-action="BajaTemporal" asp-route-id="@Model.IDUsuario" class="btn btn-info star-btn circle-btn">Baja Temporal</a>
+    <a asp-action="Baja"  asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Baja Definitiva</a> 
+    <a asp-action="Acti" asp-route-id="@Model.IDUsuario" class="btn btn-dark star-btn circle-btn">Activar Cuenta</a>
+    <a asp-action="cambiomedidor" id="cammcammedidor" asp-route-id="@Model.IDUsuario" class="btn btn-darks star-btn circle-btn">cambio de medidor </a>
+     <a asp-action="Descuento" id="Descuento" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Descuento</a>
+ </p>
+            <div class="row">
                 
                             <!-- Card 1: Datos Generales -->
                             <div class="col-md-6 col-12 mb-4">
@@ -329,6 +308,54 @@
     </script>
 
     </div>
+                <div class="tab-pane fade" id="cobranza" role="tabpanel" aria-labelledby="cobranzaTab">
+                    <!-- Aquí se cargará el formulario de UsuarioPredio -->
+                    <div id="cobranzaContent">
+                        @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
+                    </div>
+
+                    <script>
+                        document.getElementById('cobranzaTab').addEventListener('click', function () {
+                            var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
+                            var url = '@Url.Action("Details", "Cobranza", new { IDUsuario = "__IDUsuario__" })';
+                            url = url.replace("__IDUsuario__", @Model.IDUsuario); // Reemplaza __IDUsuario__ con el valor real de IDUsuario
+
+                            // Realiza la solicitud AJAX
+                            fetch(url)
+                                .then(response => response.text())
+                                .then(html => {
+                                    document.getElementById('cobranzaContent').innerHTML = html; // Inserta el contenido de la vista parcial
+                                })
+                                .catch(error => console.error('Error al cargar el contenido:', error));
+                        });
+
+                    </script>
+
+                </div>
+                <div class="tab-pane fade" id="ordenes" role="tabpanel" aria-labelledby="ordenesTab">
+                    <!-- Aquí se cargará el formulario de UsuarioPredio -->
+                    <div id="ordenesContent">
+                        @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
+                    </div>
+
+                    <script>
+                        document.getElementById('ordenesTab').addEventListener('click', function () {
+                            var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
+                            var url = '@Url.Action("Detaills", "conceptos_ordenesservicio", new { IDUsuario = "__IDUsuario__" })';
+                            url = url.replace("__IDUsuario__", @Model.IDUsuario); // Reemplaza __IDUsuario__ con el valor real de IDUsuario
+
+                            // Realiza la solicitud AJAX
+                            fetch(url)
+                                .then(response => response.text())
+                                .then(html => {
+                                    document.getElementById('ordenesContent').innerHTML = html; // Inserta el contenido de la vista parcial
+                                })
+                                .catch(error => console.error('Error al cargar el contenido:', error));
+                        });
+
+                    </script>
+
+                </div>
 </div>
 
 <script>

@@ -27,6 +27,12 @@
 <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
+<!-- Botones en la parte superior -->
+<div class="d-flex justify-content-start mb-3">
+    <button type="button" class="btn btn-primary me-2" id="btnInstalacionToma">Instalación de la Toma</button>
+    <button type="button" class="btn btn-warning" id="btnCambioMedidor">Cambio de Medidor</button>
+</div>
+
 <!-- Navegación de Tabs -->
 <ul class="nav nav-tabs" id="myTab" role="tablist">
     <li class="nav-item" role="presentation">
@@ -37,16 +43,74 @@
     </li>
 </ul>
 
+<<<<<<< HEAD
+<<<<<<< HEAD
+<style>
+    #map {
+        height: 500px; /* Altura del mapa */
+        width: 100%; /* Ancho del mapa */
+    }
+</style>
+=======
+=======
 
 
+>>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
 
 
+>>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
 
 <!-- Contenido de Tabs -->
 <div class="tab-content" id="myTabContent" style="padding-top:20px">
     <!-- Primera Pestaña (Datos Generales) -->
-<div class="tab-pane fade show active" id="datos-generales" role="tabpanel" aria-labelledby="tab-datos-generales">
+    <div class="tab-pane fade show active" id="datos-generales" role="tabpanel" aria-labelledby="tab-datos-generales">
 
+<<<<<<< HEAD
+        <div class="container mt-5">
+            <div class="row">
+                <!-- Card 1: Datos de la Solicitud -->
+                <div class="col-md-6 col-12 mb-4">
+                    <div class="card shadow">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="mb-0">Datos de la Solicitud</h4>
+                        </div>
+                        <div class="card-body">
+                            <!-- Contenido de la tarjeta 1 -->
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Nombre Propietario:</strong></div>
+                                <div class="col-md-8">@Model.NombrePropietario</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Solicitado Por:</strong></div>
+                                <div class="col-md-8">@Model.solicitadopor</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Parentesco:</strong></div>
+                                <div class="col-md-8">@Model.parentesco</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>RFC:</strong></div>
+                                <div class="col-md-8">@Model.RFC</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Regimen Fiscal:</strong></div>
+                                <div class="col-md-8">@ViewBag.RegimenFiscal</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Teléfono 1:</strong></div>
+                                <div class="col-md-8">@Model.Telefonouno</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Teléfono 2:</strong></div>
+                                <div class="col-md-8">@Model.Telefonodos</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Fecha Compromiso:</strong></div>
+                                <div class="col-md-8">@Model.FechaCompromiso</div>
+                            </div>
+                        </div>
+                    </div>
+=======
 <div class="container mt-5">  
     <div class="row">
         <!-- Card 1: Datos de la Solicitud -->
@@ -88,129 +152,126 @@
                         <div class="col-md-4"><strong>Fecha Compromiso:</strong></div>
                         <div class="col-md-8">@Model.FechaCompromiso</div>
                    
+<<<<<<< HEAD
+>>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
+=======
+>>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
                 </div>
-            </div>
-        </div>
 
+                <!-- Card 2: Datos de Pago -->
+                <div class="col-md-6 col-12 mb-4">
+                    <div class="card shadow">
+                        <div class="card-header bg-secondary text-white">
+                            <h4 class="mb-0">Datos de Pago</h4>
+                        </div>
+                        <div class="card-body">
+                            <!-- Contenido de la tarjeta 2 -->
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Forma de Pago:</strong></div>
+                                <div class="col-md-8">@ViewBag.formapago</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Método de Pago:</strong></div>
+                                <div class="col-md-8">@ViewBag.metododepago</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Moneda:</strong></div>
+                                <div class="col-md-8">@ViewBag.moneda</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Condiciones de Pago:</strong></div>
+                                <div class="col-md-8">@ViewBag.condicionesdepago</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>IVA:</strong></div>
+                                <div class="col-md-8">@ViewBag.IVA</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-        <!-- Card 2: Datos de Pago -->
-        <div class="col-md-6 col-12 mb-4">
-            <div class="card shadow">
-                <div class="card-header bg-secondary text-white">
-                    <h4 class="mb-0">Datos de Pago</h4>
-                </div>
-                <div class="card-body">
-                    <!-- Contenido de la tarjeta 2 -->
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Forma de Pago:</strong></div>
-                        <div class="col-md-8">@ViewBag.formapago</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Método de Pago:</strong></div>
-                        <div class="col-md-8">@ViewBag.metododepago</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Moneda:</strong></div>
-                        <div class="col-md-8">@ViewBag.moneda</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Condiciones de Pago:</strong></div>
-                        <div class="col-md-8">@ViewBag.condicionesdepago</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>IVA:</strong></div>
-                        <div class="col-md-8">@ViewBag.IVA</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+                <!-- Card 4: Dirección -->
+                <div class="col-md-6 col-12 mb-4">
+                    <div class="card shadow">
+                        <div class="card-header bg-dark text-white">
+                            <h4 class="mb-0">Dirección</h4>
+                        </div>
+                        <div class="card-body">
+                            <!-- Contenido de la tarjeta 4 -->
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Calle:</strong></div>
+                                <div class="col-md-8">@ViewData["calle2"]</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Colonia:</strong></div>
+                                <div class="col-md-8">@ViewBag.colonia</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Municipio:</strong></div>
+                                <div class="col-md-8">@ViewBag.municipio</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Código Postal:</strong></div>
+                                <div class="col-md-8">@Model.CP</div>
+                            </div>
 
-       
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Estado:</strong></div>
+                                <div class="col-md-8">@ViewBag.estados</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>País:</strong></div>
+                                <div class="col-md-8">@ViewBag.pais</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-        <!-- Card 4: Dirección -->
-        <div class="col-md-6 col-12 mb-4">
-            <div class="card shadow">
-                <div class="card-header bg-dark text-white">
-                    <h4 class="mb-0">Dirección</h4>
-                </div>
-                <div class="card-body">
-                    <!-- Contenido de la tarjeta 4 -->
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Calle:</strong></div>
-                         <div class="col-md-8">@ViewData["calle2"]</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Colonia:</strong></div>
-                        <div class="col-md-8">@ViewBag.colonia</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Municipio:</strong></div>
-                        <div class="col-md-8">@ViewBag.municipio</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Código Postal:</strong></div>
-                        <div class="col-md-8">@Model.CP</div>
-                    </div>
+                <!-- Card 3: Datos de Ubicación -->
+                <div class="col-md-6 col-12 mb-4">
+                    <div class="card shadow">
+                        <div class="card-header bg-secondary text-white">
+                            @if (ViewBag.Region == "")
+                            {
+                                <h4 class="mb-0" style="background-color:red">Sin ubicar</h4>
+                            }
+                            else
+                            {
+                                <h4 class="mb-0">Datos de Ubicacion</h4>
+                            }
 
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Estado:</strong></div>
-                        <div class="col-md-8">@ViewBag.estados</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>País:</strong></div>
-                        <div class="col-md-8">@ViewBag.pais</div>
+                        </div>
+                        <div class="card-body">
+                            <!-- Contenido de la tarjeta 3 -->
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Region:</strong></div>
+                                <div class="col-md-8">@ViewBag.region</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Ruta:</strong></div>
+                                <div class="col-md-8">@ViewBag.ruta</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Manzana:</strong></div>
+                                <div class="col-md-8">@Model.Manzana</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Lote:</strong></div>
+                                <div class="col-md-8">@Model.Lote</div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><strong>Ubicacion:</strong></div>
+                                <div class="col-md-8">@Model.Ubicacion</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <!-- Card 3: Datos de Ubicación -->
-        <div class="col-md-6 col-12 mb-4">
-            <div class="card shadow">
-                <div class="card-header bg-secondary text-white">
-                    @if (ViewBag.Region=="")
-                    {
-                        <h4 class="mb-0" style="background-color:red">Sin ubicar</h4>
-                    }
-                    else
-                    {
-                        <h4 class="mb-0">Datos de Ubicacion</h4>
-                    }
-                    
-                </div>
-                <div class="card-body">
-                    <!-- Contenido de la tarjeta 3 -->
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Region:</strong></div>
-                        <div class="col-md-8">@ViewBag.region</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Ruta:</strong></div>
-                        <div class="col-md-8">@ViewBag.ruta</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Manzana:</strong></div>
-                        <div class="col-md-8">@Model.Manzana</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Lote:</strong></div>
-                        <div class="col-md-8">@Model.Lote</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Ubicacion:</strong></div>
-                        <div class="col-md-8">@Model.Ubicacion</div>
-                    </div>
-                </div>
             </div>
         </div>
 
     </div>
-</div>
 
-</div>
-
-
-<!-- Segunda Pestaña (Otra Información) -->
     <!-- Segunda Pestaña (Otra Información) -->
     <div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="tab-mapa">
         <h2>Marcar Ubicación en el Mapa</h2>
@@ -221,52 +282,63 @@
 
     </div>
 
-    <script>
-        // Código para inicializar los tabs
-        var triggerTabList = [].slice.call(document.querySelectorAll('#myTab a'))
-        triggerTabList.forEach(function (triggerEl) {
-            var tabTrigger = new bootstrap.Tab(triggerEl)
-            triggerEl.addEventListener('click', function (event) {
-                event.preventDefault()
-                tabTrigger.show()
-            })
-        })
-    </script>
+</div>
 
+<script>
+    // Código para inicializar los tabs
+    var triggerTabList = [].slice.call(document.querySelectorAll('#myTab a'))
+    triggerTabList.forEach(function (triggerEl) {
+        var tabTrigger = new bootstrap.Tab(triggerEl)
+        triggerEl.addEventListener('click', function (event) {
+            event.preventDefault()
+            tabTrigger.show()
+        })
+    })
+</script>
+
+<<<<<<< HEAD
+<<<<<<< HEAD
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCy5QGKaGeA4sghLuHbrU3gXlVnzijHyeE&callback=initMap"></script>
+
+<script>
+    var map;
+    var marker;
+
+    function initMap() {
+        var latitud = @Model.latitud;
+        var longitud = @Model.longitud;
+        var ubicacion = { lat: latitud, lng: longitud }; // Ciudad de México como ejemplo
+=======
+    @{
+        var url = "https://maps.googleapis.com/maps/api/js?key=" + ViewBag.googlemapapikey + "&callback=initMap";
+       
+    }
+=======
     @{
         var url = "https://maps.googleapis.com/maps/api/js?key=" + ViewBag.googlemapapikey + "&callback=initMap";
        
     }
 
     <script async defer src="@url"></script>
+>>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
 
-    <script>
-        var map;
-        var marker;
+    <script async defer src="@url"></script>
+>>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
 
-        function initMap() {
-
-            var latitud = @Model.latitud;
-            var longitud = @Model.longitud;
-            var ubicacion = { lat: latitud, lng: longitud }; // Ciudad de México como ejemplo
-
-            // Crear el mapa
-            map = new google.maps.Map(document.getElementById('map'),
-                {
-                    zoom: 20,
-                    center: ubicacion
-                });
-
-            // Agregar un marcador
-            marker = new google.maps.Marker({
-                position: ubicacion,
-                map: map,
-               
+        // Crear el mapa
+        map = new google.maps.Map(document.getElementById('map'),
+            {
+                zoom: 20,
+                center: ubicacion
             });
 
-          
-        }
+        // Agregar un marcador
+        marker = new google.maps.Marker({
+            position: ubicacion,
+            map: map,
+        });
+    }
 
-        // Inicializar el mapa cuando se cargue la ventana
-        window.onload = initMap;
-    </script>
+    // Inicializar el mapa cuando se cargue la ventana
+    window.onload = initMap;
+</script>

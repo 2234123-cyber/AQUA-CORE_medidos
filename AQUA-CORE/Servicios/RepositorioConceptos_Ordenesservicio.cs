@@ -21,6 +21,7 @@ namespace AQUA_CORE.Servicios
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
 
+        Task<conceptos_ordenesservicio> ObtenerPorIDUsuarioAsync(int ID);
 
     }
 
@@ -152,6 +153,51 @@ namespace AQUA_CORE.Servicios
                                     Dias_normal = (int)reader["Dias_normal"],
                                     Dias_urgue = (int)reader["Dias_urgue"],
                                     EN_WEB = (bool)reader["EN_WEB"]
+                                    
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el detalle del descuento: {ex.Message}");
+            }
+
+            return conceptoDetalle;
+        }
+
+        public async Task<conceptos_ordenesservicio> ObtenerPorIDUsuarioAsync(int IDUsuario)
+        {
+            conceptos_ordenesservicio conceptoDetalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM conceptos_ordenesservicio WHERE IDUsuario = @IDUsuario";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@IDUsuario", IDUsuario);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                conceptoDetalle = new conceptos_ordenesservicio
+                                {
+                                    ID = (int)reader["ID"],
+                                    Descripcion = reader["Descripcion"] as string,
+                                    IDDepartamento = (int)reader["IDDepartamento"],
+                                    IDDireccion = (int)reader["IDDireccion"],
+                                    Dias_normal = (int)reader["Dias_normal"],
+                                    Dias_urgue = (int)reader["Dias_urgue"],
+                                    EN_WEB = (bool)reader["EN_WEB"],
+                                    IDUsuario = (int)reader["IDUsuario"]
                                 };
                             }
                         }
@@ -192,7 +238,8 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string updateQuery ="UPDATE conceptos_ordenesservicio SET Descripcion = @Descripcion, IDDepartamento = @IDDepartamento, IDDireccion = @IDDireccion, Dias_normal = @Dias_normal, Dias_urgue = @Dias_urgue, EN_WEB = @EN_WEB WHERE ID = @ID)";
+                string updateQuery = "UPDATE conceptos_ordenesservicio SET Descripcion = @Descripcion, IDDepartamento = @IDDepartamento, IDDireccion = @IDDireccion, Dias_normal = @Dias_normal, Dias_urgue = @Dias_urgue, EN_WEB = @EN_WEB, IDUsuario = @IDUsuario" +
+                    " WHERE ID = @ID";
 
                 using (var updateCommand = new MySqlCommand(updateQuery, connection))
                 {
@@ -203,7 +250,7 @@ namespace AQUA_CORE.Servicios
                     updateCommand.Parameters.AddWithValue("@Dias_normal", objconcepto.Dias_normal);
                     updateCommand.Parameters.AddWithValue("@Dias_urgue", objconcepto.Dias_urgue);
                     updateCommand.Parameters.AddWithValue("@EN_WEB", objconcepto.EN_WEB);
-
+                    updateCommand.Parameters.AddWithValue("@IDUsuario", objconcepto.IDUsuario);
 
                     await updateCommand.ExecuteNonQueryAsync();
                 }

@@ -22,6 +22,7 @@ namespace AQUA_CORE.Servicios
         Task EliminarAsync(int idUsuario);
         Task<IEnumerable<SelectListItem>> ObtenerComboListadoContratoAsync(int IDUsuario);
         Task<Usuario> ObtenerUsuarioPorCuenta(int id);
+
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Usuario> Usuario, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -1297,6 +1298,8 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex) { Console.WriteLine(ex.ToString()); }
             return sehizo;
         }
+
+       
     }
     
     }
