@@ -1259,9 +1259,6 @@ namespace AQUA_CORE.Controllers.Padron
             }
         }
 
-
-
-
     }
 
 }
