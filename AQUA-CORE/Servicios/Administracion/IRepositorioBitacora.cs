@@ -59,14 +59,14 @@ namespace AQUA_CORE.Servicios.Administracion
                             {
                                 bitacora objbitacora = new bitacora
                                 {
-                                    idBitacora = (int)reader["idBitacora"],
-                                    cuenta = (int)reader["cuenta"],
-                                    Evento = (string)reader["Evento"],
-                                    Fecha = (DateTime)reader["Fecha"],
-                                    Hora = (string)reader["Hora"],
-                                    usuario = (string)reader["usuario"],
-                                    Motivo = (string)reader["Motivo"],
-                                    Concepto = (string)reader["Concepto"]
+                                    idBitacora = reader["idBitacora"] != DBNull.Value ? (int)reader["idBitacora"] : 0,
+                                    cuenta = reader["cuenta"] != DBNull.Value ? (int)reader["cuenta"] : 0,
+                                    Evento = reader["Evento"] != DBNull.Value ? (string)reader["Evento"] : string.Empty,
+                                    Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue,
+                                    Hora = reader["Hora"] != DBNull.Value ? (string)reader["Hora"] : string.Empty,
+                                    usuario = reader["usuario"] != DBNull.Value ? (string)reader["usuario"] : string.Empty,
+                                    Motivo = reader["Motivo"] != DBNull.Value ? (string)reader["Motivo"] : string.Empty,
+                                    Concepto = reader["Concepto"] != DBNull.Value ? (string)reader["Concepto"] : string.Empty
 
                                 };
 
@@ -193,14 +193,14 @@ namespace AQUA_CORE.Servicios.Administracion
                             {
                                 bitacoraDireccion = new bitacora
                                 {
-                                    idBitacora = (int)reader["idBitacora"],
-                                    cuenta = (int)reader["cuenta"],
-                                    Evento = (string)reader["Evento"],
-                                    Fecha = (DateTime)reader["Fecha"],
-                                    Hora = (string)reader["Hora"],
-                                    usuario = (string)reader["usuario"],
-                                    Motivo = (string)reader["Motivo"],
-                                    Concepto = (string)reader["Concepto"]
+                                    idBitacora = reader["idBitacora"] != DBNull.Value ? (int)reader["idBitacora"] : 0,
+                                    cuenta = reader["cuenta"] != DBNull.Value ? (int)reader["cuenta"] : 0,
+                                    Evento = reader["Evento"] != DBNull.Value ? (string)reader["Evento"] : string.Empty,
+                                    Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue,
+                                    Hora = reader["Hora"] != DBNull.Value ? (string)reader["Hora"] : string.Empty,
+                                    usuario = reader["usuario"] != DBNull.Value ? (string)reader["usuario"] : string.Empty,
+                                    Motivo = reader["Motivo"] != DBNull.Value ? (string)reader["Motivo"] : string.Empty,
+                                    Concepto = reader["Concepto"] != DBNull.Value ? (string)reader["Concepto"] : string.Empty
                                 };
                             }
                         }
@@ -372,14 +372,14 @@ namespace AQUA_CORE.Servicios.Administracion
                             {
                                 bitacora bitacora = new bitacora
                                 {
-                                    idBitacora = (int)reader["idBitacora"],
-                                    cuenta = (int)reader["cuenta"],
-                                    Evento = (string)reader["Evento"],
-                                    Fecha = (DateTime)reader["Fecha"],
-                                    Hora = (string)reader["Hora"],
-                                    usuario = (string)reader["usuario"],
-                                    Motivo = (string)reader["Motivo"],
-                                    Concepto = (string)reader["Concepto"]
+                                    idBitacora = reader["idBitacora"] != DBNull.Value ? (int)reader["idBitacora"] : 0,
+                                    cuenta = reader["cuenta"] != DBNull.Value ? (int)reader["cuenta"] : 0,
+                                    Evento = reader["Evento"] != DBNull.Value ? (string)reader["Evento"] : string.Empty,
+                                    Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue,
+                                    Hora = reader["Hora"] != DBNull.Value ? (string)reader["Hora"] : string.Empty,
+                                    usuario = reader["usuario"] != DBNull.Value ? (string)reader["usuario"] : string.Empty,
+                                    Motivo = reader["Motivo"] != DBNull.Value ? (string)reader["Motivo"] : string.Empty,
+                                    Concepto = reader["Concepto"] != DBNull.Value ? (string)reader["Concepto"] : string.Empty
 
 
 
