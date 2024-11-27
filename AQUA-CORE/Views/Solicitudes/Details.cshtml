@@ -1,12 +1,13 @@
-﻿<link rel="stylesheet" href="~/css/estilo.css">
-<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
-
-@model AQUA_CORE.Models.solicitudes.Solicitud
+﻿@model AQUA_CORE.Models.Padron.Usuario
 
 @{
-    ViewData["Title"] = "Detalles de la Solicitud";
-    Layout = "~/Views/Shared/_LayoutSolicitudes.cshtml"; // Cambia al layout adecuado para solicitudes
+    ViewData["Title"] = "Detalles del Usuario";
+    Layout = "~/Views/Shared/Padron.cshtml"; // Cambia al layout adecuado para solicitudes
 }
+
+<link rel="stylesheet" href="~/css/estilo.css">
+<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <style>
     #map {
         height: 500px; /* Altura del mapa */
@@ -16,7 +17,7 @@
     .card-body .row {
         margin-bottom: 0.2rem;
         padding-top: 1px;
-        padding-bottom:2px /* Ajusta el espacio entre filas */
+        padding-bottom: 2px /* Ajusta el espacio entre filas */
     }
 
     .card-body {
@@ -24,281 +25,415 @@
     }
 </style>
 
-<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
-<!-- Botones en la parte superior -->
-<div class="d-flex justify-content-start mb-3">
-    <button type="button" class="btn btn-primary me-2" id="btnInstalacionToma">Instalación de la Toma</button>
-    <button type="button" class="btn btn-warning" id="btnCambioMedidor">Cambio de Medidor</button>
+
+
+<div style="display: flex; justify-content: space-between; align-items: center; font-weight: bold; margin-bottom: 15px; width: 100%;">
+    <!-- Esto no debe estar aquí -->
+    <div style="flex-grow: 1; text-align: center;">
+        Nombre: <span style="color: green;">@Model.NOMBRE</span>
+    </div>
 </div>
+<table style="width: 100%; table-layout: fixed; border-spacing: 0;">
+    <tr>
+        <td style="width: 20%; vertical-align: top; background-color: white; padding-right: 20px;">
+           
+        </td>
 
-<!-- Navegación de Tabs -->
-<ul class="nav nav-tabs" id="myTab" role="tablist">
-    <li class="nav-item" role="presentation">
-        <a class="nav-link active" id="tab-datos-generales" data-bs-toggle="tab" href="#datos-generales" role="tab" aria-controls="datos-generales" aria-selected="true">Datos Generales</a>
-    </li>
-    <li class="nav-item" role="presentation">
-        <a class="nav-link" id="tab-mapa" data-bs-toggle="tab" href="#mapa" role="tab" aria-controls="mapa" aria-selected="false">Mapa</a>
-    </li>
-</ul>
+        <!-- Columna 2: Tabs y Contenido -->
+        <td style="width: 80%; vertical-align: top;">
+            <ul class="nav nav-tabs" id="myTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link active" id="tab-datos-generales" data-bs-toggle="tab" href="#datos-generales" role="tab" aria-controls="datos-generales" aria-selected="true">Datos Generales</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="tab-mapa" data-bs-toggle="tab" href="#mapa" role="tab" aria-controls="mapa" aria-selected="false">Mapa</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="predioTab" data-bs-toggle="tab" href="#predio" role="tab" aria-controls="predio" aria-selected="false">Predio</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="medidorTab" data-bs-toggle="tab" href="#medidor" role="tab" aria-controls="medidor" aria-selected="false">Medidor</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="facturacionTab" data-bs-toggle="tab" href="#facturacion" role="tab" aria-controls="facturacion" aria-selected="false">Facturación</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="cobranzaTab" data-bs-toggle="tab" href="#cobranza" role="tab" aria-controls="cobranza" aria-selected="false">Cobranza</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" id="ordenesTab" data-bs-toggle="tab" href="#ordenes" role="tab" aria-controls="ordenes" aria-selected="false">Ordenes de servicio</a>
+                </li>
+            </ul>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<style>
-    #map {
-        height: 500px; /* Altura del mapa */
-        width: 100%; /* Ancho del mapa */
-    }
-</style>
-=======
-=======
+            <!-- Contenido de Tabs -->
+            <div class="tab-content" id="myTabContent" style="padding-top:20px">
+                <!-- Primera Pestaña (Datos Generales) -->
+                <div class="tab-pane fade show active" id="datos-generales" role="tabpanel" aria-labelledby="tab-datos-generales">
+                    <table>
+                        <tr>
+                            <td style="width:12%">
+                            <div style="text-align: center;">
+                                <!-- Botón 1 -->
+                                <a asp-action="ContratoAgua" asp-controller="Contratos" id="ContratoAgua" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Imprimir contrato Agua</a> |
 
+                                <a asp-action="ContratoNom" asp-controller="Contratos" id="ContratoNom" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Imprimir Cambio de Nombre</a> |
 
->>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
+                                <!-- Botón 4 -->
+                                <a asp-action="Contratonoadeudo" asp-controller="Contratos" id="Contratonoadeudo" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">IMPRIMER  CONSTANCIA DE NO ADEUDO</a> |
 
+                                <!-- Botón 5 -->
+                                <a asp-action="BajaTemporal" asp-controller="Contratos" id="BajaTemporal" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Imprimir Baja Temporal</a> |
 
->>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
+                                <!-- Botón 6 -->
+                                <a asp-action="BajaDefinitiva" asp-controller="Contratos" id="BajaDefinitiva" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Imprimir Baja Definitiva</a> |
 
-<!-- Contenido de Tabs -->
-<div class="tab-content" id="myTabContent" style="padding-top:20px">
-    <!-- Primera Pestaña (Datos Generales) -->
-    <div class="tab-pane fade show active" id="datos-generales" role="tabpanel" aria-labelledby="tab-datos-generales">
+                                <!-- Botón 7 -->
+                                <a asp-action="XUsuario" asp-controller="Bitacora" id="XUsuario" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Consultar bitacora </a>
+                            </div>
+                            </td>
+                            <td style="width:88%">
 
-<<<<<<< HEAD
-        <div class="container mt-5">
-            <div class="row">
-                <!-- Card 1: Datos de la Solicitud -->
-                <div class="col-md-6 col-12 mb-4">
-                    <div class="card shadow">
-                        <div class="card-header bg-primary text-white">
-                            <h4 class="mb-0">Datos de la Solicitud</h4>
-                        </div>
-                        <div class="card-body">
-                            <!-- Contenido de la tarjeta 1 -->
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Nombre Propietario:</strong></div>
-                                <div class="col-md-8">@Model.NombrePropietario</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Solicitado Por:</strong></div>
-                                <div class="col-md-8">@Model.solicitadopor</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Parentesco:</strong></div>
-                                <div class="col-md-8">@Model.parentesco</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>RFC:</strong></div>
-                                <div class="col-md-8">@Model.RFC</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Regimen Fiscal:</strong></div>
-                                <div class="col-md-8">@ViewBag.RegimenFiscal</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Teléfono 1:</strong></div>
-                                <div class="col-md-8">@Model.Telefonouno</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Teléfono 2:</strong></div>
-                                <div class="col-md-8">@Model.Telefonodos</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Fecha Compromiso:</strong></div>
-                                <div class="col-md-8">@Model.FechaCompromiso</div>
-                            </div>
-                        </div>
+                                <div class="container mt-5">
+                                    <p>
+                                        <a asp-action="PedirNom" id="PedirNom" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Nombre</a> |
+                                        <a asp-action="CambioTarifa" id="CambioTarifa" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambio de tarifa</a>
+                                        <a asp-action="Quitar" id="Quitar" asp-route-id="@Model.IDUsuario" class="btn btn-warning star-btn circle-btn">Suspender</a>
+                                        <a asp-action="Acti" asp-route-id="@Model.IDUsuario" class="btn btn-success star-btn circle-btn">Conectar</a>
+                                        <a asp-action="BajaTemporal" asp-route-id="@Model.IDUsuario" class="btn btn-info star-btn circle-btn">Baja Temporal</a>
+                                        <a asp-action="Baja" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Baja Definitiva</a>
+                                        <a asp-action="Acti" asp-route-id="@Model.IDUsuario" class="btn btn-dark star-btn circle-btn">Activar Cuenta</a>
+                                        <a asp-action="cambiomedidor" id="cammcammedidor" asp-route-id="@Model.IDUsuario" class="btn btn-darks star-btn circle-btn">cambio de medidor </a>
+                                        <a asp-action="Descuento" id="Descuento" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Descuento</a>
+
+                                        <a asp-action="Bitacora" id="Bitacora" asp-route-id="@Model.cuenta" class="btn btn-outline-primary">Agregar a bitacora </a>
+                                    </p>
+                                    <div class="row">
+
+                                        <!-- Card 1: Datos Generales -->
+                                        <div class="col-md-6 col-12 mb-4">
+                                            <div class="card shadow">
+                                                <div class="card-header bg-dark text-white">
+                                                    <h4 class="mb-0">Datos Generales</h4>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Nombre:</strong></div>
+                                                        <div class="col-md-8">@Model.NOMBRE</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Cuenta:</strong></div>
+                                                        <div class="col-md-8">@Model.cuenta</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Giro:</strong></div>
+                                                        <div class="col-md-8">@ViewBag.Giro</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Tarifa:</strong></div>
+                                                        <div class="col-md-8">@ViewBag.Tarifa</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Card 2: Información de Contacto -->
+                                        <div class="col-md-6 col-12 mb-4">
+                                            <div class="card shadow">
+                                                <div class="card-header bg-secondary text-white">
+                                                    <h4 class="mb-0">Información de Contacto</h4>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Email:</strong></div>
+                                                        <div class="col-md-8">@Model.email</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Contraseña:</strong></div>
+                                                        <div class="col-md-8">*****</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Teléfono 1:</strong></div>
+                                                        <div class="col-md-8">@Model.Telefono</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Teléfono 2:</strong></div>
+                                                        <div class="col-md-8">@Model.Telefono2</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 col-12 mb-4">
+                                            <div class="card shadow">
+                                                <div class="card-header bg-secundary text-white">
+                                                    <h4 class="mb-0">Dirección</h4>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Calle:</strong></div>
+                                                        <div class="col-md-8">@ViewBag.Calle</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Colonia:</strong></div>
+                                                        <div class="col-md-8">@ViewBag.Colonia</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Municipio:</strong></div>
+                                                        <div class="col-md-8">@ViewBag.Municipio</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Estado:</strong></div>
+                                                        <div class="col-md-8">@ViewBag.Estado</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>País:</strong></div>
+                                                        <div class="col-md-8">@ViewBag.Pais</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Código Postal:</strong></div>
+                                                        <div class="col-md-8">@Model.Cp</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Número Exterior:</strong></div>
+                                                        <div class="col-md-8">@Model.Numext</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Número Interior:</strong></div>
+                                                        <div class="col-md-8">@Model.Numint</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Card 4: Otros Detalles -->
+                                        <div class="col-md-6 col-12 mb-4">
+                                            <div class="card shadow">
+                                                <div class="card-header bg-secondary text-white">
+                                                    <h4 class="mb-0">Otros Detalles</h4>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Referencias:</strong></div>
+                                                        <div class="col-md-8">@Model.referencias</div>
+                                                    </div>
+
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Pregunta Secreta:</strong></div>
+                                                        <div class="col-md-8">@Model.pregsect</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Material Calle:</strong></div>
+                                                        <div class="col-md-8">@ViewBag.MCalle</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Material Banqueta:</strong></div>
+                                                        <div class="col-md-8">@ViewBag.MBanqueta</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Material Toma:</strong></div>
+                                                        <div class="col-md-8">@ViewBag.MToma</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Alto consumidor:</strong></div>
+                                                        <div class="col-md-8">@Model.altoconsumidor</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 col-12 mb-4">
+                                            <div class="card shadow">
+                                                <div class="card-header bg-secondary text-white">
+                                                    @if (ViewBag.Region == "")
+                                                    {
+                                                        <h4 class="mb-0" style="background-color:red">Sin ubicar</h4>
+                                                    }
+                                                    else
+                                                    {
+                                                        <h4 class="mb-0">Datos de Ubicacion</h4>
+                                                    }
+
+                                                </div>
+                                                <div class="card-body">
+                                                    <!-- Contenido de la tarjeta 5 -->
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Region:</strong></div>
+                                                        <div class="col-md-8">@ViewBag.Region</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Ruta:</strong></div>
+                                                        <div class="col-md-8">@ViewBag.Ruta</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Manzana:</strong></div>
+                                                        <div class="col-md-8">@Model.Manzana</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Lote:</strong></div>
+                                                        <div class="col-md-8">@Model.Lote</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Ubicacion:</strong></div>
+                                                        <div class="col-md-8">@Model.Ubicacion</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group" style="margin-bottom: 15px;">
+
+                                            <a href="~/listadocontrato/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </td>
+                        </tr>
+                    </table>
+                    
+                </div>
+
+                <!-- Segunda Pestaña (Otra Información) -->
+                <div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="tab-mapa">
+                    <h2>Marcar Ubicación en el Mapa</h2>
+                    <div id="map"></div>
+
+                    <input type="hidden" name="latitud" id="latitud" />
+                    <input type="hidden" name="longitud" id="longitud" />
+
+                </div>
+
+                <script>
+                    // Código para inicializar los tabs
+                    var triggerTabList = [].slice.call(document.querySelectorAll('#myTab a'))
+                    triggerTabList.forEach(function (triggerEl) {
+                        var tabTrigger = new bootstrap.Tab(triggerEl)
+                        triggerEl.addEventListener('click', function (event) {
+                            event.preventDefault()
+                            tabTrigger.show()
+                        })
+                    })
+                </script>
+                <div class="tab-pane fade" id="predio" role="tabpanel" aria-labelledby="predioTab">
+                    <!-- Aquí se cargará el formulario de UsuarioPredio -->
+                    <div id="predioContent">
+                        @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
                     </div>
-=======
-<div class="container mt-5">  
-    <div class="row">
-        <!-- Card 1: Datos de la Solicitud -->
-        <div class="col-md-6 col-12 mb-4">
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0">Datos de la Solicitud</h4>
-                </div>
-                <div class="card-body">
-                    <!-- Contenido de la tarjeta 1 -->
-                   
-                        <div class="col-md-4"><strong>Nombre Propietario:</strong></div>
-                        <div class="col-md-8">@Model.NombrePropietario</div>
-                  
-                   
-                        <div class="col-md-4" style="padding-top:1px;padding-bottom:1px"><strong>Solicitado Por:</strong></div>
-                                <div class="col-md-8" style="padding-top:1px;padding-bottom:1px">@Model.solicitadopor</div>
-                   
-                    
-                        <div class="col-md-4"><strong>Parentesco:</strong></div>
-                        <div class="col-md-8">@Model.parentesco</div>
-                   
-                   
-                        <div class="col-md-4"><strong>RFC:</strong></div>
-                        <div class="col-md-8">@Model.RFC</div>
-                   
-                    
-                        <div class="col-md-4"><strong>Regimen Fiscal:</strong></div>
-                        <div class="col-md-8">@ViewBag.RegimenFiscal</div>
-                   
-                    
-                        <div class="col-md-4"><strong>Teléfono 1:</strong></div>
-                        <div class="col-md-8">@Model.Telefonouno</div>
-                    
-                    
-                        <div class="col-md-4"><strong>Teléfono 2:</strong></div>
-                        <div class="col-md-8">@Model.Telefonodos</div>
-                   
-                        <div class="col-md-4"><strong>Fecha Compromiso:</strong></div>
-                        <div class="col-md-8">@Model.FechaCompromiso</div>
-                   
-<<<<<<< HEAD
->>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
-=======
->>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
-                </div>
 
-                <!-- Card 2: Datos de Pago -->
-                <div class="col-md-6 col-12 mb-4">
-                    <div class="card shadow">
-                        <div class="card-header bg-secondary text-white">
-                            <h4 class="mb-0">Datos de Pago</h4>
-                        </div>
-                        <div class="card-body">
-                            <!-- Contenido de la tarjeta 2 -->
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Forma de Pago:</strong></div>
-                                <div class="col-md-8">@ViewBag.formapago</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Método de Pago:</strong></div>
-                                <div class="col-md-8">@ViewBag.metododepago</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Moneda:</strong></div>
-                                <div class="col-md-8">@ViewBag.moneda</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Condiciones de Pago:</strong></div>
-                                <div class="col-md-8">@ViewBag.condicionesdepago</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>IVA:</strong></div>
-                                <div class="col-md-8">@ViewBag.IVA</div>
-                            </div>
-                        </div>
+                    <script>
+                        document.getElementById('predioTab').addEventListener('click', function () {
+                            var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
+                            var url = '@Url.Action("Details", "UsuarioPredio", new { IDUsuario = "__IDUsuario__" })';
+                            url = url.replace("__IDUsuario__", @Model.IDUsuario); // Reemplaza __IDUsuario__ con el valor real de IDUsuario
+
+                            // Realiza la solicitud AJAX
+                            fetch(url)
+                                .then(response => response.text())
+                                .then(html => {
+                                    document.getElementById('predioContent').innerHTML = html; // Inserta el contenido de la vista parcial
+                                })
+                                .catch(error => console.error('Error al cargar el contenido:', error));
+                        });
+
+                    </script>
+
+                </div>
+                <div class="tab-pane fade" id="medidor" role="tabpanel" aria-labelledby="medidorTab">
+                    <!-- Aquí se cargará el formulario de UsuarioPredio -->
+                    <div id="medidorContent">
+                        @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
                     </div>
+
+                    <script>
+                        document.getElementById('medidorTab').addEventListener('click', function () {
+                            var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
+                            var url = '@Url.Action("Details", "UsuarioMedidor", new { IDUsuario = "__IDUsuario__" })';
+                            url = url.replace("__IDUsuario__", @Model.IDUsuario); // Reemplaza __IDUsuario__ con el valor real de IDUsuario
+
+                            // Realiza la solicitud AJAX
+                            fetch(url)
+                                .then(response => response.text())
+                                .then(html => {
+                                    document.getElementById('medidorContent').innerHTML = html; // Inserta el contenido de la vista parcial
+                                })
+                                .catch(error => console.error('Error al cargar el contenido:', error));
+                        });
+
+                    </script>
+
                 </div>
-
-                <!-- Card 4: Dirección -->
-                <div class="col-md-6 col-12 mb-4">
-                    <div class="card shadow">
-                        <div class="card-header bg-dark text-white">
-                            <h4 class="mb-0">Dirección</h4>
-                        </div>
-                        <div class="card-body">
-                            <!-- Contenido de la tarjeta 4 -->
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Calle:</strong></div>
-                                <div class="col-md-8">@ViewData["calle2"]</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Colonia:</strong></div>
-                                <div class="col-md-8">@ViewBag.colonia</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Municipio:</strong></div>
-                                <div class="col-md-8">@ViewBag.municipio</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Código Postal:</strong></div>
-                                <div class="col-md-8">@Model.CP</div>
-                            </div>
-
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Estado:</strong></div>
-                                <div class="col-md-8">@ViewBag.estados</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>País:</strong></div>
-                                <div class="col-md-8">@ViewBag.pais</div>
-                            </div>
-                        </div>
+                <div class="tab-pane fade" id="cobranza" role="tabpanel" aria-labelledby="cobranzaTab">
+                    <!-- Aquí se cargará el formulario de UsuarioPredio -->
+                    <div id="cobranzaContent">
+                        @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
                     </div>
+
+                    <script>
+                        document.getElementById('cobranzaTab').addEventListener('click', function () {
+                            var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
+                            var url = '@Url.Action("Details", "Cobranza", new { IDUsuario = "__IDUsuario__" })';
+                            url = url.replace("__IDUsuario__", @Model.IDUsuario); // Reemplaza __IDUsuario__ con el valor real de IDUsuario
+
+                            // Realiza la solicitud AJAX
+                            fetch(url)
+                                .then(response => response.text())
+                                .then(html => {
+                                    document.getElementById('cobranzaContent').innerHTML = html; // Inserta el contenido de la vista parcial
+                                })
+                                .catch(error => console.error('Error al cargar el contenido:', error));
+                        });
+
+                    </script>
+
                 </div>
-
-                <!-- Card 3: Datos de Ubicación -->
-                <div class="col-md-6 col-12 mb-4">
-                    <div class="card shadow">
-                        <div class="card-header bg-secondary text-white">
-                            @if (ViewBag.Region == "")
-                            {
-                                <h4 class="mb-0" style="background-color:red">Sin ubicar</h4>
-                            }
-                            else
-                            {
-                                <h4 class="mb-0">Datos de Ubicacion</h4>
-                            }
-
-                        </div>
-                        <div class="card-body">
-                            <!-- Contenido de la tarjeta 3 -->
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Region:</strong></div>
-                                <div class="col-md-8">@ViewBag.region</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Ruta:</strong></div>
-                                <div class="col-md-8">@ViewBag.ruta</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Manzana:</strong></div>
-                                <div class="col-md-8">@Model.Manzana</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Lote:</strong></div>
-                                <div class="col-md-8">@Model.Lote</div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-4"><strong>Ubicacion:</strong></div>
-                                <div class="col-md-8">@Model.Ubicacion</div>
-                            </div>
-                        </div>
+                <div class="tab-pane fade" id="ordenes" role="tabpanel" aria-labelledby="ordenesTab">
+                    <!-- Aquí se cargará el formulario de UsuarioPredio -->
+                    <div id="ordenesContent">
+                        @* El contenido de la pestaña de UsuarioPredio se cargará dinámicamente *@
                     </div>
-                </div>
 
+                    <script>
+                        document.getElementById('ordenesTab').addEventListener('click', function () {
+                            var IDUsuario = @Model.IDUsuario; // Verifica que @Model.IDUsuario tenga el valor correcto
+                            var url = '@Url.Action("Detaills", "conceptos_ordenesservicio", new { IDUsuario = "__IDUsuario__" })';
+                            url = url.replace("__IDUsuario__", @Model.IDUsuario); // Reemplaza __IDUsuario__ con el valor real de IDUsuario
+
+                            // Realiza la solicitud AJAX
+                            fetch(url)
+                                .then(response => response.text())
+                                .then(html => {
+                                    document.getElementById('ordenesContent').innerHTML = html; // Inserta el contenido de la vista parcial
+                                })
+                                .catch(error => console.error('Error al cargar el contenido:', error));
+                        });
+
+                    </script>
+
+                </div>
             </div>
-        </div>
 
-    </div>
+            <script>
+                function toggleNav() {
+                    var sidenav = document.getElementById("mySidenav");
+                    if (sidenav.style.width === "250px") {
+                        sidenav.style.width = "0";
+                    } else {
+                        sidenav.style.width = "250px";
+                    }
+                }
+            </script>
+            </div>
+        </td>
+</table>
 
-    <!-- Segunda Pestaña (Otra Información) -->
-    <div class="tab-pane fade" id="mapa" role="tabpanel" aria-labelledby="tab-mapa">
-        <h2>Marcar Ubicación en el Mapa</h2>
-        <div id="map"></div>
 
-        <input type="hidden" name="latitud" id="latitud" />
-        <input type="hidden" name="longitud" id="longitud" />
+@{
+    var url = "https://maps.googleapis.com/maps/api/js?key=" + ViewBag.googlemapapikey + "&callback=initMap";
 
-    </div>
+}
 
-</div>
+<script async defer src="@url"></script>
 
-<script>
-    // Código para inicializar los tabs
-    var triggerTabList = [].slice.call(document.querySelectorAll('#myTab a'))
-    triggerTabList.forEach(function (triggerEl) {
-        var tabTrigger = new bootstrap.Tab(triggerEl)
-        triggerEl.addEventListener('click', function (event) {
-            event.preventDefault()
-            tabTrigger.show()
-        })
-    })
-</script>
-
-<<<<<<< HEAD
-<<<<<<< HEAD
-<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCy5QGKaGeA4sghLuHbrU3gXlVnzijHyeE&callback=initMap"></script>
 
 <script>
     var map;
@@ -308,22 +443,8 @@
         var latitud = @Model.latitud;
         var longitud = @Model.longitud;
         var ubicacion = { lat: latitud, lng: longitud }; // Ciudad de México como ejemplo
-=======
-    @{
-        var url = "https://maps.googleapis.com/maps/api/js?key=" + ViewBag.googlemapapikey + "&callback=initMap";
-       
-    }
-=======
-    @{
-        var url = "https://maps.googleapis.com/maps/api/js?key=" + ViewBag.googlemapapikey + "&callback=initMap";
-       
-    }
 
-    <script async defer src="@url"></script>
->>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
 
-    <script async defer src="@url"></script>
->>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
 
         // Crear el mapa
         map = new google.maps.Map(document.getElementById('map'),

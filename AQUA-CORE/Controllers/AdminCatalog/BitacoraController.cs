@@ -193,9 +193,9 @@ namespace AQUA_CORE.Controllers.AdminCatalog
         }
 
            
-            public async Task<IActionResult> XUsuario(int IDUsuario, int pageNumber = 1)
+            public async Task<IActionResult> IdxUsuario(int cuenta, int pageNumber = 1)
             {
-                var BITACORA = await _repositorioBitacora.ObtenerListadoXusuario(IDUsuario);
+                var BITACORA = await _repositorioBitacora.ObtenerListadoXusuario(cuenta);
 
                 // Número de elementos por página
                 int pageSize = 10;

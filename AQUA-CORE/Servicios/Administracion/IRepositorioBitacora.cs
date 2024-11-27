@@ -21,7 +21,7 @@ namespace AQUA_CORE.Servicios.Administracion
         Task<bitacora> ObtenerDetalleAsync(int idBitacora);
         Task<List<bitacora>> ObtenerListadovfechas(DateTime fechainicio, DateTime fechafinal);
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<bitacora> Bitacora, string nombreEmpresa);
-        Task<IEnumerable<bitacora>> ObtenerListadoXusuario(int IDUsuario);
+        Task<IEnumerable<bitacora>> ObtenerListadoXusuario(int cuenta);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
     }
@@ -399,7 +399,7 @@ namespace AQUA_CORE.Servicios.Administracion
             return listado;
         }
 
-        public async Task<IEnumerable<bitacora>> ObtenerListadoXusuario(int idBitacora)
+        public async Task<IEnumerable<bitacora>> ObtenerListadoXusuario(int cuenta)
         {
             List<bitacora> listado = new List<bitacora>();
 
@@ -410,12 +410,12 @@ namespace AQUA_CORE.Servicios.Administracion
                     await connection.OpenAsync();
 
 
-                    string selectQuery = "SELECT * FROM bitacora WHERE IDUsuario = @IDUsuario";
+                    string selectQuery = "SELECT * FROM bitacora WHERE cuenta = @cuenta";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
                         // Agregar el parámetro de usuario a la consulta
-                        selectCommand.Parameters.AddWithValue("@idbitacora", idBitacora);
+                        selectCommand.Parameters.AddWithValue("@cuenta", cuenta);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
@@ -423,14 +423,14 @@ namespace AQUA_CORE.Servicios.Administracion
                             {
                                 bitacora objbitacora = new bitacora
                                 {
-                                    idBitacora = (int)reader["idBitacora"],
-                                    cuenta = (int)reader["cuenta"],
-                                    Evento = (string)reader["Evento"],
-                                    Fecha = (DateTime)reader["Fecha"],
-                                    Hora = (string)reader["Hora"],
-                                    usuario = (string)reader["usuario"],
-                                    Motivo = (string)reader["Motivo"],
-                                    Concepto = (string)reader["Concepto"]
+                                    idBitacora = reader["idBitacora"] != DBNull.Value ? (int)reader["idBitacora"] : 0,
+                                    cuenta = reader["cuenta"] != DBNull.Value ? (int)reader["cuenta"] : 0,
+                                    Evento = reader["Evento"] != DBNull.Value ? (string)reader["Evento"] : string.Empty,
+                                    Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue,
+                                    Hora = reader["Hora"] != DBNull.Value ? (string)reader["Hora"] : string.Empty,
+                                    usuario = reader["usuario"] != DBNull.Value ? (string)reader["usuario"] : string.Empty,
+                                    Motivo = reader["Motivo"] != DBNull.Value ? (string)reader["Motivo"] : string.Empty,
+                                    Concepto = reader["Concepto"] != DBNull.Value ? (string)reader["Concepto"] : string.Empty
                                 };
 
                                 listado.Add(objbitacora);
