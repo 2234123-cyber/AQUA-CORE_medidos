@@ -11,81 +11,35 @@
 
     <div class="row">
         <div class="col-md-3">
-<<<<<<< HEAD
-<<<<<<< HEAD
-            <div class="card mb-3" style="max-width: 18rem; background-color: #28a745; color: black ">
-=======
-            <div class="card mb-3" style="max-width18rem;  background-color:#0dcaf0 !important; color: black !important"
-            <div class="card text-bg-primary mb-3" style="max-width: 18rem;">
->>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
-=======
-            <div class="card mb-3" style="max-width18rem;  background-color:#0dcaf0 !important; color: black !important"
-            <div class="card text-bg-primary mb-3" style="max-width: 18rem;">
->>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
+            <div class="card mb-3" style="max-width: 18rem; background-color: #007bff !important; color: black !important;">
                 <div class="card-header">Solicitudes generadas</div>
                 <div class="card-body">
                     <h4 class="card-text">@ViewBag.Solicitudes</h4>
                 </div>
             </div>
         </div>
-<<<<<<< HEAD
-<<<<<<< HEAD
-
         <div class="col-md-3">
-            <div class="card mb-3" style="max-width: 18rem; background-color: #6f42c1 !important; color: black !important;">
+            <div class="card mb-3" style="max-width: 18rem; background-color: #28a745 !important; color: black !important;">
                 <div class="card-header">Solicitudes aceptadas</div>
-                <div class="card-body">
-                    <h4 class="card-text">@ViewBag.aceptadas</h4>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="col-md-3">
-            <div class="card mb-3" style="max-width: 18rem; background-color: #20c997 !important; color: black !important;">
-=======
-
-            <div class="col-md-3">
-                <div class="card mb-3" style="max-width18rem;  background-color:#dc3545 !important; color: black !important"
-            <div class="card text-bg-success mb-3" style="max-width: 18rem;">
->>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
-=======
-
-            <div class="col-md-3">
-                <div class="card mb-3" style="max-width18rem;  background-color:#dc3545 !important; color: black !important"
-            <div class="card text-bg-success mb-3" style="max-width: 18rem;">
->>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
-                <div class="card-header">Solicitudes canceladas</div>
                 <div class="card-body">
                     <h4 class="card-text">@ViewBag.canceladas</h4>
                 </div>
             </div>
+
         </div>
 
-                <div class="col-md-3">
-                    <div class="card mb-3" style="max-width18rem;  background-color:#198754 !important; color: black !important"
-            <div class="card text-bg-warning mb-3" style="max-width: 18rem;">
-                <div class="card-header">Solicitudes aceptadas</div>
+        <div class="col-md-3">
+            <div class="card mb-3" style="max-width: 18rem; background-color: #ffc107 !important; color: black !important;">
+                <div class="card-header">Solicitudes canceladas</div>
                 <div class="card-body">
                     <h4 class="card-text">@ViewBag.aceptadas</h4>
                 </div>
             </div>
         </div>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
+
         <div class="col-md-3">
-            <div class="card mb-3" style="max-width: 18rem; background-color:  #ffc107 !important; color: black !important;">
-=======
-                    <div class="col-md-3">
-                        <div class="card mb-3" style="max-width18rem;  background-color:#ffc107 !important; color: black !important"
-            <div class="card text-bg-danger mb-3" style="max-width: 18rem;">
->>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
-=======
-                    <div class="col-md-3">
-                        <div class="card mb-3" style="max-width18rem;  background-color:#ffc107 !important; color: black !important"
-            <div class="card text-bg-danger mb-3" style="max-width: 18rem;">
->>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
+            <div class="card mb-3" style="max-width: 18rem; background-color: #dc3545 !important; color: black !important;">
                 <div class="card-header">Solicitudes rechazadas</div>
                 <div class="card-body">
                     <h4 class="card-text">@ViewBag.rechazadas</h4>
@@ -107,11 +61,9 @@
                         // Crear el contexto de la gráfica
                         const ctx = document.getElementById('miGrafica').getContext('2d');
 
-<<<<<<< HEAD
-<<<<<<< HEAD
         // Configuración inicial de la gráfica
         const miGrafica = new Chart(ctx, {
-            type: 'pie',
+            type: 'line',
             data: {
                 labels: [], // Etiquetas iniciales (vacías)
                 datasets: [{
@@ -133,37 +85,6 @@
                 }
             }
         });
-=======
-=======
->>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
-                        // Configuración inicial de la gráfica
-                        const miGrafica = new Chart(ctx, {
-                            type: 'bar',
-                            data: {
-                                labels: [], // Etiquetas iniciales (vacías)
-                                datasets: [{
-                                    label: 'No de solicitudes mensuales del ultimo año',
-                                    data: [], // Datos iniciales (vacíos)
-                                    backgroundColor: 'rgba(54, 162, 235, 1',
-                                    borderColor: 'rgba(54, 162, 235, 1)',
-                                    borderWidth: 1
-                                }]
-                            },
-                            options: {
-                                responsive: true,
-                                scales: {
-                                    yAxes: [{
-                                        ticks: {
-                                            beginAtZero: true
-                                        }
-                                    }]
-                                }
-                            }
-                        });
-<<<<<<< HEAD
->>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
-=======
->>>>>>> 7e35cbccf6cd0914e08a8cb117c4ed54d845ed5c
 
                         // Llamada AJAX para obtener datos
                         $.ajax({
