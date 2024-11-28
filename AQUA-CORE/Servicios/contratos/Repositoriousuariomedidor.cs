@@ -49,7 +49,7 @@ namespace AQUA_CORE.Servicios
                                     nodemedidor =(string) reader["nodemedidor"],
                                     idmarca = (int) reader["idmarca"],
                                    
-                                    id_Diametro =(int) reader["id_Diametro"],
+              
                                     EstadoMedidor = (string)reader["EstadoMedidor"],
                                    
                                     ubmedidor =(int) reader["ubmedidor"],
@@ -95,7 +95,7 @@ namespace AQUA_CORE.Servicios
                                     IDUsuario = (int)reader["IDUsuario"],
                                     idmarca = (int)reader["idmarca"],
                                     nodemedidor = reader["nodemedidor"] as string,
-                                    id_Diametro = (int)reader["id_Diametro"],
+                                    
                                     EstadoMedidor = reader["EstadoMedidor"] as string,
                                     ubmedidor = (int)reader["ubmedidor"],
                                     IDUser = reader["IDUser"] as string
@@ -120,8 +120,8 @@ namespace AQUA_CORE.Servicios
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string insertQuery = "INSERT INTO usuariomedidor (IDUsuario, idmarca, nodemedidor, id_Diametro, EstadoMedidor, ubmedidor, IDUser) " +
-                                         "VALUES (@IDUsuario, @idmarca, @nodemedidor, @id_Diametro, @EstadoMedidor, @ubmedidor, @IDUser)";
+                    string insertQuery = "INSERT INTO usuariomedidor (IDUsuario, idmarca, nodemedidor, EstadoMedidor, ubmedidor, IDUser) " +
+                                         "VALUES (@IDUsuario, @idmarca, @nodemedidor, @EstadoMedidor, @ubmedidor, @IDUser)";
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
@@ -131,7 +131,7 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@nodemedidor", objUsuarioMedidor.nodemedidor);
                         insertCommand.Parameters.AddWithValue("@idmarca", objUsuarioMedidor.idmarca);
                
-                        insertCommand.Parameters.AddWithValue("@id_Diametro", objUsuarioMedidor.id_Diametro);
+                       
                         insertCommand.Parameters.AddWithValue("@EstadoMedidor", objUsuarioMedidor.EstadoMedidor);
       
                         insertCommand.Parameters.AddWithValue("@ubmedidor", objUsuarioMedidor.ubmedidor);
@@ -186,7 +186,7 @@ namespace AQUA_CORE.Servicios
                                     IDUsuario = (int)reader["IDUsuario"],
                                     idmarca = (int)reader["idmarca"],
                                     nodemedidor = reader["nodemedidor"] as string,
-                                    id_Diametro = (int)reader["id_Diametro"],
+                                    
                                     EstadoMedidor = reader["EstadoMedidor"] as string,
                                     ubmedidor = (int)reader["ubmedidor"],
                                     IDUser = reader["IDUser"] as string
@@ -213,7 +213,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
                     string updateQuery = "UPDATE usuariomedidor SET IDUsuario = @IDUsuario, idmarca = @idmarca, nodemedidor = @nodemedidor, " +
-                                         "id_Diametro = @id_Diametro, EstadoMedidor = @EstadoMedidor, ubmedidor = @ubmedidor, IDUser = @IDUser " +
+                                         "EstadoMedidor = @EstadoMedidor, ubmedidor = @ubmedidor, IDUser = @IDUser " +
                                          "WHERE IDUsuMed = @IDUsuMed";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -224,7 +224,7 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@nodemedidor", objUsuarioMedidor.nodemedidor);
                         updateCommand.Parameters.AddWithValue("@idmarca", objUsuarioMedidor.idmarca);
                    
-                        updateCommand.Parameters.AddWithValue("@id_Diametro", objUsuarioMedidor.id_Diametro);
+                        
                         updateCommand.Parameters.AddWithValue("@EstadoMedidor", objUsuarioMedidor.EstadoMedidor);
                 
                         updateCommand.Parameters.AddWithValue("@ubmedidor", objUsuarioMedidor.ubmedidor);

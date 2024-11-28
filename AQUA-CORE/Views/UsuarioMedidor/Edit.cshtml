@@ -35,29 +35,11 @@
         <!-- Fila para Diámetro y Estado del Medidor -->
         <div class="row mb-3">
             <div class="col-md-6">
-                <label asp-for="id_Diametro" class="form-label">Diámetro</label>
-                <select asp-for="id_Diametro" class="form-select">
-                    <option value="">Seleccione un diámetro</option>
-                    @if (ViewBag.id_Diametro != null)
-                    {
-                        foreach (AQUA_CORE.Models.CDiametro item in ViewBag.id_Diametro)
-                        {
-                            <option value="@item.Iddiam">@item.Descripcion</option>
-                        }
-                    }
-                </select>
-                <span asp-validation-for="id_Diametro" class="text-danger"></span>
-            </div>
-
-            <div class="col-md-6">
                 <label asp-for="EstadoMedidor" class="form-label">Estado del Medidor</label>
                 <input asp-for="EstadoMedidor" class="form-control" />
                 <span asp-validation-for="EstadoMedidor" class="text-danger"></span>
             </div>
-        </div>
 
-        <!-- Fila para Ubicación del Medidor -->
-        <div class="row mb-3">
             <div class="col-md-6">
                 <label asp-for="ubmedidor" class="form-label">Ubicación del Medidor</label>
                 <select asp-for="ubmedidor" class="form-select">

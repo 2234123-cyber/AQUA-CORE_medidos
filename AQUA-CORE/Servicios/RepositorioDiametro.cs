@@ -18,7 +18,6 @@ namespace AQUA_CORE.Servicios
 
         Task<IEnumerable<SelectListItem>> getcombo(int id);
 
-
         Task ModificarAsync(CDiametro objDiametro);
         Task<CDiametro> ObtenerDetalleAsync(int idDiametro);
         Task EliminarAsync(int idDiametro);
