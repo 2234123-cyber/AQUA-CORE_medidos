@@ -9,6 +9,7 @@ using AQUA_CORE.Models.Administracion;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Http;
 using System.Security.Claims;
+using AQUA_CORE.Models.Padron;
 
 namespace AQUA_CORE.Servicios.Administracion
 {
@@ -20,6 +21,7 @@ namespace AQUA_CORE.Servicios.Administracion
         Task<bitacora> ObtenerDetalleAsync(int idBitacora);
         Task<List<bitacora>> ObtenerListadovfechas(DateTime fechainicio, DateTime fechafinal);
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<bitacora> Bitacora, string nombreEmpresa);
+        Task<IEnumerable<bitacora>> ObtenerListadoXusuario(int cuenta);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
     }
@@ -57,14 +59,14 @@ namespace AQUA_CORE.Servicios.Administracion
                             {
                                 bitacora objbitacora = new bitacora
                                 {
-                                    idBitacora = (int)reader["idBitacora"],
-                                    cuenta = (int)reader["cuenta"],
-                                    Evento = (string)reader["Evento"],
-                                    Fecha = (DateTime)reader["Fecha"],
-                                    Hora = (string)reader["Hora"],
-                                    usuario = (string)reader["usuario"],
-                                    Motivo = (string)reader["Motivo"],
-                                    Concepto = (string)reader["Concepto"]
+                                    idBitacora = reader["idBitacora"] != DBNull.Value ? (int)reader["idBitacora"] : 0,
+                                    cuenta = reader["cuenta"] != DBNull.Value ? (int)reader["cuenta"] : 0,
+                                    Evento = reader["Evento"] != DBNull.Value ? (string)reader["Evento"] : string.Empty,
+                                    Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue,
+                                    Hora = reader["Hora"] != DBNull.Value ? (string)reader["Hora"] : string.Empty,
+                                    usuario = reader["usuario"] != DBNull.Value ? (string)reader["usuario"] : string.Empty,
+                                    Motivo = reader["Motivo"] != DBNull.Value ? (string)reader["Motivo"] : string.Empty,
+                                    Concepto = reader["Concepto"] != DBNull.Value ? (string)reader["Concepto"] : string.Empty
 
                                 };
 
@@ -191,14 +193,14 @@ namespace AQUA_CORE.Servicios.Administracion
                             {
                                 bitacoraDireccion = new bitacora
                                 {
-                                    idBitacora = (int)reader["idBitacora"],
-                                    cuenta = (int)reader["cuenta"],
-                                    Evento = (string)reader["Evento"],
-                                    Fecha = (DateTime)reader["Fecha"],
-                                    Hora = (string)reader["Hora"],
-                                    usuario = (string)reader["usuario"],
-                                    Motivo = (string)reader["Motivo"],
-                                    Concepto = (string)reader["Concepto"]
+                                    idBitacora = reader["idBitacora"] != DBNull.Value ? (int)reader["idBitacora"] : 0,
+                                    cuenta = reader["cuenta"] != DBNull.Value ? (int)reader["cuenta"] : 0,
+                                    Evento = reader["Evento"] != DBNull.Value ? (string)reader["Evento"] : string.Empty,
+                                    Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue,
+                                    Hora = reader["Hora"] != DBNull.Value ? (string)reader["Hora"] : string.Empty,
+                                    usuario = reader["usuario"] != DBNull.Value ? (string)reader["usuario"] : string.Empty,
+                                    Motivo = reader["Motivo"] != DBNull.Value ? (string)reader["Motivo"] : string.Empty,
+                                    Concepto = reader["Concepto"] != DBNull.Value ? (string)reader["Concepto"] : string.Empty
                                 };
                             }
                         }
@@ -370,14 +372,14 @@ namespace AQUA_CORE.Servicios.Administracion
                             {
                                 bitacora bitacora = new bitacora
                                 {
-                                    idBitacora = (int)reader["idBitacora"],
-                                    cuenta = (int)reader["cuenta"],
-                                    Evento = (string)reader["Evento"],
-                                    Fecha = (DateTime)reader["Fecha"],
-                                    Hora = (string)reader["Hora"],
-                                    usuario = (string)reader["usuario"],
-                                    Motivo = (string)reader["Motivo"],
-                                    Concepto = (string)reader["Concepto"]
+                                    idBitacora = reader["idBitacora"] != DBNull.Value ? (int)reader["idBitacora"] : 0,
+                                    cuenta = reader["cuenta"] != DBNull.Value ? (int)reader["cuenta"] : 0,
+                                    Evento = reader["Evento"] != DBNull.Value ? (string)reader["Evento"] : string.Empty,
+                                    Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue,
+                                    Hora = reader["Hora"] != DBNull.Value ? (string)reader["Hora"] : string.Empty,
+                                    usuario = reader["usuario"] != DBNull.Value ? (string)reader["usuario"] : string.Empty,
+                                    Motivo = reader["Motivo"] != DBNull.Value ? (string)reader["Motivo"] : string.Empty,
+                                    Concepto = reader["Concepto"] != DBNull.Value ? (string)reader["Concepto"] : string.Empty
 
 
 
@@ -392,6 +394,54 @@ namespace AQUA_CORE.Servicios.Administracion
             catch (Exception ex)
             {
                 Console.WriteLine($"Error al obtener listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        public async Task<IEnumerable<bitacora>> ObtenerListadoXusuario(int cuenta)
+        {
+            List<bitacora> listado = new List<bitacora>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+
+                    string selectQuery = "SELECT * FROM bitacora WHERE cuenta = @cuenta";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        // Agregar el parámetro de usuario a la consulta
+                        selectCommand.Parameters.AddWithValue("@cuenta", cuenta);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                bitacora objbitacora = new bitacora
+                                {
+                                    idBitacora = reader["idBitacora"] != DBNull.Value ? (int)reader["idBitacora"] : 0,
+                                    cuenta = reader["cuenta"] != DBNull.Value ? (int)reader["cuenta"] : 0,
+                                    Evento = reader["Evento"] != DBNull.Value ? (string)reader["Evento"] : string.Empty,
+                                    Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue,
+                                    Hora = reader["Hora"] != DBNull.Value ? (string)reader["Hora"] : string.Empty,
+                                    usuario = reader["usuario"] != DBNull.Value ? (string)reader["usuario"] : string.Empty,
+                                    Motivo = reader["Motivo"] != DBNull.Value ? (string)reader["Motivo"] : string.Empty,
+                                    Concepto = reader["Concepto"] != DBNull.Value ? (string)reader["Concepto"] : string.Empty
+                                };
+
+                                listado.Add(objbitacora);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el listado: {ex.Message}");
             }
 
             return listado;
