@@ -37,6 +37,8 @@ namespace AQUA_CORE.Servicios
         Task Descuento(int Id, int Iddescuento);
         Task<bool> Cambiotarifa(int IDUsuario, int tarifanueva);
         Task<bool> Quitar(int id);
+        Task<List<graficausuarios>> ObtenerDatosGrafica();
+        Task<int> ObtenerTotalUsuarios();
     }
 
     public class RepositorioUsuario : IRepositorioUsuario
@@ -1303,8 +1305,153 @@ namespace AQUA_CORE.Servicios
             return sehizo;
         }
 
-       
+        public async Task<List<graficausuarios>> ObtenerDatosGrafica()
+        {
+
+            List<graficausuarios> listado = new List<graficausuarios>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM composiciontcuota";
+
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                graficausuarios usuario = new graficausuarios
+                                {
+
+                               
+                                    Descripcion = reader["Descripcion"] as string,
+                                    CUOTA = reader["CUOTA"] as string,
+                                    cuantos = Convert.ToInt32(reader["cuantos"])
+
+
+
+                                };
+
+                                listado.Add(usuario);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        //public async Task<IEnumerable<Usuario>> ObtenerTotalUsuarios()
+        //{
+        //    List<Usuario> listado = new List<Usuario>();
+
+        //    try
+        //    {
+        //        using (MySqlConnection connection = new MySqlConnection(connectionString))
+        //        {
+        //            await connection.OpenAsync();
+        //            string selectQuery = "SELECT * FROM usuario";
+
+        //            using (var selectCommand = new MySqlCommand(selectQuery, connection))
+        //            {
+        //                using (var reader = await selectCommand.ExecuteReaderAsync())
+        //                {
+        //                    while (await reader.ReadAsync())
+        //                    {
+        //                        var objUsuario = new Usuario
+        //                        {
+        //                            IDUsuario = (int)reader["IDUsuario"],
+        //                            cuenta = (int)reader["cuenta"],
+        //                            NOMBRE = reader["NOMBRE"] as string,
+        //                            IDCalle = (int)reader["IDCalle"],
+        //                            IDColonia = (int)reader["IDColonia"],
+        //                            IDComunidad = (int)reader["IDComunidad"],
+        //                            IDMunicipio = (int)reader["IDMunicipio"],
+        //                            IDEstado = (int)reader["IDEstado"],
+        //                            IDPais = (int)reader["IDPais"],
+        //                            IDGiro = (int)reader["IDGiro"],
+        //                            IDTarifa = (int)reader["IDTarifa"],
+        //                            Cp = reader["Cp"] as string,
+        //                            Numext = reader["Numext"] as string,
+        //                            Numint = reader["Numint"] as string,
+        //                            referencias = reader["referencias"] as string,
+        //                            Telefono = reader["Telefono"] as string,
+        //                            Telefono2 = reader["Telefono2"] as string,
+        //                            email = reader["email"] as string,
+        //                            password = reader["password"] as string,
+        //                            pregsect = reader["pregsect"] as string,
+        //                            ressect = reader["ressect"] as string,
+        //                            IDUser = reader["IDUser"] as string,
+        //                            numlec = (int)reader["numlec"],
+        //                            IDRegion = (int)reader["IDRegion"],
+        //                            IDRuta = (int)reader["IDRuta"],
+        //                            Manzana = (int)reader["Manzana"],
+        //                            Lote = (int)reader["Lote"],
+        //                            Ubicacion = reader["Ubicacion"] as string,
+        //                            IDMatcalle = (int)reader["IDMatcalle"],
+        //                            IDMatbanqueta = (int)reader["IDMatbanqueta"],
+        //                            IDMattoma = (int)reader["IDMattoma"],
+        //                            altoconsumidor = (bool)reader["altoconsumidor"],
+        //                            IDEstadotoma = (int)reader["IDEstadotoma"],
+        //                            latitud = (decimal)reader["latitud"],
+        //                            longitud = (decimal)reader["longitud"],
+        //                            Fecha = (DateTime)reader["Fecha"],
+        //                            ID_Diametro = (int)reader["id_Diametro"],
+
+        //                        };
+        //                        listado.Add(objUsuario);
+        //                    }
+        //                }
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Console.WriteLine($"Error al obtener el listado de usuarios: {ex.Message}");
+        //    }
+
+        //    return listado;
+
+
+        //}
+        public async Task<int> ObtenerTotalUsuarios()
+        {
+            int total = 0;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT COUNT(*) FROM usuario";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        total = Convert.ToInt32(await selectCommand.ExecuteScalarAsync());
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el total de usuarios: {ex.Message}");
+            }
+
+            return total;
+        }
+
     }
-    
-    }
+
+}
 
