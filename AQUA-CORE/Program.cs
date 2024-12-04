@@ -135,7 +135,7 @@ builder.Services.AddTransient<IRepositorioEncPedido, RepositorioEncpedido>();
 builder.Services.AddTransient<IRepositorioUsuarioPredio, RepositorioUsuarioPredio>();
 builder.Services.AddTransient<IRepositorioOrdenCompraRequisicion, RepositorioOrdenCompraRequisicion>();
 builder.Services.AddTransient<IRepositorioOtrosCobros, RepositorioOtrosCobros>();
-
+builder.Services.AddTransient<IRepositorioComposicion, RepositorioComposicion>();
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>

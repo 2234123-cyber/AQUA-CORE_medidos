@@ -1,0 +1,37 @@
+﻿@model IEnumerable<AQUA_CORE.Models.composicioncolonia>
+
+@{
+    ViewData["Title"] = "Lista de Composiciones por Colonia";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>
+    <a href="@Url.Action("Create")" class="btn btn-primary">Agregar Nueva Composición</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>IDColonia</th>
+            <th>Colonia</th>
+            <th>Cuantos</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.IDColonia</td>
+                <td>@item.Colonia</td>
+                <td>@item.Cuantos</td>
+                <td>
+                    <a href="@Url.Action("Details", new { id = item.IDColonia })" class="btn btn-info btn-sm">Ver</a>
+                    <a href="@Url.Action("Edit", new { id = item.IDColonia })" class="btn btn-warning btn-sm">Editar</a>
+                    <a href="@Url.Action("Delete", new { id = item.IDColonia })" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
