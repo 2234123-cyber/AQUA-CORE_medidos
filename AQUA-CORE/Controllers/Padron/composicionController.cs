@@ -22,9 +22,9 @@ namespace AQUA_CORE.Controllers.Padron
             return View();
         }
 
-        public async Task<IActionResult> ComposicionColonia()
+        public async Task<IActionResult> ComposicionColonia(  string colonia )
         {
-            var composiciones = await _repositorioComposicion.ObtenerTodas();
+            var composiciones = await _repositorioComposicion.ObtenerTodas("");
             return View(composiciones);
         }
 

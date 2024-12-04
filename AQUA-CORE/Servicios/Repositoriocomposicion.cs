@@ -7,7 +7,7 @@ namespace AQUA_CORE.Servicios
 {
     public interface IRepositorioComposicion
     {
-        Task<List<composicioncolonia>> ObtenerTodas();
+        Task<List<composicioncolonia>> ObtenerTodas(string colonia);
         Task<composicioncolonia> ObtenerPorId(int id);
         Task Crear(composicioncolonia composicion);
         Task Editar(composicioncolonia composicion);
@@ -23,7 +23,7 @@ namespace AQUA_CORE.Servicios
             _context = context;
         }
 
-        public async Task<List<composicioncolonia>> ObtenerTodas()
+        public async Task<List<composicioncolonia>> ObtenerTodas(string colonia)
         {
             return await _context.Set<composicioncolonia>().ToListAsync();
         }
