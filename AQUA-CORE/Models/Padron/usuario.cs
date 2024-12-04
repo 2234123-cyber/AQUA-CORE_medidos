@@ -129,6 +129,8 @@ namespace AQUA_CORE.Models.Padron;
     public DateTime Fecha { get; set; }
     public string IDUsuMed { get; internal set; }
     public string EstadoMedidor { get; internal set; }
+    public int ID_Diametro { get; set; }
+
 }
     public class VUsuario
     {

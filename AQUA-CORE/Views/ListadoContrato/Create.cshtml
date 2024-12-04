@@ -173,7 +173,7 @@
 
                 <!-- Giro, Tarifa -->
                 <div class="row">
-                    <div class="col-md-6 mb-3">
+                    <div class="col-md-4 mb-3">
                             <label asp-for="IDGiro" class="form-label"></label>
                         <select asp-for="IDGiro" class="form-select" name="IDGiro">
                                 <option value="">Seleccione un Giro</option>
@@ -187,7 +187,7 @@
                             </select>
                         <span asp-validation-for="IDGiro" class="text-danger"></span>
                         </div>
-                    <div class="col-md-6 mb-3">
+                    <div class="col-md-4 mb-3">
                         <label asp-for="IDTarifa" class="form-label"></label>
                         <select asp-for="IDTarifa" class="form-select" name="IDTarifa">
                             <option value="">Seleccione una tarifa</option>
@@ -200,6 +200,20 @@
                             }
                         </select>
                         <span asp-validation-for="IDTarifa" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="ID_Diametro" class="form-label">Diametro</label>
+                                        <select asp-for="ID_Diametro" class="form-select" name="ID_Diametro">
+                            <option value="">Seleccione una diametro</option>
+                                            @if (ViewBag.ID_Diametro != null)
+                            {
+                                                foreach (AQUA_CORE.Models.CDiametro item in ViewBag.ID_Diametro)
+                                {
+                                    <option value="@item.Iddiam">@item.Descripcion</option>
+                                }
+                            }
+                        </select>
+                                        <span asp-validation-for="ID_Diametro" class="text-danger"></span>
                     </div>
                 </div>
 

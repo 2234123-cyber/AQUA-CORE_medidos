@@ -427,13 +427,13 @@
 </table>
 
 
-@{
+@* @{
     var url = "https://maps.googleapis.com/maps/api/js?key=" + ViewBag.googlemapapikey + "&callback=initMap";
 
 }
 
 <script async defer src="@url"></script>
-
+ *@
 
 <script>
     var map;
@@ -443,6 +443,19 @@
         var latitud = @Model.latitud;
         var longitud = @Model.longitud;
         var ubicacion = { lat: latitud, lng: longitud }; // Ciudad de México como ejemplo
+<<<<<<< HEAD
+=======
+    @{
+        var url = "https://maps.googleapis.com/maps/api/js?key=" + ViewBag.googlemapapikey + "&callback=initMap";
+       
+    }
+=======
+    @{
+      // var url = "https://maps.googleapis.com/maps/api/js?key=" + ViewBag.googlemapapikey + "&callback=initMap";
+       
+    }
+=======
+>>>>>>> f991949174914337be3f6d20ba612086e8ecc5e1
 
 
 

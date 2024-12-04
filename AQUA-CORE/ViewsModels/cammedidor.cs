@@ -16,7 +16,7 @@ namespace AQUA_CORE.ViewsModels
 
         public string nodemedidor { get; set; }
 
-        public int id_Diametro { get; set; }
+        
 
         public string EstadoMedidor { get; set; }
 
