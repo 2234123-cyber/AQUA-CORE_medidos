@@ -4,6 +4,6 @@
     {
         public int IDComunidad { get; set; }
         public string Comunidad { get; set; }
-        public int Cuantos { get; set; }
+        public long Cuantos { get; set; }
     }
 }

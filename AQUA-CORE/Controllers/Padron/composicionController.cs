@@ -51,5 +51,16 @@ namespace AQUA_CORE.Controllers.Padron
             return View(usuarios);
         }
 
+        public async Task<IActionResult> Listadoportarifa()
+        {
+            var usuarios = await _repositorioComposicion.ObtenerListadoportarifa();
+            return View(usuarios);
+        }
+
+        public async Task<IActionResult> ListadoXDiametro()
+        {
+            var usuarios = await _repositorioComposicion.ListadoXDiametro();
+            return View(usuarios);
+        }
     }
 }
