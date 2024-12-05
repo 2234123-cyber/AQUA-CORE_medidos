@@ -173,7 +173,7 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@cuenta", VUsuario.cuenta);
                         insertCommand.Parameters.AddWithValue("@NOMBRE", VUsuario.NOMBRE);
                         insertCommand.Parameters.AddWithValue("@IDCalle", VUsuario.IDCalle);
-                        insertCommand.Parameters.AddWithValue("@Nombres", VUsuario.Nombres);
+                        insertCommand.Parameters.AddWithValue("@calle", VUsuario.calle);
                         insertCommand.Parameters.AddWithValue("@IDColonia", VUsuario.IDColonia);
                         insertCommand.Parameters.AddWithValue("@NombreAsentamiento", VUsuario.NombreAsentamiento);
                         insertCommand.Parameters.AddWithValue("@IDComunidad", VUsuario.IDComunidad);
@@ -231,7 +231,7 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@cuenta", VUsuario.cuenta);
                         updateCommand.Parameters.AddWithValue("@NOMBRE", VUsuario.NOMBRE);
                         updateCommand.Parameters.AddWithValue("@IDCalle", VUsuario.IDCalle);
-                        updateCommand.Parameters.AddWithValue("@Nombres", VUsuario.Nombres);
+                        updateCommand.Parameters.AddWithValue("@calle", VUsuario.calle);
                         updateCommand.Parameters.AddWithValue("@IDColonia", VUsuario.IDColonia);
                         updateCommand.Parameters.AddWithValue("@NombreAsentamiento", VUsuario.NombreAsentamiento);
                         updateCommand.Parameters.AddWithValue("@IDComunidad", VUsuario.IDComunidad);

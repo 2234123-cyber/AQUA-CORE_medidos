@@ -22,33 +22,34 @@ namespace AQUA_CORE.Controllers.Padron
             return View();
         }
 
-        public async Task<IActionResult> ComposicionColonia(  string colonia )
+        // public async Task<IActionResult> ComposicionColonia(  string colonia )
+        // {
+        //    var composiciones = await _repositorioComposicion.ObtenerTodas("");
+        //  return View(composiciones);
+        // }
+
+        //  public async Task<IActionResult> Details(int? id)
+        //{
+        // if (id == null)
+        // {
+        //return NotFound();
+        // }
+
+        // var composicion = await _repositorioComposicion.ObtenerPorId(id.Value);
+
+        //  if (composicion == null)
+        //   {
+        //return NotFound();
+        //   }
+
+        //   return View(composicion);
+        //  }
+
+        public async Task<IActionResult> ListadoXcomunidad()
         {
-            var composiciones = await _repositorioComposicion.ObtenerTodas("");
-            return View(composiciones);
-        }
-
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var composicion = await _repositorioComposicion.ObtenerPorId(id.Value);
-
-            if (composicion == null)
-            {
-                return NotFound();
-            }
-
-            return View(composicion);
-        }
-
-        public async Task<IActionResult> Listado()
-        {
-            var usuarios = await _repositorioVUsuario.ObtenerListado();
+            var usuarios = await _repositorioComposicion.ObtenerListadoXcomunidad();
             return View(usuarios);
         }
+
     }
 }
