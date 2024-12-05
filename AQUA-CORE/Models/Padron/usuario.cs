@@ -147,7 +147,7 @@ namespace AQUA_CORE.Models.Padron;
         public int IDCalle { get; set; }
 
         
-        public string Nombres { get; set; } // Nombre de la calle
+        public string calle { get; set; } // Nombre de la calle
 
         public int IDColonia { get; set; }
 
@@ -260,7 +260,7 @@ namespace AQUA_CORE.Models.Padron;
     public int IDMatcalle { get; set; }
 
     [StringLength(255)]
-    public string Calle { get; set; }
+    public string MatCalle { get; set; }
 
     public int IDMatbanqueta { get; set; }
 

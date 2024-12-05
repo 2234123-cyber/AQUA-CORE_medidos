@@ -1,0 +1,60 @@
+﻿@model AQUA_CORE.ViewsModels.Intervalodefecha
+
+@{
+    Layout = "/Views/Shared/Padron.cshtml";
+    ViewData["Title"] = "Ingresar Fechas";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Ingresar Fechas del Reporte de Bajas de Usuarios</h2>
+
+    <form asp-action="PedirFechasRechazadas" method="post" class="needs-validation" novalidate>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="Fechainicio" class="form-label">Fecha de Inicio</label>
+                <div class="input-group has-validation">
+                    <input asp-for="Fechainicio" class="form-control" type="date" required />
+                    <div class="invalid-feedback">
+                        Por favor, selecciona una fecha de inicio válida.
+                    </div>
+                </div>
+                <span asp-validation-for="Fechainicio" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Fechafinal" class="form-label">Fecha Final</label>
+                <div class="input-group has-validation">
+                    <input asp-for="Fechafinal" class="form-control" type="date" required />
+                    <div class="invalid-feedback">
+                        Por favor, selecciona una fecha final válida.
+                    </div>
+                </div>
+                <span asp-validation-for="Fechafinal" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-center">
+            <button type="submit" class="btn btn-primary btn-lg px-5">Generar Reporte</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        // Bootstrap validation logic
+        (function () {
+            'use strict';
+            var forms = document.querySelectorAll('.needs-validation');
+            Array.prototype.slice.call(forms)
+                .forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }
+                        form.classList.add('was-validated');
+                    }, false);
+                });
+        })();
+    </script>
+}
