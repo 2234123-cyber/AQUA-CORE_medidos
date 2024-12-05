@@ -2,40 +2,31 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using AQUA_CORE.Models;
-using AQUA_CORE.Models.Padron;
-using MySqlConnector;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using OfficeOpenXml.Style;
-using OfficeOpenXml;
-using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
+using System.Data;
+using Microsoft.Extensions.Logging; // Para la inyección de dependencias de logging
 
 
 namespace AQUA_CORE.Servicios
 {
     public interface IRepositorioComposicion
     {
-      //  Task<List<composicioncolonia>> ObtenerTodas(string colonia);
-       // Task<composicioncolonia> ObtenerPorId(int id);
-       // Task Crear(composicioncolonia composicion);
-        //Task Editar(composicioncolonia composicion);
-       // Task Eliminar(int id);
-
-        Task<IEnumerable<composicioncomunidad>> ObtenerListadoXcomunidad();
-
-        Task<IEnumerable<composiciondiametro>> ListadoXDiametro();
-
-        Task<IEnumerable<Composiciontarifa>> ObtenerListadoportarifa();
-
+        Task<List<composicioncolonia>> ObtenerTodas(string colonia);
+        Task<List<composicioncuota>> ObtenerTODO(string cuota);
+       
+        Task Crear(composicioncolonia composicion);
+       
     }
 
     public class RepositorioComposicion : IRepositorioComposicion
     {
 
         private readonly string connectionString;
+        private readonly ILogger<RepositorioComposicion> _logger; // Agregar un logger para mejores prácticas
 
-        public RepositorioComposicion(IConfiguration configuration)
+        public RepositorioComposicion(IConfiguration configuration, ILogger<RepositorioComposicion> logger)
         {
             connectionString = configuration.GetConnectionString("ConexionMySql");
+            _logger = logger;
         }
         //  public async Task<List<composicioncolonia>> ObtenerTodas(string colonia)
         //{
@@ -79,23 +70,22 @@ namespace AQUA_CORE.Servicios
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string selectQuery = "SELECT * FROM composicioncomunidad";
+                    string query = "SELECT * FROM composicioncolonia WHERE Colonia = @Colonia";
 
-                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    using (var command = new MySqlCommand(query, connection))
                     {
-                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        command.Parameters.Add("@Colonia", MySqlDbType.VarChar).Value = colonia;
+
+                        using (var reader = await command.ExecuteReaderAsync())
                         {
                             while (await reader.ReadAsync())
                             {
                                 var objUsuario = new composicioncomunidad
                                 {
-                                    IDComunidad = (int)reader["IDComunidad"],
-                                    Comunidad = (string)reader["Comunidad"],
-                                   
-                                    Cuantos = (long)reader["Cuantos"]
-
-                                };
-                                listado.Add(objUsuario);
+                                    IDColonia = reader.GetInt32("IDColonia"),
+                                    Colonia = reader.GetString("Colonia"),
+                                    Cuantos = reader.GetInt32("Cuantos")
+                                });
                             }
                         }
                     }
@@ -103,38 +93,37 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al obtener el listado de usuarios: {ex.Message}");
+                _logger.LogError($"Error en ObtenerTodas: {ex.Message}", ex); // Usar logging en vez de Console.WriteLine
             }
 
             return listado;
         }
 
-        public async Task<IEnumerable<Composiciontarifa>> ObtenerListadoportarifa()
+        public async Task<List<composicioncuota>> ObtenerTODO(string cuota)
         {
-            List<Composiciontarifa> listado = new List<Composiciontarifa>();
+            List<composicioncuota> composiciones = new List<composicioncuota>();
 
             try
             {
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string selectQuery = "SELECT * FROM Composiciontarifa";
+                    string query = "SELECT * FROM composiciontcuota WHERE CUOTA = @CUOTA";
 
-                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    using (var command = new MySqlCommand(query, connection))
                     {
-                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        command.Parameters.Add("@CUOTA", MySqlDbType.VarChar).Value = cuota;
+
+                        using (var reader = await command.ExecuteReaderAsync())
                         {
                             while (await reader.ReadAsync())
                             {
-                                var objUsuario = new Composiciontarifa
+                                composiciones.Add(new composicioncuota
                                 {
-                                    IDTarifa = (int)reader["IDTarifa"],
-                                    Tarifa = (string)reader["Tarifa"],
-
-                                    Cuantos = (long)reader["Cuantos"]
-
-                                };
-                                listado.Add(objUsuario);
+                                    Descripcion = reader.GetString("Descripcion"),
+                                    CUOTA = reader.GetString("CUOTA"),
+                                    cuantos = reader.GetInt32("cuantos")
+                                });
                             }
                         }
                     }
@@ -142,10 +131,10 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al obtener el listado de usuarios: {ex.Message}");
+                _logger.LogError($"Error en ObtenerTODO: {ex.Message}", ex);
             }
 
-            return listado;
+            return composiciones;
         }
 
         public async Task<IEnumerable<composiciondiametro>> ListadoXDiametro()
@@ -157,37 +146,25 @@ namespace AQUA_CORE.Servicios
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string selectQuery = "SELECT * FROM composiciondiametro";
+                    string query = "INSERT INTO composicioncolonia (Colonia, Cuantos) VALUES (@Colonia, @Cuantos)";
 
-                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    using (var command = new MySqlCommand(query, connection))
                     {
-                        using (var reader = await selectCommand.ExecuteReaderAsync())
-                        {
-                            while (await reader.ReadAsync())
-                            {
-                                var objUsuario = new composiciondiametro
-                                {
-                                    ID_Diametro = (int)reader["ID_Diametro"],
-                                    Diametro = (string)reader["Diametro"],
+                        command.Parameters.Add("@Colonia", MySqlDbType.VarChar).Value = composicion.Colonia;
+                        command.Parameters.Add("@Cuantos", MySqlDbType.Int32).Value = composicion.Cuantos;
 
-                                    Cuantos = (long)reader["Cuantos"]
-
-                                };
-                                listado.Add(objUsuario);
-                            }
-                        }
+                        await command.ExecuteNonQueryAsync();
                     }
                 }
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al obtener el listado de usuarios: {ex.Message}");
+                _logger.LogError($"Error en Crear: {ex.Message}", ex);
             }
-
-            return listado;
         }
 
-
+       
+      
     }
 }
 
