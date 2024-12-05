@@ -15,13 +15,15 @@
             <!-- Fila de opciones con botones alineados -->
             <div class="list-group list-group-flush">
 
-                <!-- Composición por colonia -->
                 <div class="list-group-item d-flex justify-content-between align-items-center">
                     <strong>Composición de padrón por colonia</strong>
-                    <button class="btn btn-sm btn-outline-primary">
+                    <a asp-action="colonia" asp-controller="composicion" id="colonia" class="btn btn-outline-primary">
                         <i class="fas fa-eye"></i> Ver
-                    </button>
+                    </a>
+
+
                 </div>
+
 
                 <!-- Composición por comunidad -->
                 <div class="list-group-item d-flex justify-content-between align-items-center">

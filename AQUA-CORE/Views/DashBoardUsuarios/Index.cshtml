@@ -10,27 +10,50 @@
     <p>Resumen de tus Usuarios de los últimos 30 días</p>
 
     <div class="row">
-        
-        <div class="row">
-            <div class="col-md-12">
-                <div class="card mb-3" style="max-width: 18rem; background-color: #17a2b8 !important; color: black !important;">
-                    <div class="card-header">Total de usuarios</div>
-                    <div class="card-body">
-                        <h4 class="card-text">@ViewBag.TotalUsuarios</h4>
-                    </div>
+        <!-- Columna para la tarjeta -->
+        <div class="col-md-3">
+            <div class="card mb-3" style="background-color: #17a2b8 !important; color: black !important;">
+                <div class="card-header">Total de usuarios</div>
+                <div class="card-body">
+                    <h4 class="card-text">@ViewBag.TotalUsuarios</h4>
                 </div>
             </div>
         </div>
 
-       
-        </div>
-        <div class="card" style="padding-left:100px;padding-right:100px">
-            <section>
-                <canvas id="miGrafica" width="200" height="100"></canvas>
-            </section>
+        <!-- Columna para la tabla que ocupa más de la mitad -->
+        <div class="col-md-8">
+            <!-- Tabla más grande, ocupando más espacio -->
+            <table class="table table-striped table-bordered" style="font-size: 12px; width: 100%; table-layout: fixed;">
+                <thead>
+                    <tr>
+                        <th>Descripción</th>
+                        <th>Cuota</th>
+                        <th>Cuantos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in ViewBag.DatosTabla)
+                    {
+                            <tr>
+                                <td>@item.Descripcion</td>
+                                <td>@item.CUOTA</td>
+                                <td>@item.cuantos</td>
+                            </tr>
+                    }
+                </tbody>
+            </table>
         </div>
     </div>
+
+    <div class="card mt-3" style="padding-left:100px; padding-right:100px">
+        <section>
+            <canvas id="miGrafica" width="200" height="100"></canvas>
+        </section>
+    </div>
 </div>
+
+
+
 
 
 <script>

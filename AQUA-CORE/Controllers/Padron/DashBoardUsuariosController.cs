@@ -19,14 +19,19 @@ namespace AQUA_CORE.Controllers.Padron
         // GET: DashBoardUsuariosController
         public async Task<ActionResult> Index()
         {
-              // Suponiendo que tienes un repositorio o contexto para usuarios
-                var totalUsuarios = await _repositorioUsuario.ObtenerTotalUsuarios(); // Método para obtener el total de usuarios
-                
-                ViewBag.TotalUsuarios = totalUsuarios; // Asignamos el total de usuarios al ViewBag
-           
-                return View();
-            
+            // Obtener el total de usuarios desde el repositorio
+            var totalUsuarios = await _repositorioUsuario.ObtenerTotalUsuarios();
+
+            // Consultar datos de la tabla (Descripción, Cuota y Cuantos) desde otro repositorio o servicio
+            var datosTabla = await _repositorioUsuario.ObtenerDatosTablaAsync(); // Este método debe retornar los datos de la tabla desde la BD
+
+            // Asignamos los datos al ViewBag para pasarlos a la vista
+            ViewBag.TotalUsuarios = totalUsuarios;
+            ViewBag.DatosTabla = datosTabla;
+
+            return View();
         }
+
 
 
         [HttpGet]
