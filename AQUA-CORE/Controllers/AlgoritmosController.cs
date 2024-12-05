@@ -80,7 +80,7 @@ namespace AQUA_CORE.Controllers
 
             //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
             /*await*/
-            repositorioalgoritmos.CrearAsync(modeloAlgoritmos);
+          //  repositorioalgoritmos.CrearAsync(modeloAlgoritmos);
 
             return RedirectToAction("Index");
         }
