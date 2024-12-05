@@ -24,6 +24,25 @@ namespace AQUA_CORE.Controllers.Padron
             return View();
         }
 
+
+        public async Task<IActionResult> ListadoXcomunidad()
+        {
+            var usuarios = await _repositorioComposicion.ObtenerListadoXcomunidad();
+            return View(usuarios);
+        }
+
+        public async Task<IActionResult> Listadoportarifa()
+        {
+            var usuarios = await _repositorioComposicion.ObtenerListadoportarifa();
+            return View(usuarios);
+        }
+
+        public async Task<IActionResult> ListadoXDiametro()
+        {
+            var usuarios = await _repositorioComposicion.ListadoXDiametro();
+            return View(usuarios);
+        }
+
         public async Task<IActionResult> ComposicionColonia(string colonia = "")
         {
             List<composicioncolonia> composiciones = await _repositorioComposicion.ObtenerTodas(colonia);
@@ -46,12 +65,9 @@ namespace AQUA_CORE.Controllers.Padron
             }
 
             return View(composiciones);
+
         }
 
-        public async Task<IActionResult> ListadoXDiametro()
-        {
-            var usuarios = await _repositorioComposicion.ListadoXDiametro();
-            return View(usuarios);
-        }
+
     }
 }
