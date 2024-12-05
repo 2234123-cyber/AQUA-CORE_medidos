@@ -19,12 +19,19 @@ namespace AQUA_CORE.Controllers.Padron
         [HttpGet("composicion/Index")]
         public IActionResult Index()
          {
-            return View();
+          
+            return View(  );
         }
          
-        public async Task<IActionResult> ComposicionColonia(  string colonia )
+        public async Task<IActionResult> ComposicionColonia(  string colonia = "" )
         {
-            var composiciones = await _repositorioComposicion.ObtenerTodas("");
+            var composiciones = await _repositorioComposicion.ObtenerTodas(colonia);
+
+            if (composiciones == null || composiciones.Count == 0)
+            {
+                ViewBag.Message = "No se encontraron composiciones.";
+            }
+
             return View(composiciones);
         }
 

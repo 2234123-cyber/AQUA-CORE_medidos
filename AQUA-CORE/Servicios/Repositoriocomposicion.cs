@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using MySql.Data.MySqlClient;
 using AQUA_CORE.Models;
 using System.Data;
+using iText.StyledXmlParser.Jsoup.Select;
 
 namespace AQUA_CORE.Servicios
 {
@@ -34,19 +35,25 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = "SELECT * FROM composicioncolonia WHERE Colonia = @Colonia";
+
+                   
+                    string query = "SELECT * FROM composicioncolonia";
+
                     using (var command = new MySqlCommand(query, connection))
                     {
+                     
                         command.Parameters.AddWithValue("@Colonia", colonia);
+
                         using (var reader = await command.ExecuteReaderAsync())
                         {
                             while (await reader.ReadAsync())
                             {
                                 composiciones.Add(new composicioncolonia
                                 {
-                                    IDColonia = reader.GetInt32("Id"),
+                                   
+                                    IDColonia = reader.GetInt32("IDColonia"),  // Asegúrate de que la columna se llama "IDColonia"
                                     Colonia = reader.GetString("Colonia"),
-                                    Cuantos = reader.GetInt32("Composicion")
+                                    Cuantos = reader.GetInt32("Cuantos") // Verifica que "Composicion" es el nombre correcto
                                 });
                             }
                         }
@@ -55,8 +62,13 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
+             
                 Console.WriteLine($"Error: {ex.Message}");
+            
             }
+
+            // Agrega más detalles en el log si es necesario
+            Console.WriteLine($"Se encontraron {composiciones.Count} composiciones.");
 
             return composiciones;
         }
