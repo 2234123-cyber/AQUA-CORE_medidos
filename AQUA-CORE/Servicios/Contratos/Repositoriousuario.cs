@@ -37,6 +37,9 @@ namespace AQUA_CORE.Servicios
         Task Descuento(int Id, int Iddescuento);
         Task<bool> Cambiotarifa(int IDUsuario, int tarifanueva);
         Task<bool> Quitar(int id);
+        Task<List<graficausuarios>> ObtenerDatosGrafica();
+        Task<int> ObtenerTotalUsuarios();
+        Task<List<graficausuarios>> ObtenerDatosTablaAsync();
     }
 
     public class RepositorioUsuario : IRepositorioUsuario
@@ -153,7 +156,8 @@ namespace AQUA_CORE.Servicios
                                     latitud = (decimal)reader["latitud"],
                                     longitud = (decimal)reader["longitud"],
                                     Fecha = (DateTime)reader["Fecha"],
-                                 
+                                    ID_Diametro = (int)reader["id_Diametro"],
+
                                 };
                                 listado.Add(objUsuario);
                             }
@@ -567,7 +571,8 @@ namespace AQUA_CORE.Servicios
                                     latitud = (decimal)reader["latitud"],
                                     longitud = (decimal)reader["longitud"],
                                     Fecha = (DateTime)reader["Fecha"],
-                                  
+                                    ID_Diametro = (int)reader["ID_Diametro"]
+
                                 };
                             }
                         }
@@ -591,8 +596,8 @@ namespace AQUA_CORE.Servicios
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string insertQuery = "INSERT INTO usuario (cuenta, NOMBRE, IDCalle, IDColonia, IDComunidad, IDMunicipio, IDEstado, IDPais, IDGiro, IDTarifa, Cp, Numext, Numint, referencias, Telefono, Telefono2, email, password, pregsect, ressect, IDUser, numlec, IDRegion, IDRuta, Manzana, Lote, Ubicacion, IDMatcalle, IDMatbanqueta, IDMattoma, altoconsumidor, latitud, longitud, Fecha, Status) " +
-                                         "VALUES (@cuenta, @NOMBRE, @IDCalLe, @IDColonia, @IDComunidad, @IDMunicipio, @IDEstado, @IDPais, @IDGiro, @IDTarifa, @Cp, @Numext, @Numint, @referencias, @Telefono, @Telefono2, @email, @password, @pregsect, @ressect, @IDUser, @numlec, @IDRegion, @IDRuta, @Manzana, @Lote, @Ubicacion, @IDMatcalle, @IDMatbanqueta, @IDMattoma, @altoconsumidor, @latitud, @longitud, @Fecha, @Status)";
+                    string insertQuery = "INSERT INTO usuario (cuenta, NOMBRE, IDCalle, IDColonia, IDComunidad, IDMunicipio, IDEstado, IDPais, IDGiro, IDTarifa, Cp, Numext, Numint, referencias, Telefono, Telefono2, email, password, pregsect, ressect, IDUser, numlec, IDRegion, IDRuta, Manzana, Lote, Ubicacion, IDMatcalle, IDMatbanqueta, IDMattoma, altoconsumidor, latitud, longitud, Fecha, Status, ID_Diametro) " +
+                                         "VALUES (@cuenta, @NOMBRE, @IDCalLe, @IDColonia, @IDComunidad, @IDMunicipio, @IDEstado, @IDPais, @IDGiro, @IDTarifa, @Cp, @Numext, @Numint, @referencias, @Telefono, @Telefono2, @email, @password, @pregsect, @ressect, @IDUser, @numlec, @IDRegion, @IDRuta, @Manzana, @Lote, @Ubicacion, @IDMatcalle, @IDMatbanqueta, @IDMattoma, @altoconsumidor, @latitud, @longitud, @Fecha, @Status, @ID_Diametro)";
 
                     objUsuario.Fecha = DateTime.Now;
                     string cadenafecha = objUsuario.Fecha.Year.ToString() + "/" + objUsuario.Fecha.Month.ToString() + "/" + objUsuario.Fecha.Day.ToString();
@@ -635,7 +640,7 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@latitud", objUsuario.latitud);
                         insertCommand.Parameters.AddWithValue("@longitud", objUsuario.longitud);
                         insertCommand.Parameters.AddWithValue("@Fecha", cadenafecha);
-                      
+                        insertCommand.Parameters.AddWithValue("@ID_Diametro", objUsuario.ID_Diametro);
 
                         await insertCommand.ExecuteNonQueryAsync();
                     }
@@ -830,8 +835,8 @@ namespace AQUA_CORE.Servicios
                                          "IDMunicipio = @IDMunicipio, IDEstado = @IDEstado, IDPais = @IDPais, IDGiro = @IDGiro, IDTarifa = @IDTarifa, Cp = @Cp, " +
                                          "Numext = @Numext, Numint = @Numint, referencias = @referencias, Telefono = @Telefono, Telefono2 = @Telefono2, " +
                                          "email = @email, password = @password, pregsect = @pregsect, ressect = @ressect, IDUser = @IDUser, numlec = @numlec, " +
-                                         "IDRegion = @IDRegion, IDRuta = @IDRuta, Manzana = @Manzana, Lote = @Lote, Ubicacion = @Ubicacion, Status = @Status,Fecha = @Fecha, " +
-                                         "IDMatcalle = @IDMatcalle, IDMatbanqueta = @IDMatbanqueta, IDMattoma = @IDMattoma, latitud = @latitud, longitud = @longitud, altoconsumidor = @altoconsumidor " +
+                                         "IDRegion = @IDRegion, IDRuta = @IDRuta, Manzana = @Manzana, Lote = @Lote, Ubicacion = @Ubicacion,Fecha = @Fecha, " +
+                                         "IDMatcalle = @IDMatcalle, IDMatbanqueta = @IDMatbanqueta, IDMattoma = @IDMattoma, latitud = @latitud, longitud = @longitud, ID_Diametro = @ID_Diametro , altoconsumidor = @altoconsumidor " +
                                          "WHERE IDUsuario = @ID";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -872,7 +877,8 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@latitud", objUsuario.latitud);
                         updateCommand.Parameters.AddWithValue("@longitud", objUsuario.longitud);
                         updateCommand.Parameters.AddWithValue("@Fecha", cadenafecha);
-                      
+                        updateCommand.Parameters.AddWithValue("@ID_Diametro", objUsuario.ID_Diametro);
+
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
@@ -1029,7 +1035,8 @@ namespace AQUA_CORE.Servicios
                                     IDMatcalle = (int)reader["IDMatcalle"],
                                     IDMatbanqueta = (int)reader["IDMatbanqueta"],
                                     IDMattoma = (int)reader["IDMattoma"],
-                                    altoconsumidor = (bool)reader["altoconsumidor"]
+                                    altoconsumidor = (bool)reader["altoconsumidor"],
+                                    ID_Diametro = (int)reader["ID_Diametro"]
                                 };
                             }
                         }
@@ -1299,8 +1306,120 @@ namespace AQUA_CORE.Servicios
             return sehizo;
         }
 
-       
+        public async Task<List<graficausuarios>> ObtenerDatosGrafica()
+        {
+
+            List<graficausuarios> listado = new List<graficausuarios>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM composiciontcuota";
+
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                graficausuarios usuario = new graficausuarios
+                                {
+
+                               
+                                    Descripcion = reader["Descripcion"] as string,
+                                    CUOTA = reader["CUOTA"] as string,
+                                    cuantos = Convert.ToInt32(reader["cuantos"])
+
+
+
+                                };
+
+                                listado.Add(usuario);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        public async Task<int> ObtenerTotalUsuarios()
+        {
+            int total = 0;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT COUNT(*) FROM usuario";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        total = Convert.ToInt32(await selectCommand.ExecuteScalarAsync());
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el total de usuarios: {ex.Message}");
+            }
+
+            return total;
+        }
+
+        public async Task<List<graficausuarios>> ObtenerDatosTablaAsync()
+        {
+            var datosTabla = new List<graficausuarios>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string query = "SELECT * FROM composiciontcuota";
+
+                    using (var command = new MySqlCommand(query, connection))
+                    {
+                        using (var reader = await command.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                var dato = new graficausuarios
+                                {
+                                    Descripcion = reader["Descripcion"] as string,
+                                    CUOTA = reader["CUOTA"] as string,
+                                    cuantos = (long)reader["cuantos"]
+                                };
+
+                                datosTabla.Add(dato);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener los datos de la tabla: {ex.Message}");
+            }
+
+            return datosTabla;
+        }
+
+
+
     }
-    
-    }
+
+}
 

@@ -15,13 +15,13 @@ namespace AQUA_CORE.Controllers.Padron
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
         private readonly IPdfServicioCatalogo _pdfService;
         private readonly IRepositorioUsuarioMedidor _repositorioUsuarioMedidor;
-        private readonly IRepositorioDiametro _repositoriodiametro;
+        
         private readonly IRepositorioUbicacionMedidor _repositorioUbicacionMedidor;
         private readonly IRepositorioMarcaMedidor _repositoriomarcamedidor;
         private readonly UserManager<UsuarioCore> _userManager;
         private readonly IHttpContextAccessor _httpContextAccessor;
         public UsuarioMedidorController(IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService,
-            IRepositorioUsuarioMedidor repositorioUsuarioMedidor, IRepositorioDiametro repositorioDiametro,
+            IRepositorioUsuarioMedidor repositorioUsuarioMedidor,
             IRepositorioUbicacionMedidor repositorioUbicacionMedidor, IRepositorioMarcaMedidor repositoriomarcamedidor, 
             UserManager<UsuarioCore> userManager,IHttpContextAccessor httpContextAccessor)
         
@@ -29,7 +29,7 @@ namespace AQUA_CORE.Controllers.Padron
             _datosEmpresaService = datosEmpresaService;
             _pdfService = pdfService;
             _repositorioUsuarioMedidor = repositorioUsuarioMedidor;
-            _repositoriodiametro = repositorioDiametro;
+            
             _repositorioUbicacionMedidor = repositorioUbicacionMedidor;
             _repositoriomarcamedidor = repositoriomarcamedidor;
             _userManager = userManager;
@@ -51,7 +51,7 @@ namespace AQUA_CORE.Controllers.Padron
 
             // Carga el listado de estados para la vista, si es necesario
             ViewBag.idmarca = await _repositoriomarcamedidor.ObtenerListado();
-            ViewBag.id_Diametro = await _repositoriodiametro.ObtenerListado();
+            
             ViewBag.ubmedidor = await _repositorioUbicacionMedidor.ObtenerListado();
 
             if (medidor == null)
@@ -101,7 +101,7 @@ namespace AQUA_CORE.Controllers.Padron
 
             // Carga el listado de estados para la vista, si es necesario
             ViewBag.idmarca = await _repositoriomarcamedidor.ObtenerListado();
-            ViewBag.id_Diametro = await _repositoriodiametro.ObtenerListado();
+          
             ViewBag.ubmedidor = await _repositorioUbicacionMedidor.ObtenerListado();
 
 
@@ -136,7 +136,7 @@ namespace AQUA_CORE.Controllers.Padron
 
             // Si el modelo no es válido, vuelve a cargar los datos necesarios para la vista
             ViewBag.idmarca = await _repositoriomarcamedidor.ObtenerListado();
-            ViewBag.id_Diametro = await _repositoriodiametro.ObtenerListado();
+            
             ViewBag.ubmedidor = await _repositorioUbicacionMedidor.ObtenerListado();
             return View(medidor);
         }

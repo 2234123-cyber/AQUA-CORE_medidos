@@ -17,6 +17,7 @@ using AQUA_CORE.Servicios.solicitudes;
 using AQUA_CORE.Servicios.Ventas;
 using AQUA_CORE.Servicios.Comercial;
 
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -135,6 +136,7 @@ builder.Services.AddTransient<IRepositorioEncPedido, RepositorioEncpedido>();
 builder.Services.AddTransient<IRepositorioUsuarioPredio, RepositorioUsuarioPredio>();
 builder.Services.AddTransient<IRepositorioOrdenCompraRequisicion, RepositorioOrdenCompraRequisicion>();
 builder.Services.AddTransient<IRepositorioOtrosCobros, RepositorioOtrosCobros>();
+builder.Services.AddTransient<IRepositorioComposicion, RepositorioComposicion>();
 
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");

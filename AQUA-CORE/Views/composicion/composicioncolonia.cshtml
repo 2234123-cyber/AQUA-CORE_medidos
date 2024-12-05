@@ -1,0 +1,25 @@
+﻿@model IEnumerable<AQUA_CORE.Models.composicioncolonia>
+
+@{
+    ViewData["Title"] = "Lista de Composiciones por Colonia";
+}
+
+<h2 class="text-center mb-4">@ViewData["Title"]</h2>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var item in Model)
+    {
+        <div class="col">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Colonia: @item.Colonia</h5>
+                    <p class="card-text">
+                        <strong>ID Colonia:</strong> @item.IDColonia <br />
+                        <strong>Cuantos:</strong> @item.Cuantos
+                    </p>
+                  
+                </div>
+            </div>
+        </div>
+    }
+</div>

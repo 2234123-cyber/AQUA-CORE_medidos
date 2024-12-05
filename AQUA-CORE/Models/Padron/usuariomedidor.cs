@@ -14,8 +14,6 @@ public partial class usuariomedidor
 
     public string nodemedidor { get; set; }
 
-    public int id_Diametro { get; set; }
-
     public string EstadoMedidor { get; set; }
 
     public int ubmedidor { get; set; }
