@@ -37,7 +37,7 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = "SELECT * FROM composicioncolonia WHERE Colonia = @Colonia";
+                    string query = "SELECT * FROM composicioncolonia";
 
                     using (var command = new MySqlCommand(query, connection))
                     {
@@ -75,7 +75,7 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = "SELECT * FROM composiciontcuota WHERE CUOTA = @CUOTA";
+                    string query = "SELECT * FROM composiciontcuota";
 
                     using (var command = new MySqlCommand(query, connection))
                     {
