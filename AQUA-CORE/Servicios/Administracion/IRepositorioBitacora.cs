@@ -136,6 +136,7 @@ namespace AQUA_CORE.Servicios.Administracion
             var user = await _userManager.FindByIdAsync(userId);
             if (user != null) { 
             Nombrecompleto = user.NombreCompleto;
+                
             }
 
 
