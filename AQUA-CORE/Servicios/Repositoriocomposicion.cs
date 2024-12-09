@@ -159,7 +159,7 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = "SELECT * FROM Composiciontarifa";
+                    string query = "SELECT * FROM composiciontarifa";
 
                     using (var command = new MySqlCommand(query, connection))
                     {
