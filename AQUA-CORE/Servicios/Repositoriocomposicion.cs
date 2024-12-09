@@ -18,9 +18,7 @@ namespace AQUA_CORE.Servicios
        
         Task<List<composiciongiro>> ObtenerTodosGiros();
         Task<composiciongiro> ObtenerGiroPorId(int id);
-        Task CrearGiro(composiciongiro composicion);
-        Task EditarGiro(composiciongiro composicion);
-        Task EliminarGiro(int id);
+       
         Task<List<composicioncuota>> ObtenerTODO(string cuota);
         Task<IEnumerable<composicioncomunidad>> ObtenerListadoXcomunidad();
         Task<IEnumerable<composiciondiametro>> ListadoXDiametro();
@@ -243,7 +241,7 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDGiro = reader.GetInt32("IDGiro"),
                                     Giro = reader.GetString("Giro"),
-                                    Cuantos = reader.GetString("Cuantos")
+                                    Cuantos = reader.GetString("Cuantos"),
                                 });
                             }
                         }
