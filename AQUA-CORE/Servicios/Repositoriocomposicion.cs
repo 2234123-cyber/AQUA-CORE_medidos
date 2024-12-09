@@ -209,6 +209,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 <<<<<<< HEAD
+<<<<<<< HEAD
                     string query = "UPDATE composicioncolonia SET Colonia = @Colonia, Cuantos = @Cuantos WHERE IDColonia = @Id";
                     using (var command = new MySqlCommand(query, connection))
                     {
@@ -218,6 +219,9 @@ namespace AQUA_CORE.Servicios
                         await command.ExecuteNonQueryAsync();
 =======
                     string query = "SELECT * FROM Composiciontarifa";
+=======
+                    string query = "SELECT * FROM composiciontarifa";
+>>>>>>> 9c729b216c22ca57853b72e85844ceba5ff0c6b8
 
                     using (var command = new MySqlCommand(query, connection))
                     {
