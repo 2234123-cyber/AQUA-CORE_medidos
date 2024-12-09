@@ -12,15 +12,14 @@
         @foreach (var item in Model)
         {
             <div class="col">
-                <div class="card shadow-sm h-100 border-info">
-                    <div class="card-header bg-info text-white">
-                        <h5 class="card-title m-0">ID Giro: @item.IDGiro</h5>
-                    </div>
+                <div class="card shadow-sm">
                     <div class="card-body">
+                        <h5 class="card-title">Giro: @item.IDGiro</h5>
                         <p class="card-text">
-                            <strong>Giro:</strong> @item.Giro ?? "No especificado" <br />
-                            <strong>Cuántos:</strong> @item.Cuantos ?? "Sin información"
+                            <strong>Giro:</strong> @item.Giro <br />
+                            <strong>Cuantos:</strong> @item.Cuantos
                         </p>
+
                     </div>
                 </div>
             </div>
