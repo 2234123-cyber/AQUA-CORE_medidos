@@ -43,6 +43,11 @@ namespace AQUA_CORE.Controllers.Padron
             return View(usuarios);
         }
 
+        public async Task<IActionResult> ObtenerTodosGiros()
+        {
+            var usuarios = await _repositorioComposicion.ObtenerTodosGiros();
+            return View(usuarios);
+        }
         public async Task<IActionResult> ComposicionColonia(string colonia = "")
         {
             List<composicioncolonia> composiciones = await _repositorioComposicion.ObtenerTodas(colonia);
