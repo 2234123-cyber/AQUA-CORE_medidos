@@ -1,12 +1,5 @@
-<<<<<<< HEAD
-﻿using AQUA_CORE.Models;
-using AQUA_CORE.Models.Padron;
-using MySqlConnector;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using OfficeOpenXml.Style;
-using OfficeOpenXml;
-using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
-=======
+
+
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -15,7 +8,6 @@ using AQUA_CORE.Models;
 using Microsoft.Extensions.Configuration;
 using System.Data;
 using AQUA_CORE.Models.Padron;
->>>>>>> 32b693dcd2805fb6b2ec54477cf5d9064f742a43
 
 namespace AQUA_CORE.Servicios
 {
@@ -23,11 +15,7 @@ namespace AQUA_CORE.Servicios
     {
         Task<List<composicioncolonia>> ObtenerTodas(string colonia);
         Task<composicioncolonia> ObtenerPorId(int id);
-<<<<<<< HEAD
-        Task Crear(composicioncolonia composicion);
-        Task Editar(composicioncolonia composicion);
-        Task Eliminar(int id);
-=======
+       
         Task<List<composiciongiro>> ObtenerTodosGiros();
         Task<composiciongiro> ObtenerGiroPorId(int id);
         Task CrearGiro(composiciongiro composicion);
@@ -37,7 +25,6 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<composicioncomunidad>> ObtenerListadoXcomunidad();
         Task<IEnumerable<composiciondiametro>> ListadoXDiametro();
         Task<IEnumerable<Composiciontarifa>> ObtenerListadoportarifa();
->>>>>>> 32b693dcd2805fb6b2ec54477cf5d9064f742a43
     }
 
     public class RepositorioComposicion : IRepositorioComposicion
@@ -58,17 +45,12 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = "SELECT * FROM composicioncolonia";
+                    string query = "SELECT * FROM composicioncolonia ";
 
                     using (var command = new MySqlCommand(query, connection))
                     {
-<<<<<<< HEAD
-                     
                         command.Parameters.AddWithValue("@Colonia", colonia);
 
-=======
-                        command.Parameters.AddWithValue("@Colonia", colonia);
->>>>>>> 32b693dcd2805fb6b2ec54477cf5d9064f742a43
                         using (var reader = await command.ExecuteReaderAsync())
                         {
                             while (await reader.ReadAsync())
@@ -86,20 +68,10 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-<<<<<<< HEAD
-             
-=======
->>>>>>> 32b693dcd2805fb6b2ec54477cf5d9064f742a43
                 Console.WriteLine($"Error: {ex.Message}");
-            
             }
 
-<<<<<<< HEAD
-            // Agrega más detalles en el log si es necesario
             Console.WriteLine($"Se encontraron {composiciones.Count} composiciones.");
-
-=======
->>>>>>> 32b693dcd2805fb6b2ec54477cf5d9064f742a43
             return composiciones;
         }
 
@@ -112,35 +84,23 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-<<<<<<< HEAD
-                    string query = "SELECT * FROM composicioncolonia WHERE IDColonia = @Id";
-                    using (var command = new MySqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@Id", id);
-=======
                     string query = "SELECT * FROM composiciontcuota ";
 
                     using (var command = new MySqlCommand(query, connection))
                     {
-                        command.Parameters.Add("@CUOTA", MySqlDbType.VarChar).Value = cuota;
->>>>>>> 32b693dcd2805fb6b2ec54477cf5d9064f742a43
+                      
+
                         using (var reader = await command.ExecuteReaderAsync())
                         {
                             while (await reader.ReadAsync())
                             {
                                 composiciones.Add(new composicioncuota
                                 {
-<<<<<<< HEAD
-                                    IDColonia = reader.GetInt32("Id"),
-                                    Colonia = reader.GetString("Colonia"),
-                                    Cuantos = reader.GetInt32("Composicion")
-                                };
-=======
+                                   
+                                    cuantos = reader.GetInt32("Cuantos"),
                                     Descripcion = reader.GetString("Descripcion"),
-                                    CUOTA = reader.GetString("CUOTA"),
-                                    cuantos = reader.GetInt32("cuantos")
+                                    CUOTA = reader.GetString("CUOTA")
                                 });
->>>>>>> 32b693dcd2805fb6b2ec54477cf5d9064f742a43
                             }
                         }
                     }
@@ -163,14 +123,6 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-<<<<<<< HEAD
-                    string query = "INSERT INTO composicioncolonia (Colonia, Cuantos) VALUES (@Colonia, @Cuantos)";
-                    using (var command = new MySqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@Colonia", composicion.Colonia);
-                        command.Parameters.AddWithValue("@Cuantos", composicion.Cuantos);
-                        await command.ExecuteNonQueryAsync();
-=======
                     string query = "SELECT * FROM composicioncomunidad";
 
                     using (var command = new MySqlCommand(query, connection))
@@ -187,7 +139,6 @@ namespace AQUA_CORE.Servicios
                                 });
                             }
                         }
->>>>>>> 32b693dcd2805fb6b2ec54477cf5d9064f742a43
                     }
                 }
             }
@@ -208,20 +159,7 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-<<<<<<< HEAD
-<<<<<<< HEAD
-                    string query = "UPDATE composicioncolonia SET Colonia = @Colonia, Cuantos = @Cuantos WHERE IDColonia = @Id";
-                    using (var command = new MySqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@Id", composicion.IDColonia);
-                        command.Parameters.AddWithValue("@Colonia", composicion.Colonia);
-                        command.Parameters.AddWithValue("@Composicion", composicion.Cuantos);
-                        await command.ExecuteNonQueryAsync();
-=======
                     string query = "SELECT * FROM Composiciontarifa";
-=======
-                    string query = "SELECT * FROM composiciontarifa";
->>>>>>> 9c729b216c22ca57853b72e85844ceba5ff0c6b8
 
                     using (var command = new MySqlCommand(query, connection))
                     {
@@ -237,7 +175,6 @@ namespace AQUA_CORE.Servicios
                                 });
                             }
                         }
->>>>>>> 32b693dcd2805fb6b2ec54477cf5d9064f742a43
                     }
                 }
             }
@@ -251,17 +188,15 @@ namespace AQUA_CORE.Servicios
 
         public async Task<IEnumerable<composiciondiametro>> ListadoXDiametro()
         {
+            List<composiciondiametro> listado = new List<composiciondiametro>();
+
             try
             {
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-<<<<<<< HEAD
-                    string query = "DELETE FROM composicioncolonia WHERE Id = @Id";
-=======
                     string query = "SELECT * FROM composiciondiametro";
 
->>>>>>> 32b693dcd2805fb6b2ec54477cf5d9064f742a43
                     using (var command = new MySqlCommand(query, connection))
                     {
                         using (var reader = await command.ExecuteReaderAsync())
@@ -281,10 +216,7 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-<<<<<<< HEAD
-                Console.WriteLine($"Error al obtener el listado de usuarios: {ex.Message}");
-=======
-                Console.WriteLine($"Error al obtener el listado de diametros: {ex.Message}");
+                Console.WriteLine($"Error al obtener el listado de diámetros: {ex.Message}");
             }
 
             return listado;
@@ -311,7 +243,7 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDGiro = reader.GetInt32("IDGiro"),
                                     Giro = reader.GetString("Giro"),
-                                    Cuantos = reader.GetString("Cuantos"),
+                                    Cuantos = reader.GetString("Cuantos")
                                 });
                             }
                         }
@@ -326,7 +258,6 @@ namespace AQUA_CORE.Servicios
             return composiciones;
         }
 
-
         public async Task<composiciongiro> ObtenerGiroPorId(int id)
         {
             composiciongiro composicion = null;
@@ -336,7 +267,7 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = "SELECT * FROM composiciongiro ";
+                    string query = "SELECT * FROM composiciongiro WHERE IDGiro = @Id";
 
                     using (var command = new MySqlCommand(query, connection))
                     {
@@ -430,11 +361,10 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex)
             {
                 Console.WriteLine($"Error al eliminar el giro: {ex.Message}");
->>>>>>> 32b693dcd2805fb6b2ec54477cf5d9064f742a43
             }
         }
 
-        Task<composicioncolonia> IRepositorioComposicion.ObtenerPorId(int id)
+        public Task<composicioncolonia> ObtenerPorId(int id)
         {
             throw new NotImplementedException();
         }
