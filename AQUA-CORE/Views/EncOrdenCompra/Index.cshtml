@@ -2,7 +2,7 @@
 <div style="margin-left:10px;margin-right:10px">
     @model IEnumerable<AQUA_CORE.Models.Compras.Vencordencompra>
     @inject IRepositorioElementosOC _repositorioElementosOC
-    @inject IRepositorioencordencompra _repositorioOC
+    @inject IRepositorioEncrecepcion _repositorioRecep
     @{
         ViewData["Title"] = "Index";
         Layout = "~/Views/shared/_LayoutCompras.cshtml";
@@ -174,9 +174,50 @@
                                                 }
                                             </td>
 
-                                        <td>
-                                            @* documento siguiente *@
-                                        </td>
+                                            <td>
+                                                @* Rastrear docSig *@
+
+                                                @{
+                                                    int OrdenC = 0;
+                                                    int idorden = 0;
+                                                    try
+                                                    {
+                                                        var DocSig = await _repositorioElementosOC.DocSiguienteRecep(item.IDOrdenCompra);
+                                                        var oc = DocSig.FirstOrDefault();
+                                                        if (oc != null)
+                                                        {
+                                                            idorden = oc.idrecepcion;
+                                                            try
+                                                            {
+                                                                var docorden = await _repositorioRecep.ObtenerDetalleAsync(idorden);
+                                                                OrdenC = docorden.IDRecepcion;
+
+                                                            }
+                                                            catch (Exception er)
+                                                            {
+
+                                                            }
+                                                        }
+
+
+
+                                                    }
+                                                    catch (Exception e)
+                                                    {
+
+                                                    }
+                                                    if (OrdenC != 0)
+                                                    {
+                                                        <strong>Recepcion   @OrdenC</strong>
+
+                                                    }
+
+                                                }
+
+
+                                            </td>
+
+
                                         <td>
                                             <a asp-action="Detalles" asp-route-id="@item.IDOrdenCompra" class="btn btn-outline-secondary">
                                                 <i class="fas fa-info-circle"></i> Detalles

@@ -930,7 +930,7 @@ namespace AQUA_CORE.Servicios
 
             // Celda para la información de la recepcion
             Cell infoCell = new Cell()
-                .Add(new Paragraph("RECEPCIOÓN NÚM: " + recepcion.idrecepcion).SetFontSize(12).SetBold())
+                .Add(new Paragraph("RECEPCIÓN NÚM: " + recepcion.idrecepcion).SetFontSize(12).SetBold())
                 .Add(new Paragraph("Fecha: " + recepcion.Fecha.ToShortDateString()).SetFontSize(10))
                 .Add(new Paragraph("PROVEEDOR: " + recepcion.Proveedor).SetFontSize(10).SetBold())
                 .SetBorder(Border.NO_BORDER);

@@ -156,5 +156,15 @@ namespace AQUA_CORE.Models
     }
 
 
+    public class elementosrecep
+    {
+        [Key]
 
+
+        public int id { get; set; }
+        public int iddetordencompra { get; set; }
+        public int idordencompra { get; set; }
+        public int iddetrecepcion { get; set; }
+        public int idrecepcion { get; set; }
+    }
 }

@@ -31,6 +31,7 @@ using Microsoft.AspNetCore.Server.IIS.Core;
 using Microsoft.AspNetCore.Identity;
 using System.Security.Claims;
 using AQUA_CORE.Models.Administracion;
+using AQUA_CORE.Models.Padron;
 
 namespace AQUA_CORE.Controllers
 {
@@ -44,12 +45,13 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioProveedores _repositorioProveedores;
         private readonly IRepositorioCliente _repositorioCliente;
         private readonly IRepositorioResumenT _repositorioTotales;
+        private readonly IRepositorioUsuario _repositorioUsuario;
         private readonly UserManager<UsuarioCore> _userManager;
 
 
         public GetConceptosVController(IRepositorioConceptos repositorioconceptos, IRepositorioCarritoV RepositorioCarritoV,
             SignInManager<UsuarioCore> signInManager, UserManager<UsuarioCore> userManager, IRepositorioProveedores RepositorioProveedores, 
-            IRepositorioResumenT resumenT, IRepositorioCliente RepositorioCliente)
+            IRepositorioResumenT resumenT, IRepositorioCliente RepositorioCliente, IRepositorioUsuario RepositorioUsuario)
         {
             _userManager = userManager;
            
@@ -60,6 +62,7 @@ namespace AQUA_CORE.Controllers
             this._repositorioCarritoV = RepositorioCarritoV;
             this._repositorioProveedores = RepositorioProveedores;
             this._repositorioCliente = RepositorioCliente;
+            this._repositorioUsuario = RepositorioUsuario;
 
         }
 
@@ -112,8 +115,8 @@ namespace AQUA_CORE.Controllers
             //Paginación
             // DROPDOWNLIST FOR UPDATING PAGE SIZE
             int count = listadoCarrito.OrderBy(e => e.idcarrito).Count(); // Total number of elements
-            IEnumerable<Cliente> listado = await _repositorioCliente.ObtenerListado();
-            ViewBag.Clientes = listado;
+            IEnumerable<Usuario> listado = await _repositorioUsuario.ObtenerListado();
+            ViewBag.Usuarios = listado;
             var totales = await _repositorioTotales.ObtenerTotalesCarritoV(userId);
             ViewBag.sumatoria= totales;
             return View(listadoCarrito);
