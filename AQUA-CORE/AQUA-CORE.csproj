@@ -58,6 +58,7 @@
   <ItemGroup>
     <None Remove="Controllers\CatalogoCompras\CatalogoCompras.rar" />
     <None Remove="Controllers\CatalogTax\CatalogTax.rar" />
+    <None Remove="Views\ListadoContrato\Details.zip" />
     <None Remove="Views\Shared\_Layout.rar" />
   </ItemGroup>
 
@@ -92,5 +93,6 @@
     <Folder Include="Models\Agua\" />
     <Folder Include="Servicios\Agua\" />
     <Folder Include="Servicios\caja\" />
+    <Folder Include="Views\conceptos_ordenesserviciocontroller\" />
   </ItemGroup>
 </Project>

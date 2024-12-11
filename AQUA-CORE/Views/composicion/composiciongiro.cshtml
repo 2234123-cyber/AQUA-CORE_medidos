@@ -1,0 +1,34 @@
+﻿@model IEnumerable<AQUA_CORE.Servicios.composiciongiro>
+
+@{
+    ViewData["Title"] = "Listado de Composición por Giros";
+}
+
+<h2 class="text-center text-primary mb-4">@ViewData["Title"]</h2>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Giro: @item.IDGiro</h5>
+                        <p class="card-text">
+                            <strong>Giro:</strong> @item.Giro <br />
+                            <strong>Cuantos:</strong> @item.Cuantos
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <p class="text-center text-muted">No hay datos disponibles para mostrar.</p>
+        </div>
+    }
+</div>

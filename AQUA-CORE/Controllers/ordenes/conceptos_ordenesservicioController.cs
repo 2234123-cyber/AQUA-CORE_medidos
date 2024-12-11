@@ -7,6 +7,9 @@ using System;
 using System.Threading.Tasks;
 using AQUA_CORE.Models;
 using AQUA_CORE.Models.ordenes;
+using AQUA_CORE.Models.Administracion;
+using Microsoft.AspNetCore.Identity;
+using System.Security.Claims;
 
 namespace AQUA_CORE.Controllers.ordenes
 {
@@ -14,12 +17,24 @@ namespace AQUA_CORE.Controllers.ordenes
     {
         private readonly IRepositorioConceptos_ordenesservicio _repositorioConceptos;
         private readonly IRepositorioDepartamentos _repositorioDepartamentos;
-       
-
-        public conceptos_ordenesserviciocontroller(IRepositorioConceptos_ordenesservicio repositorioConceptos, IRepositorioDepartamentos repositorioDepartamentos)
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
+        private readonly IRepositorioDepartamentos _repositoridepartamentos;
+        private readonly IRepositorioc_direccion _repositorioc_direccion;
+        private readonly UserManager<UsuarioCore> _userManager;
+        private readonly IHttpContextAccessor _httpContextAccessor;
+        public conceptos_ordenesserviciocontroller(IRepositorioConceptos_ordenesservicio repositorioConceptos, IRepositorioDepartamentos repositorioDepartamentos,
+            IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService, IRepositorioDepartamentos repoitorioDepartamentos, IRepositorioc_direccion repositorioc_direccion,
+            UserManager<UsuarioCore> userManager, IHttpContextAccessor httpContextAccessor)
         {
             _repositorioConceptos = repositorioConceptos;
             _repositorioDepartamentos = repositorioDepartamentos;
+            _datosEmpresaService = datosEmpresaService;
+            _pdfService = pdfService;
+            _repositoridepartamentos = repoitorioDepartamentos;
+            _repositorioc_direccion = repositorioc_direccion;
+            _userManager = userManager;
+            _httpContextAccessor = httpContextAccessor;
         }
         // GET: DescuentosController
         [HttpGet("Conceptos_ordenesservicio/Index")]
@@ -49,6 +64,20 @@ namespace AQUA_CORE.Controllers.ordenes
                 return NotFound();
             }
             return View(concepto);
+        }
+
+        public async Task<IActionResult> Detaills(int IDUsuario)
+        {
+
+            var cobranza = await _repositorioConceptos.ObtenerDetalleAsync(IDUsuario);
+
+            if (cobranza == null)
+            {
+                return Content("     Sin registros disponibles.");
+            }
+
+            ViewBag.IDconcepto = await _repositorioConceptos.ObtenerListado();
+            return PartialView(cobranza);
         }
 
         // GET: DescuentosController/Create
@@ -114,6 +143,10 @@ namespace AQUA_CORE.Controllers.ordenes
                 return View(concepto);
             }
         }
+
+       
+        [HttpPost]
+        
 
         // GET: DescuentosController/Delete/5
         public async Task<IActionResult> Delete(int ID)

@@ -129,6 +129,8 @@ namespace AQUA_CORE.Models.Padron;
     public DateTime Fecha { get; set; }
     public string IDUsuMed { get; internal set; }
     public string EstadoMedidor { get; internal set; }
+    public int ID_Diametro { get; set; }
+
 }
     public class VUsuario
     {
@@ -145,7 +147,7 @@ namespace AQUA_CORE.Models.Padron;
         public int IDCalle { get; set; }
 
         
-        public string Nombres { get; set; } // Nombre de la calle
+        public string calle { get; set; } // Nombre de la calle
 
         public int IDColonia { get; set; }
 
@@ -258,7 +260,7 @@ namespace AQUA_CORE.Models.Padron;
     public int IDMatcalle { get; set; }
 
     [StringLength(255)]
-    public string Calle { get; set; }
+    public string MatCalle { get; set; }
 
     public int IDMatbanqueta { get; set; }
 

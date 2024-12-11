@@ -27,6 +27,15 @@
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="medidorTab" data-bs-toggle="tab" data-bs-target="#medidor" type="button" role="tab" aria-controls="medidor" aria-selected="false">Medidor</button>
             </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="facturacionTab" data-bs-toggle="tab" data-bs-target="#facturacion" type="button" role="tab" aria-controls="facturacion" aria-selected="false">Facturacion</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="cobranzaTab" data-bs-toggle="tab" data-bs-target="#cobranza" type="button" role="tab" aria-controls="cobranza" aria-selected="false">Cobranza</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="ordenesTab" data-bs-toggle="tab" data-bs-target="#ordenes" type="button" role="tab" aria-controls="ordenes" aria-selected="false">Ordenes de servicio</button>
+            </li>
         </ul>
 
 
@@ -172,7 +181,7 @@
 
                 <!-- Giro, Tarifa -->
                 <div class="row">
-                    <div class="col-md-6 mb-6">
+                    <div class="col-md-4 mb-4">
                         <label asp-for="IDGiro" class="form-label"></label>
                         <select asp-for="IDGiro" class="form-select" name="IDGiro">
                             <option value="">Seleccione un giro</option>
@@ -186,7 +195,7 @@
                         </select>
                         <span asp-validation-for="IDGiro" class="text-danger"></span>
                     </div>
-                    <div class="col-md-6 mb-6">
+                    <div class="col-md-4 mb-4">
                         <label asp-for="IDTarifa" class="form-label"></label>
                         <span class="form-control">
                             @{
@@ -204,6 +213,20 @@
                             }
                         </span>
                         <input type="hidden" name="IDTarifa" value="@Model.IDTarifa" />
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <label asp-for="ID_Diametro" class="form-label">Diametro</label>
+                        <select asp-for="ID_Diametro" class="form-select" name="ID_Diametro">
+                            <option value="">Seleccione un material</option>
+                            @if (ViewBag.ID_Diametro != null)
+                            {
+                                foreach (AQUA_CORE.Models.CDiametro item in ViewBag.ID_Diametro)
+                                {
+                                    <option value="@item.Iddiam">@item.Descripcion</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="ID_Diametro" class="text-danger"></span>
                     </div>
 
 
@@ -425,6 +448,8 @@
         });
        </script>
     </div>
+    
+
         
     
 

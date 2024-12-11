@@ -1,0 +1,115 @@
+﻿@{
+    Layout = "/Views/Shared/Padron.cshtml";
+}
+<link href="~/estilos/plugins/chart.js/chart.css" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<div style="padding-left:20px">
+    <h3>DashBoard</h3>
+    <p>Resumen de tus Usuarios de los últimos 30 días</p>
+
+    <div class="row">
+        <!-- Columna para la tarjeta -->
+        <div class="col-md-3">
+            <div class="card mb-3" style="background-color: #17a2b8 !important; color: black !important;">
+                <div class="card-header">Total de usuarios</div>
+                <div class="card-body">
+                    <h4 class="card-text">@ViewBag.TotalUsuarios</h4>
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna para la tabla que ocupa más de la mitad -->
+        <div class="col-md-8">
+            <!-- Tabla más grande, ocupando más espacio -->
+            <table class="table table-striped table-bordered" style="font-size: 12px; width: 100%; table-layout: fixed;">
+                <thead>
+                    <tr>
+                        <th>Descripción</th>
+                        <th>Cuota</th>
+                        <th>Cuantos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in ViewBag.DatosTabla)
+                    {
+                            <tr>
+                                <td>@item.Descripcion</td>
+                                <td>@item.CUOTA</td>
+                                <td>@item.cuantos</td>
+                            </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card mt-3" style="padding-left:100px; padding-right:100px">
+        <section>
+            <canvas id="miGrafica" width="200" height="100"></canvas>
+        </section>
+    </div>
+</div>
+
+
+
+
+
+<script>
+    // Datos de ejemplo
+    $(document).ready(function () {
+        // Crear el contexto de la gráfica
+        const ctx = document.getElementById('miGrafica').getContext('2d');
+
+        // Configuración inicial de la gráfica
+        const miGrafica = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [], // Etiquetas iniciales (vacías)
+                datasets: [{
+                    label: 'No de Tipo usuario vs cuota',
+                    data: [], // Datos iniciales (vacíos)
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: false, // No forzar que comience en cero
+                        min: 1000, // Establecer el valor mínimo en 1000
+                        ticks: {
+                            // Si deseas que los valores en el eje Y tengan un incremento adecuado
+                            stepSize: 100
+                        }
+                    }
+                }
+            }
+        });
+
+        // Llamada AJAX para obtener datos
+        $.ajax({
+            url: '/DashBoardUsuarios/DatosAGraficar', // Cambia "TuControlador" al nombre correcto de tu controlador
+            method: 'GET',
+            success: function (datos) {
+                // Supongamos que `datos` es un array de objetos con `mes` y `valor`
+
+                const labels = datos.map(d => `${d.descripcion} - ${d.cuota}`);
+
+                const valores = datos.map(d => d.cuantos); // Extrae los valores
+
+                // Actualiza los datos de la gráfica
+                miGrafica.data.labels = labels;
+                miGrafica.data.datasets[0].data = valores;
+                miGrafica.update(); // Refresca la gráfica
+            },
+            error: function (xhr, status, error) {
+                console.error('Error al obtener los datos:', error);
+            }
+        });
+    });
+
+</script>

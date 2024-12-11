@@ -61,7 +61,7 @@ namespace AQUA_CORE.Servicios.Comercial
                                     Total = (decimal)reader["Total"],
                                     Subtotalresta = (decimal)reader["Subtotalresta"],
                                     Totalresta = (decimal)reader["Totalresta"],
-
+                                    
 
 
                                 };
@@ -89,13 +89,14 @@ namespace AQUA_CORE.Servicios.Comercial
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO OtrosCobros (IDUsuario, IDconcepto, Tieneiva, Subtotal, Total, Subtotalresta, Totalresta, ID ) VALUES (@IDUsuario, @IDconcepto @Tieneiva @Subtotal @Total @Subtotalresta @Totalresta @ID)";
-                // Agregar @values según sea el caso
+                // Agregar comas para separar los valores en la consulta
+                string insertQuery = "INSERT INTO otrosCobros (IDUsuario, IDconcepto, Tieneiva, Subtotal, Total, Subtotalresta, Totalresta) " +
+                                     "VALUES (@IDUsuario, @IDconcepto, @Tieneiva, @Subtotal, @Total, @Subtotalresta, @Totalresta)";
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
-                    //Reemplazar con el modelo recibido de acuerdo al caso
-                    insertCommand.Parameters.AddWithValue("@ID", objcobros.ID);
+                    // Asignar valores a los parámetros
+                    
                     insertCommand.Parameters.AddWithValue("@IDUsuario", objcobros.IDUsuario);
                     insertCommand.Parameters.AddWithValue("@IDconcepto", objcobros.IDconcepto);
                     insertCommand.Parameters.AddWithValue("@Tieneiva", objcobros.Tieneiva);
@@ -104,11 +105,12 @@ namespace AQUA_CORE.Servicios.Comercial
                     insertCommand.Parameters.AddWithValue("@Subtotalresta", objcobros.Subtotalresta);
                     insertCommand.Parameters.AddWithValue("@Totalresta", objcobros.Totalresta);
 
-
+                    // Ejecutar el comando
                     await insertCommand.ExecuteNonQueryAsync();
                 }
             }
         }
+
 
 
         public async Task ModificarAsync(OtrosCobros objcobros)
@@ -119,7 +121,7 @@ namespace AQUA_CORE.Servicios.Comercial
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE OtrosCobros SET IDUsuario = @IDUsuario, IDconcepto  = @IDconcepto, Tieneiva = @Tieneiva, Subtotal = @Subtotal, Total = @Total, Subtotalresta = @Subtotalresta, Totalresta = @Totalresta WHERE ID = @ID";
+                    string updateQuery = "UPDATE otrosCobros SET IDUsuario = @IDUsuario, IDconcepto  = @IDconcepto, Tieneiva = @Tieneiva, Subtotal = @Subtotal, Total = @Total, Subtotalresta = @Subtotalresta, Totalresta = @Totalresta WHERE ID = @ID";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -158,11 +160,11 @@ namespace AQUA_CORE.Servicios.Comercial
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM OtrosCobros WHERE IDPais = @Value1";
+                    string selectQuery = "SELECT * FROM otrosCobros WHERE IDUsuario = @IDUsuario";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@Value1", ID);
+                        selectCommand.Parameters.AddWithValue("@IDUsuario", ID);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
@@ -174,12 +176,12 @@ namespace AQUA_CORE.Servicios.Comercial
                                     ID = (int)reader["ID"],
                                     IDUsuario = (int)reader["IDUsuario"],
                                     IDconcepto = (int)reader["IDconcepto"],
-                                     Tieneiva = (bool)reader["Tieneiva"],
+                                    Tieneiva = (bool)reader["Tieneiva"],
                                     Subtotal = (decimal)reader["Subtotal"],
                                     Total = (decimal)reader["Total"],
-                                     Subtotalresta = (decimal)reader["Subtotalresta"],
+                                    Subtotalresta = (decimal)reader["Subtotalresta"],
                                     Totalresta = (decimal)reader["Totalresta"]
-
+                                    
                                 };
                             }
                         }

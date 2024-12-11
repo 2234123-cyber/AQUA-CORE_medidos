@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "RegistrarObservacion";
+    Layout = "~/Views/shared/Padron.cshtml";
+}
+
+@model AQUA_CORE.ViewsModels.Bitacora
+
+<div class="container my-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Registro de Observación</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Id</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@Html.DisplayFor(model => model.Id)</td>
+                        <td>@Html.DisplayFor(model => model.Motivo)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Formulario para registrar observación y motivo -->
+            <form asp-action="RegistrarObservacion" method="post" class="mt-4">
+                <input type="hidden" name="id" value="@Model.Id" />
+
+                <div class="mb-3">
+                    <label for="Observacion" class="form-label">Observación</label>
+                    <textarea id="Observacion" name="Observacion" class="form-control" placeholder="Escribe la observación" required>@Model.Motivo</textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="Motivo" class="form-label">Motivo</label>
+                    <textarea id="Motivo" name="Motivo" class="form-control" placeholder="Escribe el motivo" required>@Model.Motivo</textarea>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary">Registrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

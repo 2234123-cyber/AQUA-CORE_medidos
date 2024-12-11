@@ -22,6 +22,7 @@ namespace AQUA_CORE.Servicios
         Task EliminarAsync(int idUsuario);
         Task<IEnumerable<SelectListItem>> ObtenerComboListadoContratoAsync(int IDUsuario);
         Task<Usuario> ObtenerUsuarioPorCuenta(int id);
+
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Usuario> Usuario, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -36,6 +37,11 @@ namespace AQUA_CORE.Servicios
         Task Descuento(int Id, int Iddescuento);
         Task<bool> Cambiotarifa(int IDUsuario, int tarifanueva);
         Task<bool> Quitar(int id);
+        Task<List<graficausuarios>> ObtenerDatosGrafica();
+        Task<int> ObtenerTotalUsuarios();
+        Task<List<graficausuarios>> ObtenerDatosTablaAsync();
+        Task<List<VUsuario>> ObtenerUsuarioPorFecha(DateTime fechainicio, DateTime fechafinal);
+        Task<List<VUsuario>> ObtenerListadoBaja(DateTime fechainicio, DateTime fechafinal);
     }
 
     public class RepositorioUsuario : IRepositorioUsuario
@@ -152,7 +158,8 @@ namespace AQUA_CORE.Servicios
                                     latitud = (decimal)reader["latitud"],
                                     longitud = (decimal)reader["longitud"],
                                     Fecha = (DateTime)reader["Fecha"],
-                                 
+                                    ID_Diametro = (int)reader["id_Diametro"],
+
                                 };
                                 listado.Add(objUsuario);
                             }
@@ -191,7 +198,7 @@ namespace AQUA_CORE.Servicios
                                      cuenta = (int)reader["cuenta"],
                                      NOMBRE = reader["NOMBRE"] as string,
                                      IDCalle = (int)reader["IDCalle"],
-                                     Nombres = reader["Nombres"] as string,
+                                     calle = reader["calle"] as string,
                                      IDColonia = (int)reader["IDColonia"],
                                      NombreAsentamiento = reader["NombreAsentamiento"] as string,
                                      IDComunidad = (int)reader["IDComunidad"],
@@ -230,7 +237,7 @@ namespace AQUA_CORE.Servicios
                                      latitud = (decimal)reader["latitud"],
                                      longitud = (decimal)reader["longitud"],
                                      IDMatcalle = (int)reader["IDMatcalle"],
-                                     Calle = reader["Calle"] as string,
+                                     MatCalle = reader["MatCalle"] as string,
                                      IDMatbanqueta = (int)reader["IDMatbanqueta"],
                                      Banqueta = reader["Banqueta"] as string,
                                      IDMattoma = (int)reader["IDMattoma"],
@@ -277,7 +284,7 @@ namespace AQUA_CORE.Servicios
                                     cuenta = (int)reader["cuenta"],
                                     NOMBRE = reader["NOMBRE"] as string,
                                     IDCalle = (int)reader["IDCalle"],
-                                    Nombres = reader["Nombres"] as string,
+                                    calle = reader["calle"] as string,
                                     IDColonia = (int)reader["IDColonia"],
                                     NombreAsentamiento = reader["NombreAsentamiento"] as string,
                                     IDComunidad = (int)reader["IDComunidad"],
@@ -316,7 +323,7 @@ namespace AQUA_CORE.Servicios
                                     latitud = (decimal)reader["latitud"],
                                     longitud = (decimal)reader["longitud"],
                                     IDMatcalle = (int)reader["IDMatcalle"],
-                                    Calle = reader["Calle"] as string,
+                                    MatCalle = reader["MatCalle"] as string,
                                     IDMatbanqueta = (int)reader["IDMatbanqueta"],
                                     Banqueta = reader["Banqueta"] as string,
                                     IDMattoma = (int)reader["IDMattoma"],
@@ -365,7 +372,7 @@ namespace AQUA_CORE.Servicios
                                     cuenta = (int)reader["cuenta"],
                                     NOMBRE = reader["NOMBRE"] as string,
                                     IDCalle = (int)reader["IDCalle"],
-                                    Nombres = reader["Nombres"] as string,
+                                    calle = reader["calle"] as string,
                                     IDColonia = (int)reader["IDColonia"],
                                     NombreAsentamiento = reader["NombreAsentamiento"] as string,
                                     IDComunidad = (int)reader["IDComunidad"],
@@ -401,7 +408,7 @@ namespace AQUA_CORE.Servicios
                                     longitud = (decimal)reader["longitud"],
                                     altoconsumidor = (bool)reader["altoconsumidor"],
                                     IDMatcalle = (int)reader["IDMatcalle"],
-                                    Calle = reader["Calle"] as string,
+                                   MatCalle = reader["MatCalle"] as string,
                                     IDMatbanqueta = (int)reader["IDMatbanqueta"],
                                     Banqueta = reader["Banqueta"] as string,
                                     IDMattoma = (int)reader["IDMattoma"],
@@ -450,7 +457,7 @@ namespace AQUA_CORE.Servicios
                                     cuenta = (int)reader["cuenta"],
                                     NOMBRE = reader["NOMBRE"] as string,
                                     IDCalle = (int)reader["IDCalle"],
-                                    Nombres = reader["Nombres"] as string,
+                                    calle = reader["calle"] as string,
                                     IDColonia = (int)reader["IDColonia"],
                                     NombreAsentamiento = reader["NombreAsentamiento"] as string,
                                     IDComunidad = (int)reader["IDComunidad"],
@@ -489,7 +496,7 @@ namespace AQUA_CORE.Servicios
                                     latitud = (decimal)reader["latitud"],
                                     longitud = (decimal)reader["longitud"],
                                     IDMatcalle = (int)reader["IDMatcalle"],
-                                    Calle = reader["Calle"] as string,
+                                    MatCalle = reader["MAtcallle"] as string,
                                     IDMatbanqueta = (int)reader["IDMatbanqueta"],
                                     Banqueta = reader["Banqueta"] as string,
                                     IDMattoma = (int)reader["IDMattoma"],
@@ -566,7 +573,8 @@ namespace AQUA_CORE.Servicios
                                     latitud = (decimal)reader["latitud"],
                                     longitud = (decimal)reader["longitud"],
                                     Fecha = (DateTime)reader["Fecha"],
-                                  
+                                    ID_Diametro = (int)reader["ID_Diametro"]
+
                                 };
                             }
                         }
@@ -590,8 +598,8 @@ namespace AQUA_CORE.Servicios
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string insertQuery = "INSERT INTO usuario (cuenta, NOMBRE, IDCalle, IDColonia, IDComunidad, IDMunicipio, IDEstado, IDPais, IDGiro, IDTarifa, Cp, Numext, Numint, referencias, Telefono, Telefono2, email, password, pregsect, ressect, IDUser, numlec, IDRegion, IDRuta, Manzana, Lote, Ubicacion, IDMatcalle, IDMatbanqueta, IDMattoma, altoconsumidor, latitud, longitud, Fecha, Status) " +
-                                         "VALUES (@cuenta, @NOMBRE, @IDCalLe, @IDColonia, @IDComunidad, @IDMunicipio, @IDEstado, @IDPais, @IDGiro, @IDTarifa, @Cp, @Numext, @Numint, @referencias, @Telefono, @Telefono2, @email, @password, @pregsect, @ressect, @IDUser, @numlec, @IDRegion, @IDRuta, @Manzana, @Lote, @Ubicacion, @IDMatcalle, @IDMatbanqueta, @IDMattoma, @altoconsumidor, @latitud, @longitud, @Fecha, @Status)";
+                    string insertQuery = "INSERT INTO usuario (cuenta, NOMBRE, IDCalle, IDColonia, IDComunidad, IDMunicipio, IDEstado, IDPais, IDGiro, IDTarifa, Cp, Numext, Numint, referencias, Telefono, Telefono2, email, password, pregsect, ressect, IDUser, numlec, IDRegion, IDRuta, Manzana, Lote, Ubicacion, IDMatcalle, IDMatbanqueta, IDMattoma, altoconsumidor, latitud, longitud, Fecha, Status, ID_Diametro) " +
+                                         "VALUES (@cuenta, @NOMBRE, @IDCalLe, @IDColonia, @IDComunidad, @IDMunicipio, @IDEstado, @IDPais, @IDGiro, @IDTarifa, @Cp, @Numext, @Numint, @referencias, @Telefono, @Telefono2, @email, @password, @pregsect, @ressect, @IDUser, @numlec, @IDRegion, @IDRuta, @Manzana, @Lote, @Ubicacion, @IDMatcalle, @IDMatbanqueta, @IDMattoma, @altoconsumidor, @latitud, @longitud, @Fecha, @Status, @ID_Diametro)";
 
                     objUsuario.Fecha = DateTime.Now;
                     string cadenafecha = objUsuario.Fecha.Year.ToString() + "/" + objUsuario.Fecha.Month.ToString() + "/" + objUsuario.Fecha.Day.ToString();
@@ -634,7 +642,7 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@latitud", objUsuario.latitud);
                         insertCommand.Parameters.AddWithValue("@longitud", objUsuario.longitud);
                         insertCommand.Parameters.AddWithValue("@Fecha", cadenafecha);
-                      
+                        insertCommand.Parameters.AddWithValue("@ID_Diametro", objUsuario.ID_Diametro);
 
                         await insertCommand.ExecuteNonQueryAsync();
                     }
@@ -829,8 +837,8 @@ namespace AQUA_CORE.Servicios
                                          "IDMunicipio = @IDMunicipio, IDEstado = @IDEstado, IDPais = @IDPais, IDGiro = @IDGiro, IDTarifa = @IDTarifa, Cp = @Cp, " +
                                          "Numext = @Numext, Numint = @Numint, referencias = @referencias, Telefono = @Telefono, Telefono2 = @Telefono2, " +
                                          "email = @email, password = @password, pregsect = @pregsect, ressect = @ressect, IDUser = @IDUser, numlec = @numlec, " +
-                                         "IDRegion = @IDRegion, IDRuta = @IDRuta, Manzana = @Manzana, Lote = @Lote, Ubicacion = @Ubicacion, Status = @Status,Fecha = @Fecha, " +
-                                         "IDMatcalle = @IDMatcalle, IDMatbanqueta = @IDMatbanqueta, IDMattoma = @IDMattoma, latitud = @latitud, longitud = @longitud, altoconsumidor = @altoconsumidor " +
+                                         "IDRegion = @IDRegion, IDRuta = @IDRuta, Manzana = @Manzana, Lote = @Lote, Ubicacion = @Ubicacion,Fecha = @Fecha, " +
+                                         "IDMatcalle = @IDMatcalle, IDMatbanqueta = @IDMatbanqueta, IDMattoma = @IDMattoma, latitud = @latitud, longitud = @longitud, ID_Diametro = @ID_Diametro , altoconsumidor = @altoconsumidor " +
                                          "WHERE IDUsuario = @ID";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -871,7 +879,8 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@latitud", objUsuario.latitud);
                         updateCommand.Parameters.AddWithValue("@longitud", objUsuario.longitud);
                         updateCommand.Parameters.AddWithValue("@Fecha", cadenafecha);
-                      
+                        updateCommand.Parameters.AddWithValue("@ID_Diametro", objUsuario.ID_Diametro);
+
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
@@ -1028,7 +1037,8 @@ namespace AQUA_CORE.Servicios
                                     IDMatcalle = (int)reader["IDMatcalle"],
                                     IDMatbanqueta = (int)reader["IDMatbanqueta"],
                                     IDMattoma = (int)reader["IDMattoma"],
-                                    altoconsumidor = (bool)reader["altoconsumidor"]
+                                    altoconsumidor = (bool)reader["altoconsumidor"],
+                                    ID_Diametro = (int)reader["ID_Diametro"]
                                 };
                             }
                         }
@@ -1297,7 +1307,302 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex) { Console.WriteLine(ex.ToString()); }
             return sehizo;
         }
+
+        public async Task<List<graficausuarios>> ObtenerDatosGrafica()
+        {
+
+            List<graficausuarios> listado = new List<graficausuarios>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM composiciontcuota";
+
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                graficausuarios usuario = new graficausuarios
+                                {
+
+                               
+                                    Descripcion = reader["Descripcion"] as string,
+                                    CUOTA = reader["CUOTA"] as string,
+                                    cuantos = Convert.ToInt32(reader["cuantos"])
+
+
+
+                                };
+
+                                listado.Add(usuario);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        public async Task<int> ObtenerTotalUsuarios()
+        {
+            int total = 0;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT COUNT(*) FROM usuario";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        total = Convert.ToInt32(await selectCommand.ExecuteScalarAsync());
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el total de usuarios: {ex.Message}");
+            }
+
+            return total;
+        }
+
+        public async Task<List<graficausuarios>> ObtenerDatosTablaAsync()
+        {
+            var datosTabla = new List<graficausuarios>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string query = "SELECT * FROM composiciontcuota";
+
+                    using (var command = new MySqlCommand(query, connection))
+                    {
+                        using (var reader = await command.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                var dato = new graficausuarios
+                                {
+                                    Descripcion = reader["Descripcion"] as string,
+                                    CUOTA = reader["CUOTA"] as string,
+                                    cuantos = (long)reader["cuantos"]
+                                };
+
+                                datosTabla.Add(dato);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener los datos de la tabla: {ex.Message}");
+            }
+
+            return datosTabla;
+        }
+
+        public async Task<List<VUsuario>> ObtenerUsuarioPorFecha(DateTime fechainicio, DateTime fechafinal)
+        {
+            List<VUsuario> listado = new List<VUsuario>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    // Consulta SQL con filtros de fecha
+                    string selectQuery = @"SELECT * FROM usuario WHERE fecha BETWEEN @fechainicio AND @fechafinal";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        // Parámetros de la consulta
+                        selectCommand.Parameters.AddWithValue("@fechainicio", fechainicio);
+                        selectCommand.Parameters.AddWithValue("@fechafinal", fechafinal);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                var Vusuarios = new VUsuario
+                                {
+                                    IDUsuario = (int)reader["IDUsuario"],
+                                    cuenta = (int)reader["cuenta"],
+                                    NOMBRE = reader["NOMBRE"] as string,
+                                    IDCalle = (int)reader["IDCalle"],
+                                    calle = reader["calle"] as string,
+                                    IDColonia = (int)reader["IDColonia"],
+                                    NombreAsentamiento = reader["NombreAsentamiento"] as string,
+                                    IDComunidad = (int)reader["IDComunidad"],
+                                    Comunidad = reader["Comunidad"] as string,
+                                    IDMunicipio = (int)reader["IDMunicipio"],
+                                    Descripcion = reader["Descripcion"] as string,
+                                    IDEstado = (int)reader["IDEstado"],
+                                    Estado = reader["Estado"] as string,
+                                    IDPais = (int)reader["IDPais"],
+                                    Pais = reader["Pais"] as string,
+                                    Cp = reader["Cp"] as string,
+                                    numext = reader["numext"] as string,
+                                    numint = reader["numint"] as string,
+                                    referencias = reader["referencias"] as string,
+                                    telefono = reader["telefono"] as string,
+                                    TELEFONO2 = reader["TELEFONO2"] as string,
+                                    email = reader["email"] as string,
+                                    password = reader["password"] as string,
+                                    pregsect = reader["pregsect"] as string,
+                                    ressect = reader["ressect"] as string,
+                                    IDUser = reader["IDUser"] as string,
+                                    numlec = (int)reader["numlec"],
+                                    IDGiro = (int)reader["IDGiro"],
+                                    Giro = reader["Giro"] as string,
+                                    IDTarifa = (int)reader["IDTarifa"],
+                                    Tarifa = reader["Tarifa"] as string,
+                                    IDEstadotoma = (int)reader["IDEstadotoma"],
+                                    EstadoToma = reader["EstadoToma"] as string,
+                                    Colorestado = reader["Colorestado"] as string,
+                                    Mostrar = (bool)reader["Mostrar"],
+                                    Region = reader["Region"] as string,
+                                    Ruta = reader["Ruta"] as string,
+                                    Manzana = (int)reader["Manzana"],
+                                    Lote = (int)reader["Lote"],
+                                    Ubicacion = reader["Ubicacion"] as string,
+                                    latitud = (decimal)reader["latitud"],
+                                    longitud = (decimal)reader["longitud"],
+                                    IDMatcalle = (int)reader["IDMatcalle"],
+                                    MatCalle = reader["MatCalle"] as string,
+                                    IDMatbanqueta = (int)reader["IDMatbanqueta"],
+                                    Banqueta = reader["Banqueta"] as string,
+                                    IDMattoma = (int)reader["IDMattoma"],
+                                    Toma = reader["Toma"] as string,
+                                    Fecha = (DateTime)reader["Fecha"],
+                                };
+                                listado.Add(Vusuarios);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el listado de usuarios: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+
+        public async Task<List<VUsuario>> ObtenerListadoBaja(DateTime fechainicio, DateTime fechafinal)
+        {
+
+            List<VUsuario> listado = new List<VUsuario>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "select usuario.* from usuario inner join bitacora on usuario.cuenta = bitacora.cuenta and  bitacora.concepto like '%ahora: baja%'  and bitacora.fecha between @fechainicio and @fechafinal order by bitacora.fecha desc";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@fechainicio", fechainicio);
+                        selectCommand.Parameters.AddWithValue("@fechafinal", fechafinal);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+
+                                var VUsuario = new VUsuario
+                                {
+                                    IDUsuario = (int)reader["IDUsuario"],
+                                    cuenta = (int)reader["cuenta"],
+                                    NOMBRE = reader["NOMBRE"] as string,
+                                    IDCalle = (int)reader["IDCalle"],
+                                    calle = reader["calle"] as string,
+                                    IDColonia = (int)reader["IDColonia"],
+                                    NombreAsentamiento = reader["NombreAsentamiento"] as string,
+                                    IDComunidad = (int)reader["IDComunidad"],
+                                    Comunidad = reader["Comunidad"] as string,
+                                    IDMunicipio = (int)reader["IDMunicipio"],
+                                    Descripcion = reader["Descripcion"] as string,
+                                    IDEstado = (int)reader["IDEstado"],
+                                    Estado = reader["Estado"] as string,
+                                    IDPais = (int)reader["IDPais"],
+                                    Pais = reader["Pais"] as string,
+                                    Cp = reader["Cp"] as string,
+                                    numext = reader["numext"] as string,
+                                    numint = reader["numint"] as string,
+                                    referencias = reader["referencias"] as string,
+                                    telefono = reader["telefono"] as string,
+                                    TELEFONO2 = reader["TELEFONO2"] as string,
+                                    email = reader["email"] as string,
+                                    password = reader["password"] as string,
+                                    pregsect = reader["pregsect"] as string,
+                                    ressect = reader["ressect"] as string,
+                                    IDUser = reader["IDUser"] as string,
+                                    numlec = (int)reader["numlec"],
+                                    IDGiro = (int)reader["IDGiro"],
+                                    Giro = reader["Giro"] as string,
+                                    IDTarifa = (int)reader["IDTarifa"],
+                                    Tarifa = reader["Tarifa"] as string,
+                                    IDEstadotoma = (int)reader["IDEstadotoma"],
+                                    EstadoToma = reader["EstadoToma"] as string,
+                                    Colorestado = reader["Colorestado"] as string,
+                                    Mostrar = (bool)reader["Mostrar"],
+                                    Region = reader["Region"] as string,
+                                    Ruta = reader["Ruta"] as string,
+                                    Manzana = (int)reader["Manzana"],
+                                    Lote = (int)reader["Lote"],
+                                    Ubicacion = reader["Ubicacion"] as string,
+                                    latitud = (decimal)reader["latitud"],
+                                    longitud = (decimal)reader["longitud"],
+                                    IDMatcalle = (int)reader["IDMatcalle"],
+                                    MatCalle = reader["MatCalle"] as string,
+                                    IDMatbanqueta = (int)reader["IDMatbanqueta"],
+                                    Banqueta = reader["Banqueta"] as string,
+                                    IDMattoma = (int)reader["IDMattoma"],
+                                    Toma = reader["Toma"] as string,
+                                    Fecha = (DateTime)reader["Fecha"],
+
+                                };
+                                listado.Add(VUsuario);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el listado de usuarios: {ex.Message}");
+            }
+
+
+
+            return listado;
+        }
+
+       
     }
-    
-    }
+
+}
 

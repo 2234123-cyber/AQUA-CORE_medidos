@@ -14,6 +14,9 @@ using Microsoft.AspNetCore.Identity;
                 : base(options)
             {
             }
+
+        public object ComposicionColonias { get; internal set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

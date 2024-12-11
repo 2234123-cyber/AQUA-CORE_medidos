@@ -58,6 +58,7 @@ namespace AQUA_CORE.Controllers.Padron
         private readonly IRepositorioc_descuentos _repositorioDescuentos;
         private readonly IRepositorioEstadoToma _repositorioEstadoToma;
         private readonly UserManager<UsuarioCore> _userManager;
+        private readonly IRepositorioDiametro _repositoriodiametro;
 
         private int page;
         private int pageSize;
@@ -68,7 +69,7 @@ namespace AQUA_CORE.Controllers.Padron
             IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta, IRepositorioBitacora _RepoBitacora, IRepositorioUsuarioPredio repositorioUsuarioPredio,
             IRepositorioEstadopredio repositorioestadopredio, UserManager<UsuarioCore> userManager, IRepositorioUsuarioMedidor repomed,
             IRepositorioDiametro diame, IRepositorioMarcaMedidor marmed, IRepositorioUbicacionMedidor reposisotorioubmedidor, IRepositorioc_descuentos repositorioDescuentos,
-            IRepositorioEstadoToma repoedotoma)
+            IRepositorioEstadoToma repoedotoma, IRepositorioDiametro repositoriodiametro)
         {
 
             _datosEmpresaService = datosEmpresaService;
@@ -97,6 +98,8 @@ namespace AQUA_CORE.Controllers.Padron
             _reposisotorioubmedidor = reposisotorioubmedidor;
             _repositorioDescuentos = repositorioDescuentos;
             _repositorioEstadoToma = repoedotoma;
+            _repositoriodiametro = repositoriodiametro;
+            _repositoriodiametro = repositoriodiametro;
         }
 
 
@@ -161,6 +164,8 @@ namespace AQUA_CORE.Controllers.Padron
             var materialtoma = await _repositorioMToma.ObtenerListado();
             ViewBag.IDMattoma = materialtoma;
 
+            var diametro = await _repositoriodiametro.ObtenerListado();
+            ViewBag.ID_Diametro = diametro;
 
             var empresa = await _datosEmpresaService.ObtenerDatosAsync();
 
@@ -267,7 +272,7 @@ namespace AQUA_CORE.Controllers.Padron
             try
             {
                 // Obtener los detalles del medidor según el ID
-                var diametros = await _repositorioDiametro.ObtenerListado();
+               
                 var marcas = await _repositoriomarcamedidor.ObtenerListado();
 
                 var ubicaciones =await _reposisotorioubmedidor.ObtenerListado();
@@ -277,7 +282,7 @@ namespace AQUA_CORE.Controllers.Padron
                 var yatienemedidor = await _repositoriousuariomedidor.ObtenerDetalleAsync(usuario.IDUsuario);
                 ViewBag.usuario = usuario;
                 ViewBag.marcas = marcas;
-                ViewBag.diametros = diametros;
+              
                 ViewBag.ubicaciones = ubicaciones;
 
 
@@ -299,7 +304,6 @@ namespace AQUA_CORE.Controllers.Padron
 
                         idmarca = yatienemedidor.idmarca,          // Asignar el valor de idmarca
                         nodemedidor = yatienemedidor.nodemedidor,  // Asignar el valor de nodemedidor
-                        id_Diametro = yatienemedidor.id_Diametro,  // Asignar el valor de id_Diametro
                         EstadoMedidor = yatienemedidor.EstadoMedidor, // Asignar el valor de EstadoMedidor
                         ubmedidor = yatienemedidor.ubmedidor,      // Asignar el valor de ubmedidor
                         IDUser = yatienemedidor.IDUser             // Asignar el valor de IDUser
@@ -488,6 +492,7 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.IDMatcalle = await _repositorioMCalle.ObtenerListado();
             ViewBag.IDMatbanqueta = await _RepositorioMBanqueta.ObtenerListado();
             ViewBag.IDMattoma = await _repositorioMToma.ObtenerListado();
+            ViewBag.ID_Diametro = await _repositorioDiametro.ObtenerListado();
 
             ViewBag.id_EstadoPredio = await _repositorioestadopredio.ObtenerListado();
 
@@ -511,9 +516,10 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.IDMatcalle = await _repositorioMCalle.ObtenerListado();
             ViewBag.IDMatbanqueta = await _RepositorioMBanqueta.ObtenerListado();
             ViewBag.IDMattoma = await _repositorioMToma.ObtenerListado();
+            ViewBag.ID_Diametro = await _repositorioDiametro.ObtenerListado();
 
             // Establecer el estado del contrato
-           // contrato.IDEstadotoma = 1;
+            // contrato.IDEstadotoma = 1;
 
             // Modificar los datos del contrato
             await _repositorioUsuario.ModificarAsync(contrato);
@@ -569,6 +575,7 @@ namespace AQUA_CORE.Controllers.Padron
             var toma = await _repositorioMToma.ObtenerDetalleAsync(usuarioDetalle.IDMattoma);
             var region = await _repositorioregion.ObtenerDetalleAsync(usuarioDetalle.IDGiro);
             var ruta = await _repositoriorutas.ObtenerDetalleAsync(usuarioDetalle.IDRuta);
+            var diametro = await _repositoriodiametro.ObtenerDetalleAsync(usuarioDetalle.ID_Diametro);
 
             ViewBag.Calle = calle.Nombre;
             ViewBag.Colonia = colonia.NomAsentamiento;
@@ -581,6 +588,7 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.MCalle = mcalle.material;
             ViewBag.MBanqueta = banqueta.material;
             ViewBag.MToma = toma.material;
+            ViewBag.ID_Diametro = diametro.Descripcion;
 
             if (region == null)
             {
@@ -1259,6 +1267,75 @@ namespace AQUA_CORE.Controllers.Padron
             }
         }
 
+
+        [HttpGet]
+        public async Task<IActionResult> PedirFechasRechazadas()
+        {
+            // Crear una instancia de Intervalodefecha con valores predefinidos
+            Intervalodefecha intervalo = new Intervalodefecha
+            {
+                Fechainicio = DateTime.Now.AddDays(-7),               // Fecha actual para Fechainicio
+                Fechafinal = DateTime.Now   // Fecha actual + 7 días para Fechafinal
+            };
+
+            // Pasar el modelo a la vista
+            return View(intervalo);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> PedirFechasRechazadas(Intervalodefecha intervalo)
+        {
+            if (ModelState.IsValid)
+            {
+                // Obtener las solicitudes basadas en el intervalo de fechas
+                List<VUsuario> usuario = (List<VUsuario>)await _repositorioUsuario.ObtenerListadoBaja(intervalo.Fechainicio, intervalo.Fechafinal);
+
+                string TITULODELFILTRO = "FECHA DE INICIO: " + intervalo.Fechainicio.ToShortDateString() + "  FECHA FINAL: " + intervalo.Fechafinal.ToShortDateString() + " ESTADO:BAJA";
+                // Generar el archivo PDF y retornarlo para su descarga
+                byte[] pdfBytes = await GenerarListadoAsync(usuario, TITULODELFILTRO);
+
+                // Retornar el PDF para su descarga en el navegador
+                return File(pdfBytes, "application/pdf", "ListadoUsuario.pdf");
+            }
+
+            // Si el modelo no es válido, volver a mostrar la vista
+            return View(intervalo);
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> ObtenerUsuarioPorFecha()
+        {
+            // Crear una instancia de Intervalodefecha con valores predefinidos
+            Intervalodefecha intervalo = new Intervalodefecha
+            {
+                Fechainicio = DateTime.Now.AddDays(-7),               // Fecha actual para Fechainicio
+                Fechafinal = DateTime.Now   // Fecha actual + 7 días para Fechafinal
+            };
+
+            // Pasar el modelo a la vista
+            return View(intervalo);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ObtenerUsuarioPorFecha(Intervalodefecha intervalo)
+        {
+            if (ModelState.IsValid)
+            {
+                // Obtener las solicitudes basadas en el intervalo de fechas
+                List<VUsuario> usuario = (List<VUsuario>)await _repositorioUsuario.ObtenerUsuarioPorFecha(intervalo.Fechainicio, intervalo.Fechafinal);
+
+                string TITULODELFILTRO = "FECHA DE INICIO: " + intervalo.Fechainicio.ToShortDateString() + "  FECHA FINAL: " + intervalo.Fechafinal.ToShortDateString() + " ESTADO:ALTA";
+                // Generar el archivo PDF y retornarlo para su descarga
+                byte[] pdfBytes = await GenerarListadoAsync(usuario, TITULODELFILTRO);
+
+                // Retornar el PDF para su descarga en el navegador
+                return File(pdfBytes, "application/pdf", "ListadoUsuario.pdf");
+            }
+
+            // Si el modelo no es válido, volver a mostrar la vista
+            return View(intervalo);
+        }
 
 
 

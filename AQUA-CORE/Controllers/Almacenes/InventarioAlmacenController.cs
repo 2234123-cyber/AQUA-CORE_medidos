@@ -106,7 +106,7 @@ namespace AQUA_CORE.Controllers.Almacenes
 
             //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
             /*await*/
-            _RepositorioInventario.Agregar(modeloInventarioAlmacen);
+            //_RepositorioInventario.Agregar(modeloInventarioAlmacen);
 
             return RedirectToAction("Index");
         }
