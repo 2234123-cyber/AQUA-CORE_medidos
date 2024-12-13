@@ -9,13 +9,17 @@
 
 <div class="table-vigma-container">
     <div class="card-mt">
-        <div class="card-header">@ViewData["Title"]</div>
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span>@ViewData["Title"]</span>
+            <button type="button" class="btn btn-primary" onclick="window.location.href='@Url.Action("GenerarPDF", "ComposicionCuota")'">
+                Generar PDF
+            </button>
+        </div>
         <div class="card-body">
             <div class="vigma-container">
                 <table class="table-vigma" width="100%">
                     <thead class="table-dark">
                         <tr>
-                           
                             <th scope="col">Descripción</th>
                             <th scope="col">Cuota</th>
                             <th scope="col">Cuantos</th>
@@ -29,7 +33,6 @@
                             foreach (var item in Model)
                             {
                                 <tr>
-                                   
                                     <td>@item.Descripcion</td>
                                     <td class="text-left">@item.CUOTA</td>
                                     <td class="text-center">@item.cuantos</td>
