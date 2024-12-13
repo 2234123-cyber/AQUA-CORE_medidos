@@ -523,6 +523,29 @@ namespace AQUA_CORE.Controllers
                             }
                         }
 
+                        //insertar a tbla elementosRecep
+                        try
+                        {
+                            var detorden = await _repositorioDetrecepcion.ObtenerListado(nuevoEncabezado);
+
+                            foreach (var item in detorden)
+                            {
+                                var detrequi = await _repositoriodetordencompra.ObtenerDetalleAsync(item.IDDetExterna);
+                                elementosrecep elementosoc = new elementosrecep
+                                {
+                                    iddetrecepcion = item.IDDetRecepcion,
+                                    iddetordencompra = item.IDDetExterna,
+                                    idrecepcion = item.IDRecepcion,
+                                    idordencompra = detrequi.IDOrdenCompra
+                                };
+                                await _repositorioElementosOC.CrearReceAsync(elementosoc);
+                            }
+                        }
+                        catch (Exception)
+                        {
+
+                        }
+
                     }
                     catch (Exception e)
                     {
@@ -701,7 +724,7 @@ namespace AQUA_CORE.Controllers
                 await _repositorioMotivoCancelaciones.CrearAsync(motivoCancelacionObj);
 
                 // Cancelar la orden de compra
-                await _repositorioencordencompra.CancelarAsync(id);
+                await _repositorioEncrecepcion.CancelarAsync(id);
 
                 return RedirectToAction(nameof(Index));
             }

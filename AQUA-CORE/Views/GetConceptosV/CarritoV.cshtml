@@ -1,6 +1,7 @@
 ﻿@using AQUA_CORE.Models.Ventas
 @using AQUA_CORE.Models.Compras
 @using AQUA_CORE.Models.Clientes
+@using AQUA_CORE.Models.Padron
 @using Microsoft.AspNetCore.Identity
 @model IEnumerable<AQUA_CORE.Models.Ventas.VCarritoV>
 
@@ -37,13 +38,9 @@
     }
 
     <div class="mb-4">
-        <select id="IDCliente" name="IDCliente" class="form-select form-select-lg shadow-sm">
-            <option value="" disabled selected>Selecciona un cliente</option>
-            @foreach (Cliente item in ViewBag.Clientes)
-            {
-                <option value="@item.IDCliente">@item.Empresa</option>
-            }
-        </select>
+        <label for="filtroCuenta" class="form-label">Buscar por número de cuenta</label>
+        <input type="text" id="filtroCuenta" class="form-control shadow-sm mb-2" placeholder="Escribe el número de cuenta" onblur="buscarPorCuenta()">
+        <div id="resultado" class="mt-2 alert alert-info d-none"></div>
     </div>
 
     <div class="table-responsive">
@@ -170,4 +167,37 @@
         });
     }
 
+</script>
+
+<script>
+    // Lista de usuarios desde el ViewBag (IDUsuario, cuenta y nombre)
+    const usuarios = [
+    @foreach (Usuario item in ViewBag.Usuarios)
+    {
+        @Html.Raw($"{{ id: {item.IDUsuario}, cuenta: '{item.cuenta}', nombre: '{item.NOMBRE}' }},")
+    }
+        ];
+
+    function buscarPorCuenta() {
+        const filtro = document.getElementById("filtroCuenta").value.trim();
+        const resultadoDiv = document.getElementById("resultado");
+
+        if (filtro === "") {
+            resultadoDiv.classList.add("d-none");
+            resultadoDiv.textContent = "";
+            return;
+        }
+
+        const usuarioEncontrado = usuarios.find(usuario => usuario.cuenta === filtro);
+
+        if (usuarioEncontrado) {
+            resultadoDiv.textContent = `Nombre asociado: ${usuarioEncontrado.nombre}`;
+            resultadoDiv.classList.remove("d-none");
+            resultadoDiv.classList.replace("alert-danger", "alert-info");
+        } else {
+            resultadoDiv.textContent = "No se encontró ningún usuario con este número de cuenta.";
+            resultadoDiv.classList.remove("d-none");
+            resultadoDiv.classList.replace("alert-info", "alert-danger");
+        }
+    }
 </script>
