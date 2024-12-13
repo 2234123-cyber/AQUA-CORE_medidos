@@ -4,18 +4,23 @@ using AQUA_CORE.Models.Padron;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 using AQUA_CORE.Models;
+using iText.Kernel.Pdf;
+using iText.Layout.Element;
+using iText.Layout.Properties;
 
 namespace AQUA_CORE.Controllers.Padron
 {
     public class ComposicionController : Controller
     {
+      
         private readonly IRepositorioUsuario _repositorioVUsuario;
         private readonly IRepositorioComposicion _repositorioComposicion;
 
-        public ComposicionController(IRepositorioUsuario repositorioVUsuario, IRepositorioComposicion repositorioComposicion)
+        public ComposicionController(IRepositorioUsuario repositorioVUsuario, IRepositorioComposicion repositorioComposicion )
         {
             _repositorioVUsuario = repositorioVUsuario;
             _repositorioComposicion = repositorioComposicion;
+           
         }
 
         [HttpGet("composicion/Index")]
@@ -72,6 +77,11 @@ namespace AQUA_CORE.Controllers.Padron
             return View(composiciones);
 
         }
+
+     
+
+
+
 
 
     }

@@ -18,11 +18,13 @@ namespace AQUA_CORE.Servicios
        
         Task<List<composiciongiro>> ObtenerTodosGiros();
         Task<composiciongiro> ObtenerGiroPorId(int id);
-       
+
         Task<List<composicioncuota>> ObtenerTODO(string cuota);
         Task<IEnumerable<composicioncomunidad>> ObtenerListadoXcomunidad();
         Task<IEnumerable<composiciondiametro>> ListadoXDiametro();
         Task<IEnumerable<Composiciontarifa>> ObtenerListadoportarifa();
+
+        //Task<IEnumerable<composicioncolonia>> ObtenerComposicionesAsync();
     }
 
     public class RepositorioComposicion : IRepositorioComposicion

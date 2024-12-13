@@ -1,5 +1,5 @@
 ﻿@model IEnumerable<AQUA_CORE.Models.composicioncolonia>
-    
+
 @{
     ViewData["Title"] = "Lista de Composiciones por Colonia";
     Layout = "~/Views/shared/Padron.cshtml";
@@ -9,14 +9,8 @@
 <h2 class="text-center mb-4">@ViewData["Title"]</h2>
 
 <div class="table-vigma-container">
-    <div class="card-header d-flex justify-content-between align-items-center">
-        <span>@ViewData["Title"]</span>
-        <button type="button" class="btn btn-primary" onclick="window.location.href='@Url.Action("GenerarPDF", "ComposicionColonia")'">
-            Generar PDF
-        </button>
-    </div>
     <div class="card-mt">
-        <div class="card-header">Composicion de Padron por Comunidad</div>
+        <div class="card-header">Composicion de Padron por Colonia</div>
         <div class="card-body">
 
             <div class="vigma-container">
