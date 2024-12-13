@@ -7,6 +7,9 @@
 
 <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 <h2 class="text-center mb-4">@ViewData["Title"]</h2>
+<button type="button" class="btn btn-primary" onclick="window.location.href='@Url.Action("GenerarPDF", "ComposicionColonia")'">
+    Generar PDF
+</button>
 
 <div class="table-vigma-container">
     <div class="card-mt">
