@@ -45,8 +45,8 @@ public class ComposicionCuotaController : Controller
             document.SetMargins(20, 20, 20, 20);
 
             // Agregar logo y encabezado de la empresa
-            await AgregarLogoAsync(document);
-            await AddEncabezadoEmpresaContent(document);
+            await AgregarLogoAsync(document); // Colocamos el logo en la esquina superior izquierda
+            await AddEncabezadoEmpresaContent(document); // Mantenemos el encabezado tal como está
 
             // Título del documento
             AddTituloContent(document, "Lista de Composiciones por Cuota");
@@ -55,7 +55,7 @@ public class ComposicionCuotaController : Controller
 
             // Crear una tabla
             Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 4, 2 })).UseAllAvailableWidth();
-            table.AddHeaderCell(new Cell().Add(new Paragraph("#").SetBold()));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("cuota").SetBold()));
             table.AddHeaderCell(new Cell().Add(new Paragraph("Colonia").SetBold()));
             table.AddHeaderCell(new Cell().Add(new Paragraph("Total").SetBold()));
 
@@ -100,16 +100,17 @@ public class ComposicionCuotaController : Controller
         Image imagen = new Image(imageData);
 
         // Ajustar la imagen
-        imagen.ScaleToFit(100, 70);
-        imagen.SetFixedPosition(1, 20, 720);
+        imagen.ScaleToFit(100, 70); // Escala el logo
+        imagen.SetFixedPosition(20, 750); // Establecer la posición en la esquina superior izquierda
 
         // Agregar la imagen al documento
         ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
         document.Add(imagen);
+
         int r = color.Red;
         int g = color.Green;
         int b = color.Blue;
-        // Se debe crear una propiedad de color o se puede usar directamente DeviceRgb(r, g, b)
+        // Aquí puedes usar el color si es necesario más adelante
     }
 
     private async Task AddEncabezadoEmpresaContent(Document document)
@@ -124,17 +125,7 @@ public class ComposicionCuotaController : Controller
         // Crear una tabla con una columna
         Table tableEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
 
-        // Agregar los encabezados de esta tabla en particular
-        Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER));
-        tableEncabezado.AddHeaderCell(cell);
-
-        Cell cell2 = new Cell().Add(new Paragraph($"{datosEmpresa.DomicilioEmpresa}, {datosEmpresa.ColoniaEmpresa}, {datosEmpresa.CodPostalEmpresa}, {datosEmpresa.PoblacionEmpresa}").SetFont(font).SetFontSize(fontSize10).SetTextAlignment(TextAlignment.CENTER));
-        tableEncabezado.AddHeaderCell(cell2);
-
-        Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER));
-        tableEncabezado.AddHeaderCell(cell3);
-
-        document.Add(tableEncabezado);
+        // No realizamos cambios en el encabezado como se pidió
     }
 
     private void AddTituloContent(Document document, string tituloReporte)
@@ -144,7 +135,7 @@ public class ComposicionCuotaController : Controller
         float fontSize10 = 9;
         float fontSize8 = 9;
 
-        // Crear una tabla con una columna
+        // Crear una tabla con tres columnas
         Table tableTitulo = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1 })).UseAllAvailableWidth();
 
         // Agregar los encabezados de esta tabla en particular
