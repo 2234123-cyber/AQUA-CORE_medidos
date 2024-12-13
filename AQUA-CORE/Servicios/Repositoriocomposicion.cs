@@ -157,7 +157,7 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = "SELECT * FROM Composiciontarifa";
+                    string query = "SELECT * FROM composiciontarifa";
 
                     using (var command = new MySqlCommand(query, connection))
                     {
@@ -241,7 +241,7 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDGiro = reader.GetInt32("IDGiro"),
                                     Giro = reader.GetString("Giro"),
-                                    Cuantos = reader.GetString("Cuantos"),
+                                    Cuantos =reader.GetInt32("Cuantos"),
                                 });
                             }
                         }
@@ -278,7 +278,7 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDGiro = reader.GetInt32("IDGiro"),
                                     Giro = reader.GetString("Giro"),
-                                    Cuantos = reader.GetString("Cuantos")
+                                    Cuantos = reader.GetInt32("Cuantos")
                                 };
                             }
                         }

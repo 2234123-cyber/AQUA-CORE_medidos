@@ -6,7 +6,7 @@
 
         public string? Giro { get; set; }
 
-        public string? Cuantos { get; set; }
+        public int Cuantos { get; set; }
 
     }
 }
