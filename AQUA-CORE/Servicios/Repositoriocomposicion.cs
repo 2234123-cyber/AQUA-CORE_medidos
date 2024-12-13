@@ -241,7 +241,7 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDGiro = reader.GetInt32("IDGiro"),
                                     Giro = reader.GetString("Giro"),
-                                    Cuantos = reader.GetString("Cuantos"),
+                                    Cuantos =reader.GetInt32("Cuantos"),
                                 });
                             }
                         }
@@ -278,7 +278,7 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDGiro = reader.GetInt32("IDGiro"),
                                     Giro = reader.GetString("Giro"),
-                                    Cuantos = reader.GetString("Cuantos")
+                                    Cuantos = reader.GetInt32("Cuantos")
                                 };
                             }
                         }

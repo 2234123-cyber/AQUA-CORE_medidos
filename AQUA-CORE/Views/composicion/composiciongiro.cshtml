@@ -2,34 +2,55 @@
 
 @{
     ViewData["Title"] = "Listado de Composición por Giros";
+    Layout = "~/Views/shared/Padron.cshtml";
 }
 
-<h2 class="text-center text-primary mb-4">@ViewData["Title"]</h2>
+<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 
-<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-    @if (Model != null && Model.Any())
-    {
-        @foreach (var item in Model)
-        {
-            <div class="col">
-                <div class="card shadow-sm h-100 border-info">
-                    <div class="card-header bg-info text-white">
-                        <h5 class="card-title m-0">ID Giro: @item.IDGiro</h5>
-                    </div>
-                    <div class="card-body">
-                        <p class="card-text">
-                            <strong>Giro:</strong> @item.Giro ?? "No especificado" <br />
-                            <strong>Cuántos:</strong> @item.Cuantos ?? "Sin información"
-                        </p>
-                    </div>
-                </div>
+<div class="table-vigma-container">
+    <div class="card-mt">
+        <div class="card-header">@ViewData["Title"]</div>
+        <div class="card-body">
+            <div class="vigma-container">
+                <table class="table-vigma" width="100%">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Giro</th>
+                            
+                            <th scope="col">Cuantos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            int index = 1;
+                            long totalCuantos = 0;
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="text-center">@item.IDGiro</td>
+                                    <td>@item.Giro</td>
+                                  
+                                    <td class="text-center">@item.Cuantos</td>
+                                </tr>
+                                totalCuantos += item.Cuantos;
+                                index++;
+                            }
+                            <tr class="table-info">
+                                <td colspan="2" class="text-end"><strong>Total de Cuantos:</strong></td>
+                                <td class="text-center"><strong>@totalCuantos</strong></td>
+                            </tr>
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center">No hay datos disponibles para mostrar.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
             </div>
-        }
-    }
-    else
-    {
-        <div class="col-12">
-            <p class="text-center text-muted">No hay datos disponibles para mostrar.</p>
         </div>
-    }
+    </div>
 </div>

@@ -59,6 +59,10 @@ namespace AQUA_CORE.Models.Compras
         [Required(ErrorMessage = "El campo Status es requerido")]
         [StringLength(20)]
         public string Status { get; set; }
+
+
+        // Agrega una propiedad de colección para las requisiciones asociadas
+        public ICollection<ordencomprarecepcion> ordencomprarecepcion { get; set; }
     }
 
 

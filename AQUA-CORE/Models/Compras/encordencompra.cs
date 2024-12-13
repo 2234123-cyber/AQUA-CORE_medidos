@@ -98,6 +98,12 @@ namespace AQUA_CORE.Models.Compras
         // Agrega una propiedad de colección para las requisiciones asociadas
         public ICollection<ordencomprarequisicion> ordencomprarequisiciones { get; set; }
 
+        // Relación con recepcion
+        public int IDRecepcion { get; set; }
+        public encrecepcion Recepcion { get; set; }
+
+        public ICollection<ordencomprarecepcion> ordencomprarecepcion { get; set; }
+
     }
 
     public class Vencordencompra

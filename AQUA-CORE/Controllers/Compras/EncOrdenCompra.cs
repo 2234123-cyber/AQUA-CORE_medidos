@@ -60,6 +60,7 @@ namespace AQUA_CORE.Controllers
         private readonly IPdfServicioCompras _pdfService;
         private readonly IRepositorioMotivoCancelaciones _repositorioMotivoCancelaciones;
         private readonly IRepositorioOrdenCompraRequisicion _repositorioOrdenCompraRequisicion;
+        private readonly IRepositorioEncrecepcion _repositorioEncrecepcion;
 
         public EncOrdenCompraController(IRepositorioProveedores RepositorioProveedor, IRepositorioencordencompra Repositorioencordencompra, IRepositorioEncrequisicion Repositoriorequisicion, IRepositorioDetrequisicion Repositoriodetrequisicion,
             IRepositorioCarritoC RepositorioCarritoC, IRepositoriodetordencompra Repositoriodetordencompra, 
@@ -67,7 +68,8 @@ namespace AQUA_CORE.Controllers
             IRepositorioCondicionesPago RepositorioCondicionesPago, IRepositorioFormaPago RepositorioFormaPago, IRepositorioUsoCFDI repositorioUsoCFDI, IRepositorioResumenT repositorioTotales, 
             IRepositorioConceptos repositorioConceptos, IRepositorioCarritoRequi repositorioCarritoR, IRepositorioInventario repositorioInventario, IRepositorioMovimientosKardex movimientosKardex, 
             IRepositorioFolioCompras repositorioFolioCompras, IRepositorioElementosOC repositorioElementosOC,
-            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCompras pdfService, IRespositorioDatosEmpresa datosEmpresaService, IRepositorioMotivoCancelaciones RepositorioMotivoCancelaciones, IRepositorioOrdenCompraRequisicion RepositorioOrdenCompraRequisicion)
+            IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCompras pdfService, IRespositorioDatosEmpresa datosEmpresaService, IRepositorioMotivoCancelaciones RepositorioMotivoCancelaciones,
+            IRepositorioOrdenCompraRequisicion RepositorioOrdenCompraRequisicion, IRepositorioEncrecepcion RepositorioEncrecepcion)
         {
 
             this._repositorioInventario = repositorioInventario;
@@ -92,6 +94,7 @@ namespace AQUA_CORE.Controllers
             _pdfService = pdfService;
             _repositorioMotivoCancelaciones = RepositorioMotivoCancelaciones;
             _repositorioOrdenCompraRequisicion = RepositorioOrdenCompraRequisicion;
+            _repositorioEncrecepcion = RepositorioEncrecepcion;
         }
 
 
@@ -1706,6 +1709,50 @@ namespace AQUA_CORE.Controllers
                 return ms.ToArray();
             }
         }
+
+
+
+        //// doc siguiente
+        //public async Task<IActionResult> DetalleOrden(int idOrdenCompra)
+        //{
+        //    var detalleRecepcion = await ObtenerDetalleRecepcionAsync(idOrdenCompra);
+        //    ViewBag.Recepcion = detalleRecepcion;
+        //    return View();
+        //}
+
+        //private async Task<int> ObtenerDetalleRecepcionAsync(int idOrdenCompra)
+        //{
+        //    try
+        //    {
+        //        var DocSig = await _repositorioElementosOC.DocSiguienteRecep(idOrdenCompra);
+        //        if (DocSig == null || !DocSig.Any())
+        //        {
+        //            Console.WriteLine($"No se encontraron documentos para la orden de compra {idOrdenCompra}");
+        //            return 0;
+        //        }
+
+        //        var oc = DocSig.FirstOrDefault();
+        //        if (oc == null)
+        //        {
+        //            Console.WriteLine("No se encontró ningún elemento en DocSig.");
+        //            return 0;
+        //        }
+
+        //        var docorden = await _repositorioEncrecepcion.ObtenerDetalleAsync(oc.idrecepcion);
+        //        if (docorden == null)
+        //        {
+        //            Console.WriteLine($"No se encontró ningún detalle para la recepción {oc.idrecepcion}");
+        //            return 0;
+        //        }
+
+        //        return docorden.IDRecepcion;
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Console.WriteLine($"Error en ObtenerDetalleRecepcionAsync: {ex.Message}");
+        //        return 0;
+        //    }
+        //}
 
 
 
