@@ -29,7 +29,7 @@ public class ComposicionTerifaController : Controller
         _datosEmpresaService = datosEmpresaService;
         _composicionCuotaService = composicionCuotaService;
     }
-
+  
     public async Task<IActionResult> GenerarPDF()
     {
         var data = await _composicionCuotaService.ObtenerListadoportarifa();

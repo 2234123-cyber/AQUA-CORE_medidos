@@ -45,7 +45,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM c_colonia"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM c_colonias"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -89,7 +89,7 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO c_colonia (C_Colonia, C_CodigoPostal,NomAsentamiento ) VALUES (@Value2, @Value3,@Value4)";
+                string insertQuery = "INSERT INTO c_colonias (C_Colonia, C_CodigoPostal,NomAsentamiento ) VALUES (@Value2, @Value3,@Value4)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -113,7 +113,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE  c_colonia SET C_Colonia = @Value2, C_CodigoPostal = @Value3, NomAsentamiento = @Value4 WHERE IDColonia = @Value1";
+                    string updateQuery = "UPDATE  c_colonias SET C_Colonia = @Value2, C_CodigoPostal = @Value3, NomAsentamiento = @Value4 WHERE IDColonia = @Value1";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -147,7 +147,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM c_colonia WHERE IDColonia = @Value1";
+                    string selectQuery = "SELECT * FROM c_colonias WHERE IDColonia = @Value1";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -190,7 +190,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM c_colonia WHERE IDColonia = @Value1";
+                    string deleteQuery = "DELETE FROM c_colonias WHERE IDColonia = @Value1";
                     //string deleteQuery = "DELETE FROM sectores WHERE descripcion = @descripcion";
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
