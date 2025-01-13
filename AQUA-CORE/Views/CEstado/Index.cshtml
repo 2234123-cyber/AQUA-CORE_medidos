@@ -1,6 +1,6 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
 
-    @model IEnumerable<AQUA_CORE.Models.CEstado>
+    @model IEnumerable<AQUA_CORE.Models.VEstado>
 
         @{
             ViewData["Title"] = "Index";
@@ -45,7 +45,7 @@
                                         @Html.DisplayFor(modelItem => item.Estado)
                                     </td>
                                     <td>
-                                        @Html.DisplayFor(modelItem => item.IDPais)
+                                        @Html.DisplayFor(modelItem => item.Codigo)
                                     </td>
                                     <td>
                                         <a asp-action="Edit" asp-route-id="@item.IDEstado" class="btn btn-outline-primary btn-sm">Editar</a> |
