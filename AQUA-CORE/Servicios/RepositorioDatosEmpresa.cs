@@ -146,6 +146,90 @@ namespace AQUA_CORE.Servicios
             return datosEmpresa;
         }
 
+        //public async Task EditarEmpresaAsync(Empresa empresa, bool actualizarlogo)
+        //{
+        //    try
+        //    {
+        //        using (var connection = new MySqlConnection(connectionString))
+        //        {
+        //            await connection.OpenAsync();
+
+        //             string updateQuery = @"
+        //                UPDATE empresa 
+        //                SET 
+        //                    Nombre_Empresa = @NombreEmpresa,
+        //                    Nom_Admin_Empresa = @NomAdminEmpresa,
+        //                    Domicilio_Empresa = @DomicilioEmpresa,
+        //                    Colonia_Empresa = @ColoniaEmpresa,
+        //                    Poblacion_Empresa = @PoblacionEmpresa,
+        //                    Provincia_Empresa = @ProvinciaEmpresa,
+        //                    Cod_Postal_Empresa = @CodPostalEmpresa,
+        //                    Email_Empresa = @EmailEmpresa,
+        //                    RFC_Empresa = @RFCEmpresa,
+        //                    Siglas_Empresa = @SiglasEmpresa,
+
+        //                    Folio_OrdTrabajo = @FolioOrdTrabajo,
+        //                    Maneja_Combo_Calle = @ManejaComboCalle,
+        //                    Activa = @Activa,
+        //                    Nombre_Recibe_dinero = @NombreRecibeDinero,
+        //                    Nombre_firma_contrato = @NombreFirmaContrato,
+        //                    Nombre_director_comercial = @NombreDirectorComercial,
+        //                    Numero_de_cajas = @NumeroDeCajas,
+        //                    Serie_Factura = @SerieFactura,
+        //                    Folio_Factura = @FolioFactura,
+        //                    FolioContrato = @FolioContrato,ColorReporte=@ColorReporte,latitud=@latitud, longitud=@longitud,googlemapapikey=@googlemapapikey,";
+
+        //            if (actualizarlogo)
+        //            {
+        //                updateQuery += "Logo_Empresa = @LogoEmpresa,";
+        //            }
+
+        //            updateQuery +=" ContrComu = @ContrComu WHERE Cod_Empresa = @CodEmpresa";
+
+        //            using (var updateCommand = new MySqlCommand(updateQuery, connection))
+        //            {
+        //                updateCommand.Parameters.AddWithValue("@CodEmpresa", empresa.CodEmpresa);
+        //                updateCommand.Parameters.AddWithValue("@NombreEmpresa", empresa.NombreEmpresa);
+        //                updateCommand.Parameters.AddWithValue("@NomAdminEmpresa", empresa.NomAdminEmpresa);
+        //                updateCommand.Parameters.AddWithValue("@DomicilioEmpresa", empresa.DomicilioEmpresa);
+        //                updateCommand.Parameters.AddWithValue("@ColoniaEmpresa", empresa.ColoniaEmpresa);
+        //                updateCommand.Parameters.AddWithValue("@PoblacionEmpresa", empresa.PoblacionEmpresa);
+        //                updateCommand.Parameters.AddWithValue("@ProvinciaEmpresa", empresa.ProvinciaEmpresa);
+        //                updateCommand.Parameters.AddWithValue("@CodPostalEmpresa", empresa.CodPostalEmpresa);
+        //                updateCommand.Parameters.AddWithValue("@EmailEmpresa", empresa.EmailEmpresa);
+        //                updateCommand.Parameters.AddWithValue("@RFCEmpresa", empresa.RFCEmpresa);
+        //                updateCommand.Parameters.AddWithValue("@ColorReporte", empresa.ColorReporte);
+        //                updateCommand.Parameters.AddWithValue("@longitud", empresa.longitud);
+        //                updateCommand.Parameters.AddWithValue("@latitud", empresa.latitud);
+        //                updateCommand.Parameters.AddWithValue("@googlemapapikey", empresa.googlemapapikey);
+
+        //                if (actualizarlogo)
+        //                {
+        //                    updateCommand.Parameters.AddWithValue("@LogoEmpresa", empresa.LogoEmpresa);
+        //                }
+        //                updateCommand.Parameters.AddWithValue("@SiglasEmpresa", empresa.SiglasEmpresa);
+
+        //                updateCommand.Parameters.AddWithValue("@FolioOrdTrabajo", empresa.FolioOrdTrabajo);
+        //                updateCommand.Parameters.AddWithValue("@ManejaComboCalle", empresa.ManejaComboCalle);
+        //                updateCommand.Parameters.AddWithValue("@Activa", empresa.Activa);
+        //                updateCommand.Parameters.AddWithValue("@NombreRecibeDinero", empresa.NombreRecibeDinero);
+        //                updateCommand.Parameters.AddWithValue("@NombreFirmaContrato", empresa.NombreFirmaContrato);
+        //                updateCommand.Parameters.AddWithValue("@NombreDirectorComercial", empresa.NombreDirectorComercial);
+        //                updateCommand.Parameters.AddWithValue("@NumeroDeCajas", empresa.NumeroDeCajas);
+        //                updateCommand.Parameters.AddWithValue("@SerieFactura", empresa.SerieFactura);
+        //                updateCommand.Parameters.AddWithValue("@FolioFactura", empresa.FolioFactura);
+        //                updateCommand.Parameters.AddWithValue("@FolioContrato", empresa.FolioContrato);
+        //                updateCommand.Parameters.AddWithValue("@ContrComu", empresa.ContrComu);
+
+        //                await updateCommand.ExecuteNonQueryAsync();
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Console.WriteLine($"Error al actualizar la empresa: {ex.Message}");
+        //    }
+        // }
         public async Task EditarEmpresaAsync(Empresa empresa, bool actualizarlogo)
         {
             try
@@ -154,40 +238,44 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                     string updateQuery = @"
-                        UPDATE empresa 
-                        SET 
-                            Nombre_Empresa = @NombreEmpresa,
-                            Nom_Admin_Empresa = @NomAdminEmpresa,
-                            Domicilio_Empresa = @DomicilioEmpresa,
-                            Colonia_Empresa = @ColoniaEmpresa,
-                            Poblacion_Empresa = @PoblacionEmpresa,
-                            Provincia_Empresa = @ProvinciaEmpresa,
-                            Cod_Postal_Empresa = @CodPostalEmpresa,
-                            Email_Empresa = @EmailEmpresa,
-                            RFC_Empresa = @RFCEmpresa,
-                            Siglas_Empresa = @SiglasEmpresa,
-                       
-                            Folio_OrdTrabajo = @FolioOrdTrabajo,
-                            Maneja_Combo_Calle = @ManejaComboCalle,
-                            Activa = @Activa,
-                            Nombre_Recibe_dinero = @NombreRecibeDinero,
-                            Nombre_firma_contrato = @NombreFirmaContrato,
-                            Nombre_director_comercial = @NombreDirectorComercial,
-                            Numero_de_cajas = @NumeroDeCajas,
-                            Serie_Factura = @SerieFactura,
-                            Folio_Factura = @FolioFactura,
-                            FolioContrato = @FolioContrato,ColorReporte=@ColorReporte,latitud=@latitud, longitud=@longitud,googlemapapikey=@googlemapapikey,";
+                    string updateQuery = @"
+                UPDATE empresa 
+                SET 
+                    Nombre_Empresa = @NombreEmpresa,
+                    Nom_Admin_Empresa = @NomAdminEmpresa,
+                    Domicilio_Empresa = @DomicilioEmpresa,
+                    Colonia_Empresa = @ColoniaEmpresa,
+                    Poblacion_Empresa = @PoblacionEmpresa,
+                    Provincia_Empresa = @ProvinciaEmpresa,
+                    Cod_Postal_Empresa = @CodPostalEmpresa,
+                    Email_Empresa = @EmailEmpresa,
+                    RFC_Empresa = @RFCEmpresa,
+                    Siglas_Empresa = @SiglasEmpresa,
+                    Folio_OrdTrabajo = @FolioOrdTrabajo,
+                    Maneja_Combo_Calle = @ManejaComboCalle,
+                    Activa = @Activa,
+                    Nombre_Recibe_dinero = @NombreRecibeDinero,
+                    Nombre_firma_contrato = @NombreFirmaContrato,
+                    Nombre_director_comercial = @NombreDirectorComercial,
+                    Numero_de_cajas = @NumeroDeCajas,
+                    Serie_Factura = @SerieFactura,
+                    Folio_Factura = @FolioFactura,
+                    FolioContrato = @FolioContrato,
+                    ColorReporte = @ColorReporte,
+                    latitud = @latitud,
+                    longitud = @longitud,
+                    googlemapapikey = @googlemapapikey";
 
                     if (actualizarlogo)
                     {
-                        updateQuery += "Logo_Empresa = @LogoEmpresa,";
+                        updateQuery += ", Logo_Empresa = @LogoEmpresa";
                     }
 
-                    updateQuery +=" ContrComu = @ContrComu WHERE Cod_Empresa = @CodEmpresa";
+                    updateQuery += " WHERE Cod_Empresa = @CodEmpresa";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
+                        // Parámetros comunes
                         updateCommand.Parameters.AddWithValue("@CodEmpresa", empresa.CodEmpresa);
                         updateCommand.Parameters.AddWithValue("@NombreEmpresa", empresa.NombreEmpresa);
                         updateCommand.Parameters.AddWithValue("@NomAdminEmpresa", empresa.NomAdminEmpresa);
@@ -203,12 +291,12 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@latitud", empresa.latitud);
                         updateCommand.Parameters.AddWithValue("@googlemapapikey", empresa.googlemapapikey);
 
-                        if (actualizarlogo)
+                        if (actualizarlogo && empresa.LogoEmpresaData != null)
                         {
-                            updateCommand.Parameters.AddWithValue("@LogoEmpresa", empresa.LogoEmpresa);
+                            updateCommand.Parameters.AddWithValue("@LogoEmpresa", empresa.LogoEmpresaData);
                         }
+
                         updateCommand.Parameters.AddWithValue("@SiglasEmpresa", empresa.SiglasEmpresa);
-                      
                         updateCommand.Parameters.AddWithValue("@FolioOrdTrabajo", empresa.FolioOrdTrabajo);
                         updateCommand.Parameters.AddWithValue("@ManejaComboCalle", empresa.ManejaComboCalle);
                         updateCommand.Parameters.AddWithValue("@Activa", empresa.Activa);
@@ -219,7 +307,6 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@SerieFactura", empresa.SerieFactura);
                         updateCommand.Parameters.AddWithValue("@FolioFactura", empresa.FolioFactura);
                         updateCommand.Parameters.AddWithValue("@FolioContrato", empresa.FolioContrato);
-                        updateCommand.Parameters.AddWithValue("@ContrComu", empresa.ContrComu);
 
                         await updateCommand.ExecuteNonQueryAsync();
                     }
@@ -228,8 +315,10 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex)
             {
                 Console.WriteLine($"Error al actualizar la empresa: {ex.Message}");
+                throw; // Propaga la excepción si es necesario
             }
         }
+
 
         public async Task<IEnumerable<Empresa>> GetDatosIndexAsync()
         {

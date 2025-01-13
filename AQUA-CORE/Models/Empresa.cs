@@ -65,7 +65,12 @@ namespace AQUA_CORE.Models
             [DisplayName("Logo")]
             public byte[] LogoEmpresa { get; set; }
 
-            [DisplayName("Folio Orden de trabajo")]
+
+            [NotMapped] // Este atributo no se mapeará en la base de datos
+            public IFormFile LogoEmpresaData { get; set; }
+
+
+        [DisplayName("Folio Orden de trabajo")]
            
             public int FolioOrdTrabajo { get; set; }
 

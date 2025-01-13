@@ -1,4 +1,5 @@
 ﻿using AQUA_CORE.Models;
+using AQUA_CORE.Models.caja;
 using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -43,28 +44,31 @@ namespace AQUA_CORE.Controllers.CatalogServiceOrders
         }
 
         // GET: CPaises/Create
-        public async Task<IActionResult> Create()
+        public ActionResult Create()
         {
-
             return View();
         }
-        // POST: CPaises/Create
 
+        // POST: DescuentosController/Create
         [HttpPost]
-        public async Task<IActionResult> Create(MToma MToma)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(MToma toma)
         {
-            if (!ModelState.IsValid)
+            try
             {
-                return View(MToma);
+                if (ModelState.IsValid)
+                {
+                    await _RepositorioMToma.CrearAsync(toma);
+                    return RedirectToAction(nameof(Index));
+                }
+                return View(toma);
             }
-
-            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
-            /*await*/
-            //_RepositorioMToma.CrearAsync(MToma);
-
-            return RedirectToAction("Index");
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al crear la toma: {ex.Message}");
+                return View(toma);
+            }
         }
-
         public async Task<IActionResult> Edit(int id)
         {
             if (id == null)

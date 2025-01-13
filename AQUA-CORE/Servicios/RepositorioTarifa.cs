@@ -1,6 +1,7 @@
 ﻿using AQUA_CORE.Models;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using MySqlConnector;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
@@ -26,7 +27,8 @@ namespace AQUA_CORE.Servicios
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
         Task<IEnumerable<VistaTarifa>> ObtenerConceptoPorRubroAsync(string tarifa);
-        
+        Task<IEnumerable<SelectListItem>> ObtenerComboXusuario(int idusuario);
+
     }
 
     public class RepositorioTarifa : IRepositorioTarifa
@@ -756,9 +758,47 @@ namespace AQUA_CORE.Servicios
             return nombreEmpresa;
         }
 
+        public async Task<IEnumerable<SelectListItem>> ObtenerComboXusuario(int idusuario)
+        {
+            List<SelectListItem> listado = new List<SelectListItem>();
 
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
 
+                    string selectQuery = "SELECT * FROM vista_tarifa WHERE tipo_usuario = @usuario;";
 
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@usuario", idusuario);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                               
+                                SelectListItem option = new SelectListItem
+                                {
+                                    Value = reader["id_tarifa"].ToString(),  
+                                    Text = reader["descripcion_Tarifa"] as string
+                                };
+
+                                listado.Add(option);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener combo de clientes: {ex.Message}");
+            }
+
+           
+            return listado;
+        }
 
     }
 

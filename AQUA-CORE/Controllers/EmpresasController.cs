@@ -140,53 +140,40 @@ namespace AQUA_CORE.Controllers
             public async Task<IActionResult> Edit( Empresa empresa)
             {
 
-            ViewBag.googleapikey = empresa.googlemapapikey;
+                ViewBag.googleapikey = empresa.googlemapapikey;
 
-                try
+            try
+            {
+                empresa.NomAdminEmpresa ??= " ";
+                empresa.NombreDirectorComercial ??= " ";
+                empresa.NombreFirmaContrato ??= " ";
+                empresa.SerieFactura ??= " ";
+                empresa.NombreRecibeDinero ??= " ";
+
+                bool actualizarLogo = false;
+
+                if (empresa.LogoEmpresaData != null)
+                {
+                    actualizarLogo = true;
+
+                    // Procesar archivo subido y convertirlo a byte[]
+                    using (var memoryStream = new MemoryStream())
                     {
-                if (empresa.NomAdminEmpresa== null)
-                {
-                    empresa.NomAdminEmpresa = " ";
-                }
-                if (empresa.NombreDirectorComercial == null)
-                {
-                    empresa.NombreDirectorComercial = " ";
-                }
-
-                if (empresa.NombreFirmaContrato == null)
-                {
-                    empresa.NombreFirmaContrato = " ";
-                }
-
-                if (empresa.SerieFactura == null)
-                {
-                    empresa.SerieFactura = " ";
-                }
-
-                if (empresa.NombreRecibeDinero == null)
-                {
-                    empresa.NombreRecibeDinero = " ";
-                }
-
-
-
-                bool actualizalogo = false;
-                if (empresa.LogoEmpresa != null)
-                {
-                     actualizalogo = true;
-                }
-
-
-                await _repositorioEmpresa.EditarEmpresaAsync(empresa,actualizalogo);
+                        await empresa.LogoEmpresaData.CopyToAsync(memoryStream);
+                        empresa.LogoEmpresa = memoryStream.ToArray(); // Asignar al modelo
                     }
-                    catch (Exception ex)
-                    {
-                        Console.WriteLine($"Error al editar la empresa: {ex.Message}");
-                        return View(empresa);
-                    }
-                    return RedirectToAction(nameof(Index));
-              
-               
+                }
+
+                // Llamar al repositorio para actualizar la empresa
+                await _repositorioEmpresa.EditarEmpresaAsync(empresa, actualizarLogo);
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception err)
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
             }
 
        

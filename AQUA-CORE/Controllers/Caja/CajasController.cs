@@ -37,30 +37,31 @@ namespace AQUA_CORE.Controllers
         }
 
         // GET: Cajas/Create
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
+
             return View();
         }
 
-		// POST: DescuentosController/Create
-		[HttpPost]
+        [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(C_cajas caja)
-		{
-			try
-			{
-				
-					await _repositorioCajas.CrearAsync(caja);
-					return RedirectToAction(nameof(Index));
-				
-				
-			}
-			catch (Exception ex)
-			{
-				ModelState.AddModelError("", $"Error al crear la caja: {ex.Message}");
-				return View(caja);
-			}
-		}
+        public async Task<IActionResult> Create(C_cajas cajas)
+        {
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    await _repositorioCajas.CrearAsync(cajas);
+                    return RedirectToAction(nameof(Index));
+                }
+                return View(cajas);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al crear la Folio: {ex.Message}");
+                return View(cajas);
+            }
+        }
 
         // GET: Cajas/Edit/5
         public async Task<IActionResult> Edit(int id)
@@ -105,8 +106,28 @@ namespace AQUA_CORE.Controllers
 			}
 		}
 
-		// GET: DescuentosController/Delete/5
-		public async Task<IActionResult> Delete(int id)
+
+        // GET: MCalle/Details/5
+        public async Task<IActionResult> Details(int id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var c_caja = await _repositorioCajas.ObtenerDetalleAsync(id);
+
+            if (c_caja == null)
+            {
+                return NotFound();
+            }
+
+            return View(c_caja);
+        }
+
+
+        // GET: DescuentosController/Delete/5
+        public async Task<IActionResult> Deleted(int id)
 		{
 			var caja = await _repositorioCajas.ObtenerDetalleAsync(id);
 			if (caja == null)
@@ -117,7 +138,7 @@ namespace AQUA_CORE.Controllers
 		}
 
         // POST: Cajas/Delete/5
-        [HttpPost, ActionName("Delete")]
+        [HttpPost, ActionName("Deleted")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ConfirmarEliminacion(int id)
         {
