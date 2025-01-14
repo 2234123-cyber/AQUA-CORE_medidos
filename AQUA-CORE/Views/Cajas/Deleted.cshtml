@@ -3,7 +3,7 @@
     @model AQUA_CORE.Models.caja.C_cajas
 
     @{
-        ViewData["Title"] = "Delete";
+        ViewData["Title"] = "Deleted";
         Layout = "~/Views/shared/Catalogos.cshtml";
     }
     <div class="card-mt">
@@ -26,8 +26,8 @@
                 @Html.DisplayNameFor(model => model.Folio)
             </dt>
         </dl>
-        <form asp-action="Delete" asp-route-id="@Model.IDCajas" method="post">
-            <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <form asp-action="Deleted" asp-route-id="@Model.IDCajas" method="post">
+            <input type="submit" value="Deleted" class="btn btn-danger" /> 
             @* <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a> *@
                     <a href="~/Cajas/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
         </form>

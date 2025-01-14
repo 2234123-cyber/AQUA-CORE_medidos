@@ -123,15 +123,20 @@ namespace AQUA_CORE.Servicios
 
         public async Task CrearAsync(FormaServicio formaServicio)
         {
+          
+
+            
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
-            string insertQuery = "INSERT INTO c_formaservicio ( Descripcion) VALUES ( @Descripcion,)";
 
+            
+            string insertQuery = "INSERT INTO c_formaservicio (Descripcion) VALUES (@Descripcion);";
+
+           
             using var insertCommand = new MySqlCommand(insertQuery, connection);
-            
             insertCommand.Parameters.AddWithValue("@Descripcion", formaServicio.Descripcion);
-            
 
+            
             await insertCommand.ExecuteNonQueryAsync();
         }
 

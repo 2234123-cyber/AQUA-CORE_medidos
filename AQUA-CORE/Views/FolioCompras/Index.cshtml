@@ -15,7 +15,9 @@
             <div class="card-body">
 
                 <p>
-                  
+               
+                    <a asp-action="Crear" class="btn btn-outline-primary">Agregar Folio </a>
+                <p>
 
                     <div class="vigma-container">
                         <table class="table-vigma" width: 100%;>
@@ -47,6 +49,7 @@
 
 
                                         <td style="margin-bottom: 15px;">
+
                                             <a asp-action="Editar" asp-route-id="@item.ID" class="btn btn-outline-primary">Editar</a>
                                             @*  <a asp-action="Detalles" asp-route-id="@item.ID" class="btn btn-outline-secondary">Detalles</a> |
                                         <a asp-action="Eliminar" asp-route-id="@item.ID" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a> *@

@@ -59,27 +59,31 @@ namespace AQUA_CORE.Controllers
 
         }
 
-        //public async Task<IActionResult> Crear()
-        //{
+        public async Task<IActionResult> Crear()
+       {
 
-        //    return View();
-        //}
+          return View();
+       }
 
-
-        //[HttpPost]
-        //public async Task<IActionResult> Crear(FolioCompras modeloFolioCompras)
-        //{
-        //    if (!ModelState.IsValid)
-        //    {
-        //        return View(modeloFolioCompras);
-        //    }
-
-        //    //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
-        //    /*await*/
-        //    _repositorioFolioCompras.CrearAsync(modeloFolioCompras);
-
-        //    return RedirectToAction("Index");
-        //}
+       [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Crear(FolioCompras modeloFolioCompras)
+        {
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    await _repositorioFolioCompras.CrearAsync(modeloFolioCompras);
+                    return RedirectToAction(nameof(Index));
+                }
+                return View(modeloFolioCompras);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al crear la Folio: {ex.Message}");
+                return View(modeloFolioCompras);
+            }
+        }
         [HttpGet]
         public async Task<IActionResult> Editar(int id)
         {
