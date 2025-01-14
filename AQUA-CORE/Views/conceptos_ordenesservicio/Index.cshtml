@@ -1,6 +1,6 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
 
-    @model IEnumerable<AQUA_CORE.Models.ordenes.conceptos_ordenesservicio>
+    @model IEnumerable<AQUA_CORE.Models.ordenes.VConceptoOrdenesServicio>
 
     @{
         ViewData["Title"] = "Index";
@@ -61,32 +61,32 @@
                             <tr>
                               
                                 <td>
-                                        @Html.DisplayFor(modelItem => item.Descripcion)
+                                        @Html.DisplayFor(modelItem => item.ConceptoDescripcion)
                                 </td>
                                 <td>
-                                        @Html.DisplayFor(modelItem => item.IDDepartamento)
+                                        @Html.DisplayFor(modelItem => item.DepartamentoClave)
                                 </td>
                                 <td>
-                                        @Html.DisplayFor(modelItem => item.IDDireccion)
+                                        @Html.DisplayFor(modelItem => item.DireccionNombre)
                                 </td>
 
                                 <td>
-                                        @Html.DisplayFor(modelItem => item.Dias_normal)
+                                        @Html.DisplayFor(modelItem => item.DiasNormales)
                                 </td>
                                 
                                 <td>
-                                        @Html.DisplayFor(modelItem => item.Dias_urgue)
+                                        @Html.DisplayFor(modelItem => item.DiasUrgentes)
                                 </td>
                               
 
                                  <td>
-                                        @Html.DisplayFor(modelItem => item.EN_WEB)
+                                        @Html.DisplayFor(modelItem => item.DisponibleEnWeb)
                                 </td> 
 
                                 <td style="margin-bottom: 15px;">
-                                    <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-outline-primary">Editar</a> |
-                                        <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-outline-secondary">Detalles</a> |
-                                    <a asp-action="Delete" asp-route-id="@item.ID" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                                    <a asp-action="Edit" asp-route-id="@item.ConceptoID" class="btn btn-outline-primary">Editar</a> |
+                                        <a asp-action="Details" asp-route-id="@item.ConceptoID" class="btn btn-outline-secondary">Detalles</a> |
+                                        <a asp-action="Delete" asp-route-id="@item.ConceptoID" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                                 </td>
 
                             </tr>

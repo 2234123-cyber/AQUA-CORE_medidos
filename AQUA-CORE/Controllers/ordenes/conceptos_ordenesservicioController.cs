@@ -43,12 +43,12 @@ namespace AQUA_CORE.Controllers.ordenes
             ViewBag.searchstring = searchstring;
             if (searchstring == null)
             {
-              var  conceptos = await _repositorioConceptos.ObtenerListado();
+              var  conceptos = await _repositorioConceptos.ObtenerListadoV();
                 return View(conceptos);
             }
             else
             {
-               var conceptos = await _repositorioConceptos.ObtenerListadoxconcepto(searchstring);
+               var conceptos = await _repositorioConceptos.ObtenerListadoVxconcepto(searchstring);
                 return View(conceptos);
             }
 

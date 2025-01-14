@@ -7,6 +7,18 @@
         Layout = "~/Views/shared/Catalogos.cshtml";
     }
 
+    <style>
+        .estado {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            margin: 5px 0;
+        }
+
+            .estado span {
+                margin-left: 10px;
+            }
+    </style>
     <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 
     <div class="table-vigma-container">
@@ -29,11 +41,7 @@
                             <th scope="col" style="margin-bottom: 15px;">
                                     Estado
                             </th>
-                            <th scope="col" style="margin-bottom: 15px;">
-                                    Color
-                           
-
-                                <th></th>
+                           <th></th>
  
                         </tr>
                     </thead>
@@ -43,10 +51,9 @@
                             <tr>
                               
                                 <td>
-                                        @Html.DisplayFor(modelItem => item.Estado)
-                                </td>
-                                <td>
-                                        @Html.DisplayFor(modelItem => item.Color)
+                                        <div class="estado"><span style="color: @item.Color;">●</span> @item.Estado</div>
+                               
+                               
                                 </td>
                                 
                                 <td style="margin-bottom: 15px;">
