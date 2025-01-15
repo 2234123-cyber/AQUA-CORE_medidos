@@ -81,15 +81,15 @@ namespace AQUA_CORE.Controllers
         // POST: CajasController/Edit/5
         [HttpPost]
         
-        public async Task<IActionResult> Edit( C_cajas caja)
+        public async Task<IActionResult> Edit( C_cajas elemento)
         {
           
-            if (ModelState.IsValid)
-            {
-                await _repositorioCajas.ModificarAsync(caja);
+           
+           
+                await _repositorioCajas.ModificarAsync(elemento);
                 return RedirectToAction(nameof(Index));
-            }
-            return View(caja);
+            
+           
         }
 
 
