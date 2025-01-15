@@ -64,47 +64,34 @@ namespace AQUA_CORE.Controllers
         }
 
         // GET: Cajas/Edit/5
+        // GET: CajasController/Edit/5
         public async Task<IActionResult> Edit(int id)
         {
-            if (id == 0)
-            {
-                return NotFound();
-            }
-
+            Console.WriteLine("ID recibido: " + id);  // Verifica el valor de id
             var caja = await _repositorioCajas.ObtenerDetalleAsync(id);
             if (caja == null)
             {
                 return NotFound();
             }
-
             return View(caja);
         }
 
-		// POST: DescuentosController/Edit/5
-		[HttpPost]
-		[ValidateAntiForgeryToken]
-		public async Task<IActionResult> Edit(int id, C_cajas caja)
-		{
-			try
-			{
-				if (id != caja.IDCajas)
-				{
-					return NotFound();
-				}
 
-				if (ModelState.IsValid)
-				{
-					await _repositorioCajas.ModificarAsync(caja);
-					return RedirectToAction(nameof(Index));
-				}
-				return View(caja);
-			}
-			catch (Exception ex)
-			{
-				ModelState.AddModelError("", $"Error al editar la caja : {ex.Message}");
-				return View(caja);
-			}
-		}
+
+        // POST: CajasController/Edit/5
+        [HttpPost]
+        
+        public async Task<IActionResult> Edit( C_cajas caja)
+        {
+          
+            if (ModelState.IsValid)
+            {
+                await _repositorioCajas.ModificarAsync(caja);
+                return RedirectToAction(nameof(Index));
+            }
+            return View(caja);
+        }
+
 
 
         // GET: MCalle/Details/5

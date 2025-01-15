@@ -16,7 +16,9 @@
         <div class="col-md-4">
             <form asp-action="Edit" method="post">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                        <input type="hidden" asp-for="IDCajas" name="IDCajas" id="IDCajas" value="IDCajas" />
+                        <input type="hidden" asp-for="IDCajas" name="IDCajas" id="IDCajas" value="@Model.IDCajas" />
+
+
                
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Caja" class="control-label">Caja</label>
