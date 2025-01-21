@@ -44,7 +44,7 @@ namespace AQUA_CORE.Controllers.Cfdi
         }
 
 
-        [HttpGet("Algoritmos/Index")]
+        [HttpGet("Algorit/Index")]
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
 
 
