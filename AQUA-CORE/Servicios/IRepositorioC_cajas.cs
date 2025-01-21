@@ -149,7 +149,8 @@ namespace AQUA_CORE.Servicios
 
 					using (var updateCommand = new MySqlCommand(updateQuery, connection))
 					{
-						updateCommand.Parameters.AddWithValue("@Caja", objcaja.Caja);
+                        updateCommand.Parameters.AddWithValue("@IDCajas", objcaja.IDCajas);
+                        updateCommand.Parameters.AddWithValue("@Caja", objcaja.Caja);
 						updateCommand.Parameters.AddWithValue("@Serie", objcaja.Serie);
 						updateCommand.Parameters.AddWithValue("@Folio", objcaja.Folio);
 
