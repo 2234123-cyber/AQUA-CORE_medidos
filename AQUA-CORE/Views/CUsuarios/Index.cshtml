@@ -7,14 +7,25 @@
 
 <h1>@ViewData["Title"]</h1>
 
+<style>
+    .estado {
+        display: flex;
+        align-items: center;
+        font-size: 18px;
+        margin: 5px 0;
+    }
 
+        .estado span {
+            margin-left: 10px;
+        }
+</style>
 <a asp-action="Create" class="btn btn-primary">Crear Nuevo Usuario</a>
 <p></p>
 
 <table class="table-vigma">
     <thead>
         <tr>
-            <th>ID</th>
+           
             <th>Nombre de Usuario</th>
             <th>Email</th>
             <th>Nombre Completo</th>
@@ -24,9 +35,14 @@
     <tbody>
         @foreach (var usuario in Model)
         {
+            String Color = "#4CAF50";
+            if (!usuario.Activo)
+            {
+                Color = "#F44336";
+            }
             <tr>
-                <td><h5>@usuario.Id</h5></td>
-                <td><h5>@usuario.UserName</h5></td>
+               
+                <td><h5><span style="color: @Color;">●</span>@usuario.UserName</h5></td>
                 <td><h5>@usuario.Email</h5></td>
                 <td><h5>@usuario.NombreCompleto</h5></td>
                @*  <td>
