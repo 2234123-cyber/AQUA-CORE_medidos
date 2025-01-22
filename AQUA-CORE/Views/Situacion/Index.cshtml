@@ -1,124 +1,122 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
 
-    @model IEnumerable<AQUA_CORE.Models.CSituacion>
 
-    @{
-        ViewData["Title"] = "Index";
-        Layout = "~/Views/Shared/Catalogos.cshtml";
-    }
+@model IEnumerable<AQUA_CORE.Models.CSituacion>
 
-    <div class="card" style="margin-top:10px">
-        <div class="card-header">Situación</div>
+@{
+        ViewBag.Title = "Index";
+        Layout = "~/Views/shared/Catalogos.cshtml";
+}
+    
+    <div class="table-vigma-container">
+
+    <div class="card-mt" >
+        <div class="card-header">Situaciones</div>
         <div class="card-body">
 
-    <p>
-        <a asp-action="Crear" class="btn btn-outline-primary">Crear Nueva Situación</a>
-                <a asp-action="GenerarReportePDFSituacion" class="btn btn-outline-warning">Generar Reporte PDF</a>
-                <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
+        <p>
+                    <a asp-action="Crear" class="btn btn-outline-primary">Agregar Nueva situacion </a>
+                    <a asp-action="GenerarReportePDFSitucion" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
+                    <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
+        </p>
 
-    </p>
             <div class="vigma-container">
-                <table class="table-vigma" width: 100%;>
-        <thead class="table-dark" width: 100%;>
-            <tr>
+                    <table class="table-vigma" style="width: 100%;">
+                        <thead class="table-dark" style="width: 100%;">
+                            <tr>
+                                <th scope="col" class="th-mb"> Letra de  Situación</th>
+                                <th scope="col" class="th-mb">Situación</th>
+                                <th scope="col" class="th-mb"> Algoritmo</th>
+                                <th scope="col" class="th-mb">Tipo</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                        <tbody>
+                        @foreach (var item in Model) {
+                            <tr>
+                                    <td>@Html.DisplayFor(modelItem => item.Letra)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Situacion)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Algoritmo)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Tipo)</td>
 
-                            <th scope="col" style="margin-bottom: 15px;">
-                              Letra de  Situación
-                            </th>
-                <th scope="col" style="margin-bottom: 15px;">
-                    Situación
-                </th>
-             
-                
-                 <th scope="col" style="margin-bottom: 15px;">
-                    Algoritmo
-                </th>   
-
-                 <th scope="col" style="margin-bottom: 15px;">
-                    Tipo
-                </th>   
-
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.Letra)
+                                                    <a asp-action="Edit" asp-route-id="@item.Clave"
+                                        class="btn btn-outline-primary">Editar</a> |
+                                        <a asp-action="Details" asp-route-id="@item.Clave"
+                                        class="btn btn-outline-secondary">Detalles</a> |
+                                        <a asp-action="Delete" asp-route-id="@item.Clave"
+                                        class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                                 </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Situacion)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Algoritmo)
-                    </td>
-                     <td>
-                        @Html.DisplayFor(modelItem => item.Tipo)
-                    </td>
-                
-
-                    <td style="margin-bottom: 15px;">
-                                    <a asp-action="Editar" asp-route-id="@item.Clave" class="btn btn-outline-primary">Editar</a> |
-                                    <a asp-action="Detalles" asp-route-id="@item.Clave" class="btn btn-outline-secondary">Detalles</a> |
-                                    <a asp-action="Eliminar" asp-route-id="@item.Clave" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-    </div>
+                            </tr>
+                        }
+                        </tbody>
+            </table>
+            </div>
+        </div>
     </div>
     </div>
 </div>
-<div>
-    <nav id="pagination" aria-label="Page navigation example">
-        @if (ViewBag.TotalPages > 1)
-        {
-            <ul class="pagination justify-content-center">
-                @if (ViewBag.CurrentPage > 1)
-                {
-                    @* <li class="page-item disabled"><a class="page-link" aria-disabled="true" href="#" data-page="1">&laquo;
-            Primera</a></li> *@
 
-                    <li class="page-item">
+    <script>
+        // Espera a que el documento esté listo
+        $(document).ready(function () {
+            // Selecciona el botón por su identificador
+            $('#btnCrearNuevo').click(function () {
+                // Redirige a la acción de creación
+                window.location.href = '@Url.Action("Create", "CPaises")';
+            });
+        });
+    </script>
 
-                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage - 1)"
-                           class="btn btn-outline-primary">
-                            Regresar
-                        </a>
 
-                    </li>
-                }
-                @for (int i = 1; i <= ViewBag.TotalPages; i++)
-                {
-                    <li class="page-item @(ViewBag.CurrentPage == i ? " active"
+
+    <div>
+        <nav id="pagination" aria-label="Page navigation example">
+            @if (ViewBag.TotalPages > 1)
+            {
+                <ul class="pagination justify-content-center">
+                    @if (ViewBag.CurrentPage > 1)
+                    {
+                        @* <li class="page-item disabled"><a class="page-link" aria-disabled="true" href="#" data-page="1">&laquo;
+                Primera</a></li> *@
+
+                        <li class="page-item">
+
+                            <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage - 1)"
+                               class="btn btn-outline-primary">
+                                Regresar
+                            </a>
+
+                        </li>
+                    }
+                    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                    {
+                        <li class="page-item @(ViewBag.CurrentPage == i ? " active"
                 : "" )">
-                        <a class="page-link" href="#" data-page="@i">@i</a>
-                    </li>
-                }
-                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
-                {
-                    <li class="page-item">
-                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
-                    </li>
-                    <li class="page-item">
-                        <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
-                    </li>
-                }
-            </ul>
-        }
-    </nav>
-</div>
+                            <a class="page-link" href="#" data-page="@i">@i</a>
+                        </li>
+                    }
+                    @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                    {
+                        <li class="page-item">
+                            <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
+                        </li>
+                    }
+                </ul>
+            }
+        </nav>
+    </div>
 
-<script>
-    // Manejar clics en los enlaces de paginación
-    document.getElementById("pagination").addEventListener("click", function (e) {
-        if (e.target.tagName === "A") {
-            e.preventDefault();
-            var page = parseInt(e.target.getAttribute("data-page"));
-            window.location.href = "@Url.Action("Index")" + "?page=" + page;
-        }
-    });
-</script>
+    <script>
+        // Manejar clics en los enlaces de paginación
+        document.getElementById("pagination").addEventListener("click", function (e) {
+            if (e.target.tagName === "A") {
+                e.preventDefault();
+                var page = parseInt(e.target.getAttribute("data-page"));
+                window.location.href = "@Url.Action("Index")" + "?page=" + page;
+            }
+        });
+    </script>

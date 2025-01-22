@@ -10,7 +10,7 @@ namespace AQUA_CORE.Models
         public string Letra { get; set; }
 
         [Required(ErrorMessage = "El campo {0} es requerido")]
-        public string Situacion { get; set; } = null!;
+        public string Situacion { get; set; }
 
 
 
@@ -19,9 +19,8 @@ namespace AQUA_CORE.Models
 
         [Required(ErrorMessage = "El campo Tipo es requerido")]
         public TipoEnum Tipo { get; set; }
+      
 
-
-        
     }
 
 
