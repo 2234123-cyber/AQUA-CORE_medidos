@@ -62,7 +62,10 @@ namespace AQUA_CORE.Servicios
                                     Letra = (string)reader["Letra"],
                                     Situacion = (string)reader["Situacion"],
                                     Algoritmo = (int)reader["Algoritmo"],
-                                    Tipo = Enum.Parse<TipoEnum>(reader["Tipo"].ToString())
+                                    Tipo = Enum.TryParse<TipoEnum>(reader["Tipo"].ToString(), out TipoEnum tipoResult)
+       ? tipoResult
+       : TipoEnum.Medición  
+
 
                                 };
 
@@ -162,7 +165,9 @@ namespace AQUA_CORE.Servicios
                                     Letra = (string)reader["Letra"],
                                     Situacion = (string)reader["Situacion"],
                                     Algoritmo = (int)reader["Algoritmo"],
-                                    Tipo = Enum.Parse<TipoEnum>(reader["Tipo"].ToString())
+                                    Tipo = Enum.TryParse<TipoEnum>(reader["Tipo"].ToString(), out TipoEnum tipoResult)
+       ? tipoResult
+       : TipoEnum.Medición
                                 };
                             }
                         }
