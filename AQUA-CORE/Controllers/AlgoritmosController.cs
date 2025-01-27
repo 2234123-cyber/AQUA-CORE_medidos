@@ -1,4 +1,4 @@
-﻿ using AQUA_CORE.Models;
+﻿using AQUA_CORE.Models;
 using AQUA_CORE.Servicios;
 using iText.IO.Image;
 using iText.Kernel.Colors;
@@ -10,7 +10,7 @@ using iText.Layout;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.IO;
-using System.Linq;
+using System.Linq;  // Asegúrate de tener esto importado
 using System.Threading.Tasks;
 using Document = iText.Layout.Document;
 using Table = iText.Layout.Element.Table;
@@ -21,54 +21,44 @@ using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using iText.Commons.Actions.Contexts;
 
 namespace AQUA_CORE.Controllers
 {
     public class AlgoritmosController : Controller
     {
-
         private readonly IRepositorioAlgoritmos repositorioalgoritmos;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
         private readonly IPdfServicioCatalogo _pdfService;
-        public AlgoritmosController(IRepositorioAlgoritmos repositorioAlgoritmos, IRespositorioDatosEmpresa repositorioEmpresa, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService)
+        private readonly IRepositorioEstadoToma _repositorioEstadoToma;
+
+        public AlgoritmosController(IRepositorioAlgoritmos repositorioAlgoritmos, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService, IRepositorioEstadoToma repositorioEstadosToma)
         {
-
             this.repositorioalgoritmos = repositorioAlgoritmos;
-            this._datosEmpresaService = repositorioEmpresa;
+            this._datosEmpresaService = datosEmpresaService;
             _pdfService = pdfService;
+            _repositorioEstadoToma = repositorioEstadosToma;
         }
-
 
         [HttpGet("Algoritmos/Index")]
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
-
-
         {
-        
-            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
             var listadoRegion = await repositorioalgoritmos.ObtenerListado();
 
             var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
 
-
-            //Paginación
-            // DROPDOWNLIST FOR UPDATING PAGE SIZE
             int count = listadoRegion.OrderBy(e => e.clave).Count(); // Total number of elements
-
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
 
             return View(ElementosPag);
-
         }
 
         public async Task<IActionResult> Crear()
         {
-
             return View();
         }
-
 
         [HttpPost]
         public async Task<IActionResult> Crear(Algoritmos modeloAlgoritmos)
@@ -78,46 +68,78 @@ namespace AQUA_CORE.Controllers
                 return View(modeloAlgoritmos);
             }
 
-            //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
-            /*await*/
-          //  repositorioalgoritmos.CrearAsync(modeloAlgoritmos);
-
+            //await repositorioalgoritmos.CrearAsync(modeloAlgoritmos);
             return RedirectToAction("Index");
         }
 
         public async Task<IActionResult> Editar(string id)
         {
-            if (id == null)
+            try
             {
-                return NotFound();
+            
+                var algoritmo = await repositorioalgoritmos.ObtenerDetalleAsync(id);
+
+                if (algoritmo == null)
+                {
+                    return NotFound();
+                }
+
+              
+                var estadosToma = (await _repositorioEstadoToma.ObtenerListado()).ToList();
+
+          
+                if (estadosToma == null || !estadosToma.Any())
+                {
+                    ViewBag.EstadosToma = new List<SelectListItem>(); 
+                }
+                else
+                {
+       
+                    ViewBag.EstadosToma = estadosToma.Select(e => new SelectListItem
+                    {
+                        Text = e.Descripcion,
+                        Value = e.Clave.ToString() 
+                    }).ToList();
+                }
+
+                return View(algoritmo);
             }
-
-            var ruta = await repositorioalgoritmos.ObtenerDetalleAsync(id);
-
-            if (ruta == null)
+            catch (Exception ex)
             {
-                return NotFound();
+                ViewBag.ErrorMessage = $"Error al cargar el algoritmo: {ex.Message}";
+                return View("Error");
             }
-
-            return View(ruta);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Editar(int id, Algoritmos modeloAlgoritmo)
+        public async Task<IActionResult> Editar(Algoritmos modeloAlgoritmos)
         {
-            if (id != modeloAlgoritmo.clave)
-            {
-                return NotFound();
-            }
-
             if (!ModelState.IsValid)
             {
-                return View(modeloAlgoritmo);
+                return View(modeloAlgoritmos); 
             }
 
-            await repositorioalgoritmos.ModificarAsync(modeloAlgoritmo);
+            try
+            {
+               
+                var estado = await _repositorioEstadoToma.ObtenerDetalleAsync(modeloAlgoritmos.cambiarestadoa);
 
-            return RedirectToAction("Index");
+           
+                if (estado == null)
+                {
+                    ViewBag.ErrorMessage = "Estado no encontrado";
+                    return View(modeloAlgoritmos);
+                }
+
+              
+                await repositorioalgoritmos.ModificarAsync(modeloAlgoritmos);
+                return RedirectToAction("Index"); 
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al actualizar el algoritmo: {ex.Message}";
+                return View("Error");
+            }
         }
 
         public async Task<IActionResult> Detalles(string id)
@@ -136,10 +158,6 @@ namespace AQUA_CORE.Controllers
 
             return View(rutaDetalle);
         }
-
-
-
-
 
         public async Task<IActionResult> Eliminar(string id)
         {
@@ -164,7 +182,6 @@ namespace AQUA_CORE.Controllers
                 return View("Error");
             }
         }
-
 
         [HttpPost, ActionName("Eliminar")]
         [ValidateAntiForgeryToken]
@@ -193,15 +210,11 @@ namespace AQUA_CORE.Controllers
             }
         }
 
-
-
         public async Task<IActionResult> GenerarReportePDFAlgoritmos()
         {
-            // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
             IEnumerable<Algoritmos> enumerableAlgoritmos = await repositorioalgoritmos.ObtenerListado();
             List<Algoritmos> listadoAlgoritmos = enumerableAlgoritmos.ToList();
 
-            // Generar el reporte PDF
             byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoAlgoritmos);
 
             if (pdfBytes == null || pdfBytes.Length == 0)
@@ -209,13 +222,8 @@ namespace AQUA_CORE.Controllers
                 return NotFound("No se pudo generar el reporte PDF.");
             }
 
-            // Retornar el PDF
             return File(pdfBytes, "application/pdf", "ReporteAlgoritmos.pdf");
         }
-
-
-     
-
 
         public async Task<IActionResult> ImprimirCatalogoExcel()
         {
@@ -229,16 +237,9 @@ namespace AQUA_CORE.Controllers
             }
             catch (Exception ex)
             {
-                // Manejo de errores
                 ViewBag.ErrorMessage = $"Error al descargar el catálogo de Algoritmos en Excel: {ex.Message}";
                 return View("Error");
             }
         }
-
-
     }
-
 }
-    
-
-

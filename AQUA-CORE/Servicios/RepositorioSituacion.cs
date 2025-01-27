@@ -63,8 +63,8 @@ namespace AQUA_CORE.Servicios
                                     Situacion = (string)reader["Situacion"],
                                     Algoritmo = (int)reader["Algoritmo"],
                                     Tipo = Enum.TryParse<TipoEnum>(reader["Tipo"].ToString(), out TipoEnum tipoResult)
-       ? tipoResult
-       : TipoEnum.Medición  
+                                                               ? tipoResult
+                                             : TipoEnum.Medición  
 
 
                                 };

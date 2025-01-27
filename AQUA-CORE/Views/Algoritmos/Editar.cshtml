@@ -1,5 +1,4 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
-
     @model AQUA_CORE.Models.Algoritmos
 
     @{
@@ -8,57 +7,61 @@
     }
 
     <div class="card-mt">
-        <div class="card-header">Editar Ruta</div>
+        <div class="card-header">Editar Algoritmo</div>
         <div class="card-body">
 
-    <hr />
-    <div class="row">
-        <div class="col-md-4">
-            <form asp-action="Editar">
-                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                <input type="hidden" asp-for="clave" />
-               
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Descrip" class="control-label">Descripción</label>
-                    <input asp-for="Descrip" class="form-control" />
-                    <p class="help-block">Editar la Descripcion</p>
-                    <span asp-validation-for="Descrip" class="text-danger"></span>
-                </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Accion" class="control-label">Acción</label>
-                    <input asp-for="Accion" class="form-control" />
-                    <p class="help-block">Editar la Accion</p>
-                    <span asp-validation-for="Accion" class="text-danger"></span>
-                </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="nodemeses" class="control-label">Número de Meses</label>
-                    <input asp-for="nodemeses" class="form-control" />
-                    <p class="help-block">Editar el numero de meses</p>
-                    <span asp-validation-for="nodemeses" class="text-danger"></span>
-                </div>
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="cambiarestadoa" class="control-label">Cambiar Estado</label>
-                    <input asp-for="cambiarestadoa" class="form-control" />
-                    <p class="help-block">Editar el cambio de estado</p>
-                    <span asp-validation-for="cambiarestadoa" class="text-danger"></span>
-                </div>
-                <br />
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <input type="submit" value="Guardar" class="btn btn-primary" /> |
-                   @*  <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a> *@
-                            <a href="~/Algoritmos/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+            <hr />
+            <div class="row">
+                <div class="col-md-4">
+                    <form asp-action="Editar" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="clave" />
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Descrip" class="control-label">Descripción</label>
+                            <input asp-for="Descrip" class="form-control" />
+                            <p class="help-block">Editar la descripción del algoritmo</p>
+                            <span asp-validation-for="Descrip" class="text-danger"></span>
                         </div>
-            </form>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Accion" class="control-label">Acción</label>
+                            <input asp-for="Accion" class="form-control" />
+                            <p class="help-block">Editar la acción que realiza el algoritmo</p>
+                            <span asp-validation-for="Accion" class="text-danger"></span>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="nodemeses" class="control-label">Número de Meses</label>
+                            <input asp-for="nodemeses" class="form-control" />
+                            <p class="help-block">Editar el número de meses asociados</p>
+                            <span asp-validation-for="nodemeses" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="cambiarestadoa" class="control-label">Cambiar Estado</label>
+
+                            @if (ViewBag.EstadosToma != null && ViewBag.EstadosToma.Count > 0)
+                            {
+                                <select asp-for="cambiarestadoa" class="form-control" asp-items="@(new SelectList(ViewBag.EstadosToma, "Value", "Text", Model.cambiarestadoa))">
+                                </select>
+                            }
+                            else
+                            {
+                                <p class="text-danger">No hay estados disponibles para seleccionar.</p>
+                            }
+
+                            <p class="help-block">Selecciona el nuevo estado para el algoritmo</p>
+                            <span asp-validation-for="cambiarestadoa" class="text-danger"></span>
+                        </div>
+
+
+                        <br />
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <input type="submit" value="Guardar" class="btn btn-primary" /> |
+                            <a href="@Url.Action("Index", "Algoritmos")" class="btn btn-outline-secondary">Regresar a la lista</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
-        </div>
-        </div>
 </div>
-    @section Scripts {
-        @{
-            await Html.RenderPartialAsync("_ValidationScriptsPartial");
-            <partial name="_ValidationScriptsPartial" />
-            /*se hace uso de la librería JQuery*/
-        }
-    }
-
