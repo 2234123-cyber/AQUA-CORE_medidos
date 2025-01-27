@@ -20,10 +20,11 @@ namespace AQUA_CORE.Models.Padron;
         [Display(Name = "Cuenta")]
         public int cuenta { get; set; }
 
-        [Display(Name = "Nombre")]
+    [Required(ErrorMessage = "El campo {0} es obligatorio.")]
+    [Display(Name = "Nombre")]
         public string NOMBRE { get; set; }
-
-        [Display(Name = "Calle")]
+    [Required(ErrorMessage = "El campo {0} es obligatorio.")]
+    [Display(Name = "Calle")]
         public int IDCalle { get; set; }
 
         [Display(Name = "Colonia")]
@@ -46,22 +47,22 @@ namespace AQUA_CORE.Models.Padron;
         public int IDGiro { get; set; }
 
         [Display(Name = "Tarifa")]
-        public int IDTarifa { get; set; }
-
+            public int IDTarifa { get; set; }
+        [Required(ErrorMessage = "El campo {0} es obligatorio.")]
         [Display(Name = "CP")]
         public string Cp { get; set; }
-
-        [Display(Name = "Num Exterior")]
+    [Required(ErrorMessage = "El campo {0} es obligatorio.")]
+    [Display(Name = "Num Exterior")]
 
         public string Numext { get; set; }
 
         [Display(Name = "Num Interior")]
         public string Numint { get; set; }
-
-    [Display(Name = "referencias")]
+    [Required(ErrorMessage = "El campo {0} es obligatorio.")]
+    [Display(Name = "Referencias del lugar")]
     public string referencias { get; set; }
-
-        public string Telefono { get; set; }
+    [Required(ErrorMessage = "El campo {0} es obligatorio.")]
+    public string Telefono { get; set; }
 
         public string Telefono2 { get; set; }
 
@@ -102,15 +103,15 @@ namespace AQUA_CORE.Models.Padron;
     
 
     [StringLength(255)]
-    [Display(Name = "Ubicacion")]
+    [Display(Name = "Ubicacion de la toma")]
     public string Ubicacion { get; set; }
 
-    [Display(Name = "calle")]
+    [Display(Name = "Material de la calle")]
     public int IDMatcalle { get; set; }
-    [Display(Name = "Banqueta")]
+    [Display(Name = "Material de la Banqueta")]
     public int IDMatbanqueta { get; set; }
 
-    [Display(Name = "Toma")]
+    [Display(Name = "Material de Toma")]
     public int IDMattoma { get; set; }
 
     [Display(Name = "Alto Consumidor")]
@@ -124,12 +125,16 @@ namespace AQUA_CORE.Models.Padron;
 
     [Display(Name = "longitud")]
     public decimal longitud { get; set; }
-    [Required]
+    [Required(ErrorMessage = "El campo {0} es obligatorio.")]
     [Display(Name = "Fecha")]
     public DateTime Fecha { get; set; }
     public string IDUsuMed { get; internal set; }
     public string EstadoMedidor { get; internal set; }
     public int ID_Diametro { get; set; }
+    [Required(ErrorMessage = "El campo {0} es obligatorio.")]
+
+    [Display(Name = "Descuento para la cuenta")]
+    public int IDDescuento { get; set; }
 
 }
     public class VUsuario

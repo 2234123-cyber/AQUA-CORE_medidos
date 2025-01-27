@@ -12,6 +12,15 @@
         height: 500px; /* Altura del mapa */
         width: 100%; /* Ancho del mapa */
     }
+
+    .is-invalid {
+        border-color: red;
+    }
+
+    .text-danger {
+        color: red;
+        font-size: 0.9em;
+    }
 </style>
 
 
@@ -35,6 +44,7 @@
         <div class="container mt-12">
             <div class="row">
                 <div class="col-md-12">
+
            <form asp-action="Create" method="post">@Html.AntiForgeryToken()
            <div class="card">
               <div class="card-body">
@@ -50,7 +60,7 @@
 
                 <div class="mb-3">
                     <label for="NOMBRE" class="form-label">Nombre</label>
-                    <input asp-for="NOMBRE" class="form-control" />
+                    <input asp-for="NOMBRE" class="form-control" required/>
                     <span asp-validation-for="NOMBRE" class="text-danger"></span>
                 </div>
 
@@ -58,7 +68,7 @@
                 <div class="row">
                     <div class="col-md-4 mb-4">
                         <label asp-for="IDCalle" class="form-label"></label>
-                        <select asp-for="IDCalle" class="form-select" name="IDCalle">
+                        <select asp-for="IDCalle" class="form-select" name="IDCalle" required>
                             <option value="">Seleccione una calle</option>
 
                             @if (ViewBag.IDCalle != null)
@@ -74,11 +84,11 @@
                     </div>
                     <div class="col-md-4 mb-3">
                         <label asp-for="Numext" class="form-label"></label>
-                        <input asp-for="Numext" class="form-control" />
+                        <input asp-for="Numext" class="form-control" required />
                         <span asp-validation-for="Numext" class="text-danger"></span>
                     </div>
                     <div class="col-md-4 mb-3">
-                        <label asp-for="Numint" class="form-label"></label>
+                        <label asp-for="Numint" class="form-label">Número Interior (Opcional)</label>
                         <input asp-for="Numint" class="form-control" />
                         <span asp-validation-for="Numint" class="text-danger"></span>
                     </div>
@@ -88,7 +98,7 @@
                 <div class="row">
                     <div class="col-md-4 mb-4">
                         <label asp-for="IDColonia" class="form-label"></label>
-                        <select asp-for="IDColonia" class="form-select" name="IDColonia">
+                        <select asp-for="IDColonia" class="form-select" name="IDColonia" required>
                             <option value="">Seleccione una colonia</option>
 
                             @if (ViewBag.IDColonia != null)
@@ -104,7 +114,7 @@
                     </div>
                     <div class="col-md-4 mb-4">
                         <label asp-for="IDComunidad" class="form-label"></label>
-                        <select asp-for="IDComunidad" class="form-select" name="IDComunidad">
+                        <select asp-for="IDComunidad" class="form-select" name="IDComunidad" required>
                             <option value="">Seleccione una comunidad</option>
 
                             @if (ViewBag.IDComunidad != null)
@@ -120,7 +130,7 @@
                     </div>
                     <div class="col-md-4 mb-4">
                         <label asp-for="IDMunicipio" class="form-label"></label>
-                        <select asp-for="IDMunicipio" class="form-select" name="IDMunicipio">
+                        <select asp-for="IDMunicipio" class="form-select" name="IDMunicipio" required>
                             <option value="">Seleccione un municipio</option>
                             @if (ViewBag.IDMunicipio != null)
                             {
@@ -138,7 +148,7 @@
                 <div class="row">
                     <div class="col-md-4 mb-4">
                         <label asp-for="IDEstado" class="form-label"></label>
-                        <select asp-for="IDEstado" class="form-select" name="IDEstado">
+                        <select asp-for="IDEstado" class="form-select" name="IDEstado" required>
                             <option value="">Seleccione un estado</option>
                             @if (ViewBag.IDEstado != null)
                             {
@@ -152,7 +162,7 @@
                     </div>
                     <div class="col-md-4 mb-4">
                         <label asp-for="IDPais" class="form-label"></label>
-                        <select asp-for="IDPais" class="form-select" name="IDPais">
+                        <select asp-for="IDPais" class="form-select" name="IDPais" required>
                             <option value="">Seleccione un país</option>
                             @if (ViewBag.IDPais != null)
                             {
@@ -175,7 +185,7 @@
                 <div class="row">
                     <div class="col-md-4 mb-3">
                             <label asp-for="IDGiro" class="form-label"></label>
-                        <select asp-for="IDGiro" class="form-select" name="IDGiro">
+                        <select asp-for="IDGiro" class="form-select" name="IDGiro" required>
                                 <option value="">Seleccione un Giro</option>
                             @if (ViewBag.IDGiro != null)
                                 {
@@ -189,7 +199,7 @@
                         </div>
                     <div class="col-md-4 mb-3">
                         <label asp-for="IDTarifa" class="form-label"></label>
-                        <select asp-for="IDTarifa" class="form-select" name="IDTarifa">
+                        <select asp-for="IDTarifa" class="form-select" name="IDTarifa" required>
                             <option value="">Seleccione una tarifa</option>
                             @if (ViewBag.IDTarifa != null)
                             {
@@ -203,7 +213,7 @@
                     </div>
                     <div class="col-md-4 mb-3">
                         <label asp-for="ID_Diametro" class="form-label">Diametro</label>
-                                        <select asp-for="ID_Diametro" class="form-select" name="ID_Diametro">
+                                        <select asp-for="ID_Diametro" class="form-select" name="ID_Diametro" required>
                             <option value="">Seleccione una diametro</option>
                                             @if (ViewBag.ID_Diametro != null)
                             {
@@ -220,8 +230,8 @@
                 <div class="row">
                     <div class="col-md-4 mb-3">
                                   <label asp-for="IDMatcalle" class="form-label"></label>
-                                        <select asp-for="IDMatcalle" class="form-select" name="IDMatcalle">
-                                <option value="">Seleccione un material</option>
+                                        <select asp-for="IDMatcalle" class="form-select" name="IDMatcalle" required>
+                                <option value="">Seleccione un material de la calle</option>
                                             @if (ViewBag.IDMatcalle != null)
                                 {
                                                 foreach (AQUA_CORE.Models.MCalle item in ViewBag.IDMatcalle)
@@ -234,7 +244,7 @@
                         </div>
                      <div class="col-md-4 mb-3">
                                         <label asp-for="IDMatbanqueta" class="form-label"></label>
-                                        <select asp-for="IDMatbanqueta" class="form-select" name="IDMatbanqueta">
+                                        <select asp-for="IDMatbanqueta" class="form-select" name="IDMatbanqueta" required>
                                 <option value="">Seleccione un material</option>
                                             @if (ViewBag.IDMatbanqueta != null)
                                 {
@@ -248,7 +258,7 @@
                         </div>
                      <div class="col-md-4 mb-3">
                             <label asp-for="IDMattoma" class="form-label"></label>
-                                        <select asp-for="IDMattoma" class="form-select" name="IDMattoma">
+                                        <select asp-for="IDMattoma" class="form-select" name="IDMattoma" required>
                                 <option value="">Seleccione un material</option>
                                             @if (ViewBag.IDMattoma != null)
                                 {
@@ -265,7 +275,7 @@
                 <!-- Referencias, Teléfonos, Email -->
                 <div class="mb-3">
                     <label asp-for="referencias" class="form-label"></label>
-                    <input asp-for="referencias" class="form-control" />
+                    <input asp-for="referencias" class="form-control"  required/>
                     <span asp-validation-for="referencias" class="text-danger"></span>
                 </div>
                 <div class="row">
@@ -306,21 +316,15 @@
                 </div>
                 
                 <div class="row">
-                    <div class="col-md-4 mb-3">
-                        <label asp-for="IDUser" class="form-label"></label>
-                        <input asp-for="IDUser" class="form-control" />
-                        <span asp-validation-for="IDUser" class="text-danger"></span>
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <label asp-for="numlec" class="form-label"></label>
-                        <input asp-for="numlec" class="form-control" />
-                        <span asp-validation-for="numlec" class="text-danger"></span>
-                    </div>
-                    <div class="col-md-4 mb-3">
-                        <label asp-for="altoconsumidor" class="form-label"></label>
-                        <input asp-for="altoconsumidor" class="form-control" />
-                        <span asp-validation-for="altoconsumidor" class="text-danger"></span>
-                    </div>
+
+
+                                    <div class="form-check" style="padding-left:10px">
+                                        <input class="form-check-input" type="checkbox" name="altoconsumidor" id="altoconsumidor">
+                                        <label class="form-check-label" for="altoconsumidor">
+                                            Alto consumidor
+                                        </label>
+                                    </div>
+
                 </div>
 
                 <!-- Botón de Guardar -->
@@ -397,3 +401,39 @@
         window.onload = initMap;
     </script>
 </div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const form = document.querySelector('form'); // Seleccionar el formulario
+        form.addEventListener('submit', function (e) {
+            let valid = true;
+
+            // Seleccionar todos los inputs obligatorios excepto el número interior
+            const requiredFields = form.querySelectorAll('input[required], select[required]');
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    valid = false;
+                    // Agregar una clase de error o un mensaje
+                    field.classList.add('is-invalid');
+                    const errorSpan = field.nextElementSibling;
+                    if (errorSpan) {
+                        errorSpan.textContent = `${field.previousElementSibling.innerText} es obligatorio.`;
+                    }
+                } else {
+                    field.classList.remove('is-invalid');
+                    const errorSpan = field.nextElementSibling;
+                    if (errorSpan) {
+                        errorSpan.textContent = '';
+                    }
+                }
+            });
+
+            // Si el formulario no es válido, evitar el envío
+            if (!valid) {
+                e.preventDefault();
+                alert('Por favor, complete todos los campos obligatorios.');
+            }
+        });
+    });
+</script>

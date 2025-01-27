@@ -25,6 +25,12 @@ namespace AQUA_CORE.Controllers.Administracion
         {
             var certificados = await _repositorioCertificados.ObtenerListado();
 
+            // Verificar si la lista de certificados está vacía
+            if (!certificados.Any())
+            {
+                return RedirectToAction("Create");
+            }
+
             int pageSize = 10; // Número de elementos por página
             int pageNumber = page ?? 1; // Número de página actual, por defecto la primera
 
@@ -32,6 +38,8 @@ namespace AQUA_CORE.Controllers.Administracion
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .ToList();
+
+          
 
             ViewBag.CurrentPage = pageNumber;
             ViewBag.TotalPages = (int)Math.Ceiling(certificados.Count() / (double)pageSize);
@@ -69,6 +77,7 @@ namespace AQUA_CORE.Controllers.Administracion
         }
 
 
+
         // GET: Almacenes/Details/5
         public async Task<IActionResult> Details(int id)
         {
@@ -86,10 +95,35 @@ namespace AQUA_CORE.Controllers.Administracion
             return View(delcertificado);
         }
 
-        
 
-        
-        
+        // GET: Certificados/Create
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(certificados modelocerti)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    await _repositorioCertificados.InsertarAsync(modelocerti);
+                    return RedirectToAction("Index");
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, "Ocurrió un error al guardar el certificado: " + ex.Message);
+                }
+            }
+
+            return View(modelocerti);
+        }
+
+
+
 
     }
 }

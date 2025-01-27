@@ -50,8 +50,8 @@
 
                      
                         <div class="form-group">
-                            <label asp-for="IDRubro" class="control-label"></label>
-                            <select id="Rubro" name="Rubro" class="form-control">
+                            <label  class="control-label"></label>
+                            <select id="IDRubro" name="IDRubro" class="form-control" required>
                                 @foreach (CRubros item in ViewBag.Rubros)
                                 {
                                     <option value="@item.id_Rubros">@item.Descripcion</option>
@@ -80,7 +80,7 @@
                         <div class="form-group" style="margin-bottom: 15px;">
                             <div class="form-check">
                                 <input asp-for="AplicaIVA" class="form-check-input" type="checkbox" />
-                                <label asp-for="AplicaIVA" class="form-check-label">AplicaIVA</label>
+                                <label asp-for="AplicaIVA" class="form-check-label">Aplica IVA</label>
                             </div>
                             <span asp-validation-for="AplicaIVA" class="text-danger"></span>
                         </div>
@@ -95,7 +95,7 @@
 
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="vsm" class="control-label">UMA</label>
-                            <input asp-for="vsm" class="form-control" placeholder="Ingresar vsm" />
+                            <input asp-for="vsm" class="form-control" placeholder="Ingresar UMA"  value="1" required/>
                             <span asp-validation-for="vsm" class="text-danger"></span>
                         </div>
 
@@ -110,7 +110,7 @@
 
                         <div class="form-group">
                             <label asp-for="IDUnidadSat" class="control-label">Unidad Sat</label>
-                            <select id="IDUnidadSat" name="IDUnidadSat" class="form-control">
+                            <select id="IDUnidadSat" name="IDUnidadSat" class="form-control" required>
                                 @foreach (CClaveunidad item in ViewBag.Claveunidad)
                                 {
                                     <option value="@item.IDClaveUnidad">@item.Nombre</option>
@@ -129,7 +129,7 @@
                        
                         <div class="form-group">
                             <label asp-for="IDProdSat" class="control-label">Clave Sat</label>
-                            <select id="IDProdSat" name="IDProdSat" class="form-control">
+                            <select id="IDProdSat" name="IDProdSat" class="form-control" required>
                                 @foreach (CClaveproductoservicio item in ViewBag.Claveproducto)
                                 {
                                     <option value="@item.IDProdServ">@item.Descripcion</option>
@@ -143,25 +143,32 @@
 
                         </div>
 
-                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Compra" class="control-label">Compra</label>
-                            <input asp-for="Compra" class="form-control" placeholder="Ingresar Compra" />
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <div class="form-check">
+                                <input asp-for="Compra" class="form-check-input" type="checkbox" />
+                                <label asp-for="Compra" class="form-check-label">Se activa a la compra</label>
+                            </div>
                             <span asp-validation-for="Compra" class="text-danger"></span>
                         </div>
-
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Venta" class="control-label">Venta</label>
-                            <input asp-for="Venta" class="form-control" placeholder="Ingresar Venta" />
+                            <div class="form-check">
+                                <input asp-for="Venta" class="form-check-input" type="checkbox" />
+                                <label asp-for="Venta" class="form-check-label">Se activa a la venta</label>
+                            </div>
                             <span asp-validation-for="Venta" class="text-danger"></span>
                         </div>
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="CtrlInventario" class="control-label">Inventario</label>
-                            <input asp-for="CtrlInventario" class="form-control" placeholder="Ingresar Inventario" />
-                            <span asp-validation-for="CtrlInventario" class="text-danger"></span>
+
+
+                         <div class="form-group" style="margin-bottom: 15px;">
+                            <div class="form-check">
+                           
+                                <input asp-for="CtrlInventario" class="form-check-input" placeholder="" />
+                                <label asp-for="CtrlInventario" class="form-check-label">Controla Inventario?</label>
+                            </div>
                         </div>
 
-                        <div class="form-group" style="margin-bottom: 15px;">
+                        <div  style="margin-bottom: 15px;">
                             <label asp-for="porcentaje" class="control-label">porcentaje</label>
                             <input asp-for="porcentaje" class="form-control" placeholder="Ingresar porcentaje" />
                             <span asp-validation-for="porcentaje" class="text-danger"></span>

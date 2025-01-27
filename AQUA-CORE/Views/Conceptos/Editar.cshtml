@@ -142,25 +142,28 @@
                         </div>
 
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Compra" class="control-label">Compra</label>
-                            <input asp-for="Compra" class="form-control" />
-                            <p class="help-block">Editar Compra</p>
+                            <div class="form-check">
+                                <input asp-for="Compra" class="form-check-input" type="checkbox" />
+                                <label asp-for="Compra" class="form-check-label">Se activa a la compra</label>
+                            </div>
                             <span asp-validation-for="Compra" class="text-danger"></span>
                         </div>
-
-
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Venta" class="control-label">Venta</label>
-                            <input asp-for="Venta" class="form-control" />
-                            <p class="help-block">Editar Venta</p>
+                            <div class="form-check">
+                                <input asp-for="Venta" class="form-check-input" type="checkbox" />
+                                <label asp-for="Venta" class="form-check-label">Se activa a la venta</label>
+                            </div>
                             <span asp-validation-for="Venta" class="text-danger"></span>
                         </div>
 
+
+
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="CtrlInventario" class="control-label">Inventario</label>
-                            <input asp-for="CtrlInventario" class="form-control" />
-                            <p class="help-block">Editar Inventario</p>
-                            <span asp-validation-for="CtrlInventario" class="text-danger"></span>
+                            <div class="form-check">
+
+                                <input asp-for="CtrlInventario" class="form-check-input" placeholder="" />
+                                <label asp-for="CtrlInventario" class="form-check-label">Controla Inventario?</label>
+                            </div>
                         </div>
 
                         <div class="form-group" style="margin-bottom: 15px;">

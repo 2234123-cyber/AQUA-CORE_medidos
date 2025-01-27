@@ -97,7 +97,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM VEstado order by Pais, Estado"; // Reemplaza con el nombre correcto de la vista
+                    string selectQuery = "SELECT * FROM vestado order by Pais, Estado"; // Reemplaza con el nombre correcto de la vista
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {

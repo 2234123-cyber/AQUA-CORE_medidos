@@ -60,11 +60,11 @@ namespace AQUA_CORE.Servicios
                                 {
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
-                                    clave = (int)reader["clave"],
+                                    clave = (Int32)reader["clave"],
                                     Descrip = (string)reader["Descrip"],
                                     Accion = (string)reader["Accion"],
-                                    nodemeses = (int)reader["nodemeses"],
-                                    cambiarestadoa = (int)reader["cambiarestadoa"]
+                                    nodemeses = (Int32)reader["nodemeses"],
+                                    cambiarestadoa = (Int32)reader["cambiarestadoa"]
 
                                 };
 
