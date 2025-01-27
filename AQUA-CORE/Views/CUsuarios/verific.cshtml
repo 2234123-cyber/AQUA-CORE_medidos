@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Verificación de Cambio de Contraseña";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>@ViewBag.Message</p>
+
+@if (ViewBag.Message == "El usuario y correo electrónico son válidos.")
+{
+    <h4>Por favor ingresa una nueva contraseña</h4>
+    <form method="post" asp-action="Verific">
+        <div>
+            <label for="newPassword">Nueva Contraseña:</label>
+            <input type="password" id="newPassword" name="newPassword" required />
+        </div>
+
+        <!-- Aquí va el botón para enviar el formulario -->
+        <button type="submit">Cambiar Contraseña</button>
+    </form>
+}
+else
+{
+    <a href="@Url.Action("Index", "CUsuarios")">Volver al listado de usuarios</a>
+}

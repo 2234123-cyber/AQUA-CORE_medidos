@@ -20,6 +20,7 @@ namespace AQUA_CORE.Controllers.AdminCatalog
         private readonly IRepositorioComunidades _repositoridcomunidades;
         private readonly IRepositorioProveedores _repositorioProveedor;
         private readonly UserManager<UsuarioCore> _userManager;
+        private object _usuarioService;
 
         public CUsuarios(IRepositorioaspnetuser _Repositorioaspnetuser, IRepositorioDepartamentos repositoridepartamentos, UserManager<UsuarioCore> userManager,IRepositorioComunidades repositorioComunidades, IRepositorioProveedores repositorioProveedores)
         {
@@ -309,6 +310,38 @@ namespace AQUA_CORE.Controllers.AdminCatalog
 
 
             return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Verific(string username, string email)
+        {
+            // Llamar a la función de verificación para comprobar si el usuario y el correo existen
+            var isValid = await Verificausuarioymail(username, email);
+
+            // Pasar el resultado a la vista (puedes usar ViewBag o ViewData)
+            if (isValid)
+            {
+                ViewBag.Message = "El usuario y el correo electrónico son válidos.";
+            }
+            else
+            {
+                ViewBag.Message = "El usuario o el correo electrónico ya existen.";
+            }
+
+            // Retornar la vista 'Verific'
+            return View();
+        }
+
+        public ActionResult Mapa(Guid id)
+        {
+            // Lógica para mostrar la vista del mapa con el id
+            return View();
+        }
+        public IActionResult Contraseña(Guid id)
+        {
+          
+            // Aquí podrías agregar cualquier lógica adicional si es necesario
+            return View();  // Retorna la vista con el usuario
         }
 
     }
