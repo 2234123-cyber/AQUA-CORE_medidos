@@ -448,7 +448,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = "INSERT INTO conceptoscxc (Descripcion, Monto_Inicial, Rubro,Sistema,AplicaIVA,cta_cont,vsm,obsoleto,unidadsat,IDProdSat,Compra,Venta,CtrlInventario,porcentaje) VALUES (@Value2, @Value3, @Value4, @Value5,  @Value6, @Value7, @Value8, @Value9, @Value10, @Value11, @Value12,@Value13,@Value14,@Value15)";
+                    string insertQuery = "INSERT INTO conceptoscxc (Descripcion, Monto_Inicial,  IDRubro,Sistema,AplicaIVA,cta_cont,vsm,obsoleto,IDUnidadsat,IDProdSat,Compra,Venta,CtrlInventario,porcentaje) VALUES (@Value2, @Value3, @Value4, @Value5,  @Value6, @Value7, @Value8, @Value9, @Value10, @Value11, @Value12,@Value13,@Value14,@Value15)";
                     // Agregar @values según sea el caso
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -469,7 +469,7 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@Value12", objConceptos.Compra);
                         insertCommand.Parameters.AddWithValue("@Value13", objConceptos.Venta);
                         insertCommand.Parameters.AddWithValue("@Value14", objConceptos.CtrlInventario);
-                        insertCommand.Parameters.AddWithValue("@Value14", objConceptos.porcentaje);
+                        insertCommand.Parameters.AddWithValue("@Value15", objConceptos.porcentaje);
                         await insertCommand.ExecuteNonQueryAsync();
                     }
                 }

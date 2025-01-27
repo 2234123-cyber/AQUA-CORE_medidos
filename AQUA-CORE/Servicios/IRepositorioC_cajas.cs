@@ -118,15 +118,15 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-				string insertQuery = "INSERT INTO c_cajas (Caja, Serie, Folio) VALUES (@Caja, @Serie, @Folio)";
+				string insertQuery = "INSERT INTO c_cajas (Caja, Serie, Folio, Tipo) VALUES (@Caja, @Serie, @Folio, @Tipo)";
 
 				using (var insertCommand = new MySqlCommand(insertQuery, connection))
 				{
 					insertCommand.Parameters.AddWithValue("@Caja", objcaja.Caja);
 					insertCommand.Parameters.AddWithValue("@Serie", objcaja.Serie);
 					insertCommand.Parameters.AddWithValue("@Folio", objcaja.Folio);
-
-					await insertCommand.ExecuteNonQueryAsync();
+                        insertCommand.Parameters.AddWithValue("@Tipo", objcaja.Tipo);
+                        await insertCommand.ExecuteNonQueryAsync();
 				}
 			}
 		}
@@ -145,7 +145,7 @@ namespace AQUA_CORE.Servicios
 				{
 					await connection.OpenAsync();
 
-					string updateQuery = "UPDATE c_cajas SET Caja = @Caja, Serie = @Serie, Folio = @Folio WHERE IDCajas = @IDCajas";
+					string updateQuery = "UPDATE c_cajas SET Caja = @Caja, Serie = @Serie, Folio = @Folio , Tipo=@Tipo WHERE IDCajas = @IDCajas";
 
 					using (var updateCommand = new MySqlCommand(updateQuery, connection))
 					{
@@ -153,8 +153,8 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@Caja", objcaja.Caja);
 						updateCommand.Parameters.AddWithValue("@Serie", objcaja.Serie);
 						updateCommand.Parameters.AddWithValue("@Folio", objcaja.Folio);
-
-						await updateCommand.ExecuteNonQueryAsync();
+                        updateCommand.Parameters.AddWithValue("@Tipo", objcaja.Tipo);
+                        await updateCommand.ExecuteNonQueryAsync();
 					}
 				}
 			}

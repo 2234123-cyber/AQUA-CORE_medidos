@@ -1,0 +1,47 @@
+﻿@model certificados
+
+@{
+    ViewData["Title"] = "Crear Certificado";
+    Layout = "~/Views/shared/_LayoutAdministracion.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h2>Crear Certificado</h2>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                <div class="mb-3">
+                    <label asp-for="CertificadoCer" class="form-label"></label>
+                    <input asp-for="CertificadoCer" class="form-control" />
+                    <span asp-validation-for="CertificadoCer" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CertificadoKey" class="form-label"></label>
+                    <input asp-for="CertificadoKey" class="form-control" />
+                    <span asp-validation-for="CertificadoKey" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control" type="password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="UsuarioMul" class="form-label"></label>
+                    <input asp-for="UsuarioMul" class="form-control" />
+                    <span asp-validation-for="UsuarioMul" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PassMul" class="form-label"></label>
+                    <input asp-for="PassMul" class="form-control" type="password" />
+                    <span asp-validation-for="PassMul" class="text-danger"></span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

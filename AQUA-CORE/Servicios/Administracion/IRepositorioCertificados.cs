@@ -13,6 +13,7 @@ namespace AQUA_CORE.Administracion
 
         Task ModificarAsync(certificados objcertificado);
         Task<certificados> ObtenerDetalleAsync(int IDCertificado);
+        Task InsertarAsync(certificados objcertificado);
 
 
     }
@@ -132,5 +133,29 @@ namespace AQUA_CORE.Administracion
                 }
             }
         }
+
+        public async Task InsertarAsync(certificados objcertificado)
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                string insertQuery = @"
+            INSERT INTO certificados (CertificadoCer, CertificadoKey, Password, UsuarioMul, PassMul) 
+            VALUES (@CertificadoCer, @CertificadoKey, @Password, @UsuarioMul, @PassMul)";
+
+                using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                {
+                    insertCommand.Parameters.AddWithValue("@CertificadoCer", objcertificado.CertificadoCer);
+                    insertCommand.Parameters.AddWithValue("@CertificadoKey", objcertificado.CertificadoKey);
+                    insertCommand.Parameters.AddWithValue("@Password", objcertificado.Password);
+                    insertCommand.Parameters.AddWithValue("@UsuarioMul", objcertificado.UsuarioMul);
+                    insertCommand.Parameters.AddWithValue("@PassMul", objcertificado.PassMul);
+
+                    await insertCommand.ExecuteNonQueryAsync();
+                }
+            }
+        }
+
     }
 }
