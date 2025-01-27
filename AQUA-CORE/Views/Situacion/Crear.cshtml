@@ -18,7 +18,7 @@
                         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Letra" class="control-label">Descripción de la Situación</label>
+                            <label asp-for="Letra" class="control-label">Letra de la Situación</label>
                             <input asp-for="Letra" class="form-control" placeholder="Ingresar la clave  de la situación" />
                             <span asp-validation-for="Letra" class="text-danger"></span>
                         </div>
@@ -32,8 +32,11 @@
                         <!-- Aquí cambiamos el campo de Algoritmo para que sea un select con las descripciones -->
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="Algoritmo" class="control-label">Algoritmo</label>
-                            <select asp-for="Algoritmo" class="form-control" asp-items="ViewBag.Algoritmos">
-                                <option value="">Seleccione un algoritmo</option>
+                            <select asp-for="Algoritmo" class="form-control" >
+                                @foreach (SelectListItem item in ViewBag.Algoritmos)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
                             </select>
                             <span asp-validation-for="Algoritmo" class="text-danger"></span>
                         </div>

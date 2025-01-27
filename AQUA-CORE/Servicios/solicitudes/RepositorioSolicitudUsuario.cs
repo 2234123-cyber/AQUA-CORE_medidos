@@ -389,7 +389,7 @@ namespace AQUA_CORE.Servicios.solicitudes
                                     Telefonodos = reader["Telefonodos"] as string,
                                     RFC = reader["RFC"] as string,
                                     IDTipoIVA = (int)reader["IDTipoIVA"],
-                                    cuentaContable = reader["CuentaContable"] as string,
+                                   
                                     IDUsoCFDI = (int)reader["IDUsoCFDI"],
                                     idregion = (int)reader["idregion"],
                                     id_ruta = (int)reader["id_ruta"],

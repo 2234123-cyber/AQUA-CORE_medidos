@@ -71,8 +71,10 @@ namespace AQUA_CORE.Controllers
                 ViewBag.Algoritmos = algoritmos?.Any() ?? false
                     ? algoritmos.Select(e => new SelectListItem
                     {
+                       
+                        Value= e.clave.ToString(),
                         Text = e.Descrip  // Solo mostramos la descripción del algoritmo
-                
+                           
                     }).ToList()
                     : new List<SelectListItem>();
 
@@ -90,10 +92,7 @@ namespace AQUA_CORE.Controllers
         [HttpPost]
         public async Task<IActionResult> Crear(CSituacion modeloSituacion)
         {
-            if (!ModelState.IsValid)
-            {
-                return View(modeloSituacion);
-            }
+          
 
             try
             {
