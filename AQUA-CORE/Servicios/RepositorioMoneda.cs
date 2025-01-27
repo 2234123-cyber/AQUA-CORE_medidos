@@ -38,7 +38,7 @@ namespace AQUA_CORE.Servicios
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 await connection.OpenAsync();
-                string selectQuery = "SELECT * FROM c_monedum"; // Reemplaza con el nombre correcto de tu tabla
+                string selectQuery = "SELECT * FROM c_moneda"; // Reemplaza con el nombre correcto de tu tabla
 
                 using (var selectCommand = new MySqlCommand(selectQuery, connection))
                 {
@@ -73,7 +73,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM c_monedum order by "; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM c_moneda order by "; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -118,7 +118,7 @@ namespace AQUA_CORE.Servicios
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 await connection.OpenAsync();
-                string insertQuery = "INSERT INTO c_monedum (ClaveMoneda, Descripcion, NoDecimales, Variacion) VALUES (@Clave, @Descripcion, @NoDecimales, @Variacion)";
+                string insertQuery = "INSERT INTO c_moneda (ClaveMoneda, Descripcion, NoDecimales, Variacion) VALUES (@Clave, @Descripcion, @NoDecimales, @Variacion)";
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
@@ -137,7 +137,7 @@ namespace AQUA_CORE.Servicios
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 await connection.OpenAsync();
-                string updateQuery = "UPDATE c_monedum SET ClaveMoneda = @Clave, Descripcion = @Descripcion, NoDecimales = @NoDecimales, Variacion = @Variacion WHERE Idmoneda = @Id";
+                string updateQuery = "UPDATE c_moneda SET ClaveMoneda = @Clave, Descripcion = @Descripcion, NoDecimales = @NoDecimales, Variacion = @Variacion WHERE Idmoneda = @Id";
 
                 using (var updateCommand = new MySqlCommand(updateQuery, connection))
                 {
@@ -159,7 +159,7 @@ namespace AQUA_CORE.Servicios
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 await connection.OpenAsync();
-                string selectQuery = "SELECT * FROM c_monedum WHERE Idmoneda = @Id";
+                string selectQuery = "SELECT * FROM c_moneda WHERE Idmoneda = @Id";
 
                 using (var selectCommand = new MySqlCommand(selectQuery, connection))
                 {
@@ -190,7 +190,7 @@ namespace AQUA_CORE.Servicios
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 await connection.OpenAsync();
-                string deleteQuery = "DELETE FROM c_monedum WHERE Idmoneda = @Id";
+                string deleteQuery = "DELETE FROM c_moneda WHERE Idmoneda = @Id";
 
                 using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
                 {
@@ -265,7 +265,7 @@ namespace AQUA_CORE.Servicios
                     await connection.OpenAsync();
 
                     // Consulta SQL para obtener la clave de la moneda
-                    string selectQuery = "SELECT ClaveMoneda AS Dato FROM c_monedum WHERE Idmoneda = @IDMoneda";
+                    string selectQuery = "SELECT ClaveMoneda AS Dato FROM c_moneda WHERE Idmoneda = @IDMoneda";
 
                     using (MySqlCommand selectCommand = new MySqlCommand(selectQuery, connection))
                     {
