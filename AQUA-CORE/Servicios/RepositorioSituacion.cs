@@ -91,16 +91,16 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO situacion (Situacion, Letra, Algoritmo,Tipo) VALUES (@Value2, @Value3,@Value4,@Value5  )";
-                // Agregar @values según sea el caso
+                string insertQuery = "INSERT INTO situacion (Situacion, Letra, Algoritmo,Tipo) VALUES (@Situacion, @Letra,@Algoritmo,@Tipo  )";
+ 
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
                     //Reemplazar con el modelo recibido de acuerdo al caso
-                    insertCommand.Parameters.AddWithValue("@Value2", objComunidades.Situacion);
-                    insertCommand.Parameters.AddWithValue("@Value3", objComunidades.Algoritmo);
-                    insertCommand.Parameters.AddWithValue("@Value4", objComunidades.Tipo);
-                    insertCommand.Parameters.AddWithValue("@Value5", objComunidades.Letra);
+                    insertCommand.Parameters.AddWithValue("@Situacion", objComunidades.Situacion);
+                    insertCommand.Parameters.AddWithValue("@Algoritmo", objComunidades.Algoritmo);
+                    insertCommand.Parameters.AddWithValue("@Tipo", objComunidades.Tipo);
+                    insertCommand.Parameters.AddWithValue("@Letra", objComunidades.Letra);
 
                     await insertCommand.ExecuteNonQueryAsync();
                 }
