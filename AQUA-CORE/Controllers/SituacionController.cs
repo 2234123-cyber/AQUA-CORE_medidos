@@ -22,6 +22,7 @@ using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using AQUA_CORE.Models.caja;
+using AQUA_CORE.ViewsModels;
 
 namespace AQUA_CORE.Controllers
 {
@@ -254,8 +255,8 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> GenerarReportePDFSituacion()
         {
-            IEnumerable<CSituacion> enumerableSituacion = await _repositoriosituacion.ObtenerListado();
-            List<CSituacion> listadoSituacion = enumerableSituacion.ToList();
+            IEnumerable<VsituacionAlgoritmo> enumerableSituacion = await _repositoriosituacion.ObtenerListadoV();
+            List<VsituacionAlgoritmo> listadoSituacion = enumerableSituacion.ToList();
 
             byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoSituacion);
 
