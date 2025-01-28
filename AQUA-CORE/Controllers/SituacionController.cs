@@ -22,6 +22,7 @@ using OfficeOpenXml.Style;
 using Image = iText.Layout.Element.Image;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using AQUA_CORE.Models.caja;
+using AQUA_CORE.ViewsModels;
 
 namespace AQUA_CORE.Controllers
 {
@@ -30,18 +31,23 @@ namespace AQUA_CORE.Controllers
         private readonly IRepositorioSituacion _repositoriosituacion;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
         private readonly IPdfServicioCatalogo _pdfService;
+        private readonly IRepositorioAlgoritmos _repositorioalgoritmos;
+        private readonly ILogger<SituacionController> _logger;
 
-        public SituacionController(IRepositorioSituacion repositorioSituacion, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService)
+
+        public SituacionController(IRepositorioSituacion repositorioSituacion, IRespositorioDatosEmpresa datosEmpresaService, IPdfServicioCatalogo pdfService, IRepositorioAlgoritmos repositorioalgoritmos, ILogger<SituacionController> logger)
         {
             this._repositoriosituacion = repositorioSituacion;
             this._datosEmpresaService = datosEmpresaService;
             _pdfService = pdfService;
+            _repositorioalgoritmos = repositorioalgoritmos;
+            _logger = logger;
         }
 
         [HttpGet("Situacion/Index")]
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            var listadoRegion = await _repositoriosituacion.ObtenerListado();
+            var listadoRegion = await _repositoriosituacion.ObtenerListadoV();
 
             var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
 
@@ -53,36 +59,83 @@ namespace AQUA_CORE.Controllers
             return View(ElementosPag);
         }
 
+        // Acción GET de Crear
+        // Acción GET de Crear
         public async Task<IActionResult> Crear()
-        {
-            return View();
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> Crear(CSituacion modeloSituacion)
         {
             try
             {
-                await _repositoriosituacion.CrearAsync(modeloSituacion);
-                Console.WriteLine("Datos insertados correctamente");
+                // Obtenemos la lista de algoritmos disponibles
+                var algoritmos = (await _repositorioalgoritmos.ObtenerListado()).ToList();
+
+                // Si no hay algoritmos, mostramos un mensaje vacío en el dropdown
+                ViewBag.Algoritmos = algoritmos?.Any() ?? false
+                    ? algoritmos.Select(e => new SelectListItem
+                    {
+                       
+                        Value= e.clave.ToString(),
+                        Text = e.Descrip  // Solo mostramos la descripción del algoritmo
+                           
+                    }).ToList()
+                    : new List<SelectListItem>();
+
+                return View();
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al insertar datos: {ex.Message}");
-                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
+                // En caso de error, mostramos un mensaje en la vista
+                ViewBag.ErrorMessage = $"Error al cargar los algoritmos: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+        // Acción POST de Crear
+        [HttpPost]
+        public async Task<IActionResult> Crear(CSituacion modeloSituacion)
+        {
+          
+
+            try
+            {
+                // Lógica para crear el modelo en la base de datos
+                await _repositoriosituacion.CrearAsync(modeloSituacion);
+               
+                _logger.LogInformation("Datos insertados correctamente");
+
+                // Redirigimos a la vista principal (Index) luego de la creación
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                // En caso de error, mostramos un mensaje en la vista
+                _logger.LogError(ex, "Error al insertar datos en Crear");
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Error: {ex.Message}");
                 return View(modeloSituacion);
             }
-            return RedirectToAction("Index");
         }
 
 
-    
+
+
+
         public async Task<IActionResult> Editar(int id)
         {
             if (id <= 0)
             {
                 return NotFound();
             }
+            var algoritmos = (await _repositorioalgoritmos.ObtenerListado()).ToList();
+
+            // Si no hay algoritmos, mostramos un mensaje vacío en el dropdown
+            ViewBag.Algoritmos = algoritmos?.Any() ?? false
+                ? algoritmos.Select(e => new SelectListItem
+                {
+
+                    Value = e.clave.ToString(),
+                    Text = e.Descrip  // Solo mostramos la descripción del algoritmo
+
+                }).ToList()
+                : new List<SelectListItem>();
 
             var ruta = await _repositoriosituacion.ObtenerDetalleAsync(id);
             if (ruta == null)
@@ -122,7 +175,7 @@ namespace AQUA_CORE.Controllers
                 return NotFound();
             }
 
-            var rutaDetalle = await _repositoriosituacion.ObtenerDetalleAsync(id);
+            var rutaDetalle = await _repositoriosituacion.ObtenerDetalleV(id);
 
             if (rutaDetalle == null)
             {
@@ -202,8 +255,8 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> GenerarReportePDFSituacion()
         {
-            IEnumerable<CSituacion> enumerableSituacion = await _repositoriosituacion.ObtenerListado();
-            List<CSituacion> listadoSituacion = enumerableSituacion.ToList();
+            IEnumerable<VsituacionAlgoritmo> enumerableSituacion = await _repositoriosituacion.ObtenerListadoV();
+            List<VsituacionAlgoritmo> listadoSituacion = enumerableSituacion.ToList();
 
             byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoSituacion);
 

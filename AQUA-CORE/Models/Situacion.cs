@@ -18,16 +18,10 @@ namespace AQUA_CORE.Models
         public int Algoritmo { get; set; }
 
         [Required(ErrorMessage = "El campo Tipo es requerido")]
-        public TipoEnum Tipo { get; set; }
+        public string Tipo { get; set; }
       
 
     }
 
 
-    public enum TipoEnum
-    {
-        Medición,
-        Padrón,
-        Hidrómetro
-    }
 }

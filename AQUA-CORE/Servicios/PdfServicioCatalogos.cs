@@ -20,6 +20,7 @@ using Microsoft.AspNetCore.Components;
 using OfficeOpenXml;
 using SIAAPI.Reportes;
 using AQUA_CORE.Servicios.solicitudes;
+using AQUA_CORE.ViewsModels;
 
 namespace AQUA_CORE.Servicios
 {
@@ -150,9 +151,9 @@ namespace AQUA_CORE.Servicios
                         AddLecturistaContent(document, data.Cast<CLecturista>().ToList());
                         break;
 
-                    case nameof(CSituacion):
+                    case nameof(VsituacionAlgoritmo):
                         AddTituloContent(document, "Listado de Situaciones");
-                        AddSituacionContent(document, data.Cast<CSituacion>().ToList());
+                        AddSituacionContent(document, data.Cast<VsituacionAlgoritmo>().ToList());
                         break;
 
                     case nameof(CMarcasmedidor):
@@ -898,7 +899,7 @@ namespace AQUA_CORE.Servicios
 
 
 
-        private void AddSituacionContent(Document document, List<CSituacion> situacionList)
+        private void AddSituacionContent(Document document, List<VsituacionAlgoritmo> situacionList)
         {
             // Definir el tamaño de la fuente
             PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
@@ -913,7 +914,7 @@ namespace AQUA_CORE.Servicios
 
             // Crear una tabla con tres columnas
             // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
-            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 1, 2, 2 })).UseAllAvailableWidth();
+            Table table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 2, 1 })).UseAllAvailableWidth();
 
             // Encabezados
             Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
@@ -927,8 +928,8 @@ namespace AQUA_CORE.Servicios
             // Añadir las filas con los datos de la lista
             foreach (var situacion in situacionList)
             {
-                table.AddCell(new Cell().Add(new Paragraph(situacion.Situacion).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(situacion.Algoritmo.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(situacion.Letra +" " +situacion.Situacion).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(situacion.Algoritmo).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(situacion.Tipo.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
 
             }

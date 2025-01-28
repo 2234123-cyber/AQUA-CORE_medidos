@@ -7,60 +7,66 @@
         Layout = "~/Views/shared/Catalogos.cshtml";
     }
 
-
-    <div class="card-mt" >
+    <div class="card-mt">
         <div class="card-header">Agregar Situación</div>
         <div class="card-body">
 
-  
-    <hr />
-    <div class="row">
-        <div class="col-md-4">
-            <form asp-action="Crear">
-                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
+            <hr />
+            <div class="row">
+                <div class="col-md-4">
+                    <form asp-action="Crear">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="Letra" class="control-label">Descripción de la Situación</label>
+                            <label asp-for="Letra" class="control-label">Letra de la Situación</label>
                             <input asp-for="Letra" class="form-control" placeholder="Ingresar la clave  de la situación" />
                             <span asp-validation-for="Letra" class="text-danger"></span>
                         </div>
 
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Situacion" class="control-label">Descripción de la Situación</label>
+                            <input asp-for="Situacion" class="form-control" placeholder="Ingresar la descripción de la situación" />
+                            <span asp-validation-for="Situacion" class="text-danger"></span>
+                        </div>
+
+                        <!-- Aquí cambiamos el campo de Algoritmo para que sea un select con las descripciones -->
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Algoritmo" class="control-label">Algoritmo</label>
+                            <select asp-for="Algoritmo" class="form-control" >
+                                @foreach (SelectListItem item in ViewBag.Algoritmos)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Algoritmo" class="text-danger"></span>
+                        </div>
 
 
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Situacion" class="control-label">Descripción de la Situación</label>
-                    <input asp-for="Situacion" class="form-control" placeholder="Ingresar la descripción de la situación" />
-                    <span asp-validation-for="Situacion" class="text-danger"></span>
-                </div>
-
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="Algoritmo" class="control-label">Algoritmo</label>
-                    <input asp-for="Algoritmo" class="form-control" placeholder="Ingresar el algoritmo" />
-                    <span asp-validation-for="Algoritmo" class="text-danger"></span>
-                </div>
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="Tipo" class="control-label">Tipo</label>
-                            <select asp-for="Tipo" class="form-control" asp-items="Html.GetEnumSelectList< AQUA_CORE.Models.TipoEnum>()">
+                            <select asp-for="Tipo" class="form-control">
+
+                                <option value="Padrón">Padrón</option>
+                                <option value="Medición">Medición</option>
+                                <option value="Hidrómetro">Hidrómetro</option>
                             </select>
                             <span asp-validation-for="Tipo" class="text-danger"></span>
                         </div>
 
-                <div class="form-group" style="margin-bottom: 15px;">
-                    <input type="submit" value="Crear" class="btn btn-primary" /> |
-                    <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <input type="submit" value="Crear" class="btn btn-primary" /> |
+                            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                        </div>
+                    </form>
                 </div>
-            </form>
-        </div>
-
-    </div>
+            </div>
 
         </div>
     </div>
 </div>
+
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
-        <partial name="_ValidationScriptsPartial" />
     }
 }

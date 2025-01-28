@@ -1,7 +1,7 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
 
 
-@model IEnumerable<AQUA_CORE.Models.CSituacion>
+@model IEnumerable<AQUA_CORE.ViewsModels.VsituacionAlgoritmo>
 
 @{
         ViewBag.Title = "Index";
@@ -16,7 +16,7 @@
 
         <p>
                     <a asp-action="Crear" class="btn btn-outline-primary">Agregar Nueva situacion </a>
-                    <a asp-action="GenerarReportePDFSitucion" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
+                    <a asp-action="GenerarReportePDFSituacion" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
                     <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
         </p>
 
@@ -28,6 +28,7 @@
                                 <th scope="col" class="th-mb">Situación</th>
                                 <th scope="col" class="th-mb"> Algoritmo</th>
                                 <th scope="col" class="th-mb">Tipo</th>
+                                <th scope="col" class="th-mb">Estado de la toma</th>
                                         <th></th>
                                     </tr>
                                 </thead>
@@ -38,7 +39,7 @@
                                     <td>@Html.DisplayFor(modelItem => item.Situacion)</td>
                                     <td>@Html.DisplayFor(modelItem => item.Algoritmo)</td>
                                     <td>@Html.DisplayFor(modelItem => item.Tipo)</td>
-
+                                    <td>@Html.DisplayFor(modelItem => item.EstadoToma)</td>
                                 <td>
                                                     <a asp-action="Editar" asp-route-id="@item.Clave"
                                         class="btn btn-outline-primary">Editar</a> |
@@ -56,16 +57,7 @@
     </div>
 </div>
 
-    <script>
-        // Espera a que el documento esté listo
-        $(document).ready(function () {
-            // Selecciona el botón por su identificador
-            $('#btnCrearNuevo').click(function () {
-                // Redirige a la acción de creación
-                window.location.href = '@Url.Action("Create", "CPaises")';
-            });
-        });
-    </script>
+    
 
 
 

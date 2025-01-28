@@ -43,11 +43,11 @@ namespace AQUA_CORE.Controllers
         [HttpGet("Algoritmos/Index")]
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            var listadoRegion = await repositorioalgoritmos.ObtenerListado();
+            var listadoRegion = await repositorioalgoritmos.ObtenerListadoV();
 
             var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
 
-            int count = listadoRegion.OrderBy(e => e.clave).Count(); // Total number of elements
+            int count = listadoRegion.OrderBy(e => e.Clave).Count(); // Total number of elements
 
             ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
             ViewBag.CurrentPage = page;
