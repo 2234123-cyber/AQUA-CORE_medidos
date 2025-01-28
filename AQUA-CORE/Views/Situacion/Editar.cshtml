@@ -33,7 +33,12 @@
              
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Algoritmo" class="control-label">Algoritmo</label>
-                    <input asp-for="Algoritmo" class="form-control" />
+                    <select asp-for="Algoritmo" class="form-control">
+                        @foreach (SelectListItem item in ViewBag.Algoritmos)
+                        {
+                            <option value="@item.Value">@item.Text</option>
+                        }
+                    </select>
                     <p class="help-block">Editar el algoritmo</p>
                     <span asp-validation-for="Algoritmo" class="text-danger"></span>
                 </div>
@@ -41,7 +46,11 @@
              
                 <div class="form-group" style="margin-bottom: 15px;">
                     <label asp-for="Tipo" class="control-label">Tipo</label>
-                    <select asp-for="Tipo" class="form-control" asp-items="Html.GetEnumSelectList<AQUA_CORE.Models.TipoEnum>()">
+                    <select asp-for="Tipo" class="form-control">
+
+                        <option value="Padrón">Padrón</option>
+                        <option value="Medición">Medición</option>
+                        <option value="Hidrómetro">Hidrómetro</option>
                     </select>
                     <span asp-validation-for="Tipo" class="text-danger"></span>
                 </div>

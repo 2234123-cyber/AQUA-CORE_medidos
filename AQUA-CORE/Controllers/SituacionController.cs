@@ -46,7 +46,7 @@ namespace AQUA_CORE.Controllers
         [HttpGet("Situacion/Index")]
         public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
         {
-            var listadoRegion = await _repositoriosituacion.ObtenerListado();
+            var listadoRegion = await _repositoriosituacion.ObtenerListadoV();
 
             var ElementosPag = listadoRegion.Skip((page - 1) * pageSize).Take(pageSize);
 
@@ -98,6 +98,7 @@ namespace AQUA_CORE.Controllers
             {
                 // Lógica para crear el modelo en la base de datos
                 await _repositoriosituacion.CrearAsync(modeloSituacion);
+               
                 _logger.LogInformation("Datos insertados correctamente");
 
                 // Redirigimos a la vista principal (Index) luego de la creación
@@ -122,6 +123,18 @@ namespace AQUA_CORE.Controllers
             {
                 return NotFound();
             }
+            var algoritmos = (await _repositorioalgoritmos.ObtenerListado()).ToList();
+
+            // Si no hay algoritmos, mostramos un mensaje vacío en el dropdown
+            ViewBag.Algoritmos = algoritmos?.Any() ?? false
+                ? algoritmos.Select(e => new SelectListItem
+                {
+
+                    Value = e.clave.ToString(),
+                    Text = e.Descrip  // Solo mostramos la descripción del algoritmo
+
+                }).ToList()
+                : new List<SelectListItem>();
 
             var ruta = await _repositoriosituacion.ObtenerDetalleAsync(id);
             if (ruta == null)
@@ -161,7 +174,7 @@ namespace AQUA_CORE.Controllers
                 return NotFound();
             }
 
-            var rutaDetalle = await _repositoriosituacion.ObtenerDetalleAsync(id);
+            var rutaDetalle = await _repositoriosituacion.ObtenerDetalleV(id);
 
             if (rutaDetalle == null)
             {

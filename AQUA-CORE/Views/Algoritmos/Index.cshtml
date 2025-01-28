@@ -1,6 +1,6 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
 
-    @model IEnumerable<AQUA_CORE.Models.Algoritmos>
+    @model IEnumerable<AQUA_CORE.ViewsModels.ValgoritmoEstToma>
 
     @{
         ViewData["Title"] = "Index";
@@ -49,23 +49,23 @@
                             <tr>
                               
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.Descrip)
+                                    @Html.DisplayFor(modelItem => item.Clave)
                                 </td>
                                 <td>
                                     @Html.DisplayFor(modelItem => item.Accion)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.nodemeses)
+                                    @Html.DisplayFor(modelItem => item.NodeMeses)
                                 </td>
 
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.cambiarestadoa)
+                                    @Html.DisplayFor(modelItem => item.EstadoToma)
                                 </td>
 
                                 <td style="margin-bottom: 15px;">
-                                    <a asp-action="Editar" asp-route-id="@item.clave" class="btn btn-outline-primary">Editar</a> |
-                                    <a asp-action="Detalles" asp-route-id="@item.clave" class="btn btn-outline-secondary">Detalles</a> |
-                                    <a asp-action="Eliminar" asp-route-id="@item.clave" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                                    <a asp-action="Editar" asp-route-id="@item.Clave" class="btn btn-outline-primary">Editar</a> |
+                                    <a asp-action="Detalles" asp-route-id="@item.Clave" class="btn btn-outline-secondary">Detalles</a> |
+                                    <a asp-action="Eliminar" asp-route-id="@item.Clave" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                                 </td>
 
                             </tr>

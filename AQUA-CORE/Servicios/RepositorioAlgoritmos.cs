@@ -1,4 +1,5 @@
 ﻿using AQUA_CORE.Models;
+using AQUA_CORE.ViewsModels;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using MySqlConnector;
@@ -15,9 +16,12 @@ namespace AQUA_CORE.Servicios
     {
         Task CrearAsync(Algoritmos objAlgoritmos);
         Task<IEnumerable<Algoritmos>> ObtenerListado();
+        Task<IEnumerable<ValgoritmoEstToma>> ObtenerListadoV();
 
-        Task ModificarAsync(Algoritmos objAlgoritmos);
+
+            Task ModificarAsync(Algoritmos objAlgoritmos);
         Task<Algoritmos> ObtenerDetalleAsync(string idAlgoritmos);
+        Task<ValgoritmoEstToma> ObtenerDetalleV(int clave);
         Task EliminarAsync(string id);
 
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Algoritmos> algoritmo, string nombreEmpresa);
@@ -83,6 +87,8 @@ namespace AQUA_CORE.Servicios
 
             return listado;
         }
+
+
 
         public async Task CrearAsync(Algoritmos objAlgoritmos)
         {
@@ -180,6 +186,101 @@ namespace AQUA_CORE.Servicios
             }
 
             return algoritmoDetalle;
+        }
+
+
+        public async Task<ValgoritmoEstToma> ObtenerDetalleV(int clave)
+        {
+            ValgoritmoEstToma detalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM valgoritmo_esttoma WHERE Clave = @Clave";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Clave", clave);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                detalle = new ValgoritmoEstToma
+                                {
+                                    Clave = reader.GetInt32("Clave"),
+                                    Algoritmo = reader.GetString("Algoritmo"),
+                                    Accion = reader.IsDBNull(reader.GetOrdinal("Accion"))
+                                        ? null : reader.GetString("Accion"),
+                                    NodeMeses = reader.GetInt32("nodemeses"),
+                                    IDEstadoToma = reader.GetInt32("IDEstadoToma"),
+                                    EstadoToma = reader.IsDBNull(reader.GetOrdinal("EstadoToma"))
+                                        ? null : reader.GetString("EstadoToma"),
+                                    CFondo = reader.IsDBNull(reader.GetOrdinal("C_Fondo"))
+                                        ? null : reader.GetString("C_Fondo")
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al obtener el detalle con clave {clave}: {ex.Message}");
+            }
+
+            return detalle;
+        }
+
+        public async Task<IEnumerable<ValgoritmoEstToma>> ObtenerListadoV()
+        {
+            List<ValgoritmoEstToma> listado = new List<ValgoritmoEstToma>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM valgoritmo_esttoma";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                var item = new ValgoritmoEstToma
+                                {
+                                    Clave = reader.GetInt32("Clave"),
+                                    Algoritmo = reader.GetString("Algoritmo"),
+                                    Accion = reader.IsDBNull(reader.GetOrdinal("Accion"))
+                                        ? null : reader.GetString("Accion"),
+                                    NodeMeses = reader.GetInt32("nodemeses"),
+                                    IDEstadoToma = reader.GetInt32("IDEstadoToma"),
+                                    EstadoToma = reader.IsDBNull(reader.GetOrdinal("EstadoToma"))
+                                        ? null : reader.GetString("EstadoToma"),
+                                    CFondo = reader.IsDBNull(reader.GetOrdinal("C_Fondo"))
+                                        ? null : reader.GetString("C_Fondo")
+                                };
+
+                                listado.Add(item);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al obtener el listado: {ex.Message}");
+            }
+
+            return listado;
         }
 
         public async Task EliminarAsync(string clave)

@@ -1,5 +1,6 @@
 ﻿//REPOSITORIO COMUNIDAD
 using AQUA_CORE.Models;
+using AQUA_CORE.ViewsModels;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using MySqlConnector;
@@ -17,8 +18,9 @@ namespace AQUA_CORE.Servicios
 
         Task ModificarAsync(CSituacion objSituacion);
         Task<CSituacion> ObtenerDetalleAsync(int idSituacion);
+        Task<VsituacionAlgoritmo> ObtenerDetalleV(int clave);
         Task EliminarAsync(int idSituacion);
-
+        Task<IEnumerable<VsituacionAlgoritmo>> ObtenerListadoV();
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CSituacion> situaciones, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -62,10 +64,8 @@ namespace AQUA_CORE.Servicios
                                     Letra = (string)reader["Letra"],
                                     Situacion = (string)reader["Situacion"],
                                     Algoritmo = (int)reader["Algoritmo"],
-                                    Tipo = Enum.TryParse<TipoEnum>(reader["Tipo"].ToString(), out TipoEnum tipoResult)
-                                                               ? tipoResult
-                                             : TipoEnum.Medición  
-
+                                    Tipo = (reader["Tipo"].ToString())
+                                                            
 
                                 };
 
@@ -85,7 +85,112 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
-        public async Task CrearAsync(CSituacion objComunidades)
+
+
+        public async Task<IEnumerable<VsituacionAlgoritmo>> ObtenerListadoV()
+        {
+            List<VsituacionAlgoritmo> listado = new List<VsituacionAlgoritmo>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vsituacion_algoritmo order by letra"; // Consulta a la vista
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                VsituacionAlgoritmo objVsituacion = new VsituacionAlgoritmo
+                                {
+                                    Clave = reader.GetInt32("Clave"),
+                                    Letra = reader.GetString("Letra"),
+                                    Situacion = reader.GetString("Situacion"),
+                                    IDAlgoritmo = reader.GetInt32("IDAlgoritmo"),
+                                    Tipo = reader.GetString("Tipo"),
+                                    Algoritmo = reader.IsDBNull(reader.GetOrdinal("Algoritmo"))
+                                        ? null : reader.GetString("Algoritmo"),
+                                    Accion = reader.IsDBNull(reader.GetOrdinal("Accion"))
+                                        ? null : reader.GetString("Accion"),
+                                    NodeMeses = reader.GetInt32("NodeMeses"),
+                                    IDEstadoToma = reader.GetInt32("IDEstadoToma"),
+                                    EstadoToma = reader.IsDBNull(reader.GetOrdinal("EstadoToma"))
+                                        ? null : reader.GetString("EstadoToma"),
+                                  
+                                  
+                                };
+
+                                listado.Add(objVsituacion);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al obtener el listado de vsituacion_algoritmo: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        public async Task<VsituacionAlgoritmo> ObtenerDetalleV(int clave)
+        {
+            VsituacionAlgoritmo detalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vsituacion_algoritmo WHERE Clave = @Clave";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Clave", clave);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                detalle = new VsituacionAlgoritmo
+                                {
+                                    Clave = reader.GetInt32("Clave"),
+                                    Letra = reader.GetString("Letra"),
+                                    Situacion = reader.GetString("Situacion"),
+                                    IDAlgoritmo = reader.GetInt32("IDAlgoritmo"),
+                                    Tipo = reader.GetString("Tipo"),
+                                    Algoritmo = reader.IsDBNull(reader.GetOrdinal("Algoritmo"))
+                                        ? null : reader.GetString("Algoritmo"),
+                                    Accion = reader.IsDBNull(reader.GetOrdinal("Accion"))
+                                        ? null : reader.GetString("Accion"),
+                                    NodeMeses = reader.GetInt32("NodeMeses"),
+                                    IDEstadoToma = reader.GetInt32("IDEstadoToma"),
+                                    EstadoToma = reader.IsDBNull(reader.GetOrdinal("EstadoToma"))
+                                        ? null : reader.GetString("EstadoToma"),
+                                  
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al obtener el detalle de vsituacion_algoritmo con clave {clave}: {ex.Message}");
+            }
+
+            return detalle;
+        }
+
+        public async Task CrearAsync(CSituacion objsituacion)
         {
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
@@ -97,10 +202,10 @@ namespace AQUA_CORE.Servicios
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
                     //Reemplazar con el modelo recibido de acuerdo al caso
-                    insertCommand.Parameters.AddWithValue("@Situacion", objComunidades.Situacion);
-                    insertCommand.Parameters.AddWithValue("@Algoritmo", objComunidades.Algoritmo);
-                    insertCommand.Parameters.AddWithValue("@Tipo", objComunidades.Tipo);
-                    insertCommand.Parameters.AddWithValue("@Letra", objComunidades.Letra);
+                    insertCommand.Parameters.AddWithValue("@Situacion", objsituacion.Situacion);
+                    insertCommand.Parameters.AddWithValue("@Algoritmo", objsituacion.Algoritmo);
+                    insertCommand.Parameters.AddWithValue("@Tipo", objsituacion.Tipo);
+                    insertCommand.Parameters.AddWithValue("@Letra", objsituacion.Letra);
 
                     await insertCommand.ExecuteNonQueryAsync();
                 }
@@ -115,17 +220,17 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE  situacion SET Situacion = @Value2, Algoritmo = @Value3, Tipo = @Value4, Letra= @Value5 WHERE Clave = @Value1";
+                    string updateQuery = "UPDATE  situacion SET Situacion = @situacion, Algoritmo = @Algoritmo, Tipo = @Tipo, Letra= @Letra WHERE Clave = @Value1";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
 
                         updateCommand.Parameters.AddWithValue("@Value1", objComunidades.Clave);
-                        updateCommand.Parameters.AddWithValue("@Value2", objComunidades.Situacion);
-                        updateCommand.Parameters.AddWithValue("@Value3", objComunidades.Algoritmo);
-                        updateCommand.Parameters.AddWithValue("@Value4", objComunidades.Tipo);
-                        updateCommand.Parameters.AddWithValue("@Value5", objComunidades.Letra);
+                        updateCommand.Parameters.AddWithValue("@situacion", objComunidades.Situacion);
+                        updateCommand.Parameters.AddWithValue("@Algoritmo", objComunidades.Algoritmo);
+                        updateCommand.Parameters.AddWithValue("@Tipo", objComunidades.Tipo);
+                        updateCommand.Parameters.AddWithValue("@Letra", objComunidades.Letra);
 
 
                         await updateCommand.ExecuteNonQueryAsync();
@@ -165,9 +270,8 @@ namespace AQUA_CORE.Servicios
                                     Letra = (string)reader["Letra"],
                                     Situacion = (string)reader["Situacion"],
                                     Algoritmo = (int)reader["Algoritmo"],
-                                    Tipo = Enum.TryParse<TipoEnum>(reader["Tipo"].ToString(), out TipoEnum tipoResult)
-       ? tipoResult
-       : TipoEnum.Medición
+                                    Tipo =(string) reader["Tipo"].ToString()
+       
                                 };
                             }
                         }
