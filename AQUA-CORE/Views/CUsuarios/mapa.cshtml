@@ -1,89 +1,288 @@
-﻿
- @using Microsoft.AspNetCore.Identity
-@using AQUA_CORE.Models.Administracion
-
-@inject UserManager<UsuarioCore> UserManager
-@inject SignInManager<UsuarioCore> SignInManager
-
-@{
-    var usuarios = await UserManager.GetUserAsync(User); // Obtiene el usuario autenticado
-    ViewData["Title"] = "Cartas con Lista de Opciones";
-}
-
-<!DOCTYPE html>
-<html lang="en">
+﻿<!DOCTYPE html>
+<html lang="es">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <title>@ViewData["Title"] - AQUA CORE</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactividad de tarjetas</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Estilo para las tarjetas y su comportamiento */
+        .card-body {
+            display: none;
+        }
+
+        /* Al hacer hover sobre la tarjeta se muestran las opciones */
+        .card:hover .card-body {
+            display: block;
+        }
+
+        /* Distribución horizontal en dos líneas */
+        .card-deck {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .card {
+            width: 48%; /* Ancho de cada tarjeta */
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .list-group-item {
+            cursor: pointer;
+        }
+
+        /* Estilos adicionales para mostrar las marcas */
+        .checked {
+            background: url('https://upload.wikimedia.org/wikipedia/commons/4/49/Checkmark.svg') no-repeat center center;
+            background-size: 20px;
+        }
+
+        .unchecked {
+            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Red_X.svg/1024px-Red_X.svg.png') no-repeat center center;
+            background-size: 20px;
+        }
+    </style>
 </head>
 <body>
     <div class="container mt-5">
-        <h2 class="text-center">@ViewData["Title"]</h2>
         <div class="row">
-            <!-- Carta 1 -->
-            <div class="col-md-4 mb-4">
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">Título Carta 1</h5>
-                        <p class="card-text">Selecciona las opciones:</p>
-                        <ul class="list-group">
-                            @for (int i = 1; i <= 10; i++)
-                            {
+            <!-- Línea 1: Tarjetas 1 a 5 -->
+            <div class="col-md-12 d-flex justify-content-between">
+                <!-- Tarjeta 1: ADMINISTRACION -->
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">ADMINISTRACION</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Selecciona las opciones:</p>
+                            <ul class="list-group">
                                 <li class="list-group-item d-flex align-items-center">
-                                    <input type="checkbox" class="form-check-input me-2" id="option1_@i" name="option1_@i">
-                                    <label for="option1_@i" class="form-check-label">Opción @i</label>
+                                    <input type="checkbox" class="form-check-input me-2" id="administracion_option1" name="administracion_option1" onclick="toggleCheckbox(this)">
+                                    <label for="administracion_option1" class="form-check-label">Clientes</label>
                                 </li>
-                            }
-                        </ul>
-                        <button class="btn btn-primary mt-3 w-100">Realizar Acción</button>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="administracion_option2" name="administracion_option2" onclick="toggleCheckbox(this)">
+                                    <label for="administracion_option2" class="form-check-label">Cargos</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="administracion_option3" name="administracion_option3" onclick="toggleCheckbox(this)">
+                                    <label for="administracion_option3" class="form-check-label">Reportes</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="administracion_option4" name="administracion_option4" onclick="toggleCheckbox(this)">
+                                    <label for="administracion_option4" class="form-check-label">Lista de Cargos</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="administracion_option5" name="administracion_option5" onclick="toggleCheckbox(this)">
+                                    <label for="administracion_option5" class="form-check-label">Cartera Vacía</label>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: CATALOGOS -->
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">CATALOGOS</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Selecciona las opciones:</p>
+                            <ul class="list-group">
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="catalogos_option1" name="catalogos_option1" onclick="toggleCheckbox(this)">
+                                    <label for="catalogos_option1" class="form-check-label">Clientes</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="catalogos_option2" name="catalogos_option2" onclick="toggleCheckbox(this)">
+                                    <label for="catalogos_option2" class="form-check-label">Cargos</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="catalogos_option3" name="catalogos_option3" onclick="toggleCheckbox(this)">
+                                    <label for="catalogos_option3" class="form-check-label">Reportes</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="catalogos_option4" name="catalogos_option4" onclick="toggleCheckbox(this)">
+                                    <label for="catalogos_option4" class="form-check-label">Lista de Cargos</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="catalogos_option5" name="catalogos_option5" onclick="toggleCheckbox(this)">
+                                    <label for="catalogos_option5" class="form-check-label">Cartera Vacía</label>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: ALMACENES -->
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">ALMACENES</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Selecciona las opciones:</p>
+                            <ul class="list-group">
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="almacenes_option1" name="almacenes_option1" onclick="toggleCheckbox(this)">
+                                    <label for="almacenes_option1" class="form-check-label">Clientes</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="almacenes_option2" name="almacenes_option2" onclick="toggleCheckbox(this)">
+                                    <label for="almacenes_option2" class="form-check-label">Cargos</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="almacenes_option3" name="almacenes_option3" onclick="toggleCheckbox(this)">
+                                    <label for="almacenes_option3" class="form-check-label">Reportes</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="almacenes_option4" name="almacenes_option4" onclick="toggleCheckbox(this)">
+                                    <label for="almacenes_option4" class="form-check-label">Lista de Cargos</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="almacenes_option5" name="almacenes_option5" onclick="toggleCheckbox(this)">
+                                    <label for="almacenes_option5" class="form-check-label">Cartera Vacía</label>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
-            <!-- Carta 2 -->
-            <div class="col-md-4 mb-4">
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">Título Carta 2</h5>
-                        <p class="card-text">Selecciona las opciones:</p>
-                        <ul class="list-group">
-                            @for (int i = 1; i <= 10; i++)
-                            {
+
+            <!-- Línea 2: Tarjetas 6 a 10 -->
+            <div class="col-md-12 d-flex justify-content-between">
+                <!-- Tarjeta 4: COMPRAS -->
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">COMPRAS</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Selecciona las opciones:</p>
+                            <ul class="list-group">
                                 <li class="list-group-item d-flex align-items-center">
-                                    <input type="checkbox" class="form-check-input me-2" id="option2_@i" name="option2_@i">
-                                    <label for="option2_@i" class="form-check-label">Opción @i</label>
+                                    <input type="checkbox" class="form-check-input me-2" id="compras_option1" name="compras_option1" onclick="toggleCheckbox(this)">
+                                    <label for="compras_option1" class="form-check-label">Clientes</label>
                                 </li>
-                            }
-                        </ul>
-                        <button class="btn btn-primary mt-3 w-100">Realizar Acción</button>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="compras_option2" name="compras_option2" onclick="toggleCheckbox(this)">
+                                    <label for="compras_option2" class="form-check-label">Cargos</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="compras_option3" name="compras_option3" onclick="toggleCheckbox(this)">
+                                    <label for="compras_option3" class="form-check-label">Reportes</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="compras_option4" name="compras_option4" onclick="toggleCheckbox(this)">
+                                    <label for="compras_option4" class="form-check-label">Lista de Cargos</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="compras_option5" name="compras_option5" onclick="toggleCheckbox(this)">
+                                    <label for="compras_option5" class="form-check-label">Cartera Vacía</label>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <!-- Carta 3 -->
-            <div class="col-md-4 mb-4">
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">Título Carta 3</h5>
-                        <p class="card-text">Selecciona las opciones:</p>
-                        <ul class="list-group">
-                            @for (int i = 1; i <= 10; i++)
-                            {
+
+                <!-- Tarjeta 5: VENTANA -->
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">VENTANA</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Selecciona las opciones:</p>
+                            <ul class="list-group">
                                 <li class="list-group-item d-flex align-items-center">
-                                    <input type="checkbox" class="form-check-input me-2" id="option3_@i" name="option3_@i">
-                                    <label for="option3_@i" class="form-check-label">Opción @i</label>
+                                    <input type="checkbox" class="form-check-input me-2" id="ventana_option1" name="ventana_option1" onclick="toggleCheckbox(this)">
+                                    <label for="ventana_option1" class="form-check-label">Clientes</label>
                                 </li>
-                            }
-                        </ul>
-                        <button class="btn btn-primary mt-3 w-100">Realizar Acción</button>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="ventana_option2" name="ventana_option2" onclick="toggleCheckbox(this)">
+                                    <label for="ventana_option2" class="form-check-label">Cargos</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="ventana_option3" name="ventana_option3" onclick="toggleCheckbox(this)">
+                                    <label for="ventana_option3" class="form-check-label">Reportes</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="ventana_option4" name="ventana_option4" onclick="toggleCheckbox(this)">
+                                    <label for="ventana_option4" class="form-check-label">Lista de Cargos</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="ventana_option5" name="ventana_option5" onclick="toggleCheckbox(this)">
+                                    <label for="ventana_option5" class="form-check-label">Cartera Vacía</label>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">VENTANA</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Selecciona las opciones:</p>
+                            <ul class="list-group">
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="ventana_option1" name="ventana_option1" onclick="toggleCheckbox(this)">
+                                    <label for="ventana_option1" class="form-check-label">Clientes</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="ventana_option2" name="ventana_option2" onclick="toggleCheckbox(this)">
+                                    <label for="ventana_option2" class="form-check-label">Cargos</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="ventana_option3" name="ventana_option3" onclick="toggleCheckbox(this)">
+                                    <label for="ventana_option3" class="form-check-label">Reportes</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="ventana_option4" name="ventana_option4" onclick="toggleCheckbox(this)">
+                                    <label for="ventana_option4" class="form-check-label">Lista de Cargos</label>
+                                </li>
+                                <li class="list-group-item d-flex align-items-center">
+                                    <input type="checkbox" class="form-check-input me-2" id="ventana_option5" name="ventana_option5" onclick="toggleCheckbox(this)">
+                                    <label for="ventana_option5" class="form-check-label">Cartera Vacía</label>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Función para alternar entre palomita (check) y tache (cross) en los checkboxes
+        function toggleCheckbox(checkbox) {
+            if (checkbox.dataset.clicks === undefined) {
+                checkbox.dataset.clicks = 0; // inicializamos el contador de clics si no existe
+            }
+
+            // Incrementar el contador de clics
+            checkbox.dataset.clicks++;
+
+            if (checkbox.dataset.clicks == 1) {
+                checkbox.classList.add('checked');
+                checkbox.classList.remove('unchecked');
+            } else if (checkbox.dataset.clicks == 2) {
+                checkbox.classList.add('unchecked');
+                checkbox.classList.remove('checked');
+                checkbox.dataset.clicks = 0; // resetear después del segundo clic
+            }
+        }
+    </script>
 </body>
 </html>
