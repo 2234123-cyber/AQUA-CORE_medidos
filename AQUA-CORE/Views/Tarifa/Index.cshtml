@@ -1,6 +1,6 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
 
-    @model IEnumerable<AQUA_CORE.Models.VistaTarifa>
+    @model IEnumerable<AQUA_CORE.Models.VTarifa>
 
     @{
         ViewData["Title"] = "Index";
@@ -30,19 +30,19 @@
 
 
                             <th scope="col" style="margin-bottom: 10px;">
-                                Consumo Minimo
+                               Tipo Tarifa
                             </th>
                             <th scope="col" style="margin-bottom: 10px;">
-                                Medido
+                                Tipo Usuario
                             </th>
                             <th scope="col" style="margin-bottom: 10px;">
-                                Memoria
+                                Modo de Cobro Alcantarillado
                             </th>
                             <th scope="col" style="margin-bottom: 10px;">
-                                Recargos
+                                Modo de cobro Saneamiento
                             </th>
                             <th scope="col" style="margin-bottom: 10px;">
-                                Porcentaje Recargo
+                              alerta de captura
                             </th>
                             <th scope="col" style="margin-bottom: 10px;">
                                 Tipo Usuario
@@ -51,71 +51,21 @@
                                 Alerta Captura
                             </th>
                             <th scope="col" style="margin-bottom: 10px;">
-                                Alcantarillado
+                               IVA al Consumo
                             </th>
                             <th scope="col" style="margin-bottom: 10px;">
-                                Alcantarillado Por Porcentaje
+                               IVA AL alcantarillado
                             </th>
                             <th scope="col" style="margin-bottom: 10px;">
-                                Porcentaje Alcantarillado
+                                IVA AL saneamiento
                             </th>
                             <th scope="col" style="margin-bottom: 10px;">
-                                Alcantarillado por Cuota
+                                Con Memoria
                             </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                Alcantarillado Cuota
-                            </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                Saneamiento
-                            </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                Saneamiento Porcentaje
-                            </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                Porcentaje Saneamiento
-                            </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                Saneamiento por Cuota
-                            </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                Saneamiento Cuota
-                            </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                Recargos Consumo
-                            </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                Recargos Todo
-                            </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                IVA
-                            </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                Porcentaje Iva
-                            </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                IVA Consumo
-                            </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                IVA Alcantarillado
-                            </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                IVA Saneamiento
-                            </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                IVA Recargo
-                            </th>
+                           
 
 
-                            <th scope="col" style="margin-bottom: 10px;">
-                                UMA Agua
-                            </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                UMA Drenaje
-                            </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                UMA Saneamiento
-                            </th>
-
+                       
                             <th></th>
                         </tr>
                     </thead>
@@ -126,101 +76,54 @@
 
 
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.descripcion_Tarifa)
+                                    @Html.DisplayFor(modelItem => item.DescripcionTarifa)
                                 </td>
 
 
+                                
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.consumo_minimo)
+                                    @Html.DisplayFor(modelItem => item.TipoTarifa)
+                                </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.TipoUsuario)
+                                    </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ModoCobroAlcantarillado)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.medido)
+                                    @Html.DisplayFor(modelItem => item.ModoCobroSaneamiento)
+                                </td>
+                             
+                              
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.AlertaDeCaptura)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.Memoria)
+                                    @Html.DisplayFor(modelItem => item.IVAAlConsumo)
+                                </td>
+                              
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.IVAAlcantarillado)
+                                </td>
+                               
+                                
+                               
+                             
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.IVAASaneamiento)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.recargos)
+                                    @Html.DisplayFor(modelItem => item.ConMemoria)
                                 </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.Porcentaje_Recargo)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.Tipo_Usuario)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.Alerta_Captura)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.alcantarillado)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.alcantarillado_pporcentaje)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.Porcentaje_Alcantarillado)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.alcantarillado_porcuota)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.alcantarillado_cuota)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.saneamiento)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.saneamiento_pporcentaje)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.Porcentaje_Saneamiento)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.saneamiento_pcuota)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.saneamiento_cuota)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.recargos_consumo)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.recargos_todo)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.IVA)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.Porcentaje_Iva)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.iva_consumo)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.iva_alcantarillado)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.iva_saneamiento)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.iva_recargo)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.v_uma_agua)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.v_uma_drenaje)
-                                </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.v_uma_saneamiento)
-                                </td>
+                           
+                                
 
 
                                     <td>
                                         <div style="display: flex; gap: 10px;">
-                                            <a asp-action="Editar" asp-route-id="@item.id_tarifa" class="btn btn-outline-primary">Editar</a>
-                                            <a asp-action="Detalles" asp-route-id="@item.id_tarifa" class="btn btn-outline-secondary">Detalles</a>
-                                            <a asp-action="Eliminar" asp-route-id="@item.id_tarifa" class="btn btn-outline-danger">Eliminar</a>
+                                            <a asp-action="Editar" asp-route-id="@item.TarifaId" class="btn btn-outline-primary">Editar</a>
+                                            <a asp-action="Detalles" asp-route-id="@item.TarifaId" class="btn btn-outline-secondary">Detalles</a>
+                                            <a asp-action="Eliminar" asp-route-id="@item.TarifaId" class="btn btn-outline-danger">Eliminar</a>
                                         </div>
                                     </td>
 

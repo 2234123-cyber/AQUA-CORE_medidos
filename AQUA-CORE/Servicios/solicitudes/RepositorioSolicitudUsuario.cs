@@ -28,6 +28,8 @@ namespace AQUA_CORE.Servicios.solicitudes
         Task<List<vsolicitudusuario>> ObtenerListadovfechasyestado(DateTime fechainicio, DateTime fechafinal, string estado);
 
         Task<Solicitud> ObtenerDetalleAsync(int IDSolicitud);
+
+        Task<vsolicitudusuario> ObtenerDetallevAsync(int IDSolicitud);
         Task ModificarAsync(Solicitud solicitud);
         Task EliminarAsync(int IDSolicitud);
         Task<IEnumerable<SelectListItem>> ObtenerComboSolicitudesAsync(int IDSolicitud);
@@ -399,6 +401,102 @@ namespace AQUA_CORE.Servicios.solicitudes
                                     latitud = (decimal)reader["latitud"],
                                     longitud = (decimal)reader["longitud"]
 
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener detalle de la solicitud: {ex.Message}");
+            }
+
+            return solicitudDetalle;
+        }
+        public async Task<vsolicitudusuario> ObtenerDetallevAsync(int IDSolicitud)
+        {
+            vsolicitudusuario solicitudDetalle = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM vsolicitudusuario WHERE IDSolicitud = @IDSolicitud";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@IDSolicitud", IDSolicitud);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                solicitudDetalle = new vsolicitudusuario
+                                {
+                                    IDSolicitud = (int)reader["IDSolicitud"],
+                                    Nombre = reader["Nombre"] as string,
+                                    SolicitadoPor = reader["SolicitadoPor"] as string,
+                                    Parentesco = reader["Parentesco"] as string,
+                                    IDComunidad = (int)reader["IDComunidad"],
+                                    Comunidad = reader["Comunidad"] as string,
+                                    IDEstadoPredio = (int)reader["IDEstadoPredio"],
+                                    EstadoPredio = reader["EstadoPredio"] as string,
+                                    IDTipoUsuario = (int)reader["IDTipoUsuario"],
+                                    TipoUsuario = reader["TipoUsuario"] as string,
+                                    IDTipoContrato = (int)reader["IDTipoContrato"],
+                                    TipoContrato = reader["TipoContrato"] as string,
+                                    Referencias = reader["Referencias"] as string,
+                                    Fecha = (DateTime)reader["Fecha"],
+                                    FechaCompromiso = (DateTime)reader["FechaCompromiso"],
+                                    IDRegimenFiscal = (int)reader["IDRegimenFiscal"],
+                                    RegimenFiscal = reader["RegimenFiscal"] as string,
+                                    NombrePropietario = reader["NombrePropietario"] as string,
+                                    id_calle = (int)reader["id_calle"],
+                                    Calle = reader["Calle"] as string,
+                                    NoExt = reader["NoExt"] as string,
+                                    NoInt = reader["NoInt"] as string,
+                                    IDColonia = (int)reader["IDColonia"],
+                                    NombreAsentamiento = reader["NombreAsentamiento"] as string,
+                                    IDMunicipio = (int)reader["IDMunicipio"],
+                                    Municipio = reader["Municipio"] as string,
+                                    CP = reader["CP"] as string,
+                                    IDEstado = (int)reader["IDEstado"],
+                                    Estado = reader["Estado"] as string,
+                                    IDPais = (int)reader["IDPais"],
+                                    Pais = reader["Pais"] as string,
+                                    IDMoneda = (int)reader["IDMoneda"],
+                                    Moneda = reader["Moneda"] as string,
+                                    IDFormaPago = (int)reader["IDFormaPago"],
+                                    ClaveFormaPago = reader["ClaveFormaPago"] as string,
+                                    FormaPago = reader["FormaPago"] as string,
+                                    IDMetodoPago = (int)reader["IDMetodoPago"],
+                                    ClaveMetodoPago = reader["ClaveMetodoPago"] as string,
+                                    MetodoPago = reader["MetodoPago"] as string,
+                                    IDUsoCFDI = (int)reader["IDUsoCFDI"],
+                                    ClaveCFDI = reader["ClaveCFDI"] as string,
+                                    UsoCFDI = reader["UsoCFDI"] as string,
+                                    Status = reader["Status"] as string,
+                                    IDCondicionesPago = (int)reader["IDCondicionesPago"],
+                                    ClaveCondicionesPago = reader["ClaveCondicionesPago"] as string,
+                                    Condiciones = reader["Condiciones"] as string,
+                                    Telefonouno = reader["Telefonouno"] as string,
+                                    Telefonodos = reader["Telefonodos"] as string,
+                                    RFC = reader["RFC"] as string,
+                           
+                                   
+                                    idregion = (int)reader["idregion"],
+                                    Region = reader["Region"] as string,
+                                    id_ruta = (int)reader["id_ruta"],
+                                    Ruta = reader["Ruta"] as string,
+                                    Manzana = (int)reader["Manzana"],
+                                    Lote = (int)reader["Lote"],
+                                    Ubicacion = reader["Ubicacion"] as string,
+                                    latitud = (decimal)reader["latitud"],
+                                    longitud = (decimal)reader["longitud"],
+                                    ID_Factibilidades = reader["ID_Factibilidades"] as int?
                                 };
                             }
                         }
