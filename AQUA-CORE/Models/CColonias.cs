@@ -11,7 +11,7 @@ public partial class CColonias
     public int IDColonia { get; set; }
 
     [Required(ErrorMessage = "El campo Código de la Colonia es requerido")]
-    public string C_Colonia { get; set; } = null!;
+    public string C_Colonia { get; set; } 
 
     [Required(ErrorMessage = "El campo Código Postal es requerido")]
     public string C_CodigoPostal { get; set; } = null!;
