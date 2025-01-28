@@ -14,5 +14,5 @@ public partial class CTipocontrato
     public string ClaveTipoContrato { get; set; }
 
     [Required(ErrorMessage = "El campo Descripción es requerido")]
-    public string Descripcion { get; set; } = null!;
+    public string Descripcion { get; set; }
 }

@@ -11,8 +11,8 @@ public partial class CUsocfdi
     public int IDUsoCFDI { get; set; }
 
     [Required(ErrorMessage = "El campo Clave CFDI es requerido")]
-    public string ClaveCFDI { get; set; } = null!;
+    public string ClaveCFDI { get; set; } 
 
     [Required(ErrorMessage = "El campo Descripción es requerido")]
-    public string Descripcion { get; set; } = null!;
+    public string Descripcion { get; set; } 
 }

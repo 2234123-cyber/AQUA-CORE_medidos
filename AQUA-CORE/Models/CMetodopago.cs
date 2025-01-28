@@ -7,7 +7,7 @@ public partial class CMetodopago
 {
     public int IDMetodoPago { get; set; }
 
-    public string ClaveMetodoPago { get; set; } = null!;
+    public string ClaveMetodoPago { get; set; } 
 
     public string Descripcion { get; set; } = null!;
 }

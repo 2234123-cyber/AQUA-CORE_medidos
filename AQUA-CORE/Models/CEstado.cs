@@ -11,7 +11,7 @@ public partial class CEstado
     public int IDEstado { get; set; }
 
     [Required(ErrorMessage = "El campo Estado es requerido")]
-    public string c_estado { get; set; } = null!;
+    public string c_estado { get; set; } 
 
     [Required(ErrorMessage = "El campo ID País es requerido")]
     public string Estado { get; set; }

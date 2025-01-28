@@ -311,8 +311,8 @@ namespace AQUA_CORE.Servicios.solicitudes
                                     Telefonouno = reader["Telefonouno"] as string,
                                     Telefonodos = reader["Telefonodos"] as string,
                                     RFC = reader["RFC"] as string,
-                                    Tasa = reader["Tasa"] as string,
-                                    CuentaContable = reader["CuentaContable"] as string,
+                                 
+                                  
                                     Region = reader["Region"] as string,
                                     Ruta = reader["Ruta"] as string,
                                     Manzana = (int)reader["Manzana"],
@@ -389,7 +389,7 @@ namespace AQUA_CORE.Servicios.solicitudes
                                     Telefonodos = reader["Telefonodos"] as string,
                                     RFC = reader["RFC"] as string,
                                     IDTipoIVA = (int)reader["IDTipoIVA"],
-                                    cuentaContable = reader["CuentaContable"] as string,
+                                   
                                     IDUsoCFDI = (int)reader["IDUsoCFDI"],
                                     idregion = (int)reader["idregion"],
                                     id_ruta = (int)reader["id_ruta"],
@@ -422,8 +422,8 @@ namespace AQUA_CORE.Servicios.solicitudes
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = @"INSERT INTO solicitudusuario (SolicitadoPor, Parentesco, IDComunidad, IDEstadoPredio, IDTipoUsuario, IDTipoContrato, Referencias, Fecha, FechaCompromiso, IDRegimenFiscal, NombrePropietario, id_calle, NoExt, NoInt, IDColonia, IDMunicipio, CP, IDEstado, IDPais, IDMoneda, IDFormaPago, IDMetodoPago, Status, IDCondicionesPago, Telefonouno, Telefonodos, RFC, IDTipoIVA, CuentaContable, IDUsoCFDI, idregion, id_ruta, Manzana, Lote, Ubicacion, latitud, longitud) 
-                                 VALUES (@SolicitadoPor, @Parentesco, @IDComunidad, @IDEstadoPredio, @IDTipoUsuario, @IDTipoContrato, @Referencias, @Fecha, @FechaCompromiso, @IDRegimenFiscal, @NombrePropietario, @id_calle, @NoExt, @NoInt, @IDColonia, @IDMunicipio, @CP, @IDEstado, @IDPais, @IDMoneda, @IDFormaPago, @IDMetodoPago, @Status, @IDCondicionesPago, @Telefonouno, @Telefonodos, @RFC, @IDTipoIVA, @CuentaContable, @IDUsoCFDI, @idregion, @id_ruta, @Manzana, @Lote, @Ubicacion, @latitud, @longitud)";
+                    string insertQuery = @"INSERT INTO solicitudusuario (SolicitadoPor, Parentesco, IDComunidad, IDEstadoPredio, IDTipoUsuario, IDTipoContrato, Referencias, Fecha, FechaCompromiso, IDRegimenFiscal, NombrePropietario, id_calle, NoExt, NoInt, IDColonia, IDMunicipio, CP, IDEstado, IDPais, IDMoneda, IDFormaPago, IDMetodoPago, Status, IDCondicionesPago, Telefonouno, Telefonodos, RFC, IDTipoIVA, IDUsoCFDI, idregion, id_ruta, Manzana, Lote, Ubicacion, latitud, longitud) 
+                                 VALUES (@SolicitadoPor, @Parentesco, @IDComunidad, @IDEstadoPredio, @IDTipoUsuario, @IDTipoContrato, @Referencias, @Fecha, @FechaCompromiso, @IDRegimenFiscal, @NombrePropietario, @id_calle, @NoExt, @NoInt, @IDColonia, @IDMunicipio, @CP, @IDEstado, @IDPais, @IDMoneda, @IDFormaPago, @IDMetodoPago, @Status, @IDCondicionesPago, @Telefonouno, @Telefonodos, @RFC, @IDTipoIVA, @IDUsoCFDI, @idregion, @id_ruta, @Manzana, @Lote, @Ubicacion, @latitud, @longitud)";
 
                     solicitud.Fecha = DateTime.Now;
                     string cadenafecha = solicitud.Fecha.Year.ToString() + "/" + solicitud.Fecha.Month.ToString() + "/" + solicitud.Fecha.Day.ToString();
@@ -460,9 +460,9 @@ namespace AQUA_CORE.Servicios.solicitudes
                         insertCommand.Parameters.AddWithValue("@Telefonodos", solicitud.Telefonodos);
                         insertCommand.Parameters.AddWithValue("@RFC", solicitud.RFC);
                         insertCommand.Parameters.AddWithValue("@IDTipoIVA", solicitud.IDTipoIVA);
-                        insertCommand.Parameters.AddWithValue("@CuentaContable", solicitud.cuentaContable);
+                       
                         insertCommand.Parameters.AddWithValue("@IDUsoCFDI", solicitud.IDUsoCFDI);
-
+                       
                         insertCommand.Parameters.AddWithValue("@idregion", 0);  // Valor por defecto para idregion
                         insertCommand.Parameters.AddWithValue("@id_ruta", 0);  // Valor por defecto para id_ruta
                         insertCommand.Parameters.AddWithValue("@Manzana", "Desconocido");  // Valor por defecto para Manzana
@@ -489,7 +489,7 @@ namespace AQUA_CORE.Servicios.solicitudes
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE solicitudusuario SET SolicitadoPor = @SolicitadoPor, Parentesco = @Parentesco, IDComunidad = @IDComunidad, IDEstadoPredio = @IDEstadoPredio, IDTipoUsuario = @IDTipoUsuario, IDTipoContrato = @IDTipoContrato, Referencias = @Referencias, Fecha = @Fecha, FechaCompromiso = @FechaCompromiso, IDRegimenFiscal = @IDRegimenFiscal, NombrePropietario = @NombrePropietario, id_calle = @id_calle, NoExt = @NoExt, NoInt = @NoInt, IDColonia = @IDColonia, IDMunicipio = @IDMunicipio, CP = @CP, IDEstado = @IDEstado, IDPais = @IDPais, IDMoneda = @IDMoneda, IDFormaPago = @IDFormaPago, IDMetodoPago = @IDMetodoPago, Status = @Status, IDCondicionesPago = @IDCondicionesPago, Telefonouno = @Telefonouno, Telefonodos = @Telefonodos, RFC = @RFC, IDTipoIVA = @IDTipoIVA, CuentaContable = @CuentaContable, IDUsoCFDI = @IDUsoCFDI, latitud = @latitud, longitud = @longitud
+                    string updateQuery = @"UPDATE solicitudusuario SET SolicitadoPor = @SolicitadoPor, Parentesco = @Parentesco, IDComunidad = @IDComunidad, IDTipoUsuario = @IDTipoUsuario, IDTipoContrato = @IDTipoContrato, Referencias = @Referencias, Fecha = @Fecha, FechaCompromiso = @FechaCompromiso, IDRegimenFiscal = @IDRegimenFiscal, NombrePropietario = @NombrePropietario, id_calle = @id_calle, NoExt = @NoExt, NoInt = @NoInt, IDColonia = @IDColonia, IDMunicipio = @IDMunicipio, CP = @CP, IDEstado = @IDEstado, IDPais = @IDPais, IDMoneda = @IDMoneda, IDFormaPago = @IDFormaPago, IDMetodoPago = @IDMetodoPago, Status = @Status, IDCondicionesPago = @IDCondicionesPago, Telefonouno = @Telefonouno, Telefonodos = @Telefonodos, RFC = @RFC, IDTipoIVA = @IDTipoIVA,IDUsoCFDI = @IDUsoCFDI, latitud = @latitud, longitud = @longitud
                                        WHERE IDSolicitud = @IDSolicitud";
 
 
@@ -525,7 +525,7 @@ namespace AQUA_CORE.Servicios.solicitudes
                         updateCommand.Parameters.AddWithValue("@Telefonodos", solicitud.Telefonodos);
                         updateCommand.Parameters.AddWithValue("@RFC", solicitud.RFC);
                         updateCommand.Parameters.AddWithValue("@IDTipoIVA", solicitud.IDTipoIVA);
-                        updateCommand.Parameters.AddWithValue("@CuentaContable", solicitud.cuentaContable);
+                      
                         updateCommand.Parameters.AddWithValue("@IDUsoCFDI", solicitud.IDUsoCFDI);
                         updateCommand.Parameters.AddWithValue("@latitud", solicitud.latitud);
                         updateCommand.Parameters.AddWithValue("@longitud", solicitud.longitud);
@@ -848,7 +848,7 @@ namespace AQUA_CORE.Servicios.solicitudes
                                     Telefonodos = reader["Telefonodos"] as string,
                                     RFC = reader["RFC"] as string,
                                     Tasa = reader["Tasa"] as string,
-                                    CuentaContable = reader["CuentaContable"] as string,
+                                
                                     Region = reader["Region"] as string,
                                     Ruta = reader["Ruta"] as string,
                                     Manzana = (int)reader["Manzana"],
@@ -936,7 +936,7 @@ namespace AQUA_CORE.Servicios.solicitudes
                                     Telefonodos = reader["Telefonodos"] as string,
                                     RFC = reader["RFC"] as string,
                                     Tasa = reader["Tasa"] as string,
-                                    CuentaContable = reader["CuentaContable"] as string,
+                                   
                                     Region = reader["Region"] as string,
                                     Ruta = reader["Ruta"] as string,
                                     Manzana = (int)reader["Manzana"],

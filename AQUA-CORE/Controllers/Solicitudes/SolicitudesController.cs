@@ -370,6 +370,8 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
 
 
+
+
             ViewBag.metododepago = metododepago.Descripcion;
             ViewBag.formapago = formadepago.Descripcion;
             ViewBag.regimenfiscal = regimenfiscal.Descripcion;
@@ -413,6 +415,8 @@ namespace AQUA_CORE.Controllers.Solicitudes
             ViewBag.googlemapapikey = empresa.googlemapapikey;
 
             return View(solicitud);
+
+
         }
 
         // GET: Solicitudes/Delete/5

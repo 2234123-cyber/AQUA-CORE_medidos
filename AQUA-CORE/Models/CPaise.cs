@@ -12,8 +12,8 @@ public partial class CPaise
     public int IDPais { get; set; }
 
     [Required(ErrorMessage = "El campo Código es requerido")]
-    public string Codigo { get; set; } = null!;
+    public string Codigo { get; set; }    
 
     [Required(ErrorMessage = "El campo País es requerido")]
-    public string Pais { get; set; } = null!;
+    public string Pais { get; set; }
 }
