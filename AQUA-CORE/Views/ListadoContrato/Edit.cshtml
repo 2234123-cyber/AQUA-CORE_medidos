@@ -200,11 +200,11 @@
                         <span class="form-control">
                             @{
                                 var tarifas = ViewBag.IDTarifa as IEnumerable<AQUA_CORE.Models.CTarifa>;
-                                var tarifaSeleccionada = tarifas?.FirstOrDefault(t => t.id_tarifa == Model.IDTarifa);
+                                var tarifaSeleccionada = tarifas?.FirstOrDefault(t => t.Id == Model.IDTarifa);
 
                                 if (tarifaSeleccionada != null)
                                 {
-                                    @tarifaSeleccionada.descripcion_Tarifa
+                                    @tarifaSeleccionada.Descripcion
                                 }
                                 else
                                 {

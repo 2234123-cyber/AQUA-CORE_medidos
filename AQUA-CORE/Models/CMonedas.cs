@@ -11,11 +11,11 @@ public partial class CMonedum
 
     [Required(ErrorMessage = "El campo Clave de Moneda es obligatorio.")]
     [MaxLength(3, ErrorMessage = "El campo Clave de Moneda no puede tener más de 3 caracteres.")] // Limita la longitud máxima del campo a 3 caracteres y establece un mensaje en caso de error
-    public string ClaveMoneda { get; set; } = null!;
+    public string ClaveMoneda { get; set; } 
 
     [Required(ErrorMessage = "El campo Descripción es obligatorio.")]
     [MaxLength(100, ErrorMessage = "El campo Descripción no puede tener más de 100 caracteres.")] // Limita la longitud máxima del campo a 100 caracteres y establece un mensaje en caso de error
-    public string Descripcion { get; set; } = null!;
+    public string Descripcion { get; set; } 
 
     [Required(ErrorMessage = "El campo Numero de Decimales es obligatorio.")]
     [Range(0, int.MaxValue, ErrorMessage = "El valor debe ser mayor o igual a cero")]

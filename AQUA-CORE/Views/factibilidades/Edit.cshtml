@@ -42,7 +42,7 @@
                 <select asp-for="ID_Tipo_Verificado" class="form-select" name="ID_Tipo_Verificado">
                     <option value="">Seleccione un tipo de verificado</option>
 
-                    @if (ViewBag.ID_Tipo_Verificado != null)
+                    @if (ViewBag.ID_Tipo_Verificado)
                     {
                         foreach (AQUA_CORE.Models.CTipoUsuario item in ViewBag.ID_Tipo_Verificado)
                         {

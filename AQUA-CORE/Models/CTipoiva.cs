@@ -13,5 +13,5 @@ public partial class CTipoiva
     public decimal Tasa { get; set; }
 
     [Required(ErrorMessage = "El campo Descripción es requerido")]
-    public string Descripcion { get; set; } = null!;
+    public string Descripcion { get; set; } 
 }

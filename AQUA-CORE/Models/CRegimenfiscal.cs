@@ -14,11 +14,11 @@ public partial class CRegimenfiscal
     public int ClaveRegimenFiscal { get; set; }
 
     [Required(ErrorMessage = "El campo Descripción es requerido")]
-    public string Descripcion { get; set; } = null!;
+    public string Descripcion { get; set; } 
 
     [Required(ErrorMessage = "El campo Aplicación Fisical es requerido")]
-    public string AplicaFisica { get; set; } = null!;
+    public string AplicaFisica { get; set; } 
 
     [Required(ErrorMessage = "El campo Aplicación Moral es requerido")]
-    public string AplicaMoral { get; set; } = null!;
+    public string AplicaMoral { get; set; }
 }

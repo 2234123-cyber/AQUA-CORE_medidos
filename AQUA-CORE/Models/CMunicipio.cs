@@ -11,7 +11,7 @@ public partial class CMunicipio
     public int IDMunicipio { get; set; }
 
     [Required(ErrorMessage = "El campo Clave del Municipio es requerido")]
-    public string C_Municipio { get; set; } = null!;
+    public string C_Municipio { get; set; }
 
     [Required(ErrorMessage = "El campo Clave del Estado es requerido")]
     public string C_Estado { get; set; }
@@ -27,7 +27,7 @@ public partial class vista_municipio
     public int IDMunicipio { get; set; }
 
     [Required(ErrorMessage = "El campo Clave del Municipio es requerido")]
-    public string C_Municipio { get; set; } = null!;
+    public string C_Municipio { get; set; } 
 
     [Required(ErrorMessage = "El campo Clave del Estado es requerido")]
     public string Estado { get; set; }

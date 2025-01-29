@@ -10,8 +10,8 @@ public partial class CFormapago
     public int IDFormaPago { get; set; }
 
     [Required(ErrorMessage = "El campo Clave de Forma de Pago es requerido")]
-    public string ClaveFormaPago { get; set; } = null!;
+    public string ClaveFormaPago { get; set; } 
 
     [Required(ErrorMessage = "El campo Descripción es requerido")]
-    public string Descripcion { get; set; } = null!;
+    public string Descripcion { get; set; } 
 }

@@ -152,7 +152,7 @@ namespace AQUA_CORE.Controllers.Padron
             var listaGiro = await _repositorioGiro.ObtenerListado();
             ViewBag.IDGiro = listaGiro;
 
-            var listaTarifa = await _repositorioTarifa.ObtenerListado();
+            var listaTarifa = await _repositorioTarifa.ObtenerListadoAsync();
             ViewBag.IDTarifa = listaTarifa;
 
             var materialcalle = await _repositorioMCalle.ObtenerListado();
@@ -387,10 +387,10 @@ namespace AQUA_CORE.Controllers.Padron
                 var usuario = await _repositorioUsuario.ObtenerDetalleAsync(Id);
 
                 
-                var cuotas = await _repositorioTarifa.ObtenerListado();
+                var cuotas = await _repositorioTarifa.ObtenerListadoAsync();
 
-                var otarifa = await _repositorioTarifa.ObtenerDetalleAsynci(usuario.IDTarifa);
-                var descripcion = otarifa.descripcion_Tarifa;
+                var otarifa = await _repositorioTarifa.ObtenerDetalleAsync(usuario.IDTarifa);
+                var descripcion = otarifa.Descripcion;
 
                 ViewBag.Tarifas = cuotas;
                 ViewBag.Descripcion = descripcion;
@@ -487,7 +487,7 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.IDMunicipio = await _repositorioMunicipio.ObtenerListado();
             ViewBag.IDEstado = await _repositorioEstados.ObtenerListado();
             ViewBag.IDPais = await _repositorioPaises.ObtenerListado();
-            ViewBag.IDTarifa = await _repositorioTarifa.ObtenerListado();
+            ViewBag.IDTarifa = await _repositorioTarifa.ObtenerListadoAsync();
             ViewBag.IDGiro = await _repositorioGiro.ObtenerListado();
             ViewBag.IDMatcalle = await _repositorioMCalle.ObtenerListado();
             ViewBag.IDMatbanqueta = await _RepositorioMBanqueta.ObtenerListado();
@@ -511,7 +511,7 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.IDMunicipio = await _repositorioMunicipio.ObtenerListado();
             ViewBag.IDEstado = await _repositorioEstados.ObtenerListado();
             ViewBag.IDPais = await _repositorioPaises.ObtenerListado();
-            ViewBag.IDTarifa = await _repositorioTarifa.ObtenerListado();
+            ViewBag.IDTarifa = await _repositorioTarifa.ObtenerListadoAsync();
             ViewBag.IDGiro = await _repositorioGiro.ObtenerListado();
             ViewBag.IDMatcalle = await _repositorioMCalle.ObtenerListado();
             ViewBag.IDMatbanqueta = await _RepositorioMBanqueta.ObtenerListado();
@@ -568,7 +568,7 @@ namespace AQUA_CORE.Controllers.Padron
             var municipio = await _repositorioMunicipio.ObtenerDetalleAsync(usuarioDetalle.IDMunicipio);
             var estado = await _repositorioEstados.ObtenerDetalleAsync(usuarioDetalle.IDEstado);
             var pais = await _repositorioPaises.ObtenerDetalleAsync(usuarioDetalle.IDPais);
-            var tarifa = await _repositorioTarifa.ObtenerDetalleAsynci(usuarioDetalle.IDTarifa);
+            var tarifa = await _repositorioTarifa.ObtenerDetalleAsync(usuarioDetalle.IDTarifa);
             var giro = await _repositorioGiro.ObtenerDetalleAsync(usuarioDetalle.IDGiro);
             var mcalle = await _repositorioMCalle.ObtenerDetalleAsync(usuarioDetalle.IDMatcalle);
             var banqueta = await _RepositorioMBanqueta.ObtenerDetalleAsync(usuarioDetalle.IDMatbanqueta);
@@ -583,7 +583,7 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.Municipio = municipio.Descripcion;
             ViewBag.Estado = estado.Estado;
             ViewBag.Pais = pais.Pais;
-            ViewBag.Tarifa = tarifa.descripcion_Tarifa;
+            ViewBag.Tarifa = tarifa.Descripcion;
             ViewBag.Giro = giro.codgir;
             ViewBag.MCalle = mcalle.material;
             ViewBag.MBanqueta = banqueta.material;

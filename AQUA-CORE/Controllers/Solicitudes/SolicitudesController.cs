@@ -348,62 +348,13 @@ namespace AQUA_CORE.Controllers.Solicitudes
         [HttpGet]
         public async Task<IActionResult> Details(int id)
         {
-            var solicitud = await _repositorioSolicitud.ObtenerDetalleAsync(id);
-
-            var metododepago = await _repositorioMetodoPago.ObtenerDetalleAsync(solicitud.IDMetodoPago);
-            var formadepago = await _repositorioFormaPago.ObtenerDetalleAsync(solicitud.IDFormaPago);
-            var regimenfiscal = await _repositorioRegimenFiscal.ObtenerDetalleAsync(solicitud.IDRegimenFiscal);
-            var estados = await _repositorioEstados.ObtenerDetalleAsync(solicitud.IDEstado);
-            var moneda = await _repositorioMoneda.ObtenerDetalleAsync(solicitud.IDMoneda);
-            var condicionesdepago = await _repositorioCondicionesPago.ObtenerDetalleAsync(solicitud.IDCondicionesPago);
-            var IVA = await _repositorioTipoIva.ObtenerDetalleAsync(solicitud.IDTipoIVA);
-            var pais = await _repositorioPaises.ObtenerDetalleAsync(solicitud.IDPais);
-            var colonia = await _repositorioColonias.ObtenerDetalleAsync(solicitud.IDColonia);
-            var municipio = await _repositorioMunicipio.ObtenerDetalleAsync(solicitud.IDMunicipio);
-            var tipousuario = await _repositoriotipousuario.ObtenerDetalleAsync(solicitud.IDTipoUsuario);
-            var tipocontrato = await _repositoriotipocontrato.ObtenerDetalleAsync(solicitud.IDTipoContrato);
-            var comunidad = await _repositoriocomunidades.ObtenerDetalleAsync(solicitud.IDComunidad);
-            var estadopredio = await _repositorioestadoredio.ObtenerDetalleAsync(solicitud.IDEstadoPredio);
-            var Region = await _repositorioregion.ObtenerDetalleAsync(solicitud.idregion);
-            var Ruta = await _repositoriorutas.ObtenerDetalleAsync(solicitud.id_ruta);
-            var calle = await _repositoriocalle.ObtenerDetalleAsync(solicitud.id_calle);
+            var solicitud = await _repositorioSolicitud.ObtenerDetallevAsync(id);
 
 
 
-            ViewBag.metododepago = metododepago.Descripcion;
-            ViewBag.formapago = formadepago.Descripcion;
-            ViewBag.regimenfiscal = regimenfiscal.Descripcion;
-            ViewBag.estados = estados.Estado;
-            ViewBag.moneda = moneda.ClaveMoneda;
-            ViewBag.condicionesdepago = condicionesdepago.Descripcion;
-            ViewBag.IVA = IVA.Descripcion;
-            ViewBag.pais = pais.Pais;
-            ViewBag.colonia = colonia.NomAsentamiento;
-            ViewBag.municipio = municipio.Descripcion;
-            ViewBag.tipousuario = tipousuario.Descripcion;
-            ViewBag.tipocontrato = tipocontrato.Descripcion;
-            ViewBag.comunidad = comunidad.comunidad;
-            ViewBag.estadopredio = estadopredio.Descripcion;
-            if (Region == null)
-            {
-                ViewBag.Region = "";
-            }
-            else
-            {
-                ViewBag.Region = Region.Region;
-            }
-            if (Ruta == null)
-            {
-                ViewBag.Ruta = "";
-            }
-            else
-            {
-                ViewBag.Ruta = Ruta.Ruta;
-            }
 
 
-            ViewBag.calle = calle.Nombre;
-            ViewData["calle2"] = calle.Nombre;
+
 
             if (solicitud == null)
             {
@@ -413,6 +364,8 @@ namespace AQUA_CORE.Controllers.Solicitudes
             ViewBag.googlemapapikey = empresa.googlemapapikey;
 
             return View(solicitud);
+
+
         }
 
         // GET: Solicitudes/Delete/5
