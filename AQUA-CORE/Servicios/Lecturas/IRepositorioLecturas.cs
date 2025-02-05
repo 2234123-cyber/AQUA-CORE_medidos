@@ -27,6 +27,7 @@ namespace AQUA_CORE.Servicio.Lecturas
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
 
+        Task<bool> ActualizarLecturaAsync(lecturas objLectura);
     }
 
     public class RepositorioLecturas : IRepositorioLecturas
@@ -437,11 +438,70 @@ namespace AQUA_CORE.Servicio.Lecturas
         }
 
 
+        public async Task<bool> ActualizarLecturaAsync(lecturas objLectura)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
 
+                    // Consulta SQL para actualizar la lectura
+                    string updateQuery = @"UPDATE Lecturas 
+                                       SET Cuenta = @Cuenta, 
+                                           Comunidad = @Comunidad, 
+                                           Colonia = @Colonia, 
+                                           Tarifa = @Tarifa, 
+                                           An_per = @An_per, 
+                                           Mes = @Mes, 
+                                           Lectura_anterior = @Lectura_anterior, 
+                                           Lectura_actual = @Lectura_actual, 
+                                           Consumom3 = @Consumom3, 
+                                           SituacionPadron = @SituacionPadron, 
+                                           SituacionHidrometro = @SituacionHidrometro, 
+                                           SituacionMedicion = @SituacionMedicion, 
+                                           Monto = @Monto 
+                                       WHERE Id = @Id";
 
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        // Agregar los parámetros
+                        updateCommand.Parameters.AddWithValue("@Id", objLectura.Id);
+                        updateCommand.Parameters.AddWithValue("@Cuenta", objLectura.Cuenta); // Aquí asumo que el nombre en el modelo es 'NumeroCuenta'
+                        updateCommand.Parameters.AddWithValue("@Comunidad", objLectura.Comunidad);
+                        updateCommand.Parameters.AddWithValue("@Colonia", objLectura.Colonia);
+                        updateCommand.Parameters.AddWithValue("@Tarifa", objLectura.Tarifa);
+                        updateCommand.Parameters.AddWithValue("@An_per", objLectura.An_per);
+                        updateCommand.Parameters.AddWithValue("@Mes", objLectura.Mes);
+                        updateCommand.Parameters.AddWithValue("@Lectura_anterior", objLectura.Lectura_anterior);
+                        updateCommand.Parameters.AddWithValue("@Lectura_actual", objLectura.Lectura_actual);
+                        updateCommand.Parameters.AddWithValue("@Consumom3", objLectura.Consumom3);
+                        updateCommand.Parameters.AddWithValue("@SituacionPadron", objLectura.SituacionPadron);
+                        updateCommand.Parameters.AddWithValue("@SituacionHidrometro", objLectura.SituacionHidrometro);
+                        updateCommand.Parameters.AddWithValue("@SituacionMedicion", objLectura.SituacionMedicion);
+                        updateCommand.Parameters.AddWithValue("@Monto", objLectura.Monto);
+
+                        // Ejecutar la actualización en la base de datos
+                        var result = await updateCommand.ExecuteNonQueryAsync();
+
+                        // Si la actualización fue exitosa (se modificaron filas)
+                        return result > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al actualizar la Lectura: {ex.Message}");
+                return false;
+            }
+        }
     }
 
+
+
 }
+
+
 
 
 

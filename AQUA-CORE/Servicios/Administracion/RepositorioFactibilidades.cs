@@ -144,7 +144,7 @@ namespace AQUA_CORE.Servicios.Administracion
 
         public async Task<IEnumerable<vfactibilidades>> ObtenerListadoAsyncv()
         {
-            List<vfactibilidades> listado = new List<vfactibilidades>();
+             List<vfactibilidades> listado = new List<vfactibilidades>();
 
             try
             {
