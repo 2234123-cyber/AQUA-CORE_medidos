@@ -1,0 +1,98 @@
+﻿@model AQUA_CORE.Models.Lecturas.lecturas
+
+@{
+    ViewData["Title"] = "Crear Lectura";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="Cuenta">Cuenta</label>
+        <input asp-for="Cuenta" class="form-control" required />
+        <span asp-validation-for="Cuenta" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Comunidad">Comunidad</label>
+        <input asp-for="Comunidad" class="form-control" required />
+        <span asp-validation-for="Comunidad" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Colonia">Colonia</label>
+        <input asp-for="Colonia" class="form-control" required />
+        <span asp-validation-for="Colonia" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Tarifa">Tarifa</label>
+        <input asp-for="Tarifa" class="form-control" required />
+        <span asp-validation-for="Tarifa" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="An_per">Año/Periodo</label>
+        <input asp-for="An_per" class="form-control" required />
+        <span asp-validation-for="An_per" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Mes">Mes</label>
+        <input asp-for="Mes" class="form-control" required />
+        <span asp-validation-for="Mes" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Lectura_anterior">Lectura Anterior</label>
+        <input asp-for="Lectura_anterior" class="form-control" required />
+        <span asp-validation-for="Lectura_anterior" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Lectura_actual">Lectura Actual</label>
+        <input asp-for="Lectura_actual" class="form-control" required />
+        <span asp-validation-for="Lectura_actual" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Consumom3">Consumo en m³</label>
+        <input asp-for="Consumom3" class="form-control" required />
+        <span asp-validation-for="Consumom3" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="SituacionPadron">Situación Padrón</label>
+        <input asp-for="SituacionPadron" class="form-control" required />
+        <span asp-validation-for="SituacionPadron" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="SituacionHidrometro">Situación Hidrómetro</label>
+        <input asp-for="SituacionHidrometro" class="form-control" required />
+        <span asp-validation-for="SituacionHidrometro" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="SituacionMedicion">Situación Medición</label>
+        <input asp-for="SituacionMedicion" class="form-control" required />
+        <span asp-validation-for="SituacionMedicion" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Monto">Monto</label>
+        <input asp-for="Monto" class="form-control" required />
+        <span asp-validation-for="Monto" class="text-danger"></span>
+    </div>
+
+    <!-- Botón para enviar el formulario -->
+    <button type="submit" class="btn btn-primary">Guardar Lectura</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
