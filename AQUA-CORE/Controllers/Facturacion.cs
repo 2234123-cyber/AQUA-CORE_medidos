@@ -1,10 +1,23 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using AQUA_CORE.Models.Lecturas;
+using AQUA_CORE.Servicio.Lecturas;
+using AQUA_CORE.Servicios;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AQUA_CORE.Controllers
 {
+ 
     public class Facturacion : Controller
     {
+
+        private readonly IRepositorioLecturas _repositoriolecturas;
+
+        public Facturacion(IRepositorioLecturas repositoriolecturas)
+        {
+            _repositoriolecturas = repositoriolecturas;
+        }
+
+
         // GET: Facturacion
         public ActionResult Index()
         {
@@ -79,5 +92,38 @@ namespace AQUA_CORE.Controllers
                 return View();
             }
         }
+
+
+       
+           
+         
+
+
+
+            [HttpPost]
+            public async Task<IActionResult> Edit(lecturas lectura)
+            {
+                if (ModelState.IsValid)
+                {
+                    // Actualizar la lectura en el repositorio
+                    var resultado = await _repositoriolecturas.ActualizarLecturaAsync(lectura);
+
+                    if (resultado)
+                    {
+                        // Redirigir al índice después de guardar los cambios
+                        return RedirectToAction(nameof(Index));
+                    }
+                    else
+                    {
+                        ModelState.AddModelError(string.Empty, "No se pudo actualizar la lectura.");
+                    }
+                }
+
+                // Si el modelo no es válido, regresa a la vista de edición
+                return View(lectura);
+            }
+        }
     }
-}
+
+
+

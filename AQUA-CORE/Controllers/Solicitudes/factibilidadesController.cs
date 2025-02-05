@@ -119,14 +119,14 @@ namespace YourNamespace.Controllers
             var factibilidad = await _repositorioFactibilidad.ObtenerListadoAsyncv();
 
             int pageSize = 10;
-            int pageNumber = page ?? 1;
+                int pageNumber = page ?? 1;
 
-            var pagedfactibilidad = factibilidad
+             var pagedfactibilidad = factibilidad
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .ToList();
 
-            ViewBag.CurrentPage = pageNumber;
+                                               ViewBag.CurrentPage = pageNumber;
             ViewBag.TotalPages = (int)Math.Ceiling(factibilidad.Count() / (double)pageSize);
 
             return View(pagedfactibilidad);
