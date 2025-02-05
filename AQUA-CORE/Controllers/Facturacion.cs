@@ -18,14 +18,7 @@ namespace AQUA_CORE.Controllers
         }
 
 
-        private readonly IRepositorioLecturas _repositorioLecturas;
-
-        // Constructor: Inyectar el repositorio
-        public Facturacion(IRepositorioLecturas repositorioLecturas)
-        {
-            _repositorioLecturas = repositorioLecturas;
-        }
-
+       
         // GET: Facturacion
         public ActionResult Index()
         {
@@ -35,7 +28,7 @@ namespace AQUA_CORE.Controllers
         // GET: Facturacion/Details/5
         public ActionResult Details(int id)
         {
-            var lectura = _repositorioLecturas.ObtenerDetalleAsync(id); // Asegúrate de tener este método en tu repositorio
+            var lectura = _repositoriolecturas.ObtenerDetalleAsync(id); // Asegúrate de tener este método en tu repositorio
             if (lectura == null)
             {
                 return NotFound();
@@ -58,7 +51,7 @@ namespace AQUA_CORE.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    await _repositorioLecturas.CrearAsync(objLectura);
+                    await _repositoriolecturas.CrearAsync(objLectura);
                     return RedirectToAction(nameof(Index));
                 }
                 return View(objLectura); // Retorna la vista con los errores de validación
@@ -74,7 +67,7 @@ namespace AQUA_CORE.Controllers
         // GET: Facturacion/Edit/5
         public ActionResult Edit(int id)
         {
-            var lectura = _repositorioLecturas.ObtenerDetalleAsync(id); // Asegúrate de tener este método
+            var lectura = _repositoriolecturas.ObtenerDetalleAsync(id); // Asegúrate de tener este método
             if (lectura == null)
             {
                 return NotFound();
@@ -91,7 +84,7 @@ namespace AQUA_CORE.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    await _repositorioLecturas.ModificarAsync( objLectura); // Asegúrate de tener este método en el repositorio
+                    await _repositoriolecturas.ModificarAsync( objLectura); // Asegúrate de tener este método en el repositorio
                     return RedirectToAction(nameof(Index));
                 }
                 return View(objLectura);
@@ -107,7 +100,7 @@ namespace AQUA_CORE.Controllers
         // GET: Facturacion/Delete/5
         public ActionResult Delete(int id)
         {
-            var lectura = _repositorioLecturas.ObtenerDetalleAsync(id); // Asegúrate de tener este método
+            var lectura = _repositoriolecturas.ObtenerDetalleAsync(id); // Asegúrate de tener este método
             if (lectura == null)
             {
                 return NotFound();
@@ -122,7 +115,7 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
-                await _repositorioLecturas.EliminarAsync(id); // Asegúrate de tener este método en el repositorio
+                await _repositoriolecturas.EliminarAsync(id); // Asegúrate de tener este método en el repositorio
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
