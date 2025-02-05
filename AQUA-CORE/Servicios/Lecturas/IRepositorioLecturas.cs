@@ -49,7 +49,7 @@ namespace AQUA_CORE.Servicio.Lecturas
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM Lecturas"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM lecturas"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -101,7 +101,7 @@ namespace AQUA_CORE.Servicio.Lecturas
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO Lecturas ( Id, Cuenta, Comunidad, Colonia,Tarifa,An_per,Mes,Lectura_anterior,Lectura_actual,Consumom3,SituacionPadron,SituacionHidrometro,SituacionMedicion,Monto) VALUES ( @Id,  @Cuenta,  @Comunidad,  @Colonia, @Tarifa, @An_per, @Mes, @Lectura_anterior, @Lectura_actual, @Consumom3, @SituacionPadron, @SituacionHidrometro, @SituacionMedicion, @Monto)";
+                string insertQuery = "INSERT INTO lecturas ( Id, Cuenta, Comunidad, Colonia,Tarifa,An_per,Mes,Lectura_anterior,Lectura_actual,Consumom3,SituacionPadron,SituacionHidrometro,SituacionMedicion,Monto) VALUES ( @Id,  @Cuenta,  @Comunidad,  @Colonia, @Tarifa, @An_per, @Mes, @Lectura_anterior, @Lectura_actual, @Consumom3, @SituacionPadron, @SituacionHidrometro, @SituacionMedicion, @Monto)";
                 // Agregar @values según sea el caso
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
@@ -138,7 +138,7 @@ namespace AQUA_CORE.Servicio.Lecturas
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE Lecturas SET  ( Id =@Id, Cuenta = @Cuenta, Comunidad = @Comunidad, Colonia = @Colonia,Tarifa = @Tarifa,An_per = @An_per,Mes = @Mes,Lectura_anterior = @Lectura_anterior,Lectura_actual = @Lectura_actual,Consumom3 = @Consumom3,SituacionPadron = @SituacionPadron,SituacionHidrometro = @SituacionHidrometro,SituacionMedicion = @SituacionMedicion,Monto = @Monto)";
+                    string updateQuery = "UPDATE lecturas SET  ( Id =@Id, Cuenta = @Cuenta, Comunidad = @Comunidad, Colonia = @Colonia,Tarifa = @Tarifa,An_per = @An_per,Mes = @Mes,Lectura_anterior = @Lectura_anterior,Lectura_actual = @Lectura_actual,Consumom3 = @Consumom3,SituacionPadron = @SituacionPadron,SituacionHidrometro = @SituacionHidrometro,SituacionMedicion = @SituacionMedicion,Monto = @Monto)";
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -181,7 +181,7 @@ namespace AQUA_CORE.Servicio.Lecturas
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM Lecturas WHERE Id =@Id, Cuenta = @Cuenta, Comunidad = @Comunidad, Colonia = @Colonia,Tarifa = @Tarifa,An_per = @An_per,Mes = @Mes,Lectura_anterior = @Lectura_anterior,Lectura_actual = @Lectura_actual,Consumom3 = @Consumom3,SituacionPadron = @SituacionPadron,SituacionHidrometro = @SituacionHidrometro,SituacionMedicion = @SituacionMedicion,Monto = @Monto ";
+                    string selectQuery = "SELECT * FROM lecturas WHERE Id =@Id, Cuenta = @Cuenta, Comunidad = @Comunidad, Colonia = @Colonia,Tarifa = @Tarifa,An_per = @An_per,Mes = @Mes,Lectura_anterior = @Lectura_anterior,Lectura_actual = @Lectura_actual,Consumom3 = @Consumom3,SituacionPadron = @SituacionPadron,SituacionHidrometro = @SituacionHidrometro,SituacionMedicion = @SituacionMedicion,Monto = @Monto ";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -230,7 +230,7 @@ namespace AQUA_CORE.Servicio.Lecturas
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM Lecturas WHEREId =@Id, Cuenta = @Cuenta, Comunidad = @Comunidad, Colonia = @Colonia,Tarifa = @Tarifa,An_per = @An_per,Mes = @Mes,Lectura_anterior = @Lectura_anterior,Lectura_actual = @Lectura_actual,Consumom3 = @Consumom3,SituacionPadron = @SituacionPadron,SituacionHidrometro = @SituacionHidrometro,SituacionMedicion = @SituacionMedicion,Monto = @Monto ";
+                    string deleteQuery = "DELETE FROM lecturas WHEREId =@Id, Cuenta = @Cuenta, Comunidad = @Comunidad, Colonia = @Colonia,Tarifa = @Tarifa,An_per = @An_per,Mes = @Mes,Lectura_anterior = @Lectura_anterior,Lectura_actual = @Lectura_actual,Consumom3 = @Consumom3,SituacionPadron = @SituacionPadron,SituacionHidrometro = @SituacionHidrometro,SituacionMedicion = @SituacionMedicion,Monto = @Monto ";
                    
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))

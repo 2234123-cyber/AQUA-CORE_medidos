@@ -6,93 +6,114 @@
 
 <h2>@ViewData["Title"]</h2>
 
-
-<form asp-action="Create" method="post">
-    <div class="form-group">
-        <label asp-for="Cuenta">Cuenta</label>
-        <input asp-for="Cuenta" class="form-control" required />
-        <span asp-validation-for="Cuenta" class="text-danger"></span>
+<div class="card">
+    <div class="card-header">
+        <h4>Formulario de Lectura</h4>
     </div>
+    <div class="card-body">
+        <form asp-action="Create" method="post" class="form">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="Cuenta" class="form-label">Cuenta</label>
+                        <input asp-for="Cuenta" class="form-control" placeholder="Ingrese número de cuenta" required />
+                        <span asp-validation-for="Cuenta" class="text-danger"></span>
+                    </div>
 
-    <div class="form-group">
-        <label asp-for="Comunidad">Comunidad</label>
-        <input asp-for="Comunidad" class="form-control" required />
-        <span asp-validation-for="Comunidad" class="text-danger"></span>
+                    <div class="form-group">
+                        <label asp-for="Comunidad" class="form-label">Comunidad</label>
+                        <input asp-for="Comunidad" class="form-control" placeholder="Ingrese comunidad" required />
+                        <span asp-validation-for="Comunidad" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Colonia" class="form-label">Colonia</label>
+                        <input asp-for="Colonia" class="form-control" placeholder="Ingrese colonia" required />
+                        <span asp-validation-for="Colonia" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Tarifa" class="form-label">Tarifa</label>
+                        <input asp-for="Tarifa" class="form-control" placeholder="Ingrese tarifa" required />
+                        <span asp-validation-for="Tarifa" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="An_per" class="form-label">Año/Periodo</label>
+                        <input asp-for="An_per" class="form-control" placeholder="Año y periodo" type="number" required />
+                        <span asp-validation-for="An_per" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="Mes" class="form-label">Mes</label>
+                        <select asp-for="Mes" class="form-control" required>
+                            <option value="">Seleccionar mes</option>
+                            <option value="1">Enero</option>
+                            <option value="2">Febrero</option>
+                            <option value="3">Marzo</option>
+                            <option value="4">Abril</option>
+                            <option value="5">Mayo</option>
+                            <option value="6">Junio</option>
+                            <option value="7">Julio</option>
+                            <option value="8">Agosto</option>
+                            <option value="9">Septiembre</option>
+                            <option value="10">Octubre</option>
+                            <option value="11">Noviembre</option>
+                            <option value="12">Diciembre</option>
+                        </select>
+                        <span asp-validation-for="Mes" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Lectura_anterior" class="form-label">Lectura Anterior</label>
+                        <input asp-for="Lectura_anterior" class="form-control" type="number" placeholder="Lectura anterior" required />
+                        <span asp-validation-for="Lectura_anterior" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Lectura_actual" class="form-label">Lectura Actual</label>
+                        <input asp-for="Lectura_actual" class="form-control" type="number" placeholder="Lectura actual" required />
+                        <span asp-validation-for="Lectura_actual" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Consumom3" class="form-label">Consumo en m³</label>
+                        <input asp-for="Consumom3" class="form-control" type="number" placeholder="Consumo en metros cúbicos" required />
+                        <span asp-validation-for="Consumom3" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="SituacionPadron" class="form-label">Situación Padrón</label>
+                        <input asp-for="SituacionPadron" class="form-control" placeholder="Situación en padrón" required />
+                        <span asp-validation-for="SituacionPadron" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="SituacionHidrometro" class="form-label">Situación Hidrómetro</label>
+                        <input asp-for="SituacionHidrometro" class="form-control" placeholder="Situación del hidrómetro" required />
+                        <span asp-validation-for="SituacionHidrometro" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="SituacionMedicion" class="form-label">Situación Medición</label>
+                        <input asp-for="SituacionMedicion" class="form-control" placeholder="Situación de medición" required />
+                        <span asp-validation-for="SituacionMedicion" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Monto" class="form-label">Monto</label>
+                        <input asp-for="Monto" class="form-control" type="number" placeholder="Monto a pagar" required />
+                        <span asp-validation-for="Monto" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group text-center">
+                <button type="submit" class="btn btn-primary btn-lg">Guardar Lectura</button>
+                <a href="@Url.Action("Index")" class="btn btn-secondary btn-lg">Regresar al Índice</a>
+            </div>
+        </form>
     </div>
-
-    <div class="form-group">
-        <label asp-for="Colonia">Colonia</label>
-        <input asp-for="Colonia" class="form-control" required />
-        <span asp-validation-for="Colonia" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="Tarifa">Tarifa</label>
-        <input asp-for="Tarifa" class="form-control" required />
-        <span asp-validation-for="Tarifa" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="An_per">Año/Periodo</label>
-        <input asp-for="An_per" class="form-control" required />
-        <span asp-validation-for="An_per" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="Mes">Mes</label>
-        <input asp-for="Mes" class="form-control" required />
-        <span asp-validation-for="Mes" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="Lectura_anterior">Lectura Anterior</label>
-        <input asp-for="Lectura_anterior" class="form-control" required />
-        <span asp-validation-for="Lectura_anterior" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="Lectura_actual">Lectura Actual</label>
-        <input asp-for="Lectura_actual" class="form-control" required />
-        <span asp-validation-for="Lectura_actual" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="Consumom3">Consumo en m³</label>
-        <input asp-for="Consumom3" class="form-control" required />
-        <span asp-validation-for="Consumom3" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="SituacionPadron">Situación Padrón</label>
-        <input asp-for="SituacionPadron" class="form-control" required />
-        <span asp-validation-for="SituacionPadron" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="SituacionHidrometro">Situación Hidrómetro</label>
-        <input asp-for="SituacionHidrometro" class="form-control" required />
-        <span asp-validation-for="SituacionHidrometro" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="SituacionMedicion">Situación Medición</label>
-        <input asp-for="SituacionMedicion" class="form-control" required />
-        <span asp-validation-for="SituacionMedicion" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="Monto">Monto</label>
-        <input asp-for="Monto" class="form-control" required />
-        <span asp-validation-for="Monto" class="text-danger"></span>
-    </div>
-
-    <!-- Botón para enviar el formulario -->
-    <button type="submit" class="btn btn-primary">Guardar Lectura</button>
-    <a href="@Url.Action("Index")" class="btn btn-secondary">Cancelar</a>
-</form>
-
-@section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
-}
+</div>
