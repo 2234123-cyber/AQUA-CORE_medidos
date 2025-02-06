@@ -1,4 +1,5 @@
-﻿using AQUA_CORE.Models.Lecturas;
+﻿using AQUA_CORE.Models.caja;
+using AQUA_CORE.Models.Lecturas;
 using AQUA_CORE.Servicio.Lecturas;
 using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Http;
@@ -18,7 +19,8 @@ namespace AQUA_CORE.Controllers
         }
 
 
-       
+        [HttpGet("Facturacion/Index")]
+
         // GET: Facturacion
         public ActionResult Index()
         {
@@ -126,37 +128,68 @@ namespace AQUA_CORE.Controllers
             }
         }
 
+        public async Task<IActionResult> ModificarLectura(int id)
+        {
+           
+            var resultado = await _repositoriolecturas.ObtenerDetalleAsync(id);
+
+            if (resultado == null)
+            {
+                return NotFound();
+            }
+
+           
+            return View(resultado);
+        }
 
        
-           
-         
-
-
-
-            [HttpPost]
-            public async Task<IActionResult> Edit(lecturas lectura)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ModificarLectura(int id, lecturas lectura)
+        {
+            try
             {
+               
+                if (id != lectura.Id)
+                {
+                    return NotFound();
+                }
+
+                // Validar el modelo de la vista
                 if (ModelState.IsValid)
                 {
-                    // Actualizar la lectura en el repositorio
-                    var resultado = await _repositoriolecturas.ActualizarLecturaAsync(lectura);
+                 
+                    bool actualizado = await _repositoriolecturas.ActualizarLecturaAsync(lectura);
 
-                    if (resultado)
+                    if (actualizado)
                     {
-                        // Redirigir al índice después de guardar los cambios
+                        // Si la actualización fue exitosa, redirigir a la lista de lecturas
                         return RedirectToAction(nameof(Index));
                     }
                     else
                     {
-                        ModelState.AddModelError(string.Empty, "No se pudo actualizar la lectura.");
+                        // Si no se pudo actualizar, mostrar un error en el modelo
+                        ModelState.AddModelError("", "No se pudo actualizar la lectura. Intente de nuevo.");
+                        return View(lectura);
                     }
                 }
 
-                // Si el modelo no es válido, regresa a la vista de edición
+              
+                return View(lectura);
+            }
+            catch (Exception ex)
+            {
+             
+                ModelState.AddModelError("", $"Error al editar la lectura: {ex.Message}");
                 return View(lectura);
             }
         }
+
+     
+       
     }
+}
+
 
 
 

@@ -2,7 +2,7 @@
 {
     public class lecturas
     {
-        public int Id { get; set; }
+        public int? Id { get; set; }
 
         public int Cuenta { get; set; }
 

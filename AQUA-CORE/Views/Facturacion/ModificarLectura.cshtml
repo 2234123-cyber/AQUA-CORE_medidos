@@ -1,0 +1,94 @@
+﻿<link rel="stylesheet" href="~/css/estilo.css">
+
+@model AQUA_CORE.Models.Lecturas.lecturas
+
+@{
+    ViewData["Title"] = "Modificar Lectura";
+    Layout = "~/Views/Shared/_layoutFacturacion.cshtml"; // Cambia a un layout específico si es necesario
+}
+
+<div style="margin-left:10px;margin-right:10px">
+    <div class="card-mt">
+        <div class="card-header">Modificar Lectura</div>
+        <div class="card-body">
+
+            <form method="post">
+                <fieldset>
+                    <legend>Información de la Lectura</legend>
+
+                    <div class="form-group">
+                        <label for="Cuenta">Cuenta:</label>
+                        <input type="text" id="Cuenta" name="Cuenta" value="@Model.Cuenta" required class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Comunidad">Comunidad:</label>
+                        <input type="text" id="Comunidad" name="Comunidad" value="@Model.Comunidad" required class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Colonia">Colonia:</label>
+                        <input type="number" id="Colonia" name="Colonia" value="@Model.Colonia" required class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Tarifa">Tarifa:</label>
+                        <input type="number" id="Tarifa" name="Tarifa" value="@Model.Tarifa" required class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="An_per">An_per:</label>
+                        <input type="number" id="An_per" name="An_per" value="@Model.An_per" required class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Mes">Mes:</label>
+                        <input type="number" id="Mes" name="Mes" value="@Model.Mes" required class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Lectura_anterior">Lectura Anterior:</label>
+                        <input type="number" id="Lectura_anterior" name="Lectura_anterior" value="@Model.Lectura_anterior" required class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Lectura_actual">Lectura Actual:</label>
+                        <input type="number" id="Lectura_actual" name="Lectura_actual" value="@Model.Lectura_actual" required class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Consumom3">Consumo m³:</label>
+                        <input type="number" id="Consumom3" name="Consumom3" value="@Model.Consumom3" required class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="SituacionPadron">Situación Padrón:</label>
+                        <input type="number" id="SituacionPadron" name="SituacionPadron" value="@Model.SituacionPadron" required class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="SituacionHidrometro">Situación Hidrómetro:</label>
+                        <input type="number" id="SituacionHidrometro" name="SituacionHidrometro" value="@Model.SituacionHidrometro" required class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="SituacionMedicion">Situación Medición:</label>
+                        <input type="number" id="SituacionMedicion" name="SituacionMedicion" value="@Model.SituacionMedicion" required class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Monto">Monto:</label>
+                        <input type="number" id="Monto" name="Monto" value="@Model.Monto" required class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </fieldset>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+

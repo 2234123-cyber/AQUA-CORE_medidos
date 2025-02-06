@@ -94,5 +94,14 @@
     <Folder Include="Servicios\Agua\" />
     <Folder Include="Servicios\caja\" />
     <Folder Include="Views\conceptos_ordenesserviciocontroller\" />
+    <Folder Include="Views\FactuLecu\" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <Content Update="Views\Facturacion\ModificarLectura.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
   </ItemGroup>
 </Project>

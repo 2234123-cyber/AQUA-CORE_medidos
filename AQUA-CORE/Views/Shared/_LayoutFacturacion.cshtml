@@ -48,8 +48,11 @@
                         <li class="nav-item">
                             <a class="nav-link" href="@Url.Action("Captura Individual")">Captura Individual</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Modificar Lectura ")">Modificar Lectura</a>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" asp-controller="Facturacion" asp-action="ModificarLectura" role="button">
+                                Modificar Lecturas
+                            </a>
+                            @* <a class="nav-link dropdown-toggle" href="~/SolicitudesController/Index" class="custom-btn btn-10">Solicitudes</a> *@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="@Url.Action("Eliminar Lectura")">Eliminar Lectura</a>
