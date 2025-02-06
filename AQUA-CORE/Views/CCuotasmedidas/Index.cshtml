@@ -1,0 +1,43 @@
+﻿@model IEnumerable<AQUA_CORE.Models.Padron.CCuotasmedidas>
+
+@{
+    ViewData["Title"] = "Cuotas Medidas";
+    Layout = "~/Views/Shared/Catalogos.cshtml";
+}
+
+<div style="margin-left:10px;margin-right:10px">
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    <div class="container mt-4">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Cuotas Medidas</h4>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Tarifa ID</th>
+                            <th>Periodo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var cuota in Model)
+                        {
+                            <tr>
+                                <td>@cuota.tarifa_id</td>
+                                <td>@cuota.periodo</td>
+                                <td>
+                                    <a href="@Url.Action("Details", new { id = cuota.id })" class="btn btn-info btn-sm">Detalles</a>
+                                    <a href="@Url.Action("Edit", new { id = cuota.id })" class="btn btn-warning btn-sm">Editar</a>
+                                    <a href="@Url.Action("Delete", new { id = cuota.id })" class="btn btn-danger btn-sm">Eliminar</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

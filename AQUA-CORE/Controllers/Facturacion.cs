@@ -22,14 +22,14 @@ namespace AQUA_CORE.Controllers
         // GET: Facturacion
         public async Task<ActionResult> Index()
         {
-            var lecturas = await _repositorioLecturas.ObtenerListado(); 
+            var lecturas = await _repositoriolecturas.ObtenerListado(); 
             return View(lecturas);
         }
 
         // GET: Facturacion/Details/5
         public async Task<ActionResult> Details(int id)
         {
-            var lectura = await _repositorioLecturas.ObtenerDetalleAsync(id);
+            var lectura = await _repositoriolecturas.ObtenerDetalleAsync(id);
             if (lectura == null)
             {
                 return NotFound();
@@ -67,7 +67,7 @@ namespace AQUA_CORE.Controllers
         // GET: Facturacion/Edit/5
         public async Task<ActionResult> Edit(int id)
         {
-            var lectura = _repositorioLecturas.ObtenerDetalleAsync(id); // Asegúrate de tener este método
+            var lectura = _repositoriolecturas.ObtenerDetalleAsync(id); // Asegúrate de tener este método
             if (lectura == null)
             {
                 return NotFound();
@@ -84,7 +84,7 @@ namespace AQUA_CORE.Controllers
             {
                 if (ModelState.IsValid)
                 {
-                    await _repositorioLecturas.ModificarAsync( objLectura); // Asegúrate de tener este método en el repositorio
+                    await _repositoriolecturas.ModificarAsync( objLectura); // Asegúrate de tener este método en el repositorio
                     return RedirectToAction(nameof(Index));
                 }
                 return View(objLectura);
@@ -99,7 +99,7 @@ namespace AQUA_CORE.Controllers
         // GET: Facturacion/Delete/5
         public async Task<ActionResult> Delete(int id)
         {
-            var lectura = _repositorioLecturas.ObtenerDetalleAsync(id); // Asegúrate de tener este método
+            var lectura = _repositoriolecturas.ObtenerDetalleAsync(id); // Asegúrate de tener este método
             if (lectura == null)
             {
                 return NotFound();
@@ -114,7 +114,7 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
-                await _repositorioLecturas.EliminarAsync(id); // Asegúrate de tener este método en el repositorio
+                await _repositoriolecturas.EliminarAsync(id); // Asegúrate de tener este método en el repositorio
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)

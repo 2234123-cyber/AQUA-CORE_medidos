@@ -153,6 +153,14 @@
                                     </a>
                                    }
 
+                                @if (Model.TipoTarifaId == 1)
+                                {
+                                    <a href="@Url.Action("Index", "CCuotasmedidas", new { id = @Model.Id, tipo="Tarifa Fija" })" class="btn btn-success btn-sm">
+                                        <i class="fa fa-archive me-2"></i> Tabla Cuotas Medidas
+                                    </a>
+                                }
+
+
                                     @if (Model.ModoCobroAlcantarilladoId==1 && Model.Alcantarillado)
                                    {
                                     <a href="@Url.Action("Cuotasfijasalcantarilladoindex", new { id = @Model.Id,  tipo="Alcantarillado" })" class="btn btn-success btn-sm">
