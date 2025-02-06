@@ -34,8 +34,8 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(_connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = @"INSERT INTO c_tarifas (descripcion, tipo_tarifa, tipo_usuario_id, alcantarillado, 
-                        modo_cobro_alcantarillado, saneamiento, modo_cobro_saneamiento, recargo, alertadecaptura, ivaaconsumo, 
+                    string query = @"INSERT INTO c_tarifas (descripcion, tipo_tarifa_id, tipo_usuario_id, alcantarillado, 
+                        modo_cobro_alcantarillado_id, saneamiento, modo_cobro_saneamiento_id, recargo, alertadecaptura, ivaaconsumo, 
                         ivaalcantarillado, ivaasaneamiento,ConMemoria) 
                         VALUES (@Descripcion, @TipoTarifa, @TipoUsuarioId, @Alcantarillado, 
                         @ModoCobroAlcantarillado, @Saneamiento, @ModoCobroSaneamiento, @Recargo, @AlertaDeCaptura, @IVAConsumo, 
@@ -44,12 +44,12 @@ namespace AQUA_CORE.Servicios
                     using (var command = new MySqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@Descripcion", objTarifa.Descripcion);
-                        command.Parameters.AddWithValue("@TipoTarifa", objTarifa.TipoTarifa);
+                        command.Parameters.AddWithValue("@TipoTarifa", objTarifa.TipoTarifaId);
                         command.Parameters.AddWithValue("@TipoUsuarioId", objTarifa.TipoUsuarioId);
                         command.Parameters.AddWithValue("@Alcantarillado", objTarifa.Alcantarillado);
-                        command.Parameters.AddWithValue("@ModoCobroAlcantarillado", objTarifa.ModoCobroAlcantarillado);
+                        command.Parameters.AddWithValue("@ModoCobroAlcantarillado", objTarifa.ModoCobroAlcantarilladoId);
                         command.Parameters.AddWithValue("@Saneamiento", objTarifa.Saneamiento);
-                        command.Parameters.AddWithValue("@ModoCobroSaneamiento", objTarifa.ModoCobroSaneamiento);
+                        command.Parameters.AddWithValue("@ModoCobroSaneamiento", objTarifa.ModoCobroSaneamientoId);
                         command.Parameters.AddWithValue("@Recargo", objTarifa.Recargo);
                         command.Parameters.AddWithValue("@AlertaDeCaptura", objTarifa.AlertaDeCaptura);
                         command.Parameters.AddWithValue("@IVAConsumo", objTarifa.IvaAlConsumo);
@@ -76,7 +76,7 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(_connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = "SELECT * FROM c_tarifas order by TipoTarifaId, TipoUsuarioId";
+                    string query = "SELECT * FROM c_tarifas ORDER by descripcion";
 
                     using (var command = new MySqlCommand(query, connection))
                     {
@@ -88,7 +88,7 @@ namespace AQUA_CORE.Servicios
                                 {
                                     Id = reader.GetInt32("id"),
                                     Descripcion = reader.GetString("descripcion"),
-                                    TipoTarifaId = reader.GetInt32("TipoTarifaId"),
+                                    TipoTarifaId = reader.GetInt32("Tipo_Tarifa_Id"),
                                     TipoUsuarioId = reader.GetInt32("tipo_usuario_id"),
                                     Alcantarillado = reader.GetBoolean("alcantarillado"),
                                    
@@ -99,7 +99,7 @@ namespace AQUA_CORE.Servicios
                                     IvaAlConsumo = reader.GetBoolean("ivaaconsumo"),
                                     IvaAlcantarillado = reader.GetBoolean("ivaalcantarillado"),
                                     IvaSaneamiento = reader.GetBoolean("ivaasaneamiento"),
-                                    ConMemoria = reader.GetBoolean("ConMemoria")
+                                    ConMemoria = reader.GetInt32("ConMemoria")
                                 });
                             }
                         }
@@ -147,7 +147,7 @@ namespace AQUA_CORE.Servicios
                                     IVAAlConsumo = reader.GetBoolean("IVAAlConsumo"),
                                     IVAAlcantarillado = reader.GetBoolean("IVAAlcantarillado"),
                                     IVAASaneamiento = reader.GetBoolean("IVAASaneamiento"),
-                                    ConMemoria = reader.GetBoolean("ConMemoria")
+                                    ConMemoria = reader.GetInt32("ConMemoria")
                                 });
                             }
                         }
@@ -185,18 +185,18 @@ namespace AQUA_CORE.Servicios
                                 {
                                     Id = reader.GetInt32("id"),
                                     Descripcion = reader.GetString("descripcion"),
-                                    TipoTarifaId = reader.GetInt32("TipoTarifaId"),
+                                    TipoTarifaId = reader.GetInt32("Tipo_Tarifa_Id"),
                                     TipoUsuarioId = reader.GetInt32("tipo_usuario_id"),
                                     Alcantarillado = reader.GetBoolean("alcantarillado"),
-
+                                    ModoCobroAlcantarilladoId = reader.GetInt32("modo_cobro_alcantarillado_id"),
                                     Saneamiento = reader.GetBoolean("saneamiento"),
-
+                                    ModoCobroSaneamientoId = reader.GetInt32("modo_cobro_saneamiento_id"),
                                     Recargo = reader.GetBoolean("recargo"),
                                     AlertaDeCaptura = reader.GetInt32("alertadecaptura"),
                                     IvaAlConsumo = reader.GetBoolean("ivaaconsumo"),
                                     IvaAlcantarillado = reader.GetBoolean("ivaalcantarillado"),
                                     IvaSaneamiento = reader.GetBoolean("ivaasaneamiento"),
-                                    ConMemoria = reader.GetBoolean("ConMemoria")
+                                    ConMemoria = reader.GetInt32("ConMemoria")
                                 };
                             }
                         }
@@ -246,7 +246,7 @@ namespace AQUA_CORE.Servicios
                                     IVAAlConsumo = reader.GetBoolean("IVAAlConsumo"),
                                     IVAAlcantarillado = reader.GetBoolean("IVAAlcantarillado"),
                                     IVAASaneamiento = reader.GetBoolean("IVAASaneamiento"),
-                                    ConMemoria = reader.GetBoolean("ConMemoria")
+                                    ConMemoria = reader.GetInt32("ConMemoria")
                                 };
                             }
                         }
@@ -268,25 +268,25 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(_connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = @"UPDATE c_tarifas SET descripcion = @Descripcion, tipo_tarifa = @TipoTarifa, 
+                    string query = @"UPDATE c_tarifas SET descripcion = @Descripcion, tipo_tarifa_id = @TipoTarifa, 
                         tipo_usuario_id = @TipoUsuarioId, alcantarillado = @Alcantarillado, 
-                        modo_cobro_alcantarillado = @ModoCobroAlcantarillado, saneamiento = @Saneamiento, 
-                        modo_cobro_saneamiento = @ModoCobroSaneamiento, recargo = @Recargo, 
+                        modo_cobro_alcantarillado_id = @ModoCobroAlcantarillado, saneamiento = @Saneamiento, 
+                        modo_cobro_saneamiento_id = @ModoCobroSaneamiento, recargo = @Recargo, 
                         alertadecaptura = @AlertaDeCaptura, ivaaconsumo = @IVAConsumo, 
                         ivaalcantarillado = @IVAAlcantarillado, ivaasaneamiento = @IVASaneamiento , 
-                                    ConMemoria = @ConMemoria)
+                                    ConMemoria = @ConMemoria
                         WHERE id = @Id";
 
                     using (var command = new MySqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@Id", objTarifa.Id);
                         command.Parameters.AddWithValue("@Descripcion", objTarifa.Descripcion);
-                        command.Parameters.AddWithValue("@TipoTarifa", objTarifa.TipoTarifa);
+                        command.Parameters.AddWithValue("@TipoTarifa", objTarifa.TipoTarifaId);
                         command.Parameters.AddWithValue("@TipoUsuarioId", objTarifa.TipoUsuarioId);
                         command.Parameters.AddWithValue("@Alcantarillado", objTarifa.Alcantarillado);
-                        command.Parameters.AddWithValue("@ModoCobroAlcantarillado", objTarifa.ModoCobroAlcantarillado);
+                        command.Parameters.AddWithValue("@ModoCobroAlcantarillado", objTarifa.ModoCobroAlcantarilladoId);
                         command.Parameters.AddWithValue("@Saneamiento", objTarifa.Saneamiento);
-                        command.Parameters.AddWithValue("@ModoCobroSaneamiento", objTarifa.ModoCobroSaneamiento);
+                        command.Parameters.AddWithValue("@ModoCobroSaneamiento", objTarifa.ModoCobroSaneamientoId);
                         command.Parameters.AddWithValue("@Recargo", objTarifa.Recargo);
                         command.Parameters.AddWithValue("@AlertaDeCaptura", objTarifa.AlertaDeCaptura);
                         command.Parameters.AddWithValue("@IVAConsumo", objTarifa.IvaAlConsumo);

@@ -59,6 +59,9 @@
     <None Remove="Controllers\CatalogoCompras\CatalogoCompras.rar" />
     <None Remove="Controllers\CatalogTax\CatalogTax.rar" />
     <None Remove="Views\ListadoContrato\Details.zip" />
+    <None Remove="Views\Shared\Catalogos.cshtml.css" />
+    <None Remove="Views\Shared\Vacio.cshtml.css" />
+    <None Remove="Views\Shared\_Layout.cshtml.css" />
     <None Remove="Views\Shared\_Layout.rar" />
   </ItemGroup>
 

@@ -182,7 +182,7 @@ namespace AQUA_CORE.Servicio.Lecturas
                 {
                     await connection.OpenAsync();   
 
-                    string selectQuery = "SELECT * FROM lecturas WHERE Id =@Id ";
+                    string selectQuery = "SELECT * FROM lecturas WHERE Id =@Id, Cuenta = @Cuenta, Comunidad = @Comunidad, Colonia = @Colonia,Tarifa = @Tarifa,An_per = @An_per,Mes = @Mes,Lectura_anterior = @Lectura_anterior,Lectura_actual = @Lectura_actual,Consumom3 = @Consumom3,SituacionPadron = @SituacionPadron,SituacionHidrometro = @SituacionHidrometro,SituacionMedicion = @SituacionMedicion,Monto = @Monto ";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -232,7 +232,7 @@ namespace AQUA_CORE.Servicio.Lecturas
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM lecturas WHERE Id =@Id, Cuenta = @Cuenta, Comunidad = @Comunidad, Colonia = @Colonia,Tarifa = @Tarifa,An_per = @An_per,Mes = @Mes,Lectura_anterior = @Lectura_anterior,Lectura_actual = @Lectura_actual,Consumom3 = @Consumom3,SituacionPadron = @SituacionPadron,SituacionHidrometro = @SituacionHidrometro,SituacionMedicion = @SituacionMedicion,Monto = @Monto ";
+                    string deleteQuery = "DELETE FROM Lecturas WHEREId =@Id, Cuenta = @Cuenta, Comunidad = @Comunidad, Colonia = @Colonia,Tarifa = @Tarifa,An_per = @An_per,Mes = @Mes,Lectura_anterior = @Lectura_anterior,Lectura_actual = @Lectura_actual,Consumom3 = @Consumom3,SituacionPadron = @SituacionPadron,SituacionHidrometro = @SituacionHidrometro,SituacionMedicion = @SituacionMedicion,Monto = @Monto ";
                    
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))

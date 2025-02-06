@@ -5,3 +5,131 @@
         ViewData["Title"] = "Detalles";
         Layout = "~/Views/shared/Catalogos.cshtml";
     }
+
+
+<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+
+
+
+    <div class="container mt-4">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Editar Tarifa</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Editar" method="post">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <!-- Descripción -->
+                            <div class="mb-3">
+                                <label asp-for="DescripcionTarifa" class="form-label fw-bold">Descripción</label>
+                                <input asp-for="DescripcionTarifa" class="form-control" placeholder="Descripción de la tarifa" readonly />
+                                <span asp-validation-for="DescripcionTarifa" class="text-danger"></span>
+                            </div>
+
+                            <!-- Tipo de Usuario -->
+                            <div class="mb-3">
+                                <label asp-for="TipoUsuario" class="form-label fw-bold">Tipo de Usuario</label>
+                                <input asp-for="TipoUsuario" class="form-control" readonly">
+
+                                   
+                            </div>
+
+                            <!-- Tipo de Tarifa -->
+                            <div class="mb-3">
+                                <label asp-for="TipoTarifa" class="form-label fw-bold">Tipo de Tarifa</label>
+                                <input asp-for="TipoTarifa" class="form-control" readonly>
+
+                                    
+                            </div>
+
+                            <!-- Tipo de Tarifa -->
+                            <div class="mb-3">
+                                <label asp-for="ConMemoria" class="form-label fw-bold">Metodo de cobro en medición</label>
+                                <select asp-for="ConMemoria" class="form-select" disabled>
+
+                                    <option value="">Seleccione...</option>
+                                    <option value="-1">No Aplica</option>
+                                    <option value="0">Sin memoria</option>
+                                    <option value="1">Con memoria</option>
+                                    <option value="2">Mixto</option>
+                                </select>
+                                <span asp-validation-for="ConMemoria" class="text-danger"></span>
+                            </div>
+
+
+                            <!-- Alcantarillado -->
+                            <div class="form-check mb-3">
+                                <input asp-for="CobroAlcantarillado" class="form-check-input" id="alcantarilladoCheck" />
+                                <label class="form-check-label fw-bold" for="alcantarilladoCheck">Cobro de Alcantarillado</label>
+                            </div>
+
+                            <!-- Modo de Cobro Alcantarillado -->
+                            <div class="mb-3">
+                                <label asp-for="ModoCobroAlcantarillado" class="form-label fw-bold">Modo de Cobro Alcantarillado</label>
+                                <input asp-for="ModoCobroAlcantarillado" class="form-control" readonly> 
+                                   
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <!-- Saneamiento -->
+                            <div class="form-check mb-3">
+                                <input asp-for="CobroSaneamiento" class="form-check-input" id="saneamientoCheck" />
+                                <label class="form-check-label fw-bold" for="saneamientoCheck">Cobro de Saneamiento</label>
+                            </div>
+
+                            <!-- Modo de Cobro Saneamiento -->
+                            <div class="mb-3">
+                                <label asp-for="ModoCobroSaneamiento" class="form-label fw-bold">Modo de Cobro Saneamiento</label>
+                                <input asp-for="ModoCobroSaneamiento" class="form-control" readonly>
+                                  
+                            </div>
+
+                            <!-- Recargo -->
+                            <div class="form-check mb-3">
+                                <input asp-for="CobroRecargo" class="form-check-input" id="recargoCheck" />
+                                <label class="form-check-label fw-bold" for="recargoCheck">Cobro de Recargo</label>
+                            </div>
+
+                            <!-- Alerta de Captura -->
+                            <div class="mb-3">
+                                <label asp-for="AlertaDeCaptura" class="form-label fw-bold">Alerta de Captura</label>
+                                <input asp-for="AlertaDeCaptura" class="form-control" type="number" readonly/>
+                              
+                            </div>
+
+                            <!-- IVA -->
+                            <div class="form-check mb-3">
+                                <input asp-for="IVAAlConsumo" class="form-check-input" id="ivaConsumoCheck" />
+                                <label class="form-check-label fw-bold" for="ivaConsumoCheck">IVA al Consumo</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input asp-for="IVAAlcantarillado" class="form-check-input" id="ivaAlcantarilladoCheck" />
+                                <label class="form-check-label fw-bold" for="ivaAlcantarilladoCheck">IVA al Alcantarillado</label>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input asp-for="IVAASaneamiento" class="form-check-input" id="ivaSaneamientoCheck" />
+                                <label class="form-check-label fw-bold" for="ivaSaneamientoCheck">IVA al Saneamiento</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="d-flex justify-content-end mt-3">
+                      
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Regresar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+

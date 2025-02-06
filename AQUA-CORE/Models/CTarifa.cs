@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -52,7 +53,8 @@ namespace AQUA_CORE.Models
 
         public bool IvaSaneamiento { get; set; }
 
-        public bool ConMemoria { get; set; }
+        [DisplayName("Metodo de cobro")]
+        public int ConMemoria { get; set; }
     }
 
     public class TipoTarifa
@@ -118,6 +120,6 @@ namespace AQUA_CORE.Models
     public bool IVAAlConsumo { get; set; } // Indica si aplica IVA al consumo
     public bool IVAAlcantarillado { get; set; } // Indica si aplica IVA al alcantarillado
     public bool IVAASaneamiento { get; set; } // Indica si aplica IVA al saneamiento
-        public bool ConMemoria { get; set; }
+        public int ConMemoria { get; set; }
 }
 }
