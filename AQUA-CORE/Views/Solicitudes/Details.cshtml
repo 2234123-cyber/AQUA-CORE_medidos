@@ -32,7 +32,15 @@
                 <div class="card-body">
                     <p><strong>Titular:</strong> @Model.Nombre</p>
                     <p><strong>Solicitado Por:</strong> @Model.SolicitadoPor</p>
+                    <p><strong>Nombre del propietario:</strong> @Model.NombrePropietario</p>
                     <p><strong>Parentesco:</strong> @Model.Parentesco</p>
+                    <p><strong>Tipo contrato:</strong> @Model.TipoContrato</p>
+                    <p><strong>Referencias:</strong> @Model.Referencias</p>
+                    <p><strong>Condiciones:</strong> @Model.Condiciones</p>
+                    <p><strong>Telefono uno:</strong> @Model.Telefonouno</p>
+                    <p><strong>Telefono dos:</strong> @Model.Telefonodos</p>
+                    <p><strong>RFC:</strong> @Model.RFC</p>
+                    <p><strong>Status:</strong> @Model.Status</p>
                     <p><strong>Fecha:</strong> @Model.Fecha.ToString("dd/MM/yyyy")</p>
                     <p><strong>Fecha Compromiso:</strong> @Model.FechaCompromiso.ToString("dd/MM/yyyy")</p>
                 </div>
@@ -45,13 +53,23 @@
                 <div class="card-header">Dirección</div>
                 <div class="card-body">
                     <p><strong>Calle:</strong> @Model.Calle</p>
+                    <p><strong>Comunidad:</strong> @Model.Comunidad</p>
                     <p><strong>Número Exterior:</strong> @Model.NoExt</p>
                     <p><strong>Número Interior:</strong> @Model.NoInt</p>
                     <p><strong>Colonia:</strong> @Model.NombreAsentamiento</p>
                     <p><strong>Municipio:</strong> @Model.Municipio</p>
                     <p><strong>Estado:</strong> @Model.Estado</p>
                     <p><strong>País:</strong> @Model.Pais</p>
+                    <p><strong>Region:</strong> @Model.Region</p>
+                    <p><strong>Ruta:</strong> @Model.Ruta</p>
+                    <p><strong>Manzana:</strong> @Model.Manzana</p>
+                    <p><strong>Lote:</strong> @Model.Lote</p>
+                    <p><strong>Ubicacion:</strong> @Model.Ubicacion</p>
+                    <p><strong>Latitud:</strong> @Model.latitud</p>
+                    <p><strong>Longitud:</strong> @Model.longitud</p>
                     <p><strong>Código Postal:</strong> @Model.CP</p>
+                    <p><strong>Estado Predio:</strong> @Model.EstadoPredio</p>
+                    <p><strong>Tipo de Usuario:</strong> @Model.TipoUsuario</p>
                 </div>
             </div>
         </div>
@@ -62,7 +80,13 @@
                 <div class="card-header">Pagos</div>
                 <div class="card-body">
                     <p><strong>Forma de Pago:</strong> @Model.FormaPago</p>
+                    <p><strong>Clave de forma de pago:</strong> @Model.ClaveFormaPago</p>
                     <p><strong>Método de Pago:</strong> @Model.MetodoPago</p>
+                    <p><strong> Clave método de Pago:</strong> @Model.ClaveMetodoPago</p>
+                    <p><strong> Clave condiciones pago:</strong> @Model.ClaveCondicionesPago</p>
+
+                    <p><strong>Moneda:</strong> @Model.Moneda</p>
+                    <p><strong>Clave CFDI:</strong> @Model.ClaveCFDI</p>
                     <p><strong>Uso CFDI:</strong> @Model.UsoCFDI</p>
                     <p><strong>Régimen Fiscal:</strong> @Model.RegimenFiscal</p>
                 </div>
