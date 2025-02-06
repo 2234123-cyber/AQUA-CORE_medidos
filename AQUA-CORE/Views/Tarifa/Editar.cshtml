@@ -6,3 +6,238 @@
         ViewData["Title"] = "Editar";
         Layout = "~/Views/Shared/Catalogos.cshtml";
     }
+
+
+
+    
+<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+  
+
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Editar Tarifa</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Editar" method="post">
+                <div class="row">
+                    <div class="col-md-4">
+                        <!-- Descripción -->
+                        <div class="mb-3">
+                            <label asp-for="Descripcion" class="form-label fw-bold">Descripción</label>
+                            <input asp-for="Descripcion" class="form-control" placeholder="Ingrese la descripción de la tarifa" />
+                            <span asp-validation-for="Descripcion" class="text-danger"></span>
+                        </div>
+
+                        <!-- Tipo de Usuario -->
+                        <div class="mb-3">
+                            <label asp-for="TipoUsuarioId" class="form-label fw-bold">Tipo de Usuario</label>
+                            <select asp-for="TipoUsuarioId" class="form-select">
+
+                                    @if (ViewBag.TipoUsuario != null)
+                                    {
+                                        foreach (AQUA_CORE.Models.CTipoUsuario item in ViewBag.TipoUsuario)
+                                        {
+                                            <option value="@item.id">@item.Descripcion</option>
+                                        }
+                                    }
+                            </select>
+                            <span asp-validation-for="TipoUsuarioId" class="text-danger"></span>
+                        </div>
+
+                        <!-- Tipo de Tarifa -->
+                        <div class="mb-3">
+                                <label asp-for="TipoTarifaId" class="form-label fw-bold">Tipo de Tarifa</label>
+                                <select asp-for="TipoTarifaId" class="form-select">
+                               
+                                <option value="1">Fijo</option>
+                                <option value="2">Medido</option>
+                            </select>
+                                <span asp-validation-for="TipoTarifaId" class="text-danger"></span>
+                        </div>
+
+                            <!-- Tipo de Tarifa -->
+                            <div class="mb-3">
+                                <label asp-for="ConMemoria" class="form-label fw-bold">Metodo de cobro en medición</label>
+                                <select asp-for="ConMemoria" class="form-select">
+                                    
+                                    <option value="">Seleccione...</option>
+                                    <option value="-1">No Aplica</option>
+                                    <option value="0">Sin memoria</option>
+                                    <option value="1">Con memoria</option>
+                                    <option value="2">Mixto</option>
+                                </select>
+                                <span asp-validation-for="TipoTarifaId" class="text-danger"></span>
+                            </div>
+
+
+                        <!-- Alcantarillado -->
+                        <div class="form-check mb-3">
+                            <input asp-for="Alcantarillado" class="form-check-input" id="alcantarilladoCheck" />
+                            <label class="form-check-label fw-bold" for="alcantarilladoCheck">Cobro de Alcantarillado</label>
+                        </div>
+
+                        <!-- Modo de Cobro Alcantarillado -->
+                        <div class="mb-3">
+                            <label asp-for="ModoCobroAlcantarilladoId" class="form-label fw-bold">Modo de Cobro Alcantarillado</label>
+                            <select asp-for="ModoCobroAlcantarilladoId" class="form-select">
+                                <option value="0">Seleccione...</option>
+                                <option value="1">Fijo</option>
+                                <option value="2">Porcentaje</option>
+                            </select>
+                            <span asp-validation-for="ModoCobroAlcantarilladoId" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <!-- Saneamiento -->
+                        <div class="form-check mb-3">
+                            <input asp-for="Saneamiento" class="form-check-input" id="saneamientoCheck" />
+                            <label class="form-check-label fw-bold" for="saneamientoCheck">Cobro de Saneamiento</label>
+                        </div>
+
+                        <!-- Modo de Cobro Saneamiento -->
+                        <div class="mb-3">
+                            <label asp-for="ModoCobroSaneamientoId" class="form-label fw-bold">Modo de Cobro Saneamiento</label>
+                            <select asp-for="ModoCobroSaneamientoId" class="form-select">
+                                <option value="0">Seleccione...</option>
+                                <option value="1">Fijo</option>
+                                <option value="2">Porcentaje</option>
+                                <option value="3">Por m³</option>
+                            </select>
+                            <span asp-validation-for="ModoCobroSaneamientoId" class="text-danger"></span>
+                        </div>
+
+                        <!-- Recargo -->
+                        <div class="form-check mb-3">
+                            <input asp-for="Recargo" class="form-check-input" id="recargoCheck" />
+                            <label class="form-check-label fw-bold" for="recargoCheck">Cobro de Recargo</label>
+                        </div>
+
+                        <!-- Alerta de Captura -->
+                        <div class="mb-3">
+                            <label asp-for="AlertaDeCaptura" class="form-label fw-bold">Alerta de Captura</label>
+                            <input asp-for="AlertaDeCaptura" class="form-control" type="number" placeholder="Ingrese un número" />
+                            <span asp-validation-for="AlertaDeCaptura" class="text-danger"></span>
+                        </div>
+
+                        <!-- IVA -->
+                        <div class="form-check mb-3">
+                            <input asp-for="IvaAlConsumo" class="form-check-input" id="ivaConsumoCheck" />
+                            <label class="form-check-label fw-bold" for="ivaConsumoCheck">IVA al Consumo</label>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input asp-for="IvaAlcantarillado" class="form-check-input" id="ivaAlcantarilladoCheck" />
+                            <label class="form-check-label fw-bold" for="ivaAlcantarilladoCheck">IVA al Alcantarillado</label>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input asp-for="IvaSaneamiento" class="form-check-input" id="ivaSaneamientoCheck" />
+                            <label class="form-check-label fw-bold" for="ivaSaneamientoCheck">IVA al Saneamiento</label>
+                        </div>
+                    </div>
+                     <div class="col-md-2">
+
+                           
+                                <div class="d-grid gap-2">
+
+                                   @if (Model.TipoTarifaId==1)
+                                   {
+                                    <a href="@Url.Action("Index","CuotasFijas", new { id = @Model.Id,  tipo="Tarifa Fija" })" class="btn btn-success btn-sm">
+                                        <i class="fa fa-archive me-2"></i> Tabla Cuotas 
+                                    </a>
+                                   }
+
+                                    @if (Model.ModoCobroAlcantarilladoId==1 && Model.Alcantarillado)
+                                   {
+                                    <a href="@Url.Action("Cuotasfijasalcantarilladoindex", new { id = @Model.Id,  tipo="Alcantarillado" })" class="btn btn-success btn-sm">
+                                        <i class="fa fa-archive me-2"></i> Tabla Alcantarillado
+                                    </a>
+                                   }
+                                   
+
+                                    @if (Model.ModoCobroAlcantarilladoId == 2 && Model.Alcantarillado)
+                                    {
+                                        <a href="@Url.Action("Cuotasporcealcantarilladoindex", new { id = @Model.Id,  tipo="Alcantarillado" })" class="btn btn-outline-success btn-sm">
+                                            <i class="fa fa-archive me-2"></i> Tabla Alcantarillado
+                                        </a>
+                                    }
+                                    @if (Model.ModoCobroSaneamientoId == 1 && Model.Saneamiento)
+                                    {
+                                        <a href="@Url.Action("Cuotasfijassaneamientoindex", new { id = @Model.Id,  tipo="Saneamiento" })" class="btn btn-sucess btn-sm">
+                                            <i class="fa fa-archive me-2"></i> Tabla Saneamiento
+                                        </a>
+                                    }
+                                    @if (Model.ModoCobroSaneamientoId == 2 && Model.Saneamiento)
+                                    {
+                                        <a href="@Url.Action("Cuotasporcesaneamientoindex", new { id = @Model.Id,  tipo="Saneamiento" })" class="btn btn-outline-sucess btn-sm">
+                                            <i class="fa fa-archive me-2"></i> Tabla Saneamiento
+                                        </a>
+                                    }
+                                    @if (Model.ModoCobroSaneamientoId == 3 && Model.Saneamiento)
+                                    {
+                                        <a href="@Url.Action("Cuotasm3saneamientoindex", new { id = @Model.Id,  tipo="Saneamiento" })" class="btn btn-outline-sucess btn-sm">
+                                            <i class="fa fa-archive me-2"></i> Tabla Saneamiento
+                                        </a>
+                                    }
+
+                                
+                            </div>
+
+                        </div>
+                </div>
+
+                <!-- Botones -->
+                <div class="d-flex justify-content-end mt-3">
+                    <button type="submit" class="btn btn-primary me-2">
+                        <i class="bi bi-check-circle"></i> Guardar
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</div>
+
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        function toggleConMemoria() {
+            let tipoTarifa = $("#TipoTarifaId").val();
+
+            if (tipoTarifa == "2") { // Si es "Medido"
+                $("#divConMemoria").show();
+                $("#ConMemoria").val(""); // Permitir ingreso del usuario
+            } else { // Si es "Fijo"
+                $("#divConMemoria").hide();
+                $("#ConMemoria").val("-1"); // Se asigna -1 como valor por defecto
+            }
+        }
+
+        // Ocultar el campo al cargar la página
+        toggleConMemoria();
+
+        // Detectar cambios en el campo TipoTarifaId
+        $("#TipoTarifaId").change(function () {
+            toggleConMemoria();
+        });
+    });
+</script>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

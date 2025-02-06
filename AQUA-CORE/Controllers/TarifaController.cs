@@ -71,13 +71,27 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> Crear()
         {
-       
-            IEnumerable<CTipoUsuario> listado = await _repositorioTipoUsuario.ObtenerListado();
-            ViewBag.TipoUsuario = listado;
-            
+            CTarifa tarifa = new CTarifa();
+            try
+            {
+                IEnumerable<CTipoUsuario> listado = await _repositorioTipoUsuario.ObtenerListado();
 
-            return View();
+                if (listado == null || !listado.Any())
+                {
+                    ModelState.AddModelError(string.Empty, "No hay tipos de usuario disponibles.");
+                }
+
+                ViewBag.TipoUsuario = listado;
+
+                return View(tarifa);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el listado de tipos de usuario: {ex.Message}");
+                return RedirectToAction("Error", "Home"); // Asegúrate de tener un método de manejo de errores
+            }
         }
+
 
         [HttpPost]
         public async Task<IActionResult> Crear(CTarifa modelotarifa)
@@ -85,6 +99,15 @@ namespace AQUA_CORE.Controllers
             // Obtener los datos necesarios para la vista en caso de error
             try
             {
+                if (modelotarifa.ModoCobroAlcantarilladoId == null)
+                {
+                    modelotarifa.ModoCobroAlcantarilladoId = 0;
+                }
+
+                if (modelotarifa.ModoCobroAlcantarilladoId == null)
+                {
+                    modelotarifa.ModoCobroAlcantarilladoId = 0;
+                }
                 // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
                 await _repositoriotarifa.CrearAsync(modelotarifa);
                 Console.WriteLine("Datos insertados correctamente");
@@ -106,21 +129,50 @@ namespace AQUA_CORE.Controllers
 
 
 
-        public async Task<IActionResult> Editar(string id)
+        public async Task<IActionResult> Editar(int id)
         {
-            return RedirectToAction("Index");
+            IEnumerable<CTipoUsuario> listado = await _repositorioTipoUsuario.ObtenerListado();
+
+            if (listado == null || !listado.Any())
+            {
+                ModelState.AddModelError(string.Empty, "No hay tipos de usuario disponibles.");
+            }
+
+            ViewBag.TipoUsuario = listado;
+            CTarifa tarifa = await _repositoriotarifa.ObtenerDetalleAsync(id);
+            return View(tarifa);
         }
 
         [HttpPost]
         public async Task<IActionResult> Editar(int id, CTarifa modelotarifa)
         {
+            IEnumerable<CTipoUsuario> listado = await _repositorioTipoUsuario.ObtenerListado();
+
+            if (listado == null || !listado.Any())
+            {
+                ModelState.AddModelError(string.Empty, "No hay tipos de usuario disponibles.");
+            }
+
+            ViewBag.TipoUsuario = listado;
+
+            await _repositoriotarifa.ModificarAsync(modelotarifa);
+
             return RedirectToAction("Index");
         }
 
 
-        public async Task<IActionResult> Detalles(string id)
+        public async Task<IActionResult> Detalles(int id)
         {
-            return RedirectToAction("Index");
+            IEnumerable<CTipoUsuario> listado = await _repositorioTipoUsuario.ObtenerListado();
+
+            if (listado == null || !listado.Any())
+            {
+                ModelState.AddModelError(string.Empty, "No hay tipos de usuario disponibles.");
+            }
+
+            ViewBag.TipoUsuario = listado;
+            VTarifa tarifa = await _repositoriotarifa.ObtenerDetalleVAsync(id);
+            return View(tarifa);
         }
 
 

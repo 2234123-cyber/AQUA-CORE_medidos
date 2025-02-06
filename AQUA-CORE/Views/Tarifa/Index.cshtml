@@ -44,12 +44,7 @@
                             <th scope="col" style="margin-bottom: 10px;">
                               alerta de captura
                             </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                Tipo Usuario
-                            </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                Alerta Captura
-                            </th>
+                           
                             <th scope="col" style="margin-bottom: 10px;">
                                IVA al Consumo
                             </th>
@@ -58,9 +53,6 @@
                             </th>
                             <th scope="col" style="margin-bottom: 10px;">
                                 IVA AL saneamiento
-                            </th>
-                            <th scope="col" style="margin-bottom: 10px;">
-                                Con Memoria
                             </th>
                            
 
@@ -112,9 +104,7 @@
                                 <td>
                                     @Html.DisplayFor(modelItem => item.IVAASaneamiento)
                                 </td>
-                                <td>
-                                    @Html.DisplayFor(modelItem => item.ConMemoria)
-                                </td>
+                             
                            
                                 
 
@@ -123,7 +113,7 @@
                                         <div style="display: flex; gap: 10px;">
                                             <a asp-action="Editar" asp-route-id="@item.TarifaId" class="btn btn-outline-primary">Editar</a>
                                             <a asp-action="Detalles" asp-route-id="@item.TarifaId" class="btn btn-outline-secondary">Detalles</a>
-                                            <a asp-action="Eliminar" asp-route-id="@item.TarifaId" class="btn btn-outline-danger">Eliminar</a>
+                                         
                                         </div>
                                     </td>
 

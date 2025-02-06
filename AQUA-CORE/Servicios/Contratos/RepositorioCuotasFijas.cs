@@ -1,0 +1,161 @@
+﻿using AQUA_CORE.Models;
+using AQUA_CORE.Models.Padron;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using MySqlConnector;
+
+namespace AQUA_CORE.Servicios
+{
+    public interface IRepositorioCuotasFijas
+    {
+        Task CrearAsync(CCuotaFija cuotaFija);
+        Task<IEnumerable<CCuotaFija>> ObtenerListadoAsync(int idtarifa, string tipoServicio );
+        Task<CCuotaFija> ObtenerDetalleAsync(int id);
+        Task ModificarAsync(CCuotaFija cuotaFija);
+        Task EliminarAsync(int id);
+    }
+
+    public class RepositorioCuotasFijas : IRepositorioCuotasFijas
+    {
+        private readonly string _connectionString;
+
+        public RepositorioCuotasFijas(IConfiguration configuration)
+        {
+            _connectionString = configuration.GetConnectionString("ConexionMySql");
+        }
+
+        public async Task CrearAsync(CCuotaFija cuotaFija)
+        {
+            using (var connection = new MySqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+                string query = @"INSERT INTO cuotas_fijas (tarifa_id, periodo, cuota, tipo_servicio) 
+                                VALUES (@TarifaId, @Periodo, @Cuota, @TipoServicio);";
+
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@TarifaId", cuotaFija.TarifaId);
+                    command.Parameters.AddWithValue("@Periodo", cuotaFija.Periodo);
+                    command.Parameters.AddWithValue("@Cuota", cuotaFija.Cuota);
+                    command.Parameters.AddWithValue("@TipoServicio", cuotaFija.TipoServicio);
+
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
+        }
+
+        public async Task<CCuotaFija> ObtenerDetalleAsync(int id)
+        {
+            CCuotaFija cuotaFija = null;
+            using (var connection = new MySqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+                string query = "SELECT * FROM cuotas_fijas WHERE id = @Id";
+
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id", id);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            cuotaFija = new CCuotaFija
+                            {
+                                Id = reader.GetInt32("id"),
+                                TarifaId = reader.GetInt32("tarifa_id"),
+                                Periodo = reader.GetInt32("periodo"),
+                                Cuota = reader.GetDecimal("cuota"),
+                                TipoServicio = reader.GetString("tipo_servicio")
+                            };
+                        }
+                    }
+                }
+            }
+            return cuotaFija;
+        }
+
+        public async Task ModificarAsync(CCuotaFija cuotaFija)
+        {
+            using (var connection = new MySqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+                string query = @"UPDATE cuotas_fijas SET tarifa_id = @TarifaId, periodo = @Periodo, 
+                                cuota = @Cuota, tipo_servicio = @TipoServicio WHERE id = @Id";
+
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id", cuotaFija.Id);
+                    command.Parameters.AddWithValue("@TarifaId", cuotaFija.TarifaId);
+                    command.Parameters.AddWithValue("@Periodo", cuotaFija.Periodo);
+                    command.Parameters.AddWithValue("@Cuota", cuotaFija.Cuota);
+                    command.Parameters.AddWithValue("@TipoServicio", cuotaFija.TipoServicio);
+
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
+        }
+
+
+        public async Task<IEnumerable<CCuotaFija>> ObtenerListadoAsync(int idtarifa,string tipoServicio )
+        {
+            var listado = new List<CCuotaFija>();
+
+            try
+            {
+                using (var connection = new MySqlConnection(_connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string query = "SELECT * FROM cuotas_fijas where tarifa_id=@tarifa";
+
+                   
+                        query += " and TipoServicio = @TipoServicio";
+                   
+
+                    using (var command = new MySqlCommand(query, connection))
+                    {
+                      
+                            command.Parameters.AddWithValue("@TipoServicio", tipoServicio);
+                      
+                        command.Parameters.AddWithValue("@tarifa", idtarifa);
+                        using (var reader = await command.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                listado.Add(new CCuotaFija
+                                {
+                                    Id = reader.GetInt32("id"),
+                                    TarifaId = reader.GetInt32("tarifa_id"),
+                                    Periodo = reader.GetInt32("periodo"),
+                                    Cuota = reader.GetDecimal("cuota"),
+                                    TipoServicio = reader.GetString("TipoServicio")
+                                });
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el listado de cuotas fijas: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        public async Task EliminarAsync(int id)
+        {
+            using (var connection = new MySqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+                string query = "DELETE FROM cuotas_fijas WHERE id = @Id";
+
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id", id);
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
+        }
+    }
+}
