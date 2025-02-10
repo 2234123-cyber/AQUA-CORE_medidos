@@ -148,7 +148,7 @@
 
                                    @if (Model.TipoTarifaId==1)
                                    {
-                                    <a href="@Url.Action("Index","CuotasFijas", new { id = @Model.Id,  tipo="Tarifa Fija" })" class="btn btn-success btn-sm">
+                                    <a href="@Url.Action("TarifaCuota","CuotasFija", new { id = @Model.Id,  tipoServicio="Tarifa Fija" })" class="btn btn-success btn-sm">
                                         <i class="fa fa-archive me-2"></i> Tabla Cuotas 
                                     </a>
                                    }

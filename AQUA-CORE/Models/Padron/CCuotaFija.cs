@@ -11,20 +11,20 @@ namespace AQUA_CORE.Models.Padron
 
         [Required]
         [ForeignKey("CTarifa")]
-        public int TarifaId { get; set; } // Relación con la tabla c_tarifas
+        public int tarifaId { get; set; } // Relación con la tabla c_tarifas
 
-        public CTarifa Tarifa { get; set; } // Propiedad de navegación
+        public CTarifa tarifa { get; set; } // Propiedad de navegación
 
         [Required]
         [Range(1900, 2100, ErrorMessage = "El periodo debe estar entre 1900 y 2100")]
-        public int Periodo { get; set; } // Año en que aplica la cuota
+        public int periodo { get; set; } // Año en que aplica la cuota
 
         [Required]
         [Range(0.01, double.MaxValue, ErrorMessage = "La cuota debe ser un número positivo")]
-        public decimal Cuota { get; set; } // Monto de la cuota
+        public decimal cuota { get; set; } // Monto de la cuota
 
         [Required]
         [StringLength(50)]
-        public string TipoServicio { get; set; } // Puede ser 'Alcantarillado', 'Saneamiento' o 'Tarifa Fija'
+        public string tipo_servicio { get; set; } // Puede ser 'Alcantarillado', 'Saneamiento' o 'Tarifa Fija'
     }
 }
