@@ -90,15 +90,15 @@ namespace AQUA_CORE.Controllers
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"Error al modificar la cuota medida: {ex.Message}");
-                    if (!await CCuotasmedidasExists(id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    //Console.WriteLine($"Error al modificar la cuota medida: {ex.Message}");
+                    //if (!await CCuotasmedidasExists(id))
+                    //{
+                    //    return NotFound();
+                    //}
+                    //else
+                    //{
+                    //    throw;
+                    //}
                 }
             }
             return View(cuotasmedida);
@@ -111,21 +111,35 @@ namespace AQUA_CORE.Controllers
             {
                 return NotFound();
             }
-            return View(cuotasmedida);
+            return View(cuotasmedida); // Muestra la vista de confirmación antes de eliminar
         }
 
-        [HttpPost, ActionName("Delete")]
+        [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public async Task<IActionResult> Deleteconfirm (int id)
         {
-            await _repositorioCuotasMedidas.EliminarAsync(id);
-            return RedirectToAction(nameof(Index));
+            try
+            {
+                var cuotasmedida = await _repositorioCuotasMedidas.ObtenerDetalleAsync(id);
+                if (cuotasmedida == null)
+                {
+                    return NotFound(); // Si no se encuentra la cuota medida
+                }
+
+             
+                await _repositorioCuotasMedidas.EliminarAsync(id);
+
+                // Redirige al listado de cuotas después de la eliminación
+                return RedirectToAction(nameof(Index), new { id = cuotasmedida.tarifa_id });
+            }
+            catch (Exception ex)
+            {
+                // En caso de error, mostrar mensaje de error
+                ModelState.AddModelError("", $"Error al eliminar la cuota medida: {ex.Message}");
+                return RedirectToAction(nameof(Index)); // Redirigir al listado si hay un error
+            }
         }
 
-        private async Task<bool> CCuotasmedidasExists(int id)
-        {
-            var cuotasmedida = await _repositorioCuotasMedidas.ObtenerDetalleAsync(id);
-            return cuotasmedida != null;
-        }
+
     }
 }
