@@ -25,6 +25,17 @@
                     <div class="invalid-feedback">Por favor, ingrese un valor válido para el rango superior.</div>
                 </div>
 
+            
+                <div class="form-group mb-3">
+                    <label for="tipoCuota" class="form-label">Tipo de Cuota</label>
+                    <select name="tipoCuota" id="tipoCuota" class="form-control" required>
+                        <option value="">Seleccione un tipo</option>
+                        <option value="Medida">Medida</option>
+                        <option value="Fija">Fija</option>
+                    </select>
+                    <div class="invalid-feedback">Por favor, seleccione un tipo de cuota.</div>
+                </div>
+
                 <div class="d-flex justify-content-between">
                     <button type="submit" class="btn btn-primary">Crear Cuota</button>
                     <a href="@Url.Action("Index")" class="btn btn-secondary">Volver</a>
@@ -36,7 +47,6 @@
 
 @section Scripts {
     <script>
-    
         (function () {
             'use strict';
             window.addEventListener('load', function () {
