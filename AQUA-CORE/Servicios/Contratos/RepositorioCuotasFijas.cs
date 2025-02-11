@@ -49,7 +49,7 @@ namespace AQUA_CORE.Servicios
         public async Task<CCuotaFija> ObtenerDetalleAsync(int id)
         {
             
-            CCuotaFija cuotaFija;
+            CCuotaFija cuotaFija = null ;
 
             try
             {
@@ -84,7 +84,7 @@ namespace AQUA_CORE.Servicios
                 Console.WriteLine($"Error al obtener el detalle: {ex.Message}");
             }
 
-            return cuotaFija = null;
+            return cuotaFija;
         }
         public async Task ModificarAsync(CCuotaFija cuotaFija)
         {
