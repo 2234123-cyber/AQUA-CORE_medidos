@@ -15,7 +15,7 @@
                 <!-- Botones de rango superior e inferior y botón de agregar -->
                 <div>
                    
-                    <a href="@Url.Action("Create")" class="btn btn-success btn-sm">Agregar Cuota</a>
+                    <a href="@Url.Action("Create","CCuotasMedidas",new { id = @ViewBag.TarifaId})" class="btn btn-success btn-sm">Agregar Cuota</a>
                 </div>
             </div>
             <div class="card-body">
@@ -26,6 +26,7 @@
                             <th>Periodo</th>
                             <th>Rango Inferior</th>
                             <th>Rango Superior</th>
+                            <th>Monto</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -37,6 +38,7 @@
                                 <!-- Aquí puedes agregar los valores de Rango Inferior y Superior -->
                                 <td>@cuota.rango_inferior</td>
                                 <td>@cuota.rango_superior</td>
+                                <td>@cuota.monto</td>
                             </tr>
                         }
                     </tbody>
