@@ -15,7 +15,9 @@
             <div class="card-body">
 
                 <p>
-                    <a asp-action="Create" class="btn btn-outline-primary">Agregar Tarifa</a>
+                    
+                        <a asp-action="Create" asp-controller="CuotasFija" asp-route-id="@ViewBag.IdTarifa" asp-route-tipo_servicio="@ViewBag.Tipo" class="btn btn-outline-primary">Agregar Tarifa</a>
+                    
                     <a asp-action="GenerarReportePDFPaises" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
                     <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
                 </p>
@@ -44,7 +46,7 @@
                                     </td>
 
                                     <td class="th-mb">
-                                        <a asp-action="Deleted" asp-route-id="@item.tarifaId" class="btn btn-outline-primary">Eliminar</a> 
+                                        <a asp-action="Deleted" asp-route-id="@item.Id"  class="btn btn-outline-primary">Eliminar</a> 
                                     </td>
 
                                 </tr>
@@ -57,16 +59,6 @@
     </div>
 </div>
 
-<script>
-    // Espera a que el documento esté listo
-    $(document).ready(function () {
-        // Selecciona el botón por su identificador
-        $('#btnCrearNuevo').click(function () {
-            // Redirige a la acción de creación
-            window.location.href = '@Url.Action("Create", "CPaises")';
-        });
-    });
-</script>
 
 
 
@@ -116,7 +108,7 @@
         if (e.target.tagName === "A") {
             e.preventDefault();
             var page = parseInt(e.target.getAttribute("data-page"));
-            window.location.href = "@Url.Action("Index")" + "?page=" + page;
+            window.location.href = "@Url.Action("TarifaCuota")" + "?page=" + page;
         }
     });
 </script>

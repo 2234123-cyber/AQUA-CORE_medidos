@@ -32,7 +32,7 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
                 string query = @"INSERT INTO cuotas_fijas (tarifa_id, periodo, cuota, tipo_servicio) 
-                                VALUES (@TarifaId, @Periodo, @Cuota, @TipoServicio);";
+                                VALUES (@TarifaId, @Periodo, @Cuota, @Tipo_Servicio);";
 
                 using (var command = new MySqlCommand(query, connection))
                 {
@@ -49,7 +49,7 @@ namespace AQUA_CORE.Servicios
         public async Task<CCuotaFija> ObtenerDetalleAsync(int id)
         {
             
-            CCuotaFija cuotaFija = null ;
+            CCuotaFija cuotaFija = new CCuotaFija();
 
             try
             {
@@ -68,10 +68,10 @@ namespace AQUA_CORE.Servicios
                             if (await reader.ReadAsync())
                             {
                                 cuotaFija = new CCuotaFija
-                                {
+                                {   Id= (int)reader["Id"],
                                     periodo = (int)reader["Periodo"],
-                                    cuota = (int)reader["Cuota"],
-                                    tarifaId = (int)reader["tarifaId"],
+                                    cuota = (Decimal)reader["Cuota"],
+                                    tarifaId = (int)reader["tarifa_Id"],
                                     tipo_servicio = (string)reader["Tipo_Servicio"]
                                 };
                             }
@@ -84,7 +84,7 @@ namespace AQUA_CORE.Servicios
                 Console.WriteLine($"Error al obtener el detalle: {ex.Message}");
             }
 
-            return cuotaFija;
+            return cuotaFija ;
         }
         public async Task ModificarAsync(CCuotaFija cuotaFija)
         {
@@ -118,11 +118,10 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string query = "SELECT * FROM cuotas_fijas where tarifa_id=@tarifa";
+                    string query = "SELECT * FROM cuotas_fijas where tarifa_id=@tarifa and Tipo_Servicio = @Tipo_Servicio order by periodo desc";
 
                    
-                        query += " and Tipo_Servicio = @Tipo_Servicio";
-                   
+                
 
                     using (var command = new MySqlCommand(query, connection))
                     {
