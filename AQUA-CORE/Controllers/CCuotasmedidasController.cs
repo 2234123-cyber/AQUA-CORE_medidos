@@ -19,8 +19,8 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> Index(int id)
         {
-            var cuotasmedidas = await _repositorioCuotasMedidas.ObtenerListadoAsync(id); 
-
+            var cuotasmedidas = await _repositorioCuotasMedidas.ObtenerListadoAsync(id);
+            ViewBag.TarifaId = id;
             Console.WriteLine($"Número de cuotas medidas obtenidas: {cuotasmedidas.Count()}");
 
             return View(cuotasmedidas);
@@ -38,9 +38,11 @@ namespace AQUA_CORE.Controllers
         }
 
         // GET: CCuotasmedidas/Create
-        public IActionResult Create()
+        public IActionResult Create(int id)
         {
-            return View();
+            CCuotasmedidas cuotasmedidas = new CCuotasmedidas();
+            cuotasmedidas.tarifa_id = id;
+            return View(cuotasmedidas);
         }
 
         // POST: CCuotasmedidas/Create
@@ -51,7 +53,7 @@ namespace AQUA_CORE.Controllers
             if (ModelState.IsValid)
             {
                 await _repositorioCuotasMedidas.CrearAsync(cuotasmedida);
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Index), new {id= cuotasmedida.tarifa_id});
             }
             return View(cuotasmedida);
         }
