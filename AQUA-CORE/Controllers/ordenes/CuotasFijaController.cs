@@ -1,10 +1,7 @@
-﻿using AQUA_CORE.Models;
-using AQUA_CORE.Models.caja;
-using AQUA_CORE.Models.ordenes;
-using AQUA_CORE.Models.Padron;
+﻿using AQUA_CORE.Models.Padron;
 using AQUA_CORE.Servicios;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Org.BouncyCastle.Ocsp;
 
 namespace AQUA_CORE.Controllers.ordenes
 {
@@ -33,44 +30,48 @@ namespace AQUA_CORE.Controllers.ordenes
             return View();
         }
 
-      
+
         // GET: DescuentosController/Edit/5
         public async Task<IActionResult> TarifaCuota(int id, string tipoServicio)
         {
+            ViewBag.IdTarifa = id;
+            ViewBag.Tipo = tipoServicio;
            
-            var tarifa = await _repositorioCuotasFijas.ObtenerListadoAsync(id,tipoServicio);
+            var tarifa = await _repositorioCuotasFijas.ObtenerListadoAsync(id, tipoServicio);
             if (tarifa == null)
             {
                 return NotFound();
             }
+            
+           
             return View(tarifa);
         }
 
-        // POST: DescuentosController/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> TarifaCuota(int id, CCuotaFija Cuotas)
-        {
-            try
-            {
-                if (id != Cuotas.tarifaId)
-                {
-                    return NotFound();
-                }
+        //// POST: DescuentosController/Edit/5
+        //[HttpPost]
+        //[ValidateAntiForgeryToken]
+        //public async Task<IActionResult> TarifaCuota(int id, CCuotaFija Cuotas)
+        //{
+        //    try
+        //    {
+        //        if (id != Cuotas.tarifaId)
+        //        {
+        //            return NotFound();
+        //        }
 
-                if (ModelState.IsValid)
-                {
-                    await _repositorioCuotasFijas.ModificarAsync(Cuotas);
-                    return RedirectToAction(nameof(Index));
-                }
-                return View(Cuotas);
-            }
-            catch (Exception ex)
-            {
-                ModelState.AddModelError("", $"Error al editar la tarifa: {ex.Message}");
-                return View(Cuotas);
-            }
-        }
+        //        if (ModelState.IsValid)
+        //        {
+        //            await _repositorioCuotasFijas.ModificarAsync(Cuotas);
+        //            return RedirectToAction(nameof(Index));
+        //        }
+        //        return View(Cuotas);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        ModelState.AddModelError("", $"Error al editar la tarifa: {ex.Message}");
+        //        return View(Cuotas);
+        //    }
+        //}
 
         // GET: Almacenes/Delete/5
         public async Task<IActionResult> Deleted(int id)
@@ -86,23 +87,27 @@ namespace AQUA_CORE.Controllers.ordenes
         // POST: DescuentosController/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Deleted(int id, CCuotaFija ccuotas)
+        public async Task<IActionResult> Deleted(CCuotaFija ccuotas)
         {
             try
             {
-                await _repositorioCuotasFijas.EliminarAsync(id);
-                return RedirectToAction(nameof(Index));
+                await _repositorioCuotasFijas.EliminarAsync(ccuotas.Id);
+                return RedirectToAction("TarifaCuota", new { id = ccuotas.tarifaId, tipoServicio = ccuotas.tipo_servicio });
             }
             catch (Exception ex)
             {
-                ModelState.AddModelError("", $"Error al eliminar el descuento: {ex.Message}");
+                ModelState.AddModelError("", $"Error al eliminar la cuota fija: {ex.Message}");
                 return View(ccuotas);
             }
         }
 
-        public IActionResult Create()
+        public IActionResult Create(int id, string tipo_servicio)
         {
-            return View();
+            CCuotaFija cuotaFija = new CCuotaFija();
+            cuotaFija.tarifaId = id;
+            cuotaFija.tipo_servicio = tipo_servicio;
+            
+            return View(cuotaFija);
         }
 
         // POST: Almacenes/Create
@@ -110,10 +115,8 @@ namespace AQUA_CORE.Controllers.ordenes
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CCuotaFija cuotaFija)
         {
-            if (!ModelState.IsValid)
-            {
-                return View(cuotaFija);
-            }
+
+
 
             try
             {
@@ -127,7 +130,7 @@ namespace AQUA_CORE.Controllers.ordenes
                 ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
                 return View(cuotaFija);
             }
-            return RedirectToAction("Index");
+            return RedirectToAction("TarifaCuota", new { id = cuotaFija.tarifaId, tipoServicio = cuotaFija.tipo_servicio });
         }
     }
 }

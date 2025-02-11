@@ -16,6 +16,11 @@
             <div class="row">
                 <div class="col-md-4">
                     <form asp-action="Create">
+                        <input type="hidden" id="tarifaId" name="tarifaId" value="@Model.tarifaId" />
+                        <input type="hidden" id="tipo_servicio" name="tipo_servicio" value="@Model.tipo_servicio" />
+
+
+
                         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="periodo" class="control-label">Periodo</label>
