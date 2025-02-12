@@ -17,9 +17,11 @@ namespace AQUA_CORE.Controllers.ordenes
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
         private readonly IPdfServicioCatalogo _pdfService;
 
-        public CuotasFijaController(IRepositorioCuotasFijas RepositorioCuotasFijas)
+        public CuotasFijaController(IRepositorioCuotasFijas RepositorioCuotasFijas, IPdfServicioCatalogo Repositoriocatalogo, IRespositorioDatosEmpresa repoempresa)
         {
             _repositorioCuotasFijas = RepositorioCuotasFijas;
+            _pdfService = Repositoriocatalogo;
+            _datosEmpresaService = repoempresa;
         }
 
         // GET: DescuentosController
@@ -150,10 +152,11 @@ namespace AQUA_CORE.Controllers.ordenes
 
 
             IEnumerable<CCuotaFija> Fija = await _repositorioCuotasFijas.ObtenerListadoAsync(id, tipoServicio);
-            List<CCuotaFija> listadoCuota = Fija.ToList();
+            List<CCuotaFija> listadoCuota = Fija?.ToList() ?? new List<CCuotaFija>();
 
-          
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoCuota);
+
+
+            byte[] pdfBytes  = await _pdfService.CreatePdfAsyncItext7(listadoCuota);
             if (listadoCuota == null || !listadoCuota.Any())
             {
                 return NotFound("No se encontraron cuotas para generar el reporte.");
