@@ -1,7 +1,11 @@
-﻿using AQUA_CORE.Models.Padron;
+﻿using AQUA_CORE.Models;
+using AQUA_CORE.Models.Padron;
 using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Mvc;
 using Org.BouncyCastle.Ocsp;
+using iText.Kernel.Pdf;
+using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
+
 
 namespace AQUA_CORE.Controllers.ordenes
 {
@@ -10,6 +14,8 @@ namespace AQUA_CORE.Controllers.ordenes
 
 
         private readonly IRepositorioCuotasFijas _repositorioCuotasFijas;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
         public CuotasFijaController(IRepositorioCuotasFijas RepositorioCuotasFijas)
         {
@@ -132,5 +138,55 @@ namespace AQUA_CORE.Controllers.ordenes
             }
             return RedirectToAction("TarifaCuota", new { id = cuotaFija.tarifaId, tipoServicio = cuotaFija.tipo_servicio });
         }
+
+
+
+
+        
+
+        public async Task<IActionResult> GenerarReportePDF(int id, string tipoServicio)
+        {
+           
+
+
+            IEnumerable<CCuotaFija> Fija = await _repositorioCuotasFijas.ObtenerListadoAsync(id, tipoServicio);
+            List<CCuotaFija> listadoCuota = Fija.ToList();
+
+          
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoCuota);
+            if (listadoCuota == null || !listadoCuota.Any())
+            {
+                return NotFound("No se encontraron cuotas para generar el reporte.");
+            }
+
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteCuotasFija.pdf");
+        }
+
+        public async Task<IActionResult> ImprimirCatalogoExcel(int idtarifa, string tipoServicio)
+        {
+            try
+            {
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+                var estadosVista = await _repositorioCuotasFijas.ObtenerListadoAsync(idtarifa, tipoServicio);
+                var stream = await _repositorioCuotasFijas.GenerarCatalogoExcelAsync(estadosVista, datosEmpresa.NombreEmpresa);
+
+                return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_CuotasFijas.xlsx");
+            }
+            catch (Exception ex)
+            {
+                // Manejo de errores
+                ViewBag.ErrorMessage = $"Error al descargar el catálogo de Tarifa Fija en Excel: {ex.Message}";
+                return View("Error");
+            }
+        }
+
+
     }
 }
