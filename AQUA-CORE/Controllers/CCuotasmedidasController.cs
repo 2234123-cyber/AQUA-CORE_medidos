@@ -16,19 +16,15 @@ namespace AQUA_CORE.Controllers
             _repositorioCuotasMedidas = repositorioCuotasMedidas;
         }
 
-
         public async Task<IActionResult> Index(int id)
         {
             var cuotasmedidas = await _repositorioCuotasMedidas.ObtenerListadoAsync(id);
             ViewBag.TarifaId = id;
-            Console.WriteLine($"Número de cuotas medidas obtenidas: {cuotasmedidas.Count()}");
-
             return View(cuotasmedidas);
         }
 
         public async Task<IActionResult> Details(int id)
         {
-            // Obtener detalles de una cuota medida utilizando solo el id
             var cuotasmedida = await _repositorioCuotasMedidas.ObtenerDetalleAsync(id);
             if (cuotasmedida == null)
             {
@@ -37,28 +33,35 @@ namespace AQUA_CORE.Controllers
             return View(cuotasmedida);
         }
 
-        // GET: CCuotasmedidas/Create
         public IActionResult Create(int id)
         {
-            CCuotasmedidas cuotasmedidas = new CCuotasmedidas();
-            cuotasmedidas.tarifa_id = id;
+            CCuotasmedidas cuotasmedidas = new CCuotasmedidas
+            {
+                tarifa_id = id
+            };
             return View(cuotasmedidas);
         }
 
-        // POST: CCuotasmedidas/Create
         [HttpPost]
-        [ValidateAntiForgeryToken]
+       
         public async Task<IActionResult> Create(CCuotasmedidas cuotasmedida)
         {
-            if (ModelState.IsValid)
-            {
-                await _repositorioCuotasMedidas.CrearAsync(cuotasmedida);
-                return RedirectToAction(nameof(Index), new {id= cuotasmedida.tarifa_id});
-            }
-            return View(cuotasmedida);
+            
+                try
+                {
+                    await _repositorioCuotasMedidas.CrearAsync(cuotasmedida);
+                    return RedirectToAction(nameof(Index), new { id = cuotasmedida.tarifa_id });
+                }
+                catch (Exception ex)
+                {
+                    // Log the error and notify the user
+                    Console.WriteLine($"Error al crear la cuota medida: {ex.Message}");
+                    ModelState.AddModelError("", "Hubo un problema al guardar la cuota medida. Por favor, intente nuevamente.");
+                }
+       
+               return RedirectToAction(nameof(Index), new { id = cuotasmedida.tarifa_id    });
         }
 
-        // GET: CCuotasmedidas/Edit/5
         public async Task<IActionResult> Edit(int id)
         {
             var cuotasmedida = await _repositorioCuotasMedidas.ObtenerDetalleAsync(id);
@@ -69,7 +72,6 @@ namespace AQUA_CORE.Controllers
             return View(cuotasmedida);
         }
 
-        // POST: CCuotasmedidas/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, CCuotasmedidas cuotasmedida)
@@ -84,24 +86,24 @@ namespace AQUA_CORE.Controllers
                 try
                 {
                     await _repositorioCuotasMedidas.ModificarAsync(cuotasmedida);
+                    return RedirectToAction(nameof(Index));
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-                    if (!await CCuotasmedidasExists(id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    //Console.WriteLine($"Error al modificar la cuota medida: {ex.Message}");
+                    //if (!await CCuotasmedidasExists(id))
+                    //{
+                    //    return NotFound();
+                    //}
+                    //else
+                    //{
+                    //    throw;
+                    //}
                 }
-                return RedirectToAction(nameof(Index));
             }
             return View(cuotasmedida);
         }
 
-        // GET: CCuotasmedidas/Delete/5
         public async Task<IActionResult> Delete(int id)
         {
             var cuotasmedida = await _repositorioCuotasMedidas.ObtenerDetalleAsync(id);
@@ -109,22 +111,35 @@ namespace AQUA_CORE.Controllers
             {
                 return NotFound();
             }
-            return View(cuotasmedida);
+            return View(cuotasmedida); // Muestra la vista de confirmación antes de eliminar
         }
 
-        // POST: CCuotasmedidas/Delete/5
-        [HttpPost, ActionName("Delete")]
+        [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public async Task<IActionResult> Deleteconfirm (int id)
         {
-            await _repositorioCuotasMedidas.EliminarAsync(id);
-            return RedirectToAction(nameof(Index));
+            try
+            {
+                var cuotasmedida = await _repositorioCuotasMedidas.ObtenerDetalleAsync(id);
+                if (cuotasmedida == null)
+                {
+                    return NotFound(); // Si no se encuentra la cuota medida
+                }
+
+             
+                await _repositorioCuotasMedidas.EliminarAsync(id);
+
+                // Redirige al listado de cuotas después de la eliminación
+                return RedirectToAction(nameof(Index), new { id = cuotasmedida.tarifa_id });
+            }
+            catch (Exception ex)
+            {
+                // En caso de error, mostrar mensaje de error
+                ModelState.AddModelError("", $"Error al eliminar la cuota medida: {ex.Message}");
+                return RedirectToAction(nameof(Index)); // Redirigir al listado si hay un error
+            }
         }
 
-        private async Task<bool> CCuotasmedidasExists(int id)
-        {
-            var cuotasmedida = await _repositorioCuotasMedidas.ObtenerDetalleAsync(id);
-            return cuotasmedida != null;
-        }
+
     }
 }
