@@ -228,7 +228,7 @@ namespace AQUA_CORE.Servicios
             using (var connection = new MySqlConnection(_connectionString))
             {
                 await connection.OpenAsync();
-                string query = "DELETE FROM oricentajes WHERE id = @Id";
+                string query = "DELETE FROM porcentajes WHERE id = @Id";
 
                 using (var command = new MySqlCommand(query, connection))
                 {

@@ -183,6 +183,33 @@ namespace AQUA_CORE.Controllers.ordenes
             return File(pdfBytes, "application/pdf", "ReporteCuotasFija.pdf");
         }
 
+        public async Task<IActionResult> Deleted1(int id, string tarifa)
+        {
+            var tar = await _repositorioAlcantarillado.ObtenerListadoporcentajeAsync(id, tarifa);
+            if (tar == null)
+            {
+                return NotFound();
+            }
+            return View(tar);
+        }
+
+        // POST: DescuentosController/Delete/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Deleted1(Porcentajes ccuotas)
+        {
+            try
+            {
+                await _repositorioAlcantarillado.EliminarporcentajeAsync(ccuotas.id);
+                return RedirectToAction("Alcantarillado", new { id = ccuotas.tarifa_id, tipoServicio = ccuotas.tipo_servicio });
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al eliminar la cuota fija: {ex.Message}");
+                return View(ccuotas);
+            }
+        }
+
 
     }
 }
