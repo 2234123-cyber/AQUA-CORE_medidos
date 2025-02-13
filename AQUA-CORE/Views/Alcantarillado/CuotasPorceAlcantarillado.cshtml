@@ -1,54 +1,78 @@
-﻿<div style="margin-left:10px;margin-right:10px">
-    <link rel="stylesheet" href="~/css/estilo.css">
-    @model AQUA_CORE.Models.Padron.Porcentajes
+﻿@{
+    ViewData["Title"] = "Lista de Porcentajes";
+    Layout = "~/Views/shared/Catalogos.cshtml";
+}
 
-    @{
-        ViewData["Title"] = "CuotasPorcentajeAlcantarillado";
-        Layout = "~/Views/shared/Catalogos.cshtml";
-    }
+@model IEnumerable<AQUA_CORE.Models.Padron.Porcentajes>
 
-    <div class="card-mt">
-        <div class="card-header"> Nuevo Porcentaje</div>
-        <div class="card-body">
 
-            <hr />
-            <div class="row">
-                <div class="col-md-4">
-                    <form asp-action="CuotasPorcentajeAlcantarillado">
-                        <!-- Campo oculto para tarifa_id -->
-                        <input type="hidden" id="tarifa_id" name="tarifa_id" value="@Model.tarifa_id" />
-
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="periodo" class="control-label">Periodo</label>
-                            <input asp-for="periodo" maxlength="3" class="form-control" placeholder="Periodo" />
-                            <span asp-validation-for="periodo" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="porcentaje" class="control-label">Porcentaje</label>
-                            <!-- El campo visible para ingresar el porcentaje -->
-                            <input asp-for="porcentaje" class="form-control" placeholder="Porcentaje" />
-                            <span asp-validation-for="porcentaje" class="text-danger"></span>
-                        </div>
-
-                        <br>
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <input type="submit" value="Guardar" class="btn btn-primary" />
-                            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Lista de Porcentajes</h2>
+        <a asp-action="Createporcentaje" asp-route-id="@ViewBag.idtarifa" asp-route-tipo_servicio="@ViewBag.tipo_Servicio" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Agregar Nuevo
+        </a>
     </div>
 
-    @section Scripts {
-        @{
-            await Html.RenderPartialAsync("_ValidationScriptsPartial");
-            <partial name="_ValidationScriptsPartial" />
+    <!-- Barra de búsqueda -->
+    <div class="input-group mb-3">
+        <input type="text" id="searchInput" class="form-control" placeholder="Buscar por periodo o tipo de servicio">
+        <button class="btn btn-outline-secondary" type="button" onclick="buscar()">Buscar</button>
+    </div>
+
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                
+                <th>Periodo</th>
+                <th>Porcentaje</th>
+                
+            </tr>
+        </thead>
+        <tbody id="porcentajesTable">
+            @foreach (var item in Model)
+            {
+                <tr>
+                   
+                    <td>@item.periodo</td>
+                    <td>@item.porcentaje %</td>
+            
+                    <td>
+                        
+                        <a asp-action="Delete" asp-route-id="@item.id" class="btn btn-danger btn-sm" onclick="return confirm('¿Seguro que deseas eliminar este registro?')">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <nav>
+        <ul class="pagination justify-content-center">
+            <li class="page-item"><a class="page-link" href="#">Anterior</a></li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">Siguiente</a></li>
+        </ul>
+    </nav>
+</div>
+
+<script>
+    function buscar() {
+        let input = document.getElementById("searchInput").value.toLowerCase();
+        let rows = document.getElementById("porcentajesTable").getElementsByTagName("tr");
+
+        for (let i = 0; i < rows.length; i++) {
+            let cols = rows[i].getElementsByTagName("td");
+            let periodo = cols[2]?.innerText.toLowerCase() || "";
+            let servicio = cols[4]?.innerText.toLowerCase() || "";
+
+            if (periodo.includes(input) || servicio.includes(input)) {
+                rows[i].style.display = "";
+            } else {
+                rows[i].style.display = "none";
+            }
         }
     }
-</div>
+</script>
+

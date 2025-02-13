@@ -12,12 +12,12 @@ namespace AQUA_CORE.Servicios
         Task porcentajeCuota(Porcentajes alcantarillado);
     
         Task<IEnumerable<CCuotaFija>> ObtenerListadoAsync(int idtarifa, string tipoServicio);
-        Task<IEnumerable<CCuotaFija>> ObtenerListadoporcentajeAsync(int idtarifa, string tipoServicio);
+        Task<IEnumerable<Porcentajes>> ObtenerListadoporcentajeAsync(int idtarifa, string tipoServicio);
         Task<CCuotaFija> ObtenerDetalleAsync(int id);
         Task ModificarAsync(CCuotaFija cuotaFija);
         Task EliminarAsync(int id);
-      
 
+        Task EliminarporcentajeAsync(int id);
     }
 
 
