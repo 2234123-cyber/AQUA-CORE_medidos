@@ -172,7 +172,7 @@
 
                                     @if (Model.ModoCobroAlcantarilladoId == 2 && Model.Alcantarillado)
                                     {
-                                    <a href="@Url.Action("CuotasPorceAlcantarillado","Alcantarillado", new { id = @Model.Id,  porcentajes="porcentaje" })" class="btn btn-outline-success btn-sm">
+                                    <a href="@Url.Action("CuotasPorceAlcantarillado","Alcantarillado", new { id = @Model.Id,  tipoServicio="porcentaje" })" class="btn btn-outline-success btn-sm">
                                             <i class="fa fa-archive me-2"></i> Tabla Alcantarillado
                                         </a>
                                     }

@@ -9,11 +9,14 @@ namespace AQUA_CORE.Servicios
     public interface IRepositorioAlcantarillado
     {
         Task CrearAsync(CCuotaFija cuotaFija);
+        Task porcentajeCuota(Porcentajes alcantarillado);
+    
         Task<IEnumerable<CCuotaFija>> ObtenerListadoAsync(int idtarifa, string tipoServicio);
+        Task<IEnumerable<CCuotaFija>> ObtenerListadoporcentajeAsync(int idtarifa, string tipoServicio);
         Task<CCuotaFija> ObtenerDetalleAsync(int id);
         Task ModificarAsync(CCuotaFija cuotaFija);
         Task EliminarAsync(int id);
-        Task porcentajeCuota(Porcentajes alcantarillado);
+      
 
     }
 
@@ -46,6 +49,9 @@ namespace AQUA_CORE.Servicios
                 }
             }
         }
+
+      
+
 
         public async Task<CCuotaFija> ObtenerDetalleAsync(int id)
         {
@@ -156,12 +162,73 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
+        public async Task<IEnumerable<Porcentajes>> ObtenerListadoporcentajeAsync(int idtarifa, string tipoServicio)
+        {
+            var listado = new List<Porcentajes>();
+
+            try
+            {
+                using (var connection = new MySqlConnection(_connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string query = "SELECT * FROM porcentajes where tarifa_id=@tarifa and Tipo_Servicio = @Tipo_Servicio order by periodo desc";
+
+
+
+
+                    using (var command = new MySqlCommand(query, connection))
+                    {
+
+                        command.Parameters.AddWithValue("@Tipo_Servicio", tipoServicio);
+
+                        command.Parameters.AddWithValue("@tarifa", idtarifa);
+                        using (var reader = await command.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                listado.Add(new Porcentajes
+                                {
+                                    id = reader.GetInt32("id"),
+                                    tarifa_id = reader.GetInt32("tarifa_id"),
+                                    periodo = reader.GetInt32("periodo"),
+                                    porcentaje = reader.GetDecimal("porcentaje"),
+                                    tipo_servicio = reader.GetString("Tipo_Servicio")
+                                });
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el listado de cuotas fijas: {ex.Message}");
+            }
+
+            return listado;
+        }
+
         public async Task EliminarAsync(int id)
         {
             using (var connection = new MySqlConnection(_connectionString))
             {
                 await connection.OpenAsync();
                 string query = "DELETE FROM cuotas_fijas WHERE id = @Id";
+
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id", id);
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
+        }
+
+        public async Task EliminarporcentajeAsync(int id)
+        {
+            using (var connection = new MySqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+                string query = "DELETE FROM oricentajes WHERE id = @Id";
 
                 using (var command = new MySqlCommand(query, connection))
                 {
@@ -193,7 +260,7 @@ namespace AQUA_CORE.Servicios
         }
 
 
-
+      
     }
 }
 

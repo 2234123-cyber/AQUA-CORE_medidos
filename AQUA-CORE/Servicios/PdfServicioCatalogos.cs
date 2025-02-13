@@ -310,7 +310,16 @@ namespace AQUA_CORE.Servicios
                         await AddCuotafijaContent(document, data.Cast<CCuotaFija>().ToList());
                         break;
 
+                    case nameof(CCuotasmedidas):
 
+                        int idtarifam = data.Cast<CCuotasmedidas>().ToList().FirstOrDefault().tarifa_id;
+                        CTarifa tarifam = await _repositoriotarifa.ObtenerDetalleAsync(idtarifam);
+
+                        AddTituloContent(document, "Cuotas de tarifa " + tarifam.Descripcion);
+                        await AddCuotamedidaContent(document, data.Cast<CCuotasmedidas>().ToList());
+                        break;
+
+                        
 
 
 
@@ -327,7 +336,6 @@ namespace AQUA_CORE.Servicios
             }
         }
 
-        
         private async Task AgregarLogoAsync(Document document)
         {
             var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
@@ -2297,6 +2305,60 @@ namespace AQUA_CORE.Servicios
                 table.AddCell(new Cell().Add(new Paragraph(cuota.cuota.ToString("C")).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 
             }
+
+            document.Add(table);
+        }
+
+        private async Task AddCuotamedidaContent(Document document, List<CCuotasmedidas> cCuotamedida)
+        {
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+
+
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize8 = 8;
+            float fontSize7 = 7;
+
+
+
+            // Crear una tabla con tres columnas
+            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+            Table table = new Table(UnitValue.CreatePointArray(new float[] { 50, 120, 100, 100, 100 }))
+                .SetMarginLeft(10)
+                .SetMarginRight(10)
+                        .UseAllAvailableWidth().SetPaddingTop(30);
+            // Encabezados
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
+                                        .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+
+
+            // Agregar los encabezados de está tabla en particular
+
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("Tarifa ID")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("Año")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("Rango Inf")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("Rango Sup")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("Monto")));
+
+            // Añadir las filas con los datos de la lista
+            foreach (var cuota in cCuotamedida)
+            {
+
+
+                table.AddCell(new Cell().Add(new Paragraph(cuota.tarifa_id.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(cuota.periodo.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+
+
+                table.AddCell(new Cell().Add(new Paragraph(cuota.rango_inferior.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(cuota.rango_superior.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(cuota.Cuota.ToString("C")).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+            }
+            
 
             document.Add(table);
         }

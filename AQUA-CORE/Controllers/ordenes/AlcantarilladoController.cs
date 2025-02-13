@@ -137,13 +137,11 @@ namespace AQUA_CORE.Controllers.ordenes
 
 
     
-     public IActionResult CuotasPorceAlcantarillado(int id, decimal porcentajes)
+     public IActionResult CuotasPorceAlcantarillado(int id, string tipoServicio)
         {
-            Porcentajes alcantarillado = new Porcentajes();
-            alcantarillado.tarifa_id = id;
-            alcantarillado.porcentaje = porcentajes;
+            var listado = _repositorioAlcantarillado.ObtenerListadoporcentajeAsync(id, tipoServicio);
 
-            return View(alcantarillado);
+            return View(listado);
         }
 
         // POST: Almacenes/Create
