@@ -13,6 +13,7 @@ namespace AQUA_CORE.Servicios
         Task<CCuotaFija> ObtenerDetalleAsync(int id);
         Task ModificarAsync(CCuotaFija cuotaFija);
         Task EliminarAsync(int id);
+        Task porcentajeCuota(Porcentajes alcantarillado);
 
     }
 
@@ -169,6 +170,28 @@ namespace AQUA_CORE.Servicios
                 }
             }
         }
+
+        public async Task porcentajeCuota(Porcentajes alcantarillado)
+        {
+            using (var connection = new MySqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+                string query = @"INSERT INTO porcentajes (tarifa_id, periodo, porcentaje, tipo_servicio) 
+                                VALUES (@TarifaId, @Periodo, @porcentaje, @Tipo_Servicio);";
+
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@TarifaId", alcantarillado.tarifa_id);
+                    command.Parameters.AddWithValue("@Periodo", alcantarillado.periodo);
+                    command.Parameters.AddWithValue("@porcentaje", alcantarillado.porcentaje);
+                    command.Parameters.AddWithValue("@Tipo_Servicio", alcantarillado.tipo_servicio);
+                  
+
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
+        }
+
 
 
     }
