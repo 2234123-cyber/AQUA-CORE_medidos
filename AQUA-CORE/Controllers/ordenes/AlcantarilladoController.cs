@@ -132,5 +132,45 @@ namespace AQUA_CORE.Controllers.ordenes
             }
             return RedirectToAction("Alcantarillado", new { id = cuotaFija.tarifaId, tipoServicio = cuotaFija.tipo_servicio });
         }
+
+
+
+
+    
+     public IActionResult CuotasPorceAlcantarillado(int id, string tipoServicio)
+        {
+            var listado = _repositorioAlcantarillado.ObtenerListadoporcentajeAsync(id, tipoServicio);
+
+            return View(listado);
+        }
+
+        // POST: Almacenes/Create
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CuotasPorceAlcantarillado(Porcentajes alcantarillado)
+        {
+            try
+            {
+                // Imprimir el valor de porcentaje para depuración
+                Console.WriteLine($"Porcentaje recibido: {alcantarillado.porcentaje}");
+
+                // Hacemos uso de la interfaz del repositorio para guardar los datos
+                await _repositorioAlcantarillado.porcentajeCuota(alcantarillado);
+                Console.WriteLine("Datos insertados correctamente");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al insertar datos: {ex.Message}");
+                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
+                return View(alcantarillado);
+            }
+            return RedirectToAction("Alcantarillado", new { id = alcantarillado.tarifa_id, tipoServicio = alcantarillado.porcentaje });
+        }
+
+
+
     }
 }
+
+
+

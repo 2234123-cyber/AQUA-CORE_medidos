@@ -18,8 +18,8 @@
                     
                         <a asp-action="Create" asp-controller="CuotasFija" asp-route-id="@ViewBag.IdTarifa" asp-route-tipo_servicio="@ViewBag.Tipo" class="btn btn-outline-primary">Agregar Tarifa</a>
                     
-                    <a asp-action="GenerarReportePDFPaises" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
-                    <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
+                    <a asp-action="GenerarReportePDF" asp-controller="CuotasFija" asp-route-id="@ViewBag.IdTarifa" asp-route-tiposervicio="@ViewBag.Tipo" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
+                    
                 </p>
                 <div class="vigma-container">
                     <table class="table-vigma" width: 100%;>

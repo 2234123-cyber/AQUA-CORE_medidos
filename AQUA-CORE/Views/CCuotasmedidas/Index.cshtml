@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Cuotas Medidas";
     Layout = "~/Views/Shared/Catalogos.cshtml";
+    var periodosUnicos = Model.Select(c => c.periodo).Distinct().OrderBy(p => p);
 }
 
 <div style="margin-left:10px;margin-right:10px">
@@ -10,35 +11,49 @@
 
     <div class="container mt-4">
         <div class="card shadow-lg">
-            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
-                <h4 class="mb-0">Cuotas Medidas</h4>
-                <!-- Botones de rango superior e inferior y botón de agregar -->
-                <div>
-                   
-                    <a href="@Url.Action("Create","CCuotasMedidas",new { id = @ViewBag.TarifaId})" class="btn btn-success btn-sm">Agregar Cuota</a>
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0 d-inline-block">Cuotas Medidas</h4>
+                <div class="d-flex justify-content-start align-items-center mt-2">
+                    <a href="@Url.Action("Create", "CCuotasmedidas", new { id = ViewBag.TarifaId })" class="btn btn-success btn-sm mr-2">Agregar Cuota</a>
+                    <a asp-action="GenerarReportePDFPrueba" class="btn btn-outline-warning btn-sm">Generar Reporte PDF</a>
                 </div>
             </div>
             <div class="card-body">
-                <table class="table table-bordered table-striped">
+                <!-- Filtro por periodo -->
+                <div class="mb-3">
+                    <label for="filtroPeriodo" class="form-label">Filtrar por periodo:</label>
+                    <select id="filtroPeriodo" class="form-select">
+                        <option value="">Todos</option>
+                        @foreach (var periodo in periodosUnicos)
+                        {
+                            <option value="@periodo">@periodo</option>
+                        }
+                    </select>
+                </div>
+
+                <table class="table table-bordered table-striped" id="tablaCuotas">
                     <thead>
                         <tr>
-                            <th>Tarifa ID</th>
+                            <th>Tarifa</th>
                             <th>Periodo</th>
                             <th>Rango Inferior</th>
                             <th>Rango Superior</th>
                             <th>Monto</th>
+                            <th>Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach (var cuota in Model)
                         {
-                            <tr>
+                            <tr class="fila-cuota" data-periodo="@cuota.periodo">
                                 <td>@cuota.tarifa_id</td>
                                 <td>@cuota.periodo</td>
-                                <!-- Aquí puedes agregar los valores de Rango Inferior y Superior -->
                                 <td>@cuota.rango_inferior</td>
                                 <td>@cuota.rango_superior</td>
                                 <td>@cuota.monto</td>
+                                <td>
+                                    <a href="@Url.Action("Delete", "CCuotasmedidas", new { id = cuota.id })" class="btn btn-danger btn-sm">Eliminar</a>
+                                </td>
                             </tr>
                         }
                     </tbody>
@@ -48,13 +63,17 @@
     </div>
 </div>
 
-<!-- Opcional: Agregar script para los botones -->
 <script>
-    document.getElementById('btnRangoInferior').addEventListener('click', function () {
-        alert('Botón de Rango Inferior presionado');
-    });
+    document.getElementById("filtroPeriodo").addEventListener("change", function () {
+        let periodoSeleccionado = this.value;
+        let filas = document.querySelectorAll(".fila-cuota");
 
-    document.getElementById('btnRangoSuperior').addEventListener('click', function () {
-        alert('Botón de Rango Superior presionado');
+        filas.forEach(fila => {
+            if (periodoSeleccionado === "" || fila.dataset.periodo === periodoSeleccionado) {
+                fila.style.display = "";
+            } else {
+                fila.style.display = "none";
+            }
+        });
     });
 </script>
