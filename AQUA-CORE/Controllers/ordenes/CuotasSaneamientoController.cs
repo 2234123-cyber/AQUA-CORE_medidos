@@ -47,33 +47,7 @@ namespace AQUA_CORE.Controllers.ordenes
             return View(tarifa);
         }
 
-        //// POST: DescuentosController/Edit/5
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //public async Task<IActionResult> TarifaCuota(int id, CCuotaFija Cuotas)
-        //{
-        //    try
-        //    {
-        //        if (id != Cuotas.tarifaId)
-        //        {
-        //            return NotFound();
-        //        }
-
-        //        if (ModelState.IsValid)
-        //        {
-        //            await _repositorioCuotasFijas.ModificarAsync(Cuotas);
-        //            return RedirectToAction(nameof(Index));
-        //        }
-        //        return View(Cuotas);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        ModelState.AddModelError("", $"Error al editar la tarifa: {ex.Message}");
-        //        return View(Cuotas);
-        //    }
-        //}
-
-        // GET: Almacenes/Delete/5
+       
         public async Task<IActionResult> Deleted(int id)
         {
             var tar = await _repositorioCuotasSaneamiento.ObtenerDetalleAsync(id);
@@ -92,7 +66,7 @@ namespace AQUA_CORE.Controllers.ordenes
             try
             {
                 await _repositorioCuotasSaneamiento.EliminarAsync(ccuotas.Id);
-                return RedirectToAction("Alcantarillado", new { id = ccuotas.tarifaId, tipoServicio = ccuotas.tipo_servicio });
+                return RedirectToAction("Saneamiento", new { id = ccuotas.tarifaId, tipoServicio = ccuotas.tipo_servicio });
             }
             catch (Exception ex)
             {
