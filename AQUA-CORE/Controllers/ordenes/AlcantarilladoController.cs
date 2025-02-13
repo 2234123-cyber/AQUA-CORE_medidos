@@ -7,6 +7,7 @@ using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 
 namespace AQUA_CORE.Controllers.ordenes
 {
+
     public class AlcantarilladoController : Controller
     {
 
@@ -115,15 +116,15 @@ namespace AQUA_CORE.Controllers.ordenes
 
 
 
-        [HttpGet]
-        public async Task<IActionResult> CuotasPorceAlcantarilladoAsync(int id, string tipoServicio)
+        [HttpGet("CuotasPorceAlcantarillado/{id}")]
+        public async Task<IActionResult> CuotasPorceAlcantarillado(int id, string tipoServicio)
         {
             List<Porcentajes> listado = (List<Porcentajes>)await _repositorioAlcantarillado.ObtenerListadoporcentajeAsync(id, tipoServicio);
             ViewBag.idtarifa = id;
             ViewBag.tipo_Servicio = tipoServicio;
             return View(listado);
         }
-
+        [HttpGet]
         public IActionResult Createporcentaje(int id, string tipo_servicio)
         {
             Porcentajes cuotaFija = new Porcentajes();
@@ -135,7 +136,7 @@ namespace AQUA_CORE.Controllers.ordenes
 
         // POST: Almacenes/Create
         [HttpPost]
-        [ValidateAntiForgeryToken]
+      
         public async Task<IActionResult> Createporcentaje(Porcentajes cuotaFija)
         {
 
@@ -153,7 +154,7 @@ namespace AQUA_CORE.Controllers.ordenes
                 ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
                 return View(cuotaFija);
             }
-            return RedirectToAction("CuotasPorceAlcantarilladoAsync", new { id = cuotaFija.tarifa_id, tipoServicio = cuotaFija.tipo_servicio });
+            return RedirectToAction("CuotasPorceAlcantarillado","Alcantarillado", new { id = cuotaFija.tarifa_id, tipoServicio = cuotaFija.tipo_servicio });
         }
 
 
