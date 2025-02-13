@@ -10,10 +10,14 @@ namespace AQUA_CORE.Controllers.ordenes
 
 
         private readonly IRepositorioCuotasSaneamiento _repositorioCuotasSaneamiento;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-        public CuotasSaneamientoController(IRepositorioCuotasSaneamiento RepositorioCuotasSaneamiento)
+        public CuotasSaneamientoController(IRepositorioCuotasSaneamiento RepositorioCuotasSaneamiento, IPdfServicioCatalogo Repositoriocatalogo, IRespositorioDatosEmpresa reporteempresa)
         {
             _repositorioCuotasSaneamiento = RepositorioCuotasSaneamiento;
+            _pdfService = Repositoriocatalogo;
+            _datosEmpresaService = reporteempresa;
         }
 
         // GET: DescuentosController
@@ -104,46 +108,78 @@ namespace AQUA_CORE.Controllers.ordenes
                 ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
                 return View(cuotaFija);
             }
-            return RedirectToAction("Alcantarillado", new { id = cuotaFija.tarifaId, tipoServicio = cuotaFija.tipo_servicio });
+            return RedirectToAction("saneamiento", new { id = cuotaFija.tarifaId, tipoServicio = cuotaFija.tipo_servicio });
         }
 
 
-
-
-
-        public IActionResult CuotasPorceAlcantarillado(int id, decimal porcentajes)
+        public async Task<IActionResult> Deleted1(int id, string tarifa)
         {
-            Porcentajes alcantarillado = new Porcentajes();
-            alcantarillado.tarifa_id = id;
-            alcantarillado.porcentaje = porcentajes;
+            var tar = await _repositorioCuotasSaneamiento.ObtenerListadoporcentajeAsync(id, tarifa);
+            if (tar == null)
+            {
+                return NotFound();
+            }
+            return View(tar);
+        }
 
-            return View(alcantarillado);
+        // POST: DescuentosController/Delete/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Deleted1(Porcentajes ccuotas)
+        {
+            try
+            {
+                await _repositorioCuotasSaneamiento.EliminarporcentajeAsync(ccuotas.id);
+                return RedirectToAction("CuotasPorceSaneamiento", new { id = ccuotas.tarifa_id, tipoServicio = ccuotas.tipo_servicio });
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al eliminar la cuota fija: {ex.Message}");
+                return View(ccuotas);
+            }
+        }
+
+        [HttpGet]
+        public IActionResult Createporcentaje(int id, string tipo_servicio)
+        {
+            Porcentajes cuotaFija = new Porcentajes();
+            cuotaFija.tarifa_id = id;
+            cuotaFija.tipo_servicio = tipo_servicio;
+
+            return View(cuotaFija);
         }
 
         // POST: Almacenes/Create
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> CuotasPorceAlcantarillado(Porcentajes alcantarillado)
+
+        public async Task<IActionResult> Createporcentaje(Porcentajes Saneamiento)
         {
+
+
+
             try
             {
-                // Imprimir el valor de porcentaje para depuración
-                Console.WriteLine($"Porcentaje recibido: {alcantarillado.porcentaje}");
-
-                // Hacemos uso de la interfaz del repositorio para guardar los datos
-                await _repositorioCuotasSaneamiento.porcentajeCuota(alcantarillado);
+                // Hacemos uso de la instancia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente
+                await _repositorioCuotasSaneamiento.porcentajesaneamiento(Saneamiento);
                 Console.WriteLine("Datos insertados correctamente");
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Error al insertar datos: {ex.Message}");
                 ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
-                return View(alcantarillado);
+                return View(Saneamiento);
             }
-            return RedirectToAction("Alcantarillado", new { id = alcantarillado.tarifa_id, tipoServicio = alcantarillado.porcentaje });
+            return RedirectToAction("CuotasPorceSaneamiento", "CuotasSaneamiento", new { id = Saneamiento.tarifa_id, tipoServicio = Saneamiento.tipo_servicio });
         }
 
-
+        [HttpGet("CuotasPorceAlcantarillado/{id}")]
+        public async Task<IActionResult> CuotasPorceSaneamiento(int id, string tipoServicio)
+        {
+            List<Porcentajes> listado = (List<Porcentajes>)await _repositorioCuotasSaneamiento.ObtenerListadoporcentajeAsync(id, tipoServicio);
+            ViewBag.idtarifa = id;
+            ViewBag.tipo_Servicio = tipoServicio;
+            return View(listado);
+        }
 
     }
 }
