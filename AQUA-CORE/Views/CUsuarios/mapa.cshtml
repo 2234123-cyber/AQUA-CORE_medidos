@@ -6,48 +6,85 @@
     <title>Interactividad de tarjetas</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        /* Estilo para las tarjetas y su comportamiento */
         .card-body {
-            display: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            padding-top: -20px;
         }
 
-        /* Al hacer hover sobre la tarjeta se muestran las opciones */
         .card:hover .card-body {
-            display: block;
+            opacity: 1;
+            visibility: visible;
         }
 
-        /* Distribución horizontal en dos líneas */
         .card-deck {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
+            gap: 20px;
+            margin: 0 auto;
         }
 
         .card {
-            width: 48%; /* Ancho de cada tarjeta */
+            width: 48%;
+            height: 400px;
             margin-bottom: 20px;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
+
+            .card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            }
 
         .card-title {
             font-size: 1.25rem;
             margin-bottom: 10px;
+            font-weight: bold;
         }
 
         .list-group-item {
             cursor: pointer;
+            padding: 10px;
+            transition: background-color 0.3s ease;
         }
 
-        /* Estilos adicionales para mostrar las marcas */
+            .list-group-item:hover {
+                background-color: #f0f0f0;
+            }
+
         .checked {
             background: url('https://upload.wikimedia.org/wikipedia/commons/4/49/Checkmark.svg') no-repeat center center;
             background-size: 20px;
+            border: 2px solid #4CAF50;
+            padding-left: 25px;
         }
 
         .unchecked {
             background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Red_X.svg/1024px-Red_X.svg.png') no-repeat center center;
             background-size: 20px;
+            border: 2px solid #f44336;
+            padding-left: 25px;
+        }
+
+        .card-body {
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .card-deck .card {
+            width: 100%;
+            max-width: 450px;
         }
     </style>
+
 </head>
 <body>
     <div class="container mt-5">
