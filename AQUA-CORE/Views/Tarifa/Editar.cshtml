@@ -172,13 +172,13 @@
 
                                     @if (Model.ModoCobroAlcantarilladoId == 2 && Model.Alcantarillado)
                                     {
-                                    <a href="@Url.Action("CuotasPorceAlcantarillado","Alcantarillado", new { id = @Model.Id,  tipoServicio="Alcantarillado" })" class="btn btn-outline-success btn-sm">
+                                    <a href="@Url.Action("CuotasPorceAlcantarillado","Alcantarillado", new { id = @Model.Id,  porcentajes="porcentaje" })" class="btn btn-outline-success btn-sm">
                                             <i class="fa fa-archive me-2"></i> Tabla Alcantarillado
                                         </a>
                                     }
                                     @if (Model.ModoCobroSaneamientoId == 1 && Model.Saneamiento)
                                     {
-                                        <a href="@Url.Action("Cuotasfijassaneamientoindex", "Saneamiento", new { id = @Model.Id,  tipo="Saneamiento" })" class="btn btn-sucess btn-sm">
+                                    <a href="@Url.Action("Saneamiento", "CuotasSaneamiento", new { id = @Model.Id,  tipoServicio="Saneamiento" })" class="btn btn-sucess btn-sm">
                                             <i class="fa fa-archive me-2"></i> Tabla Saneamiento
                                         </a>
                                     }
