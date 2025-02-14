@@ -44,7 +44,7 @@ namespace AQUA_CORE.Servicios
         private readonly IRepositorioUsoCFDI _repositorioUsoCFDI;
         private readonly IRepositorioSolicitudUsuario _repositorioSolicitudUsuario;
         private readonly IRepositorioTipoUsuario _repositoriotipousuario;
-
+        private readonly IRepositorioAlcantarillado _repositorioAlcantarillado;
         private readonly IRepositorioTarifa _repositoriotarifa;
 
 
@@ -54,7 +54,7 @@ namespace AQUA_CORE.Servicios
             IRepositorioFormaPago repositorioFormaPago, IRepositorioCondicionesPago repositorioCondicionesPago, IRepositorioTipoIvas repositorioTipoIva,
             IRepositorioPaises repositorioPaises, IRepositorioMoneda repositorioMoneda, IRepositorioUsuario repositorioUsuario, IRepositorioUsoCFDI repositorioUsoCFDI, 
             IRepositorioSolicitudUsuario repositorioSolicitudUsuario, IRepositorioTipoUsuario repositoriotipousuario, IRepositorioColonias repocol, IRepositorioComunidades repocomu,
-            IRepositorioTarifa repossitoriotarifa)
+            IRepositorioTarifa repossitoriotarifa,     IRepositorioAlcantarillado repositorioAlcantarillado)
         {
 
 
@@ -75,6 +75,7 @@ namespace AQUA_CORE.Servicios
             _repositorioSolicitudUsuario = repositorioSolicitudUsuario;
             _repositorioColonia = repocol;
             _repositorioComunidad = repocomu;
+            _repositorioAlcantarillado = repositorioAlcantarillado;
     }
 
 
@@ -303,11 +304,24 @@ namespace AQUA_CORE.Servicios
 
                     case nameof(CCuotaFija):
 
-                        int idtarifa= data.Cast<CCuotaFija>().ToList().FirstOrDefault().tarifaId;
+                        CCuotaFija valores= data.Cast<CCuotaFija>().ToList().FirstOrDefault();
+                        int idtarifa = valores.tarifaId;
+
+                        string servicio = valores.tipo_servicio;
                         CTarifa tarifa= await _repositoriotarifa.ObtenerDetalleAsync(idtarifa);
 
-                        AddTituloContent(document, "Cuotas de tarifa " + tarifa.Descripcion);
+                        AddTituloContent(document, "Cuotas de " +servicio+ " de " + tarifa.Descripcion);
                         await AddCuotafijaContent(document, data.Cast<CCuotaFija>().ToList());
+                        break;
+
+
+                    case nameof(Porcentajes):
+
+                        int idtarifa1 = data.Cast<Porcentajes>().ToList().FirstOrDefault().tarifa_id;
+                        CTarifa tarifa2 = await _repositoriotarifa.ObtenerDetalleAsync(idtarifa1);
+
+                        AddTituloContent(document, "Cuotas de alcantarillado de la tarifa " + tarifa2.Descripcion);
+                        await AddCuotaporcentajesContent(document, data.Cast<Porcentajes>().ToList());
                         break;
 
                     case nameof(CCuotasmedidas):
@@ -2309,6 +2323,60 @@ namespace AQUA_CORE.Servicios
             document.Add(table);
         }
 
+
+        private async Task AddCuotaporcentajesContent(Document document, List<Porcentajes> cCuotaFijas)
+        {
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+            document.Add(new Paragraph("\n").SetFontSize(12));
+
+
+            // Definir el tamaño de la fuente
+            PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            float fontSize8 = 8;
+            float fontSize7 = 7;
+
+
+
+            // Crear una tabla con tres columnas
+            // Tabla de tres columnas: columnas; (1/10 * 100) = 10% | (3/10 * 100) = 30% | (2/10 * 100) = 20% | (2/10 * 100) = 20% | 80% (8/8=1) == 100% del ancho de la tabla en este ejemplo, es relativo
+            Table table = new Table(UnitValue.CreatePointArray(new float[] { 120, 120, 100 }))
+                .SetMarginLeft(10)
+                .SetMarginRight(10)
+                        .UseAllAvailableWidth().SetPaddingTop(30);
+            // Encabezados
+            Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
+                                        .SetFont(font).SetFontSize(fontSize8).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
+
+
+
+            // Agregar los encabezados de está tabla en particular
+
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("Tarifa ID")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("Año")));
+            table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("Monto")));
+
+
+
+            // Añadir las filas con los datos de la lista
+            foreach (var cuota in cCuotaFijas)
+            {
+
+
+                table.AddCell(new Cell().Add(new Paragraph(cuota.tarifa_id.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(cuota.periodo.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+
+
+                table.AddCell(new Cell().Add(new Paragraph(cuota.porcentaje.ToString()+"%").SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+
+            }
+
+            document.Add(table);
+        }
+
+
         private async Task AddCuotamedidaContent(Document document, List<CCuotasmedidas> cCuotamedida)
         {
             document.Add(new Paragraph("\n").SetFontSize(12));
@@ -2362,6 +2430,8 @@ namespace AQUA_CORE.Servicios
 
             document.Add(table);
         }
+
+
 
 
     }

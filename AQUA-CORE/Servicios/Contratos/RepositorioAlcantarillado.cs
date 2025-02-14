@@ -14,6 +14,8 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<CCuotaFija>> ObtenerListadoAsync(int idtarifa, string tipoServicio);
         Task<IEnumerable<Porcentajes>> ObtenerListadoporcentajeAsync(int idtarifa, string tipoServicio);
         Task<CCuotaFija> ObtenerDetalleAsync(int id);
+
+        Task<Porcentajes> ObtenerDetalleporcentajesAsync(int id);
         Task ModificarAsync(CCuotaFija cuotaFija);
         Task EliminarAsync(int id);
 
@@ -94,6 +96,8 @@ namespace AQUA_CORE.Servicios
 
             return cuotaFija;
         }
+
+     
         public async Task ModificarAsync(CCuotaFija cuotaFija)
         {
             using (var connection = new MySqlConnection(_connectionString))
@@ -259,8 +263,47 @@ namespace AQUA_CORE.Servicios
             }
         }
 
+        public async Task<Porcentajes> ObtenerDetalleporcentajesAsync(int id)
+        {
 
-      
+            Porcentajes cuotaFija = new Porcentajes();
+
+            try
+            {
+                using (var connection = new MySqlConnection(_connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM porcentajes WHERE id = @Id";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Id", id);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                cuotaFija = new Porcentajes
+                                {
+                                    id = (int)reader["id"],
+                                    periodo = (int)reader["Periodo"],
+                                    porcentaje = (Decimal)reader["porcentaje"],
+                                    tarifa_id = (int)reader["tarifa_Id"],
+                                    tipo_servicio = (string)reader["Tipo_Servicio"]
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el detalle: {ex.Message}");
+            }
+
+            return cuotaFija;
+        }
     }
 }
 

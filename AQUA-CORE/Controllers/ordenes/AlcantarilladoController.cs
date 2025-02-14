@@ -23,16 +23,16 @@ namespace AQUA_CORE.Controllers.ordenes
             _datosEmpresaService = reporteempresa;
         }
 
-        // GET: DescuentosController
-        [HttpGet("Alcantarillado/Index")]
-        // GET: CuotasFijaController
-       
-
+      
         // GET: CuotasFijaController/Details/5
         public ActionResult Details(int id)
         {
             return View();
         }
+        // GET: DescuentosController
+        [HttpGet("Alcantarillado/Index/{id}/{tipoServicio}")]
+       
+
 
         public async Task<IActionResult> Index(int id, string tipoServicio)
         {
@@ -72,7 +72,7 @@ namespace AQUA_CORE.Controllers.ordenes
             try
             {
                 await _repositorioAlcantarillado.EliminarAsync(ccuotas.Id);
-                return RedirectToAction("Alcantarillado", new { id = ccuotas.tarifaId, tipoServicio = ccuotas.tipo_servicio });
+                return RedirectToAction("Index", new { id = ccuotas.tarifaId, tipoServicio = ccuotas.tipo_servicio });
             }
             catch (Exception ex)
             {
@@ -110,7 +110,7 @@ namespace AQUA_CORE.Controllers.ordenes
                 ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Por favor, inténtelo nuevamente. Error: {ex.Message}");
                 return View(cuotaFija);
             }
-            return RedirectToAction("Alcantarillado", new { id = cuotaFija.tarifaId, tipoServicio = cuotaFija.tipo_servicio });
+            return RedirectToAction("Index", new { id = cuotaFija.tarifaId, tipoServicio = cuotaFija.tipo_servicio });
         }
 
 
@@ -184,9 +184,35 @@ namespace AQUA_CORE.Controllers.ordenes
             return File(pdfBytes, "application/pdf", "ReporteCuotasFija.pdf");
         }
 
+        public async Task<IActionResult> GenerarReporteporcentajesPDF(int id, string tipoServicio)
+        {
+
+
+
+            IEnumerable<Porcentajes> Fija = await _repositorioAlcantarillado.ObtenerListadoporcentajeAsync(id, tipoServicio);
+            List<Porcentajes> listadoCuota = Fija?.ToList() ?? new List<Porcentajes>();
+
+
+
+            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoCuota);
+            if (listadoCuota == null || !listadoCuota.Any())
+            {
+                return NotFound("No se encontraron cuotas para generar el reporte.");
+            }
+
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+            {
+                return NotFound("No se pudo generar el reporte PDF.");
+            }
+
+            // Retornar el PDF
+            return File(pdfBytes, "application/pdf", "ReporteCuotasFija.pdf");
+        }
+
         public async Task<IActionResult> Deleted1(int id, string tarifa)
         {
-            var tar = await _repositorioAlcantarillado.ObtenerListadoporcentajeAsync(id, tarifa);
+            var tar = await _repositorioAlcantarillado.ObtenerDetalleporcentajesAsync(id);
             if (tar == null)
             {
                 return NotFound();
@@ -202,7 +228,7 @@ namespace AQUA_CORE.Controllers.ordenes
             try
             {
                 await _repositorioAlcantarillado.EliminarporcentajeAsync(ccuotas.id);
-                return RedirectToAction("Alcantarillado", new { id = ccuotas.tarifa_id, tipoServicio = ccuotas.tipo_servicio });
+                return RedirectToAction("CuotasPorceAlcantarillado", "Alcantarillado", new { id = ccuotas.tarifa_id, tipoServicio = ccuotas.tipo_servicio });
             }
             catch (Exception ex)
             {
