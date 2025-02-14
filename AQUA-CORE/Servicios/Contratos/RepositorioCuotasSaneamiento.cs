@@ -230,7 +230,10 @@ namespace AQUA_CORE.Servicios
             }
         }
 
-
+        public Task<IEnumerable<Porcentajes>> ObtenerListadoporcentajeAsync(int idtarifa, string tipoServicio)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
 

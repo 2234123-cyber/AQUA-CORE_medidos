@@ -8,10 +8,14 @@
 
 <div class="container mt-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Lista de Saneamiento</h2>
+        <h2>Lista de Porcentajes</h2>
         <a asp-action="Createporcentaje" asp-route-id="@ViewBag.idtarifa" asp-route-tipo_servicio="@ViewBag.tipo_Servicio" class="btn btn-primary">
+          
+
             <i class="bi bi-plus-circle"></i> Agregar Nuevo
+
         </a>
+        <a asp-action="GenerarReporteporcentajesPDF" asp-controller="Alcantarillado" asp-route-id="@ViewBag.IdTarifa" asp-route-tiposervicio="@ViewBag.tipo_Servicio" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
     </div>
 
     <!-- Barra de búsqueda -->
@@ -23,23 +27,23 @@
     <table class="table table-striped table-hover">
         <thead class="table-dark">
             <tr>
-
+                
                 <th>Periodo</th>
                 <th>Porcentaje</th>
-
+                
             </tr>
         </thead>
         <tbody id="porcentajesTable">
             @foreach (var item in Model)
             {
                 <tr>
-
+                   
                     <td>@item.periodo</td>
                     <td>@item.porcentaje %</td>
-
+            
                     <td>
 
-                        <a asp-action="Delete" asp-route-id="@item.id" class="btn btn-danger btn-sm" onclick="return confirm('¿Seguro que deseas eliminar este registro?')">
+                        <a asp-action="Deleted1" asp-route-id="@item.id" class="btn btn-danger btn-sm" onclick="return confirm('¿Seguro que deseas eliminar este registro?')">
                             <i class="bi bi-trash"></i> Eliminar
                         </a>
                     </td>
@@ -59,15 +63,26 @@
 
 <script>
     function buscar() {
-        let input = document.getElementById("searchInput").value.toLowerCase();
+        let input = document.getElementById("searchInput").value.trim();
         let rows = document.getElementById("porcentajesTable").getElementsByTagName("tr");
 
-        for (let i = 0; i < rows.length; i++) {
-            let cols = rows[i].getElementsByTagName("td");
-            let periodo = cols[2]?.innerText.toLowerCase() || "";
-            let servicio = cols[4]?.innerText.toLowerCase() || "";
+        // Verificamos si el input contiene solo números
+        let regexNumeros = /^\d+$/;
+        if (!regexNumeros.test(input)) {
+            alert("Por favor, ingrese solo números.");
+            return;
+        }
 
-            if (periodo.includes(input) || servicio.includes(input)) {
+        for (let i = 0; i < rows.length; i++) { // i = 0 ya que no hay encabezado en tbody
+            let cols = rows[i].getElementsByTagName("td");
+
+            // Validamos que la fila tenga celdas antes de acceder a ellas
+            if (cols.length < 2) continue;
+
+            let periodo = cols[0].innerText.trim(); // Columna Periodo
+
+            // Comprobamos si el input coincide exactamente con el periodo
+            if (periodo.includes(input)) {
                 rows[i].style.display = "";
             } else {
                 rows[i].style.display = "none";
@@ -75,4 +90,6 @@
         }
     }
 </script>
+
+
 

@@ -317,10 +317,13 @@ namespace AQUA_CORE.Servicios
 
                     case nameof(Porcentajes):
 
-                        int idtarifa1 = data.Cast<Porcentajes>().ToList().FirstOrDefault().tarifa_id;
-                        CTarifa tarifa2 = await _repositoriotarifa.ObtenerDetalleAsync(idtarifa1);
+                        Porcentajes valores2 = data.Cast<Porcentajes>().ToList().FirstOrDefault();
+                        int idtarifa3 = valores2.tarifa_id;
 
-                        AddTituloContent(document, "Cuotas de alcantarillado de la tarifa " + tarifa2.Descripcion);
+                        string servicio2 = valores2.tipo_servicio;
+                        CTarifa tarifa4 = await _repositoriotarifa.ObtenerDetalleAsync(idtarifa3);
+
+                        AddTituloContent(document, "Cuotas de "+servicio2+" de la tarifa " + tarifa4.Descripcion);
                         await AddCuotaporcentajesContent(document, data.Cast<Porcentajes>().ToList());
                         break;
 

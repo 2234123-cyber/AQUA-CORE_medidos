@@ -11,15 +11,15 @@
     <div class="table-vigma-container">
 
         <div class="card-mt">
-            <div class="card-header">Cuotas Saneamiento</div>
+            <div class="card-header">Cuota Alcantarillado</div>
             <div class="card-body">
 
                 <p>
 
-                    <a asp-action="Create" asp-controller="CuotasSaneamiento" asp-route-id="@ViewBag.IdTarifa" asp-route-tipo_servicio="@ViewBag.Tipo" class="btn btn-outline-primary">Agregar Saneamiento</a>
+                    <a asp-action="Create" asp-controller="Alcantarillado" asp-route-id="@ViewBag.IdTarifa" asp-route-tipo_servicio="@ViewBag.Tipo" class="btn btn-outline-primary">Agregar Nuevo Alcatarillado</a>
 
-                    <a asp-action="GenerarReportePDF" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
-                   
+                    <a asp-action="GenerarReportePDF" asp-controller="CuotasFija" asp-route-id="@ViewBag.IdTarifa" asp-route-tiposervicio="@ViewBag.Tipo" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
+
                 </p>
                 <div class="vigma-container">
                     <table class="table-vigma" width: 100%;>
@@ -70,7 +70,7 @@
                 @if (ViewBag.CurrentPage > 1)
                 {
                     @* <li class="page-item disabled"><a class="page-link" aria-disabled="true" href="#" data-page="1">&laquo;
-                Primera</a></li> *@
+            Primera</a></li> *@
 
                     <li class="page-item">
 
