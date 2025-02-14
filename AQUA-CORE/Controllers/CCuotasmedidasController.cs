@@ -143,7 +143,7 @@ namespace AQUA_CORE.Controllers
                 return RedirectToAction(nameof(Index)); // Redirigir al listado si hay un error
             }
         }
-        public async Task<IActionResult> GenerarReportePDF(int id, int periodo)
+        public async Task<IActionResult> GenerarReportePDF(int id)
         {
 
 

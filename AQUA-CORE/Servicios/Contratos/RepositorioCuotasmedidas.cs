@@ -134,7 +134,7 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(_connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = "SELECT * FROM cuotas_medidas WHERE tarifa_id=@tarifa ORDER BY periodo DESC , rango_inferior DESC, rango_superior DESC"; 
+                    string query = "SELECT * FROM cuotas_medidas WHERE tarifa_id=@tarifa ORDER BY periodo DESC , rango_inferior asc"; 
 
                     using (var command = new MySqlCommand(query, connection))
                     {

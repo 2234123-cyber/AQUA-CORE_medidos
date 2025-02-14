@@ -2427,7 +2427,7 @@ namespace AQUA_CORE.Servicios
 
                 table.AddCell(new Cell().Add(new Paragraph(cuota.rango_inferior.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 table.AddCell(new Cell().Add(new Paragraph(cuota.rango_superior.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                table.AddCell(new Cell().Add(new Paragraph(cuota.Cuota.ToString("C")).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                table.AddCell(new Cell().Add(new Paragraph(cuota.monto.ToString("C")).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
             }
             
 

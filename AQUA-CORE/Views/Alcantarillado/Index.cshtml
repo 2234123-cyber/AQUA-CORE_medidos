@@ -11,12 +11,12 @@
     <div class="table-vigma-container">
 
         <div class="card-mt">
-            <div class="card-header">Cuota Alcantarillado</div>
+            <div class="card-header">Cuota @ViewBag.Tipo</div>
             <div class="card-body">
 
                 <p>
 
-                    <a asp-action="Create" asp-controller="Alcantarillado" asp-route-id="@ViewBag.IdTarifa" asp-route-tipo_servicio="@ViewBag.Tipo" class="btn btn-outline-primary">Agregar Nuevo Alcatarillado</a>
+                    <a asp-action="Create" asp-controller="Alcantarillado" asp-route-id="@ViewBag.IdTarifa" asp-route-tipo_servicio="@ViewBag.Tipo" class="btn btn-outline-primary">Agregar Nueva cuota</a>
 
                     <a asp-action="GenerarReportePDF" asp-controller="CuotasFija" asp-route-id="@ViewBag.IdTarifa" asp-route-tiposervicio="@ViewBag.Tipo" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
 
