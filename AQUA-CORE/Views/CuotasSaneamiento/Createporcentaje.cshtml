@@ -1,0 +1,54 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    <link rel="stylesheet" href="~/css/estilo.css">
+    @model AQUA_CORE.Models.Padron.Porcentajes
+
+    @{
+        ViewData["Title"] = "Create";
+        Layout = "~/Views/shared/Catalogos.cshtml";
+    }
+
+
+    <div class="card-mt">
+        <div class="card-header">Agregar nuevo Saneamiento</div>
+        <div class="card-body">
+
+            <hr />
+            <div class="row">
+                <div class="col-md-4">
+                    <form asp-action="Createporcentaje" method="post">
+                        <input type="hidden" id="tarifa_id" name="tarifa_id" value="@Model.tarifa_id" />
+                        <input type="hidden" id="tipo_servicio" name="tipo_servicio" value="@Model.tipo_servicio" />
+
+
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="periodo" class="control-label">Periodo</label>
+                            <input asp-for="periodo" maxlength="3" class="form-control" placeholder="Periodo" />
+                            <span asp-validation-for="periodo" class="text-danger"></span>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="porcentaje" class="control-label">Porcentaje</label>
+                            <input asp-for="porcentaje" class="form-control" placeholder="porcentaje" />
+                            <span asp-validation-for="porcentaje" class="text-danger"></span>
+                        </div>
+
+                        <br>
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <input type="submit" value="Guardar" class="btn btn-primary" />
+                            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+        }
+    }

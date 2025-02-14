@@ -10,10 +10,12 @@ namespace AQUA_CORE.Servicios
     {
         Task CrearAsync(CCuotaFija cuotaFija);
         Task<IEnumerable<CCuotaFija>> ObtenerListadoAsync(int idtarifa, string tipoServicio);
+        Task<IEnumerable<Porcentajes>> ObtenerListadoporcentajeAsync(int idtarifa, string tipoServicio);
         Task<CCuotaFija> ObtenerDetalleAsync(int id);
         Task ModificarAsync(CCuotaFija cuotaFija);
         Task EliminarAsync(int id);
-        Task porcentajeCuota(Porcentajes alcantarillado);
+        Task porcentajesaneamiento(Porcentajes Saneamiento);
+        Task EliminarporcentajeAsync(int id);
 
     }
 
@@ -192,6 +194,41 @@ namespace AQUA_CORE.Servicios
             }
         }
 
+        public async Task EliminarporcentajeAsync(int id)
+        {
+            using (var connection = new MySqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+                string query = "DELETE FROM porcentajes WHERE id = @Id";
+
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id", id);
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
+        }
+
+        public async Task porcentajesaneamiento(Porcentajes Saneamiento)
+        {
+            using (var connection = new MySqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+                string query = @"INSERT INTO porcentajes (tarifa_id, periodo, porcentaje, tipo_servicio) 
+                                VALUES (@TarifaId, @Periodo, @porcentaje, @Tipo_Servicio);";
+
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@TarifaId", Saneamiento.tarifa_id);
+                    command.Parameters.AddWithValue("@Periodo", Saneamiento.periodo);
+                    command.Parameters.AddWithValue("@porcentaje", Saneamiento.porcentaje);
+                    command.Parameters.AddWithValue("@Tipo_Servicio", Saneamiento.tipo_servicio);
+
+
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
+        }
 
 
     }
