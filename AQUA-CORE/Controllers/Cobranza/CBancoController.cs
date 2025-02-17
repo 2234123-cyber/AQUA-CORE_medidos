@@ -130,7 +130,7 @@ namespace AQUA_CORE.Controllers
 
 
         // GET: DescuentosController/Delete/5
-        public async Task<IActionResult> Deleted(int id)
+        public async Task<IActionResult> Delete(int id)
         {
             var banco = await _repositorioCBanco.ObtenerDetalleAsync(id);
             if (banco == null)
@@ -141,7 +141,7 @@ namespace AQUA_CORE.Controllers
         }
 
         // POST: Cajas/Delete/5
-        [HttpPost, ActionName("Deleted")]
+        [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ConfirmarEliminacion(int id)
         {
