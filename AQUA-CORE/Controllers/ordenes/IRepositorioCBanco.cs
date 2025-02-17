@@ -72,7 +72,7 @@ namespace AQUA_CORE.Servicios
 
         public async Task<CBanco> ObtenerDetalleAsync(int Idbanco)
         {
-            CBanco BancoDetalle = null!;
+            CBanco BancoDetalle= null!;
 
             try
             {
@@ -150,6 +150,7 @@ namespace AQUA_CORE.Servicios
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
+                        updateCommand.Parameters.AddWithValue("@Idbanco", objBanco.Idbanco);
                         updateCommand.Parameters.AddWithValue("@ClaveBanco", objBanco.ClaveBanco);
                         updateCommand.Parameters.AddWithValue("@Nombre", objBanco.Nombre);
                         updateCommand.Parameters.AddWithValue("@RazonSocial", objBanco.RazonSocial);
