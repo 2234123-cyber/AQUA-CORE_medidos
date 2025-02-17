@@ -39,7 +39,7 @@ namespace AQUA_CORE.Controllers
         }
 
         [HttpGet("Ccalle/Index")]
-        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 10)
+        public async Task<IActionResult> Index(string sortOrder, string currentFilter, string searchString, int page = 1, int pageSize = 100)
         {
             //Hacemos uso de la instacia de la interfaz, declarada en el constructor del controller y hacemos invocación al método correspondiente. Se obtiene una lista y se trabaja esa lista para poder pasarla a la vista con paginado
             var listadoRegion = await repositoriocalle.ObtenerListado();
