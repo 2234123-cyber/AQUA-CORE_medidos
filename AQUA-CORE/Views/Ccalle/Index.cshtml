@@ -17,8 +17,12 @@
                     <a asp-action="GenerarReportePDFCalle" class="btn btn-outline-warning">Generar Reporte PDF</a>
                     <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
 </p>
+                <p>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Buscar por nombre de calle..." onkeyup="searchTable()" />
+                </p>
+
                 <div class="vigma-container">
-                    <table class="table-vigma">
+                    <table class="table-vigma" id="calleTable">
     <thead >
         <tr >
 
@@ -65,32 +69,34 @@
             <ul class="pagination justify-content-center">
                 @if (ViewBag.CurrentPage > 1)
                 {
-                    @* <li class="page-item disabled"><a class="page-link" aria-disabled="true" href="#" data-page="1">&laquo;
-            Primera</a></li> *@
-
                     <li class="page-item">
-
-                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage - 1)"
-                           class="btn btn-outline-primary">
-                            Regresar
-                        </a>
-
+                        <a class="page-link" href="#" data-page="1">« Primera</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage - 1)">‹ Anterior</a>
                     </li>
                 }
-                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+
+                @* Mostrar solo 5 botones alrededor de la página actual *@
+                @{
+                    int startPage = Math.Max(1, ViewBag.CurrentPage - 2);
+                    int endPage = Math.Min(ViewBag.TotalPages, ViewBag.CurrentPage + 2);
+                }
+
+                @for (int i = startPage; i <= endPage; i++)
                 {
-                    <li class="page-item @(ViewBag.CurrentPage == i ? " active"
-                : "" )">
+                    <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
                         <a class="page-link" href="#" data-page="@i">@i</a>
                     </li>
                 }
+
                 @if (ViewBag.CurrentPage < ViewBag.TotalPages)
                 {
                     <li class="page-item">
-                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
+                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente ›</a>
                     </li>
                     <li class="page-item">
-                        <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
+                        <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última »</a>
                     </li>
                 }
             </ul>
@@ -99,7 +105,6 @@
 </div>
 
 <script>
-    // Manejar clics en los enlaces de paginación
     document.getElementById("pagination").addEventListener("click", function (e) {
         if (e.target.tagName === "A") {
             e.preventDefault();
@@ -109,8 +114,25 @@
     });
 </script>
 
+<script>
+    function searchTable() {
+        var input, filter, table, tr, td, i, txtValue;
+        input = document.getElementById("searchInput");
+        filter = input.value.toUpperCase();
+        table = document.getElementById("calleTable");
+        tr = table.getElementsByTagName("tr");
 
-
-
-
+        for (i = 1; i < tr.length; i++) { // Empieza desde 1 para evitar el encabezado
+            td = tr[i].getElementsByTagName("td")[0]; // Primera columna (Nombre de la Calle)
+            if (td) {
+                txtValue = td.textContent || td.innerText;
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    }
+</script>
 
