@@ -6,6 +6,7 @@ using System.IO;
 using System.Threading.Tasks;
 using AQUA_CORE.Models.caja;
 using OfficeOpenXml;
+using AQUA_CORE.Models.Padron;
 
 namespace AQUA_CORE.cfdi
 {
@@ -16,7 +17,10 @@ namespace AQUA_CORE.cfdi
         Task<CTipocomprobante> ObtenerDetalleAsync(int IdtipoComprobante);
         Task ModificarAsync(CTipocomprobante objComprobante);
         Task EliminarAsync(int IdtipoComprobante);
+
+        Task<IEnumerable<CTipocomprobante>> ObtenerListadoAsync(int IdtipoComprobante);
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CTipocomprobante> Comprobante, string nombreEmpresa);
+
     }
 
     public class RepositorioTipoComprobante : IRepositorioTipoComprobante
@@ -230,6 +234,53 @@ namespace AQUA_CORE.cfdi
 
             return nombreEmpresa;
         }
+
+        public async Task<IEnumerable<CTipocomprobante>> ObtenerListadoAsync(int IdtipoComprobante)
+        {
+            var listado = new List<CTipocomprobante>();
+
+            try
+            {
+                using (var connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string query = "SELECT * FROM c_tipocomprobante where IdtipoComprobante = @IdtipoComprobante  order by periodo desc";
+
+
+
+
+                    using (var command = new MySqlCommand(query, connection))
+                    {
+
+                        command.Parameters.AddWithValue("@IdtipoComprobante", IdtipoComprobante);
+                       
+                        using (var reader = await command.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                listado.Add(new CTipocomprobante
+                                {
+
+                                    IdtipoComprobante = (int)reader["IdtipoComprobante"],
+                                    ClaveTipoComprobante = (string)reader["ClaveTipoComprobante"],
+                                    Descripcion = (string)reader["Descripcion"],
+                                    ValorMaximo = (string)reader["ValorMaximo"]
+
+                                });
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el listado de cuotas fijas: {ex.Message}");
+            }
+
+            return listado;
+        }
+
         public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CTipocomprobante> Comprobante, string nombreEmpresa)
         {
             try
