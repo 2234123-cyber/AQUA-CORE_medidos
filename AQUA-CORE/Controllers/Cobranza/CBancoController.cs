@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 
 namespace AQUA_CORE.Controllers
 {
@@ -82,15 +83,29 @@ namespace AQUA_CORE.Controllers
         // POST: CajasController/Edit/5
         [HttpPost]
 
-        public async Task<IActionResult> Edit(CBanco elemento)
+        public async Task<IActionResult> Edit(int id, CBanco elemento)
         {
 
+            if (id != elemento.Idbanco)
+            {
+                return NotFound();
+            }
 
+            if (!ModelState.IsValid)
+            {
+                return View(elemento);
+            }
 
-            await _repositorioCBanco.ModificarAsync(elemento);
-            return RedirectToAction(nameof(Index));
-
-
+            try
+            {
+                await _repositorioCBanco.ModificarAsync(elemento);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.ErrorMessage = $"Error al editar la c_estadosordenes {ex.Message}";
+                return View(elemento);
+            }
         }
 
 
