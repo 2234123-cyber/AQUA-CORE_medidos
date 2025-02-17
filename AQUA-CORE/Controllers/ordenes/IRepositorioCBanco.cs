@@ -72,7 +72,7 @@ namespace AQUA_CORE.Servicios
 
         public async Task<CBanco> ObtenerDetalleAsync(int Idbanco)
         {
-            CBanco BancoDetalle;
+            CBanco BancoDetalle = null!;
 
             try
             {
