@@ -53,8 +53,8 @@ namespace AQUA_CORE.Servicios
                                 {
                                     idDescuento = (int)reader["idDescuento"],
                                     xDescrip = reader["xDescrip"] as string,
-                                    nHastaCon = (int)reader["nHastaCon"],
-                                    nPctDsct = (decimal)reader["nPctDsct"],
+                                  
+                                 
                                     nHastaCon2 = (int)reader["nHastaCon2"],
                                     nPctDstMax = (decimal)reader["nPctDstMax"],
                                     Aplicaencaja = (bool)reader["Aplicaencaja"]
@@ -98,8 +98,7 @@ namespace AQUA_CORE.Servicios
                                 {
                                     idDescuento = (int)reader["idDescuento"],
                                     xDescrip = reader["xDescrip"] as string,
-                                    nHastaCon = (int)reader["nHastaCon"],
-                                    nPctDsct = (decimal)reader["nPctDsct"],
+                                  
                                     nHastaCon2 = (int)reader["nHastaCon2"],
                                     nPctDstMax = (decimal)reader["nPctDstMax"],
                                     Aplicaencaja = (bool)reader["Aplicaencaja"]
@@ -123,13 +122,12 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO c_descuentos (xDescrip, nHastaCon, nPctDsct, nHastaCon2, nPctDstMax, Aplicaencaja) VALUES (@Descrip, @HastaCon, @PctDsct, @HastaCon2, @PctDstMax, @AplicaEncaja)";
+                string insertQuery = "INSERT INTO c_descuentos (xDescrip, nHastaCon2, nPctDstMax, Aplicaencaja) VALUES (@Descrip, @HastaCon, @PctDsct, @HastaCon2, @PctDstMax, @AplicaEncaja)";
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
                     insertCommand.Parameters.AddWithValue("@Descrip", objDescuento.xDescrip);
-                    insertCommand.Parameters.AddWithValue("@HastaCon", objDescuento.nHastaCon);
-                    insertCommand.Parameters.AddWithValue("@PctDsct", objDescuento.nPctDsct);
+                   
                     insertCommand.Parameters.AddWithValue("@HastaCon2", objDescuento.nHastaCon2);
                     insertCommand.Parameters.AddWithValue("@PctDstMax", objDescuento.nPctDstMax);
                     insertCommand.Parameters.AddWithValue("@AplicaEncaja", objDescuento.Aplicaencaja);
@@ -145,14 +143,13 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
 
-                string updateQuery = "UPDATE c_descuentos SET xDescrip = @Descrip, nHastaCon = @HastaCon, nPctDsct = @PctDsct, nHastaCon2 = @HastaCon2, nPctDstMax = @PctDstMax, Aplicaencaja = @AplicaEncaja WHERE idDescuento = @ID";
+                string updateQuery = "UPDATE c_descuentos SET xDescrip = @Descrip, nHastaCon2 = @HastaCon2, nPctDstMax = @PctDstMax, Aplicaencaja = @AplicaEncaja WHERE idDescuento = @ID";
 
                 using (var updateCommand = new MySqlCommand(updateQuery, connection))
                 {
                     updateCommand.Parameters.AddWithValue("@ID", objDescuento.idDescuento);
                     updateCommand.Parameters.AddWithValue("@Descrip", objDescuento.xDescrip);
-                    updateCommand.Parameters.AddWithValue("@HastaCon", objDescuento.nHastaCon);
-                    updateCommand.Parameters.AddWithValue("@PctDsct", objDescuento.nPctDsct);
+                  
                     updateCommand.Parameters.AddWithValue("@HastaCon2", objDescuento.nHastaCon2);
                     updateCommand.Parameters.AddWithValue("@PctDstMax", objDescuento.nPctDstMax);
                     updateCommand.Parameters.AddWithValue("@AplicaEncaja", objDescuento.Aplicaencaja);
@@ -275,8 +272,7 @@ namespace AQUA_CORE.Servicios
                     // Encabezados de columnas
                     worksheet.Cells[5, 1].Value = "ID";
                     worksheet.Cells[5, 2].Value = "xDescrip";
-                    worksheet.Cells[5, 3].Value = "nHastaCon";
-                    worksheet.Cells[5, 4].Value = "nPctDsct";
+                   
                     worksheet.Cells[5, 5].Value = "nHastaCon2";
                     worksheet.Cells[5, 6].Value = "nPctDstMax";
                     worksheet.Cells[5, 7].Value = "Aplicaencaja";
