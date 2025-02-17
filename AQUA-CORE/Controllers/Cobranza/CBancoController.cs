@@ -114,7 +114,7 @@ namespace AQUA_CORE.Controllers
         public async Task<IActionResult> Details(int id)
         {
             if (id == null)
-            {
+            {      
                 return NotFound();
             }
 
