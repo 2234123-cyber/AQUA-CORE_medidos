@@ -82,12 +82,12 @@ namespace AQUA_CORE.Controllers
         // POST: CajasController/Edit/5
         [HttpPost]
 
-        public async Task<IActionResult> Edit(CBanco elemento)
+        public async Task<IActionResult> Edit(CBanco banco)
         {
 
 
 
-            await _repositorioCBanco.ModificarAsync(elemento);
+            await _repositorioCBanco.ModificarAsync(banco);
             return RedirectToAction(nameof(Index));
 
 
@@ -99,7 +99,7 @@ namespace AQUA_CORE.Controllers
         public async Task<IActionResult> Details(int id)
         {
             if (id == null)
-            {
+            {      
                 return NotFound();
             }
 
