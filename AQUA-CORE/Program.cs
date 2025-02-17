@@ -145,6 +145,7 @@ builder.Services.AddTransient<IRepositorioCuotasFijas, RepositorioCuotasFijas>()
 builder.Services.AddTransient<IRepositorioAlcantarillado, RepositorioAlcantarillado>();
 builder.Services.AddTransient<IRepositorioCBanco, RepositorioCBanco>();
 builder.Services.AddTransient<IRepositorioTipoComprobante, RepositorioTipoComprobante>();
+builder.Services.AddTransient<IRepositorioTipoRelacion, RepositorioTipoRelacion>();
 
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");

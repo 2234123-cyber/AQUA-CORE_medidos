@@ -7,17 +7,26 @@ using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using iText.Kernel.Pdf;
 using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
+using AQUA_CORE.Models.Padron;
 
 namespace AQUA_CORE.Controllers
 {
     public class TipoRelacionController : Controller
     {
         private readonly IRepositorioTipoRelacion _repositorioTipoRelacion;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IPdfServicioCatalogo _pdfService;
 
-        public TipoRelacionController(IRepositorioTipoRelacion repositorioTipoRelacion)
+
+
+        public TipoRelacionController(IRepositorioTipoRelacion repositorioTipoRelacion, IPdfServicioCatalogo Repositoriocatalogo, IRespositorioDatosEmpresa repoempresa)
         {
             _repositorioTipoRelacion = repositorioTipoRelacion;
+            _pdfService = Repositoriocatalogo;
+            _datosEmpresaService = repoempresa;
+
         }
 
         // GET: Cajas/Index
@@ -104,7 +113,7 @@ namespace AQUA_CORE.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al editar la c_estadosordenes {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al editar la c_tiporelacion {ex.Message}";
                 return View(elemento);
             }
         }
@@ -133,12 +142,12 @@ namespace AQUA_CORE.Controllers
         // GET: DescuentosController/Delete/5
         public async Task<IActionResult> Deleted(int id)
         {
-            var banco = await _repositorioTipoRelacion.ObtenerDetalleAsync(id);
-            if (banco == null)
+            var relacion = await _repositorioTipoRelacion.ObtenerDetalleAsync(id);
+            if (relacion == null)
             {
                 return NotFound();
             }
-            return View(banco);
+            return View(relacion);
         }
 
         // POST: Cajas/Delete/5
@@ -164,9 +173,13 @@ namespace AQUA_CORE.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.ErrorMessage = $"Error al eliminar el Banco: {ex.Message}";
+                ViewBag.ErrorMessage = $"Error al eliminar el Tipo Relacion: {ex.Message}";
                 return View("Error");
             }
         }
+
+
+
+
     }
 }

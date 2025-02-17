@@ -6,6 +6,7 @@ using System.IO;
 using System.Threading.Tasks;
 using AQUA_CORE.Models.caja;
 using OfficeOpenXml;
+using AQUA_CORE.Models.Padron;
 
 namespace AQUA_CORE.Servicios
 {
@@ -16,6 +17,7 @@ namespace AQUA_CORE.Servicios
         Task<CTiporelacion> ObtenerDetalleAsync(int IdtipoRelacion);
         Task ModificarAsync(CTiporelacion objRelacion);
         Task EliminarAsync(int IdtipoRelacion);
+        
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<CTiporelacion> relacion, string nombreEmpresa);
     }
 
@@ -38,7 +40,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM c_tiporelacion order by Idbanco";
+                    string selectQuery = "SELECT * FROM c_tiporelacion order by IdtipoRelacion";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -184,6 +186,8 @@ namespace AQUA_CORE.Servicios
         }
 
 
+        
+            
 
 
         // Agregar una nueva función en el servicio para obtener el nombre de la empresa
@@ -273,7 +277,18 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex)
             {
                 throw new Exception("Error al generar el catálogo de cajas en Excel", ex);
+
+
             }
         }
+
+
+
+
     }
 }
+
+
+
+
+

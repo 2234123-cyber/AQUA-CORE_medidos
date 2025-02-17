@@ -13,7 +13,7 @@
             <div class="card-header">Tipo Relacion</div>
             <div class="card-body">
                 <p>
-                    <a asp-action="Create" class="btn btn-outline-primary">Agregar un Tipó de Relacion</a>
+                    <a asp-action="Create" class="btn btn-outline-primary">Agregar un Tipo Relacion</a>
                     <a asp-action="Pdf" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
                     <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
                 </p>
@@ -21,10 +21,10 @@
                 <div class="vigma-container">
 
                     <table class="table-vigma" width: 100%;>
-                        <thead class="table-dark" width: 100%;>
+                        <thead class="table-dark";>
                             <tr>
                                 <th scope="col" class="th-mb">
-                                    ClaveTipoRelacion
+                                    Clave Tipo Relacion
                                 </th>
                                 <th scope="col" class="th-mb">
                                     Descripcion
@@ -43,12 +43,12 @@
                                     <td>
                                         @Html.DisplayFor(modelItem => item.Descripcion)
                                     </td>
-                                    
+                                   
 
                                     <td class="th-mb">
                                         <a asp-action="Edit" asp-route-id="@item.IdtipoRelacion" class="btn btn-outline-primary">Editar</a> |
                                         <a asp-action="Details" asp-route-id="@item.IdtipoRelacion" class="btn btn-outline-secondary">Detalles</a> |
-                                        <a asp-action="Delete" asp-route-id="@item.IdtipoRelacion" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                                        <a asp-action="Deleted " asp-route-id="@item.IdtipoRelacion" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                                     </td>
                                 </tr>
                             }

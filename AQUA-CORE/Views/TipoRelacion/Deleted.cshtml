@@ -3,7 +3,7 @@
     @model AQUA_CORE.Models.CTiporelacion
 
     @{
-        ViewData["Title"] = "Delete";
+        ViewData["Title"] = "Deleted";
         Layout = "~/Views/shared/Catalogos.cshtml";
     }
 
@@ -31,7 +31,7 @@
                     
             </div>
             <div style="margin-bottom: 15px;">
-                <form asp-action="Delete">
+                <form asp-action="Deleted">
                     <input type="hidden" asp-for="IdtipoRelacion" />
                     <input type="submit" value="Eliminar" class="btn btn-danger" /> |
                     @* <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a> *@
