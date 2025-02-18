@@ -9,7 +9,7 @@ public partial class Ordenestrabajo
 
     public int NoOrden { get; set; }
 
-    public string? Nombree { get; set; }
+    public string? Nombre { get; set; }
 
     public string? Direccion { get; set; }
 
@@ -55,6 +55,8 @@ public partial class Ordenestrabajo
 
     public bool? Esfactibilidad { get; set; }  // Cambiado de ulong? a bool?
     public string Status { get; set; }
+    public decimal total { get; set; }
+
 }
 public partial class vordenestrabajo
 {
@@ -96,6 +98,7 @@ public partial class vordenestrabajo
     public string? Toma { get; set; }  // materialtoma.material
     public string? Departamento { get; set; }  // c_departamentos.NombreDepartamento
     public string? Clave_Departamento { get; set; }  // c_departamentos.Clave_Departamento
-    public string? Descripcion { get; set; }  // c_marcasmedidor.descripcion
+    public string? Descripcion { get; set; }
+    public decimal total { get; set; }// c_marcasmedidor.descripcion
 }
 
