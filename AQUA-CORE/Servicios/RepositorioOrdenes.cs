@@ -174,7 +174,7 @@ namespace AQUA_CORE.Servicios
                                 {
                                     id = (int)reader["id"],
                                     NoOrden = (int)reader["NoOrden"],
-                                    Nombree = reader["Nombre"] as string,
+                                    Nombre = reader["Nombre"] as string,
                                     Direccion = reader["Direccion"] as string,
                                     Cuenta = (int)reader["Cuenta"],
                                     Colonia = reader["Colonia"] as string,
@@ -200,16 +200,16 @@ namespace AQUA_CORE.Servicios
                                     Status = reader["Status"] as string,
 
                                     // Relaciones con otras tablas
-                                    Nombre = reader["Nombre"] as string,  // c_brigada.NOMBRE
-                                    Concepto = reader["Concepto"] as string,  // conceptos_ordenesservicio.Descripcion
-                                    Nombres = reader["Nombres"] as string,  // c_fuente.NOMBRE
-                                    Medidor = reader["Medidor"] as string,  // c_ub_medidor.descripcion
+                                    Brigada = reader["Brigada"] as string,  // c_brigada.NOMBRE
+                                    Problema = reader["Problema"] as string,  // conceptos_ordenesservicio.Descripcion
+                                    Fuente = reader["Fuente"] as string,  // c_fuente.NOMBRE
+                                    Ubicacion_Medidor = reader["Ubicacion_Medidor"] as string,  // c_ub_medidor.descripcion
                                     Calle = reader["Calle"] as string,  // materialcalle.material
                                     Banqueta = reader["Banqueta"] as string,  // materialbanqueta.material
                                     Toma = reader["Toma"] as string,  // materialtoma.material
                                     Departamento = reader["Departamento"] as string,  // c_departamentos.NombreDepartamento
                                     Clave_Departamento = reader["Clave_Departamento"] as string,  // c_departamentos.Clave_Departamento
-                                    Descripcion = reader["Descripcion"] as string  // c_marcasmedidor.descripcion
+                                   
                                 };
 
                                 listado.Add(orden);
