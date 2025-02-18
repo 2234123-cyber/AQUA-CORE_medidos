@@ -72,7 +72,7 @@ public partial class vordenestrabajo
     public int? id_brigada { get; set; }
     public string? Tarea { get; set; }
     public int? idProblema { get; set; }
-    public int? id_fuente { get; set; }
+    public int id_fuente { get; set; }
     public int? id_ubmedidor { get; set; }
     public int? id_materialcalle { get; set; }
     public int? id_materialbanqueta { get; set; }

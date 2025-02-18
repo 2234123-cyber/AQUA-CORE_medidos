@@ -196,10 +196,9 @@ namespace AQUA_CORE.Servicios
                                 orden.    Observacion = reader["Observacion"] as string;
                                 orden.    Fecha = (DateTime)reader["Fecha"];
                                 orden.    FechaEjecucion = (DateTime)reader["Fecha"];
-                                orden.Esfactibilidad = Convert.ToBoolean((ulong)reader["Esfactibilidad"]);
+                                orden.Esfactibilidad = Convert.ToBoolean(reader["Esfactibilidad"]);
+
                                 orden.    Status = reader["Status"] as string;
-                                
-                                orden.    Calle = reader["Calle"] as string;  // materialcalle.material
                                 orden.    Banqueta = reader["Banqueta"] as string;  // materialbanqueta.material
                                 orden.    Toma = reader["Toma"] as string;  // materialtoma.material
                                 orden.    Departamento = reader["Departamento"] as string;  // c_departamentos.NombreDepartamento
