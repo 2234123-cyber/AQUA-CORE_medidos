@@ -289,6 +289,8 @@ namespace AQUA_CORE.Models.Padron;
 
     public string Colorestado { get; set; }
     public object C_CodigoPostal { get; internal set; }
+
+    public decimal total { get; set; }
 }
 
 

@@ -21,12 +21,14 @@ namespace AQUA_CORE.Controllers.Ordenes
         private readonly IRepositorioDepartamentos _repositorioDepartamento;
         private readonly IRepositorioMarcaMedidor _repositorioMarcaMedidor;
         private readonly IRepositorioOrdenes _repositorioOrdenes;
+        private readonly IRepositorioUsuario _repositorioUsuario;
 
-        public OrdenesController(IRepositorioBrigada repositorioBrigada,
+       public OrdenesController(IRepositorioBrigada repositorioBrigada,
             IRepositorioConceptos_ordenesservicio repositorioConceptos_ordenesservicio, IRepositorioFuente repositorioFuente,
             IRepositorioUbicacionMedidor repositorioMedidor, IRepositorioMCalle repositorioMaterialCalle,
             IRepositorioBanqueta repositorioMaterialBanqueta, IRepositorioToma repositorioMaterialToma,
-            IRepositorioDepartamentos repositorioDepartamento, IRepositorioMarcaMedidor repositorioMarcaMedidor, IRepositorioOrdenes repositorioOrdenes)
+            IRepositorioDepartamentos repositorioDepartamento, IRepositorioMarcaMedidor repositorioMarcaMedidor, IRepositorioOrdenes repositorioOrdenes,
+            IRepositorioUsuario repousu)
         {
             _repositorioBrigada = repositorioBrigada;
             _repositorioConceptos_ordenesservicio = repositorioConceptos_ordenesservicio;
@@ -38,6 +40,7 @@ namespace AQUA_CORE.Controllers.Ordenes
             _repositorioDepartamento = repositorioDepartamento;
             _repositorioMarcaMedidor = repositorioMarcaMedidor;
             _repositorioOrdenes = repositorioOrdenes;
+            _repositorioUsuario = repousu;
         }
 
         [HttpGet]
@@ -303,6 +306,21 @@ namespace AQUA_CORE.Controllers.Ordenes
         {
             await _repositorioOrdenes.Activar(id);
             return RedirectToAction(nameof(Index));
+        }
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> ObtenerDatosUsuario(int cuenta)
+        {
+            var usuario = await _repositorioUsuario.ObtenerDetalleVporcuenta(cuenta);
+
+            if (usuario == null)
+            {
+                return Json(null);
+            }
+
+            return Json(usuario);
         }
     }
 }

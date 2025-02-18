@@ -112,7 +112,7 @@ namespace AQUA_CORE.Servicios
                                 {
                                     id = (int)reader["id"],
                                     NoOrden = (int)reader["NoOrden"],
-                                    Nombree = reader["Nombre"] as string,
+                                    Nombre = reader["Nombre"] as string,
                                     Direccion = reader["Direccion"] as string,
                                     Cuenta = (int)reader["Cuenta"],
                                     Colonia = reader["Colonia"] as string,
@@ -252,7 +252,7 @@ namespace AQUA_CORE.Servicios
                                 {
                                     id = (int)reader["id"],
                                     NoOrden = (int)reader["NoOrden"],
-                                    Nombree = reader["Nombre"] as string,
+                                    Nombre = reader["Nombre"] as string,
                                     Direccion = reader["Direccion"] as string,
                                     Cuenta = (int) reader["Cuenta"],
                                     Colonia = reader["Colonia"] as string,
@@ -316,7 +316,7 @@ namespace AQUA_CORE.Servicios
                     {
                         // Añadiendo los parámetros directamente, sin manejo de DBNull.Value
                         insertCommand.Parameters.AddWithValue("@NoOrden", orden.NoOrden);
-                        insertCommand.Parameters.AddWithValue("@Nombre", orden.Nombree);
+                        insertCommand.Parameters.AddWithValue("@Nombre", orden.Nombre);
                         insertCommand.Parameters.AddWithValue("@Direccion", orden.Direccion);
                         insertCommand.Parameters.AddWithValue("@Cuenta", orden.Cuenta);  // No manejamos DBNull.Value
                         insertCommand.Parameters.AddWithValue("@Colonia", orden.Colonia);
@@ -393,7 +393,7 @@ namespace AQUA_CORE.Servicios
                         using (var updateCommand = new MySqlCommand(updateQuery, connection))
                 {
                     updateCommand.Parameters.AddWithValue("@NoOrden", orden.NoOrden);
-                    updateCommand.Parameters.AddWithValue("@Nombre", orden.Nombree);
+                    updateCommand.Parameters.AddWithValue("@Nombre", orden.Nombre);
                     updateCommand.Parameters.AddWithValue("@Direccion", orden.Direccion);
                     updateCommand.Parameters.AddWithValue("@Cuenta", orden.Cuenta);
                     updateCommand.Parameters.AddWithValue("@Colonia", orden.Colonia);
