@@ -590,7 +590,7 @@ namespace AQUA_CORE.Servicios
                                 usuario.IDMattoma = (int)reader["IDMattoma"];
                                 usuario.Toma = reader["Toma"] as string;
                                 usuario.Fecha = (DateTime)reader["Fecha"];
-                                usuario.total = (decimal)reader["total"];
+                             
                             }
                         }
                     }

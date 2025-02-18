@@ -1,10 +1,13 @@
-﻿@model IEnumerable<AQUA_CORE.Models.vordenestrabajo>
+﻿
+<div style="margin-left:10px;margin-right:10px">
+@model IEnumerable<AQUA_CORE.Models.vordenestrabajo>
 
 @{
     ViewBag.Title = "Listado de Órdenes de Trabajo";
     Layout = "_Layoutordenes"; // Asegúrate de tener un Layout adecuado para órdenes de trabajo
 }
 
+ <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet"/> 
 <div class="table-vigma-container">
     <div class="card-mt">
         <div class="card-header">Órdenes de Trabajo</div>
@@ -16,27 +19,27 @@
             </p>
 
             <div class="vigma-container">
-                <table class="table-vigma" style="width: 100%;">
-                    <thead class="table-dark">
+                <table class="table-vigma">
+                        <thead class="table-dark">
                         <tr>
-                            <th scope="col">No</th>
-                            <th scope="col">Número de Orden</th>
-                            <th scope="col">Nombre</th>
-                            <th scope="col">Dirección</th>
-                            <th scope="col">Cuenta</th>
-                            <th scope="col">Colonia</th>
-                            <th scope="col">Fecha</th>
-                            <th scope="col">Estatus</th>
+                            <th scope="col" class="th-mb">No</th>
+                            <th scope="col" class="th-mb">Número de Orden</th>
+                            <th scope="col"class="th-mb">Nombre</th>
+                            <th scope="col" class="th-mb">Dirección</th>
+                            <th scope="col" class="th-mb">Cuenta</th>
+                            <th scope="col" class="th-mb">Colonia</th>
+                            <th scope="col" class="th-mb">Fecha</th>
+                            <th scope="col" class="th-mb">Estatus</th>
                             <th>Acciones</th>
                         </tr>
-                    </thead>
+                        <thead/>
                     <tbody>
                         @foreach (var item in Model)
                         {
                             <tr>
-                                <td>@Html.DisplayFor(modelItem => item.id)</td>
+                              
                                 <td>@Html.DisplayFor(modelItem => item.NoOrden)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Nombree)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Direccion)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Cuenta)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Colonia)</td>

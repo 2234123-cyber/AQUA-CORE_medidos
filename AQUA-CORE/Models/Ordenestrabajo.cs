@@ -5,9 +5,9 @@ namespace AQUA_CORE.Models;
 
 public partial class Ordenestrabajo
 {
-    public int id { get; set; }
+    public int? id { get; set; }
 
-    public int NoOrden { get; set; }
+    public int? NoOrden { get; set; }
 
     public string? Nombre { get; set; }
 
@@ -61,8 +61,8 @@ public partial class Ordenestrabajo
 public partial class vordenestrabajo
 {
     // Propiedades de la tabla ordenestrabajo
-    public int id { get; set; }
-    public int NoOrden { get; set; }
+    public int? id { get; set; }
+    public int? NoOrden { get; set; }
     public string? Nombre { get; set; }
     public string? Direccion { get; set; }
     public int? Cuenta { get; set; }
@@ -85,7 +85,7 @@ public partial class vordenestrabajo
     public string? Observacion { get; set; }
     public DateTime? Fecha { get; set; }
     public DateTime? FechaEjecucion { get; set; }
-    public bool? Esfactibilidad { get; set; }  // Cambiado de ulong? a bool?
+    public bool Esfactibilidad { get; set; }  // Cambiado de ulong? a bool?
      public string Status { get; set; }
 
     // Propiedades relacionadas con otras tablas
