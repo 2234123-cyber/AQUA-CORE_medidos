@@ -218,7 +218,7 @@ namespace AQUA_CORE.Servicios
                     }
                 }
             }
-            catch (Exception ex)
+             catch (Exception ex)
             {
                 Console.WriteLine($"Error al obtener listado: {ex.Message}");
             }
