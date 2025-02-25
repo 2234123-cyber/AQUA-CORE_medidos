@@ -1,7 +1,86 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model IEnumerable<AQUA_CORE.Models.rh.VEmpleados>
+
 @{
-    ViewData["Title"] = "Home RH";
-    Layout = "~/Views/Shared/_LayoutRH.cshtml";
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/shared/_LayoutRH.cshtml";
 }
+
+<div class="container my-4">
+    <h2 class="mb-4">Listado de Empleados</h2>
+
+    <!-- Formulario de búsqueda -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <form class="row g-3" method="get" action="@Url.Action("Index", "RH")">
+                <div class="col-md-3">
+                    <input type="text" name="search" class="form-control" placeholder="Número de Empleado, Nombre, RFC,Curp" value="@ViewBag.CurrentSearch" />
+                </div>
+               
+                <div class="col-md-12 d-flex justify-content-between">
+                    <div>
+                        <button type="submit" class="btn btn-primary me-2">Buscar</button>
+                        <a href="@Url.Action("Index", "RH")" class="btn btn-outline-secondary">Limpiar</a>
+                    </div>
+                    <div>
+                        <a href="@Url.Action("Create", "RH")" class="btn btn-success">Crear Empleado</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tabla de empleados -->
+    <div class="table-responsive shadow-sm">
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Número</th>
+                    <th>Nombre Completo</th>
+                    <th>CURP</th>
+                    <th>RFC</th>
+                    <th>Teléfono</th>
+                    <th>Estatus</th>
+                    <th class="text-center">Acciones</th>
+                    <th class="text-center">Información Complementaria</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var empleado in Model)
+                {
+                    <tr>
+                        <td>@empleado.num_empleado</td>
+                        <td>@empleado.nombre_completo</td>
+                        <td>@empleado.curp</td>
+                        <td>@empleado.rfc</td>
+                        <td>@empleado.telefono</td>
+                        <td>@empleado.estatus</td>
+                        <td class="text-center">
+                            <a href="@Url.Action("Detalles", "RH", new { id = empleado.id_empleado })" class="btn btn-info btn-sm me-1">Detalles</a>
+                            <a href="@Url.Action("Editar", "RH", new { id = empleado.id_empleado })" class="btn btn-primary btn-sm me-1">Editar</a>
+                            <a href="@Url.Action("Suspender", "RH", new { id = empleado.id_empleado })" class="btn btn-danger btn-sm me-1">Suspender</a>
+                            <a href="@Url.Action("Curriculo", "RH", new { id = empleado.id_empleado })" class="btn btn-success btn-sm me-1">Curriculo</a>
+                        </td>
+                        <td class="text-center">
+                            <a href="@Url.Action("Experiencia", "RH", new { id = empleado.id_empleado })" class="btn btn-secondary btn-sm me-1">Experiencia</a>
+                            <a href="@Url.Action("Estudios", "RH", new { id = empleado.id_empleado })" class="btn btn-success btn-sm me-1">Estudios</a>
+                            <a href="@Url.Action("Cursos", "RH", new { id = empleado.id_empleado })" class="btn btn-info btn-sm me-1">Cursos</a>
+                            <a href="@Url.Action("Referencias", "RH", new { id = empleado.id_empleado })" class="btn btn-dark btn-sm">Referencias</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<script>
+    // Manejar clics en los enlaces de paginación
+    document.getElementById("pagination").addEventListener("click", function (e) {
+        if (e.target.tagName === "A") {
+            e.preventDefault();
+            var page = parseInt(e.target.getAttribute("data-page"));
+            window.location.href = "@Url.Action("Index")" + "?page=" + page;
+        }
+    });
+</script>

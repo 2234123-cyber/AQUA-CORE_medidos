@@ -1,0 +1,232 @@
+﻿using AQUA_CORE.Models.rh;
+using MySqlConnector;
+
+namespace AQUA_CORE.Servicios.RH
+{
+    public interface IRepositorioCursos
+    {
+
+        Task CrearAsync(Cursos objCurso);
+        Task<IEnumerable<Cursos>> ObtenerListado(int id_empleado);
+        Task<Cursos> ObtenerDetalleAsync(int id_empleado);
+        Task ModificarAsync(Cursos objCurso);
+        Task Eliminar(int id);
+
+    }
+
+    public class RepositorioCursos : IRepositorioCursos
+    {
+        private readonly string connectionString;
+
+        public RepositorioCursos(IConfiguration configuration)
+        {
+            connectionString = configuration.GetConnectionString("ConexionMySql");
+        }
+
+        public async Task CrearAsync(Cursos objCursos)
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                string insertQuery = @"
+            INSERT INTO cursos (
+                id_empleado,
+                nombre,
+                institucion,
+                fecha,
+                horas,
+                tipo,
+                titulo,
+                documento,
+                descripcion
+            ) VALUES (
+                @id_empleado,
+                @nombre,
+                @institucion,
+                @fecha,
+                @horas,
+                @tipo,
+                @titulo,
+                @documento,
+                @descripcion
+            );";
+
+                using (var insertCommand = new MySqlCommand(insertQuery, connection))
+                {
+                    // Parámetros obligatorios
+                    insertCommand.Parameters.AddWithValue("@id_empleado", objCursos.id_empleado);
+                    insertCommand.Parameters.AddWithValue("@nombre", objCursos.nombre);
+                    insertCommand.Parameters.AddWithValue("@institucion", objCursos.institucion);
+                    insertCommand.Parameters.AddWithValue("@fecha", objCursos.fecha);
+                    insertCommand.Parameters.AddWithValue("@horas", objCursos.horas);
+                    insertCommand.Parameters.AddWithValue("@tipo", objCursos.tipo);
+                    insertCommand.Parameters.AddWithValue("@titulo", objCursos.titulo);
+                    insertCommand.Parameters.AddWithValue("@documento", objCursos.documento);
+                    insertCommand.Parameters.AddWithValue("@descripcion", objCursos.descripcion);
+
+                    await insertCommand.ExecuteNonQueryAsync();
+                }
+            }
+        }
+
+        public async Task<Cursos> ObtenerDetalleAsync(int id_empleado)
+        {
+            Cursos curso = null;
+
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                string query = @"
+        SELECT 
+            id,
+            id_empleado,
+            nombre,
+            institucion,
+            fecha,
+            horas,
+            tipo,
+            titulo,
+            documento,
+            descripcion
+        FROM cursos
+        WHERE id = @id_curso
+        LIMIT 1;
+        ";
+
+                using (MySqlCommand command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@id_curso", id_empleado);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            curso = new Cursos
+                            {
+                                id = reader.GetInt32("id"),
+                                id_empleado = reader.GetInt32("id_empleado"),
+                                nombre = reader["nombre"].ToString(),
+                                institucion = reader["institucion"].ToString(),
+                                fecha = reader.GetDateTime("fecha"),
+                                horas = reader.GetInt32("horas"),
+                                tipo = reader["tipo"].ToString(),
+                                titulo = reader["titulo"].ToString(),
+                                documento = reader.IsDBNull(reader.GetOrdinal("documento")) ? null : reader.GetString("documento"),
+                                descripcion = reader.IsDBNull(reader.GetOrdinal("descripcion")) ? null : reader.GetString("descripcion")
+                            };
+                        }
+                    }
+                }
+            }
+
+            return curso;
+        }
+
+        public async Task ModificarAsync(Cursos objCurso)
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                string updateQuery = @"
+        UPDATE cursos SET
+            id_empleado = @id_empleado,
+            nombre = @nombre,
+            institucion = @institucion,
+            fecha = @fecha,
+            horas = @horas,
+            tipo = @tipo,
+            titulo = @titulo,
+            documento = @documento,
+            descripcion = @descripcion
+        WHERE id = @id;
+        ";
+
+                using (MySqlCommand command = new MySqlCommand(updateQuery, connection))
+                {
+                    command.Parameters.AddWithValue("@id_empleado", objCurso.id_empleado);
+                    command.Parameters.AddWithValue("@nombre", objCurso.nombre);
+                    command.Parameters.AddWithValue("@institucion", objCurso.institucion);
+                    command.Parameters.AddWithValue("@fecha", objCurso.fecha);
+                    command.Parameters.AddWithValue("@horas", objCurso.horas);
+                    command.Parameters.AddWithValue("@tipo", objCurso.tipo);
+                    command.Parameters.AddWithValue("@titulo", objCurso.titulo);
+                    command.Parameters.AddWithValue("@documento", (object)objCurso.documento ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@descripcion", (object)objCurso.descripcion ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@id", objCurso.id);
+
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
+        }
+        public async Task<IEnumerable<Cursos>> ObtenerListado(int id_empleado)
+        {
+            List<Cursos> listaCursos = new List<Cursos>();
+
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                string query = @"
+            SELECT 
+                id,
+                id_empleado,
+                nombre,
+                institucion,
+                fecha,
+                horas,
+                tipo,
+                titulo,
+                documento,
+                descripcion
+            FROM cursos
+            ORDER BY nombre;
+        ";
+
+                using (MySqlCommand command = new MySqlCommand(query, connection))
+                {
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            Cursos curso = new Cursos
+                            {
+                                id = reader.GetInt32("id"),
+                                id_empleado = reader.GetInt32("id_empleado"),
+                                nombre = reader["nombre"].ToString(),
+                                institucion = reader["institucion"].ToString(),
+                                fecha = reader.GetDateTime("fecha"),
+                                horas = reader.GetInt32("horas"),
+                                tipo = reader["tipo"].ToString(),
+                                titulo = reader["titulo"].ToString(),
+                                documento = reader.IsDBNull(reader.GetOrdinal("documento")) ? null : reader.GetString("documento"),
+                                descripcion = reader.IsDBNull(reader.GetOrdinal("descripcion")) ? null : reader.GetString("descripcion")
+                            };
+
+                            listaCursos.Add(curso);
+                        }
+                    }
+                }
+            }
+
+            return listaCursos;
+        }
+        public async Task Eliminar(int id)
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+                string query = "DELETE FROM cursos WHERE id = @id";
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@id", id);
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
+        }
+
+    }
+}
+
