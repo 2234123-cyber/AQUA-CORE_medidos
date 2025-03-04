@@ -17,14 +17,14 @@ namespace AQUA_CORE.Controllers.RH
                 _repositorioEmpleado = repositorioEmpleado;
             }
 
-
+        // GET: CursosController
         [HttpGet("RH/Cursos/Index")]
         public async Task<IActionResult> Cursos(int? page, int id_curso)
         {
             var curso = await _repositorioCursos.ObtenerListado(id_curso);
 
-            int pageSize = 10; 
-            int pageNumber = page ?? 1; 
+            int pageSize = 10; // Número de elementos por página
+            int pageNumber = page ?? 1; // Número de página actual, por defecto la primera
 
             var pagedCajas = curso
                 .Skip((pageNumber - 1) * pageSize)
@@ -116,7 +116,6 @@ namespace AQUA_CORE.Controllers.RH
 
 
 
-
         [HttpGet("~/Cursos/Edit/{id_curso}")]
         public async Task<IActionResult> Edit(int id_curso)
         {
@@ -132,7 +131,7 @@ namespace AQUA_CORE.Controllers.RH
                 return NotFound();
             }
 
-           
+            // Pasar el id_empleado al modelo de la vista
             var model = new Cursos
             {
                 id_curso = curso.id_curso,
@@ -144,7 +143,7 @@ namespace AQUA_CORE.Controllers.RH
                 titulo = curso.titulo,
                 documento = curso.documento,
                 descripcion = curso.descripcion,
-                id_empleado = empleado.id_empleado, 
+                id_empleado = empleado.id_empleado, // Asignar id_empleado aquí
             };
 
             return View(model);
@@ -167,7 +166,7 @@ namespace AQUA_CORE.Controllers.RH
                     return NotFound();
                 }
 
-                Console.WriteLine(cursos.id_empleado);
+               
                 var empleado = await _repositorioEmpleado.ObtenerEmpleadoPorId(cursos.id_empleado);
                 if (empleado == null)
                 {
@@ -188,6 +187,7 @@ namespace AQUA_CORE.Controllers.RH
                 return View(cursos);
             }
         }
+
 
 
 

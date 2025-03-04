@@ -17,10 +17,10 @@
                 </p>
 
                 <div class="vigma-container">
-                    <table class="table-vigma" width="100%">
-                        <thead class="table-dark" width="100%">
+                    <table class="table-vigma" width:100%>
+                        <thead class="table-dark" width:100%>
                             <tr>
-                                <th>Empleado</th>
+                               
                                 <th>Tipo</th>
                                 <th>Fecha Solicitada</th>
                                 <th>Fecha Inicio</th>
@@ -34,21 +34,23 @@
                             @foreach (var item in Model)
                             {
                                 <tr>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.id_empleado)
-                                    </td>
+                                   
                                     <td>
                                         @Html.DisplayFor(modelItem => item.tipo)
                                     </td>
+
                                     <td>
                                         @Html.DisplayFor(modelItem => item.fecha_solicitada)
                                     </td>
+
                                     <td>
                                         @Html.DisplayFor(modelItem => item.fecha_inicio)
                                     </td>
+
                                     <td>
                                         @Html.DisplayFor(modelItem => item.fecha_fin)
                                     </td>
+
                                     <td>
                                         @Html.DisplayFor(modelItem => item.estado)
                                     </td>
@@ -57,7 +59,8 @@
                                     </td>
                                     <td>
                                         <a asp-action="Edit" asp-route-id="@item.id_permiso" class="btn btn-outline-primary">Editar</a> |
-                                        <a asp-action="Delete" asp-route-id="@item.id_permiso" class="btn btn-outline-danger">Eliminar</a>
+                                        <a asp-action="Detalles" asp-route-id="@item.id_permiso" class="btn btn-outline-secondary">Detalles</a>|
+                                        <a asp-action="Delete" asp-route-id="@item.id_permiso" class="btn btn-outline-danger">Eliminar</a>|
                                     </td>
                                 </tr>
                             }
@@ -69,16 +72,6 @@
     </div>
 </div>
 
-<script>
-    // Espera a que el documento esté listo
-    $(document).ready(function () {
-        // Selecciona el botón por su identificador
-        $('#btnCrearNuevo').click(function () {
-            // Redirige a la acción de creación
-            window.location.href = '@Url.Action("Create", "Permisos")';
-        });
-    });
-</script>
 
 <div>
     <nav id="pagination" aria-label="Page navigation example">

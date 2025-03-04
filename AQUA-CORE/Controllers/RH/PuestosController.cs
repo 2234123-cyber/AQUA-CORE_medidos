@@ -60,6 +60,8 @@ namespace AQUA_CORE.Controllers.RH
                 ModelState.AddModelError("", $"Error al crear el curso: {ex.Message}");
                 return View(puestoss);
             }
+
+
         }
 
 
@@ -89,5 +91,37 @@ namespace AQUA_CORE.Controllers.RH
                 return View();
             }
         }
+
+
+
+        [HttpGet("Estudios/Editar/{id_empleado}")]
+        public async Task<IActionResult> Editar(int id_empleado)
+        {
+            var listaestado = await _repositoriopuestos.ObtenerListado(id_empleado);
+            ViewBag.IDEstado = listaestado;
+            var Empleado = await _repositoriopuestos.ObtenerDetalleAsync(id_empleado);
+            if (Empleado == null)
+            {
+                return NotFound();
+            }
+            return View(Empleado);
+        }
+
+        [HttpPost("Estudios/Editar/{id_empleado}")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Editar(Puestos puestos)
+        {
+
+            try
+            {
+                await _repositoriopuestos.ModificarAsync(puestos);
+                return RedirectToAction(nameof(Estudios));
+            }
+            catch
+            {
+                return View();
+            }
+        }
+
     }
 }

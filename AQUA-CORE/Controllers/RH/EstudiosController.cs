@@ -21,18 +21,18 @@ namespace AQUA_CORE.Controllers.RH
 
         public async Task<IActionResult> Estudios(int? page, int id_estudio)
         {
-            var puesto = await _repositorioEstudios.ObtenerListado(id_estudio);
+            var estudio = await _repositorioEstudios.ObtenerListado(id_estudio);
 
             int pageSize = 10; // Número de elementos por página
             int pageNumber = page ?? 1; // Número de página actual, por defecto la primera
 
-            var pagedpuesto = puesto
+            var pagedpuesto = estudio
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .ToList();
 
             ViewBag.CurrentPage = pageNumber;
-            ViewBag.TotalPages = (int)Math.Ceiling(puesto.Count() / (double)pageSize);
+            ViewBag.TotalPages = (int)Math.Ceiling(estudio.Count() / (double)pageSize);
 
             return View(pagedpuesto);
         }

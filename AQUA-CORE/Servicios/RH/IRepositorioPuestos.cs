@@ -79,8 +79,7 @@ namespace AQUA_CORE.Servicios.RH
                     observacion,
                     documento
                 FROM gestion_puestos
-                WHERE id_puesto = @id_puesto
-                LIMIT 1;";
+                WHERE id_puesto = @id_puesto;";
 
                 using (MySqlCommand command = new MySqlCommand(query, connection))
                 {

@@ -64,8 +64,8 @@ namespace AQUA_CORE.Controllers.RH
         }
 
         // Editar un permiso
-        [HttpGet("Vacaciones/Editar/{id_permiso}")]
-        public async Task<IActionResult> Editar(int id_permiso)
+        [HttpGet("Vacaciones/Edit/{id_permiso}")]
+        public async Task<IActionResult> Edit(int id_permiso)
         {
             var permiso = await _repositorioVacaciones.ObtenerDetalleAsync(id_permiso);
             if (permiso == null)
@@ -75,9 +75,9 @@ namespace AQUA_CORE.Controllers.RH
             return View(permiso);
         }
 
-        [HttpPost("Vacaciones/Editar/{id_permiso}")]
+        [HttpPost("Vacaciones/Edit")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Editar(vacaciones permiso)
+        public async Task<IActionResult> Edit(vacaciones permiso)
         {
             try
             {
@@ -92,7 +92,7 @@ namespace AQUA_CORE.Controllers.RH
         }
 
         // Eliminar un permiso
-        [HttpGet("RH/Vacaciones/Eliminar/{id_permiso}")]
+        [HttpGet("RH/Vacaciones/Delete/{id_permiso}")]
         public async Task<IActionResult> Delete(int id_permiso)
         {
             var permiso = await _repositorioVacaciones.ObtenerDetalleAsync(id_permiso);
@@ -104,7 +104,7 @@ namespace AQUA_CORE.Controllers.RH
         }
 
         // POST: Eliminar un permiso
-        [HttpPost("RH/Vacaciones/Eliminar/{id_permiso}")]
+        [HttpPost("RH/Vacaciones/Delete/{id_permiso}")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id_permiso, IFormCollection collection)
         {
@@ -119,6 +119,20 @@ namespace AQUA_CORE.Controllers.RH
                 return View();
             }
         }
+
+        [HttpPost("RH/Vacaciones/Details/{id_permiso}")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Details(int id_permiso)
+        {
+            var descuento = await _repositorioVacaciones.ObtenerDetalleAsync(id_permiso);
+            if (descuento == null)
+            {
+                return NotFound();
+            }
+            return View(descuento);
+        }
+
+        
     }
 }
 

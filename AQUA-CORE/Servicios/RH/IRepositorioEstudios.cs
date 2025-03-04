@@ -6,7 +6,7 @@ namespace AQUA_CORE.Servicios.RH
     public interface IRepositorioEstudios
     {
         Task CrearAsync(Estudios objEstudio);
-        Task<IEnumerable<Estudios>> ObtenerListado(int id_empleado);
+        Task<IEnumerable<Estudios>> ObtenerListado(int id_estudio);
         Task<Estudios> ObtenerDetalleAsync(int id_estudio);
         Task ModificarAsync(Estudios objEstudio);
         Task Eliminar(int id_estudio);
@@ -180,7 +180,7 @@ namespace AQUA_CORE.Servicios.RH
             }
         }
 
-        public async Task<IEnumerable<Estudios>> ObtenerListado(int id_empleado)
+        public async Task<IEnumerable<Estudios>> ObtenerListado(int id_estudio)
         {
             List<Estudios> listaEstudios = new List<Estudios>();
 
@@ -204,12 +204,12 @@ namespace AQUA_CORE.Servicios.RH
                     documento,
                     observaciones
                 FROM estudios
-                WHERE id_empleado = @id_empleado
-                ORDER BY id_estudio;";
+                WHERE id_estudio = @id_estudio
+                ";
 
                 using (MySqlCommand command = new MySqlCommand(query, connection))
                 {
-                    command.Parameters.AddWithValue("@id_empleado", id_empleado);
+                    command.Parameters.AddWithValue("@id_estudio", id_estudio);
 
                     using (var reader = await command.ExecuteReaderAsync())
                     {
