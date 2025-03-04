@@ -7,10 +7,12 @@ namespace AQUA_CORE.Servicios.RH
     {
 
         Task CrearAsync(Cursos objCurso);
-        Task<IEnumerable<Cursos>> ObtenerListado(int id_empleado);
-        Task<Cursos> ObtenerDetalleAsync(int id_empleado);
+        Task<IEnumerable<Cursos>> ObtenerListado(int id_curso);
+        Task<Cursos> ObtenerDetalleAsync(int id_curso);
         Task ModificarAsync(Cursos objCurso);
-        Task Eliminar(int id);
+        Task Eliminar(int id_curso);
+
+        Task<Cursos> ObtenerPorIdAsync(int id_curso);
 
     }
 
@@ -70,7 +72,7 @@ namespace AQUA_CORE.Servicios.RH
             }
         }
 
-        public async Task<Cursos> ObtenerDetalleAsync(int id_empleado)
+        public async Task<Cursos> ObtenerDetalleAsync(int id_curso)
         {
             Cursos curso = null;
 
@@ -80,7 +82,7 @@ namespace AQUA_CORE.Servicios.RH
 
                 string query = @"
         SELECT 
-            id,
+            id_curso,
             id_empleado,
             nombre,
             institucion,
@@ -91,13 +93,11 @@ namespace AQUA_CORE.Servicios.RH
             documento,
             descripcion
         FROM cursos
-        WHERE id = @id_curso
-        LIMIT 1;
-        ";
+        WHERE  id_curso = @id_curso ";
 
                 using (MySqlCommand command = new MySqlCommand(query, connection))
                 {
-                    command.Parameters.AddWithValue("@id_curso", id_empleado);
+                    command.Parameters.AddWithValue("@id_curso", id_curso);
 
                     using (var reader = await command.ExecuteReaderAsync())
                     {
@@ -105,7 +105,7 @@ namespace AQUA_CORE.Servicios.RH
                         {
                             curso = new Cursos
                             {
-                                id = reader.GetInt32("id"),
+                                id_curso = reader.GetInt32("id_curso"),
                                 id_empleado = reader.GetInt32("id_empleado"),
                                 nombre = reader["nombre"].ToString(),
                                 institucion = reader["institucion"].ToString(),
@@ -141,7 +141,7 @@ namespace AQUA_CORE.Servicios.RH
             titulo = @titulo,
             documento = @documento,
             descripcion = @descripcion
-        WHERE id = @id;
+        WHERE id_curso = @id_curso;
         ";
 
                 using (MySqlCommand command = new MySqlCommand(updateQuery, connection))
@@ -155,13 +155,13 @@ namespace AQUA_CORE.Servicios.RH
                     command.Parameters.AddWithValue("@titulo", objCurso.titulo);
                     command.Parameters.AddWithValue("@documento", (object)objCurso.documento ?? DBNull.Value);
                     command.Parameters.AddWithValue("@descripcion", (object)objCurso.descripcion ?? DBNull.Value);
-                    command.Parameters.AddWithValue("@id", objCurso.id);
+                    command.Parameters.AddWithValue("@id_curso", objCurso.id_curso);
 
                     await command.ExecuteNonQueryAsync();
                 }
             }
         }
-        public async Task<IEnumerable<Cursos>> ObtenerListado(int id_empleado)
+        public async Task<IEnumerable<Cursos>> ObtenerListado(int id_curso)
         {
             List<Cursos> listaCursos = new List<Cursos>();
 
@@ -171,7 +171,7 @@ namespace AQUA_CORE.Servicios.RH
 
                 string query = @"
             SELECT 
-                id,
+                id_curso,
                 id_empleado,
                 nombre,
                 institucion,
@@ -193,7 +193,7 @@ namespace AQUA_CORE.Servicios.RH
                         {
                             Cursos curso = new Cursos
                             {
-                                id = reader.GetInt32("id"),
+                                id_curso = reader.GetInt32("id_curso"),
                                 id_empleado = reader.GetInt32("id_empleado"),
                                 nombre = reader["nombre"].ToString(),
                                 institucion = reader["institucion"].ToString(),
@@ -211,21 +211,80 @@ namespace AQUA_CORE.Servicios.RH
                 }
             }
 
+
+
+
             return listaCursos;
         }
-        public async Task Eliminar(int id)
+        public async Task Eliminar(int id_curso)
         {
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 await connection.OpenAsync();
-                string query = "DELETE FROM cursos WHERE id = @id";
+                string query = "DELETE FROM cursos WHERE id_curso = @id_curso";
                 using (var command = new MySqlCommand(query, connection))
                 {
-                    command.Parameters.AddWithValue("@id", id);
+                    command.Parameters.AddWithValue("@id_curso", id_curso);
                     await command.ExecuteNonQueryAsync();
                 }
             }
         }
+
+        public async Task<Cursos> ObtenerPorIdAsync(int id_curso)
+        {
+            Cursos curso = null;
+
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                // Consulta SQL para obtener los detalles del curso
+                string query = @"
+            SELECT 
+                id_curso,
+                id_empleado,
+                nombre,
+                institucion,
+                fecha,
+                horas,
+                tipo,
+                titulo,
+                documento,
+                descripcion
+            FROM cursos
+            WHERE id_curso = @id_curso;
+        ";
+
+                using (MySqlCommand command = new MySqlCommand(query, connection))
+                {
+                    
+                    command.Parameters.AddWithValue("@id_curso", id_curso);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            curso = new Cursos
+                            {
+                                id_curso = reader.GetInt32("id_curso"),
+                                id_empleado = reader.GetInt32("id_empleado"),
+                                nombre = reader["nombre"].ToString(),
+                                institucion = reader["institucion"].ToString(),
+                                fecha = reader.GetDateTime("fecha"),
+                                horas = reader.GetInt32("horas"),
+                                tipo = reader["tipo"].ToString(),
+                                titulo = reader["titulo"].ToString(),
+                                documento = reader.IsDBNull(reader.GetOrdinal("documento")) ? null : reader.GetString("documento"),
+                                descripcion = reader.IsDBNull(reader.GetOrdinal("descripcion")) ? null : reader.GetString("descripcion")
+                            };
+                        }
+                    }
+                }
+            }
+
+            return curso;
+        }
+
 
     }
 }

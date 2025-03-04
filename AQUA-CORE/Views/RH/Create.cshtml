@@ -90,12 +90,18 @@
 
                     <!-- Estado -->
                     <div class="form-group">
-                        <label asp-for="id_estado" class="control-label">Estado</label>
-                        <select asp-for="id_estado" class="form-control">
-                            <option value="">Seleccione un Estado</option>
-                            @foreach (var estado in ViewBag.Estados)
+                        
+
+                        <label asp-for="id_estado" class="form-label">Estado</label>
+                        <select asp-for="id_estado" class="form-select" name="id_estado">
+                            @if (ViewBag.IDEstado != null)
                             {
-                                <option value="@estado.id_estado">@estado.nombre</option>
+                                <option value="">Seleccione un estado</option>
+                                foreach (AQUA_CORE.Models.CEstado item in ViewBag.IDEstado)
+
+                                {
+                                    <option value="@item.IDEstado">@item.Estado</option>
+                                }
                             }
                         </select>
                         <span asp-validation-for="id_estado" class="text-danger"></span>
