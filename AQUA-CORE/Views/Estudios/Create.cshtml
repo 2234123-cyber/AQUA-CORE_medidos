@@ -1,0 +1,117 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    @model AQUA_CORE.Models.rh.Estudios
+
+    @{
+        ViewData["Title"] = "Crear";
+        Layout = "~/Views/shared/_LayoutRH.cshtml";
+    }
+
+    <div class="card-mt">
+        <div class="card-header">Agregar Estudio</div>
+        <div class="card-body">
+
+            <hr />
+            <div class="row">
+                <div class="col-md-6">
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken() 
+                    </form>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="institucion" class="control-label">Institución</label>
+                            <input asp-for="institucion" class="form-control" placeholder="Ingresa la institución:" />
+                            <span asp-validation-for="institucion" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="tipo_estudio" class="control-label">Tipo de Estudio</label>
+                            <input asp-for="tipo_estudio" class="form-control" placeholder="Ingresa el tipo de estudio:" />
+                            <span asp-validation-for="tipo_estudio" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="carrera" class="control-label">Carrera</label>
+                            <input asp-for="carrera" class="form-control" placeholder="Ingresa la carrera:" />
+                            <span asp-validation-for="carrera" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="grado_obtenido" class="control-label">Grado Obtenido</label>
+                            <input asp-for="grado_obtenido" class="form-control" placeholder="Ingresa el grado obtenido:" />
+                            <span asp-validation-for="grado_obtenido" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="fecha_inicio" class="control-label">Fecha de Inicio</label>
+                            <input asp-for="fecha_inicio" class="form-control" type="date" />
+                            <span asp-validation-for="fecha_inicio" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="fecha_fin" class="control-label">Fecha de Fin</label>
+                            <input asp-for="fecha_fin" class="form-control" type="date" />
+                            <span asp-validation-for="fecha_fin" class="text-danger"></span>
+                        </div>
+
+                </div>
+
+                <!-- Segunda columna (derecha) -->
+                <div class="col-md-6">
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="titulado" class="control-label">Titulado</label>
+                            <input asp-for="titulado" class="form-check-input" type="checkbox" />
+                            <span asp-validation-for="titulado" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="num_cedula" class="control-label">Número de Cédula</label>
+                            <input asp-for="num_cedula" class="form-control" placeholder="Ingresa el número de cédula:" />
+                            <span asp-validation-for="num_cedula" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="promedio" class="control-label">Promedio</label>
+                            <input asp-for="promedio" class="form-control" type="number" step="0.01" placeholder="Ingresa el promedio:" />
+                            <span asp-validation-for="promedio" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="documento" class="control-label">Documento</label>
+                            <input asp-for="documento" class="form-control" placeholder="Ingresa el documento:" />
+                            <span asp-validation-for="documento" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="observaciones" class="control-label">Observaciones</label>
+                            <textarea asp-for="observaciones" class="form-control" placeholder="Ingresa observaciones:" rows="3"></textarea>
+                            <span asp-validation-for="observaciones" class="text-danger"></span>
+                        </div>
+
+                </div>
+            </div>
+
+            <br>
+
+            <div class="form-group" style="margin-bottom: 15px;">
+                <input type="submit" value="Crear" class="btn btn-primary" /> |
+                <a asp-action="Estudios" class="btn btn-outline-secondary">Regresar a la lista</a>
+            </div>
+
+            
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+        /*se hace uso de la librería JQuery*/
+    }
+}
+                        
+
