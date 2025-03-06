@@ -114,41 +114,45 @@ namespace AQUA_CORE.Servicios
                         {
                             while (await reader.ReadAsync())
                             {
-                                vclientes cliente = new vclientes
-                                {
-                                    IDCliente = (int)reader["IDCliente"], // Cambiado a IDCliente
-                                    IDRegimenFiscal = (int)reader["IDRegimenFiscal"],
-                                    UsoCFDI = (string)reader["UsoCFDI"],
-                                    RegimenFiscal = (string)reader["RegimenFiscal"],
-                                    Empresa = (string)reader["Empresa"],
-                                    Calle = (string)reader["Calle"],
-                                    NoExt = (string)reader["NoExt"],
-                                    NoInt = reader["NoInt"] as string,
-                                    Colonia = (string)reader["Colonia"],
-                                    Municipio = (string)reader["Municipio"],
-                                    CP = (string)reader["CP"],
-                                    IDEstado = (int)reader["IDEstado"],
-                                    Estado = (string)reader["Estado"],
-                                    IDPais = (int)reader["IDPais"],
-                                    Pais = (string)reader["Pais"],
-                                    IDMoneda = (int)reader["IDMoneda"],
-                                    Moneda = (string)reader["Moneda"],
-                                    IDFormaPago = (int)reader["IDFormaPago"],
-                                    ClaveFormaPago = (string)reader["ClaveFormaPago"],
-                                    FormaPago = (string)reader["FormaPago"],
-                                    IDMetodoPago = (int)reader["IDMetodoPago"],
-                                    ClaveMetodoPago = (string)reader["ClaveMetodoPago"],
-                                    IDUsoCFDI = (int)reader["IDUsoCFDI"],
-                                    Status = reader["Status"] as string,
-                                    IDCondicionesPago = (int)reader["IDCondicionesPago"],
-                                    ClaveCondicionesPago = (string)reader["ClaveCondicionesPago"],
-                                    Condiciones = (string)reader["Condiciones"],
-                                    Telefonouno = (string)reader["Telefonouno"],
-                                    Telefonodos = (string)reader["Telefonodos"],
-                                    RFC = (string)reader["RFC"],
-                                    IDTipoIVA = (int)reader["IDTipoIVA"],
-                                    cuentaContable = (string)reader["CuentaContable"]
-                                };
+                                vclientes cliente = new vclientes();
+
+
+                              
+
+                                    cliente.IDCliente = reader["IDCliente"] != DBNull.Value ? (int)reader["IDCliente"] : 0;
+                                    cliente.IDRegimenFiscal = reader["IDRegimenFiscal"] != DBNull.Value ? (int)reader["IDRegimenFiscal"] : 0;
+                                    cliente.UsoCFDI = reader["UsoCFDI"] != DBNull.Value ? (string)reader["UsoCFDI"] : "";
+                                    cliente.RegimenFiscal = reader["RegimenFiscal"] != DBNull.Value ? (string)reader["RegimenFiscal"] : "";
+                                    cliente.Empresa = reader["Empresa"] != DBNull.Value ? (string)reader["Empresa"] : "";
+                                    cliente.Calle = reader["Calle"] != DBNull.Value ? (string)reader["Calle"] : "";
+                                    cliente.NoExt = reader["NoExt"] != DBNull.Value ? (string)reader["NoExt"] : "";
+                                    cliente.NoInt = reader["NoInt"] != DBNull.Value ? (string?)reader["NoInt"] : null;
+                                    cliente.Colonia = reader["Colonia"] != DBNull.Value ? (string)reader["Colonia"] : "";
+                                    cliente.Municipio = reader["Municipio"] != DBNull.Value ? (string)reader["Municipio"] : "";
+                                    cliente.CP = reader["CP"] != DBNull.Value ? (string)reader["CP"] : "";
+                                    cliente.IDEstado = reader["IDEstado"] != DBNull.Value ? (int)reader["IDEstado"] : 0;
+                                    cliente.Estado = reader["Estado"] != DBNull.Value ? (string)reader["Estado"] : "";
+                                    cliente.IDPais = reader["IDPais"] != DBNull.Value ? (int)reader["IDPais"] : 0;
+                                    cliente.Pais = reader["Pais"] != DBNull.Value ? (string)reader["Pais"] : "";
+                                    cliente.IDMoneda = reader["IDMoneda"] != DBNull.Value ? (int)reader["IDMoneda"] : 0;
+                                    cliente.Moneda = reader["Moneda"] != DBNull.Value ? (string)reader["Moneda"] : "";
+                                    cliente.IDFormaPago = reader["IDFormaPago"] != DBNull.Value ? (int)reader["IDFormaPago"] : 0;
+                                    cliente.ClaveFormaPago = reader["ClaveFormaPago"] != DBNull.Value ? (string)reader["ClaveFormaPago"] : "";
+                                    cliente.FormaPago = reader["FormaPago"] != DBNull.Value ? (string)reader["FormaPago"] : "";
+                                    cliente.IDMetodoPago = reader["IDMetodoPago"] != DBNull.Value ? (int)reader["IDMetodoPago"] : 0;
+                                    cliente.ClaveMetodoPago = reader["ClaveMetodoPago"] != DBNull.Value ? (string)reader["ClaveMetodoPago"] : "";
+                                    cliente.IDUsoCFDI = reader["IDUsoCFDI"] != DBNull.Value ? (int)reader["IDUsoCFDI"] : 0;
+                                    cliente.Status = reader["Status"] != DBNull.Value ? (string)reader["Status"] : null;
+                                    cliente.IDCondicionesPago = reader["IDCondicionesPago"] != DBNull.Value ? (int)reader["IDCondicionesPago"] : 0;
+                                    cliente.ClaveCondicionesPago = reader["ClaveCondicionesPago"] != DBNull.Value ? (string)reader["ClaveCondicionesPago"] : "";
+                                    cliente.Condiciones = reader["Condiciones"] != DBNull.Value ? (string)reader["Condiciones"] : "";
+                                    cliente.Telefonouno = reader["Telefonouno"] != DBNull.Value ? (string)reader["Telefonouno"] : "";
+                                    cliente.Telefonodos = reader["Telefonodos"] != DBNull.Value ? (string)reader["Telefonodos"] : "";
+                                    cliente.RFC = reader["RFC"] != DBNull.Value ? (string)reader["RFC"] : "";
+                                    cliente.IDTipoIVA = reader["IDTipoIVA"] != DBNull.Value ? (int)reader["IDTipoIVA"] : 0;
+                                    cliente.cuentaContable = reader["CuentaContable"] != DBNull.Value ? (string)reader["CuentaContable"] : "";
+
+
 
                                 listado.Add(cliente);
                             }

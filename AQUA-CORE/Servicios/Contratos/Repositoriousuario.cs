@@ -498,7 +498,7 @@ namespace AQUA_CORE.Servicios
                                     latitud = (decimal)reader["latitud"],
                                     longitud = (decimal)reader["longitud"],
                                     IDMatcalle = (int)reader["IDMatcalle"],
-                                    MatCalle = reader["MAtcallle"] as string,
+                                    MatCalle = reader["MatCalle"] as string,
                                     IDMatbanqueta = (int)reader["IDMatbanqueta"],
                                     Banqueta = reader["Banqueta"] as string,
                                     IDMattoma = (int)reader["IDMattoma"],

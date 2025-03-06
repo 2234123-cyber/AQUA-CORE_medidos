@@ -268,7 +268,7 @@ namespace AQUA_CORE.Servicios
                                     Observacion = reader["Observacion"] as string,
                                     Fecha = (DateTime)reader["Fecha"],
                                     FechaEjecucion = (DateTime)reader["Fecha"],
-                                    Esfactibilidad = Convert.ToBoolean((ulong)reader["Esfactibilidad"]),
+                                    Esfactibilidad =(bool)reader["Esfactibilidad"],
                                     Status = reader["Status"] as string,
                                 };
                             }

@@ -19,6 +19,8 @@ using AQUA_CORE.Servicios.Comercial;
 using AQUA_CORE.Servicio.Lecturas;
 using AQUA_CORE.cfdi;
 using AQUA_CORE.Servicios.RH;
+//using YourNamespace.Repositories;
+using AQUA_CORE.Repositories;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -157,6 +159,7 @@ builder.Services.AddTransient<IRepositorioEstudios, RepositorioEstudios>();
 builder.Services.AddTransient<IRepositorioVacaciones, RepositorioVacaciones>();
 builder.Services.AddTransient<IRepositorioExperiencia, RepositorioExperiencia>();
 
+builder.Services.AddTransient<IRepositorioClientesCxc, RepositorioClientesCxc>();
 
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");

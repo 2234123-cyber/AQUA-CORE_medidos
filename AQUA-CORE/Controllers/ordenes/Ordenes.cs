@@ -234,7 +234,7 @@ namespace AQUA_CORE.Controllers.Ordenes
             var orden = await _repositorioOrdenes.ObtenerDetalleAsync(id);
             // Cambiado al repositorio adecuado
 
-            var brigada = await _repositorioBrigada.ObtenerDetalleAsyncint((int) orden.id_brigada);
+            var brigada = await _repositorioBrigada.ObtenerDetalleAsyncint((int)orden.id_brigada);
 
             var problema = await _repositorioConceptos_ordenesservicio.ObtenerDetalleAsync((int)orden.idProblema);
            
