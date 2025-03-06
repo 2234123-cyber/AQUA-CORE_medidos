@@ -13,7 +13,7 @@
             <div class="card-body">
 
                 <p>
-                    <a asp-action="Create" method="post" class="btn btn-outline-primary">Estudios</a>
+                    <a asp-action="Create"  asp-route-id_empleado="@ViewBag.id_empleado" method="post" class="btn btn-outline-primary">Estudios</a>
 
                     <div class="vigma-container">
                         <table class="table-vigma" width: 100%;>
@@ -74,6 +74,7 @@
                                         </td>
                                         <td>
                                             <a asp-action="Edit" asp-route-id="@item.id_estudio" class="btn btn-outline-primary">Editar</a> |
+                                            <a asp-action="Details" asp-route-id="@item.id_estudio" class="btn btn-outline-secondary">Detalles</a>
                                             <a asp-action="Delete" asp-route-id="@item.id_estudio" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                                         </td>
                                     </tr>

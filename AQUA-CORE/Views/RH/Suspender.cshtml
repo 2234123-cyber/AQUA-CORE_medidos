@@ -16,7 +16,7 @@
 
             <form asp-action="Suspender" method="post">
                
-                <input type="hidden" asp-for="id_empleado" />
+                <input type="hidden" asp-for="id_empleado" value="@Model.id_empleado" />
 
                 <div class="form-group">
                     <label>Numero de Empleado:</label>

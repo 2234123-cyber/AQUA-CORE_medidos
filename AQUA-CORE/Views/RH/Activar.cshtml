@@ -1,4 +1,4 @@
-﻿@model AQUA_CORE.Models.rh.VEmpleados
+﻿@model AQUA_CORE.Models.rh.empleados
 
 @{
     ViewData["Title"] = "Activar Usuario";
@@ -8,66 +8,59 @@
 <div class="container" style="margin-left:10px;margin-right:10px">
     <div class="card">
         <div class="card-header">
-            Suspender Usuario
+            Activar Usuario
         </div>
         <div class="card-body">
             <h5 class="card-title">¿Seguro que deseas Activar al siguiente empleado?</h5>
             <hr />
 
+         
             <form asp-action="Activar" method="post">
-
-                <input type="hidden" asp-for="id_empleado" />
+              
+                <input type="hidden" asp-for="id_empleado" value="@Model.id_empleado" />
 
                 <div class="form-group">
                     <label>Numero de Empleado:</label>
                     <input type="text" class="form-control" value="@Model.num_empleado" readonly />
                 </div>
             </form>
-            <div class="form-group">
-                <label>Nombre Completo:</label>
-                <input type="text" class="form-control" value="@Model.nombre_completo" readonly />
-            </div>
+                <div class="form-group">
+                    <label>Nombre Completo:</label>
+                    <input type="text" class="form-control" value="@Model.nombre_completo" readonly />
+                </div>
 
-            <div class="form-group">
-                <label>Correo Electrónico:</label>
-                <input type="email" class="form-control" value="@Model.email" readonly />
-            </div>
-
-            <div class="form-group">
-                <label>Estatus Actual:</label>
-                <input type="hidden" class="form-control" value="@Model.estatus ? " Inactivo" : "Activo" " readonly  />
-                @if (@Model.estatus is true)
+                <div class="form-group">
+                    <label>Correo Electrónico:</label>
+                    <input type="email" class="form-control" value="@Model.email" readonly />
+                </div>
+                <div class="form-group">
+                    <label>Estatus Actual:</label>
+                    <input type="hidden" class="form-control" value="@Model.estatus ? " Suspendido" : "Activo" " readonly  />
+                    @if (@Model.estatus is true)
                 {
-                    <label><span class="text-success">Inanctivo</span></label>
+                    <label><span class="text-success">Activo</span></label>
                 }
                 else
                 {
-                    <label><span class="text-danger">Activo</span></label>
+                    <label><span class="text-danger">Suspendido</span></label>
                 }
-            </div>
+                </div>
 
-            <div class="form-group">
-                <label for="estatus">Nuevo Estatus:</label>
-                <select asp-for="estatus" class="form-control">
-                    <option value="true" @if (Model.estatus)
-                {
-                    <text>selected</text>
-                }>Activo</option>
-                    <option value="false" @if (!Model.estatus)
-                {
-                    <text>selected</text>
-                }>Suspendido</option>
-                </select>
-
+                <div class="form-group">
+                    <label for="estatus">Nuevo Estatus:</label>
+                    <select asp-for="estatus" class="form-control">
+                        <option value="true" @if (Model.estatus) { <text>selected</text> }>Activo</option>
+                        <option value="false" @if (!Model.estatus) { <text>selected</text> }>Suspendido</option>
+                    </select>
+                
 
                 <br>
 
                 <div class="form-group">
-                    <input type="submit" value="Cambiar Estatus" class="btn btn-danger" />
+                    <input type="submit" value="Activar Usuario" class="btn btn-success" />
                     <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
                 </div>
-
-            </div>
+          
         </div>
     </div>
-
+</div>

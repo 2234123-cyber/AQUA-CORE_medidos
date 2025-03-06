@@ -2,7 +2,7 @@
     @model IEnumerable<AQUA_CORE.Models.rh.Referencia>
 
     @{
-        ViewData["Title"] = "Index";
+        ViewData["Title"] = "Referencias";
         Layout = "~/Views/shared/_LayoutRH.cshtml";
     }
 
@@ -13,12 +13,13 @@
             <div class="card-body">
 
                 <p>
-                    <a asp-action="Create" class="btn btn-outline-primary">Agregar una Nueva Referencia</a>
+                    <a asp-action="Create" asp-route-id_empleado="@ViewBag.id_empleado" class="btn btn-outline-primary">Agregar una Nueva Referencia</a>
                 </p>
 
                 <div class="vigma-container">
-                    <table class="table-vigma" style="width: 100%;">
-                        <thead class="table-dark">
+                    <table class="table-vigma" width: 100%;>
+                        <thead class="table-dark" width: 100%;>
+                        
                             <tr>
                                 <th>TIPO</th>
                                 <th>NOMBRE</th>

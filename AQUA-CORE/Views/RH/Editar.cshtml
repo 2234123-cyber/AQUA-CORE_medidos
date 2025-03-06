@@ -38,6 +38,18 @@
                             <input asp-for="rfc" class="form-control" placeholder="Ingresa el RFC" />
                             <span asp-validation-for="rfc" class="text-danger"></span>
                         </div>
+
+                         <div class="form-group mb-3">
+                            <label asp-for="no_ext" class="form-label">Numero Exterior</label>
+                            <input asp-for="no_ext" class="form-control" placeholder="Ingresa el numero exterior" />
+                            <span asp-validation-for="no_ext" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="no_int" class="form-label">Numero Interior</label>
+                            <input asp-for="no_int" class="form-control" placeholder="Ingresa el numero interior" />
+                            <span asp-validation-for="no_int" class="text-danger"></span>
+                        </div>
                     </div>
                     <div class="col-md-6">
                         <h5>Contacto</h5>
@@ -57,8 +69,9 @@
                 <h5>Dirección</h5>
                 <div class="row">
                     <div class="col-md-6">
+
                         <div class="form-group mb-3">
-                            <label asp-for="id_estado" class="form-label"></label>
+                            <label asp-for="id_estado" class="form-label">Estado</label>
                             <select asp-for="id_estado" class="form-select" name="id_estado">
                                 @if (ViewBag.IDEstado != null)
 

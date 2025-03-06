@@ -6,10 +6,11 @@ namespace AQUA_CORE.Servicios.RH
     public interface IRepositorioPuestos
     {
         Task CrearAsync(Puestos objPuesto);
-        Task<IEnumerable<Puestos>> ObtenerListado(int id_puesto);
+        Task<IEnumerable<Puestos>> ObtenerListado(int id_empleado);
         Task<Puestos> ObtenerDetalleAsync(int id_puesto);
         Task ModificarAsync(Puestos objPuesto);
         Task Eliminar(int id_puesto);
+        Task<Puestos> ObtenerPorIdAsync(int id_puesto);
     }
 
     public class RepositorioPuestos : IRepositorioPuestos
@@ -200,6 +201,54 @@ namespace AQUA_CORE.Servicios.RH
                     await command.ExecuteNonQueryAsync();
                 }
             }
+        }
+
+        public async Task<Puestos> ObtenerPorIdAsync(int id_puesto)
+        {
+            Puestos puesto = null;
+
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                // Consulta SQL para obtener los detalles del curso
+                string query = @"
+            SELECT 
+                    id_puesto,
+                    id_empleado,
+                    puesto,
+                    fecha_asignacion,
+                    fecha_final,
+                    observacion,
+                    documento
+                FROM gestion_puestos
+            WHERE id_puesto = @id_puesto;
+        ";
+
+                using (MySqlCommand command = new MySqlCommand(query, connection))
+                {
+
+                    command.Parameters.AddWithValue("@id_puesto", id_puesto);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            puesto = new Puestos
+                            {
+                                id_empleado = reader.GetInt32("id_empleado"),
+                                puesto = reader.GetString("puesto"),
+                                fecha_asignacion = reader.GetDateTime("fecha_asignacion"),
+                                fecha_final = reader.GetDateTime("fecha_final"),
+                                observacion = reader.GetString("observacion"),
+                                documento = reader.GetString("documento")
+                            };
+                        }
+                    }
+                }
+            }
+
+            return puesto;
         }
     }
 }

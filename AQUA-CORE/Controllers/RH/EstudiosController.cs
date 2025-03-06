@@ -9,9 +9,10 @@ namespace AQUA_CORE.Controllers.RH
     public class EstudiosController : Controller
     {
         private readonly IRepositorioEstudios _repositorioEstudios;
-        public EstudiosController(IRepositorioEstudios repositorioEstudios)
+        private readonly IRepositorioEmpleado _repositorioEmpleado;
+        public EstudiosController(IRepositorioEstudios repositorioEstudios, IRepositorioEmpleado repositorioEmpleado)
         {
-
+            _repositorioEmpleado = repositorioEmpleado;
             _repositorioEstudios = repositorioEstudios;
         }
 
@@ -19,9 +20,9 @@ namespace AQUA_CORE.Controllers.RH
 
         [HttpGet("RH/Estudios/Estudios")]
 
-        public async Task<IActionResult> Estudios(int? page, int id_estudio)
+        public async Task<IActionResult> Estudios(int? page, int id)
         {
-            var estudio = await _repositorioEstudios.ObtenerListado(id_estudio);
+            var estudio = await _repositorioEstudios.ObtenerListado(id);
 
             int pageSize = 10; // Número de elementos por página
             int pageNumber = page ?? 1; // Número de página actual, por defecto la primera
@@ -31,6 +32,7 @@ namespace AQUA_CORE.Controllers.RH
                 .Take(pageSize)
                 .ToList();
 
+            ViewBag.id_empleado = id;
             ViewBag.CurrentPage = pageNumber;
             ViewBag.TotalPages = (int)Math.Ceiling(estudio.Count() / (double)pageSize);
 
@@ -39,9 +41,11 @@ namespace AQUA_CORE.Controllers.RH
 
 
         [HttpGet("~/Estudios/Create")]
-        public ActionResult Create()
+        public ActionResult Create(int id_empleado)
         {
-            return View();
+            Estudios estudio = new Estudios();
+            estudio.id_empleado = id_empleado;
+            return View(estudio);
         }
 
         [HttpPost("~/Estudios/Create")]
@@ -50,12 +54,10 @@ namespace AQUA_CORE.Controllers.RH
         {
             try
             {
-                if (ModelState.IsValid)
-                {
-                    await _repositorioEstudios.CrearAsync(estudio);
-                    return RedirectToAction(nameof(Index)); // Esto redirige al índice o listado
-                }
-                return View(estudio);
+                 await _repositorioEstudios.CrearAsync(estudio);
+                return RedirectToAction("Estudios", new { id= estudio.id_empleado}); 
+             
+               
             }
             catch (Exception ex)
             {
@@ -64,52 +66,94 @@ namespace AQUA_CORE.Controllers.RH
             }
         }
 
-
-        [HttpGet("Estudios/Editar/{id_empleado}")]
-        public async Task<IActionResult> Editar(int id_empleado)
+        [HttpGet("~/Estudios/Edit/{id_estudio}")]
+        public async Task<IActionResult> Edit(int id_estudio)
         {
-            var listaestado = await _repositorioEstudios.ObtenerListado(id_empleado);
-            ViewBag.IDEstado = listaestado;
-            var Empleado = await _repositorioEstudios.ObtenerDetalleAsync(id_empleado);
-            if (Empleado == null)
+            var estudio = await _repositorioEstudios.ObtenerPorIdAsync(id_estudio);
+            if (estudio == null)
             {
                 return NotFound();
             }
-            return View(Empleado);
+
+            var empleado = await _repositorioEmpleado.ObtenerEmpleadoPorId(estudio.id_empleado);
+            if (empleado == null)
+            {
+                return NotFound();
+            }
+
+            var model = new Estudios
+            {
+                id_estudio = estudio.id_estudio,  // Asegúrate de que esta propiedad esté correctamente asignada
+                institucion = estudio.institucion,
+                tipo_estudio = estudio.tipo_estudio,
+                carrera = estudio.carrera,
+                grado_obtenido = estudio.grado_obtenido,
+                fecha_inicio = estudio.fecha_inicio,
+                fecha_fin = estudio.fecha_fin,
+                titulado = estudio.titulado,
+                num_cedula = estudio.num_cedula,
+                promedio = estudio.promedio,
+                documento = estudio.documento,
+                observaciones = estudio.observaciones,
+                id_empleado = empleado.id_empleado,
+            };
+
+            return View(model);
         }
 
-        [HttpPost("Estudios/Editar/{id_empleado}")]
+        [HttpPost("~/Estudios/Edit/{id_estudio}")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Editar( Estudios estudio)
+        public async Task<IActionResult>Edit(int id_estudio, Estudios estudios)
         {
-
             try
             {
-                await _repositorioEstudios.ModificarAsync(estudio);
-                return RedirectToAction(nameof(Estudios));
+                var estudio = await _repositorioEstudios.ObtenerPorIdAsync(id_estudio);
+                if (estudio == null)
+                {
+                    return NotFound();
+                }
+
+                if (id_estudio != estudios.id_estudio)
+                {
+                    return NotFound();
+                }
+
+                var empleado = await _repositorioEmpleado.ObtenerEmpleadoPorId(estudios.id_empleado);
+                if (empleado == null)
+                {
+                    return NotFound();
+                }
+
+                if (ModelState.IsValid)
+                {
+                    await _repositorioEstudios.ModificarAsync(estudios);
+                    return RedirectToAction(nameof(Index), new { id = empleado.id_empleado });
+                }
+
+                return View(estudios);
             }
-            catch
+            catch (Exception ex)
             {
-                return View();
+                ModelState.AddModelError("", $"Error al editar el estudio: {ex.Message}");
+                return View(estudios);
             }
         }
 
 
 
-
-        [HttpGet("RH/Puestos/Eliminar/{id_estudio}")]
-        public async Task<IActionResult> Delete(int id_estudio)
+        [HttpGet("~/Estudios/Delete/{id_estudio}")]
+        public async Task<IActionResult>Delete(int id_estudio)
         {
-            var curso = await _repositorioEstudios.ObtenerDetalleAsync(id_estudio);
-            if (curso == null)
+            var estudio = await _repositorioEstudios.ObtenerDetalleAsync(id_estudio);
+            if (estudio == null)
             {
                 return NotFound();
             }
-            return View(curso);
+            return View(estudio);
         }
 
         // POST: CursosController/Delete/5
-        [HttpPost("RH/Puestos/Eliminar/{id_estudio}")]
+        [HttpPost("~/Estudios/Delete/{id_estudio}")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id_estudio, IFormCollection collection)
         {
@@ -125,40 +169,21 @@ namespace AQUA_CORE.Controllers.RH
         }
 
 
-        public async Task<IActionResult> Edit(int id)
+        [HttpGet("~/Estudios/Details/{id_estudio}")]
+        public async Task<IActionResult>Details(int id_estudio)
         {
-            var descuento = await _repositorioEstudios.ObtenerDetalleAsync(id);
-            if (descuento == null)
+            // Obtener el curso según el ID
+            var curso = await _repositorioEstudios.ObtenerDetalleAsync(id_estudio);
+
+            if (curso == null)
             {
                 return NotFound();
             }
-            return View(descuento);
+
+            return View(curso);
         }
 
-        // POST: DescuentosController/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Estudios estudios)
-        {
-            try
-            {
-                if (id != estudios.id_estudio)
-                {
-                    return NotFound();
-                }
 
-                if (ModelState.IsValid)
-                {
-                    await _repositorioEstudios.ModificarAsync(estudios);
-                    return RedirectToAction(nameof(Index));
-                }
-                return View(estudios);
-            }
-            catch (Exception ex)
-            {
-                ModelState.AddModelError("", $"Error al editar el estudio: {ex.Message}");
-                return View(estudios);
-            }
-        }
+
     }
 }

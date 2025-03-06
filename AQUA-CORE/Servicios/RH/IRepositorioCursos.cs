@@ -7,7 +7,7 @@ namespace AQUA_CORE.Servicios.RH
     {
 
         Task CrearAsync(Cursos objCurso);
-        Task<IEnumerable<Cursos>> ObtenerListado(int id_curso);
+        Task<IEnumerable<Cursos>> ObtenerListado(int id_empleado);
         Task<Cursos> ObtenerDetalleAsync(int id_curso);
         Task ModificarAsync(Cursos objCurso);
         Task Eliminar(int id_curso);
@@ -161,7 +161,7 @@ namespace AQUA_CORE.Servicios.RH
                 }
             }
         }
-        public async Task<IEnumerable<Cursos>> ObtenerListado(int id_curso)
+        public async Task<IEnumerable<Cursos>> ObtenerListado(int id_empleado)
         {
             List<Cursos> listaCursos = new List<Cursos>();
 
@@ -181,14 +181,18 @@ namespace AQUA_CORE.Servicios.RH
                 titulo,
                 documento,
                 descripcion
-            FROM cursos
+            FROM cursos where id_empleado=@id_empleado
             ORDER BY nombre;
         ";
 
                 using (MySqlCommand command = new MySqlCommand(query, connection))
                 {
+                    command.Parameters.AddWithValue("@id_empleado", id_empleado);
+
                     using (var reader = await command.ExecuteReaderAsync())
                     {
+                       
+
                         while (await reader.ReadAsync())
                         {
                             Cursos curso = new Cursos

@@ -6,10 +6,11 @@ namespace AQUA_CORE.Servicios.RH
     public interface IRepositorioEstudios
     {
         Task CrearAsync(Estudios objEstudio);
-        Task<IEnumerable<Estudios>> ObtenerListado(int id_estudio);
+        Task<IEnumerable<Estudios>> ObtenerListado(int id_empleado);
         Task<Estudios> ObtenerDetalleAsync(int id_estudio);
         Task ModificarAsync(Estudios objEstudio);
         Task Eliminar(int id_estudio);
+        Task<Estudios> ObtenerPorIdAsync(int id_estudio);
     }
 
     public class RepositorioEstudios : IRepositorioEstudios
@@ -89,6 +90,7 @@ namespace AQUA_CORE.Servicios.RH
 
                 string query = @"
                 SELECT 
+id_estudio,
                     id_empleado,
                     institucion,
                     tipo_estudio,
@@ -102,8 +104,7 @@ namespace AQUA_CORE.Servicios.RH
                     documento,
                     observaciones
                 FROM estudios
-                WHERE id_estudio = @id_estudio
-                LIMIT 1;";
+                WHERE id_estudio = @id_estudio ;";
 
                 using (MySqlCommand command = new MySqlCommand(query, connection))
                 {
@@ -117,16 +118,16 @@ namespace AQUA_CORE.Servicios.RH
                             {
                                 id_estudio = reader.GetInt32("id_estudio"),
                                 id_empleado = reader.GetInt32("id_empleado"),
-                                institucion = reader.GetString("institucion"),
-                                tipo_estudio = reader.GetString("tipo_estudio"),
-                                carrera = reader.GetString("carrera"),
-                                grado_obtenido = reader.GetString("grado_obtenido"),
+                                institucion = reader["institucion"].ToString(),
+                                tipo_estudio = reader["tipo_estudio"].ToString(),
+                                carrera = reader["carrera"].ToString(),
+                                grado_obtenido = reader["grado_obtenido"].ToString(),
                                 fecha_inicio = reader.GetDateTime("fecha_inicio"),
                                 fecha_fin = reader.GetDateTime("fecha_fin"),
                                 titulado = reader.GetBoolean("titulado"),
-                                num_cedula = reader.GetString("num_cedula"),
+                                num_cedula = reader["num_cedula"].ToString(),
                                 promedio = reader.GetDecimal("promedio"),
-                                documento = reader.GetString("documento"),
+                                documento = reader.IsDBNull(reader.GetOrdinal("documento")) ? null : reader.GetString("documento"),
                                 observaciones = reader.GetString("observaciones")
                             };
                         }
@@ -180,7 +181,7 @@ namespace AQUA_CORE.Servicios.RH
             }
         }
 
-        public async Task<IEnumerable<Estudios>> ObtenerListado(int id_estudio)
+        public async Task<IEnumerable<Estudios>> ObtenerListado(int id_empleado)
         {
             List<Estudios> listaEstudios = new List<Estudios>();
 
@@ -203,13 +204,11 @@ namespace AQUA_CORE.Servicios.RH
                     promedio,
                     documento,
                     observaciones
-                FROM estudios
-                WHERE id_estudio = @id_estudio
-                ";
+                FROM estudios where id_empleado=@id_empleado ; ";
 
                 using (MySqlCommand command = new MySqlCommand(query, connection))
                 {
-                    command.Parameters.AddWithValue("@id_estudio", id_estudio);
+                    command.Parameters.AddWithValue("@id_empleado", id_empleado);
 
                     using (var reader = await command.ExecuteReaderAsync())
                     {
@@ -219,18 +218,19 @@ namespace AQUA_CORE.Servicios.RH
                             {
                                 id_estudio = reader.GetInt32("id_estudio"),
                                 id_empleado = reader.GetInt32("id_empleado"),
-                                institucion = reader.GetString("institucion"),
-                                tipo_estudio = reader.GetString("tipo_estudio"),
-                                carrera = reader.GetString("carrera"),
-                                grado_obtenido = reader.GetString("grado_obtenido"),
+                                institucion = reader["institucion"].ToString(),
+                                tipo_estudio = reader["tipo_estudio"].ToString(),
+                                carrera = reader["carrera"].ToString(),
+                                grado_obtenido = reader["grado_obtenido"].ToString(),
                                 fecha_inicio = reader.GetDateTime("fecha_inicio"),
                                 fecha_fin = reader.GetDateTime("fecha_fin"),
                                 titulado = reader.GetBoolean("titulado"),
-                                num_cedula = reader.GetString("num_cedula"),
+                                num_cedula = reader["num_cedula"].ToString(),
                                 promedio = reader.GetDecimal("promedio"),
-                                documento = reader.GetString("documento"),
+                                documento = reader.IsDBNull(reader.GetOrdinal("documento")) ? null : reader.GetString("documento"),
                                 observaciones = reader.GetString("observaciones")
-                            };
+                            
+                        };
 
                             listaEstudios.Add(estudio);
                         }
@@ -257,5 +257,72 @@ namespace AQUA_CORE.Servicios.RH
                 }
             }
         }
+
+        public async Task<Estudios> ObtenerPorIdAsync(int id_estudio)
+        {
+            Estudios estudio = null;
+
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                // Consulta SQL para obtener los detalles del curso
+                string query = @"
+            SELECT 
+               id_estudio,
+                    id_empleado,
+                    institucion,
+                    tipo_estudio,
+                    carrera,
+                    grado_obtenido,
+                    fecha_inicio,
+                    fecha_fin,
+                    titulado,
+                    num_cedula,
+                    promedio,
+                    documento,
+                    observaciones
+            FROM estudios
+            WHERE id_estudio = @id_estudio;
+        ";
+
+                using (MySqlCommand command = new MySqlCommand(query, connection))
+                {
+
+                    command.Parameters.AddWithValue("@id_estudio", id_estudio);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            estudio = new Estudios
+                            {
+                                id_estudio = reader.GetInt32("id_estudio"),
+                                id_empleado = reader.GetInt32("id_empleado"),
+                                institucion = reader["institucion"].ToString(),
+                                tipo_estudio = reader["tipo_estudio"].ToString(),
+                                carrera = reader["carrera"].ToString(),
+                                grado_obtenido = reader["grado_obtenido"].ToString(),
+                                fecha_inicio = reader.GetDateTime("fecha_inicio"),
+                                fecha_fin = reader.GetDateTime("fecha_fin"),
+                                titulado = reader.GetBoolean("titulado"),
+                                num_cedula = reader["num_cedula"].ToString(),
+                                promedio = reader.GetDecimal("promedio"),
+                                documento = reader.IsDBNull(reader.GetOrdinal("documento")) ? null : reader.GetString("documento"),
+                                observaciones = reader.GetString("observaciones")
+                            
+
+                        };
+                        }
+                    }
+                }
+            }
+
+            return estudio;
+        }
+
+
+
+
     }
 }

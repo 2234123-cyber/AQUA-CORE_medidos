@@ -155,6 +155,8 @@ builder.Services.AddTransient<IRepositorioPuestos, RepositorioPuestos>();
 builder.Services.AddTransient<IRepositorioEmpleado, RepositorioEmpleado>();
 builder.Services.AddTransient<IRepositorioEstudios, RepositorioEstudios>();
 builder.Services.AddTransient<IRepositorioVacaciones, RepositorioVacaciones>();
+builder.Services.AddTransient<IRepositorioExperiencia, RepositorioExperiencia>();
+
 
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");

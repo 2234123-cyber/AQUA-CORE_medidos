@@ -18,10 +18,10 @@ namespace AQUA_CORE.Controllers.RH
             }
 
         // GET: CursosController
-        [HttpGet("RH/Cursos/Index")]
-        public async Task<IActionResult> Cursos(int? page, int id_curso)
+        [HttpGet("RH/Cursos/Cursos")]
+        public async Task<IActionResult> Cursos(int? page, int id)
         {
-            var curso = await _repositorioCursos.ObtenerListado(id_curso);
+            var curso = await _repositorioCursos.ObtenerListado(id);
 
             int pageSize = 10; // Número de elementos por página
             int pageNumber = page ?? 1; // Número de página actual, por defecto la primera
@@ -31,6 +31,7 @@ namespace AQUA_CORE.Controllers.RH
                 .Take(pageSize)
                 .ToList();
 
+            ViewBag.id_empleado = id;
             ViewBag.CurrentPage = pageNumber;
             ViewBag.TotalPages = (int)Math.Ceiling(curso.Count() / (double)pageSize);
 
@@ -38,11 +39,11 @@ namespace AQUA_CORE.Controllers.RH
         }
 
         // GET: CursosController/Details/5
-        [HttpGet("RH/Cursos/Detalles/{id_curso}")]
+        [HttpGet("~/Cursos/Detalles/{id_curso}")]
             public async Task<IActionResult> Details(int id_curso)
             {
                 // Obtener el curso según el ID
-                var curso = await _repositorioCursos.ObtenerListado(id_curso);
+                var curso = await _repositorioCursos.ObtenerDetalleAsync(id_curso);
 
                 if (curso == null)
                 {
@@ -54,9 +55,11 @@ namespace AQUA_CORE.Controllers.RH
 
             // GET: CursosController/Create
             [HttpGet("RH/Cursos/Create")]
-            public ActionResult Create()
+            public ActionResult Create(int id_empleado)
             {
-                return View();
+            Cursos curso = new Cursos();
+            curso.id_empleado = id_empleado;
+                return View(curso);
             }
 
             // POST: CursosController/Create
@@ -64,20 +67,21 @@ namespace AQUA_CORE.Controllers.RH
             [ValidateAntiForgeryToken]
             public async Task<IActionResult> Create(Cursos curso)
             {
-                try
-                {
-                    if (ModelState.IsValid)
-                    {
-                        await _repositorioCursos.CrearAsync(curso);
-                        return RedirectToAction(nameof(Index));
+            try
+            {
+                await _repositorioCursos.CrearAsync(curso);
+                return RedirectToAction("Cursos", new {id= curso.id_empleado});
+
+                
+
                     }
-                    return View(curso);
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError("", $"Error al crear el curso: {ex.Message}");
-                    return View(curso);
-                }
+
+
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al crear el curso: {ex.Message}");
+                return View(curso);
+            }
             }
 
            
@@ -85,7 +89,7 @@ namespace AQUA_CORE.Controllers.RH
             
 
            
-            [HttpGet("Cursos/Eliminar/{id_curso}")]
+            [HttpGet("~/Cursos/Delete/{id_curso}")]
             public async Task<IActionResult> Delete(int id_curso)
             {
                 var curso = await _repositorioCursos.ObtenerDetalleAsync(id_curso);
@@ -97,7 +101,7 @@ namespace AQUA_CORE.Controllers.RH
             }
 
             // POST: CursosController/Delete/5
-            [HttpPost("Cursos/Delete/{id_curso}")]
+            [HttpPost("~/Cursos/Delete/{id_curso}")]
             [ValidateAntiForgeryToken]
             public async Task<IActionResult> Delete(int id_curso, IFormCollection collection)
             {
@@ -131,7 +135,7 @@ namespace AQUA_CORE.Controllers.RH
                 return NotFound();
             }
 
-            // Pasar el id_empleado al modelo de la vista
+            
             var model = new Cursos
             {
                 id_curso = curso.id_curso,
@@ -143,7 +147,7 @@ namespace AQUA_CORE.Controllers.RH
                 titulo = curso.titulo,
                 documento = curso.documento,
                 descripcion = curso.descripcion,
-                id_empleado = empleado.id_empleado, // Asignar id_empleado aquí
+                id_empleado = empleado.id_empleado, 
             };
 
             return View(model);

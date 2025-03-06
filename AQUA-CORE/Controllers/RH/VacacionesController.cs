@@ -10,17 +10,19 @@ namespace AQUA_CORE.Controllers.RH
        
     
         private readonly IRepositorioVacaciones _repositorioVacaciones;
+        private readonly IRepositorioEmpleado _repositorioEmpleado;
 
-        public VacacionesController(IRepositorioVacaciones repositorioVacaciones)
+        public VacacionesController(IRepositorioVacaciones repositorioVacaciones, IRepositorioEmpleado repositorioEmpleado)
         {
             _repositorioVacaciones = repositorioVacaciones;
+            _repositorioEmpleado = repositorioEmpleado;
         }
 
         // Ver listado de permisos con paginación
         [HttpGet("RH/Vacaciones/Vacaciones")]
-        public async Task<IActionResult> Vacaciones(int? page, int id_empleado)
+        public async Task<IActionResult> Vacaciones(int? page, int id)
         {
-            var permisos = await _repositorioVacaciones.ObtenerListado(id_empleado);
+            var permisos = await _repositorioVacaciones.ObtenerListado(id);
 
             int pageSize = 10; // Número de elementos por página
             int pageNumber = page ?? 1; // Número de página actual, por defecto la primera
@@ -30,6 +32,7 @@ namespace AQUA_CORE.Controllers.RH
                 .Take(pageSize)
                 .ToList();
 
+            ViewBag.id_empleado = id;
             ViewBag.CurrentPage = pageNumber;
             ViewBag.TotalPages = (int)Math.Ceiling(permisos.Count() / (double)pageSize);
 
@@ -38,9 +41,11 @@ namespace AQUA_CORE.Controllers.RH
 
         // Crear un nuevo permiso
         [HttpGet("~/Vacaciones/Create")]
-        public ActionResult Create()
+        public ActionResult Create( int id_empleado)
         {
-            return View();
+            vacaciones permiso = new vacaciones();
+            permiso.id_empleado = id_empleado;
+            return View(permiso);
         }
 
         [HttpPost("~/Vacaciones/Create")]
@@ -49,12 +54,8 @@ namespace AQUA_CORE.Controllers.RH
         {
             try
             {
-                if (ModelState.IsValid)
-                {
-                    await _repositorioVacaciones.CrearAsync(permiso);
-                    return RedirectToAction(nameof(Vacaciones)); // Redirige al listado de permisos
-                }
-                return View(permiso);
+                await _repositorioVacaciones.CrearAsync(permiso);
+                return RedirectToAction("Vacaciones", new { id = permiso.id_empleado });
             }
             catch (Exception ex)
             {
@@ -63,36 +64,83 @@ namespace AQUA_CORE.Controllers.RH
             }
         }
 
-        // Editar un permiso
-        [HttpGet("Vacaciones/Edit/{id_permiso}")]
+
+        // Acción GET para editar las vacaciones
+        [HttpGet("~/Vacaciones/Edit/{id_permiso}")]
         public async Task<IActionResult> Edit(int id_permiso)
         {
-            var permiso = await _repositorioVacaciones.ObtenerDetalleAsync(id_permiso);
+            // Obtener el permiso de vacaciones desde el repositorio usando el id_permiso
+            var permiso = await _repositorioVacaciones.ObtenerPorIdAsync(id_permiso);
             if (permiso == null)
             {
                 return NotFound();
             }
-            return View(permiso);
+
+            var empleado = await _repositorioEmpleado.ObtenerEmpleadoPorId(permiso.id_empleado);
+            if (empleado == null)
+            {
+                return NotFound();
+            }
+
+           
+            var model = new vacaciones
+            {
+                id_permiso = permiso.id_permiso,
+                tipo = permiso.tipo,
+                fecha_solicitada = permiso.fecha_solicitada,
+                fecha_inicio = permiso.fecha_inicio,
+                fecha_fin = permiso.fecha_fin,
+                estado = permiso.estado,
+                goce_sueldo = permiso.goce_sueldo,
+                id_empleado = permiso.id_empleado 
+            };
+
+            return View(model);
         }
 
-        [HttpPost("Vacaciones/Edit")]
+        [HttpPost("~/Cursos/Edit/{id_permiso}")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(vacaciones permiso)
+        public async Task<IActionResult> Edit(int id_permiso, vacaciones permisos)
         {
             try
             {
-                await _repositorioVacaciones.ModificarAsync(permiso);
-                return RedirectToAction(nameof(Vacaciones));
+                var curso = await _repositorioVacaciones.ObtenerPorIdAsync(id_permiso);
+                if (curso == null)
+                {
+                    return NotFound();
+                }
+
+                if (id_permiso != permisos.id_permiso)
+                {
+                    return NotFound();
+                }
+
+
+                var empleado = await _repositorioEmpleado.ObtenerEmpleadoPorId(permisos.id_empleado);
+                if (empleado == null)
+                {
+                    return NotFound();
+                }
+
+                if (ModelState.IsValid)
+                {
+                    await _repositorioVacaciones.ModificarAsync(permisos);
+                    return RedirectToAction(nameof(Index), new { id = empleado.id_empleado });
+                }
+
+                return View(permisos);
             }
             catch (Exception ex)
             {
-                ModelState.AddModelError("", $"Error al editar el permiso: {ex.Message}");
-                return View(permiso);
+                ModelState.AddModelError("", $"Error al editar el curso: {ex.Message}");
+                return View(permisos);
             }
         }
 
+
+
         // Eliminar un permiso
-        [HttpGet("RH/Vacaciones/Delete/{id_permiso}")]
+        [HttpGet("~/Vacaciones/Delete/{id_permiso}")]
         public async Task<IActionResult> Delete(int id_permiso)
         {
             var permiso = await _repositorioVacaciones.ObtenerDetalleAsync(id_permiso);
@@ -103,8 +151,8 @@ namespace AQUA_CORE.Controllers.RH
             return View(permiso);
         }
 
-        // POST: Eliminar un permiso
-        [HttpPost("RH/Vacaciones/Delete/{id_permiso}")]
+       
+        [HttpPost("~/Vacaciones/Delete/{id_permiso}")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id_permiso, IFormCollection collection)
         {
@@ -120,16 +168,15 @@ namespace AQUA_CORE.Controllers.RH
             }
         }
 
-        [HttpPost("RH/Vacaciones/Details/{id_permiso}")]
-        [ValidateAntiForgeryToken]
+        [HttpGet("~/Cursos/Detalles/{id_permiso}")]
         public async Task<IActionResult> Details(int id_permiso)
         {
-            var descuento = await _repositorioVacaciones.ObtenerDetalleAsync(id_permiso);
-            if (descuento == null)
+            var permiso = await _repositorioVacaciones.ObtenerDetalleAsync(id_permiso);
+            if (permiso == null)
             {
                 return NotFound();
             }
-            return View(descuento);
+            return View(permiso);
         }
 
         

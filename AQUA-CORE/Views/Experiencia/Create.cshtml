@@ -1,0 +1,66 @@
+﻿@model AQUA_CORE.Models.rh.Experiencia
+@{
+    ViewData["Title"] = "Crear Experiencia";
+}
+
+<h1>Crear Experiencia Laboral</h1>
+
+<form asp-action="Create"  method="post">
+    <input type="hidden" name="id_empleado" id="id_empleado" value="@Model.id_empleado" />
+
+
+    <div class="form-group">
+        <label for="empresa">Empresa</label>
+        <input type="text" class="form-control" id="empresa" name="empresa" value="@Model.empresa" required />
+    </div>
+    <div class="form-group">
+        <label for="puesto">Puesto</label>
+        <input type="text" class="form-control" id="puesto" name="puesto" value="@Model.puesto" required />
+    </div>
+    <div class="form-group">
+        <label for="fecha_inicio">Fecha Inicio</label>
+        <input type="date" class="form-control" id="fecha_inicio" name="fecha_inicio" value="@Model.fecha_inicio.ToString("yyyy-MM-dd")" required />
+    </div>
+    <div class="form-group">
+        <label for="fecha_fin">Fecha Fin</label>
+        <input type="date" class="form-control" id="fecha_fin" name="fecha_fin" value="@Model.fecha_fin.ToString("yyyy-MM-dd")" />
+    </div>
+    <div class="form-group">
+        <label for="descripcion">Descripción</label>
+        <textarea class="form-control" id="descripcion" name="descripcion">@Model.descripcion</textarea>
+    </div>
+    <div class="form-group">
+        <label for="contacto_referencia">Contacto de Referencia</label>
+        <input type="text" class="form-control" id="contacto_referencia" name="contacto_referencia" value="@Model.contacto_referencia" />
+    </div>
+    <div class="form-group">
+        <label for="telefono_referencia">Teléfono de Referencia</label>
+        <input type="text" class="form-control" id="telefono_referencia" name="telefono_referencia" value="@Model.telefono_referencia" />
+    </div>
+    <div class="form-group">
+        <label for="email_referencia">Email de Referencia</label>
+        <input type="email" class="form-control" id="email_referencia" name="email_referencia" value="@Model.email_referencia" />
+    </div>
+    <div class="form-group">
+        <label for="tipo_contrato">Tipo de Contrato</label>
+        <input type="text" class="form-control" id="tipo_contrato" name="tipo_contrato" value="@Model.tipo_contrato" />
+    </div>
+    <div class="form-group">
+        <label for="motivo_salida">Motivo de Salida</label>
+        <input type="text" class="form-control" id="motivo_salida" name="motivo_salida" value="@Model.motivo_salida" />
+    </div>
+    <div class="form-group">
+        <label for="documento">Documento</label>
+        <input type="file" class="form-control" id="documento" name="documento" />
+    </div>
+    <div class="form-check">
+        <input type="checkbox" class="form-check-input" id="verificado" name="verificado" @(Model.verificado ? "checked" : "") />
+        <label class="form-check-label" for="verificado">Verificado</label>
+    </div>
+    <div class="form-group">
+        <label for="observaciones_jefe">Observaciones del Jefe</label>
+        <textarea class="form-control" id="observaciones_jefe" name="observaciones_jefe">@Model.observaciones_jefe</textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+</form>

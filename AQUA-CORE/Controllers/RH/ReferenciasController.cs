@@ -8,17 +8,17 @@ namespace AQUA_CORE.Controllers.RH
     public class ReferenciasController : Controller
     {
         private readonly IRepositorioReferencias _repositorioreferencia;
-
-        public ReferenciasController(IRepositorioReferencias repositorioreferencia)
+        private readonly IRepositorioEmpleado _repositorioEmpleado;
+        public ReferenciasController(IRepositorioReferencias repositorioreferencia,IRepositorioEmpleado repositorioEmpleado)
         {
             _repositorioreferencia = repositorioreferencia;
-
+            _repositorioEmpleado = repositorioEmpleado;
         }
 
-        [HttpGet("RH/Referencia/Index")]
-        public async Task<IActionResult> Referencia(int? page, int id_referencia)
+        [HttpGet("RH/Referencia/Referencia")]
+        public async Task<IActionResult> Referencia(int? page, int id)
         {
-            var referencia = await _repositorioreferencia.ObtenerListado(id_referencia);
+            var referencia = await _repositorioreferencia.ObtenerListado(id);
 
             int pageSize = 10; // Número de elementos por página
             int pageNumber = page ?? 1; // Número de página actual, por defecto la primera
@@ -28,17 +28,18 @@ namespace AQUA_CORE.Controllers.RH
                 .Take(pageSize)
                 .ToList();
 
+            ViewBag.id_empleado = id;
             ViewBag.CurrentPage = pageNumber;
             ViewBag.TotalPages = (int)Math.Ceiling(referencia.Count() / (double)pageSize);
 
             return View(pagedreferencia);
         }
 
-        [HttpGet("RH/Cursos/Detalles/{id_referencia}")]
+        [HttpGet("~/Referencias/Details/{id_referencia}")]
         public async Task<IActionResult> Details(int id_referencia)
         {
             // Obtener el curso según el ID
-            var re = await _repositorioreferencia.ObtenerListado(id_referencia);
+            var re = await _repositorioreferencia.ObtenerDetalleAsync(id_referencia);
 
             if (re == null)
             {
@@ -50,9 +51,12 @@ namespace AQUA_CORE.Controllers.RH
 
         // GET: CursosController/Create
         [HttpGet("RH/Referencias/Create")]
-        public ActionResult Create()
+        public ActionResult Create(int id_empleado)
         {
-            return View();
+          
+            Referencia re = new Referencia();
+            re.id_empleado = id_empleado;
+            return View(re);
         }
 
         // POST: CursosController/Create
@@ -62,12 +66,8 @@ namespace AQUA_CORE.Controllers.RH
         {
             try
             {
-                if (ModelState.IsValid)
-                {
-                    await _repositorioreferencia.CrearAsync(re);
-                    return RedirectToAction(nameof(Index));
-                }
-                return View(re);
+                 await _repositorioreferencia.CrearAsync(re);
+                return RedirectToAction("Referencia", new { id = re.id_empleado });
             }
             catch (Exception ex)
             {
@@ -81,7 +81,7 @@ namespace AQUA_CORE.Controllers.RH
 
 
 
-        [HttpGet("RH/Cursos/Eliminar/{id_referencia}")]
+        [HttpGet("~/Referencias/Delete/{id_referencia}")]
         public async Task<IActionResult> Delete(int id_referencia)
         {
             var re = await _repositorioreferencia.ObtenerDetalleAsync(id_referencia);
@@ -93,7 +93,7 @@ namespace AQUA_CORE.Controllers.RH
         }
 
         // POST: CursosController/Delete/5
-        [HttpPost("RH/Cursos/Eliminar/{id_referencia}")]
+        [HttpPost("~/Referencias/Delete/{id_referencia}")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id_referencia, IFormCollection collection)
         {
@@ -108,5 +108,86 @@ namespace AQUA_CORE.Controllers.RH
             }
         }
 
+        // Acción GET para editar
+        [HttpGet("~/Referencias/Edit/{id_referencia}")]
+        public async Task<IActionResult> Edit(int id_referencia)
+        {
+           
+            var referencia = await _repositorioreferencia.ObtenerPorIdAsync(id_referencia);
+            if (referencia == null)
+            {
+                return NotFound();
+            }
+
+            // Obtener el empleado relacionado con la referencia
+            var empleado = await _repositorioEmpleado.ObtenerEmpleadoPorId(referencia.id_empleado);
+            if (empleado == null)
+            {
+                return NotFound();
+            }
+
+           
+            var model = new Referencia
+            {
+                id_referencia = referencia.id_referencia,
+                tipo = referencia.tipo,
+                nombre = referencia.nombre,
+                edad = referencia.edad,
+                dependiente = referencia.dependiente,
+                id_empleado = referencia.id_empleado // Empleado relacionado
+            };
+
+            return View(model);
+        }
+
+        // Acción POST para editar
+        [HttpPost("~/Referencias/Edit/{id_referencia}")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id_referencia, Referencia referencia)
+        {
+            try
+            {
+                
+                var referencias = await _repositorioreferencia.ObtenerPorIdAsync(id_referencia);
+                if (referencias == null)
+                {
+                    return NotFound();
+                }
+
+               
+                if (id_referencia != referencia.id_referencia)
+                {
+                    return NotFound();
+                }
+
+             
+                var empleado = await _repositorioEmpleado.ObtenerEmpleadoPorId(referencia.id_empleado);
+                if (empleado == null)
+                {
+                    return NotFound();
+                }
+
+              
+                if (ModelState.IsValid)
+                {
+                    
+                    await _repositorioreferencia.ModificarAsync(referencia);
+
+                    return RedirectToAction(nameof(Index), new { id = empleado.id_empleado });
+                }
+
+               
+                return View(referencia);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al editar la referencia: {ex.Message}");
+                return View(referencia);
+            }
+        }
+
+
     }
+
+    
 }

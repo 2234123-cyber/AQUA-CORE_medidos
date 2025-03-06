@@ -1,25 +1,28 @@
 ﻿using AQUA_CORE.Models.rh;
 using AQUA_CORE.Servicios.RH;
+using AQUA_CORE.ViewsModels;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 
 namespace AQUA_CORE.Controllers.RH
 {
     public class PuestosController : Controller
     {
         private readonly IRepositorioPuestos _repositoriopuestos;
+        private readonly IRepositorioEmpleado _repositorioEmpleado;
 
-        public PuestosController(IRepositorioPuestos repositoriopuestos)
+        public PuestosController(IRepositorioPuestos repositoriopuestos, IRepositorioEmpleado repositorioEmpleado)
         {
-
+            _repositorioEmpleado = repositorioEmpleado;
             _repositoriopuestos = repositoriopuestos;
         }
 
         // GET: CursosController
         [HttpGet("RH/Puestos/Puestos")]
-        public async Task<IActionResult> Puestos(int? page, int id_puesto)
+        public async Task<IActionResult> Puestos(int? page, int id)
         {
-            var puesto = await _repositoriopuestos.ObtenerListado(id_puesto);
+            var puesto = await _repositoriopuestos.ObtenerListado(id);
 
             int pageSize = 10; // Número de elementos por página
             int pageNumber = page ?? 1; // Número de página actual, por defecto la primera
@@ -29,57 +32,73 @@ namespace AQUA_CORE.Controllers.RH
                 .Take(pageSize)
                 .ToList();
 
+            ViewBag.id_empleado = id;
             ViewBag.CurrentPage = pageNumber;
             ViewBag.TotalPages = (int)Math.Ceiling(puesto.Count() / (double)pageSize);
 
             return View(pagedpuesto);
         }
 
-        [HttpGet("RH/Puestos/Create")]
-        public ActionResult Create()
+        [HttpGet("~/Puestos/Create")]
+        public ActionResult Create(int id_empleado)
         {
-            return View();
+            Puestos puesto = new Puestos();
+            puesto.id_empleado = id_empleado;
+           
+            return View(puesto);
         }
 
 
-        [HttpPost("RH/Puestos/Create")]
+        [HttpPost("~/Puestos/Create")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Puestos puestoss)
+        public async Task<IActionResult> Create(Puestos puestos)
         {
             try
             {
-                if (ModelState.IsValid)
-                {
-                    await _repositoriopuestos.CrearAsync(puestoss);
-                    return RedirectToAction(nameof(Index));
-                }
-                return View(puestoss);
+                    await _repositoriopuestos.CrearAsync(puestos);
+                    return RedirectToAction("Puestos", new { id = puestos.id_empleado });
+               
             }
+
             catch (Exception ex)
             {
                 ModelState.AddModelError("", $"Error al crear el curso: {ex.Message}");
-                return View(puestoss);
+                return View(puestos);
             }
 
 
         }
 
 
-        [HttpGet("RH/Puestos/Eliminar/{id_puesto}")]
-        public async Task<IActionResult> Delete(int id_puesto)
+        [HttpGet("~/Puestos/Details/{id_puesto}")]
+        public async Task<IActionResult>Details(int id_puesto)
         {
+            // Obtener el curso según el ID
             var curso = await _repositoriopuestos.ObtenerDetalleAsync(id_puesto);
+
             if (curso == null)
             {
                 return NotFound();
             }
+
             return View(curso);
         }
 
+        [HttpGet("~/Puestos/Delete/{id_puesto}")]
+        public async Task<IActionResult>Delete(int id_puesto)
+        {
+            var puesto = await _repositoriopuestos.ObtenerDetalleAsync(id_puesto);
+            if (puesto == null)
+            {
+                return NotFound();
+            }
+            return View(puesto);
+        }
+
         // POST: CursosController/Delete/5
-        [HttpPost("RH/Puestos/Eliminar/{id_puesto}")]
+        [HttpPost("~/Puestos/Delete/{id_puesto}")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Delete(int id_puesto, IFormCollection collection)
+        public async Task<IActionResult>Delete(int id_puesto, IFormCollection collection)
         {
             try
             {
@@ -94,34 +113,45 @@ namespace AQUA_CORE.Controllers.RH
 
 
 
-        [HttpGet("Estudios/Editar/{id_empleado}")]
-        public async Task<IActionResult> Editar(int id_empleado)
+        [HttpGet("~/Puestos/Editar/{id_puesto}")]
+        public async Task<IActionResult>Editar(int id_puesto)
         {
-            var listaestado = await _repositoriopuestos.ObtenerListado(id_empleado);
-            ViewBag.IDEstado = listaestado;
-            var Empleado = await _repositoriopuestos.ObtenerDetalleAsync(id_empleado);
-            if (Empleado == null)
+            var puesto = await _repositoriopuestos.ObtenerDetalleAsync(id_puesto);
+            if (puesto == null)
             {
                 return NotFound();
             }
-            return View(Empleado);
+            return View(puesto);
         }
 
-        [HttpPost("Estudios/Editar/{id_empleado}")]
+        [HttpPost("~/Estudios/Editar/{id_puesto}")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Editar(Puestos puestos)
+        public async Task<IActionResult>Editar(int id_puesto,Puestos puestos)
         {
 
             try
             {
-                await _repositoriopuestos.ModificarAsync(puestos);
-                return RedirectToAction(nameof(Estudios));
+                if (id_puesto != puestos.id_puesto)
+                {
+                    return NotFound();
+                }
+
+                if (ModelState.IsValid)
+                {
+                    await _repositoriopuestos.ModificarAsync(puestos);
+                    return RedirectToAction(nameof(Index));
+                }
+                return View(puestos);
             }
-            catch
+            catch (Exception ex)
             {
-                return View();
+                ModelState.AddModelError("", $"Error al editar el descuento: {ex.Message}");
+                return View(puestos);
             }
         }
 
     }
 }
+
+
+

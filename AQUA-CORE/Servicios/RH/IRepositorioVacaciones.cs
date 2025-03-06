@@ -10,6 +10,8 @@ namespace AQUA_CORE.Servicios.RH
         Task<vacaciones> ObtenerDetalleAsync(int id_permiso);
         Task ModificarAsync(vacaciones objPermiso);
         Task Eliminar(int id_permiso);
+
+        Task<vacaciones> ObtenerPorIdAsync(int id_permiso);
     }
 
     public class RepositorioVacaciones : IRepositorioVacaciones
@@ -214,6 +216,58 @@ namespace AQUA_CORE.Servicios.RH
                     await command.ExecuteNonQueryAsync();
                 }
             }
+
+        }
+
+        public async Task<vacaciones> ObtenerPorIdAsync(int id_permiso)
+        {
+            vacaciones permiso = null;
+
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                // Consulta SQL para obtener los detalles del curso
+                string query = @"
+            SELECT 
+                   id_permiso,
+                    id_empleado,
+                    tipo,
+                    fecha_solicitada,
+                    fecha_inicio,
+                    fecha_fin,
+                    estado,
+                    goce_sueldo
+                FROM permisos
+                WHERE id_permiso = @id_permiso;
+        ";
+
+                using (MySqlCommand command = new MySqlCommand(query, connection))
+                {
+
+                    command.Parameters.AddWithValue("@id_permiso", id_permiso);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            permiso = new vacaciones
+                            {
+                                id_permiso = reader.GetInt32("id_permiso"),
+                                id_empleado = reader.GetInt32("id_empleado"),
+                                tipo = reader.GetString("tipo"),
+                                fecha_solicitada = reader.GetDateTime("fecha_solicitada"),
+                                fecha_inicio = reader.GetDateTime("fecha_inicio"),
+                                fecha_fin = reader.GetDateTime("fecha_fin"),
+                                estado = reader.GetString("estado"),
+                                goce_sueldo = reader.GetBoolean("goce_sueldo")
+                            };
+                        }
+                    }
+                }
+            }
+
+            return permiso;
         }
     }
 }

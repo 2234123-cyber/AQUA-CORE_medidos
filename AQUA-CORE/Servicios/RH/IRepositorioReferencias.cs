@@ -8,11 +8,11 @@ namespace AQUA_CORE.Servicios.RH
     public interface IRepositorioReferencias
     {
         Task CrearAsync(Referencia referencia);
-        Task<IEnumerable<Referencia>> ObtenerListado(int id_referencia);
+        Task<IEnumerable<Referencia>> ObtenerListado(int id_empleado);
         Task<Referencia> ObtenerDetalleAsync(int id_referencia);
         Task ModificarAsync(Referencia referencia);
         Task EliminarAsync(int id_referencia);
-
+        Task<Referencia> ObtenerPorIdAsync(int id_referencia);
     }
 
 
@@ -62,7 +62,7 @@ namespace AQUA_CORE.Servicios.RH
             }
         }
 
-        public async Task<IEnumerable<Referencia>> ObtenerListado(int id_referencia)
+        public async Task<IEnumerable<Referencia>> ObtenerListado(int id_empleado)
         {
             List<Referencia> listaReferencias = new List<Referencia>();
 
@@ -78,11 +78,13 @@ namespace AQUA_CORE.Servicios.RH
                         nombre,
                         edad,
                         dependiente
-                    FROM referencias_familiares
+                    FROM referencias_familiares where id_empleado = @id_empleado
                     ORDER BY nombre;";
 
                 using (MySqlCommand command = new MySqlCommand(query, connection))
                 {
+                    command.Parameters.AddWithValue("@id_empleado", id_empleado);
+
                     using (var reader = await command.ExecuteReaderAsync())
                     {
                         while (await reader.ReadAsync())
@@ -123,8 +125,8 @@ namespace AQUA_CORE.Servicios.RH
                         edad,
                         dependiente
                     FROM referencias_familiares 
-                    WHERE id_empleado = @id_empleado
-                    LIMIT 1;";
+                    WHERE id_referencia = @id_referencia
+                   ;";
 
                 using (MySqlCommand command = new MySqlCommand(query, connection))
                 {
@@ -159,12 +161,12 @@ namespace AQUA_CORE.Servicios.RH
 
                 string updateQuery = @"
                     UPDATE referencias_familiares SET   
-                        id_referencia = @id_referencia,
+                        id_empleado = @id_empleado,
                         tipo = @tipo,
                         nombre = @nombre,
                         edad = @edad,
                         dependiente = @dependiente
-                    WHERE id_empleado = @id_empleado;";
+                    WHERE id_referencia = @id_referencia;";
 
                 using (var command = new MySqlCommand(updateQuery, connection))
                 {
@@ -194,6 +196,53 @@ namespace AQUA_CORE.Servicios.RH
                     await command.ExecuteNonQueryAsync();
                 }
             }
+        }
+
+        public async Task<Referencia> ObtenerPorIdAsync(int id_referencia)
+        {
+            Referencia re = null;
+
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                // Consulta SQL para obtener los detalles del curso
+                string query = @"
+            SELECT 
+                id_referencia,
+                        id_empleado,
+                        tipo,
+                        nombre,
+                        edad,
+                        dependiente
+            FROM referencias_familiares
+            WHERE id_referencia = @id_referencia;
+        ";
+
+                using (MySqlCommand command = new MySqlCommand(query, connection))
+                {
+
+                    command.Parameters.AddWithValue("@id_referencia", id_referencia);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            re = new Referencia
+                            {
+                                id_referencia = reader.GetInt32("id_referencia"),
+                                id_empleado = reader.GetInt32("id_empleado"),
+                                tipo = reader.GetString("tipo"),
+                                nombre = reader.GetString("nombre"),
+                                edad = reader.GetInt32("edad"),
+                                dependiente = reader.GetBoolean("dependiente")
+                            };
+                        }
+                    }
+                }
+            }
+
+            return re;
         }
     }
 }

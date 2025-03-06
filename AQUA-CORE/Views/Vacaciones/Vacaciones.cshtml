@@ -13,7 +13,7 @@
             <div class="card-body">
 
                 <p>
-                    <a asp-action="Create" class="btn btn-outline-primary">Agregar un Nuevo Permiso</a>
+                    <a asp-action="Create" asp-route-id_empleado="@ViewBag.id_empleado" class="btn btn-outline-primary">Agregar un Nuevo Permiso</a>
                 </p>
 
                 <div class="vigma-container">
@@ -59,7 +59,7 @@
                                     </td>
                                     <td>
                                         <a asp-action="Edit" asp-route-id="@item.id_permiso" class="btn btn-outline-primary">Editar</a> |
-                                        <a asp-action="Detalles" asp-route-id="@item.id_permiso" class="btn btn-outline-secondary">Detalles</a>|
+                                        <a asp-action="Details" asp-route-id="@item.id_permiso" class="btn btn-outline-secondary">Detalles</a>|
                                         <a asp-action="Delete" asp-route-id="@item.id_permiso" class="btn btn-outline-danger">Eliminar</a>|
                                     </td>
                                 </tr>
