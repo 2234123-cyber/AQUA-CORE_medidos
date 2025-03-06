@@ -1,0 +1,66 @@
+﻿@model AQUA_CORE.Models.ClientesCxc
+
+@{
+    ViewData["Title"] = "Eliminar Cliente";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-lg">
+        <div class="card-header bg-danger text-white text-center">
+            <h4>¿Estás seguro de que deseas eliminar este cliente?</h4>
+        </div>
+        <div class="card-body text-center">
+            <p class="lead">Esta acción no se puede deshacer.</p>
+            <hr>
+            <dl class="row justify-content-center">
+                <dt class="col-sm-3 font-weight-bold">ID:</dt>
+                <dd class="col-sm-9">@Model.IDCliente</dd>
+
+                <dt class="col-sm-3 font-weight-bold">ID del Cliente:</dt>
+                <dd class="col-sm-9">@Model.IDCliente</dd>
+
+                <dt class="col-sm-3 font-weight-bold">Concepto:</dt>
+                <dd class="col-sm-9">
+                    @{
+                        string conceptoTexto = "No disponible";
+                        if (ViewBag.Conceptos != null)
+                        {
+                            foreach (var item in ViewBag.Conceptos)
+                            {
+                                if (item.Value == Model.IdConceptos.ToString())
+                                {
+                                    conceptoTexto = item.Text;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    @conceptoTexto
+                </dd>
+
+                <dt class="col-sm-3 font-weight-bold">Subtotal:</dt>
+                <dd class="col-sm-9">@Model.Subtotal.ToString("C")</dd>
+
+                <dt class="col-sm-3 font-weight-bold">IVA (16%):</dt>
+                <dd class="col-sm-9">@Model.IVA.ToString("C")</dd>
+
+                <dt class="col-sm-3 font-weight-bold">Total:</dt>
+                <dd class="col-sm-9">@Model.Total.ToString("C")</dd>
+            </dl>
+            <hr>
+            <form asp-action="DeleteConfirmed" method="post">
+                <input type="hidden" asp-for="IDCliente" />
+                <button type="submit" class="btn btn-danger btn-lg">
+                    <i class="fas fa-trash-alt"></i> Eliminar
+                </button>
+                <a asp-action="Index" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-times"></i> Cancelar
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+}

@@ -1,0 +1,108 @@
+﻿@model AQUA_CORE.Models.rh.Cursos
+
+@{
+    ViewData["Title"] = "Editar Curso";
+    Layout = "~/Views/shared/_LayoutRH.cshtml";
+}
+
+<div style="margin-left:10px;margin-right:10px">
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    <div class="container mt-4">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Editar Curso</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <!-- Institución -->
+                            <div class="mb-3">
+                                <label asp-for="institucion" class="form-label fw-bold">Institución</label>
+                                <input asp-for="institucion" class="form-control" placeholder="Ingrese la institución" />
+                                <span asp-validation-for="institucion" class="text-danger"></span>
+                            </div>
+
+                            <!-- Nombre del Curso -->
+                            <div class="mb-3">
+                                <label asp-for="nombre" class="form-label fw-bold">Nombre del Curso</label>
+                                <input asp-for="nombre" class="form-control" placeholder="Ingrese el nombre del curso" />
+                                <span asp-validation-for="nombre" class="text-danger"></span>
+                            </div>
+
+                            <!-- Fecha del Curso -->
+                            <div class="mb-3">
+                                <label asp-for="fecha" class="form-label fw-bold">Fecha del Curso</label>
+                                <input asp-for="fecha" class="form-control" type="date" />
+                                <span asp-validation-for="fecha" class="text-danger"></span>
+                            </div>
+
+                            <!-- Horas -->
+                            <div class="mb-3">
+                                <label asp-for="horas" class="form-label fw-bold">Horas</label>
+                                <input asp-for="horas" class="form-control" type="number" min="1" placeholder="Ingrese las horas del curso" />
+                                <span asp-validation-for="horas" class="text-danger"></span>
+                            </div>
+
+                            <!-- Tipo -->
+                            <div class="mb-3">
+                                <label asp-for="tipo" class="form-label fw-bold">Tipo</label>
+                                <input asp-for="tipo" class="form-control" placeholder="Ingrese el tipo de curso" />
+                                <span asp-validation-for="tipo" class="text-danger"></span>
+                            </div>
+
+                            <!-- Título -->
+                            <div class="mb-3">
+                                <label asp-for="titulo" class="form-label fw-bold">Título</label>
+                                <input asp-for="titulo" class="form-control" placeholder="Ingrese el título obtenido" />
+                                <span asp-validation-for="titulo" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <!-- Número de Documento -->
+                            <div class="mb-3">
+                                <label asp-for="documento" class="form-label fw-bold">Documento</label>
+                                <input asp-for="documento" class="form-control" placeholder="Ingrese el documento relacionado" />
+                                <span asp-validation-for="documento" class="text-danger"></span>
+                            </div>
+
+                            <!-- Descripción -->
+                            <div class="mb-3">
+                                <label asp-for="descripcion" class="form-label fw-bold">Descripción</label>
+                                <textarea asp-for="descripcion" class="form-control" rows="4" placeholder="Ingrese una descripción del curso"></textarea>
+                                <span asp-validation-for="descripcion" class="text-danger"></span>
+                            </div>
+
+                            <!-- Número de Empleado (solo lectura) -->
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Empleado</label>
+                                <input type="text" class="form-control" value="@Model.id_empleado" readonly />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="d-flex justify-content-end mt-3">
+                        <button type="submit" class="btn btn-primary me-2">
+                            <i class="bi bi-check-circle"></i> Guardar
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+        /*se hace uso de la librería JQuery*/
+    }
+}

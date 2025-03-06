@@ -19,10 +19,15 @@ namespace AQUA_CORE.Servicios.RH
         Task<empleados> ObtenerDetalleAsync(int id_empleado);
         Task<VEmpleados> ObtenerDetalleVAsync(int id_empleado);
         Task ModificarAsync(empleados objEmpleados);
-        Task<VEmpleados> ObtenerEmpleadoPorId(int id_empleado);
+      
+        Task<empleados> ObtenerEmpleadoPorId(int id_empleado);
         Task<bool> ExisteEmpleado(int id_empleado); 
-        Task ActualizarEmpleado(VEmpleados empleado);
+        Task ActualizarEmpleado(empleados empleado);
         Task<bool> Suspender(int id_empleado);
+
+        Task<bool> Activar(int id_empleado);
+
+     
     }
     public class RepositorioEmpleado : IRepositorioEmpleado
     {
@@ -533,9 +538,9 @@ namespace AQUA_CORE.Servicios.RH
         }
 
 
-        public async Task<VEmpleados> ObtenerEmpleadoPorId(int id_empleado)
+        public async Task<empleados> ObtenerEmpleadoPorId(int id_empleado)
         {
-            VEmpleados empleado = null;
+            empleados empleado = null;
 
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
@@ -575,7 +580,7 @@ namespace AQUA_CORE.Servicios.RH
                     {
                         if (await reader.ReadAsync())
                         {
-                            empleado = new VEmpleados
+                            empleado = new empleados
                             {
                                 id_empleado = reader.GetInt32("id_empleado"),
                                 num_empleado = reader["num_empleado"].ToString(),
@@ -633,7 +638,7 @@ namespace AQUA_CORE.Servicios.RH
         }
 
 
-        public async Task ActualizarEmpleado(VEmpleados empleado)
+        public async Task ActualizarEmpleado(empleados empleado)
         {
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
@@ -717,5 +722,31 @@ namespace AQUA_CORE.Servicios.RH
         }
 
 
+        public async Task<bool> Activar(int id_empleado)
+        {
+            bool sehizo = false;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = @"UPDATE empleados SET IDEstadotoma = 4 WHERE id_empleado = @id_empleado";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        updateCommand.Parameters.AddWithValue("@id_empleado", id_empleado);
+                        updateCommand.ExecuteNonQuery();
+                        sehizo |= true;
+                    }
+
+                }
+            }
+            catch (Exception ex) { Console.WriteLine(ex.ToString()); }
+            return sehizo;
+        }
+
+       
     }
 }

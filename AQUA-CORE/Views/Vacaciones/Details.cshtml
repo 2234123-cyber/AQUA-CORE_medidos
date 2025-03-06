@@ -1,0 +1,55 @@
+﻿@model AQUA_CORE.Models.rh.vacaciones
+
+@{
+    ViewData["Title"] = "Detalles de Vacaciones";
+    Layout = "~/Views/shared/_LayoutRH.cshtml";
+}
+
+<div style="margin-left:10px;margin-right:10px">
+    <div class="container mt-4">
+        <div class="card shadow-lg">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">Detalles de Solicitud de Vacaciones</h4>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <!-- Tipo -->
+                    <dt class="col-sm-3">Tipo</dt>
+                    <dd class="col-sm-9">@Model.tipo</dd>
+
+                    <!-- Fecha Solicitada -->
+                    <dt class="col-sm-3">Fecha Solicitada</dt>
+                    <dd class="col-sm-9">@Model.fecha_solicitada.ToShortDateString()</dd>
+
+                    <!-- Fecha de Inicio -->
+                    <dt class="col-sm-3">Fecha de Inicio</dt>
+                    <dd class="col-sm-9">@Model.fecha_inicio.ToShortDateString()</dd>
+
+                    <!-- Fecha de Fin -->
+                    <dt class="col-sm-3">Fecha de Fin</dt>
+                    <dd class="col-sm-9">@Model.fecha_fin.ToShortDateString()</dd>
+
+                    <!-- Estado -->
+                    <dt class="col-sm-3">Estado</dt>
+                    <dd class="col-sm-9">@Model.estado</dd>
+
+                    <!-- Goce Sueldo -->
+                    <dt class="col-sm-3">Goce de Sueldo</dt>
+                    <dd class="col-sm-9">@Model.goce_sueldo ? "Sí" : "No"</dd>
+                </dl>
+
+                <!-- Botón de Regresar -->
+                <a href="~/Vacaciones/Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left-circle"></i> Regresar a la lista
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

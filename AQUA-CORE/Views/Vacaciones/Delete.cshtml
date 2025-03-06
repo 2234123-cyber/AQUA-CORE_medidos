@@ -1,0 +1,46 @@
+﻿@model AQUA_CORE.Models.rh.vacaciones
+
+@{
+    ViewData["Title"] = "Eliminar Vacaciones";
+    Layout = "~/Views/shared/_LayoutRH.cshtml";
+}
+
+<div style="margin-left:10px;margin-right:10px">
+    <div class="container mt-4">
+        <div class="card shadow-lg">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">¿Estás seguro de que deseas eliminar esta solicitud de vacaciones?</h4>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">Tipo</dt>
+                    <dd class="col-sm-9">@Model.tipo</dd>
+
+                    <dt class="col-sm-3">Fecha Solicitada</dt>
+                    <dd class="col-sm-9">@Model.fecha_solicitada.ToShortDateString()</dd>
+
+                    <dt class="col-sm-3">Fecha Inicio</dt>
+                    <dd class="col-sm-9">@Model.fecha_inicio.ToShortDateString()</dd>
+
+                    <dt class="col-sm-3">Fecha Fin</dt>
+                    <dd class="col-sm-9">@Model.fecha_fin.ToShortDateString()</dd>
+
+                    <dt class="col-sm-3">Estado</dt>
+                    <dd class="col-sm-9">@Model.estado</dd>
+
+                    <dt class="col-sm-3">Goce de Sueldo</dt>
+                    <dd class="col-sm-9">@Model.goce_sueldo ? "Sí" : "No"</dd>
+                </dl>
+
+                <form asp-action="Delete" asp-route-id="@Model.id_permiso" method="post">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Eliminar
+                    </button>
+                    <a href="~/Vacaciones/Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Cancelar
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

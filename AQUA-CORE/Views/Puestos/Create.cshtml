@@ -1,0 +1,74 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    @model AQUA_CORE.Models.rh.Puestos
+
+    @{
+        ViewData["Title"] = "Crear";
+        Layout = "~/Views/shared/_LayoutRH.cshtml";
+    }
+
+    <div class="card-mt">
+        <div class="card-header">Agregar</div>
+        <div class="card-body">
+
+            <hr />
+            <div class="row">
+                <div class="col-md-4">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="puesto" class="control-label">Nombre del Puesto</label>
+                            <input asp-for="puesto" class="form-control" placeholder="Ingresa el puesto" />
+                            <span asp-validation-for="puesto" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="fecha_asignacion" class="control-label">Fecha Asignada</label>
+                            <input asp-for="fecha_asignacion" class="form-control" placeholder="Ingresa la fecha de asignacion" />
+                            <span asp-validation-for="fecha_asignacion" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="fecha_final" class="control-label">Fecha Final</label>
+                            <input asp-for="fecha_final" class="form-control" placeholder="Ingresa la Fecha final" />
+                            <span asp-validation-for="fecha_final" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="observacion" class="control-label">Observacion</label>
+                            <input asp-for="observacion" class="form-control" placeholder="Ingresa una observacion" />
+                            <span asp-validation-for="observacion" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="documento" class="control-label">Tipo</label>
+                            <input asp-for="documento" class="form-control" placeholder="Ingresa el documento" />
+                            <span asp-validation-for="documento" class="text-danger"></span>
+                        </div>
+
+                        <br>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <input type="submit" value="Crear" class="btn btn-primary" /> |
+                            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+        /*se hace uso de la librería JQuery*/
+    }
+}

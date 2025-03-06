@@ -1,5 +1,5 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
-    @model IEnumerable<AQUA_CORE.Models.rh.Cursos>
+    @model IEnumerable<AQUA_CORE.Models.rh.Referencia>
 
     @{
         ViewData["Title"] = "Index";
@@ -9,27 +9,22 @@
     <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
     <div class="table-vigma-container">
         <div class="card-mt">
-            <div class="card-header">CURSOS</div>
+            <div class="card-header">REFERENCIAS</div>
             <div class="card-body">
 
                 <p>
-                    <a asp-action="Create" class="btn btn-outline-primary">Agregar un Nuevo Curso</a>
-                    
+                    <a asp-action="Create" class="btn btn-outline-primary">Agregar una Nueva Referencia</a>
+                </p>
+
                 <div class="vigma-container">
-                    <table class="table-vigma" width: 100%;>
-                        <thead class="table-dark" width: 100%;>
+                    <table class="table-vigma" style="width: 100%;">
+                        <thead class="table-dark">
                             <tr>
-                                <th>
-                                        Nombre
-                                </th>
-                                <th>  Instituciòn </th>
-                                <th>Fecha    </th>
-                                <th> Horas   </th>
-                                    <th>  Tipo</th>
-                                    <th>  Titulo   </th>
-                                    <th>       Documento  </th>
-                                    <th>      Descripciòn   </th>
-                                <th></th>
+                                <th>TIPO</th>
+                                <th>NOMBRE</th>
+                                <th>EDAD</th>
+                                <th>DEPENDIENTE</th>
+                                
                             </tr>
                         </thead>
                         <tbody>
@@ -37,21 +32,21 @@
                             {
                                 <tr>
                                     <td>
-                                            @Html.DisplayFor(modelItem => item.nombre)
+                                        @Html.DisplayFor(modelItem => item.tipo)
                                     </td>
                                     <td>
-                                            @Html.DisplayFor(modelItem => item.institucion)
+                                        @Html.DisplayFor(modelItem => item.nombre)
                                     </td>
                                     <td>
-                                            @Html.DisplayFor(modelItem => item.fecha)
+                                        @Html.DisplayFor(modelItem => item.edad)
                                     </td>
                                     <td>
-                                            @Html.DisplayFor(modelItem => item.horas)
+                                        @Html.DisplayFor(modelItem => item.dependiente)
                                     </td>
                                     <td>
-                                            <a asp-action="Edit" asp-route-id="@item.id_empleado" class="btn btn-outline-primary">Editar</a> |
-                                            <a asp-action="Details" asp-route-id="@item.id_empleado" class="btn btn-outline-secondary">Detalles</a> |
-                                            <a asp-action="Delete" asp-route-id="@item.id_empleado" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                                        <a asp-action="Edit" asp-route-id="@item.id_referencia" class="btn btn-outline-primary">Editar</a> |
+                                        <a asp-action="Details" asp-route-id="@item.id_referencia" class="btn btn-outline-secondary">Detalles</a> |
+                                        <a asp-action="Delete" asp-route-id="@item.id_referencia" class="btn btn-outline-danger">Eliminar</a>
                                     </td>
                                 </tr>
                             }
@@ -69,7 +64,7 @@
         // Selecciona el botón por su identificador
         $('#btnCrearNuevo').click(function () {
             // Redirige a la acción de creación
-            window.location.href = '@Url.Action("Create", "CMonedums")';
+            window.location.href = '@Url.Action("Create", "Referencia")';
         });
     });
 </script>
