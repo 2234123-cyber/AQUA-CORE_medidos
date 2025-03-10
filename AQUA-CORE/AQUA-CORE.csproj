@@ -93,6 +93,7 @@
 
   <ItemGroup>
     <Folder Include="Controllers\CatalogoCompras\" />
+    <Folder Include="Controllers\NewFolder\" />
     <Folder Include="Models\Agua\" />
     <Folder Include="Servicios\Agua\" />
     <Folder Include="Servicios\caja\" />

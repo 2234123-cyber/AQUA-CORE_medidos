@@ -16,6 +16,7 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<VUsuario>> ObtenerListadov();
         Task<Usuario> ObtenerDetalleAsync(int idUsuario);
         Task<VUsuario> ObtenerDetalleVAsync(int idUsuario);
+        Task<VUsuario> ObtenerDetalleCuenta(int cuenta);
 
         Task ModificarAsync(Usuario objUsuario); 
         Task PedirNom(int Id, string Nombre);
@@ -429,8 +430,6 @@ namespace AQUA_CORE.Servicios
 
             return listado;
         }
-
-
         public async Task<VUsuario> ObtenerDetalleVAsync(int idUsuario)
         {
             VUsuario usuario = null;
@@ -445,6 +444,93 @@ namespace AQUA_CORE.Servicios
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
                         selectCommand.Parameters.AddWithValue("@IDUsuario", idUsuario);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+
+                            {
+                                usuario = new VUsuario
+                                {
+                                    IDUsuario = (int)reader["IDUsuario"],
+                                    cuenta = (int)reader["cuenta"],
+                                    NOMBRE = reader["NOMBRE"] as string,
+                                    IDCalle = (int)reader["IDCalle"],
+                                    calle = reader["calle"] as string,
+                                    IDColonia = (int)reader["IDColonia"],
+                                    NombreAsentamiento = reader["NombreAsentamiento"] as string,
+                                    IDComunidad = (int)reader["IDComunidad"],
+                                    Comunidad = reader["Comunidad"] as string,
+                                    IDMunicipio = (int)reader["IDMunicipio"],
+                                    Descripcion = reader["Descripcion"] as string,
+                                    IDEstado = (int)reader["IDEstado"],
+                                    Estado = reader["Estado"] as string,
+                                    IDPais = (int)reader["IDPais"],
+                                    Pais = reader["Pais"] as string,
+                                    Cp = reader["Cp"] as string,
+                                    numext = reader["numext"] as string,
+                                    numint = reader["numint"] as string,
+                                    referencias = reader["referencias"] as string,
+                                    telefono = reader["telefono"] as string,
+                                    TELEFONO2 = reader["TELEFONO2"] as string,
+                                    email = reader["email"] as string,
+                                    password = reader["password"] as string,
+                                    pregsect = reader["pregsect"] as string,
+                                    ressect = reader["ressect"] as string,
+                                    IDUser = reader["IDUser"] as string,
+                                    numlec = (int)reader["numlec"],
+                                    IDGiro = (int)reader["IDGiro"],
+                                    Giro = reader["Giro"] as string,
+                                    IDTarifa = (int)reader["IDTarifa"],
+                                    Tarifa = reader["Tarifa"] as string,
+                                    IDEstadotoma = (int)reader["IDEstadotoma"],
+                                    EstadoToma = reader["EstadoToma"] as string,
+                                    Colorestado = reader["Colorestado"] as string,
+                                    Mostrar = (bool)reader["Mostrar"],
+                                    Region = reader["Region"] as string,
+                                    Ruta = reader["Ruta"] as string,
+                                    Manzana = (int)reader["Manzana"],
+                                    Lote = (int)reader["Lote"],
+                                    Ubicacion = reader["Ubicacion"] as string,
+                                    latitud = (decimal)reader["latitud"],
+                                    longitud = (decimal)reader["longitud"],
+                                    IDMatcalle = (int)reader["IDMatcalle"],
+                                    MatCalle = reader["MAtcallle"] as string,
+                                    IDMatbanqueta = (int)reader["IDMatbanqueta"],
+                                    Banqueta = reader["Banqueta"] as string,
+                                    IDMattoma = (int)reader["IDMattoma"],
+                                    Toma = reader["Toma"] as string,
+                                    Fecha = (DateTime)reader["Fecha"],
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el detalle del usuario: {ex.Message}");
+            }
+
+            return usuario;
+        }
+
+
+        public async Task<VUsuario> ObtenerDetalleCuenta(int cuenta)
+        {
+            VUsuario usuario = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string selectQuery = "SELECT * FROM vusuario WHERE cuenta = @cuenta";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@cuenta", cuenta);
 
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
@@ -495,7 +581,8 @@ namespace AQUA_CORE.Servicios
                                     Ubicacion = reader["Ubicacion"] as string,
                                     latitud = (decimal)reader["latitud"],
                                     longitud = (decimal)reader["longitud"],
-                                    IDMatcalle = (int)reader["IDMatcalle"],
+                                     total = (decimal)reader["total"],
+                                     IDMatcalle = (int)reader["IDMatcalle"],
                                     MatCalle = reader["MAtcallle"] as string,
                                     IDMatbanqueta = (int)reader["IDMatbanqueta"],
                                     Banqueta = reader["Banqueta"] as string,
