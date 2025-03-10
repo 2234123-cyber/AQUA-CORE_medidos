@@ -136,6 +136,7 @@ namespace AQUA_CORE.Servicios
                                     FechaEjecucion = (DateTime)reader["Fecha"],
                                     Esfactibilidad = Convert.ToBoolean((ulong)reader["Esfactibilidad"]),
                                     Status = reader["Status"] as string,
+                                    Atendio = reader["Atendio"] as string,
                                 };
 
                                 listado.Add(orden);
@@ -270,6 +271,7 @@ namespace AQUA_CORE.Servicios
                                     FechaEjecucion = (DateTime)reader["Fecha"],
                                     Esfactibilidad =(bool)reader["Esfactibilidad"],
                                     Status = reader["Status"] as string,
+                                    Atendio = reader["Atendio"] as string,
                                 };
                             }
                         }
@@ -297,11 +299,11 @@ namespace AQUA_CORE.Servicios
                     string insertQuery = @"INSERT INTO ordenestrabajo 
                                 (NoOrden, Nombre, Direccion, Cuenta, Colonia, Comunidad, Municipio, id_brigada, Tarea, idProblema, id_fuente, id_ubmedidor, 
                                  id_materialcalle, id_materialbanqueta, id_materialtoma, id_departamento, id_marcamedidor, ultFechapago, MontodeudaActual, 
-                                 Resultado, Observacion, Fecha, FechaEjecucion, Esfactibilidad, Status)
+                                 Resultado, Observacion, Fecha, FechaEjecucion, Esfactibilidad, Status, Atendio)
                                 VALUES 
                                 (@NoOrden, @Nombre, @Direccion, @Cuenta, @Colonia, @Comunidad, @Municipio, @id_brigada, @Tarea, @idProblema, @id_fuente, @id_ubmedidor, 
                                  @id_materialcalle, @id_materialbanqueta, @id_materialtoma, @id_departamento, @id_marcamedidor, @ultFechapago, @MontodeudaActual, 
-                                 @Resultado, @Observacion, @Fecha, @FechaEjecucion, @Esfactibilidad, @Status)";
+                                 @Resultado, @Observacion, @Fecha, @FechaEjecucion, @Esfactibilidad, @Status, @Atendio)";
 
                     orden.Fecha = DateTime.Now;
                     string cadenaFecha = orden.Fecha.Value.Year.ToString() + "/" + orden.Fecha.Value.Month.ToString() + "/" + orden.Fecha.Value.Day.ToString();
@@ -334,6 +336,7 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@FechaEjecucion", cadenaFecha);
                         insertCommand.Parameters.AddWithValue("@Esfactibilidad", orden.Esfactibilidad);
                         insertCommand.Parameters.AddWithValue("@Status", orden.Status);
+                        insertCommand.Parameters.AddWithValue("@Atendio", orden.Atendio);
 
 
                         await insertCommand.ExecuteNonQueryAsync();
@@ -380,6 +383,7 @@ namespace AQUA_CORE.Servicios
                                     FechaEjecucion = @FechaEjecucion, 
                                     Esfactibilidad = @Esfactibilidad,
                                     Status =  @Status
+                                    Atendio = @Atendio   
 
                                     WHERE id = @id";  // Asegúrate de usar el ID para identificar qué registro actualizar
                         orden.Fecha = DateTime.Now;
@@ -412,8 +416,9 @@ namespace AQUA_CORE.Servicios
                     updateCommand.Parameters.AddWithValue("@Esfactibilidad", orden.Esfactibilidad);
                     updateCommand.Parameters.AddWithValue("@Status", orden.Status);
                     updateCommand.Parameters.AddWithValue("@id", orden.id);  // Parámetro para identificar el registro a actualizar
+                    updateCommand.Parameters.AddWithValue("@Atendio", orden.Atendio);
 
-                    await updateCommand.ExecuteNonQueryAsync();
+                        await updateCommand.ExecuteNonQueryAsync();
                 }
             }
     }

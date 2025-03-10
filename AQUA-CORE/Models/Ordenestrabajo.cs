@@ -56,6 +56,8 @@ public partial class Ordenestrabajo
     public bool? Esfactibilidad { get; set; }  // Cambiado de ulong? a bool?
     public string Status { get; set; }
     public decimal total { get; set; }
+     
+    public string Atendio { get; set; } 
 
 }
 public partial class vordenestrabajo
@@ -87,6 +89,7 @@ public partial class vordenestrabajo
     public DateTime? FechaEjecucion { get; set; }
     public bool Esfactibilidad { get; set; }  // Cambiado de ulong? a bool?
      public string Status { get; set; }
+    public string Atendio { get; set; }
 
     // Propiedades relacionadas con otras tablas
     public string? Brigada { get; set; }  // c_brigada.NOMBRE

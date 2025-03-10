@@ -84,16 +84,43 @@
 
         <div class="row">
             <div class="col-md-6 mb-6">
+                <div class="card static-card">
+                    <div class="card-body">
                 <label class="form-label">Ultima Fecha de Pago</label>
-                <input asp-for="ultFechapago" class="form-control" type="date" />
+                <p class="form-control-plaintext">@Model.ultFechapago</p>
             </div>
-            <div class="col-md-6 mb-6">
-                <label class="form-label">Monto Deuda Actual</label>
-                <input asp-for="MontodeudaActual" class="form-control" type="number" step="0.01" />
             </div>
         </div>
 
+
+            <div class="row">
+                <div class="col-md-6 mb-6">
+                    <div class="card static-card">
+                        <div class="card-body">
+                <label class="form-label">Monto Deuda Actual</label>
+                <p class="form-control-plaintext">@Model.MontodeudaActual</p>
+            </div>
+            </div>
+        </div>
+        </div>
+
         <br />
+
+        <div class="col-md-6 mb-6">
+            <label for="id_brigada" class="form-label">Brigada</label>
+            <select asp-for="id_brigada" class="form-select" name="id_brigada">
+                <option value="">Seleccione un tipo de brigada</option>
+
+                @if (ViewBag.IDBrigada != null)
+                {
+                    foreach (AQUA_CORE.Models.CBrigadum item in ViewBag.IDBrigada)
+                    {
+                        <option value="@item.id">@item.NOMBRE</option>
+                    }
+                }
+            </select>
+            <span asp-validation-for="id_brigada" class="text-danger"></span>
+        </div>
 
         <div class="row">
             <div class="col-md-4 mb-4">

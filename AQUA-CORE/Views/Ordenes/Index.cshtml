@@ -29,7 +29,9 @@
                             <th scope="col" class="th-mb">Cuenta</th>
                             <th scope="col" class="th-mb">Colonia</th>
                             <th scope="col" class="th-mb">Fecha</th>
+                                <th scope="col" class="th-mb">Atendio</th>
                             <th scope="col" class="th-mb">Estatus</th>
+                            
                             <th>Acciones</th>
                         </tr>
                         <thead/>
@@ -45,6 +47,7 @@
                                 <td>@Html.DisplayFor(modelItem => item.Colonia)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Fecha)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Status)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Atendio)</td>
                                 <td>
                                     <a asp-action="Edit" asp-route-id="@item.id" class="btn btn-outline-primary">Editar</a> |
                                     <a asp-action="EditarResultado" asp-route-id="@item.id" class="btn btn-outline-primary">Editar Resultados</a> |
