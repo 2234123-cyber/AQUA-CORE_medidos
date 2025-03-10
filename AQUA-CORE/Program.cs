@@ -149,15 +149,17 @@ builder.Services.AddTransient<IRepositorioAlcantarillado, RepositorioAlcantarill
 builder.Services.AddTransient<IRepositorioCBanco, RepositorioCBanco>();
 builder.Services.AddTransient<IRepositorioTipoComprobante, RepositorioTipoComprobante>();
 builder.Services.AddTransient<IRepositorioTipoRelacion, RepositorioTipoRelacion>();
-builder.Services.AddTransient<IRepositorioCursos, RepositorioCursos>();
-builder.Services.AddTransient<IRepositorioReferencias, RepositorioReferencia>();
-builder.Services.AddTransient<IRepositorioPuestos, RepositorioPuestos>();
 
 //RH
 builder.Services.AddTransient<IRepositorioEmpleado, RepositorioEmpleado>();
 builder.Services.AddTransient<IRepositorioEstudios, RepositorioEstudios>();
 builder.Services.AddTransient<IRepositorioVacaciones, RepositorioVacaciones>();
 builder.Services.AddTransient<IRepositorioExperiencia, RepositorioExperiencia>();
+builder.Services.AddTransient<IRepositorioCursos, RepositorioCursos>();
+builder.Services.AddTransient<IRepositorioReferencias, RepositorioReferencia>();
+builder.Services.AddTransient<IRepositorioPuestos, RepositorioPuestos>();
+builder.Services.AddTransient<IRepositorioEvaluaciones, RepositorioEvaluaciones>();
+
 
 builder.Services.AddTransient<IRepositorioClientesCxc, RepositorioClientesCxc>();
 

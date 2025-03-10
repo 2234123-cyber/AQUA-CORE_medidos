@@ -1,0 +1,60 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    @model AQUA_CORE.Models.rh.Evaluaciones
+
+    @{
+        ViewData["Title"] = "Eliminar Evaluación";
+        Layout = "~/Views/shared/_LayoutRH.cshtml";
+    }
+
+    <div class="card-mt">
+        <div class="card-header">Eliminar Evaluación</div>
+        <div class="card-body">
+
+            <hr />
+            <div class="row">
+                <div class="col-md-4">
+                    <form asp-action="Delete" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" name="id_evaluacion" id="id_evaluacion" value="@Model.id_evaluacion" />
+                        <input type="hidden" name="id_puesto" id="id_puesto" value="@Model.id_puesto" />
+
+                        <div class="form-group">
+                            <label class="control-label">¿Estás seguro de que deseas eliminar esta evaluación?</label>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label">ID Supervisor:</label>
+                            <p>@Model.id_supervisor</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label">Fecha de Evaluación:</label>
+                            <p>@Model.fecha_evaluacion.ToString("dd/MM/yyyy")</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label">Comentario:</label>
+                            <p>@Model.comentario</p>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

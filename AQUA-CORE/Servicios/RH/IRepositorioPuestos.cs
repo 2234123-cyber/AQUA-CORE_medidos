@@ -1,5 +1,6 @@
 ﻿using AQUA_CORE.Models.rh;
 using MySqlConnector;
+using System.Data;
 
 namespace AQUA_CORE.Servicios.RH
 {
@@ -11,6 +12,8 @@ namespace AQUA_CORE.Servicios.RH
         Task ModificarAsync(Puestos objPuesto);
         Task Eliminar(int id_puesto);
         Task<Puestos> ObtenerPorIdAsync(int id_puesto);
+
+       
     }
 
     public class RepositorioPuestos : IRepositorioPuestos
@@ -250,5 +253,7 @@ namespace AQUA_CORE.Servicios.RH
 
             return puesto;
         }
+
+       
     }
 }
