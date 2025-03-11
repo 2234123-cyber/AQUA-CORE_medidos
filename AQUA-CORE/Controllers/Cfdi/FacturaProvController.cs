@@ -31,7 +31,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using AQUA_CORE.Servicios.Cfdi;
 using AQUA_CORE.Models.Cfdi;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Mvc;
+//using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 using System.Text;
 using AQUA_CORE.Models.caja;
