@@ -1,4 +1,6 @@
 ﻿<link rel="stylesheet" href="~/css/estilo.css">
+<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
+
 
 @model AQUA_CORE.Models.Ordenestrabajo
 
@@ -7,7 +9,7 @@
     Layout = "~/Views/Shared/_Layoutordenes.cshtml"; // Cambia al layout adecuado para solicitudes
 }
 
-<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
+
 
 <div class="container mt-4">
     <form asp-action="EditarResultado" method="post">
@@ -219,11 +221,9 @@
                     </div>
                 </div>
             </div>
-            </div>
+        
         </div>
-        </div>
-
-        <br />
+    
 
         <div class="row">
 
@@ -253,13 +253,15 @@
                 </div>
             </div>
 
-           
-        </div>
-
+        <div>
+     
+        <div class="row">
         <!-- Botones -->
-        <div class="d-flex justify-content-between">
-            <a href="javascript:history.back()" class="btn btn-secondary">Cancelar</a>
-            <button type="submit" class="btn btn-primary" onclick="habilitarCampos()">Guardar</button>
+                <div class="d-flex justify-content-between">
+                    <a href="javascript:history.back()" class="btn btn-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-primary" onclick="habilitarCampos()">Guardar</button>
+                </div>
+     
         </div>
    </form>
 </div>
