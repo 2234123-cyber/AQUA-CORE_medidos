@@ -25,16 +25,24 @@
                     <input asp-for="xDescrip" class="form-control" placeholder="Ingresar la Descripción" />
                     <span asp-validation-for="xDescrip" class="text-danger"></span>
                 </div>
-              
-                
                 <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="nHastaCon2" class="control-label"> Consumo</label>
-                    <input asp-for="nHastaCon2" class="form-control" placeholder="Ingresar el Consumo" />
+                    <label asp-for="nHastaCon" class="control-label">Ingresa desde consumo</label>
+                    <input asp-for="nHastaCon" class="form-control" placeholder="Ingresar desde que Consumo"  />
+                    <span asp-validation-for="nHastaCon" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="nPctDsct" class="control-label">porcentaje de descuento</label>
+                    <input asp-for="nPctDsct" class="form-control" placeholder="Ingresar Porcentaje de Descuento" />
+                    <span asp-validation-for="nPctDsct" class="text-danger"></span>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label asp-for="nHastaCon2" class="control-label">Hasta que consumo</label>
+                    <input asp-for="nHastaCon2" class="form-control" placeholder="Ingresar Hasta que Consumo" />
                     <span asp-validation-for="nHastaCon2" class="text-danger"></span>
                 </div>
                  <div class="form-group" style="margin-bottom: 15px;">
-                    <label asp-for="nPctDstMax" class="control-label">Porcentaje</label>
-                    <input asp-for="nPctDstMax" class="form-control" placeholder="Ingresar el Porcentaje " />
+                    <label asp-for="nPctDstMax" class="control-label">Porcentaje de descuento Máximo</label>
+                    <input asp-for="nPctDstMax" class="form-control" placeholder="Ingresar el Porcentaje Descuento Máximo" />
                     <span asp-validation-for="nPctDstMax" class="text-danger"></span>
                 </div>
                

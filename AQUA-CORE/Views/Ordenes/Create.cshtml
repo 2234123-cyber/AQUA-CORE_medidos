@@ -51,9 +51,9 @@
 
 
                                     <div class="col-md-4 mb-4">
-                                        <label for="Nombre" class="form-label">Nombre</label>
-                                        <input asp-for="Nombre" class="form-control" id="Nombre" />
-                                        <span asp-validation-for="Nombre" class="text-danger"></span>
+                                        <label for="Nombree" class="form-label">Nombre</label>
+                                        <input asp-for="Nombree" class="form-control" id="Nombree" />
+                                        <span asp-validation-for="Nombree" class="text-danger"></span>
                                     </div>
 
                                     
@@ -361,44 +361,6 @@
 
             if (!todosLlenos) {
                 event.preventDefault(); // Evitar el envío del formulario
-            }
-        });
-    });
-</script>
-
-
-<script>
-    $(document).ready(function () {
-        $("#Cuenta").on("blur", function () {
-            let cuenta = $(this).val(); // Obtener el valor de la cuenta ingresada
-
-            if (cuenta !== "") {
-                $.ajax({
-                    url: "/Ordenes/ObtenerDatosUsuario", // Ruta al método del controlador
-                    type: "GET",
-                    data: { cuenta: cuenta }, // Enviar la cuenta como parámetro
-                    success: function (data) {
-                        console.log(data);
-                        if (data) {
-                            $("#Nombre").val(data.nombre); // Llenar el campo Nombre
-                            $("#Direccion").val(data.calle+ " "+ data.numext + " "+ data.numint); // Llenar el campo Dirección
-                            $("#Colonia").val(data.nombreAsentamiento);
-                            $("#Comunidad").val(data.comunidad);
-                            $("#Municipio").val(data.descripcion);
-                            $("#id_materialcalle").val(data.idMatcalle);
-                            $("#id_materialbanqueta").val(data.idMatbanqueta);
-                            $("#id_materialtoma").val(data.idMattoma);
-                            $("#ultFechapago").val(data.fecha);
-                            $("#MontodeudaActual").val(data.total);
-                        } else {
-                            alert("No se encontró información para la cuenta ingresada.");
-                            $("#Nombree, #Direccion, #Colonia, #Comunidad, #Municipio").val(""); // Limpiar los campos
-                        }
-                    },
-                    error: function () {
-                        alert("Error al consultar la cuenta. Verifique e intente nuevamente.");
-                    }
-                });
             }
         });
     });

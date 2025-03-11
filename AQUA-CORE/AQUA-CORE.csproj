@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net6.0</TargetFramework>
     <Nullable>enable</Nullable>
     <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -93,6 +93,7 @@
 
   <ItemGroup>
     <Folder Include="Controllers\CatalogoCompras\" />
+    <Folder Include="Controllers\NewFolder\" />
     <Folder Include="Models\Agua\" />
     <Folder Include="Servicios\Agua\" />
     <Folder Include="Servicios\caja\" />
@@ -103,10 +104,6 @@
 
   <ItemGroup>
     <Content Update="Views\Facturacion\ModificarLectura.cshtml">
-      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-    </Content>
-    <Content Update="Views\RH\Suspender.cshtml">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>

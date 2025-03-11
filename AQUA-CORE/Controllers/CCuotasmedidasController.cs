@@ -10,14 +10,10 @@ namespace AQUA_CORE.Controllers
     public class CCuotasmedidasController : Controller
     {
         private readonly IRepositorioCuotasMedidas _repositorioCuotasMedidas;
-        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
-        private readonly IPdfServicioCatalogo _pdfService;
 
-        public CCuotasmedidasController(IRepositorioCuotasMedidas repositorioCuotasMedidas, IPdfServicioCatalogo Repositoriocatalogo, IRespositorioDatosEmpresa repoempresa)
+        public CCuotasmedidasController(IRepositorioCuotasMedidas repositorioCuotasMedidas)
         {
             _repositorioCuotasMedidas = repositorioCuotasMedidas;
-            _pdfService = Repositoriocatalogo;
-            _datosEmpresaService = repoempresa;
         }
 
         public async Task<IActionResult> Index(int id)
@@ -143,31 +139,7 @@ namespace AQUA_CORE.Controllers
                 return RedirectToAction(nameof(Index)); // Redirigir al listado si hay un error
             }
         }
-        public async Task<IActionResult> GenerarReportePDF(int id)
-        {
 
-
-
-            IEnumerable<CCuotasmedidas> Fija = await _repositorioCuotasMedidas.ObtenerListadoAsync(id);
-            List<CCuotasmedidas> listadoCuota = Fija?.ToList() ?? new List<CCuotasmedidas>();
-
-
-
-            byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoCuota);
-            if (listadoCuota == null || !listadoCuota.Any())
-            {
-                return NotFound("No se encontraron cuotas para generar el reporte.");
-            }
-
-
-            if (pdfBytes == null || pdfBytes.Length == 0)
-            {
-                return NotFound("No se pudo generar el reporte PDF.");
-            }
-
-            // Retornar el PDF
-            return File(pdfBytes, "application/pdf", "ReporteCuotasFija.pdf");
-        }
 
     }
 }

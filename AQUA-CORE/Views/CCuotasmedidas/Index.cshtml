@@ -11,11 +11,10 @@
 
     <div class="container mt-4">
         <div class="card shadow-lg">
-            <div class="card-header bg-primary text-white">
-                <h4 class="mb-0 d-inline-block">Cuotas Medidas</h4>
-                <div class="d-flex justify-content-start align-items-center mt-2">
-                    <a href="@Url.Action("Create", "CCuotasmedidas", new { id = ViewBag.TarifaId })" class="btn btn-success btn-sm mr-2">Agregar Cuota</a>
-                    <a asp-action="GenerarReportePDF" asp-route-id="@ViewBag.TarifaId" class="btn btn-outline-warning btn-sm">Generar Reporte PDF</a>
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Cuotas Medidas</h4>
+                <div>
+                    <a href="@Url.Action("Create", "CCuotasmedidas", new { id = ViewBag.TarifaId })" class="btn btn-success btn-sm">Agregar Cuota</a>
                 </div>
             </div>
             <div class="card-body">

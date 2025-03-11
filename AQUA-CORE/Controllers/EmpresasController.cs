@@ -136,10 +136,11 @@ namespace AQUA_CORE.Controllers
 
         // POST: Empresas/Editar/5
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(Empresa empresa)
-        {
-            ViewBag.googleapikey = empresa.googlemapapikey;
+            [ValidateAntiForgeryToken]
+            public async Task<IActionResult> Edit( Empresa empresa)
+            {
+
+                ViewBag.googleapikey = empresa.googlemapapikey;
 
             try
             {
@@ -155,11 +156,11 @@ namespace AQUA_CORE.Controllers
                 {
                     actualizarLogo = true;
 
-                    // Convertir el archivo a byte[]
+                    // Procesar archivo subido y convertirlo a byte[]
                     using (var memoryStream = new MemoryStream())
                     {
                         await empresa.LogoEmpresaData.CopyToAsync(memoryStream);
-                        empresa.LogoEmpresa = memoryStream.ToArray(); // Almacenar el byte[]
+                        empresa.LogoEmpresa = memoryStream.ToArray(); // Asignar al modelo
                     }
                 }
 
@@ -172,11 +173,11 @@ namespace AQUA_CORE.Controllers
             {
                 return RedirectToAction(nameof(Index));
             }
-        }
 
+            }
 
-
+       
     }
-}
+    }
 
 

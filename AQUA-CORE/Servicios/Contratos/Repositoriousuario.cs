@@ -16,6 +16,7 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<VUsuario>> ObtenerListadov();
         Task<Usuario> ObtenerDetalleAsync(int idUsuario);
         Task<VUsuario> ObtenerDetalleVAsync(int idUsuario);
+        Task<VUsuario> ObtenerDetalleCuenta(int cuenta);
 
         Task ModificarAsync(Usuario objUsuario); 
         Task PedirNom(int Id, string Nombre);
@@ -431,8 +432,6 @@ namespace AQUA_CORE.Servicios
 
             return listado;
         }
-
-
         public async Task<VUsuario> ObtenerDetalleVAsync(int idUsuario)
         {
             VUsuario usuario = null;
@@ -451,9 +450,9 @@ namespace AQUA_CORE.Servicios
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
                             if (await reader.ReadAsync())
-                            
-                              {
-                                 usuario = new VUsuario
+
+                            {
+                                usuario = new VUsuario
                                 {
                                     IDUsuario = (int)reader["IDUsuario"],
                                     cuenta = (int)reader["cuenta"],
@@ -506,91 +505,6 @@ namespace AQUA_CORE.Servicios
                                     Fecha = (DateTime)reader["Fecha"],
 
                                 };
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error al obtener el detalle del usuario: {ex.Message}");
-            }
-
-            return usuario;
-        }
-
-        public async Task<VUsuario> ObtenerDetalleVporcuenta(int cuenta)
-        {
-            VUsuario usuario = new VUsuario();
-
-            try
-            {
-                using (MySqlConnection connection = new MySqlConnection(connectionString))
-                {
-                    await connection.OpenAsync();
-                    string selectQuery = "SELECT * FROM vusuario WHERE cuenta = @cuenta";
-
-                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
-                    {
-                        selectCommand.Parameters.AddWithValue("@cuenta", cuenta);
-
-                        using (var reader = await selectCommand.ExecuteReaderAsync())
-                        {
-                            if (await reader.ReadAsync())
-
-                            {
-                               
-
-                                usuario.IDUsuario = (int)reader["IDUsuario"];
-                                usuario.cuenta = (int)reader["cuenta"];
-                                usuario.NOMBRE = reader["NOMBRE"] as string;
-                                usuario.IDCalle = (int)reader["IDCalle"];
-                                usuario.calle = reader["calle"] as string;
-                                usuario.IDColonia = (int)reader["IDColonia"];
-                                usuario.NombreAsentamiento = reader["NombreAsentamiento"] as string;
-                                usuario.IDComunidad = (int)reader["IDComunidad"];
-                                usuario.Comunidad = reader["Comunidad"] as string;
-                                usuario.IDMunicipio = (int)reader["IDMunicipio"];
-                                usuario.Descripcion = reader["Descripcion"] as string;
-                                usuario.IDEstado = (int)reader["IDEstado"];
-                                usuario.Estado = reader["Estado"] as string;
-                                usuario.IDPais = (int)reader["IDPais"];
-                                usuario.Pais = reader["Pais"] as string;
-                                usuario.Cp = reader["Cp"] as string;
-                                usuario.numext = reader["numext"] as string;
-                                usuario.numint = reader["numint"] as string;
-                                usuario.referencias = reader["referencias"] as string;
-                                usuario.telefono = reader["telefono"] as string;
-                                usuario.TELEFONO2 = reader["TELEFONO2"] as string;
-                                usuario.email = reader["email"] as string;
-                                usuario.password = reader["password"] as string;
-                                usuario.pregsect = reader["pregsect"] as string;
-                                usuario.ressect = reader["ressect"] as string;
-                                usuario.IDUser = reader["IDUser"] as string;
-                                usuario.numlec = (int)reader["numlec"];
-                                usuario.IDGiro = (int)reader["IDGiro"];
-                                usuario.Giro = reader["Giro"] as string;
-                                usuario.IDTarifa = (int)reader["IDTarifa"];
-                                usuario.Tarifa = reader["Tarifa"] as string;
-                                usuario.IDEstadotoma = (int)reader["IDEstadotoma"];
-                                usuario.EstadoToma = reader["EstadoToma"] as string;
-                                usuario.Colorestado = reader["Colorestado"] as string;
-                                usuario.Mostrar = (bool)reader["Mostrar"];
-                                usuario.Region = reader["Region"] as string;
-                                usuario.Ruta = reader["Ruta"] as string;
-                                usuario.Manzana = (int)reader["Manzana"];
-                                usuario.Lote = (int)reader["Lote"];
-                                usuario.Ubicacion = reader["Ubicacion"] as string;
-                                usuario.latitud = (decimal)reader["latitud"];
-                                usuario.longitud = (decimal)reader["longitud"];
-                                usuario.IDMatcalle = (int)reader["IDMatcalle"];
-                                usuario.MatCalle = reader["MatCalle"] as string;
-                                usuario.IDMatbanqueta = (int)reader["IDMatbanqueta"];
-                                usuario.Banqueta = reader["Banqueta"] as string;
-                                usuario.IDMattoma = (int)reader["IDMattoma"];
-                                usuario.Toma = reader["Toma"] as string;
-                                usuario.Fecha = (DateTime)reader["Fecha"];
-                             
                             }
                         }
                     }

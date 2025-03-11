@@ -1,13 +1,10 @@
-﻿
-<div style="margin-left:10px;margin-right:10px">
-@model IEnumerable<AQUA_CORE.Models.vordenestrabajo>
+﻿@model IEnumerable<AQUA_CORE.Models.vordenestrabajo>
 
 @{
     ViewBag.Title = "Listado de Órdenes de Trabajo";
     Layout = "_Layoutordenes"; // Asegúrate de tener un Layout adecuado para órdenes de trabajo
 }
 
- <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet"/> 
 <div class="table-vigma-container">
     <div class="card-mt">
         <div class="card-header">Órdenes de Trabajo</div>
@@ -19,8 +16,8 @@
             </p>
 
             <div class="vigma-container">
-                <table class="table-vigma">
-                        <thead class="table-dark">
+                <table class="table-vigma" style="width: 100%;">
+                    <thead class="table-dark">
                         <tr>
                             <th scope="col" class="th-mb">No</th>
                             <th scope="col" class="th-mb">Número de Orden</th>
@@ -34,14 +31,14 @@
                             
                             <th>Acciones</th>
                         </tr>
-                        <thead/>
+                    </thead>
                     <tbody>
                         @foreach (var item in Model)
                         {
                             <tr>
-                              
+                                <td>@Html.DisplayFor(modelItem => item.id)</td>
                                 <td>@Html.DisplayFor(modelItem => item.NoOrden)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Nombree)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Direccion)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Cuenta)</td>
                                 <td>@Html.DisplayFor(modelItem => item.Colonia)</td>

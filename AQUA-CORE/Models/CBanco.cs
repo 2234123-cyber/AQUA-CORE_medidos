@@ -10,10 +10,10 @@ public partial class CBanco
     public int Idbanco { get; set; }
 
     [Required(ErrorMessage = "El campo Clave del Banco es requerido")]
-    public string ClaveBanco { get; set; }
+    public string ClaveBanco { get; set; } = null!;
 
     [Required(ErrorMessage = "El campo Nombre es requerido")]
-    public string Nombre { get; set; } 
+    public string Nombre { get; set; } = null!;
 
     [Required(ErrorMessage = "El campo Razón Social es requerido")]
     public string? RazonSocial { get; set; }

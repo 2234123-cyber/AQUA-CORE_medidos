@@ -109,10 +109,10 @@ namespace AQUA_CORE.Controllers.Cobranza
         // POST: Cobranza/Create
         [HttpPost]
         public async Task<IActionResult> Create(Cliente cliente)
-         {
+        {
 
-               cliente.Status = "Activo";
-             if (cliente.cuentaContable == "")
+            cliente.Status = "Activo";
+            if (cliente.cuentaContable == "")
             {
                 cliente.cuentaContable = "?";
             }
@@ -166,7 +166,7 @@ namespace AQUA_CORE.Controllers.Cobranza
 
             var cliente = await _repositorioCliente.ObtenerDetalleAsync(id);
 
-            if (cliente == null) 
+            if (cliente == null)
             {
                 return NotFound();
             }

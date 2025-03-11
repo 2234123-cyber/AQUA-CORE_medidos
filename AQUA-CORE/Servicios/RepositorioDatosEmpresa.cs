@@ -291,11 +291,10 @@ namespace AQUA_CORE.Servicios
                         updateCommand.Parameters.AddWithValue("@latitud", empresa.latitud);
                         updateCommand.Parameters.AddWithValue("@googlemapapikey", empresa.googlemapapikey);
 
-                        if (actualizarlogo && empresa.LogoEmpresa != null)
+                        if (actualizarlogo && empresa.LogoEmpresaData != null)
                         {
-                            updateCommand.Parameters.AddWithValue("@LogoEmpresa", empresa.LogoEmpresa);
+                            updateCommand.Parameters.AddWithValue("@LogoEmpresa", empresa.LogoEmpresaData);
                         }
-
 
                         updateCommand.Parameters.AddWithValue("@SiglasEmpresa", empresa.SiglasEmpresa);
                         updateCommand.Parameters.AddWithValue("@FolioOrdTrabajo", empresa.FolioOrdTrabajo);
