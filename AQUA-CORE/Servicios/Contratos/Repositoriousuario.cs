@@ -16,14 +16,18 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<VUsuario>> ObtenerListadov();
         Task<Usuario> ObtenerDetalleAsync(int idUsuario);
         Task<VUsuario> ObtenerDetalleVAsync(int idUsuario);
-        Task<VUsuario> ObtenerDetalleCuenta(int cuenta);
+       
+
+        Task<VUsuario> ObtenerDetalleVporcuenta(int cuenta);
+
+
+        Task<Usuario> ObtenerDetalleCuenta(int cuenta);
 
         Task ModificarAsync(Usuario objUsuario); 
         Task PedirNom(int Id, string Nombre);
         Task EliminarAsync(int idUsuario);
         Task<IEnumerable<SelectListItem>> ObtenerComboListadoContratoAsync(int IDUsuario);
-        Task<Usuario> ObtenerUsuarioPorCuenta(int id);
-
+       
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Usuario> Usuario, string nombreEmpresa);
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
@@ -44,7 +48,6 @@ namespace AQUA_CORE.Servicios
         Task<List<VUsuario>> ObtenerUsuarioPorFecha(DateTime fechainicio, DateTime fechafinal);
         Task<List<VUsuario>> ObtenerListadoBaja(DateTime fechainicio, DateTime fechafinal);
 
-        Task<VUsuario> ObtenerDetalleVporcuenta(int cuenta);
     }
 
     public class RepositorioUsuario : IRepositorioUsuario
@@ -985,74 +988,7 @@ namespace AQUA_CORE.Servicios
             }
         }
 
-        public async Task<Usuario> ObtenerUsuarioPorCuenta(int idUsuario)
-        {
-            Usuario usuario = null;
-
-            try
-            {
-                using (MySqlConnection connection = new MySqlConnection(connectionString))
-                {
-                    await connection.OpenAsync();
-                    string selectQuery = "SELECT * FROM usuario WHERE IDUsuario = @IDUsuario";
-
-                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
-                    {
-                        selectCommand.Parameters.AddWithValue("@IDUsuario", idUsuario);
-
-                        using (var reader = await selectCommand.ExecuteReaderAsync())
-                        {
-                            if (await reader.ReadAsync())
-                            {
-                                usuario = new Usuario
-                                {
-                                    IDUsuario = (int)reader["IDUsuario"],
-                                    cuenta = (int)reader["cuenta"],
-                                    NOMBRE = reader["NOMBRE"]?.ToString(),
-                                    IDCalle = (int)reader["IDCalle"],
-                                    IDColonia = (int)reader["IDColonia"],
-                                    IDComunidad = (int)reader["IDComunidad"],
-                                    IDMunicipio = (int)reader["IDMunicipio"],
-                                    IDEstado = (int)reader["IDEstado"],
-                                    IDPais = (int)reader["IDPais"],
-                                    IDGiro = (int)reader["IDGiro"],
-                                    IDTarifa = (int)reader["IDTarifa"],
-                                    Cp = reader["Cp"]?.ToString(),
-                                    Numext = reader["Numext"]?.ToString(),
-                                    Numint = reader["Numint"]?.ToString(),
-                                    referencias = reader["referencias"]?.ToString(),
-                                    Telefono = reader["Telefono"]?.ToString(),
-                                    Telefono2 = reader["Telefono2"]?.ToString(),
-                                    email = reader["email"]?.ToString(),
-                                    password = reader["password"]?.ToString() ?? string.Empty,
-                                    pregsect = reader["pregsect"]?.ToString(),
-                                    ressect = reader["ressect"]?.ToString(),
-                                    IDUser = reader["IDUser"] as string,
-                                    IDEstadotoma = (int)reader["IDEstadotoma"] ,
-                                    numlec = (int)reader["numlec"],
-                                    IDRegion = (int)reader["IDRegion"],
-                                    IDRuta = (int)reader["IDRuta"],
-                                    Manzana = (int)reader["Manzana"],
-                                    Lote = (int)reader["Lote"],
-                                    Ubicacion = reader["Ubicacion"] as string,
-                                    IDMatcalle = (int)reader["IDMatcalle"],
-                                    IDMatbanqueta = (int)reader["IDMatbanqueta"],
-                                    IDMattoma = (int)reader["IDMattoma"],
-                                    altoconsumidor = (bool)reader["altoconsumidor"],
-                                    ID_Diametro = (int)reader["ID_Diametro"]
-                                };
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error al obtener el detalle del usuario: {ex.Message}");
-            }
-
-            return usuario;
-        }
+       
 
         public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Usuario> Usuario, string nombreEmpresa)
         {
@@ -1602,7 +1538,164 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
-       
+        public async Task<Usuario> ObtenerDetalleCuenta(int cuenta)
+        {
+            Usuario usuario = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string selectQuery = "SELECT * FROM usuario WHERE IDUsuario = @IDUsuario";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@IDUsuario", cuenta);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                usuario = new Usuario
+                                {
+                                    IDUsuario = (int)reader["IDUsuario"],
+                                    cuenta = (int)reader["cuenta"],
+                                    NOMBRE = reader["NOMBRE"] as string,
+                                    IDCalle = (int)reader["IDCalle"],
+                                    IDColonia = (int)reader["IDColonia"],
+                                    IDComunidad = (int)reader["IDComunidad"],
+                                    IDMunicipio = (int)reader["IDMunicipio"],
+                                    IDEstado = (int)reader["IDEstado"],
+                                    IDPais = (int)reader["IDPais"],
+                                    IDGiro = (int)reader["IDGiro"],
+                                    IDTarifa = (int)reader["IDTarifa"],
+                                    Cp = reader["Cp"] as string,
+                                    Numext = reader["Numext"] as string,
+                                    Numint = reader["Numint"] as string,
+                                    referencias = reader["referencias"] as string,
+                                    Telefono = reader["Telefono"] as string,
+                                    Telefono2 = reader["Telefono2"] as string,
+                                    email = reader["email"] as string,
+                                    password = reader["password"] as string,
+                                    pregsect = reader["pregsect"] as string,
+                                    ressect = reader["ressect"] as string,
+                                    IDUser = reader["IDUser"] as string,
+                                    numlec = (int)reader["numlec"],
+                                    IDEstadotoma = (int)reader["IDEstadotoma"],
+                                    IDRegion = (int)reader["IDRegion"],
+                                    IDRuta = (int)reader["IDRuta"],
+                                    Manzana = (int)reader["Manzana"],
+                                    Lote = (int)reader["Lote"],
+                                    Ubicacion = reader["Ubicacion"] as string,
+                                    IDMatcalle = (int)reader["IDMatcalle"],
+                                    IDMatbanqueta = (int)reader["IDMatbanqueta"],
+                                    IDMattoma = (int)reader["IDMattoma"],
+                                    altoconsumidor = (bool)reader["altoconsumidor"],
+                                    latitud = (decimal)reader["latitud"],
+                                    longitud = (decimal)reader["longitud"],
+                                    Fecha = (DateTime)reader["Fecha"],
+                                    ID_Diametro = (int)reader["ID_Diametro"]
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el detalle del usuario: {ex.Message}");
+            }
+
+            return usuario;
+        }
+
+        public async Task<VUsuario> ObtenerDetalleVporcuenta(int cuenta)
+        {
+            VUsuario usuario = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string selectQuery = "SELECT * FROM vusuario WHERE cuenta = @IDUsuario";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@IDUsuario", cuenta);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+
+                            {
+                                usuario = new VUsuario
+                                {
+                                    IDUsuario = (int)reader["IDUsuario"],
+                                    cuenta = (int)reader["cuenta"],
+                                    NOMBRE = reader["NOMBRE"] as string,
+                                    IDCalle = (int)reader["IDCalle"],
+                                    calle = reader["calle"] as string,
+                                    IDColonia = (int)reader["IDColonia"],
+                                    NombreAsentamiento = reader["NombreAsentamiento"] as string,
+                                    IDComunidad = (int)reader["IDComunidad"],
+                                    Comunidad = reader["Comunidad"] as string,
+                                    IDMunicipio = (int)reader["IDMunicipio"],
+                                    Descripcion = reader["Descripcion"] as string,
+                                    IDEstado = (int)reader["IDEstado"],
+                                    Estado = reader["Estado"] as string,
+                                    IDPais = (int)reader["IDPais"],
+                                    Pais = reader["Pais"] as string,
+                                    Cp = reader["Cp"] as string,
+                                    numext = reader["numext"] as string,
+                                    numint = reader["numint"] as string,
+                                    referencias = reader["referencias"] as string,
+                                    telefono = reader["telefono"] as string,
+                                    TELEFONO2 = reader["TELEFONO2"] as string,
+                                    email = reader["email"] as string,
+                                    password = reader["password"] as string,
+                                    pregsect = reader["pregsect"] as string,
+                                    ressect = reader["ressect"] as string,
+                                    IDUser = reader["IDUser"] as string,
+                                    numlec = (int)reader["numlec"],
+                                    IDGiro = (int)reader["IDGiro"],
+                                    Giro = reader["Giro"] as string,
+                                    IDTarifa = (int)reader["IDTarifa"],
+                                    Tarifa = reader["Tarifa"] as string,
+                                    IDEstadotoma = (int)reader["IDEstadotoma"],
+                                    EstadoToma = reader["EstadoToma"] as string,
+                                    Colorestado = reader["Colorestado"] as string,
+                                    Mostrar = (bool)reader["Mostrar"],
+                                    Region = reader["Region"] as string,
+                                    Ruta = reader["Ruta"] as string,
+                                    Manzana = (int)reader["Manzana"],
+                                    Lote = (int)reader["Lote"],
+                                    Ubicacion = reader["Ubicacion"] as string,
+                                    latitud = (decimal)reader["latitud"],
+                                    longitud = (decimal)reader["longitud"],
+                                    IDMatcalle = (int)reader["IDMatcalle"],
+                                    MatCalle = reader["MatCalle"] as string,
+                                    IDMatbanqueta = (int)reader["IDMatbanqueta"],
+                                    Banqueta = reader["Banqueta"] as string,
+                                    IDMattoma = (int)reader["IDMattoma"],
+                                    Toma = reader["Toma"] as string,
+                                    Fecha = (DateTime)reader["Fecha"],
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el detalle del usuario: {ex.Message}");
+            }
+
+            return usuario;
+        }
     }
 
 }
