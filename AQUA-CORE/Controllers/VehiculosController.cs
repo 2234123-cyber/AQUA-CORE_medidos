@@ -7,23 +7,19 @@ namespace AQUA_CORE.Controllers
 {
     public class VehiculosController : Controller
     {
-        private readonly IRepositorioVehiculos _repositorioVehiculos;
+        private readonly IRepositorioVehiculos IRepositorioVehiculos;
 
         // Inyección de dependencias
         public VehiculosController(IRepositorioVehiculos repositorioVehiculos)
         {
-            _repositorioVehiculos = repositorioVehiculos;
+            IRepositorioVehiculos = repositorioVehiculos;
         }
 
         // Mostrar todos los vehículos
         public async Task<IActionResult> Index()
         {
-            var vehiculos = await _repositorioVehiculos.ObtenerListado();
-            if (vehiculos == null || !vehiculos.Any())
-            {
-                // Si no hay vehículos o la lista está vacía, mostrar mensaje de error o redirigir
-                return View("Error");  // O cualquier otra acción que desees hacer
-            }
+             var vehiculos = await IRepositorioVehiculos.ObtenerListado();
+            
 
             Console.WriteLine($"Número de vehículos encontrados: {vehiculos.Count()}");  // Depuración
 
@@ -33,7 +29,7 @@ namespace AQUA_CORE.Controllers
         // Detalles de un vehículo por su ID
         public async Task<IActionResult> Detalles(int id)
         {
-            var vehiculo = await _repositorioVehiculos.ObtenerPorIdAsync(id);
+            var vehiculo = await IRepositorioVehiculos.ObtenerPorIdAsync(id);
             if (vehiculo == null)
             {
                 return NotFound();
@@ -54,7 +50,7 @@ namespace AQUA_CORE.Controllers
             try
             {
                 // Creamos el vehículo sin verificar ModelState
-                await _repositorioVehiculos.CrearAsync(vehiculo);
+                await IRepositorioVehiculos.CrearAsync(vehiculo);
                 return RedirectToAction(nameof(Index)); // Redirige al listado de vehículos si la creación fue exitosa
             }
             catch (Exception ex)
@@ -64,50 +60,60 @@ namespace AQUA_CORE.Controllers
         }
 
         // Editar un vehículo existente
+     
+
+        // Acción GET: Muestra el formulario de edición con los datos del vehículo
         public async Task<IActionResult> Editar(int id)
         {
-            var vehiculo = await _repositorioVehiculos.ObtenerPorIdAsync(id);
+            var vehiculo = await IRepositorioVehiculos.ObtenerPorIdAsync(id); // Obtener vehículo por Id
             if (vehiculo == null)
             {
-                return NotFound();
+                return NotFound(); // Si no se encuentra, retorna un 404
             }
-            return View(vehiculo);
+            return View(vehiculo); // Pasa el modelo con los datos a la vista
         }
 
+        // Acción POST: Guarda los cambios después de la edición
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Editar(int id, Vehiculos vehiculo)
         {
             if (id != vehiculo.Id)
             {
-                return NotFound();
+                return NotFound(); // Verifica que el ID coincida
             }
 
-            if (ModelState.IsValid)
+            try
             {
-                await _repositorioVehiculos.ActualizarAsync(vehiculo);
+                // Llamada al repositorio para actualizar el vehículo
+                await IRepositorioVehiculos.ActualizarAsync(vehiculo);
+
+                // Redirige al listado de vehículos después de una actualización exitosa
                 return RedirectToAction(nameof(Index));
             }
-            return View(vehiculo);
+            catch (Exception ex)
+            {
+                // En caso de error, muestra un mensaje en la vista
+                return View("Error", new { errorMessage = ex.Message });
+            }
         }
+
+
 
         // Eliminar un vehículo por su ID
         public async Task<IActionResult> Eliminar(int id)
         {
-            var vehiculo = await _repositorioVehiculos.ObtenerPorIdAsync(id);
+            var vehiculo = await IRepositorioVehiculos.ObtenerPorIdAsync(id);
             if (vehiculo == null)
             {
-                return NotFound();
+                return NotFound(); // Si no se encuentra el vehículo, retorna un error 404
             }
-            return View(vehiculo);
+
+            // Directamente redirige a la acción de eliminación confirmada
+            await IRepositorioVehiculos.EliminarAsync(id);
+
+            return RedirectToAction(nameof(Index)); // Redirige al listado de vehículos después de la eliminación
         }
 
-        [HttpPost, ActionName("Eliminar")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> EliminarConfirmado(int id)
-        {
-            await _repositorioVehiculos.EliminarAsync(id);
-            return RedirectToAction(nameof(Index));
-        }
+
     }
 }

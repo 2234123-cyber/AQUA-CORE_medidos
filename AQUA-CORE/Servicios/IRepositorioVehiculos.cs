@@ -31,11 +31,11 @@ namespace AQUA_CORE.Servicios
 
             try
             {
-                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                    using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM parque_veicular"; // Asegúrate de que 'parque_veicular' es el nombre correcto de la tabla
+                    string selectQuery = "SELECT * FROM parque_vehicular"; // Asegúrate de que 'parque_veicular' es el nombre correcto de la tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -87,7 +87,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM parque_veicular WHERE Id = @Id";
+                    string selectQuery = "SELECT * FROM parque_vehicular WHERE Id = @Id";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -128,49 +128,68 @@ namespace AQUA_CORE.Servicios
 
             return vehiculo;
         }
-
-        // Crear un nuevo vehículo
         public async Task CrearAsync(Vehiculos vehiculo)
         {
             try
             {
+                // Validación básica
+                if (string.IsNullOrEmpty(vehiculo.no_de_placa) || string.IsNullOrEmpty(vehiculo.marca))
+                {
+                    throw new ArgumentException("El número de placa y la marca son obligatorios.");
+                }
+
+                if (vehiculo.fecha_de_alta == null || vehiculo.fecha_de_baja == null)
+                {
+                    throw new ArgumentException("Las fechas de alta y baja son obligatorias.");
+                }
+
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
 
                     string insertQuery = @"
-                    INSERT INTO parque_veicular 
-                    (descripcion, no_de_placa, no_motor, marca, modelo, color, no_de_cilindros, rendimiento, tipo, no_de_inventario, area_de_ascripcion, no_de_serie, tipo_de_combustible, fecha_de_alta, fecha_de_baja)
-                    VALUES 
-                    (@descripcion, @no_de_placa, @no_motor, @marca, @modelo, @color, @no_de_cilindros, @rendimiento, @tipo, @no_de_inventario, @area_de_ascripcion, @no_de_serie, @tipo_de_combustible, @fecha_de_alta, @fecha_de_baja)";
+                INSERT INTO parque_vehicular 
+                (descripcion, no_de_placa, no_motor, marca, modelo, color, no_de_cilindros, rendimiento, tipo, no_de_inventario, area_de_ascripcion, no_de_serie, tipo_de_combustible, fecha_de_alta, fecha_de_baja)
+                VALUES 
+                (@descripcion, @no_de_placa, @no_motor, @marca, @modelo, @color, @no_de_cilindros, @rendimiento, @tipo, @no_de_inventario, @area_de_ascripcion, @no_de_serie, @tipo_de_combustible, @fecha_de_alta, @fecha_de_baja)";
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
-                        insertCommand.Parameters.AddWithValue("@Descripcion", vehiculo.descripcion);
-                        insertCommand.Parameters.AddWithValue("@No_De_Placa", vehiculo.no_de_placa);
-                        insertCommand.Parameters.AddWithValue("@No_Motor", vehiculo.no_motor);
-                        insertCommand.Parameters.AddWithValue("@Marca", vehiculo.marca);
-                        insertCommand.Parameters.AddWithValue("@Modelo", vehiculo.modelo);
-                        insertCommand.Parameters.AddWithValue("@Color", vehiculo.color);
-                        insertCommand.Parameters.AddWithValue("@No_De_Cilindros", vehiculo.no_de_cilindros);
-                        insertCommand.Parameters.AddWithValue("@Rendimiento", vehiculo.rendimiento);
-                        insertCommand.Parameters.AddWithValue("@Tipo", vehiculo.tipo);
-                        insertCommand.Parameters.AddWithValue("@No_de_Inventario", vehiculo.no_de_inventario);
-                        insertCommand.Parameters.AddWithValue("@Area_De_Ascripcion", vehiculo.area_de_ascripcion);
-                        insertCommand.Parameters.AddWithValue("@No_De_Serie", vehiculo.no_de_serie);
-                        insertCommand.Parameters.AddWithValue("@Tipo_De_Combustible", vehiculo.tipo_de_combustible);
-                        insertCommand.Parameters.AddWithValue("@Fecha_De_Alta", vehiculo.fecha_de_alta);
-                        insertCommand.Parameters.AddWithValue("@Fecha_De_Baja", vehiculo.fecha_de_baja);
+                        insertCommand.Parameters.AddWithValue("@descripcion", vehiculo.descripcion);
+                        insertCommand.Parameters.AddWithValue("@no_de_placa", vehiculo.no_de_placa);
+                        insertCommand.Parameters.AddWithValue("@no_motor", vehiculo.no_motor);
+                        insertCommand.Parameters.AddWithValue("@marca", vehiculo.marca);
+                        insertCommand.Parameters.AddWithValue("@modelo", vehiculo.modelo);
+                        insertCommand.Parameters.AddWithValue("@color", vehiculo.color);
+                        insertCommand.Parameters.AddWithValue("@no_de_cilindros", vehiculo.no_de_cilindros);
+                        insertCommand.Parameters.AddWithValue("@rendimiento", vehiculo.rendimiento);
+                        insertCommand.Parameters.AddWithValue("@tipo", vehiculo.tipo);
+                        insertCommand.Parameters.AddWithValue("@no_de_inventario", vehiculo.no_de_inventario);
+                        insertCommand.Parameters.AddWithValue("@area_de_ascripcion", vehiculo.area_de_ascripcion);
+                        insertCommand.Parameters.AddWithValue("@no_de_serie", vehiculo.no_de_serie);
+                        insertCommand.Parameters.AddWithValue("@tipo_de_combustible", vehiculo.tipo_de_combustible);
+                        insertCommand.Parameters.AddWithValue("@fecha_de_alta", vehiculo.fecha_de_alta);
+                        insertCommand.Parameters.AddWithValue("@fecha_de_baja", vehiculo.fecha_de_baja);
 
+                        // Ejecutar la consulta asíncrona
                         await insertCommand.ExecuteNonQueryAsync();
                     }
                 }
             }
+            catch (ArgumentException ex)
+            {
+                // Lanzar excepción con mensaje claro
+                throw new Exception("Error en la validación: " + ex.Message);
+            }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al crear el vehículo: {ex.Message}");
+                // Lanzar excepción genérica
+                throw new Exception("Error al crear el vehículo: " + ex.Message);
             }
         }
+
+
+
 
         // Actualizar un vehículo existente
         public async Task ActualizarAsync(Vehiculos vehiculo)
@@ -182,7 +201,7 @@ namespace AQUA_CORE.Servicios
                     await connection.OpenAsync();
 
                     string updateQuery = @"
-                    UPDATE parque_veicular
+                    UPDATE parque_vehicular
                     SET descripcion = @Descripcion,
                         no_de_placa = @No_De_Placa,
                         no_motor = @No_Motor,
@@ -238,7 +257,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM parque_veicular WHERE Id = @Id";
+                    string deleteQuery = "DELETE FROM parque_vehicular WHERE Id = @Id";
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
                     {
