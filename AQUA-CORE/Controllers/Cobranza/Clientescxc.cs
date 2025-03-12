@@ -28,7 +28,7 @@ namespace AQUA_CORE.Controllers
         // GET: ClientesCxc
         public async Task<IActionResult> Index()
         {
-            var clientes = await _repositoriocxc.ObtenerListadoAsync();
+         var clientes = await _repositoriocxc.ObtenerListadoAsync();
             return View(clientes);
         }
 
