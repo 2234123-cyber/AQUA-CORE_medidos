@@ -1,0 +1,49 @@
+﻿@model AQUA_CORE.Models.rh.Referencia
+
+@{
+    ViewData["Title"] = "Detalles de Referencia";
+    Layout = "~/Views/shared/_LayoutRH.cshtml";
+}
+
+<div style="margin-left:10px;margin-right:10px">
+    <div class="container mt-4">
+        <div class="card shadow-lg">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">Detalles de Referencia</h4>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                  
+                    <dt class="col-sm-3">Tipo</dt>
+                    <dd class="col-sm-9">@Model.tipo</dd>
+
+                    
+                    <dt class="col-sm-3">Nombre</dt>
+                    <dd class="col-sm-9">@Model.nombre</dd>
+
+                    
+                    <dt class="col-sm-3">Edad</dt>
+                    <dd class="col-sm-9">@Model.edad</dd>
+
+                    <dt class="col-sm-3">Telefono</dt>
+                    <dd class="col-sm-9">@Model.Telefono</dd>
+
+                    <dt class="col-sm-3">Dependiente</dt>
+                    <dd class="col-sm-9">@Model.dependiente </dd>
+                </dl>
+
+              
+                <a href="~/Referencias/Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left-circle"></i> Regresar a la lista
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

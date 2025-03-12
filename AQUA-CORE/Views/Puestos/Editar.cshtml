@@ -1,0 +1,89 @@
+﻿@model AQUA_CORE.Models.rh.Puestos
+
+@{
+    ViewData["Title"] = "Editar Puesto";
+    Layout = "~/Views/shared/_LayoutRH.cshtml";
+}
+
+<div style="margin-left:10px;margin-right:10px">
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    <div class="container mt-4">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Editar Puesto</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Editar" method="post">
+                    <div class="row">
+                        <div class="col-md-6">
+
+
+
+                            <div class="mb-3">
+                                <label asp-for="id_empleado" class="form-label fw-bold">Numero del Empleado</label>
+                                <input asp-for="id_empleado" class="form-control" placeholder="Ingrese el numero del Empleado" />
+                                <span asp-validation-for="id_empleado" class="text-danger"></span>
+                            </div>
+                            <!-- Puesto -->
+                            <div class="mb-3">
+                                <label asp-for="puesto" class="form-label fw-bold">Puesto</label>
+                                <input asp-for="puesto" class="form-control" placeholder="Ingrese el numero del puesto" />
+                                <span asp-validation-for="puesto" class="text-danger"></span>
+                            </div>
+
+                            <!-- Fecha de Asignación -->
+                            <div class="mb-3">
+                                <label asp-for="fecha_asignacion" class="form-label fw-bold">Fecha de Asignación</label>
+                                <input asp-for="fecha_asignacion" class="form-control" type="date" />
+                                <span asp-validation-for="fecha_asignacion" class="text-danger"></span>
+                            </div>
+
+                            <!-- Fecha Final -->
+                            <div class="mb-3">
+                                <label asp-for="fecha_final" class="form-label fw-bold">Fecha Final</label>
+                                <input asp-for="fecha_final" class="form-control" type="date" />
+                                <span asp-validation-for="fecha_final" class="text-danger"></span>
+                            </div>
+
+                            <!-- Observación -->
+                            <div class="mb-3">
+                                <label asp-for="observacion" class="form-label fw-bold">Observación</label>
+                                <textarea asp-for="observacion" class="form-control" rows="4" placeholder="Ingrese una observación"></textarea>
+                                <span asp-validation-for="observacion" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <label asp-for="documento" class="control-label">Subir Documento</label>
+                                <input type="file" asp-for="documento" class="form-control" />
+                                <span asp-validation-for="documento" class="text-danger"></span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="d-flex justify-content-end mt-3">
+                        <button type="submit" class="btn btn-primary me-2">
+                            <i class="bi bi-check-circle"></i> Guardar
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+        /*se hace uso de la librería JQuery*/
+    }
+}

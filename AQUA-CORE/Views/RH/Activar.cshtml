@@ -1,0 +1,54 @@
+﻿@model AQUA_CORE.Models.rh.empleados
+
+@{
+    ViewData["Title"] = "Activar Usuario";
+    Layout = "~/Views/shared/_LayoutRH.cshtml";
+}
+
+<div class="container" style="margin-left:10px;margin-right:10px">
+    <div class="card">
+        <div class="card-header">
+            Activar Usuario
+        </div>
+        <div class="card-body">
+            <h4 class="card-title">¿Seguro que deseas Activar al siguiente empleado?</h4>
+            <hr />
+
+         
+         <form asp-action="Activar" method="post">
+      <input type="hidden" asp-for="id_empleado" value="@Model.id_empleado" />
+
+        <div class="form-group">
+              <label>Numero de Empleado:</label>
+             <input type="text" class="form-control" value="@Model.num_empleado" readonly />
+        </div>
+
+         <div class="form-group">
+               <label>Nombre Completo:</label>
+               <input type="text" class="form-control" value="@Model.nombre_completo" readonly />
+         </div>
+
+         <div class="form-group">
+           <label>Correo Electrónico:</label>
+            <input type="email" class="form-control" value="@Model.email" readonly />
+          </div>
+
+          <div class="form-group">
+             <label>Estatus Actual:</label>
+             <input type="text" class="form-control" value="@(Model.estatus ? "Activo" : "Suspendido")" readonly />
+           </div>
+
+            </<div></div>
+                <label>Cambiar estatus:</label>
+                 <select id="estado" name="estado" class="form-control">
+                    <option value="Suspender">Suspender</option>
+                    <option value="Activar">Activar</option>
+                 </select>
+             
+            <br>
+
+            <div class="form-group">
+                <input type="submit" value="Activar Usuario" class="btn btn-success" />
+                  <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+            </div>
+</form>
