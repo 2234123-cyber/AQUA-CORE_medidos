@@ -17,7 +17,8 @@ using AQUA_CORE.Servicios.solicitudes;
 using AQUA_CORE.Servicios.Ventas;
 using AQUA_CORE.Servicios.Comercial;
 using AQUA_CORE.Servicio.Lecturas;
-using AQUA_CORE.servicios;
+using AQUA_CORE.Servicios.RH;
+using AQUA_CORE.Repositories;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -143,7 +144,21 @@ builder.Services.AddTransient<IRepositorioLecturas, RepositorioLecturas>();
 builder.Services.AddTransient<IRepositorioCuotasMedidas, RepositorioCuotasMedidas>();
 builder.Services.AddTransient<IRepositorioCuotasFijas, RepositorioCuotasFijas>();
 builder.Services.AddTransient<IRepositorioAlcantarillado, RepositorioAlcantarillado>();
-builder.Services.AddTransient<IRepositorioVehiculos, RepositorioVehiculos>();
+
+//RH
+builder.Services.AddTransient<IRepositorioEmpleado, RepositorioEmpleado>();
+builder.Services.AddTransient<IRepositorioEstudios, RepositorioEstudios>();
+builder.Services.AddTransient<IRepositorioVacaciones, RepositorioVacaciones>();
+builder.Services.AddTransient<IRepositorioExperiencia, RepositorioExperiencia>();
+builder.Services.AddTransient<IRepositorioCursos, RepositorioCursos>();
+builder.Services.AddTransient<IRepositorioReferencias, RepositorioReferencia>();
+builder.Services.AddTransient<IRepositorioPuestos, RepositorioPuestos>();
+builder.Services.AddTransient<IRepositorioEvaluaciones, RepositorioEvaluaciones>();
+builder.Services.AddTransient<IRepositorioNomina, RepositorioNomina>();
+builder.Services.AddTransient<IRepositorioIncidencias, RepositorioIncidencias>();
+
+builder.Services.AddTransient<IRepositorioClientesCxc, RepositorioClientesCxc>();
+
 
 
 
