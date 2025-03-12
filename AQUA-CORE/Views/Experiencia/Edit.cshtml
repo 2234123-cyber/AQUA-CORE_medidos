@@ -1,0 +1,137 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.Models.rh.Experiencia
+
+    @{
+        ViewData["Title"] = "Editar Experiencia Laboral";
+        Layout = "~/Views/shared/_LayoutRH.cshtml";
+    }
+
+    <div class="card-mt">
+        <div class="card-header">Editar la Experiencia Laboral</div>
+        <div class="card-body">
+            <hr />
+            <div class="row">
+                <div class="col-md-6">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="id_experiencia" />
+
+                        <!-- Empresa -->
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="empresa" class="control-label">Empresa</label>
+                            <input asp-for="empresa" class="form-control" />
+                            <p class="help-block">Editar el nombre de la empresa</p>
+                            <span asp-validation-for="empresa" class="text-danger"></span>
+                        </div>
+
+                        <!-- Puesto -->
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="puesto" class="control-label">Puesto</label>
+                            <input asp-for="puesto" class="form-control" />
+                            <p class="help-block">Editar el puesto desempeñado</p>
+                            <span asp-validation-for="puesto" class="text-danger"></span>
+                        </div>
+
+                        <!-- Fecha de Inicio -->
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="fecha_inicio" class="control-label">Fecha de Inicio</label>
+                            <input asp-for="fecha_inicio" class="form-control" type="date" />
+                            <p class="help-block">Editar la fecha de inicio</p>
+                            <span asp-validation-for="fecha_inicio" class="text-danger"></span>
+                        </div>
+
+                        <!-- Fecha de Fin -->
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="fecha_fin" class="control-label">Fecha de Fin</label>
+                            <input asp-for="fecha_fin" class="form-control" type="date" />
+                            <p class="help-block">Editar la fecha de finalización</p>
+                            <span asp-validation-for="fecha_fin" class="text-danger"></span>
+                        </div>
+
+                        <!-- Descripción -->
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="descripcion" class="control-label">Descripción</label>
+                            <textarea asp-for="descripcion" class="form-control"></textarea>
+                            <p class="help-block">Editar la descripción de las actividades realizadas</p>
+                            <span asp-validation-for="descripcion" class="text-danger"></span>
+                        </div>
+
+                        <!-- Contacto de Referencia -->
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="contacto_referencia" class="control-label">Contacto de Referencia</label>
+                            <input asp-for="contacto_referencia" class="form-control" />
+                            <p class="help-block">Editar el nombre del contacto de referencia</p>
+                            <span asp-validation-for="contacto_referencia" class="text-danger"></span>
+                        </div>
+
+                        <!-- Teléfono de Referencia -->
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="telefono_referencia" class="control-label">Teléfono de Referencia</label>
+                            <input asp-for="telefono_referencia" class="form-control" />
+                            <p class="help-block">Editar el teléfono del contacto de referencia</p>
+                            <span asp-validation-for="telefono_referencia" class="text-danger"></span>
+                        </div>
+
+                        <!-- Email de Referencia -->
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="email_referencia" class="control-label">Email de Referencia</label>
+                            <input asp-for="email_referencia" class="form-control" />
+                            <p class="help-block">Editar el correo electrónico del contacto de referencia</p>
+                            <span asp-validation-for="email_referencia" class="text-danger"></span>
+                        </div>
+
+                        <!-- Tipo de Contrato -->
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="tipo_contrato" class="control-label">Tipo de Contrato</label>
+                            <input asp-for="tipo_contrato" class="form-control" />
+                            <p class="help-block">Editar el tipo de contrato</p>
+                            <span asp-validation-for="tipo_contrato" class="text-danger"></span>
+                        </div>
+
+                        <!-- Motivo de Salida -->
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="motivo_salida" class="control-label">Motivo de Salida</label>
+                            <input asp-for="motivo_salida" class="form-control" />
+                            <p class="help-block">Editar el motivo de salida de la empresa</p>
+                            <span asp-validation-for="motivo_salida" class="text-danger"></span>
+                        </div>
+
+                        <!-- Documento -->
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="documento" class="control-label">Subir Documento</label>
+                            <input type="file" asp-for="documento" class="form-control" />
+                            <span asp-validation-for="documento" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="verificado" name="verificado" @(Model.verificado ? "checked" : "") />
+                            <label class="form-check-label" for="verificado">Verificado</label>
+                        </div>
+
+                        <!-- Observaciones del Jefe -->
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="observaciones_jefe" class="control-label">Observaciones del Jefe</label>
+                            <textarea asp-for="observaciones_jefe" class="form-control"></textarea>
+                            <p class="help-block">Editar las observaciones del jefe sobre la experiencia</p>
+                            <span asp-validation-for="observaciones_jefe" class="text-danger"></span>
+                        </div>
+
+                        <br />
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <input type="submit" value="Guardar" class="btn btn-primary" /> |
+                            <a href="~/Experiencia/Experiencia" class="btn btn-outline-secondary">Regresar a la lista</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

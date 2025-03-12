@@ -1,0 +1,77 @@
+﻿@model AQUA_CORE.Models.rh.Referencia
+
+@{
+    ViewData["Title"] = "Editar Referencia";
+    Layout = "~/Views/shared/_LayoutRH.cshtml";
+}
+
+<div style="margin-left:10px;margin-right:10px">
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    <div class="container mt-4">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Editar Referencia</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input type="hidden" name="id_referencia" id="id_refencia" value="@Model.id_referencia" />
+                            <input type="hidden" name="id_empleado" id="id_empleado" value="@Model.id_empleado" />
+
+                            <select id="tipo" name="tipo" class="form-control">
+                                <option value="">Seleccione una relaciòn</option>
+                                <option value="Hijos">Hijo/a</option>
+                                <option value="Esposo">Esposo/a</option>
+                                <option value="Concubino">Concubino/a</option>
+                                <option value="Padres">Padre/Madre</option>
+                            </select>
+
+                            <!-- Nombre de la Referencia -->
+                            <div class="mb-3">
+                                <label asp-for="nombre" class="form-label fw-bold">Nombre</label>
+                                <input asp-for="nombre" class="form-control" placeholder="Ingrese el nombre de la referencia" />
+                                <span asp-validation-for="nombre" class="text-danger"></span>
+                            </div>
+
+                            <!-- Edad -->
+                            <div class="mb-3">
+                                <label asp-for="edad" class="form-label fw-bold">Edad</label>
+                                <input asp-for="edad" class="form-control" type="number" min="1" placeholder="Ingrese la edad de la referencia" />
+                                <span asp-validation-for="edad" class="text-danger"></span>
+                            </div>
+
+                            <!-- Dependiente -->
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <label asp-for="dependiente" class="control-label">Dependiente</label>
+                                <input asp-for="dependiente" type="checkbox" class="form-check-input" />
+                                <span asp-validation-for="dependiente" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                       
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="d-flex justify-content-end mt-3">
+                        <button type="submit" class="btn btn-primary me-2">
+                            <i class="bi bi-check-circle"></i> Guardar
+                        </button>
+                        <a asp-action="Referencias" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+        /*se hace uso de la librería JQuery*/
+    }
+}

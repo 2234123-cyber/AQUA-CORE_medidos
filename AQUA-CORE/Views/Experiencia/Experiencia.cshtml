@@ -1,0 +1,133 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model IEnumerable<AQUA_CORE.Models.rh.Experiencia>
+
+    @{
+        ViewData["Title"] = "Experiencias";
+        Layout = "~/Views/shared/_LayoutRH.cshtml";
+    }
+
+    <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
+        <div class="card-mt">
+            <div class="card-header">EXPERIENCIAS LABORALES</div>
+            <div class="card-body">
+
+                <p>
+                    <a asp-action="Create" asp-route-id_empleado="@ViewBag.id_empleado" class="btn btn-outline-primary"> Nueva Experiencia Laboral</a>
+                </p>
+
+                <div class="vigma-container">
+                    <table class="table-vigma" width: 100%;>
+                        <thead class="table-dark" width: 100%;>
+                            <tr>
+                                <th>Empresa</th>
+                                <th>Puesto</th>
+                                <th>Fecha Inicio</th>
+                                <th>Fecha Fin</th>
+                                <th>Tipo Contrato</th>
+                                <th>Motivo de Salida</th>
+                                <th>Documento</th>
+                                <th>Observaciones</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.empresa)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.puesto)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.fecha_inicio)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.fecha_fin)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.tipo_contrato)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.motivo_salida)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.documento)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.observaciones_jefe)
+                                    </td>
+                                    <td>
+                                        <a asp-action="Edit" asp-route-id="@item.id_experiencia" class="btn btn-outline-primary">Editar</a> |
+                                        <a asp-action="Details" asp-route-id="@item.id_experiencia" class="btn btn-outline-secondary">Detalles</a> |
+                                        <a asp-action="Delete" asp-route-id="@item.id_experiencia" class="btn btn-outline-danger">Eliminar</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Espera a que el documento esté listo
+    $(document).ready(function () {
+        // Selecciona el botón por su identificador
+        $('#btnCrearNuevo').click(function () {
+            // Redirige a la acción de creación
+            window.location.href = '@Url.Action("Create", "Experiencias")';
+        });
+    });
+</script>
+
+<div>
+    <nav id="pagination" aria-label="Page navigation example">
+        @if (ViewBag.TotalPages > 1)
+        {
+            <ul class="pagination justify-content-center">
+
+                @if (ViewBag.CurrentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link btn btn-outline-primary" href="#" data-page="@((int)ViewBag.CurrentPage - 1)">Regresar</a>
+                    </li>
+                }
+
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(ViewBag.CurrentPage == i ? " active" : "" )">
+                        <a class="page-link" href="#" data-page="@i">@i</a>
+                    </li>
+                }
+
+                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
+                    </li>
+
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
+                    </li>
+                }
+
+            </ul>
+        }
+    </nav>
+</div>
+
+<script>
+    // Manejar clics en los enlaces de paginación
+    document.getElementById("pagination").addEventListener("click", function (e) {
+        if (e.target.tagName === "A") {
+            e.preventDefault();
+            var page = parseInt(e.target.getAttribute("data-page"));
+            window.location.href = "@Url.Action("Experiencias")" + "?page=" + page;
+        }
+    });
+</script>
