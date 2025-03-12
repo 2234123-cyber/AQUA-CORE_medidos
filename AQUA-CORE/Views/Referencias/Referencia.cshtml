@@ -1,4 +1,7 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
     @model IEnumerable<AQUA_CORE.Models.rh.Referencia>
 
     @{
@@ -6,26 +9,25 @@
         Layout = "~/Views/shared/_LayoutRH.cshtml";
     }
 
-    <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
-    <div class="table-vigma-container">
+   
+   
         <div class="card-mt">
             <div class="card-header">REFERENCIAS</div>
             <div class="card-body">
-
-                <p>
+            <div class="mb-3">
                     <a asp-action="Create" asp-route-id_empleado="@ViewBag.id_empleado" class="btn btn-outline-primary">Agregar una Nueva Referencia</a>
-                </p>
+            </<div>
 
-                <div class="vigma-container">
+                    <div class="vigma-container">
                     <table class="table-vigma" width: 100%;>
                         <thead class="table-dark" width: 100%;>
-                        
                             <tr>
                                 <th>TIPO</th>
                                 <th>NOMBRE</th>
                                 <th>EDAD</th>
                                 <th>DEPENDIENTE</th>
-                                
+                                <th>TELEFONO</th>
+                                    <th></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -44,6 +46,10 @@
                                     <td>
                                         @Html.DisplayFor(modelItem => item.dependiente)
                                     </td>
+
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.Telefono)
+                                    </td>
                                     <td>
                                         <a asp-action="Edit" asp-route-id="@item.id_referencia" class="btn btn-outline-primary">Editar</a> |
                                         <a asp-action="Details" asp-route-id="@item.id_referencia" class="btn btn-outline-secondary">Detalles</a> |
@@ -59,16 +65,7 @@
     </div>
 </div>
 
-<script>
-    // Espera a que el documento esté listo
-    $(document).ready(function () {
-        // Selecciona el botón por su identificador
-        $('#btnCrearNuevo').click(function () {
-            // Redirige a la acción de creación
-            window.location.href = '@Url.Action("Create", "Referencia")';
-        });
-    });
-</script>
+
 
 <div>
     <nav id="pagination" aria-label="Page navigation example">

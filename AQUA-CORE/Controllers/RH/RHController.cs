@@ -4,6 +4,7 @@ using AQUA_CORE.Servicios;
 using AQUA_CORE.Servicios.RH;
 using Microsoft.AspNetCore.Mvc;
 using static AQUA_CORE.Controllers.RH.RHController;
+using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 
 namespace AQUA_CORE.Controllers.RH
 {
@@ -176,36 +177,21 @@ namespace AQUA_CORE.Controllers.RH
             return View(empleado);
         }
 
-        
+
         [HttpPost]
-        public async Task<IActionResult> Suspender(int id_empleado, bool estatus)
+        public async Task<IActionResult> Suspender(int id, bool estatus)
         {
-            // Verificar si el empleado existe
-            bool existe = await _repositorioempleado.ExisteEmpleado(id_empleado);
-
-            if (!existe)
+            try
             {
-                return NotFound(); 
+                await _repositorioempleado.Suspender(id);
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return View();
             }
 
-           
-            var empleado = await _repositorioempleado.ObtenerEmpleadoPorId(id_empleado);
-
-            if (empleado == null)
-            {
-                return NotFound(); // Si no se encuentra el empleado, devolver 404
-            }
-
-           
-            empleado.estatus = estatus;
-
-            
-            await _repositorioempleado.ActualizarEmpleado(empleado);
-
-           
-            return RedirectToAction("Index");
         }
-
         public async Task<IActionResult> Activar(int id)
         {
             // Verificar si el empleado existe utilizando el repositorio
@@ -231,34 +217,20 @@ namespace AQUA_CORE.Controllers.RH
 
 
         [HttpPost]
-        public async Task<IActionResult> Activar(int id_empleado, bool estatus)
+        public async Task<IActionResult> Activar(int id, bool estatus)
         {
-            // Verificar si el empleado existe
-            bool existe = await _repositorioempleado.Activar(id_empleado);
-
-            if (!existe)
+            try
             {
-                return NotFound();
+                await _repositorioempleado.Activar(id);
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return View();
             }
 
-
-            var empleado = await _repositorioempleado.ObtenerEmpleadoPorId(id_empleado);
-
-            if (empleado == null)
-            {
-                return NotFound(); // Si no se encuentra el empleado, devolver 404
-            }
-
-
-            empleado.estatus = estatus;
-
-
-            await _repositorioempleado.ActualizarEmpleado(empleado);
-
-
-            return RedirectToAction("Index");
-        }
     }
+}
 }
 
 

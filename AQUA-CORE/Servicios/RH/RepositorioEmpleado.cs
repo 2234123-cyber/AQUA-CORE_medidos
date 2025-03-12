@@ -706,7 +706,7 @@ namespace AQUA_CORE.Servicios.RH
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE empleados SET IDEstadotoma = 5 WHERE id_empleado = @id_empleado";
+                    string updateQuery = @"UPDATE empleados SET estatus = 0  WHERE id_empleado = @id_empleado";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
@@ -717,10 +717,13 @@ namespace AQUA_CORE.Servicios.RH
 
                 }
             }
-            catch (Exception ex) { Console.WriteLine(ex.ToString()); }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error en Activar: {ex.Message}");
+            }
+
             return sehizo;
         }
-
 
         public async Task<bool> Activar(int id_empleado)
         {
@@ -732,21 +735,27 @@ namespace AQUA_CORE.Servicios.RH
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = @"UPDATE empleados SET IDEstadotoma = 4 WHERE id_empleado = @id_empleado";
+                    string updateQuery = @"UPDATE empleados SET estatus = 1 WHERE id_empleado = @id_empleado";
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
                         updateCommand.Parameters.AddWithValue("@id_empleado", id_empleado);
-                        updateCommand.ExecuteNonQuery();
-                        sehizo |= true;
-                    }
 
+                        int rowsAffected = await updateCommand.ExecuteNonQueryAsync();
+
+                        sehizo = rowsAffected > 0; // Solo se marcará como exitoso si al menos una fila fue afectada.
+                    }
                 }
             }
-            catch (Exception ex) { Console.WriteLine(ex.ToString()); }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error en Activar: {ex.Message}");
+            }
+
             return sehizo;
         }
 
-       
+
+
     }
 }

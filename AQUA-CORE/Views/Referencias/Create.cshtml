@@ -28,7 +28,7 @@
                             <option value="Padres">Padre/Madre</option>
                         </select>
 
-                          <div class="form-group" style="margin-bottom: 15px;">
+                        <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="nombre" class="control-label">Nombre Completo</label>
                             <input asp-for="nombre" class="form-control" placeholder="Ingresa el Nombre " />
                             <span asp-validation-for="nombre" class="text-danger"></span>
@@ -40,13 +40,18 @@
                             <span asp-validation-for="edad" class="text-danger"></span>
                         </div>
 
-
+                      
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="dependiente" class="control-label">Dependiente</label>
                             <input asp-for="dependiente" type="checkbox" class="form-check-input" />
                             <span asp-validation-for="dependiente" class="text-danger"></span>
                         </div>
 
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label asp-for="Telefono" class="control-label">Numero de Telefono</label>
+                            <input asp-for="Telefono" class="form-control" placeholder="Ingresa el Numero de Telefono"/>
+                            <span asp-validation-for="Telefono" class="text-danger"></span>
+                        </div>
 
                
                         <br>

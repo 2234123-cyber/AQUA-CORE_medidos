@@ -38,14 +38,17 @@ namespace AQUA_CORE.Servicios.RH
                         tipo,
                         nombre,
                         edad,
-                        dependiente
+                        dependiente,
+                        Telefono
                     ) VALUES (
                         @id_referencia,
                         @id_empleado,
                         @tipo,
                         @nombre,
                         @edad,
-                        @dependiente
+                        @dependiente,
+                        @Telefono
+
                     );";
 
                 using (var command = new MySqlCommand(insertQuery, connection))
@@ -56,6 +59,7 @@ namespace AQUA_CORE.Servicios.RH
                     command.Parameters.AddWithValue("@nombre", referencia.nombre);
                     command.Parameters.AddWithValue("@edad", referencia.edad);
                     command.Parameters.AddWithValue("@dependiente", referencia.dependiente);
+                    command.Parameters.AddWithValue("@Telefono", referencia.Telefono);
 
                     await command.ExecuteNonQueryAsync();
                 }
@@ -77,7 +81,8 @@ namespace AQUA_CORE.Servicios.RH
                         tipo,
                         nombre,
                         edad,
-                        dependiente
+                        dependiente,
+                        Telefono
                     FROM referencias_familiares where id_empleado = @id_empleado
                     ORDER BY nombre;";
 
@@ -96,7 +101,8 @@ namespace AQUA_CORE.Servicios.RH
                                 tipo = reader.GetString("tipo"),
                                 nombre = reader.GetString("nombre"),
                                 edad = reader.GetInt32("edad"),
-                                dependiente = reader.GetBoolean("dependiente")
+                                dependiente = reader.GetBoolean("dependiente"),
+                                Telefono = reader.GetString("Telefono")
                             };
 
                             listaReferencias.Add(referencia);
@@ -123,7 +129,8 @@ namespace AQUA_CORE.Servicios.RH
                         tipo,
                         nombre,
                         edad,
-                        dependiente
+                        dependiente,
+                        Telefono
                     FROM referencias_familiares 
                     WHERE id_referencia = @id_referencia
                    ;";
@@ -143,7 +150,8 @@ namespace AQUA_CORE.Servicios.RH
                                 tipo = reader.GetString("tipo"),
                                 nombre = reader.GetString("nombre"),
                                 edad = reader.GetInt32("edad"),
-                                dependiente = reader.GetBoolean("dependiente")
+                                dependiente = reader.GetBoolean("dependiente"),
+                                Telefono = reader.GetString("Telefono")
                             };
                         }
                     }
@@ -165,7 +173,8 @@ namespace AQUA_CORE.Servicios.RH
                         tipo = @tipo,
                         nombre = @nombre,
                         edad = @edad,
-                        dependiente = @dependiente
+                        dependiente = @dependiente,
+                        Telefono = @Telefono
                     WHERE id_referencia = @id_referencia;";
 
                 using (var command = new MySqlCommand(updateQuery, connection))
@@ -176,6 +185,7 @@ namespace AQUA_CORE.Servicios.RH
                     command.Parameters.AddWithValue("@edad", referencia.edad);
                     command.Parameters.AddWithValue("@dependiente", referencia.dependiente);
                     command.Parameters.AddWithValue("@id_empleado", referencia.id_empleado);
+                    command.Parameters.AddWithValue("@Telefono", referencia.Telefono);
 
                     await command.ExecuteNonQueryAsync();
                 }
@@ -214,7 +224,8 @@ namespace AQUA_CORE.Servicios.RH
                         tipo,
                         nombre,
                         edad,
-                        dependiente
+                        dependiente,
+                        Telefono
             FROM referencias_familiares
             WHERE id_referencia = @id_referencia;
         ";
@@ -235,7 +246,8 @@ namespace AQUA_CORE.Servicios.RH
                                 tipo = reader.GetString("tipo"),
                                 nombre = reader.GetString("nombre"),
                                 edad = reader.GetInt32("edad"),
-                                dependiente = reader.GetBoolean("dependiente")
+                                dependiente = reader.GetBoolean("dependiente"),
+                                 Telefono = reader.GetString("Telefono")
                             };
                         }
                     }

@@ -9,5 +9,6 @@
         public string nombre { get; set; }
         public int edad { get; set; }
         public bool dependiente { get; set; }
+        public string Telefono { get; set; }
     }
 }
