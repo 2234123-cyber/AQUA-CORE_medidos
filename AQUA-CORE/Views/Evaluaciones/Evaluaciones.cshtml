@@ -1,0 +1,94 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    @model IEnumerable<AQUA_CORE.Models.rh.Evaluaciones>
+
+    @{
+        ViewData["Title"] = "Evaluaciones";
+        Layout = "~/Views/shared/_LayoutRH.cshtml";
+    }
+
+    <div class="card-mt">
+        <div class="card-header">Listado de Evaluaciones</div>
+        <div class="card-body">
+            <div class="mb-3">
+                <a asp-action="Create" class="btn btn-success">Agregar Nueva Evaluación</a>
+            </div>
+
+            <div class="vigma-container">
+                <table class="table-vigma" width: 100%;>
+                    <thead class="table-dark" width: 100%;>
+                        <tr>
+
+                        <th>No.Puesto</th>
+                        <th>No.Supervisor</th>
+                        <th>Fecha de Evaluacion</th>
+                        <th>Comentario</th>
+                        <th>Acciones</th>
+                        <th>Calificacion General</th>
+                        <th>Trabajo en Equipo</th>
+                        <th>Responsabilidad</th>
+                        <th>Inovacion</th>
+                        <th>Cadidato en ascenso</th>
+                        <th></th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.id_puesto)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.id_supervisor)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.fecha_evaluacion)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.comentario)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.calificacion_general)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.trabajo_equipo)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.responsabilidad)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.innovacion)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.recomendaciones)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.candidato_ascenso)
+                                </td>
+                            <td>
+                                    <a asp-action="Details" asp-route-id="@item.id_evaluacion" class="btn btn-outline-primary">Detalles</a>
+                                    <a asp-action="Edit" asp-route-id="@item.id_evaluacion" class="btn btn-outline-secondary">Editar</a>
+                                    <a asp-action="Delete" asp-route-id="@item.id_evaluacion" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            
+        </div>
+    </div>
+
+</div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+            <partial name="_ValidationScriptsPartial" />
+        }
+    }
+
