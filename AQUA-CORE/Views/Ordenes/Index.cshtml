@@ -1,10 +1,12 @@
-﻿@model IEnumerable<AQUA_CORE.Models.vordenestrabajo>
+﻿<div style="margin-left:10px;margin-right:10px">
+@model IEnumerable<AQUA_CORE.Models.vordenestrabajo>
 
 @{
     ViewBag.Title = "Listado de Órdenes de Trabajo";
     Layout = "_Layoutordenes"; // Asegúrate de tener un Layout adecuado para órdenes de trabajo
 }
 
+    <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 <div class="table-vigma-container">
     <div class="card-mt">
         <div class="card-header">Órdenes de Trabajo</div>
@@ -15,47 +17,67 @@
                 <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
             </p>
 
-            <div class="vigma-container">
-                <table class="table-vigma" style="width: 100%;">
-                    <thead class="table-dark">
-                        <tr>
-                            <th scope="col" class="th-mb">No</th>
-                            <th scope="col" class="th-mb">Número de Orden</th>
-                            <th scope="col"class="th-mb">Nombre</th>
-                            <th scope="col" class="th-mb">Dirección</th>
-                            <th scope="col" class="th-mb">Cuenta</th>
-                            <th scope="col" class="th-mb">Colonia</th>
-                            <th scope="col" class="th-mb">Fecha</th>
-                                <th scope="col" class="th-mb">Atendio</th>
-                            <th scope="col" class="th-mb">Estatus</th>
-                            
-                            <th>Acciones</th>
+           <div class="vigma-container">
+                <table class="table-vigma" width: 100%;>
+        <thead class="table-dark" width: 100%;>
+             <thead background-color: black;>
+                 <tr>
+                <th scope="col" class="th-mb">
+                                    No
+                </th>
+                <th scope="col" class="th-mb">
+                                    Nombre 
+                </th>
+                <th scope="col" class="th-mb">
+                                    Dirección
+                </th>
+                <th scope="col" class="th-mb">
+                                    Cuenta
+                </th>
+                <th scope="col" class="th-mb">
+                                    Colonia
+                </th>
+                <th scope="col" class="th-mb">
+                                    Fecha
+                </th>
+                <th scope="col" class="th-mb">
+                                    Estatus
+                </th>
+                        <th>Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach (var item in Model)
+                        @if (Model.Any()) // Si hay órdenes de trabajo
                         {
-                            <tr>
-                                <td>@Html.DisplayFor(modelItem => item.id)</td>
-                                <td>@Html.DisplayFor(modelItem => item.NoOrden)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Nombree)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Direccion)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Cuenta)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Colonia)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Fecha)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Status)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Atendio)</td>
-                                <td>
-                                    <a asp-action="Edit" asp-route-id="@item.id" class="btn btn-outline-primary">Editar</a> |
-                                    <a asp-action="EditarResultado" asp-route-id="@item.id" class="btn btn-outline-primary">Editar Resultados</a> |
-                                    <a asp-action="Details" asp-route-id="@item.id" class="btn btn-outline-secondary">Detalles</a> |
-                                    @if (item.Status == "Activo")
-                                    {
-                                        <a asp-action="Suspender" asp-route-id="@item.id" class="btn btn-danger">Cancelar</a>
-                                        <a asp-action="Activar" asp-route-id="@item.id" class="btn btn-success">Aceptar</a>
-                                    }
-                                </td>
-                            </tr>
+                            @foreach (var item in Model)
+                            {
+                                        <tr>
+                                            <td>@Html.DisplayFor(modelItem => item.NoOrden)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.Nombree)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.Direccion)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.Cuenta)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.Colonia)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.Fecha)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.Status)</td>
+                                            <td>@Html.DisplayFor(modelItem => item.Atendio)</td>
+                                            <td>
+                                                <a asp-action="Edit" asp-route-id="@item.id" class="btn btn-outline-primary">Editar</a> 
+                                                <a asp-action="EditarResultado" asp-route-id="@item.id" class="btn btn-outline-primary">Editar Resultados</a> 
+                                                <a asp-action="Details" asp-route-id="@item.id" class="btn btn-outline-secondary">Detalles</a> 
+                                        @if (item.Status?.Trim() == "Activo")
+                                        {
+                                                        <a asp-action="Suspender" asp-route-id="@item.id" class="btn btn-danger">Cancelar</a>
+                                                        <a asp-action="Activar" asp-route-id="@item.id" class="btn btn-success">Aceptar</a>
+                                        }
+                                            </td>
+                                        </tr>
+                            }
+                        }
+                        else
+                        {
+                                <tr>
+                                    <td colspan="9" class="text-center">No hay órdenes de trabajo registradas.</td>
+                                </tr>
                         }
                     </tbody>
                 </table>
@@ -65,34 +87,35 @@
 </div>
 
 <!-- Paginación -->
-<nav aria-label="Page navigation">
-    <ul class="pagination justify-content-center">
-        @if (ViewBag.TotalPages > 1)
-        {
+@if (ViewBag.TotalPages != null && ViewBag.TotalPages > 1)
+{
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
             @if (ViewBag.CurrentPage > 1)
             {
-                <li class="page-item">
-                    <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1 })" aria-label="Previous">
-                        <span aria-hidden="true">&laquo;</span>
-                    </a>
-                </li>
+                        <li class="page-item">
+                            <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1 })" aria-label="Previous">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
             }
 
             @for (int i = 1; i <= ViewBag.TotalPages; i++)
             {
-                <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
-                    <a class="page-link" href="@Url.Action("Index", new { page = i })">@i</a>
-                </li>
+                        <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
+                            <a class="page-link" href="@Url.Action("Index", new { page = i })">@i</a>
+                        </li>
             }
 
             @if (ViewBag.CurrentPage < ViewBag.TotalPages)
             {
-                <li class="page-item">
-                    <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1 })" aria-label="Next">
-                        <span aria-hidden="true">&raquo;</span>
-                    </a>
-                </li>
+                        <li class="page-item">
+                            <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1 })" aria-label="Next">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
             }
-        }
-    </ul>
-</nav>
+            
+            </ul>
+        </nav>
+}

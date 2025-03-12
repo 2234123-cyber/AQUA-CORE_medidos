@@ -9,6 +9,10 @@ using AQUA_CORE.Models;
 using OfficeOpenXml.Style;
 using OfficeOpenXml;
 using AQUA_CORE.Models.solicitudes;
+using System;
+using System.Data;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
+
 
 namespace AQUA_CORE.Servicios
 {
@@ -28,6 +32,7 @@ namespace AQUA_CORE.Servicios
         Task<bool> Suspender(int id);
 
         Task<bool> Activar(int id);
+        
     }
 
     public class RepositorioOrdenes : IRepositorioOrdenes
@@ -171,47 +176,41 @@ namespace AQUA_CORE.Servicios
                         {
                             while (await reader.ReadAsync())
                             {
-                                vordenestrabajo orden = new vordenestrabajo
-                                {
-                                    id = (int)reader["id"],
-                                    NoOrden = (int)reader["NoOrden"],
-                                    Nombree = reader["Nombre"] as string,
-                                    Direccion = reader["Direccion"] as string,
-                                    Cuenta = (int)reader["Cuenta"],
-                                    Colonia = reader["Colonia"] as string,
-                                    Comunidad = reader["Comunidad"] as string,
-                                    Municipio = reader["Municipio"] as string,
-                                    id_brigada = (int)reader["id_brigada"],
-                                    Tarea = reader["Tarea"] as string,
-                                    idProblema = (int)reader["idProblema"],
-                                    id_fuente = (int)reader["id_fuente"],
-                                    id_ubmedidor = (int)reader["id_ubmedidor"],
-                                    id_materialcalle = (int)reader["id_materialcalle"],
-                                    id_materialbanqueta = (int)reader["id_materialbanqueta"],
-                                    id_materialtoma = (int)reader["id_materialtoma"],
-                                    id_departamento = (int)reader["id_departamento"],
-                                    id_marcamedidor = (int)reader["id_marcamedidor"],
-                                    ultFechapago = reader["ultFechapago"] as string,
-                                    MontodeudaActual = reader["MontodeudaActual"] != DBNull.Value ? (decimal)reader["MontodeudaActual"] : 0m,  // Asegúrate de tratarlo como decimal
-                                    Resultado = reader["Resultado"] as string,
-                                    Observacion = reader["Observacion"] as string,
-                                    Fecha = (DateTime)reader["Fecha"],
-                                    FechaEjecucion = (DateTime)reader["Fecha"],
-                                    Esfactibilidad = Convert.ToBoolean((ulong)reader["Esfactibilidad"]),
-                                    Status = reader["Status"] as string,
+                                vordenestrabajo orden = new vordenestrabajo();
 
-                                    // Relaciones con otras tablas
-                                    Nombre = reader["Nombre"] as string,  // c_brigada.NOMBRE
-                                    Concepto = reader["Concepto"] as string,  // conceptos_ordenesservicio.Descripcion
-                                    Nombres = reader["Nombres"] as string,  // c_fuente.NOMBRE
-                                    Medidor = reader["Medidor"] as string,  // c_ub_medidor.descripcion
-                                    Calle = reader["Calle"] as string,  // materialcalle.material
-                                    Banqueta = reader["Banqueta"] as string,  // materialbanqueta.material
-                                    Toma = reader["Toma"] as string,  // materialtoma.material
-                                    Departamento = reader["Departamento"] as string,  // c_departamentos.NombreDepartamento
-                                    Clave_Departamento = reader["Clave_Departamento"] as string,  // c_departamentos.Clave_Departamento
-                                    Descripcion = reader["Descripcion"] as string  // c_marcasmedidor.descripcion
-                                };
+                                orden.id = (int)reader["id"];
+                                orden.NoOrden = (int)reader["NoOrden"];
+                                orden.Nombree = reader["Nombre"] as string;
+                                orden.Direccion = reader["Direccion"] as string;
+                                orden.Cuenta = (int)reader["Cuenta"];
+                                orden.Colonia = reader["Colonia"] as string;
+                                orden.Comunidad = reader["Comunidad"] as string;
+                                orden.Municipio = reader["Municipio"] as string;
+                                orden.id_brigada = (int)reader["id_brigada"];
+                                orden.Tarea = reader["Tarea"] as string;
+                                orden.idProblema = (int)reader["idProblema"];
+                                orden.id_fuente = (int)reader["id_fuente"];
+                                orden.id_ubmedidor = (int)reader["id_ubmedidor"];
+                                orden.id_materialcalle = (int)reader["id_materialcalle"];
+                                orden.id_materialbanqueta = (int)reader["id_materialbanqueta"];
+                                orden.id_materialtoma = (int)reader["id_materialtoma"];
+                                orden.id_departamento = (int)reader["id_departamento"];
+                                orden.id_marcamedidor = (int)reader["id_marcamedidor"];
+                                orden.ultFechapago = reader["ultFechapago"] as string;
+                                orden.MontodeudaActual = (decimal)reader["MontodeudaActual"];
+                                orden.Resultado = reader["Resultado"] as string;
+                                orden.Observacion = reader["Observacion"] as string;
+                                orden.Fecha = (DateTime)reader["Fecha"];
+                                orden.FechaEjecucion = (DateTime)reader["Fecha"];
+                                orden.Esfactibilidad = Convert.ToBoolean(reader["Esfactibilidad"]);
+
+                                orden.Status = reader["Status"] as string;
+                                orden.Banqueta = reader["Banqueta"] as string;  // materialbanqueta.material
+                                orden.Toma = reader["Toma"] as string;  // materialtoma.material
+                                orden.Departamento = reader["Departamento"] as string;  // c_departamentos.NombreDepartamento
+                                orden.Clave_Departamento = reader["Clave_Departamento"] as string;  // c_departamentos.Clave_Departamento
+
+
 
                                 listado.Add(orden);
                             }
@@ -255,7 +254,7 @@ namespace AQUA_CORE.Servicios
                                     NoOrden = (int)reader["NoOrden"],
                                     Nombree = reader["Nombre"] as string,
                                     Direccion = reader["Direccion"] as string,
-                                    Cuenta = (int) reader["Cuenta"],
+                                    Cuenta = (int)reader["Cuenta"],
                                     Colonia = reader["Colonia"] as string,
                                     Comunidad = reader["Comunidad"] as string,
                                     Municipio = reader["Municipio"] as string,
@@ -270,15 +269,16 @@ namespace AQUA_CORE.Servicios
                                     id_departamento = (int)reader["id_departamento"],
                                     id_marcamedidor = (int)reader["id_marcamedidor"],
                                     ultFechapago = reader["ultFechapago"] as string,
-                                    MontodeudaActual = reader["MontodeudaActual"] != DBNull.Value ? (decimal)reader["MontodeudaActual"] : 0m,  // Asegúrate de tratarlo como decimal
+                                    MontodeudaActual = reader["MontodeudaActual"] != DBNull.Value ? (decimal)reader["MontodeudaActual"] : 0m,  // Asegura que sea decimal
                                     Resultado = reader["Resultado"] as string,
                                     Observacion = reader["Observacion"] as string,
                                     Fecha = (DateTime)reader["Fecha"],
                                     FechaEjecucion = (DateTime)reader["Fecha"],
-                                    Esfactibilidad = Convert.ToBoolean((ulong)reader["Esfactibilidad"]),
+                                    Esfactibilidad = reader["Esfactibilidad"] != DBNull.Value && (bool)reader["Esfactibilidad"], // Corrección aquí
                                     Status = reader["Status"] as string,
                                     Atendio = reader["Atendio"] as string,
                                 };
+
                             }
                         }
                     }
