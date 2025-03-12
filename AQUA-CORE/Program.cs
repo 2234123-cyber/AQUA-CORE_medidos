@@ -154,6 +154,8 @@ builder.Services.AddTransient<IRepositorioCursos, RepositorioCursos>();
 builder.Services.AddTransient<IRepositorioReferencias, RepositorioReferencia>();
 builder.Services.AddTransient<IRepositorioPuestos, RepositorioPuestos>();
 builder.Services.AddTransient<IRepositorioEvaluaciones, RepositorioEvaluaciones>();
+builder.Services.AddTransient<IRepositorioNomina, RepositorioNomina>();
+builder.Services.AddTransient<IRepositorioIncidencias, RepositorioIncidencias>();
 
 builder.Services.AddTransient<IRepositorioClientesCxc, RepositorioClientesCxc>();
 

@@ -1,0 +1,53 @@
+﻿@model AQUA_CORE.Models.rh.nomina
+
+@{
+    ViewData["Title"] = "Editar Nómina";
+    Layout = "~/Views/Shared/_LayoutRH.cshtml";
+}
+
+<div style="margin-left:10px; margin-right:10px">
+    <div class="card mt-4">
+        <div class="card-header">
+            <h4>Editar Nómina</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit"  method="post" >
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="IdNomina" />
+
+                <div class="form-group">
+                    <label asp-for="FechaInicial" class="control-label">Fecha Inicial</label>
+                    <input asp-for="FechaInicial" class="form-control" type="date" />
+                    <span asp-validation-for="FechaInicial" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="FechaFinal" class="control-label">Fecha Final</label>
+                    <input asp-for="FechaFinal" class="form-control" type="date" />
+                    <span asp-validation-for="FechaFinal" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Descripcion" class="control-label">Descripción</label>
+                    <input asp-for="Descripcion" class="form-control" placeholder="Descripción de la nómina" />
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="DocumentoAdjunto" class="control-label">Documento Adjunto</label>
+                    <input asp-for="DocumentoAdjunto" type="file" class="form-control" />
+                    <span asp-validation-for="DocumentoAdjunto" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mt-3">
+                    <button type="submit" class="btn btn-primary">Grabar</button>
+                    <a href="~/Nomina/Nomina" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}
