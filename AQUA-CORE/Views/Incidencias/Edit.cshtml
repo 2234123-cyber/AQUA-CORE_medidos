@@ -1,0 +1,131 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    @model AQUA_CORE.Models.rh.Incidencias
+
+    @{
+        ViewData["Title"] = "Editar Incidencia";
+        Layout = "~/Views/shared/_LayoutRH.cshtml";
+    }
+
+    <div class="card-mt">
+        <div class="card-header">Editar Incidencia</div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="IdIncidencia" />
+
+                <!-- ID del Empleado -->
+                <div class="form-group">
+                    <label for="IdEmpleado">ID del Empleado</label>
+                    <input asp-for="IdEmpleado" class="form-control" />
+                    <span asp-validation-for="IdEmpleado" class="text-danger"></span>
+                </div>
+
+                <!-- Tipo de Incidencia -->
+                <div class="form-group">
+                    <label for="TipoIncidencia">Tipo de Incidencia</label>
+                    <input asp-for="TipoIncidencia" class="form-control" />
+                    <span asp-validation-for="TipoIncidencia" class="text-danger"></span>
+                </div>
+
+                <!-- Gravedad -->
+                <div class="form-group">
+                    <label for="Gravedad">Gravedad</label>
+                    <input asp-for="Gravedad" class="form-control" />
+                    <span asp-validation-for="Gravedad" class="text-danger"></span>
+                </div>
+
+                <!-- Descripción -->
+                <div class="form-group">
+                    <label for="Descripcion">Descripción</label>
+                    <textarea asp-for="Descripcion" class="form-control"></textarea>
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+
+                <!-- Fecha de Incidencia -->
+                <div class="form-group">
+                    <label for="FechaIncidencia">Fecha de Incidencia</label>
+                    <input asp-for="FechaIncidencia" class="form-control" type="date" />
+                    <span asp-validation-for="FechaIncidencia" class="text-danger"></span>
+                </div>
+
+                <!-- Fecha de Resolución -->
+                <div class="form-group">
+                    <label for="FechaResolucion">Fecha de Resolución</label>
+                    <input asp-for="FechaResolucion" class="form-control" type="date" />
+                    <span asp-validation-for="FechaResolucion" class="text-danger"></span>
+                </div>
+
+                <!-- Responsable -->
+                <div class="form-group">
+                    <label for="Responsable">Responsable</label>
+                    <input asp-for="Responsable" class="form-control" />
+                    <span asp-validation-for="Responsable" class="text-danger"></span>
+                </div>
+
+                <!-- Acción Tomada -->
+                <div class="form-group">
+                    <label for="AccionTomada">Acción Tomada</label>
+                    <input asp-for="AccionTomada" class="form-control" />
+                    <span asp-validation-for="AccionTomada" class="text-danger"></span>
+                </div>
+
+                <!-- Estado -->
+                <div class="form-group">
+                    <label for="Estado">Estado</label>
+                    <input asp-for="Estado" class="form-control" />
+                    <span asp-validation-for="Estado" class="text-danger"></span>
+                </div>
+
+                <!-- Observaciones -->
+                <div class="form-group">
+                    <label for="Observaciones">Observaciones</label>
+                    <textarea asp-for="Observaciones" class="form-control"></textarea>
+                    <span asp-validation-for="Observaciones" class="text-danger"></span>
+                </div>
+
+                <!-- Documento Adjunto -->
+                <div class="form-group">
+                    <label for="DocumentoAdjunto">Documento Adjunto</label>
+                    <input asp-for="DocumentoAdjunto" class="form-control" />
+                    <span asp-validation-for="DocumentoAdjunto" class="text-danger"></span>
+                </div>
+
+                <!-- Impacto en el Desempeño -->
+                <div class="form-group">
+                    <label for="ImpactoDesempeno">Impacto en el Desempeño</label>
+                    <input asp-for="ImpactoDesempeno" class="form-control" />
+                    <span asp-validation-for="ImpactoDesempeno" class="text-danger"></span>
+                </div>
+
+                <!-- Notas del Comité -->
+                <div class="form-group">
+                    <label for="NotasComite">Notas del Comité</label>
+                    <input asp-for="NotasComite" class="form-control" />
+                    <span asp-validation-for="NotasComite" class="text-danger"></span>
+                </div>
+
+                <!-- Firma del Supervisor -->
+                <div class="form-group">
+                    <label for="FirmaSupervisor">Firma del Supervisor</label>
+                    <input asp-for="FirmaSupervisor" class="form-control" />
+                    <span asp-validation-for="FirmaSupervisor" class="text-danger"></span>
+                </div>
+
+                <!-- Botones -->
+                <button type="submit" class="btn btn-success">Guardar Cambios</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

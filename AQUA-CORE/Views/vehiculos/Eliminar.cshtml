@@ -1,0 +1,38 @@
+﻿@model AQUA_CORE.Models.Vehiculos
+
+<div style="margin-left:10px;margin-right:10px">
+    @{
+        ViewData["Title"] = "Eliminar Vehículo";
+        Layout = "~/Views/shared/Catalogos.cshtml"; // Si tienes un layout compartido
+    }
+
+    <div class="card mt-3">
+        <div class="card-header">Eliminar Vehículo</div>
+        <div class="card-body">
+            <h3>El vehículo con el número de placa <strong>@Model.no_de_placa</strong> ha sido eliminado.</h3>
+
+            <div>
+                <hr />
+                <dl class="row">
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.no_de_placa)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.no_de_placa)
+                    </dd>
+
+                    <dt class="col-sm-2">
+                        @Html.DisplayNameFor(model => model.marca)
+                    </dt>
+                    <dd class="col-sm-10">
+                        @Html.DisplayFor(model => model.marca)
+                    </dd>
+                    <!-- Puedes agregar más detalles sobre el vehículo si lo deseas -->
+                </dl>
+
+                <!-- Redirigir al listado después de eliminar -->
+                <a href="@Url.Action("Index", "Vehiculos")" class="btn btn-outline-secondary">Volver al listado</a>
+            </div>
+        </div>
+    </div>
+</div>
