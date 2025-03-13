@@ -1,0 +1,75 @@
+﻿@model AQUA_CORE.Models.Vehiculos
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Detalles del Vehículo</h1>
+
+    <!-- Tabla de detalles -->
+    <table class="table table-bordered table-striped table-hover mt-4">
+        <tbody>
+            <tr>
+                <th class="font-weight-bold">Número de Placa</th>
+                <td>@Model.no_de_placa</td>
+            </tr>
+            <tr>
+                <th class="font-weight-bold">Número de Motor</th>
+                <td>@Model.no_motor</td>
+            </tr>
+            <tr>
+                <th class="font-weight-bold">Marca</th>
+                <td>@Model.marca</td>
+            </tr>
+            <tr>
+                <th class="font-weight-bold">Modelo</th>
+                <td>@Model.modelo</td>
+            </tr>
+            <tr>
+                <th class="font-weight-bold">Color</th>
+                <td>@Model.color</td>
+            </tr>
+            <tr>
+                <th class="font-weight-bold">Número de Cilindros</th>
+                <td>@Model.no_de_cilindros</td>
+            </tr>
+            <tr>
+                <th class="font-weight-bold">Rendimiento</th>
+                <td>@Model.rendimiento</td>
+            </tr>
+            <tr>
+                <th class="font-weight-bold">Tipo</th>
+                <td>@Model.tipo</td>
+            </tr>
+            <tr>
+                <th class="font-weight-bold">Número de Inventario</th>
+                <td>@Model.no_de_inventario</td>
+            </tr>
+            <tr>
+                <th class="font-weight-bold">Área de Adscripción</th>
+                <td>@Model.area_de_ascripcion</td>
+            </tr>
+            <tr>
+                <th class="font-weight-bold">Número de Serie</th>
+                <td>@Model.no_de_serie</td>
+            </tr>
+            <tr>
+                <th class="font-weight-bold">Tipo de Combustible</th>
+                <td>@Model.tipo_de_combustible</td>
+            </tr>
+            <tr>
+                <th class="font-weight-bold">Fecha de Alta</th>
+                <td>@Model.fecha_de_alta</td>
+            </tr>
+            <tr>
+                <th class="font-weight-bold">Fecha de Baja</th>
+                <td>@Model.fecha_de_baja</td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <!-- Botón de volver -->
+    <div class="text-center mt-3">
+        <a href="@Url.Action("Index", "Vehiculos")" class="btn btn-outline-secondary btn-lg">
+            <i class="fa fa-arrow-left"></i> Volver al listado
+        </a>
+    </div>
+</div>

@@ -1,0 +1,122 @@
+﻿@model AQUA_CORE.Models.Vehiculos
+
+@{
+    ViewData["Title"] = "Crear Vehículo";
+}
+
+<!-- Título -->
+<div class="container mt-5">
+    <h1 class="text-center mb-4">@ViewData["Title"]</h1>
+
+    <form asp-action="Crear" method="post" class="mt-4">
+        <div class="row">
+            <!-- Columna de campos -->
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="no_de_placa" class="control-label">Número de Placa</label>
+                    <input asp-for="no_de_placa" class="form-control" placeholder="Ingrese número de placa" />
+                    <span asp-validation-for="no_de_placa" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="no_motor" class="control-label">Número de Motor</label>
+                    <input asp-for="no_motor" class="form-control" placeholder="Ingrese número de motor" />
+                    <span asp-validation-for="no_motor" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="marca" class="control-label">Marca</label>
+                    <input asp-for="marca" class="form-control" placeholder="Ingrese marca del vehículo" />
+                    <span asp-validation-for="marca" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="modelo" class="control-label">Modelo</label>
+                    <input asp-for="modelo" class="form-control" placeholder="Ingrese modelo del vehículo" />
+                    <span asp-validation-for="modelo" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="color" class="control-label">Color</label>
+                    <input asp-for="color" class="form-control" placeholder="Ingrese color del vehículo" />
+                    <span asp-validation-for="color" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="no_de_cilindros" class="control-label">Número de Cilindros</label>
+                    <input asp-for="no_de_cilindros" class="form-control" type="number" placeholder="Ingrese número de cilindros" />
+                    <span asp-validation-for="no_de_cilindros" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="rendimiento" class="control-label">Rendimiento</label>
+                    <input asp-for="rendimiento" class="form-control" placeholder="Ingrese rendimiento (km/l)" />
+                    <span asp-validation-for="rendimiento" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="tipo" class="control-label">Tipo</label>
+                    <input asp-for="tipo" class="form-control" placeholder="Ingrese tipo de vehículo" />
+                    <span asp-validation-for="tipo" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="no_de_inventario" class="control-label">Número de Inventario</label>
+                    <input asp-for="no_de_inventario" class="form-control" placeholder="Ingrese número de inventario" />
+                    <span asp-validation-for="no_de_inventario" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="area_de_ascripcion" class="control-label">Área de Adscripción</label>
+                    <input asp-for="area_de_ascripcion" class="form-control" placeholder="Ingrese área de adscripción" />
+                    <span asp-validation-for="area_de_ascripcion" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="no_de_serie" class="control-label">Número de Serie</label>
+                    <input asp-for="no_de_serie" class="form-control" placeholder="Ingrese número de serie" />
+                    <span asp-validation-for="no_de_serie" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="tipo_de_combustible" class="control-label">Tipo de Combustible</label>
+                    <input asp-for="tipo_de_combustible" class="form-control" placeholder="Ingrese tipo de combustible" />
+                    <span asp-validation-for="tipo_de_combustible" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="fecha_de_alta" class="control-label">Fecha de Alta</label>
+                    <input asp-for="fecha_de_alta" class="form-control" type="date" />
+                    <span asp-validation-for="fecha_de_alta" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="fecha_de_baja" class="control-label">Fecha de Baja</label>
+                    <input asp-for="fecha_de_baja" class="form-control" type="date" />
+                    <span asp-validation-for="fecha_de_baja" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="descripcion" class="control-label">Descripción</label>
+                    <textarea asp-for="descripcion" class="form-control" rows="4" placeholder="Ingrese una breve descripción del vehículo"></textarea>
+                    <span asp-validation-for="descripcion" class="text-danger"></span>
+                </div>
+
+                <!-- Input oculto para el ID -->
+                <input type="hidden" asp-for="Id" />
+            </div>
+        </div>
+
+        <!-- Botón de acción -->
+        <div class="form-group text-center mt-4">
+            <button type="submit" class="btn btn-warning btn-lg btn-block">Crear Vehículo</button>
+        </div>
+    </form>
+
+    <!-- Botón de volver -->
+    <div class="text-center mt-3">
+        <a href="@Url.Action("Index", "Vehiculos")" class="btn btn-secondary btn-lg">Volver</a>
+    </div>
+</div>
