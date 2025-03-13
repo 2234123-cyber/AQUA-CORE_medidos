@@ -27,8 +27,28 @@
 
     <form asp-action="Create" method="post">
         <div class="row">
+            <!-- Selección de Cliente -->
             <div class="form-group mb-3">
-                <label asp-for="IdConceptos" class="control-label">Selecciona el concepto</label>
+                <label asp-for="IDCliente" class="control-label">Selecciona el Cliente</label>
+               <select asp-for="IDCliente" class="form-control">
+                    @if (ViewBag.Clientes != null && ViewBag.Clientes.Count > 0)
+                    {
+                         @foreach (AQUA_CORE.Models.Clientes.Cliente item in ViewBag.Clientes)
+                        {
+                            <option value="@item.IDCliente">@item.Empresa</option>
+                        }
+                    }
+                    else
+                    {
+                        <option value="">No hay clientes disponibles</option>
+                    }
+                </select>
+                <span asp-validation-for="IDCliente" class="text-danger"></span>
+            </div>
+
+      
+            <div class="form-group mb-3">
+                <label asp-for="IdConceptos" class="control-label">Selecciona el Concepto</label>
                 <select asp-for="IdConceptos" class="form-control">
                     @if (ViewBag.Conceptos != null && ViewBag.Conceptos.Count > 0)
                     {
@@ -45,27 +65,51 @@
                 <span asp-validation-for="IdConceptos" class="text-danger"></span>
             </div>
 
+        
             <div class="col-md-6 mb-3">
                 <label asp-for="Subtotal" class="form-label">Ingresa el Monto</label>
                 <input type="number" class="form-control" asp-for="Subtotal" required oninput="calcularIVA()" />
             </div>
 
+      
             <div class="col-md-6 mb-3">
                 <label asp-for="IVA" class="form-label">IVA (16%)</label>
                 <input type="number" class="form-control" asp-for="IVA" readonly />
             </div>
 
+         
             <div class="col-md-6 mb-3">
                 <label asp-for="Total" class="form-label">Total</label>
                 <input type="number" class="form-control" asp-for="Total" readonly />
             </div>
+
+          
+            <div class="col-md-6 mb-3">
+                <label asp-for="subtotalresta" class="form-label">Subtotal Restante</label>
+                <input type="number" class="form-control" asp-for="subtotalresta" readonly />
+            </div>
+
+         
+            <div class="col-md-6 mb-3">
+                <label asp-for="ivaresta" class="form-label">IVA Restante</label>
+                <input type="number" class="form-control" asp-for="ivaresta" readonly />
+            </div>
+
+       
+            <div class="col-md-6 mb-3">
+                <label asp-for="totalresta" class="form-label">Total Restante</label>
+                <input type="number" class="form-control" asp-for="totalresta" readonly />
+            </div>
+
         </div>
 
+   
         <div class="form-group mb-4">
             <button type="submit" class="btn btn-primary btn-block">Crear Cargo</button>
         </div>
     </form>
 
+  
     <div class="mt-4 text-center">
         <a href="@Url.Action("Index", "ClientesCxc")" class="btn btn-secondary">Volver al listado</a>
     </div>
@@ -73,17 +117,23 @@
 
 @section Scripts {
     <script>
-        function calcularIVA() {
-            var subtotal = parseFloat(document.getElementById("Subtotal").value) || 0;
-            var iva = subtotal * 0.16;
-            var total = subtotal + iva;
+       function calcularIVA() {
+    var subtotal = parseFloat(document.getElementById("Subtotal").value) || 0;
+    var iva = subtotal * 0.16;
+    var total = subtotal + iva;
 
-            document.getElementById("IVA").value = iva.toFixed(2);
-            document.getElementById("Total").value = total.toFixed(2);
-        }
+    document.getElementById("IVA").value = iva.toFixed(2);
+    document.getElementById("Total").value = total.toFixed(2);
 
-        window.onload = function () {
-            calcularIVA();
-        };
+
+    document.getElementById("subtotalresta").value = subtotal.toFixed(2);
+    document.getElementById("ivaresta").value = iva.toFixed(2);
+    document.getElementById("totalresta").value = total.toFixed(2);
+}
+
+window.onload = function () {
+    calcularIVA();
+};
+
     </script>
 }
