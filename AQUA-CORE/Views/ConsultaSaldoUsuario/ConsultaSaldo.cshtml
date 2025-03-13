@@ -1,4 +1,4 @@
-﻿@model IEnumerable<AQUA_CORE.Models.Padron.VUsuario> 
+﻿@model AQUA_CORE.Models.Padron.VUsuario
 
 @{
     ViewData["Title"] = "Consulta de Saldo";
@@ -15,8 +15,20 @@
     <button type="submit" class="btn btn-primary">Consultar</button>
 </form>
 
-@if (Model != null && Model.Any())
+@if (Model != null)
 {
+    <p>Saldo a pagar: <strong>@Model.total.ToString("C")</strong></p>
+
+    <!-- Botón de pago, solo se muestra si hay saldo positivo -->
+    @if (Model.total > 0)
+    {
+        <form method="post" asp-action="Pago" asp-controller="ConsultaSaldoUsuario">
+            <input type="hidden" name="cuenta" value="@Model.cuenta" />
+            <input type="hidden" name="monto" value="@Model.total" />
+            <button type="submit" class="btn btn-success">Pagar</button>
+        </form>
+    }
+
     <div class="mt-4">
         <h4>Información del Usuario</h4>
         <table class="table table-striped">
@@ -28,15 +40,14 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach (var usuario in Model)
-                {
-                    string direccion = "Comunidad " + usuario.Comunidad + ", calle " + usuario.calle + ", Asentamiento " + usuario.NombreAsentamiento + ", estado" + usuario.Estado;
-                    <tr>
-                        <td>@usuario.NOMBRE</td>
-                        <td>@direccion</td>
-                        <td>$@usuario.total</td>
-                    </tr>
+                @{
+                    string direccion = "Comunidad " + Model.Comunidad + ", calle " + Model.calle + ", Asentamiento " + Model.NombreAsentamiento + ", Estado " + Model.Estado;
                 }
+                <tr>
+                    <td>@Model.NOMBRE</td>
+                    <td>@direccion</td>
+                    <td>$@Model.total</td>
+                </tr>
             </tbody>
         </table>
     </div>
