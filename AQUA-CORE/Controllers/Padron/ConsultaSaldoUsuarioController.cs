@@ -19,7 +19,7 @@ namespace AQUA_CORE.Controllers.Padron
         // Método para consultar saldo
         public async Task<IActionResult> ConsultaSaldo(int cuenta = 0)
         {
-            var usuario = await _repositorioVUsuario.ObtenerDetalleVporcuenta(cuenta);
+            var usuario = await _repositorioVUsuario.ObtenerDetalleVporcuentaAsync(cuenta);
             return View(usuario);
         }
 

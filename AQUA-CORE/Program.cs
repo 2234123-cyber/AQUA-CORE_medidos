@@ -132,7 +132,7 @@ builder.Services.AddTransient<IRepositorioBitacora, RepositorioBitacora>();
 builder.Services.AddTransient<IRepositorioMotivosRechazo, RepositorioMotivoRechazo>();
 builder.Services.AddTransient<IRepositorioC_cajas,RepositorioC_cajas>();
 builder.Services.AddTransient<IRepositorioc_estadosordenes, Repositorioc_estadosordenes>();
-builder.Services.AddTransient<IRepositorioVUsuario, RepositorioVUsuario>();
+
 builder.Services.AddTransient<IRepositorioCarritoV, RepositorioCarritoV>();
 builder.Services.AddTransient<IRepositorioDetpedido, RepositorioDetpedido>();
 builder.Services.AddTransient<IRepositorioEncPedido, RepositorioEncpedido>();
@@ -157,8 +157,15 @@ builder.Services.AddTransient<IRepositorioEvaluaciones, RepositorioEvaluaciones>
 builder.Services.AddTransient<IRepositorioNomina, RepositorioNomina>();
 builder.Services.AddTransient<IRepositorioIncidencias, RepositorioIncidencias>();
 
+
+//COBRANZA
 builder.Services.AddTransient<IRepositorioClientesCxc, RepositorioClientesCxc>();
 
+
+
+//VEHICULOS
+
+builder.Services.AddTransient<IRepositorioVehiculos, RepositorioVehiculos>();
 
 
 

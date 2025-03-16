@@ -174,7 +174,7 @@
     const usuarios = [
     @foreach (Usuario item in ViewBag.Usuarios)
     {
-        @Html.Raw($"{{ id: {item.IDUsuario}, cuenta: '{item.cuenta}', nombre: '{item.NOMBRE}' }},")
+        @Html.Raw($"{{ id: {item.IDUsuario}, cuenta: '{item.Cuenta}', nombre: '{item.Nombre}' }},")
     }
         ];
 

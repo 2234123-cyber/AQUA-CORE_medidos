@@ -111,7 +111,7 @@ namespace AQUA_CORE.Controllers.Padron
             // Filtra la lista de contratos según el valor de búsqueda
             var contrato = string.IsNullOrEmpty(searchstring)
                 ? await _repositorioUsuario.ObtenerListadov()
-                : await _repositorioUsuario.ObtenerListadovxconcepto(searchstring);
+                : await _repositorioUsuario.ObtenerListadovxnombre(searchstring);
 
             // Paginación: selecciona los elementos para la página actual
             var elementosPaginados = contrato.Skip((page - 1) * pageSize).Take(pageSize).ToList();
@@ -171,8 +171,8 @@ namespace AQUA_CORE.Controllers.Padron
 
             Usuario nuevaListaContrato = new Usuario();
 
-            nuevaListaContrato.latitud = empresa.latitud;
-            nuevaListaContrato.longitud = empresa.longitud;
+            nuevaListaContrato.Latitud = empresa.latitud;
+            nuevaListaContrato.Longitud = empresa.longitud;
 
             return View(nuevaListaContrato);
         }
@@ -183,7 +183,7 @@ namespace AQUA_CORE.Controllers.Padron
         {
             contrato.IDEstadotoma = 1;
 
-            await _repositorioUsuario.CrearAsync(contrato);
+            await _repositorioUsuario.CrearUsuario(contrato);
 
             return RedirectToAction("Index");
         }
@@ -192,7 +192,7 @@ namespace AQUA_CORE.Controllers.Padron
         {
             try
             {
-                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(id);
+                var usuario = await _repositorioUsuario.ObtenerDetalleVAsync(id);
 
                 if (usuario == null)
                 {
@@ -204,7 +204,7 @@ namespace AQUA_CORE.Controllers.Padron
                 Pedirnombre pedir = new Pedirnombre
                 {
                     Id = id,
-                    Nombre = usuario.NOMBRE
+                    Nombre = usuario.Nombre
                 };
 
                 return View(pedir);
@@ -245,10 +245,10 @@ namespace AQUA_CORE.Controllers.Padron
                 // Registrar en bitácora
                 bitacora bit = new bitacora
                 {
-                    Concepto = $"Modifica el nombre. Antes: {usuario.NOMBRE} Ahora: {cambio.Nombre}",
+                    Concepto = $"Modifica el nombre. Antes: {usuario.Nombre} Ahora: {cambio.Nombre}",
                     Fecha = DateTime.Now,
                     Evento = "Cambio de Nombre",
-                    cuenta = usuario.cuenta,
+                    cuenta = usuario.Cuenta,
                     Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
                     Motivo = cambio.Motivo,
 
@@ -353,7 +353,7 @@ namespace AQUA_CORE.Controllers.Padron
                     Concepto = $"Modifica el medidor. nomedidor: {usuariomed.nodemedidor} Ahora: {cambio.nodemedidor}",
                     Fecha = DateTime.Now,
                     Evento = "Cambio de Medidor",
-                    cuenta = usuario.cuenta,
+                    cuenta = usuario.Cuenta,
                     Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
                     Motivo = _Motivo
                 };
@@ -522,7 +522,7 @@ namespace AQUA_CORE.Controllers.Padron
             // contrato.IDEstadotoma = 1;
 
             // Modificar los datos del contrato
-            await _repositorioUsuario.ModificarAsync(contrato);
+            await _repositorioUsuario.ActualizarUsuario(contrato);
 
             // Redirigir al índice después de la modificación
             return RedirectToAction("Index");
@@ -652,7 +652,7 @@ namespace AQUA_CORE.Controllers.Padron
 
             try
             {
-                await _repositorioUsuario.EliminarAsync(id);
+                await _repositorioUsuario.EliminarUsuario(id);
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
@@ -800,7 +800,7 @@ namespace AQUA_CORE.Controllers.Padron
 
 
                     table.AddCell(new Cell().Add(new Paragraph(Usuario.IDUsuario.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                    table.AddCell(new Cell().Add(new Paragraph(Usuario.NOMBRE.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(Usuario.Nombre.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(Usuario.NombreAsentamiento).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(Usuario.Comunidad).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(Usuario.Fecha.ToShortDateString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
@@ -857,7 +857,7 @@ namespace AQUA_CORE.Controllers.Padron
             try
             {
                 var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
-                var contrato = await _repositorioUsuario.ObtenerListado();
+                var contrato = await _repositorioUsuario.ObtenerListadov();
                 var stream = await _repositorioUsuario.GenerarCatalogoExcelAsync(contrato, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_ListadoContrato.xlsx");
@@ -942,7 +942,7 @@ namespace AQUA_CORE.Controllers.Padron
                     Concepto = $"Modifica el estado. Antes: {usuario.EstadoToma} Ahora: Baja Definitiva",
                     Fecha = DateTime.Now,
                     Evento = "Cambio de status",
-                    cuenta = usuario.cuenta,
+                    cuenta = usuario.Cuenta,
                     Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
                     Motivo = cambio.motivo,
 
@@ -1016,7 +1016,7 @@ namespace AQUA_CORE.Controllers.Padron
                     Concepto = $"Modifica el estado. Antes: {usuario.EstadoToma} Ahora: Suspendido",
                     Fecha = DateTime.Now,
                     Evento = "Cambio de status",
-                    cuenta = usuario.cuenta,
+                    cuenta = usuario.Cuenta,
                     Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
                     Motivo = cambio.Motivo,
 
@@ -1054,7 +1054,7 @@ namespace AQUA_CORE.Controllers.Padron
                 Activar activarModel = new Activar
                 {
                     id = id,
-                    Cuenta = usuario.cuenta,
+                    Cuenta = usuario.Cuenta,
                     MOTIVO = string.Empty 
                 };
 
@@ -1090,7 +1090,7 @@ namespace AQUA_CORE.Controllers.Padron
                             Concepto = $"Modifica el Estado. Antes: {usuario.EstadoToma} Ahora: Funcionando ",
                             Fecha = DateTime.Now,
                             Evento = "Activar",
-                            cuenta = usuario.cuenta,
+                            cuenta = usuario.Cuenta,
                             Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
                             Motivo = model.MOTIVO,
 
@@ -1128,7 +1128,7 @@ namespace AQUA_CORE.Controllers.Padron
                 var usuario = await _repositorioUsuario.ObtenerDetalleAsync(id);
 
                 var descuentos = await _repositorioDescuentos.ObtenerListado();  
-                var odescuento = await _repositorioDescuentos.ObtenerDetalleAsync(usuario.IDdescuento); 
+                var odescuento = await _repositorioDescuentos.ObtenerDetalleAsync(usuario.IDDescuento); 
                 var descripcion = odescuento.xDescrip;
 
                 ViewBag.Descuentos = descuentos;
@@ -1138,7 +1138,7 @@ namespace AQUA_CORE.Controllers.Padron
                 {
                     Id = id,
                     Motivo = string.Empty,
-                    Iddescuento = usuario.IDdescuento,
+                    Iddescuento = usuario.IDDescuento,
                    
 
                 };
@@ -1167,7 +1167,7 @@ namespace AQUA_CORE.Controllers.Padron
                 var tenia = await _repositorioDescuentos.ObtenerDetalleAsync(usuario.IDUsuario);
                 var tiene = await _repositorioDescuentos.ObtenerDetalleAsync(descuento.Iddescuento);
 
-                usuario.IDdescuento = descuento.Iddescuento;
+                usuario.IDDescuento = descuento.Iddescuento;
 
                 await _repositorioUsuario.Descuento(usuario.IDUsuario, descuento.Iddescuento);
                 // Registrar en la bitácora
@@ -1249,7 +1249,7 @@ namespace AQUA_CORE.Controllers.Padron
                     Concepto = $"Modifica el estado. Antes: {usuario.EstadoToma} Ahora: Baja Temporal",
                     Fecha = DateTime.Now,
                     Evento = "Cambio de status",
-                    cuenta = usuario.cuenta,
+                    cuenta = usuario.Cuenta,
                     Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
                     Motivo = cambio.motivo,
 
@@ -1323,7 +1323,7 @@ namespace AQUA_CORE.Controllers.Padron
             if (ModelState.IsValid)
             {
                 // Obtener las solicitudes basadas en el intervalo de fechas
-                List<VUsuario> usuario = (List<VUsuario>)await _repositorioUsuario.ObtenerUsuarioPorFecha(intervalo.Fechainicio, intervalo.Fechafinal);
+                List<VUsuario> usuario = (List<VUsuario>)await _repositorioUsuario.ObtenerListadovfechas(intervalo.Fechainicio, intervalo.Fechafinal);
 
                 string TITULODELFILTRO = "FECHA DE INICIO: " + intervalo.Fechainicio.ToShortDateString() + "  FECHA FINAL: " + intervalo.Fechafinal.ToShortDateString() + " ESTADO:ALTA";
                 // Generar el archivo PDF y retornarlo para su descarga
