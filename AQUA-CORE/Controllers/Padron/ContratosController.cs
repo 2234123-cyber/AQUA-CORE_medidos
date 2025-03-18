@@ -110,10 +110,10 @@ namespace AQUA_CORE.Controllers.Padron
             // Obtener datos del usuario
             var datosUsuario = await _repositorioUsuario.ObtenerDetalleVAsync(IDUsuario);
 
-            var datUsuario = await _repositorioUsuario.ObtenerDetalleAsync(IDUsuario);
+//            var datUsuario = await _repositorioUsuario.ObtenerDetalleAsync(IDUsuario);
 
             // Nombre del archivo temporal
-            string nombreArchivo = $"Contrato_{datosUsuario.cuenta}.pdf";
+            string nombreArchivo = $"Contrato_{datosUsuario.Cuenta}.pdf";
             string rutaArchivo = Path.Combine(Path.GetTempPath(), nombreArchivo);
 
             // Crear el PDF
@@ -129,9 +129,9 @@ namespace AQUA_CORE.Controllers.Padron
 
                 // Información del usuario
                 document.Add(new Paragraph("\nInformación del Usuario:").SetFontSize(8).SetBold());
-                document.Add(new Paragraph($"Cuenta: {datosUsuario.cuenta}").SetFontSize(8));
-                document.Add(new Paragraph($"Nombre: {datosUsuario.NOMBRE}").SetFontSize(8));
-                document.Add(new Paragraph($"Domicilio: {datosUsuario.calle} {datosUsuario.numext} {datosUsuario.numint} {datosUsuario.Comunidad}").SetFontSize(9));
+                document.Add(new Paragraph($"Cuenta: {datosUsuario.Cuenta}").SetFontSize(8));
+                document.Add(new Paragraph($"Nombre: {datosUsuario.Nombre}").SetFontSize(8));
+                document.Add(new Paragraph($"Domicilio: {datosUsuario.Calle} {datosUsuario.NumExt} {datosUsuario.NumInt} {datosUsuario.Comunidad}").SetFontSize(9));
 
                 document.Add(new Paragraph($"CONTRATO QUE CELEBRAN POR UNA PARTE {datosOrganismo.NombreEmpresa} {datosUsuario.IDMunicipio},{datosUsuario.IDEstado} REPRESENTADA POR {datosOrganismo.NombreDirectorComercial} Y A QUIEN EN LO SUCESIVO SE DENOMINARA “LA COMISION” Y POR LA OTRA EL C. GRUPO DE ZORRO ABARROTERO, S DE R.L. DE C.V. QUIEN EN LO SUCESIVO SE DENOMINARA “EL USUARIO” Y QUE PRESENTA \r\nLA SIGUIENTE ESCRITURA Y CUYO OBJETO SERA EL SUMINISTRO DE AGUA POTABLE DE ACUERDO A LO SEÑALADO POR LOS ARTICULOS 1,2,3,22,30,32,82,83,84,105,109, 115, 124, 126, 141 Y 164 DE LA LEY ESTATAL DE AGUA POTABLE Y ALCANTARILLADO, Y AL TENOR DE LAS").SetFontSize(8).SetTextAlignment(TextAlignment.JUSTIFIED));
 
@@ -352,7 +352,7 @@ namespace AQUA_CORE.Controllers.Padron
             var datosUsuario = await _repositorioUsuario.ObtenerDetalleVAsync(IDUsuario);
 
             // Nombre del archivo temporal
-            string nombreArchivo = $"Contrato_{datosUsuario.cuenta}.pdf";
+            string nombreArchivo = $"Contrato_{datosUsuario.Cuenta}.pdf";
             string rutaArchivo = Path.Combine(Path.GetTempPath(), nombreArchivo);
 
             // Crear el PDF
@@ -378,8 +378,8 @@ namespace AQUA_CORE.Controllers.Padron
                     .SetBold()
                     .SetTextAlignment(TextAlignment.CENTER));
                 document.Add(new Paragraph($"Contrato No. {datosUsuario.Toma}").SetFontSize(12));
-                document.Add(new Paragraph($"Nombre del Solicitante: {datosUsuario.NOMBRE}").SetFontSize(12));
-                document.Add(new Paragraph($"Domicilio : {datosUsuario.calle}").SetFontSize(12));
+                document.Add(new Paragraph($"Nombre del Solicitante: {datosUsuario.Nombre}").SetFontSize(12));
+                document.Add(new Paragraph($"Domicilio : {datosUsuario.Calle} {datosUsuario.NumExt} {datosUsuario.NumInt} ").SetFontSize(12));
 
 
                 document.Add(new Paragraph("\nDatos de la Toma de Agua:")
@@ -388,7 +388,7 @@ namespace AQUA_CORE.Controllers.Padron
                    .SetTextAlignment(TextAlignment.CENTER));
                 document.Add(new Paragraph($"Municipio. {datosUsuario.IDMunicipio} Localidad. {datosUsuario.IDComunidad}").SetFontSize(12));
                 document.Add(new Paragraph($"Calle: {datosUsuario.IDCalle}").SetFontSize(12));
-                document.Add(new Paragraph($"Entre la calle de. {datosUsuario.calle} y la calle. {datosUsuario.calle}").SetFontSize(12));
+               // document.Add(new Paragraph($"Entre la calle de. {datosUsuario.Calle} y la calle. {datosUsuario.Calle}").SetFontSize(12));
                 document.Add(new Paragraph("\nDatos de la Toma de Agua:").SetFontSize(14).SetBold());
                 document.Add(new Paragraph($"Municipio. {datosUsuario.IDMunicipio} Localidad. {datosUsuario.IDComunidad}").SetFontSize(12));
 
@@ -424,7 +424,7 @@ namespace AQUA_CORE.Controllers.Padron
             var datosUsuario = await _repositorioUsuario.ObtenerDetalleVAsync(IDUsuario);
 
             // Nombre del archivo temporal
-            string nombreArchivo = $"Contrato_{datosUsuario.cuenta}.pdf";
+            string nombreArchivo = $"Contrato_{datosUsuario.Cuenta}.pdf";
             string rutaArchivo = Path.Combine(Path.GetTempPath(), nombreArchivo);
 
             // Crear el PDF
@@ -450,8 +450,8 @@ namespace AQUA_CORE.Controllers.Padron
                     .SetBold()
                     .SetTextAlignment(TextAlignment.CENTER));
                 document.Add(new Paragraph($"Contrato No. {datosUsuario.Toma}").SetFontSize(12));
-                document.Add(new Paragraph($"Nombre del Solicitante: {datosUsuario.NOMBRE}").SetFontSize(12));
-                document.Add(new Paragraph($"Domicilio : {datosUsuario.calle}").SetFontSize(12));
+                document.Add(new Paragraph($"Nombre del Solicitante: {datosUsuario.Nombre}").SetFontSize(12));
+                document.Add(new Paragraph($"Domicilio :  {datosUsuario.Calle} {datosUsuario.NumExt} {datosUsuario.NumInt} ,{datosUsuario.NombreAsentamiento}  ").SetFontSize(12));
 
 
                 document.Add(new Paragraph("\nDatos de la Toma de Agua:")
@@ -460,7 +460,7 @@ namespace AQUA_CORE.Controllers.Padron
                    .SetTextAlignment(TextAlignment.CENTER));
                 document.Add(new Paragraph($"Municipio. {datosUsuario.IDMunicipio} Localidad. {datosUsuario.IDComunidad}").SetFontSize(12));
                 document.Add(new Paragraph($"Calle: {datosUsuario.IDCalle}").SetFontSize(12));
-                document.Add(new Paragraph($"Entre la calle de. {datosUsuario.calle} y la calle. {datosUsuario.calle}").SetFontSize(12));
+                //document.Add(new Paragraph($"Entre la calle de. {datosUsuario.calle} y la calle. {datosUsuario.calle}").SetFontSize(12));
 
 
                 document.Add(new Paragraph("\n\nCon base en el Articulo No. 33 fracción I, II y III de la Ley del Agua y Alcantarillado del Estado de Hidalgo, a partir del mes de ___ del año ___\r\nMe comprometo a cumplir con una la cuota mensual vigente de: $_____\r\n(___________), correspondiente al 50% del pago normal por concepto de mantenimiento de la red de distribución en tanto no haga uso del servicio de agua potable de la toma cuyo número de contrato es el anteriormente mencionado. De igual manera me doy por enterado que de hacer uso del servicio sin previo aviso a este Organismo CAAMPAO, me haré acreedor a las sanciones y multas correspondientes al artículo No. 91, 92, 93 y 94 de la citada Ley.\r\nNota: La CAAMPAO realizará revisiones domiciliarias periódicas").SetFontSize(12));
@@ -598,10 +598,10 @@ namespace AQUA_CORE.Controllers.Padron
             // Obtener datos del usuario
             var datosUsuario = await _repositorioUsuario.ObtenerDetalleVAsync(IDUsuario);
 
-            var datUsuario = await _repositorioUsuario.ObtenerDetalleAsync(IDUsuario);
+          //  var datUsuario = await _repositorioUsuario.ObtenerDetalleAsync(IDUsuario);
 
             // Nombre del archivo temporal
-            string nombreArchivo = $"Contrato_{datosUsuario.cuenta}.pdf";
+            string nombreArchivo = $"Contrato_{datosUsuario.Cuenta}.pdf";
             string rutaArchivo = Path.Combine(Path.GetTempPath(), nombreArchivo);
 
             // Crear el PDF
@@ -617,9 +617,9 @@ namespace AQUA_CORE.Controllers.Padron
 
                 // Información del usuario
                 document.Add(new Paragraph("\nInformación del Usuario:").SetFontSize(8).SetBold());
-                document.Add(new Paragraph($"Cuenta: {datosUsuario.cuenta}").SetFontSize(8));
-                document.Add(new Paragraph($"Nombre: {datosUsuario.NOMBRE}").SetFontSize(8));
-                document.Add(new Paragraph($"Domicilio: {datosUsuario.calle} {datosUsuario.numext} {datosUsuario.numint} {datosUsuario.Comunidad}").SetFontSize(9));
+                document.Add(new Paragraph($"Cuenta: {datosUsuario.Cuenta}").SetFontSize(8));
+                document.Add(new Paragraph($"Nombre: {datosUsuario.Nombre}").SetFontSize(8));
+                document.Add(new Paragraph($"Domicilio: {datosUsuario.Calle} {datosUsuario.NumExt} {datosUsuario.NumInt},{datosUsuario.NombreAsentamiento}, {datosUsuario.Comunidad}").SetFontSize(9));
 
                 document.Add(new Paragraph($"CONTRATO QUE CELEBRAN POR UNA PARTE {datosOrganismo.NombreEmpresa} {datosUsuario.IDMunicipio},{datosUsuario.IDEstado} REPRESENTADA POR {datosOrganismo.NombreDirectorComercial} Y A QUIEN EN LO SUCESIVO SE DENOMINARA “LA COMISION” Y POR LA OTRA EL C. GRUPO DE ZORRO ABARROTERO, S DE R.L. DE C.V. QUIEN EN LO SUCESIVO SE DENOMINARA “EL USUARIO” Y QUE PRESENTA \r\nLA SIGUIENTE ESCRITURA Y CUYO OBJETO SERA EL SUMINISTRO DE AGUA POTABLE DE ACUERDO A LO SEÑALADO POR LOS ARTICULOS 1,2,3,22,30,32,82,83,84,105,109, 115, 124, 126, 141 Y 164 DE LA LEY ESTATAL DE AGUA POTABLE Y ALCANTARILLADO, Y AL TENOR DE LAS").SetFontSize(8).SetTextAlignment(TextAlignment.JUSTIFIED));
 
@@ -742,7 +742,7 @@ namespace AQUA_CORE.Controllers.Padron
             var datosUsuario = await _repositorioUsuario.ObtenerDetalleVAsync(IDUsuario);
 
             // Nombre del archivo temporal
-            string nombreArchivo = $"Contrato_{datosUsuario.cuenta}.pdf";
+            string nombreArchivo = $"Contrato_{datosUsuario.Cuenta}.pdf";
             string rutaArchivo = Path.Combine(Path.GetTempPath(), nombreArchivo);
 
             // Crear el PDF
@@ -768,7 +768,7 @@ namespace AQUA_CORE.Controllers.Padron
                 document.Add(new Paragraph($" QUIEN SUSCRIBE, ING. ALDO DAVID PEREZ CEDILLO, JEFE DEL ÁREA COMERCIAL DE LA COMISIÓN DE AGUA Y ALCANTARILLADO DEL MUNICIPIO DE PROGRESO DE ÁLVARO OBREGÓN HIDALGO. \r\n").SetFontSize(12));
                 document.Add(new Paragraph($"").SetFontSize(14).SetBold());
                 document.Add(new Paragraph($"").SetFontSize(14).SetBold());
-                document.Add(new Paragraph($"DESPUES DE REVISAR EL INMUEBLE 175, A NOMBRE DE {datosUsuario.NOMBRE}, UBICADO {datosUsuario.numext} {datosUsuario.numint} {datosUsuario.Comunidad},{datosUsuario.C_CodigoPostal}  HIDALGO, EL MENCIONADO CONTRATO SE ENCUENTRA AL CORRIENTE Y CUBIERTA LA TOTALIDAD DEL PAGO POR SERVICIO DE AGUA POTABLE asta la fecha {datosUsuario.Fecha}.\r\n").SetFontSize(12));
+                document.Add(new Paragraph($"DESPUES DE REVISAR EL INMUEBLE 175, A NOMBRE DE {datosUsuario.Nombre}, UBICADO {datosUsuario.Calle} {datosUsuario.NumExt} {datosUsuario.NumInt} {datosUsuario.Comunidad},{datosUsuario.Cp}  HIDALGO, EL MENCIONADO CONTRATO SE ENCUENTRA AL CORRIENTE Y CUBIERTA LA TOTALIDAD DEL PAGO POR SERVICIO DE AGUA POTABLE asta la fecha {datosUsuario.Fecha}.\r\n").SetFontSize(12));
                 document.Add(new Paragraph($"").SetFontSize(14).SetBold());
                 document.Add(new Paragraph($"").SetFontSize(14));
                 document.Add(new Paragraph($"SE EXTIENDE LA PRESENTE CONSTANCIA DE NO ADEUDO A LOS 17 DIAS {datosUsuario.Fecha}; PARA LOS FINES LEGALES QUE AL INTERESADO CONVENGA EN PROGRESO DE OBREGÓN HIDALGO.\r\n").SetFontSize(12));

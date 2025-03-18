@@ -31,7 +31,7 @@
 <div style="display: flex; justify-content: space-between; align-items: center; font-weight: bold; margin-bottom: 15px; width: 100%;">
     <!-- Esto no debe estar aquí -->
     <div style="flex-grow: 1; text-align: center;">
-        Nombre: <span style="color: green;">@Model.NOMBRE</span>
+        Nombre: <span style="color: green;">@Model.Nombre</span>
     </div>
 </div>
 <table style="width: 100%; table-layout: fixed; border-spacing: 0;">
@@ -106,7 +106,7 @@
                                         <a asp-action="cambiomedidor" id="cammcammedidor" asp-route-id="@Model.IDUsuario" class="btn btn-darks star-btn circle-btn">cambio de medidor </a>
                                         <a asp-action="Descuento" id="Descuento" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Descuento</a>
 
-                                        <a asp-action="Bitacora" id="Bitacora" asp-route-id="@Model.cuenta" class="btn btn-outline-primary">Agregar a bitacora </a>
+                                        <a asp-action="Bitacora" id="Bitacora" asp-route-id="@Model.Cuenta" class="btn btn-outline-primary">Agregar a bitacora </a>
                                     </p>
                                     <div class="row">
 
@@ -119,11 +119,11 @@
                                                 <div class="card-body">
                                                     <div class="row mb-3">
                                                         <div class="col-md-4"><strong>Nombre:</strong></div>
-                                                        <div class="col-md-8">@Model.NOMBRE</div>
+                                                        <div class="col-md-8">@Model.Nombre</div>
                                                     </div>
                                                     <div class="row mb-3">
                                                         <div class="col-md-4"><strong>Cuenta:</strong></div>
-                                                        <div class="col-md-8">@Model.cuenta</div>
+                                                        <div class="col-md-8">@Model.Cuenta</div>
                                                     </div>
                                                     <div class="row mb-3">
                                                         <div class="col-md-4"><strong>Giro:</strong></div>
@@ -146,7 +146,7 @@
                                                 <div class="card-body">
                                                     <div class="row mb-3">
                                                         <div class="col-md-4"><strong>Email:</strong></div>
-                                                        <div class="col-md-8">@Model.email</div>
+                                                        <div class="col-md-8">@Model.Email</div>
                                                     </div>
                                                     <div class="row mb-3">
                                                         <div class="col-md-4"><strong>Contraseña:</strong></div>
@@ -215,12 +215,12 @@
                                                 <div class="card-body">
                                                     <div class="row mb-3">
                                                         <div class="col-md-4"><strong>Referencias:</strong></div>
-                                                        <div class="col-md-8">@Model.referencias</div>
+                                                        <div class="col-md-8">@Model.Referencias</div>
                                                     </div>
 
                                                     <div class="row mb-3">
                                                         <div class="col-md-4"><strong>Pregunta Secreta:</strong></div>
-                                                        <div class="col-md-8">@Model.pregsect</div>
+                                                        <div class="col-md-8">@Model.Pregsect</div>
                                                     </div>
                                                     <div class="row mb-3">
                                                         <div class="col-md-4"><strong>Material Calle:</strong></div>
@@ -236,7 +236,7 @@
                                                     </div>
                                                     <div class="row mb-3">
                                                         <div class="col-md-4"><strong>Alto consumidor:</strong></div>
-                                                        <div class="col-md-8">@Model.altoconsumidor</div>
+                                                        <div class="col-md-8">@Model.AltoConsumidor</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -440,8 +440,8 @@
     var marker;
 
     function initMap() {
-        var latitud = @Model.latitud;
-        var longitud = @Model.longitud;
+        var latitud = @Model.Latitud;
+        var longitud = @Model.Longitud;
         var ubicacion = { lat: latitud, lng: longitud }; // Ciudad de México como ejemplo
 
        // var url = "https://maps.googleapis.com/maps/api/js?key=" + ViewBag.googlemapapikey + "&callback=initMap";

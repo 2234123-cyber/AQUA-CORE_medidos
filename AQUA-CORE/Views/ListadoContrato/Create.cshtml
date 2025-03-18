@@ -54,14 +54,14 @@
                 <!-- Campos Generales -->
                 <div class="mb-3">
                     <label for="cuenta" class="form-label">Cuenta</label>
-                    <input asp-for="cuenta" class="form-control" />
-                    <span asp-validation-for="cuenta" class="text-danger"></span>
+                    <input asp-for="Cuenta" class="form-control" />
+                                    <span asp-validation-for="Cuenta" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
                     <label for="NOMBRE" class="form-label">Nombre</label>
-                    <input asp-for="NOMBRE" class="form-control" required/>
-                    <span asp-validation-for="NOMBRE" class="text-danger"></span>
+                    <input asp-for="Nombre" class="form-control" required/>
+                                    <span asp-validation-for="Nombre" class="text-danger"></span>
                 </div>
 
                 <!-- Dirección -->
@@ -274,9 +274,9 @@
 
                 <!-- Referencias, Teléfonos, Email -->
                 <div class="mb-3">
-                    <label asp-for="referencias" class="form-label"></label>
-                    <input asp-for="referencias" class="form-control"  required/>
-                    <span asp-validation-for="referencias" class="text-danger"></span>
+                    <label asp-for="Referencias" class="form-label"></label>
+                    <input asp-for="Referencias" class="form-control"  required/>
+                    <span asp-validation-for="Referencias" class="text-danger"></span>
                 </div>
                 <div class="row">
                     <div class="col-md-6 mb-3">
@@ -292,26 +292,26 @@
                 </div>
 
                 <div class="mb-3">
-                    <label asp-for="email" class="form-label"></label>
-                    <input asp-for="email" class="form-control" />
-                    <span asp-validation-for="email" class="text-danger"></span>
+                    <label asp-for="Email" class="form-label"></label>
+                                    <input asp-for="Email" class="form-control" />
+                                    <span asp-validation-for="Email" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
-                    <label asp-for="password" class="form-label"></label>
-                    <input asp-for="password" type="password" class="form-control" />
-                    <span asp-validation-for="password" class="text-danger"></span>
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" type="password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
                 </div>
                 <div class="row">
                 <div class="col-md-6 mb-3">
-                    <label asp-for="pregsect" class="form-label"></label>
-                    <input asp-for="pregsect" class="form-control" />
-                    <span asp-validation-for="pregsect" class="text-danger"></span>
+                    <label asp-for="Pregsect" class="form-label"></label>
+                                        <input asp-for="Pregsect" class="form-control" />
+                                        <span asp-validation-for="Pregsect" class="text-danger"></span>
                 </div>
                 <div class="col-md-6 mb-3">
-                    <label asp-for="ressect" class="form-label"></label>
-                    <input asp-for="ressect" class="form-control" />
-                    <span asp-validation-for="ressect" class="text-danger"></span>
+                    <label asp-for="Ressect" class="form-label"></label>
+                    <input asp-for="Ressect" class="form-control" />
+                    <span asp-validation-for="Ressect" class="text-danger"></span>
                 </div>
                 </div>
                 
@@ -372,7 +372,7 @@
         var marker;
 
         function initMap() {
-            var ubicacion = { lat: @Model.latitud, lng: @Model.longitud }; // Ciudad de México como ejemplo
+            var ubicacion = { lat: @Model.Latitud, lng: @Model.Longitud }; // Ciudad de México como ejemplo
 
             // Crear el mapa
             map = new google.maps.Map(document.getElementById('map'),

@@ -9,27 +9,42 @@ using System;
 using Microsoft.Extensions.Logging;
 using System.Collections.Generic;
 using AQUA_CORE.Models.Clientes;
+using iText.Kernel.Geom;
 
 namespace AQUA_CORE.Controllers
 {
     public class ClientesCxcController : Controller
     {
         private readonly IRepositorioClientesCxc _repositoriocxc;
+        private readonly IRepositorioCliente _repositorioclientes;
         private readonly IRepositorioConceptos _repositorioconceptos;
         private readonly ILogger<ClientesCxcController> _logger;
-
-        public ClientesCxcController(IRepositorioClientesCxc repoclientes, IRepositorioConceptos conceptos, ILogger<ClientesCxcController> logger)
+        private const int PageSize = 10;
+        public ClientesCxcController(IRepositorioClientesCxc repoclientes, IRepositorioConceptos conceptos, ILogger<ClientesCxcController> logger, IRepositorioCliente clientes)
         {
             _repositoriocxc = repoclientes;
             _repositorioconceptos = conceptos;
             _logger = logger;
+            _repositorioclientes = clientes;
         }
 
         // GET: ClientesCxc
-        public async Task<IActionResult> Index()
+
+        public async Task<IActionResult> Index(int page = 1)
         {
-         var clientes = await _repositoriocxc.ObtenerListadoAsync();
-            return View(clientes);
+            int pageSize = 20; 
+            var clientes = await _repositoriocxc.ObtenerVClientesCxcAsync();
+
+            // Paginación
+            var totalItems = clientes.Count();
+            var totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
+
+            var currentPageItems = clientes.Skip((page - 1) * pageSize).Take(pageSize);
+
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalPages = totalPages;
+
+            return View(currentPageItems);
         }
 
         // GET: ClientesCxc/Create
@@ -37,28 +52,27 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
-                var concept = (await _repositorioconceptos.ObtenerListado()).ToList();
+                var conceptos = (await _repositorioconceptos.ObtenerListado()).ToList();
+                var clientes = await _repositorioclientes.ObtenerListado();
 
-                if (concept == null || !concept.Any())
+                ViewBag.Conceptos = conceptos.Select(e => new SelectListItem
                 {
-                    ViewBag.ErrorMessage = "No hay conceptos disponibles. Verifique los datos.";
-                    _logger.LogWarning("No hay conceptos en la base de datos.");
-                }
+                    Value = e.Id_Concepto.ToString(),
+                    Text = e.Descripcion
+                }).ToList();
 
-                ViewBag.Conceptos = concept?.Any() ?? false
-                    ? concept.Select(e => new SelectListItem
-                    {
-                        Value = e.Id_Concepto.ToString(),
-                        Text = e.Descripcion
-                    }).ToList()
-                    : new List<SelectListItem>();
+                ViewBag.Clientes = clientes.Select(c => new SelectListItem
+                {
+                    Value = c.IDCliente.ToString(),
+                    Text = c.Empresa
+                }).ToList();
 
                 return View();
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al cargar los Conceptos.");
-                ViewBag.ErrorMessage = $"Error al cargar los Conceptos: {ex.Message}";
+                _logger.LogError(ex, "Error al cargar los datos de creación.");
+                ViewBag.ErrorMessage = "Error al cargar los datos.";
                 return View("Error");
             }
         }
@@ -70,44 +84,43 @@ namespace AQUA_CORE.Controllers
         {
             try
             {
+                modeloclientecxc.subtotalresta = modeloclientecxc.Subtotal;
+                modeloclientecxc.ivaresta = modeloclientecxc.IVA;
+                modeloclientecxc.totalresta = modeloclientecxc.Total;
+
                 if (!ModelState.IsValid)
                 {
-                    _logger.LogWarning("Errores en el modelo: " + string.Join(", ", ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage)));
+                    var conceptos = (await _repositorioconceptos.ObtenerListado()).ToList();
+                    var clientes = (await _repositorioclientes.ObtenerListado()).ToList();
 
-                    var concept = (await _repositorioconceptos.ObtenerListado()).ToList();
-                    ViewBag.Conceptos = concept?.Any() ?? false
-                        ? concept.Select(e => new SelectListItem
-                        {
-                            Value = e.Id_Concepto.ToString(),
-                            Text = e.Descripcion
-                        }).ToList()
-                        : new List<SelectListItem>();
+                    ViewBag.Conceptos = conceptos.Select(e => new SelectListItem
+                    {
+                        Value = e.Id_Concepto.ToString(),
+                        Text = e.Descripcion
+                    }).ToList();
+
+                    ViewBag.Clientes = clientes.Select(c => new SelectListItem
+                    {
+                        Value = c.IDCliente.ToString(),
+                        Text = c.Empresa
+                    }).ToList();
 
                     return View(modeloclientecxc);
                 }
 
                 await _repositoriocxc.CrearAsync(modeloclientecxc);
-                _logger.LogInformation("Datos insertados correctamente");
-
                 return RedirectToAction("Index");
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error al insertar datos en Crear");
-                ModelState.AddModelError(string.Empty, $"Ocurrió un error al insertar los datos. Error: {ex.Message}");
-
-                var concept = (await _repositorioconceptos.ObtenerListado()).ToList();
-                ViewBag.Conceptos = concept?.Any() ?? false
-                    ? concept.Select(e => new SelectListItem
-                    {
-                        Value = e.Id_Concepto.ToString(),
-                        Text = e.Descripcion
-                    }).ToList()
-                    : new List<SelectListItem>();
-
+                _logger.LogError(ex, "Error al insertar datos.");
+                ModelState.AddModelError("", "Ocurrió un error al insertar los datos.");
                 return View(modeloclientecxc);
             }
         }
+
+
+
 
         [HttpGet]
         public async Task<IActionResult> Edit(int idCliente)

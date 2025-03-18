@@ -292,7 +292,7 @@ namespace AQUA_CORE.Controllers.Compras
 
             try
             {
-                var usuario = await _repositoriousuario.ObtenerDetalleAsync(id);
+                var usuario = await _repositoriousuario.ObtenerUsuarioPorId(id);
                 if (usuario == null)
                 {
                     return NotFound("Usuario no encontrado.");
