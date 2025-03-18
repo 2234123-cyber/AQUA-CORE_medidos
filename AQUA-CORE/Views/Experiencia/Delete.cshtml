@@ -10,5 +10,5 @@
 <form asp-action="Delete" method="post">
     <input type="hidden" name="id_experiencia" value="@Model.id_experiencia" />
     <button type="submit" class="btn btn-danger">Eliminar</button>
-    <a href="@Url.Action("Experiencia", new { id = Model.id_empleado })" class="btn btn-secondary">Cancelar</a>
+    <a href="@Url.Action("Detalles", "RH", new { id = Model.id_empleado })" class="btn btn-secondary">Cancelar</a>
 </form>

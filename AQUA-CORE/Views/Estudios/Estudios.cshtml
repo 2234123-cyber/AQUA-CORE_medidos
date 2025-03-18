@@ -1,10 +1,6 @@
-﻿<div style="margin-left:10px;margin-right:10px">
+﻿  <div style="margin-left:10px;margin-right:10px">
     @model IEnumerable<AQUA_CORE.Models.rh.Estudios>
 
-    @{
-        ViewData["Title"] = "Estudios";
-        Layout = "~/Views/shared/_LayoutRH.cshtml";
-    }
 
     <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
     <div class="table-vigma-container">
@@ -73,9 +69,9 @@
                                             @Html.DisplayFor(modelItem => item.observaciones)
                                         </td>
                                         <td>
-                                            <a asp-action="Edit" asp-route-id="@item.id_estudio" class="btn btn-outline-primary">Editar</a> |
-                                            <a asp-action="Details" asp-route-id="@item.id_estudio" class="btn btn-outline-secondary">Detalles</a>
-                                            <a asp-action="Delete" asp-route-id="@item.id_estudio" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                                            <a asp-action="Edit" asp-controller= "Estudios"asp-route-id="@item.id_estudio" class="btn btn-outline-primary">Editar</a> |
+                                            <a asp-action="Details" asp-controller="Estudios" asp-route-id="@item.id_estudio" class="btn btn-outline-secondary">Detalles</a>
+                                            <a asp-action="Delete" asp-controller="Estudios"  asp-route-id="@item.id_estudio" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                                         </td>
                                     </tr>
                                 }
@@ -88,6 +84,17 @@
 </div>
 
 
+
+<script>
+    // Espera a que el documento esté listo
+    $(document).ready(function () {
+        // Selecciona el botón por su identificador
+        $('#btnCrearNuevo').click(function () {
+            // Redirige a la acción de creación
+            window.location.href = '@Url.Action("Create", "Estudios")';
+        });
+    });
+</script>
 
 <div>
     <nav id="pagination" aria-label="Page navigation example">
@@ -125,13 +132,4 @@
     </nav>
 </div>
 
-<script>
-    // Manejar clics en los enlaces de paginación
-    document.getElementById("pagination").addEventListener("click", function (e) {
-        if (e.target.tagName === "A") {
-            e.preventDefault();
-            var page = parseInt(e.target.getAttribute("data-page"));
-            window.location.href = "@Url.Action("Estudios")" + "?page=" + page;
-        }
-    });
-</script>
+

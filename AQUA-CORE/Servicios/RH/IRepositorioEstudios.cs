@@ -216,19 +216,19 @@ id_estudio,
                         {
                             Estudios estudio = new Estudios
                             {
-                                id_estudio = reader.GetInt32("id_estudio"),
-                                id_empleado = reader.GetInt32("id_empleado"),
-                                institucion = reader["institucion"].ToString(),
-                                tipo_estudio = reader["tipo_estudio"].ToString(),
-                                carrera = reader["carrera"].ToString(),
-                                grado_obtenido = reader["grado_obtenido"].ToString(),
-                                fecha_inicio = reader.GetDateTime("fecha_inicio"),
-                                fecha_fin = reader.GetDateTime("fecha_fin"),
-                                titulado = reader.GetBoolean("titulado"),
-                                num_cedula = reader["num_cedula"].ToString(),
-                                promedio = reader.GetDecimal("promedio"),
-                                documento = reader.IsDBNull(reader.GetOrdinal("documento")) ? null : reader.GetString("documento"),
-                                observaciones = reader.GetString("observaciones")
+                                id_estudio = (int)reader["id_estudio"],
+                                id_empleado = (int)reader["id_empleado"],
+                                institucion = (string)reader["institucion"],
+                                tipo_estudio = (string)reader["tipo_estudio"],
+                                carrera = (string)reader["carrera"],
+                                grado_obtenido = (string)reader["grado_obtenido"],
+                                fecha_inicio = (DateTime)reader["fecha_inicio"],
+                                fecha_fin = (DateTime)reader["fecha_fin"],
+                                titulado = (bool)reader["titulado"],
+                                num_cedula = (string)reader["num_cedula"],
+                                promedio = (decimal)reader["promedio"],
+                                documento = (string)reader["documento"],
+                                observaciones = (string)reader["observaciones"]
                             
                         };
 
@@ -264,7 +264,7 @@ id_estudio,
 
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
-                await connection.OpenAsync();
+                 await connection.OpenAsync();
 
                 // Consulta SQL para obtener los detalles del curso
                 string query = @"

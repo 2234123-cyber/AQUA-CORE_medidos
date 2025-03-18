@@ -1,11 +1,7 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
     @model IEnumerable<AQUA_CORE.Models.rh.Cursos>
 
-    @{
-        ViewData["Title"] = "Cursos";
-        Layout = "~/Views/shared/_LayoutRH.cshtml";
-    }
-
+  
     <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
     <div class="table-vigma-container">
         <div class="card-mt">
@@ -61,9 +57,9 @@
                                             @Html.DisplayFor(modelItem => item.descripcion)
                                         </td>
                                         <td>
-                                            <a asp-action="Edit" asp-route-id="@item.id_curso" class="btn btn-outline-primary">Editar</a> |
-                                            <a asp-action="Details" asp-route-id="@item.id_curso" class="btn btn-outline-secondary">Detalles</a> |
-                                            <a asp-action="Delete" asp-route-id="@item.id_curso" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
+                                            <a asp-action="Edit" asp-controller="Cursos" asp-route-id="@item.id_curso" class="btn btn-outline-primary">Editar</a> |
+                                            <a asp-action="Details" asp-controller="Cursos" asp-route-id="@item.id_curso" class="btn btn-outline-secondary">Detalles</a> |
+                                            <a asp-action="Delete" asp-controller="Cursos" asp-route-id="@item.id_curso" class="btn btn-outline-danger" margin-right: 30px;>Eliminar</a>
                                         </td>
                                     </tr>
                                 }

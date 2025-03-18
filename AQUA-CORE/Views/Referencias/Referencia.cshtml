@@ -4,11 +4,6 @@
 
     @model IEnumerable<AQUA_CORE.Models.rh.Referencia>
 
-    @{
-        ViewData["Title"] = "Referencias";
-        Layout = "~/Views/shared/_LayoutRH.cshtml";
-    }
-
    
    
         <div class="card-mt">
@@ -51,9 +46,9 @@
                                         @Html.DisplayFor(modelItem => item.Telefono)
                                     </td>
                                     <td>
-                                        <a asp-action="Edit" asp-route-id="@item.id_referencia" class="btn btn-outline-primary">Editar</a> |
-                                        <a asp-action="Details" asp-route-id="@item.id_referencia" class="btn btn-outline-secondary">Detalles</a> |
-                                        <a asp-action="Delete" asp-route-id="@item.id_referencia" class="btn btn-outline-danger">Eliminar</a>
+                                            <a asp-action="Edit" asp-controller="Referencias" asp-route-id="@item.id_referencia" class="btn btn-outline-primary">Editar</a> |
+                                            <a asp-action="Details" asp-controller="Referencias" asp-route-id="@item.id_referencia" class="btn btn-outline-secondary">Detalles</a> |
+                                            <a asp-action="Delete" asp-controller="Referencias" asp-route-id="@item.id_referencia" class="btn btn-outline-danger">Eliminar</a>
                                     </td>
                                 </tr>
                             }
