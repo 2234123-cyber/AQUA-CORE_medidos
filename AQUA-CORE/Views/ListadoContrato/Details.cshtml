@@ -34,31 +34,11 @@
         Nombre: <span style="color: green;">@Model.Nombre</span>
     </div>
 </div>
-<<<<<<< HEAD
+
 <table style="width: 100%; table-layout: fixed; border-spacing: 0;">
     <tr>
         <td style="width: 20%; vertical-align: top; background-color: white; padding-right: 20px;">
-            <div style="text-align: center;">
-                <!-- Botón 1 -->
-                <a asp-action="ContratoAgua" asp-controller="Contratos" id="ContratoAgua" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Imprimir contrato Agua</a> |
-              
-
-
-
-                 <a asp-action="ContratoNom" asp-controller="Contratos" id="ContratoNom" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Imprimir Cambio de Nombre</a> |
-
-                <!-- Botón 4 -->
-                <a asp-action="Contratonoadeudo" asp-controller="Contratos" id="Contratonoadeudo" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">IMPRIMER  CONSTANCIA DE NO ADEUDO</a> |
-
-                <!-- Botón 5 -->
-                <a asp-action="BajaTemporal" asp-controller="Contratos" id="BajaTemporal" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Imprimir Baja Temporal</a> |
-
-                <!-- Botón 6 -->
-                <a asp-action="BajaDefinitiva" asp-controller="Contratos" id="BajaDefinitiva" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">Imprimir Baja Definitiva</a> |
-
-                <!-- Botón 7 -->
-                <a asp-action="consultabitacora" asp-controller="contartos" id="Bitacora" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary">consultar bitacora </a> |
-            </div>
+           
         </td>
 
 
@@ -95,18 +75,7 @@
                 <div class="tab-pane fade show active" id="datos-generales" role="tabpanel" aria-labelledby="tab-datos-generales">
 
                     <div class="container mt-5">
-                        <p>
-    <a asp-action="PedirNom" id="PedirNom" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Nombre</a> |
-    <a asp-action="CambioTarifa" id="CambioTarifa" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambio de tarifa</a>
-                    <a asp-action="Quitar" id="Quitar" asp-route-id="@Model.IDUsuario" class="btn btn-warning star-btn circle-btn">Suspender</a>
-                    <a asp-action="Acti" asp-route-id="@Model.IDUsuario" class="btn btn-success star-btn circle-btn">Conectar</a>
-                    <a asp-action="BajaTemporal" asp-route-id="@Model.IDUsuario" class="btn btn-info star-btn circle-btn">Baja Temporal</a>
-    <a asp-action="Baja"  asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Baja Definitiva</a> 
-    <a asp-action="Acti" asp-route-id="@Model.IDUsuario" class="btn btn-dark star-btn circle-btn">Activar Cuenta</a>
-    <a asp-action="cambiomedidor" id="cammcammedidor" asp-route-id="@Model.IDUsuario" class="btn btn-darks star-btn circle-btn">cambio de medidor </a>
-     <a asp-action="Descuento" id="Descuento" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Descuento</a>
-      <a asp-action="Bitacora" id="Bitacora" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">agreagr a bitacora </a>
- </p>
+                       
             <div class="row">
                     <table>
                         <tr>
