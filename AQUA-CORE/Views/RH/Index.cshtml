@@ -41,7 +41,7 @@
                     <th>Teléfono</th>
                     <th>Estatus</th>
                     <th class="text-center">Acciones</th>
-                    <th class="text-center">Información Complementaria</th>
+                    
                 </tr>
             </thead>
             <tbody>
@@ -78,12 +78,7 @@
                         <a href="@Url.Action("Curriculo", "RH", new { id = empleado.id_empleado })" class="btn btn-success btn-sm me-1">Curriculo</a>
                             
                         </td>
-                        <td class="text-center">
-                            <a href="@Url.Action("Experiencia", "Experiencia", new { id = empleado.id_empleado })" class="btn btn-secondary btn-sm me-1">Experiencia</a>
-                            <a href="@Url.Action("Estudios", "Estudios", new { id = empleado.id_empleado })" class="btn btn-success btn-sm me-1">Estudios</a>
-                            <a href="@Url.Action("Cursos", "Cursos", new { id = empleado.id_empleado })" class="btn btn-info btn-sm me-1">Cursos</a>
-                            <a href="@Url.Action("Referencia", "Referencias", new { id = empleado.id_empleado })" class="btn btn-dark btn-sm">Referencias</a>
-                        </td>
+                       
                     </tr>
                 }
             </tbody>

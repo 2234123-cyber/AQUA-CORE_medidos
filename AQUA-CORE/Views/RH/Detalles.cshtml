@@ -1,119 +1,191 @@
-﻿<div style="margin-left:10px;margin-right:10px">
-    @model AQUA_CORE.Models.rh.empleados
+﻿@model AQUA_CORE.Models.rh.DetallesEmpleadoViewModel
+@{
+    ViewData["Title"] = "Detalles";
+    Layout = "~/Views/shared/_LayoutRH.cshtml";
 
-    @{
-        ViewData["Title"] = "Detalles";
-        Layout = "~/Views/shared/_LayoutRH.cshtml";
+}
 
-    }
+<div class="card mt-4">
+    <div class="card-header">
+        <h1>Detalles del Empleado</h1>
+    </div>
+    <div class="card-body">
 
-    <div class="card mt-4">
-        <div class="card-header">
-            <h1>Detalles del Empleado</h1>
+        <!-- Datos Personales -->
+      
+     
+        <div class="d-flex align-items-center">
+            <span class="fw-bold me-2">Número de Empleado:</span>
+            <span class="me-4">@Html.DisplayFor(model => model.Empleado.num_empleado)</span>
+
+            <span class="fw-bold me-2">Nombre Completo:</span>
+            <span>@Html.DisplayFor(model => model.Empleado.nombre_completo)</span>
         </div>
-        <div class="card-body">
+        <hr />
+        <!-- Tabs -->
+        <ul class="nav nav-tabs" id="empleadoTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <a class="nav-link active" id="empleado-tab" data-bs-toggle="tab" href="#empleado" role="tab">Empleado</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="experiencia-tab" data-bs-toggle="tab" href="#experiencia" role="tab">Experiencia</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="estudios-tab" data-bs-toggle="tab" href="#estudios" role="tab">Estudios</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="cursos-tab" data-bs-toggle="tab" href="#cursos" role="tab">Cursos</a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="referencias-tab" data-bs-toggle="tab" href="#referencias" role="tab">Referencias</a>
+            </li>
+        </ul>
 
-            <!-- Datos Personales -->
-            <h4>Datos Personales</h4>
-            <hr />
-            <dl class="row">
-                <dt class="col-sm-3">Número de Empleado</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.num_empleado)</dd>
+        <div class="tab-content mt-3" id="empleadoTabsContent">
+            <div class="tab-pane fade show active" id="empleado" role="tabpanel">
+                @*  @await Html.PartialAsync("_Experiencia", Models.rh.Experiencia) *@
+                <div class="card-body">
 
-                <dt class="col-sm-3">Nombre Completo</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.nombre_completo)</dd>
+                    <!-- Datos Personales -->
+                    <h4>Datos Personales</h4>
+                    <hr />
+                    <dl class="row">
+                        <dt class="col-sm-3">Número de Empleado</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.num_empleado)</dd>
 
-                <dt class="col-sm-3">CURP</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.curp)</dd>
+                        <dt class="col-sm-3">Nombre Completo</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.nombre_completo)</dd>
 
-                <dt class="col-sm-3">RFC</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.rfc)</dd>
+                        <dt class="col-sm-3">CURP</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.curp)</dd>
 
-                <dt class="col-sm-3">Número IMSS</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.num_Imss)</dd>
+                        <dt class="col-sm-3">RFC</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.rfc)</dd>
 
-                <dt class="col-sm-3">Nacionalidad</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.nacionalidad)</dd>
+                        <dt class="col-sm-3">Número IMSS</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.num_Imss)</dd>
 
-                <dt class="col-sm-3">Extranjero</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.es_extranjero)</dd>
-                @if (Model.es_extranjero is true)
-                {
-                    <dt class="col-sm-3">Documento Migratorio</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.documento_migratorio)</dd>
+                        <dt class="col-sm-3">Nacionalidad</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.nacionalidad)</dd>
+
+                        <dt class="col-sm-3">Extranjero</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.es_extranjero)</dd>
+                        @if (Model.Empleado.es_extranjero is true)
+                        {
+                            <dt class="col-sm-3">Documento Migratorio</dt>
+                            <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.documento_migratorio)</dd>
+                        }
+                    </dl>
+
+                    <!-- Información de Contacto -->
+                    <h4>Información de Contacto</h4>
+                    <hr />
+                    <dl class="row">
+                        <dt class="col-sm-3">Teléfono</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.telefono)</dd>
+
+                        <dt class="col-sm-3">Correo Electrónico</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.email)</dd>
+                    </dl>
+
+                    <!-- Dirección -->
+                    <h4>Dirección</h4>
+                    <hr />
+                    <dl class="row">
+                        <dt class="col-sm-3">Calle</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.calle_empleado)</dd>
+
+                        <dt class="col-sm-3">Número Interior</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.no_int)</dd>
+
+                        <dt class="col-sm-3">Número Exterior</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.no_ext)</dd>
+
+                        <dt class="col-sm-3">Código Postal</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.cp)</dd>
+
+                        <dt class="col-sm-3">Colonia</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.colonia)</dd>
+
+                        <dt class="col-sm-3">Estado</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.estado)</dd>
+                    </dl>
+
+                    <!-- Estado del Empleado -->
+                    <h4>Estado del Empleado</h4>
+                    <hr />
+                    <dl class="row">
+                        <dt class="col-sm-3">Estatus</dt>
+                        <dd class="col-sm-9">
+                            @if (Model.Empleado.estatus is true)
+                            {
+                                <div class="alert alert-success" role="alert">
+                                    Activo
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-danger" role="alert">
+                                    Inactivo
+                                </div>
+                            }
+                            @* @Html.DisplayFor(model => model.Empleado.estatus) *@
+                        </dd>
+                    </dl>
+
+                    <div style="margin-top: 20px;">
+                        <a asp-action="Editar" class="btn btn-primary" asp-route-id="@Model.Empleado.id_empleado">Editar</a>
+                        <a href="~/RH/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                    </div>
+                     
+            </div>
+            </div>
+            <div class="tab-pane fade" id="experiencia" role="tabpanel">
+                @{ 
+                    await Html.RenderPartialAsync("~/Views/Experiencia/Experiencia.cshtml", Model.Experiencias);
                 }
-            </dl>
-
-            <!-- Información de Contacto -->
-            <h4>Información de Contacto</h4>
-            <hr />
-            <dl class="row">
-                <dt class="col-sm-3">Teléfono</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.telefono)</dd>
-
-                <dt class="col-sm-3">Correo Electrónico</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.email)</dd>
-            </dl>
-
-            <!-- Dirección -->
-            <h4>Dirección</h4>
-            <hr />
-            <dl class="row">
-                <dt class="col-sm-3">Calle</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.calle_empleado)</dd>
-
-                <dt class="col-sm-3">Número Interior</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.no_int)</dd>
-
-                <dt class="col-sm-3">Número Exterior</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.no_ext)</dd>
-
-                <dt class="col-sm-3">Código Postal</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.cp)</dd>
-
-                <dt class="col-sm-3">Colonia</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.colonia)</dd>
-
-                <dt class="col-sm-3">Estado</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.estado)</dd>
-            </dl>
-
-            <!-- Estado del Empleado -->
-            <h4>Estado del Empleado</h4>
-            <hr />
-            <dl class="row">
-                <dt class="col-sm-3">Estatus</dt>
-                <dd class="col-sm-9">
-                    @if(Model.estatus is true)
-                    {
-                        <div class="alert alert-success" role="alert">
-                            Activo
-                        </div>
-                    }
-                    else
-                    {
-                        <div class="alert alert-danger" role="alert">
-                            Inactivo
-                        </div>
-                    }
-                    @* @Html.DisplayFor(model => model.estatus) *@
-                 </dd>
-            </dl>
-
-            <div style="margin-top: 20px;">
-                <a asp-action="Editar" class="btn btn-primary" asp-route-id="@Model.id_empleado">Editar</a>
-                <a href="~/RH/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                @* aqui va la vista parcial de experiencia que esta en la carpeta experiencia y se llama experiencia.cshtml *@
+            </div>
+            <div class="tab-pane fade" id="estudios" role="tabpanel">
+                     @{
+                         await Html.RenderPartialAsync("~/Views/Estudios/Estudios.cshtml", Model.Estudios);
+                     } 
+                
             </div>
 
+            <div class="tab-pane fade" id="cursos" role="tabpanel">
+                 @{
+                    await Html.RenderPartialAsync("~/Views/Cursos/Cursos.cshtml", Model.Cursos);
+                } 
+               
+            </div>
+            <div class="tab-pane fade" id="referencias" role="tabpanel">
+                @{
+                    await Html.RenderPartialAsync("~/Views/Referencias/Referencia.cshtml", Model.Referencias);
+                } 
+               
+            </div>
         </div>
     </div>
+</div>
 
- 
+@section Scripts {
+    <script>
+        var tabEl = document.querySelectorAll('a[data-bs-toggle="tab"]');
+        tabEl.forEach(function (tab) {
+            tab.addEventListener('shown.bs.tab', function (event) {
+                localStorage.setItem('activeTab', event.target.id);
+            });
+        });
 
-        @section Scripts {
-            @{
-                await Html.RenderPartialAsync("_ValidationScriptsPartial");
-                <partial name="_ValidationScriptsPartial" />
-                /*se hace uso de la librería JQuery*/
+        document.addEventListener("DOMContentLoaded", function () {
+            var activeTab = localStorage.getItem('activeTab');
+            if (activeTab) {
+                var tab = document.getElementById(activeTab);
+                if (tab) {
+                    new bootstrap.Tab(tab).show();
+                }
             }
-        }
+        });
+    </script>
+}

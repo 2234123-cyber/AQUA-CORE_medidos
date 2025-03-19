@@ -1,11 +1,6 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
     @model IEnumerable<AQUA_CORE.Models.rh.Experiencia>
-
-    @{
-        ViewData["Title"] = "Experiencias";
-        Layout = "~/Views/shared/_LayoutRH.cshtml";
-    }
-
+    
     <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
     <div class="table-vigma-container">
         <div class="card-mt">
@@ -60,9 +55,9 @@
                                         @Html.DisplayFor(modelItem => item.observaciones_jefe)
                                     </td>
                                     <td>
-                                        <a asp-action="Edit" asp-route-id="@item.id_experiencia" class="btn btn-outline-primary">Editar</a> |
-                                        <a asp-action="Details" asp-route-id="@item.id_experiencia" class="btn btn-outline-secondary">Detalles</a> |
-                                        <a asp-action="Delete" asp-route-id="@item.id_experiencia" class="btn btn-outline-danger">Eliminar</a>
+                                        <a asp-action="Edit" asp-controller="Experiencia" asp-route-id="@item.id_experiencia" class="btn btn-outline-primary">Editar</a> |
+                                        <a asp-action="Details" asp-controller="Experiencia" asp-route-id="@item.id_experiencia" class="btn btn-outline-secondary">Detalles</a> |
+                                        <a asp-action="Delete" asp-controller="Experiencia" asp-route-id="@item.id_experiencia" class="btn btn-outline-danger">Eliminar</a>
                                     </td>
                                 </tr>
                             }
@@ -121,13 +116,4 @@
     </nav>
 </div>
 
-<script>
-    // Manejar clics en los enlaces de paginación
-    document.getElementById("pagination").addEventListener("click", function (e) {
-        if (e.target.tagName === "A") {
-            e.preventDefault();
-            var page = parseInt(e.target.getAttribute("data-page"));
-            window.location.href = "@Url.Action("Experiencias")" + "?page=" + page;
-        }
-    });
-</script>
+
