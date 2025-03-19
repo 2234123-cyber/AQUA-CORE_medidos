@@ -584,7 +584,7 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.Estado = estado.Estado;
             ViewBag.Pais = pais.Pais;
             ViewBag.Tarifa = tarifa.Descripcion;
-            ViewBag.Giro = giro.codgir;
+          //  ViewBag.Giro = giro.codgir;
             ViewBag.MCalle = mcalle.material;
             ViewBag.MBanqueta = banqueta.material;
             ViewBag.MToma = toma.material;
