@@ -27,22 +27,23 @@
 
     <form asp-action="Create" method="post">
         <div class="row">
-            <!-- Selección de Cliente -->
+          
             <div class="form-group mb-3">
                 <label asp-for="IDCliente" class="control-label">Selecciona el Cliente</label>
                <select asp-for="IDCliente" class="form-control">
-                    @if (ViewBag.Clientes != null && ViewBag.Clientes.Count > 0)
-                    {
-                         @foreach (AQUA_CORE.Models.Clientes.Cliente item in ViewBag.Clientes)
-                        {
-                            <option value="@item.IDCliente">@item.Empresa</option>
-                        }
-                    }
-                    else
-                    {
-                        <option value="">No hay clientes disponibles</option>
-                    }
-                </select>
+    @if (ViewBag.Clientes != null && ViewBag.Clientes.Count > 0)
+    {
+        @foreach (SelectListItem item in ViewBag.Clientes) 
+        {
+            <option value="@item.Value">@item.Text</option>
+        }
+    }
+    else
+    {
+        <option value="">No hay clientes disponibles</option>
+    }
+</select>
+
                 <span asp-validation-for="IDCliente" class="text-danger"></span>
             </div>
 
