@@ -67,7 +67,7 @@ namespace AQUA_CORE.Controllers.RH
         }
 
         [HttpGet("~/Estudios/Edit/{id_estudio}")]
-        public async Task<IActionResult> Edit(int id_estudio)
+        public async Task<IActionResult>Edit(int id_estudio)
         {
             var estudio = await _repositorioEstudios.ObtenerPorIdAsync(id_estudio);
             if (estudio == null)

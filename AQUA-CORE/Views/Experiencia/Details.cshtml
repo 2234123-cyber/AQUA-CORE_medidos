@@ -45,4 +45,4 @@
     <strong>Observaciones del Jefe:</strong> @Model.observaciones_jefe
 </div>
 
-<a href="@Url.Action("Experiencia", new { id = Model.id_empleado })" class="btn btn-secondary">Volver</a>
+<a href="@Url.Action("Detalles", "RH", new { id = Model.id_empleado })" class="btn btn-secondary" btn-sm me-1">Regresar</a>
