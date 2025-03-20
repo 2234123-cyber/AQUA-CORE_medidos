@@ -1,5 +1,5 @@
 ﻿@{
-    ViewData["Title"] = "Acti";
+    ViewData["Title"] = "Activar";
     Layout = "~/Views/Shared/Padron.cshtml";
 }
 
@@ -27,7 +27,7 @@
             </table>
 
             <!-- Formulario para confirmar la activación de la cuenta -->
-            <form asp-action="Acti" method="post" class="mt-4">
+            <form asp-action="Activar" method="post" class="mt-4">
                 <input type="hidden" name="id" value="@Model.id" />
 
                 <!-- Pregunta si desea activar la cuenta -->

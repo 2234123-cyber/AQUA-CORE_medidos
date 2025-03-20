@@ -155,6 +155,8 @@ public class Usuario
     public decimal Otros { get; internal set; }
     public decimal IVA { get; internal set; }
     public string? Periodo { get; internal set; }
+    public bool Alcanaraillado2 { get;set; }
+    public bool Saneamiento2 { get; set; }
 }
 
 public class VUsuario

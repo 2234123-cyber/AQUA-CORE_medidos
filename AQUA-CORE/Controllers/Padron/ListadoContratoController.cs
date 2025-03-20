@@ -254,6 +254,7 @@ namespace AQUA_CORE.Controllers.Padron
 
                 };
 
+
                 await _RepositorioBitacora.CrearAsync(bit);
 
 
@@ -1038,7 +1039,7 @@ namespace AQUA_CORE.Controllers.Padron
 
         [HttpGet]
         public async Task<IActionResult> Acti(int id)
-        {
+         {
             try
             {
                 
