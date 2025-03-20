@@ -92,6 +92,93 @@
                         <input asp-for="Numint" class="form-control" />
                         <span asp-validation-for="Numint" class="text-danger"></span>
                     </div>
+
+                      <div class="col-md-4 mb-4">
+                        <label asp-for="IDFormaServicio" class="form-label">Tipo de Servicio</label>
+                        <select asp-for="IDFormaServicio" class="form-select" name="IDFormaServicio" required>
+                            <option value="">Seleccione un tipo de servicio</option>
+
+                            @if (ViewBag.formaservicio != null)
+                            {
+                                foreach (AQUA_CORE.Models.FormaServicio item in ViewBag.formaservicio)
+                                {
+                                    <option value="@item.IDFormaservicio">@item.Descripcion</option>
+                                }
+                            }
+
+                        </select>
+                    <span asp-validation-for="IDFormaServicio" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <label asp-for="IDDescuento" class="form-label"> </label>
+                        <select asp-for="IDDescuento" class="form-select" name="IDDescuento" required>
+                            <option value="">Descuento</option>
+
+                            @if (ViewBag.descuento != null)
+                            {
+                                foreach (AQUA_CORE.Models.caja.c_descuentos item in ViewBag.descuento)
+                                {
+                                    <option value="@item.idDescuento">@item.xDescrip</option>
+                                }
+                            }
+
+                        </select>
+                    <span asp-validation-for="IDDescuento" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <label asp-for="IDEstadoPredio" class="form-label">Estado de Predio</label>
+                        <select asp-for="IDEstadoPredio" class="form-select" name="IDEstadoPredio" required>
+                            <option value="">Seleccione un Estado predio</option>
+
+                            @if (ViewBag.estadopredio != null)
+                            {
+                                foreach (AQUA_CORE.Models.CEstadopredio item in ViewBag.estadopredio)
+                                {
+                                    <option value="@item.idEstado_Predio">@item.Descripcion</option>
+                                }
+                            }
+
+                        </select>
+                    <span asp-validation-for="IDEstadoPredio" class="text-danger"></span>
+                    </div>
+                  <div class="col-md-4 mb-4">
+                        <label asp-for="IDTipoContrato" class="form-label">Tipo de contrato</label>
+                        <select asp-for="IDTipoContrato" class="form-select" name="IDTipoContrato" required>
+                            <option value="">Seleccione un Tipo de contrato</option>
+
+                            @if (ViewBag.tipodecontrato != null)
+                            {
+                                foreach (AQUA_CORE.Models.CTipocontrato item in ViewBag.tipodecontrato)
+                                {
+                                    <option value="@item.IDTipoContrato">@item.Descripcion</option>
+                                }
+                            }
+
+                        </select>
+                    <span asp-validation-for="IDTipoContrato" class="text-danger"></span>
+                    </div>
+
+                     <div class="col-md-4 mb-4">
+                        <label asp-for="IDTipoUsuario" class="form-label">Tipo de Usuario</label>
+                        <select asp-for="IDTipoUsuario" class="form-select" name="IDTipoUsuario" required>
+                            <option value=""> Tipo de Usuario</option>
+
+                            @if (ViewBag.tipodeusuario != null)
+                            {
+                                foreach (AQUA_CORE.Models.CTipoUsuario item in ViewBag.tipodeusuario)
+                                {
+                                    <option value="@item.id">@item.Descripcion</option>
+                                }
+                            }
+
+                        </select>
+                    <span asp-validation-for="IDTipoUsuario" class="text-danger"></span>
+                    </div>
+
+                     
+
                 </div>
 
                 <!-- Colonia, Comunidad, Municipio -->

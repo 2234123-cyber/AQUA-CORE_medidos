@@ -59,6 +59,9 @@ namespace AQUA_CORE.Controllers.Padron
         private readonly IRepositorioEstadoToma _repositorioEstadoToma;
         private readonly UserManager<UsuarioCore> _userManager;
         private readonly IRepositorioDiametro _repositoriodiametro;
+        private readonly IRepositorioFormaServicio _repositorioformaservicio;
+        private readonly IRepositorioTipoContrato _repositoriotipocontrato;
+        private readonly IRepositorioTipoUsuario _repositoriotipousuario;
 
         private int page;
         private int pageSize;
@@ -69,7 +72,7 @@ namespace AQUA_CORE.Controllers.Padron
             IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta, IRepositorioBitacora _RepoBitacora, IRepositorioUsuarioPredio repositorioUsuarioPredio,
             IRepositorioEstadopredio repositorioestadopredio, UserManager<UsuarioCore> userManager, IRepositorioUsuarioMedidor repomed,
             IRepositorioDiametro diame, IRepositorioMarcaMedidor marmed, IRepositorioUbicacionMedidor reposisotorioubmedidor, IRepositorioc_descuentos repositorioDescuentos,
-            IRepositorioEstadoToma repoedotoma, IRepositorioDiametro repositoriodiametro)
+            IRepositorioEstadoToma repoedotoma, IRepositorioDiametro repositoriodiametro, IRepositorioFormaServicio repositorioformaservicio, IRepositorioTipoContrato repositoriotipocontrato, IRepositorioTipoUsuario repositoriotipousuario )
         {
 
             _datosEmpresaService = datosEmpresaService;
@@ -100,6 +103,9 @@ namespace AQUA_CORE.Controllers.Padron
             _repositorioEstadoToma = repoedotoma;
             _repositoriodiametro = repositoriodiametro;
             _repositoriodiametro = repositoriodiametro;
+            _repositorioformaservicio = repositorioformaservicio;
+            _repositoriotipocontrato = repositoriotipocontrato;
+            _repositoriotipousuario = repositoriotipousuario;
         }
 
 
@@ -168,6 +174,21 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.ID_Diametro = diametro;
 
             var empresa = await _datosEmpresaService.ObtenerDatosAsync();
+
+            var formaservicio = await _repositorioformaservicio.ObtenerListadoAsync();
+            ViewBag.formaservicio = formaservicio;
+
+            var estadiopredio = await _repositorioestadopredio.ObtenerListado();
+            ViewBag.estadopredio = estadiopredio;
+
+            var tipocontrato = await _repositoriotipocontrato.ObtenerListado();
+            ViewBag.tipodecontrato = tipocontrato;
+
+            var tipousuario = await _repositoriotipousuario.ObtenerListado();
+            ViewBag.tipodeusuario = tipousuario;
+
+            var descuentos = await _repositorioDescuentos.ObtenerListado();
+            ViewBag.descuentos = descuentos;
 
             Usuario nuevaListaContrato = new Usuario();
 
