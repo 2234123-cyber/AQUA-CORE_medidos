@@ -136,6 +136,10 @@ public class Usuario
     [Display(Name = "Descuento para la cuenta")]
     public int IDDescuento { get; set; }
 
+   
+
+
+
 
     public int IDTipoUsuario { get; set; }
 

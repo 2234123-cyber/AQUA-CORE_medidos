@@ -1041,25 +1041,23 @@ namespace AQUA_CORE.Controllers.Padron
         {
             try
             {
-                
                 var usuario = await _repositorioUsuario.ObtenerDetalleVAsync(id);
 
                 if (usuario == null)
                 {
                     ModelState.AddModelError("", "El usuario no fue encontrado.");
-                    return RedirectToAction("Index"); // Redirigir o mostrar un mensaje de error
+                    return RedirectToAction("Index");
                 }
 
-      
                 Activar activarModel = new Activar
                 {
                     id = id,
                     Cuenta = usuario.Cuenta,
-                    MOTIVO = string.Empty 
+                    MOTIVO = string.Empty
                 };
 
                 ViewBag.Estadoactual = usuario.EstadoToma;
-                ViewBag.Color = usuario.Colorestado.ToString();
+                ViewBag.Color = usuario.Colorestado?.ToString() ?? "Desconocido"; // Manejo de null
 
                 return View(activarModel);
             }
@@ -1075,50 +1073,55 @@ namespace AQUA_CORE.Controllers.Padron
         {
             try
             {
-               
-                if (model.ConfirmarActivacion == "true")  // Confirmar que el usuario eligió "Sí"
+                if (model.ConfirmarActivacion == "true")
                 {
                     var usuario = await _repositorioUsuario.ObtenerDetalleVAsync(model.id);
+
+                    // Verificar si el usuario es null antes de continuar
+                    if (usuario == null)
+                    {
+                        ModelState.AddModelError("", "El usuario no fue encontrado.");
+                        return View(model);
+                    }
+
                     bool resultado = await _repositorioUsuario.Acti(model.id, model.Cuenta, model.MOTIVO);
 
                     if (resultado)
                     {
-                       
                         // Registrar en bitácora
                         bitacora bit = new bitacora
                         {
-                            Concepto = $"Modifica el Estado. Antes: {usuario.EstadoToma} Ahora: Funcionando ",
+                            Concepto = $"Modifica el Estado. Antes: {(usuario.EstadoToma != null ? usuario.EstadoToma.ToString() : "Desconocido")} Ahora: Funcionando",
                             Fecha = DateTime.Now,
                             Evento = "Activar",
-                            cuenta = usuario.Cuenta,
-                            Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
-                            Motivo = model.MOTIVO,
-
+                            //cuenta = usuario.Cuenta ?? "Desconocido",
+                            Hora = $"{DateTime.Now.Hour}:{DateTime.Now.Minute}",
+                            Motivo = model.MOTIVO
                         };
 
                         await _RepositorioBitacora.CrearAsync(bit);
-                        return RedirectToAction("Index"); 
+                        return RedirectToAction("Index");
                     }
                     else
                     {
-                       
                         ModelState.AddModelError("", "No se pudo activar la cuenta.");
-                        return View(model);  
+                        return View(model);
                     }
                 }
                 else
                 {
                     ModelState.AddModelError("", "La activación de la cuenta fue cancelada.");
-                    return View(model); 
+                    return View(model);
                 }
             }
             catch (Exception ex)
             {
-                // Manejo de errores
                 ModelState.AddModelError("", $"Error al activar la cuenta: {ex.Message}");
-                return View(model);  // Devolver a la vista para mostrar el error
+                return View(model);
             }
         }
+
+
 
         [HttpGet]
         public async Task<IActionResult> Descuento(int id)
@@ -1126,20 +1129,24 @@ namespace AQUA_CORE.Controllers.Padron
             try
             {
                 var usuario = await _repositorioUsuario.ObtenerDetalleAsync(id);
+                if (usuario == null)
+                {
+                    return NotFound("Usuario no encontrado");
+                }
 
-                var descuentos = await _repositorioDescuentos.ObtenerListado();  
-                var odescuento = await _repositorioDescuentos.ObtenerDetalleAsync(usuario.IDDescuento); 
-                var descripcion = odescuento.xDescrip;
+                var descuentos = await _repositorioDescuentos.ObtenerListado();
+                var odescuento = await _repositorioDescuentos.ObtenerDetalleAsync(usuario.IDDescuento);
+                var descripcion = odescuento?.xDescrip ?? "Descuento no encontrado";
 
                 ViewBag.Descuentos = descuentos;
                 ViewBag.Descripcion = descripcion;
 
-                descuento model = new descuento
+                var model = new descuento
                 {
                     Id = id,
                     Motivo = string.Empty,
                     Iddescuento = usuario.IDDescuento,
-                   
+
 
                 };
 
@@ -1152,37 +1159,41 @@ namespace AQUA_CORE.Controllers.Padron
             }
         }
 
-
         [HttpPost]
         public async Task<IActionResult> Descuento(descuento descuento)
         {
             ViewBag.Id = descuento.Id;
             ViewBag.IDdescuento = descuento.Iddescuento;
 
-          
-
             try
             {
                 var usuario = await _repositorioUsuario.ObtenerDetalleAsync(descuento.Id);
+                if (usuario == null)
+                {
+                    ModelState.AddModelError("", "Usuario no encontrado");
+                    return View(descuento);
+                }
+
                 var tenia = await _repositorioDescuentos.ObtenerDetalleAsync(usuario.IDUsuario);
                 var tiene = await _repositorioDescuentos.ObtenerDetalleAsync(descuento.Iddescuento);
 
                 usuario.IDDescuento = descuento.Iddescuento;
 
                 await _repositorioUsuario.Descuento(usuario.IDUsuario, descuento.Iddescuento);
-                // Registrar en la bitácora
+
+                var concepto = $" Tenia: {tenia?.xDescrip ?? "N/A"}, Tiene: {tiene?.xDescrip ?? "N/A"}";
+
                 var bitacora = new bitacora
                 {
-                    Concepto = $" Tenia: {tenia.xDescrip}, Tiene: {tiene.xDescrip}",
+                    Concepto = concepto,
                     Fecha = DateTime.Now,
                     Evento = "Aplicación de Descuento",
                     Hora = DateTime.Now.ToString("HH:mm"),
-                    Motivo = descuento.Descripcion
+                    Motivo = descuento.Descripcion ?? "Sin motivo"
                 };
 
                 await _RepositorioBitacora.CrearAsync(bitacora);
 
-                // Redirigir al índice o donde sea necesario
                 return RedirectToAction("Index");
             }
             catch (Exception ex)
@@ -1191,6 +1202,7 @@ namespace AQUA_CORE.Controllers.Padron
                 return View(descuento);
             }
         }
+
         [HttpGet]
         public async Task<IActionResult> BajaTemporal(int ID)
         {
