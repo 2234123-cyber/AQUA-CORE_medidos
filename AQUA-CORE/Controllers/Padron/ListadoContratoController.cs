@@ -189,6 +189,7 @@ namespace AQUA_CORE.Controllers.Padron
 
             var descuentos = await _repositorioDescuentos.ObtenerListado();
             ViewBag.descuentos = descuentos;
+           
 
             Usuario nuevaListaContrato = new Usuario();
 
@@ -515,9 +516,12 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.IDMatbanqueta = await _RepositorioMBanqueta.ObtenerListado();
             ViewBag.IDMattoma = await _repositorioMToma.ObtenerListado();
             ViewBag.ID_Diametro = await _repositorioDiametro.ObtenerListado();
-
+            ViewBag.tipodeusuario = await _repositoriotipousuario.ObtenerListado();
             ViewBag.id_EstadoPredio = await _repositorioestadopredio.ObtenerListado();
-
+            ViewBag.estadopredio = await _repositorioestadopredio.ObtenerListado();
+            ViewBag.tipodecontrato = await _repositoriotipocontrato.ObtenerListado();
+            ViewBag.formaservicio = await _repositorioformaservicio.ObtenerListadoAsync();
+            ViewBag.descuentos = await _repositorioDescuentos.ObtenerListado();
 
             return View(contrato);
         }
@@ -539,7 +543,11 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.IDMatbanqueta = await _RepositorioMBanqueta.ObtenerListado();
             ViewBag.IDMattoma = await _repositorioMToma.ObtenerListado();
             ViewBag.ID_Diametro = await _repositorioDiametro.ObtenerListado();
-
+            ViewBag.tipodeusuario = await _repositoriotipousuario.ObtenerListado();
+            ViewBag.estadopredio = await _repositorioestadopredio.ObtenerListado();
+            ViewBag.tipodecontrato = await _repositoriotipocontrato.ObtenerListado();
+            ViewBag.formaservicio = await _repositorioformaservicio.ObtenerListadoAsync();
+            ViewBag.descuentos = await _repositorioDescuentos.ObtenerListado();
             // Establecer el estado del contrato
             // contrato.IDEstadotoma = 1;
 
