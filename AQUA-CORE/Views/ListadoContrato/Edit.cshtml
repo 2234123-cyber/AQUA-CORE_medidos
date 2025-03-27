@@ -109,9 +109,9 @@
                         <label asp-for="IDDescuento" class="form-label">Descuento</label>
                         <select asp-for="IDDescuento" class="form-select" name="IDDescuento" required>
                             <option value="">Seleccione un descuento</option>
-                            @if (ViewBag.descuento != null)
+                            @if (ViewBag.descuentos != null)
                             {
-                                foreach (AQUA_CORE.Models.caja.c_descuentos item in ViewBag.descuento)
+                                foreach (AQUA_CORE.Models.caja.c_descuentos item in ViewBag.descuentos)
                                 {
                                     <option value="@item.idDescuento">@item.xDescrip</option>
                                 }
