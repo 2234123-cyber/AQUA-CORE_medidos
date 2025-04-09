@@ -1,6 +1,6 @@
 ﻿@{
     ViewData["Title"] = "Activar";
-    Layout = "~/Views/Shared/Padron.cshtml";
+    Layout = "~/Views/shared/Padron.cshtml";
 }
 
 @model AQUA_CORE.ViewsModels.Activar
@@ -8,7 +8,7 @@
 <div class="container my-4">
     <div class="card shadow-sm">
         <div class="card-header bg-primary text-white">
-            <h5 class="mb-0">Activar Cuenta</h5>
+            <h5 class="mb-0">Activar</h5>
         </div>
         <div class="card-body">
             <table class="table table-striped table-bordered">
@@ -20,40 +20,26 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>@Html.DisplayFor(model => model.Cuenta)</td>
-                        <td style="background-color:@ViewBag.Color">@ViewBag.Estadotoma</td>
+                        <td>@Html.DisplayFor(model => model.id)</td>
+                        <td style="background-color:@ViewBag.color">@ViewBag.Estadotoma</td>
                     </tr>
                 </tbody>
             </table>
 
-            <!-- Formulario para confirmar la activación de la cuenta -->
+            <!-- Formulario para solicitar cambio de nombre -->
             <form asp-action="Activar" method="post" class="mt-4">
                 <input type="hidden" name="id" value="@Model.id" />
 
-                <!-- Pregunta si desea activar la cuenta -->
                 <div class="mb-3">
-                    <label for="ConfirmarActivacion" class="form-label">¿Desea activar la cuenta?</label>
-                    <div>
-                        <input type="radio" id="activarSi" name="ConfirmarActivacion" value="true" required>
-                        <label for="activarSi" class="form-label ms-2">Sí</label>
-                    </div>
-                    <div>
-                        <input type="radio" id="activarNo" name="ConfirmarActivacion" value="false">
-                        <label for="activarNo" class="form-label ms-2">No</label>
-                    </div>
+                    <label for="status" class="form-label">Estado del Cliente</label>
+                    <input type="text" id="Estadotoma" name="Estadotoma" value="@ViewBag.Estado" class="form-control" disabled>
                 </div>
 
-                <!-- Campo para el motivo de la activación -->
-                <div class="mb-3">
-                    <label for="Motivo" class="form-label">Motivo de la activación</label>
-                    <input type="text" id="Motivo" name="Motivo" value="@Model.MOTIVO" class="form-control" placeholder="Escribe el motivo" required>
+                <div class="form-group">
+                    <label>Escribe un motivo:</label>
+                    <input name="Motivo" id="Motivo" value="" placeholder="Escribe el motivo de la activacion" />
                 </div>
 
-                <!-- Botón para confirmar -->
-                <div class="d-grid gap-2">
-                    <button type="submit" class="btn btn-primary">Confirmar Activación</button>
-                </div>
+                <input type="hidden" name="Id" value="@Model.id" />
+                <button type="submit" class="btn btn-primary">Confirmar Activacion</button>
             </form>
-        </div>
-    </div>
-</div>

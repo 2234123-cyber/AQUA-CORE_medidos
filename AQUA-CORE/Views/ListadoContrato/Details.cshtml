@@ -183,6 +183,48 @@
                             </div>
                         </div>
                     </div>
+                                <div class="container mt-5">
+                                    <p>
+                                        <a asp-action="PedirNom" id="PedirNom" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Nombre</a> |
+                                        <a asp-action="CambioTarifa" id="CambioTarifa" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambio de tarifa</a>
+                                        <a asp-action="Quitar" id="Quitar" asp-route-id="@Model.IDUsuario" class="btn btn-warning star-btn circle-btn">Suspender</a>
+                                        <a asp-action="Activar" asp-route-id="@Model.IDUsuario" class="btn btn-success star-btn circle-btn">Conectar</a>
+                                        <a asp-action="BajaTemporal" asp-route-id="@Model.IDUsuario" class="btn btn-info star-btn circle-btn">Baja Temporal</a>
+                                        <a asp-action="Baja" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Baja Definitiva</a>
+                                        <a asp-action="Activar" asp-route-id="@Model.IDUsuario" class="btn btn-dark star-btn circle-btn">Activar Cuenta</a>
+                                        <a asp-action="cambiomedidor" id="cammcammedidor" asp-route-id="@Model.IDUsuario" class="btn btn-darks star-btn circle-btn">cambio de medidor </a>
+                                        <a asp-action="Descuento" id="Descuento" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Descuento</a>
+                                        <a asp-action="Bitacora" id="Bitacora" asp-route-id="@Model.Cuenta" class="btn btn-outline-primary">Agregar a bitacora </a>
+                                    </p>
+                                    <div class="row">
+
+                                        <!-- Card 1: Datos Generales -->
+                                        <div class="col-md-6 col-12 mb-4">
+                                            <div class="card shadow">
+                                                <div class="card-header bg-dark text-white">
+                                                    <h4 class="mb-0">Datos Generales</h4>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Nombre:</strong></div>
+                                                            <div class="col-md-8">@Model.Nombre</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Cuenta:</strong></div>
+                                                            <div class="col-md-8">@Model.Cuenta</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Giro:</strong></div>
+                                                        <div class="col-md-8">@ViewBag.Giro</div>
+                                                    </div>
+                                                    <div class="row mb-3">
+                                                        <div class="col-md-4"><strong>Tarifa:</strong></div>
+                                                        <div class="col-md-8">@ViewBag.Tarifa</div>
+                                                    </div>
+ 
+                                                </div>
+                                            </div>
+                                        </div>
 
                     <!-- Card: Información de Contacto -->
                     <div class="col-md-6 mb-4">

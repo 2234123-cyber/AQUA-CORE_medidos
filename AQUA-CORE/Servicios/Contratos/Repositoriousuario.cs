@@ -92,7 +92,7 @@ public class RepositorioUsuario : IRepositorioUsuario
         }
 
         public async Task<bool> Activar(int IDUsuario)
-        {
+                  {
             bool sehizo = false;
 
             try
