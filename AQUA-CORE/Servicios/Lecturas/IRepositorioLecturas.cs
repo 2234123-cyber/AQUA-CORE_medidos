@@ -16,18 +16,20 @@ namespace AQUA_CORE.Servicio.Lecturas
     public interface IRepositorioLecturas
     {
         Task CrearAsync(lecturas objLectura);
-        Task<IEnumerable<lecturas>> ObtenerListado();
+        Task<IEnumerable<lecturas>> ObtenerListado(int cuenta);
 
         Task ModificarAsync(lecturas objLectura);
         Task<lecturas> ObtenerDetalleAsync(int Id);
         Task EliminarAsync(int id);
 
-        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<lecturas> lectura, string nombreEmpresa);
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<lecturas> lectura, string nombreEmpresa, string Titulo);
 
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
 
         Task<bool> ActualizarLecturaAsync(lecturas objLectura);
+        Task<bool> ActualizarLecturalleonAsync(lecturas objLectura);
+        Task<int?> ObtenerCuentaActualAsync(int cuentaAnterior);
     }
 
     public class RepositorioLecturas : IRepositorioLecturas
@@ -39,7 +41,7 @@ namespace AQUA_CORE.Servicio.Lecturas
             connectionString = configuration.GetConnectionString("ConexionMySql");
         }
 
-        public async Task<IEnumerable<lecturas>> ObtenerListado()
+        public async Task<IEnumerable<lecturas>> ObtenerListado(int cuenta)
         {
             List<lecturas> listado = new List<lecturas>();
 
@@ -50,32 +52,48 @@ namespace AQUA_CORE.Servicio.Lecturas
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM lecturas"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM lecturas  where cuenta=@cuenta order by valornummes(mes,an_per) desc"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
+                        selectCommand.Parameters.AddWithValue("@Cuenta", cuenta);
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
                             while (await reader.ReadAsync())
                             {
                                 lecturas objLectura = new lecturas
 
+                                //{
+                                //    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                //    Id = (int)reader["Id"],
+                                //    Cuenta = (int)reader["Cuenta"],
+                                //    Comunidad = (string)reader["Comunidad"],
+                                //    Colonia = (string)reader["Colonia"],
+                                //    Tarifa = (string)reader["Tarifa"],
+                                //    An_per = (int)reader["An_per"],
+                                //    Mes = (string)reader["Mes"],
+                                //    Lectura_anterior = (int)reader["Lectura_anterior"],
+                                //    Lectura_actual = (int)reader["Lectura_actual"],
+                                //    Consumom3 = (int)reader["Consumom3"],
+                                //    SituacionPadron = (string)reader["SituacionPadron"],
+                                //    SituacionHidrometro = (string)reader["SituacionHidrometro"],
+                                //    SituacionMedicion = (string)reader["SituacionMedicion"],
+                                //    Monto = (decimal)reader["Monto"]
+
+                                //};
                                 {
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
                                     Id = (int)reader["Id"],
                                     Cuenta = (int)reader["Cuenta"],
-                                    Comunidad = (string)reader["Comunidad"],
-                                    Colonia = (string)reader["Colonia"],
-                                    Tarifa = (string)reader["Tarifa"],
+                                  
                                     An_per = (int)reader["An_per"],
                                     Mes = (string)reader["Mes"],
-                                    Lectura_anterior = (int)reader["Lectura_anterior"],
-                                    Lectura_actual = (int)reader["Lectura_actual"],
-                                    Consumom3 = (int)reader["Consumom3"],
-                                    SituacionPadron = (string)reader["SituacionPadron"],
-                                    SituacionHidrometro = (string)reader["SituacionHidrometro"],
-                                    SituacionMedicion = (string)reader["SituacionMedicion"],
+                                    Lectura_anterior = (int)reader["lectant"],
+                                    Lectura_actual = (int)reader["lectura"],
+                                    Consumom3 = (int)reader["Consumo"],
+                                  
                                     Monto = (decimal)reader["Monto"]
 
                                 };
@@ -139,7 +157,69 @@ namespace AQUA_CORE.Servicio.Lecturas
                 {
                     await connection.OpenAsync();
 
-                    string updateQuery = "UPDATE lecturas SET  ( Id =@Id, Cuenta = @Cuenta, Comunidad = @Comunidad, Colonia = @Colonia,Tarifa = @Tarifa,An_per = @An_per,Mes = @Mes,Lectura_anterior = @Lectura_anterior,Lectura_actual = @Lectura_actual,Consumom3 = @Consumom3,SituacionPadron = @SituacionPadron,SituacionHidrometro = @SituacionHidrometro,SituacionMedicion = @SituacionMedicion,Monto = @Monto)";
+                    string updateQuery = @"UPDATE lecturas SET 
+    Comunidad = @Comunidad, 
+    Colonia = @Colonia,
+    Tarifa = @Tarifa,
+    An_per = @An_per,
+    Mes = @Mes,
+    Lectura_anterior = @Lectura_anterior,
+    Lectura_actual = @Lectura_actual,
+    Consumom3 = @Consumom3,
+    SituacionPadron = @SituacionPadron,
+    SituacionHidrometro = @SituacionHidrometro,
+    SituacionMedicion = @SituacionMedicion,
+    Monto = @Monto
+WHERE Id = @Id";
+
+
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+
+                        updateCommand.Parameters.AddWithValue("@Id", objLectura.Id);
+                        updateCommand.Parameters.AddWithValue("@Cuenta", objLectura.Cuenta);
+                        updateCommand.Parameters.AddWithValue("@Comunidad", objLectura.Comunidad);
+                        updateCommand.Parameters.AddWithValue("@Colonia", objLectura.Colonia);
+                        updateCommand.Parameters.AddWithValue("@Tarifa", objLectura.Tarifa);
+                        updateCommand.Parameters.AddWithValue("@An_per", objLectura.An_per);
+                        updateCommand.Parameters.AddWithValue("@Mes", objLectura.Mes);
+                        updateCommand.Parameters.AddWithValue("@Lectura_anterior", objLectura.Lectura_anterior);
+                        updateCommand.Parameters.AddWithValue("@Lectura_actual", objLectura.Lectura_actual);
+                        updateCommand.Parameters.AddWithValue("@Consumom3", objLectura.Consumom3);
+                        updateCommand.Parameters.AddWithValue("@SituacionPadron", objLectura.SituacionPadron);
+                        updateCommand.Parameters.AddWithValue("@SituacionHidrometro", objLectura.SituacionHidrometro);
+                        updateCommand.Parameters.AddWithValue("@SituacionMedicion", objLectura.SituacionMedicion);
+                        updateCommand.Parameters.AddWithValue("@Monto", objLectura.Monto);
+
+                        await updateCommand.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al actualizar la Lectura: {ex.Message}");
+            }
+        }
+        public async Task ModificarleonAsync(lecturas objLectura)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string updateQuery = @"UPDATE lecturas SET 
+   
+    An_per = @An_per,
+    Mes = @Mes,
+    lactant = @Lectura_anterior,
+    lectura = @Lectura_actual,
+    Consumo = @Consumom3,
+    
+    Monto = @Monto
+WHERE Id = @Id";
+
 
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
@@ -171,7 +251,6 @@ namespace AQUA_CORE.Servicio.Lecturas
         }
 
 
-
         public async Task<lecturas> ObtenerDetalleAsync(int Id)
         {
             lecturas lecturadetalle = null;
@@ -180,9 +259,9 @@ namespace AQUA_CORE.Servicio.Lecturas
             {
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
-                    await connection.OpenAsync();   
+                    await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM lecturas WHERE Id =@Id, Cuenta = @Cuenta, Comunidad = @Comunidad, Colonia = @Colonia,Tarifa = @Tarifa,An_per = @An_per,Mes = @Mes,Lectura_anterior = @Lectura_anterior,Lectura_actual = @Lectura_actual,Consumom3 = @Consumom3,SituacionPadron = @SituacionPadron,SituacionHidrometro = @SituacionHidrometro,SituacionMedicion = @SituacionMedicion,Monto = @Monto ";
+                    string selectQuery = "SELECT * FROM lecturas WHERE Id =@Id ";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -232,20 +311,20 @@ namespace AQUA_CORE.Servicio.Lecturas
                 {
                     await connection.OpenAsync();
 
-                    string deleteQuery = "DELETE FROM Lecturas WHEREId =@Id, Cuenta = @Cuenta, Comunidad = @Comunidad, Colonia = @Colonia,Tarifa = @Tarifa,An_per = @An_per,Mes = @Mes,Lectura_anterior = @Lectura_anterior,Lectura_actual = @Lectura_actual,Consumom3 = @Consumom3,SituacionPadron = @SituacionPadron,SituacionHidrometro = @SituacionHidrometro,SituacionMedicion = @SituacionMedicion,Monto = @Monto ";
-                   
+                    string deleteQuery = "DELETE FROM Lecturas WHERE Id =@Id";
+
 
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
                     {
                         deleteCommand.Parameters.AddWithValue("@id", id);
-                       
+
                         await deleteCommand.ExecuteNonQueryAsync();
                     }
                 }
             }
             catch (MySqlException ex) when (ex.Number == (int)MySqlErrorCode.KeyNotFound)
             {
-                Console.WriteLine($"El sector con la clave '{id}' no existe.");
+                Console.WriteLine($"la lectura con la clave '{id}' no existe.");
             }
             catch (MySqlException ex)
             {
@@ -259,7 +338,7 @@ namespace AQUA_CORE.Servicio.Lecturas
 
 
 
-        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<lecturas> lectura, string nombreEmpresa)
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<lecturas> lectura, string nombreEmpresa, string Titulo)
         {
             try
             {
@@ -270,7 +349,7 @@ namespace AQUA_CORE.Servicio.Lecturas
 
                     // Establecer el título
                     worksheet.Cells["A1:D1"].Merge = true;
-                    worksheet.Cells["A1"].Value = "Listado de lecturas";
+                    worksheet.Cells["A1"].Value = "Listado de lecturas " + Titulo;
                     worksheet.Cells["A1"].Style.Font.Bold = true;
                     worksheet.Cells["A1"].Style.Font.Size = 14;
                     worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
@@ -330,15 +409,16 @@ namespace AQUA_CORE.Servicio.Lecturas
                         worksheet.Cells[row, 2].Value = lecturas.Comunidad;
                         worksheet.Cells[row, 3].Value = lecturas.Colonia;
                         worksheet.Cells[row, 4].Value = lecturas.Tarifa;
-                        worksheet.Cells[row, 1].Value = lecturas.An_per;
-                        worksheet.Cells[row, 2].Value = lecturas.Mes;
-                        worksheet.Cells[row, 3].Value = lecturas.Lectura_anterior;
-                        worksheet.Cells[row, 4].Value = lecturas.Lectura_actual;
-                        worksheet.Cells[row, 4].Value = lecturas.Consumom3;
-                        worksheet.Cells[row, 1].Value = lecturas.SituacionPadron;
-                        worksheet.Cells[row, 2].Value = lecturas.SituacionHidrometro;
-                        worksheet.Cells[row, 3].Value = lecturas.SituacionMedicion;
-                        worksheet.Cells[row, 4].Value = lecturas.Monto;
+                        worksheet.Cells[row, 5].Value = lecturas.An_per;
+                        worksheet.Cells[row, 6].Value = lecturas.Mes;
+                        worksheet.Cells[row, 7].Value = lecturas.Lectura_anterior;
+                        worksheet.Cells[row, 8].Value = lecturas.Lectura_actual;
+                        worksheet.Cells[row, 9].Value = lecturas.Consumom3;
+                        worksheet.Cells[row, 10].Value = lecturas.SituacionPadron;
+                        worksheet.Cells[row, 11].Value = lecturas.SituacionHidrometro;
+                        worksheet.Cells[row, 12].Value = lecturas.SituacionMedicion;
+                        worksheet.Cells[row, 13].Value = lecturas.Monto;
+
 
                         row++;
                     }
@@ -496,9 +576,87 @@ namespace AQUA_CORE.Servicio.Lecturas
                 return false;
             }
         }
+
+
+        public async Task<int?> ObtenerCuentaActualAsync(int cuentaAnterior)
+        {
+            try
+            {
+                using (var connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string query = "SELECT Cuenta FROM usuario WHERE CuentaAnterior = @cuentaAnterior LIMIT 1";
+
+                    using (var command = new MySqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@cuentaAnterior", cuentaAnterior);
+
+                        var result = await command.ExecuteScalarAsync();
+                        return result != null ? Convert.ToInt32(result) : (int?)null;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener la cuenta actual: {ex.Message}");
+                return null;
+            }
+        }
+
+        public async Task<bool> ActualizarLecturalleonAsync(lecturas objLectura)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    // Consulta SQL para actualizar la lectura
+                    string updateQuery = @"UPDATE Lecturas 
+                                       SET 
+                                           An_per = @An_per, 
+                                           Mes = @Mes, 
+                                           Lectant = @Lectura_anterior, 
+                                           Lectura = @Lectura_actual, 
+                                           Consumo = @Consumom3, 
+                                         
+                                           Monto = @Monto 
+                                       WHERE Id = @Id";
+
+                    using (var updateCommand = new MySqlCommand(updateQuery, connection))
+                    {
+                        // Agregar los parámetros
+                        updateCommand.Parameters.AddWithValue("@Id", objLectura.Id);
+                        updateCommand.Parameters.AddWithValue("@Cuenta", objLectura.Cuenta); // Aquí asumo que el nombre en el modelo es 'NumeroCuenta'
+                        updateCommand.Parameters.AddWithValue("@Comunidad", objLectura.Comunidad);
+                        updateCommand.Parameters.AddWithValue("@Colonia", objLectura.Colonia);
+                        updateCommand.Parameters.AddWithValue("@Tarifa", objLectura.Tarifa);
+                        updateCommand.Parameters.AddWithValue("@An_per", objLectura.An_per);
+                        updateCommand.Parameters.AddWithValue("@Mes", objLectura.Mes);
+                        updateCommand.Parameters.AddWithValue("@Lectura_anterior", objLectura.Lectura_anterior);
+                        updateCommand.Parameters.AddWithValue("@Lectura_actual", objLectura.Lectura_actual);
+                        updateCommand.Parameters.AddWithValue("@Consumom3", objLectura.Consumom3);
+                        updateCommand.Parameters.AddWithValue("@SituacionPadron", objLectura.SituacionPadron);
+                        updateCommand.Parameters.AddWithValue("@SituacionHidrometro", objLectura.SituacionHidrometro);
+                        updateCommand.Parameters.AddWithValue("@SituacionMedicion", objLectura.SituacionMedicion);
+                        updateCommand.Parameters.AddWithValue("@Monto", objLectura.Monto);
+
+                        // Ejecutar la actualización en la base de datos
+                        var result = await updateCommand.ExecuteNonQueryAsync();
+
+                        // Si la actualización fue exitosa (se modificaron filas)
+                        return result > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al actualizar la Lectura: {ex.Message}");
+                return false;
+            }
+        }
     }
-
-
 
 }
 
