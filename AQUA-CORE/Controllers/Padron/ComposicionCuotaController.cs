@@ -14,6 +14,7 @@ using iText.Kernel.Font;
 using SIAAPI.Reportes;
 using AQUA_CORE.Servicios;
 using AQUA_CORE.Models;
+using AQUA_CORE.Models.Padron;
 
 
 public class ComposicionCuotaController : Controller
@@ -59,7 +60,7 @@ public class ComposicionCuotaController : Controller
             {
                 table.AddCell(new Cell().Add(new Paragraph(item.CUOTA)));
                 table.AddCell(new Cell().Add(new Paragraph(item.Descripcion)));
-                table.AddCell(new Cell().Add(new Paragraph(item.cuantos.ToString(""))));
+                table.AddCell(new Cell().Add(new Paragraph(item.Cuantos.ToString(""))));
             }
 
             document.Add(table);

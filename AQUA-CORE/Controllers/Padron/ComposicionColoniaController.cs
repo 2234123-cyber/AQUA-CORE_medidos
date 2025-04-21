@@ -14,6 +14,7 @@ using iText.Kernel.Font;
 using SIAAPI.Reportes;
 using AQUA_CORE.Servicios;
 using AQUA_CORE.Models;
+using AQUA_CORE.Models.Padron;
 
 
 public class ComposicionColoniaController : Controller

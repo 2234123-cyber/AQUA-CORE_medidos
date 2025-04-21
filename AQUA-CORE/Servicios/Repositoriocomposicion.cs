@@ -97,7 +97,7 @@ namespace AQUA_CORE.Servicios
                                 composiciones.Add(new composicioncuota
                                 {
                                    
-                                    cuantos = reader.GetInt32("Cuantos"),
+                                    Cuantos = reader.GetInt32("Cuantos"),
                                     Descripcion = reader.GetString("Descripcion"),
                                     CUOTA = reader.GetString("CUOTA")
                                 });
