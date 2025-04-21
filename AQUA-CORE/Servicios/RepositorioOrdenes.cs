@@ -12,6 +12,7 @@ using AQUA_CORE.Models.solicitudes;
 using System;
 using System.Data;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using System.Text;
 
 
 namespace AQUA_CORE.Servicios
@@ -21,6 +22,9 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(Ordenestrabajo ordenestrabajo);
         Task<IEnumerable<Ordenestrabajo>> ObtenerListado();
         Task<IEnumerable<vordenestrabajo>> ObtenerListadov();
+        Task<IEnumerable<vordenestrabajo>> ObtenerListadovPorFechas(DateTime fechaInicio, DateTime fechaFin);
+        Task<IEnumerable<vordenestrabajo>> FiltrarOrdenes(OrdenesFiltroViewModel filtro);
+
         Task<Ordenestrabajo> ObtenerDetalleAsync(int id);
         Task ModificarAsync(Ordenestrabajo orden);
         Task EditarResultado(Ordenestrabajo orden);
@@ -138,7 +142,7 @@ namespace AQUA_CORE.Servicios
                                     Resultado = reader["Resultado"] as string,
                                     Observacion = reader["Observacion"] as string,
                                     Fecha = (DateTime)reader["Fecha"],
-                                    FechaEjecucion = (DateTime)reader["Fecha"],
+                                    FechaEjecucion = (DateTime)reader["FechaEjecucion"],
                                     Esfactibilidad = Convert.ToBoolean((ulong)reader["Esfactibilidad"]),
                                     Status = reader["Status"] as string,
                                     Atendio = reader["Atendio"] as string,
@@ -160,60 +164,55 @@ namespace AQUA_CORE.Servicios
 
         public async Task<IEnumerable<vordenestrabajo>> ObtenerListadov()
         {
-            List<vordenestrabajo> listado = new List<vordenestrabajo>();
+            var listado = new List<vordenestrabajo>();
 
             try
             {
-                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
+                    string selectQuery = "SELECT * FROM vordenestrabajo order by Fecha desc limit 200";
 
-                    string selectQuery = "SELECT * FROM vordenestrabajo";
-
-                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    using (var command = new MySqlCommand(selectQuery, connection))
+                    using (var reader = await command.ExecuteReaderAsync())
                     {
-                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        while (await reader.ReadAsync())
                         {
-                            while (await reader.ReadAsync())
+                            var orden = new vordenestrabajo
                             {
-                                vordenestrabajo orden = new vordenestrabajo();
+                                id = Convert.ToInt32(reader["id"]),
+                                NoOrden = Convert.ToInt32(reader["NoOrden"]),
+                                Nombree = reader["Nombre"] as string,
+                                Direccion = reader["Direccion"] as string,
+                                Cuenta = Convert.ToInt32(reader["Cuenta"]),
+                                Colonia = reader["Colonia"] as string,
+                                Comunidad = reader["Comunidad"] as string,
+                                Municipio = reader["Municipio"] as string,
+                                id_brigada = reader["id_brigada"] != DBNull.Value ? Convert.ToInt32(reader["id_brigada"]) : 0,
+                                Tarea = reader["Tarea"] as string,
+                                idProblema = reader["idProblema"] != DBNull.Value ? Convert.ToInt32(reader["idProblema"]) : 0,
+                                id_fuente = reader["id_fuente"] != DBNull.Value ? Convert.ToInt32(reader["id_fuente"]) : 0,
+                                id_ubmedidor = reader["id_ubmedidor"] != DBNull.Value ? Convert.ToInt32(reader["id_ubmedidor"]) : 0,
+                                id_materialcalle = reader["id_materialcalle"] != DBNull.Value ? Convert.ToInt32(reader["id_materialcalle"]) : 0,
+                                id_materialbanqueta = reader["id_materialbanqueta"] != DBNull.Value ? Convert.ToInt32(reader["id_materialbanqueta"]) : 0,
+                                id_materialtoma = reader["id_materialtoma"] != DBNull.Value ? Convert.ToInt32(reader["id_materialtoma"]) : 0,
+                                id_departamento = reader["id_departamento"] != DBNull.Value ? Convert.ToInt32(reader["id_departamento"]) : 0,
+                                id_marcamedidor = reader["id_marcamedidor"] != DBNull.Value ? Convert.ToInt32(reader["id_marcamedidor"]) : 0,
+                                ultFechapago = reader["ultFechapago"] != DBNull.Value ? Convert.ToDateTime(reader["ultFechapago"]).ToString("yyyy-MM-dd") : "",
+                                MontodeudaActual = reader["MontodeudaActual"] != DBNull.Value ? Convert.ToDecimal(reader["MontodeudaActual"]) : 0,
+                                Resultado = reader["Resultado"] as string,
+                                Observacion = reader["Observacion"] as string,
+                                Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : default,
+                                FechaEjecucion = reader["FechaEjecucion"] != DBNull.Value ? (DateTime)reader["FechaEjecucion"] : default,
+                                Esfactibilidad = reader["Esfactibilidad"] != DBNull.Value ? Convert.ToBoolean(reader["Esfactibilidad"]) : false,
+                                Status = reader["Status"] as string,
+                                Banqueta = reader["Banqueta"] as string,
+                                Toma = reader["Toma"] as string,
+                                Departamento = reader["Departamento"] as string,
+                                Clave_Departamento = reader["Clave_Departamento"] as string
+                            };
 
-                                orden.id = (int)reader["id"];
-                                orden.NoOrden = (int)reader["NoOrden"];
-                                orden.Nombree = reader["Nombre"] as string;
-                                orden.Direccion = reader["Direccion"] as string;
-                                orden.Cuenta = (int)reader["Cuenta"];
-                                orden.Colonia = reader["Colonia"] as string;
-                                orden.Comunidad = reader["Comunidad"] as string;
-                                orden.Municipio = reader["Municipio"] as string;
-                                orden.id_brigada = (int)reader["id_brigada"];
-                                orden.Tarea = reader["Tarea"] as string;
-                                orden.idProblema = (int)reader["idProblema"];
-                                orden.id_fuente = (int)reader["id_fuente"];
-                                orden.id_ubmedidor = (int)reader["id_ubmedidor"];
-                                orden.id_materialcalle = (int)reader["id_materialcalle"];
-                                orden.id_materialbanqueta = (int)reader["id_materialbanqueta"];
-                                orden.id_materialtoma = (int)reader["id_materialtoma"];
-                                orden.id_departamento = (int)reader["id_departamento"];
-                                orden.id_marcamedidor = (int)reader["id_marcamedidor"];
-                                orden.ultFechapago = reader["ultFechapago"] as string;
-                                orden.MontodeudaActual = (decimal)reader["MontodeudaActual"];
-                                orden.Resultado = reader["Resultado"] as string;
-                                orden.Observacion = reader["Observacion"] as string;
-                                orden.Fecha = (DateTime)reader["Fecha"];
-                                orden.FechaEjecucion = (DateTime)reader["Fecha"];
-                                orden.Esfactibilidad = Convert.ToBoolean(reader["Esfactibilidad"]);
-
-                                orden.Status = reader["Status"] as string;
-                                orden.Banqueta = reader["Banqueta"] as string;  // materialbanqueta.material
-                                orden.Toma = reader["Toma"] as string;  // materialtoma.material
-                                orden.Departamento = reader["Departamento"] as string;  // c_departamentos.NombreDepartamento
-                                orden.Clave_Departamento = reader["Clave_Departamento"] as string;  // c_departamentos.Clave_Departamento
-
-
-
-                                listado.Add(orden);
-                            }
+                            listado.Add(orden);
                         }
                     }
                 }
@@ -226,6 +225,189 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
+        public async Task<IEnumerable<vordenestrabajo>> ObtenerListadovPorFechas(DateTime fechaInicio, DateTime fechaFin)
+        {
+            var listado = new List<vordenestrabajo>();
+
+            try
+            {
+                using (var connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = @"SELECT * FROM vordenestrabajo 
+                                   WHERE Fecha BETWEEN @fechaInicio AND @fechaFin";
+
+                    using (var command = new MySqlCommand(selectQuery, connection))
+                    {
+                        command.Parameters.AddWithValue("@fechaInicio", fechaInicio.Date);
+                        command.Parameters.AddWithValue("@fechaFin", fechaFin.Date);
+
+                        using (var reader = await command.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                var orden = new vordenestrabajo
+                                {
+                                    id = Convert.ToInt32(reader["id"]),
+                                    NoOrden = Convert.ToInt32(reader["NoOrden"]),
+                                    Nombree = reader["Nombre"] as string,
+                                    Direccion = reader["Direccion"] as string,
+                                    Cuenta = Convert.ToInt32(reader["Cuenta"]),
+                                    Colonia = reader["Colonia"] as string,
+                                    Comunidad = reader["Comunidad"] as string,
+                                    Municipio = reader["Municipio"] as string,
+                                    id_brigada = reader["id_brigada"] != DBNull.Value ? Convert.ToInt32(reader["id_brigada"]) : 0,
+                                    Tarea = reader["Tarea"] as string,
+                                    idProblema = reader["idProblema"] != DBNull.Value ? Convert.ToInt32(reader["idProblema"]) : 0,
+                                    id_fuente = reader["id_fuente"] != DBNull.Value ? Convert.ToInt32(reader["id_fuente"]) : 0,
+                                    id_ubmedidor = reader["id_ubmedidor"] != DBNull.Value ? Convert.ToInt32(reader["id_ubmedidor"]) : 0,
+                                    id_materialcalle = reader["id_materialcalle"] != DBNull.Value ? Convert.ToInt32(reader["id_materialcalle"]) : 0,
+                                    id_materialbanqueta = reader["id_materialbanqueta"] != DBNull.Value ? Convert.ToInt32(reader["id_materialbanqueta"]) : 0,
+                                    id_materialtoma = reader["id_materialtoma"] != DBNull.Value ? Convert.ToInt32(reader["id_materialtoma"]) : 0,
+                                    id_departamento = reader["id_departamento"] != DBNull.Value ? Convert.ToInt32(reader["id_departamento"]) : 0,
+                                    id_marcamedidor = reader["id_marcamedidor"] != DBNull.Value ? Convert.ToInt32(reader["id_marcamedidor"]) : 0,
+                                    ultFechapago = reader["ultFechapago"] != DBNull.Value ? Convert.ToDateTime(reader["ultFechapago"]).ToString("yyyy-MM-dd") : "",
+                                    MontodeudaActual = reader["MontodeudaActual"] != DBNull.Value ? Convert.ToDecimal(reader["MontodeudaActual"]) : 0,
+                                    Resultado = reader["Resultado"] as string,
+                                    Observacion = reader["Observacion"] as string,
+                                    Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : default,
+                                    FechaEjecucion = reader["FechaEjecucion"] != DBNull.Value ? (DateTime)reader["FechaEjecucion"] : default,
+                                    Esfactibilidad = reader["Esfactibilidad"] != DBNull.Value ? Convert.ToBoolean(reader["Esfactibilidad"]) : false,
+                                    Status = reader["Status"] as string,
+                                    Banqueta = reader["Banqueta"] as string,
+                                    Toma = reader["Toma"] as string,
+                                    Departamento = reader["Departamento"] as string,
+                                    Clave_Departamento = reader["Clave_Departamento"] as string
+                                };
+
+                                listado.Add(orden);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener listado por fechas: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        public async Task<IEnumerable<vordenestrabajo>> FiltrarOrdenes(OrdenesFiltroViewModel filtro)
+        {
+            var listado = new List<vordenestrabajo>();
+
+            try
+            {
+                using (var connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    var query = new StringBuilder("SELECT * FROM vordenestrabajo WHERE 1=1");
+
+                    if (filtro.NoOrden.HasValue)
+                        query.Append(" AND NoOrden = @NoOrden");
+
+                    if (filtro.id_brigada.HasValue)
+                        query.Append(" AND id_brigada = @id_brigada");
+
+                    if (filtro.idProblema.HasValue)
+                        query.Append(" AND idProblema = @idProblema");
+
+
+                    if (filtro.id_automovil.HasValue)
+                        query.Append(" AND id_automovil = @idAutomovil");
+
+                    if (filtro.id_departamento.HasValue)
+                        query.Append(" AND id_departamento = @id_departamento");
+
+                    if (!string.IsNullOrEmpty(filtro.Status))
+                        query.Append(" AND Status = @Status");
+
+                    if (filtro.FechaInicio.HasValue && filtro.FechaFin.HasValue)
+                        query.Append(" AND Fecha BETWEEN @FechaInicio AND @FechaFin");
+
+                    using (var command = new MySqlCommand(query.ToString(), connection))
+                    {
+                        if (filtro.NoOrden.HasValue)
+                            command.Parameters.AddWithValue("@NoOrden", filtro.NoOrden);
+
+
+
+                        if (filtro.id_brigada.HasValue)
+                            command.Parameters.AddWithValue("@id_brigada", filtro.id_brigada);
+
+                        if (filtro.idProblema.HasValue)
+                            command.Parameters.AddWithValue("@idProblema", filtro.idProblema);
+
+                        if (filtro.id_automovil.HasValue)
+                            command.Parameters.AddWithValue("@idAutomovil", filtro.id_automovil);
+
+                        if (filtro.id_departamento.HasValue)
+                            command.Parameters.AddWithValue("@id_departamento", filtro.id_departamento);
+
+                        if (!string.IsNullOrEmpty(filtro.Status))
+                            command.Parameters.AddWithValue("@Status", filtro.Status);
+
+                        if (filtro.FechaInicio.HasValue && filtro.FechaFin.HasValue)
+                        {
+                            command.Parameters.AddWithValue("@FechaInicio", filtro.FechaInicio.Value.Date);
+                            command.Parameters.AddWithValue("@FechaFin", filtro.FechaFin.Value.Date);
+                        }
+
+                        using (var reader = await command.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                var orden = new vordenestrabajo
+                                {
+                                    id = Convert.ToInt32(reader["id"]),
+                                    NoOrden = Convert.ToInt32(reader["NoOrden"]),
+                                    Nombree = reader["Nombre"] as string,
+                                    Direccion = reader["Direccion"] as string,
+                                    Cuenta = Convert.ToInt32(reader["Cuenta"]),
+                                    Colonia = reader["Colonia"] as string,
+                                    Comunidad = reader["Comunidad"] as string,
+                                    Municipio = reader["Municipio"] as string,
+                                    id_brigada = reader["id_brigada"] != DBNull.Value ? Convert.ToInt32(reader["id_brigada"]) : 0,
+                                    Tarea = reader["Tarea"] as string,
+                                    idProblema = reader["idProblema"] != DBNull.Value ? Convert.ToInt32(reader["idProblema"]) : 0,
+                                    id_fuente = reader["id_fuente"] != DBNull.Value ? Convert.ToInt32(reader["id_fuente"]) : 0,
+                                    id_ubmedidor = reader["id_ubmedidor"] != DBNull.Value ? Convert.ToInt32(reader["id_ubmedidor"]) : 0,
+                                    id_materialcalle = reader["id_materialcalle"] != DBNull.Value ? Convert.ToInt32(reader["id_materialcalle"]) : 0,
+                                    id_materialbanqueta = reader["id_materialbanqueta"] != DBNull.Value ? Convert.ToInt32(reader["id_materialbanqueta"]) : 0,
+                                    id_materialtoma = reader["id_materialtoma"] != DBNull.Value ? Convert.ToInt32(reader["id_materialtoma"]) : 0,
+                                    id_departamento = reader["id_departamento"] != DBNull.Value ? Convert.ToInt32(reader["id_departamento"]) : 0,
+                                    id_marcamedidor = reader["id_marcamedidor"] != DBNull.Value ? Convert.ToInt32(reader["id_marcamedidor"]) : 0,
+                                    ultFechapago = reader["ultFechapago"] != DBNull.Value ? Convert.ToDateTime(reader["ultFechapago"]).ToString("yyyy-MM-dd") : "",
+                                    MontodeudaActual = reader["MontodeudaActual"] != DBNull.Value ? Convert.ToDecimal(reader["MontodeudaActual"]) : 0,
+                                    Resultado = reader["Resultado"] as string,
+                                    Observacion = reader["Observacion"] as string,
+                                    Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : default,
+                                    FechaEjecucion = reader["FechaEjecucion"] != DBNull.Value ? (DateTime)reader["FechaEjecucion"] : default,
+                                    Esfactibilidad = reader["Esfactibilidad"] != DBNull.Value ? Convert.ToBoolean(reader["Esfactibilidad"]) : false,
+                                    Status = reader["Status"] as string,
+                                    Banqueta = reader["Banqueta"] as string,
+                                    Toma = reader["Toma"] as string,
+                                    Departamento = reader["Departamento"] as string,
+                                    Clave_Departamento = reader["Clave_Departamento"] as string
+                                };
+
+                                listado.Add(orden);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al filtrar órdenes: {ex.Message}");
+            }
+
+            return listado;
+        }
 
 
         public async Task<Ordenestrabajo> ObtenerDetalleAsync(int id)
@@ -263,6 +445,7 @@ namespace AQUA_CORE.Servicios
                                     idProblema = (int)reader["idProblema"],
                                     id_fuente = (int)reader["id_fuente"],
                                     id_ubmedidor = (int)reader["id_ubmedidor"],
+                                    id_automovil = (int)reader["id_automovil"],
                                     id_materialcalle = (int)reader["id_materialcalle"],
                                     id_materialbanqueta = (int)reader["id_materialbanqueta"],
                                     id_materialtoma = (int)reader["id_materialtoma"],
@@ -273,7 +456,7 @@ namespace AQUA_CORE.Servicios
                                     Resultado = reader["Resultado"] as string,
                                     Observacion = reader["Observacion"] as string,
                                     Fecha = (DateTime)reader["Fecha"],
-                                    FechaEjecucion = (DateTime)reader["Fecha"],
+                                    FechaEjecucion = (DateTime)reader["FechaEjecucion"],
                                     Esfactibilidad = reader["Esfactibilidad"] != DBNull.Value && (bool)reader["Esfactibilidad"], // Corrección aquí
                                     Status = reader["Status"] as string,
                                     Atendio = reader["Atendio"] as string,
@@ -305,11 +488,11 @@ namespace AQUA_CORE.Servicios
                     string insertQuery = @"INSERT INTO ordenestrabajo 
                                 (NoOrden, Nombre, Direccion, Cuenta, Colonia, Comunidad, Municipio, id_brigada, Tarea, idProblema, id_fuente, id_ubmedidor, 
                                  id_materialcalle, id_materialbanqueta, id_materialtoma, id_departamento, id_marcamedidor, ultFechapago, MontodeudaActual, 
-                                 Resultado, Observacion, Fecha, FechaEjecucion, Esfactibilidad, Status, Atendio)
+                                 Resultado, Observacion, Fecha, FechaEjecucion, Esfactibilidad, Status, Atendio, id_automovil)
                                 VALUES 
                                 (@NoOrden, @Nombre, @Direccion, @Cuenta, @Colonia, @Comunidad, @Municipio, @id_brigada, @Tarea, @idProblema, @id_fuente, @id_ubmedidor, 
                                  @id_materialcalle, @id_materialbanqueta, @id_materialtoma, @id_departamento, @id_marcamedidor, @ultFechapago, @MontodeudaActual, 
-                                 @Resultado, @Observacion, @Fecha, @FechaEjecucion, @Esfactibilidad, @Status, @Atendio)";
+                                 @Resultado, @Observacion, @Fecha, @FechaEjecucion, @Esfactibilidad, @Status, @Atendio, @id_automovil)";
 
                     orden.Fecha = DateTime.Now;
                     string cadenaFecha = orden.Fecha.Value.Year.ToString() + "/" + orden.Fecha.Value.Month.ToString() + "/" + orden.Fecha.Value.Day.ToString();
@@ -329,6 +512,7 @@ namespace AQUA_CORE.Servicios
                         insertCommand.Parameters.AddWithValue("@idProblema", orden.idProblema);
                         insertCommand.Parameters.AddWithValue("@id_fuente", orden.id_fuente);
                         insertCommand.Parameters.AddWithValue("@id_ubmedidor", orden.id_ubmedidor);
+                        insertCommand.Parameters.AddWithValue("@id_automovil", orden.id_automovil);
                         insertCommand.Parameters.AddWithValue("@id_materialcalle", orden.id_materialcalle);
                         insertCommand.Parameters.AddWithValue("@id_materialbanqueta", orden.id_materialbanqueta);
                         insertCommand.Parameters.AddWithValue("@id_materialtoma", orden.id_materialtoma);
@@ -381,14 +565,11 @@ namespace AQUA_CORE.Servicios
                                     id_materialtoma = @id_materialtoma, 
                                     id_departamento = @id_departamento, 
                                     id_marcamedidor = @id_marcamedidor, 
-                                    ultFechapago = @ultFechapago, 
-                                    MontodeudaActual = @MontodeudaActual, 
-                                    Resultado = @Resultado, 
-                                    Observacion = @Observacion, 
-                                    Fecha = @Fecha, 
-                                    FechaEjecucion = @FechaEjecucion, 
+                               
+                                 
+                                  
                                     Esfactibilidad = @Esfactibilidad,
-                                    Status =  @Status
+                                    Status =  @Status,
                                     Atendio = @Atendio   
 
                                     WHERE id = @id";  // Asegúrate de usar el ID para identificar qué registro actualizar
@@ -413,12 +594,9 @@ namespace AQUA_CORE.Servicios
                     updateCommand.Parameters.AddWithValue("@id_materialtoma", orden.id_materialtoma);
                     updateCommand.Parameters.AddWithValue("@id_departamento", orden.id_departamento);
                     updateCommand.Parameters.AddWithValue("@id_marcamedidor", orden.id_marcamedidor);
-                    updateCommand.Parameters.AddWithValue("@ultFechapago", orden.ultFechapago);
-                    updateCommand.Parameters.AddWithValue("@MontodeudaActual", orden.MontodeudaActual);
-                    updateCommand.Parameters.AddWithValue("@Resultado", orden.Resultado);
-                    updateCommand.Parameters.AddWithValue("@Observacion", orden.Observacion);
+                  
                     updateCommand.Parameters.AddWithValue("@Fecha", cadenaFecha);
-                    updateCommand.Parameters.AddWithValue("@FechaEjecucion", orden.FechaEjecucion);
+                 
                     updateCommand.Parameters.AddWithValue("@Esfactibilidad", orden.Esfactibilidad);
                     updateCommand.Parameters.AddWithValue("@Status", orden.Status);
                     updateCommand.Parameters.AddWithValue("@id", orden.id);  // Parámetro para identificar el registro a actualizar
@@ -445,16 +623,17 @@ namespace AQUA_CORE.Servicios
                     await connection.OpenAsync();
 
                     // Consulta SQL corregida, eliminando la coma adicional antes del WHERE
-                    string updateQuery = @"UPDATE ordenestrabajo 
-                                   SET id_brigada = @id_brigada, 
-                                       Resultado = @Resultado
-                                   WHERE id = @id";  // Correctamente colocada la cláusula WHERE
+                    string updateQuery = @"UPDATE ordenestrabajo SET id_brigada = @id_brigada, FechaEjecucion=@Fechae, Resultado = @Resultado, observacion =@Observacion,
+                           id_automovil=@Automovil        WHERE id = @id";  // Correctamente colocada la cláusula WHERE
 
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
                         // Agregar parámetros
                         updateCommand.Parameters.AddWithValue("@id_brigada", orden.id_brigada);
                         updateCommand.Parameters.AddWithValue("@Resultado", orden.Resultado);
+                        updateCommand.Parameters.AddWithValue("@Observacion", orden.Observacion);
+                             updateCommand.Parameters.AddWithValue("@Automovil", orden.id_automovil);
+                        updateCommand.Parameters.AddWithValue("@Fechae", orden.FechaEjecucion);
                         updateCommand.Parameters.AddWithValue("@id", orden.id);  // Parámetro para identificar el registro a actualizar
 
                         // Ejecutar la consulta

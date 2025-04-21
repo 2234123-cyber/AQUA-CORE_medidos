@@ -15,7 +15,7 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(CDepartamentos objDepartamentos);
         Task<IEnumerable<CDepartamentos>> ObtenerListado();
 
-        Task<IEnumerable<SelectListItem>> getcombo(int id);
+        Task<IEnumerable<SelectListItem>> ObtenerDepartamentosSelectListAsync(int? idSeleccionado = null);
         Task<IEnumerable<vista_departamentos>> ObtenerListadoV();
         Task ModificarAsync(CDepartamentos objDepartamentos);
         Task<CDepartamentos> ObtenerDetalleAsync(int idDepartamentos);
@@ -86,53 +86,38 @@ namespace AQUA_CORE.Servicios
 
             return listado;
         }
-
-        public async Task<IEnumerable<SelectListItem>> getcombo(int id)
+        public async Task<IEnumerable<SelectListItem>> ObtenerDepartamentosSelectListAsync(int? idSeleccionado = null)
         {
-            List<SelectListItem> listado = new List<SelectListItem>();
+            var listado = new List<SelectListItem>();
 
             try
             {
-
-                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM c_departamentos order by "; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT idDepartamento, NombreDepartamento FROM c_departamentos ORDER BY NombreDepartamento";
 
-                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    using (var command = new MySqlCommand(selectQuery, connection))
+                    using (var reader = await command.ExecuteReaderAsync())
                     {
-                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        while (await reader.ReadAsync())
                         {
-                            while (await reader.ReadAsync())
+                            var item = new SelectListItem
                             {
-                                SelectListItem option = new SelectListItem();
-                                bool sel = false;
+                                Value = reader["idDepartamento"].ToString(),
+                                Text = reader["NombreDepartamento"].ToString(),
+                                Selected = idSeleccionado.HasValue && reader["idDepartamento"].ToString() == idSeleccionado.Value.ToString()
+                            };
 
-                                if (reader["idDepartamento"].ToString() == id.ToString())
-                                {
-                                    sel = true;
-                                }
-
-                                // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
-
-                                option.Value = (string)reader["idDepartamento"];
-                                option.Text = (string)reader["Descripcion"];
-                                option.Selected = sel;
-
-
-
-                                listado.Add(option);
-                            }
+                            listado.Add(item);
                         }
                     }
                 }
-
             }
             catch (Exception ex)
             {
-                // Manejo de excepciones
-                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+                Console.WriteLine("Error al obtener departamentos: " + ex.Message);
             }
 
             return listado;

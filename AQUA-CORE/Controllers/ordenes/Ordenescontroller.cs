@@ -2,6 +2,7 @@
 
 using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -22,12 +23,14 @@ namespace AQUA_CORE.Controllers.Ordenes
         private readonly IRepositorioDepartamentos _repositorioDepartamento;
         private readonly IRepositorioMarcaMedidor _repositorioMarcaMedidor;
         private readonly IRepositorioOrdenes _repositorioOrdenes;
+        private readonly IRepositorioVehiculos _repositorioVehiculos;
 
         public OrdenesController(IRepositorioBrigada repositorioBrigada,
             IRepositorioConceptos_ordenesservicio repositorioConceptos_ordenesservicio, IRepositorioFuente repositorioFuente,
             IRepositorioUbicacionMedidor repositorioMedidor, IRepositorioMCalle repositorioMaterialCalle,
             IRepositorioBanqueta repositorioMaterialBanqueta, IRepositorioToma repositorioMaterialToma,
-            IRepositorioDepartamentos repositorioDepartamento, IRepositorioMarcaMedidor repositorioMarcaMedidor, IRepositorioOrdenes repositorioOrdenes)
+            IRepositorioDepartamentos repositorioDepartamento, IRepositorioMarcaMedidor repositorioMarcaMedidor, IRepositorioOrdenes repositorioOrdenes,
+            IRepositorioVehiculos repov)
         {
             _repositorioBrigada = repositorioBrigada;
             _repositorioConceptos_ordenesservicio = repositorioConceptos_ordenesservicio;
@@ -39,26 +42,37 @@ namespace AQUA_CORE.Controllers.Ordenes
             _repositorioDepartamento = repositorioDepartamento;
             _repositorioMarcaMedidor = repositorioMarcaMedidor;
             _repositorioOrdenes = repositorioOrdenes;
+            _repositorioVehiculos = repov;
         }
 
+        // Sustituye tu método Index actual por este:
         [HttpGet]
-        public async Task<IActionResult> Index(int? page)
+        public async Task<IActionResult> Index(OrdenesFiltroViewModel filtro)
         {
-            var ordenes = await _repositorioOrdenes.ObtenerListadov(); // Obtenemos las órdenes
+            filtro.Brigadas = await _repositorioBrigada.ObtenerBrigadasSelectListAsync(filtro.id_brigada);
+            filtro.Problemas = await _repositorioConceptos_ordenesservicio.ObtenerConceptosSelectListAsync(filtro.idProblema);
+            filtro.Departamentos = await _repositorioDepartamento.ObtenerDepartamentosSelectListAsync(filtro.id_departamento);
+            filtro.Automoviles = await _repositorioVehiculos.ObtenerVehiculosSelectListAsync(filtro.id_automovil);
+            filtro.Estatus = new List<SelectListItem>
+    {
+        new("Aceptado", "Aceptado"),
+        new("Cancelado", "Cancelado"),
+        new("Pendiente", "Pendiente")
+    };
 
-            int pageSize = 10;
-            int pageNumber = page ?? 1;
+            var todas = await _repositorioOrdenes.FiltrarOrdenes(filtro);
 
-            var pagedOrdenes = ordenes
-                .Skip((pageNumber - 1) * pageSize)
-                .Take(pageSize)
-                .ToList();
+            int totalRegistros = todas.Count();
+            filtro.TotalPaginas = (int)Math.Ceiling((double)totalRegistros / filtro.RegistrosPorPagina);
 
-            ViewBag.CurrentPage = pageNumber;
-            ViewBag.TotalPages = (int)Math.Ceiling(ordenes.Count() / (double)pageSize);
+            filtro.Ordenes = todas
+                .Skip((filtro.PaginaActual - 1) * filtro.RegistrosPorPagina)
+                .Take(filtro.RegistrosPorPagina);
 
-            return View(pagedOrdenes);
+            return View(filtro);
         }
+
+
 
 
 
@@ -127,14 +141,15 @@ namespace AQUA_CORE.Controllers.Ordenes
 
             var marcamedidor = await _repositorioMarcaMedidor.ObtenerListado();
             ViewBag.marcamedidor = marcamedidor;
+            ViewBag.IDAutomovil = await _repositorioVehiculos.ObtenerVehiculosSelectListAsync();
 
             orden.Esfactibilidad = false;
-            orden.FechaEjecucion = DateTime.Now ;
+            orden.FechaEjecucion = null ;
 
                 await _repositorioOrdenes.CrearAsync(orden); // Aquí se debería usar el repositorio adecuado para crear la orden
                 return RedirectToAction("Index");
-            
 
+        
 
             return View(orden);
         }
@@ -187,14 +202,11 @@ namespace AQUA_CORE.Controllers.Ordenes
         }
         public async Task<IActionResult> EditarResultado(int id)
         {
-            var solicitud = await _repositorioOrdenes.ObtenerDetalleAsync(id);
+            var ordendetrabajo = await _repositorioOrdenes.ObtenerDetalleAsync(id);
 
-            if (solicitud == null)
-            {
-                return NotFound();
-            }
 
-            ViewBag.IDBrigada = await _repositorioBrigada.ObtenerListado();
+            ViewBag.IDBrigada = await _repositorioBrigada.ObtenerBrigadasSelectListAsync(ordendetrabajo.id_brigada);
+            ViewBag.IDAutomovil = await _repositorioVehiculos.ObtenerVehiculosSelectListAsync(ordendetrabajo.id_automovil);
             ViewBag.IDConcepto = await _repositorioConceptos_ordenesservicio.ObtenerListado();
             ViewBag.IDFuente = await _repositorioFuente.ObtenerListado();
             ViewBag.IDMedidor = await _repositorioMedidor.ObtenerListado();
@@ -205,7 +217,7 @@ namespace AQUA_CORE.Controllers.Ordenes
             ViewBag.IDMarcaMedidor = await _repositorioMarcaMedidor.ObtenerListado();
 
 
-            return View(solicitud);
+            return View(ordendetrabajo);
         }
 
         [HttpPost]
@@ -247,12 +259,17 @@ namespace AQUA_CORE.Controllers.Ordenes
 
             var toma = await _repositorioMaterialToma.ObtenerDetalleAsync((int)orden.id_materialtoma);
 
+            var Vehiculo = await _repositorioVehiculos.ObtenerPorIdAsync((int)orden.id_automovil);
+
             var departamento = await _repositorioDepartamento.ObtenerDetalleAsync((int)orden.id_departamento);
 
             var marcamedidor = await _repositorioMarcaMedidor.ObtenerDetalleAsync((int)orden.id_marcamedidor);
 
             // Si el modelo no es válido, volvemos a cargar las listas para el formulario
-            ViewBag.brigada = brigada.NOMBRE;
+            ViewBag.brigada = brigada != null ? brigada.NOMBRE : "";
+
+            ViewBag.Vehiculo = Vehiculo != null ? Vehiculo.descripcion : "";
+
             ViewBag.problema = problema.Descripcion;
             ViewBag.fuente = fuente.NOMBRE;
             ViewBag.medidor = medidor.Descripcion;
@@ -261,6 +278,9 @@ namespace AQUA_CORE.Controllers.Ordenes
             ViewBag.toma = toma.material;
             ViewBag.departamento = departamento.NombreDepartamento;
             ViewBag.marcamedidor = marcamedidor.descripcion;
+
+
+
             return View(orden);
         }
 
