@@ -105,5 +105,5 @@ public class OrdenesFiltroViewModel
     //Paginación
     public int PaginaActual { get; set; } = 1;
     public int TotalPaginas { get; set; }
-    public int RegistrosPorPagina { get; set; } = 10;
+    public int RegistrosPorPagina { get; set; } = 50;
 }

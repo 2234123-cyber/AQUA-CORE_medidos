@@ -10,6 +10,10 @@
         <div class="card-header bg-primary text-white">
             <h4 class="mb-0">Órdenes de Trabajo</h4>
         </div>
+        <p>
+            <a asp-action="Create" class="btn btn-outline-primary">Agregar Orden</a>
+
+        </p>
         <div class="card-body">
             <!-- Formulario de Filtros -->
             <form method="get" asp-action="Index" class="row g-3 mb-4">
@@ -121,6 +125,14 @@
                                         <a asp-action="Edit" asp-route-id="@item.id" class="btn btn-outline-primary btn-sm">Editar</a>
                                         <a asp-action="EditarResultado" asp-route-id="@item.id" class="btn btn-outline-warning btn-sm">Resultado</a>
                                         <a asp-action="Details" asp-route-id="@item.id" class="btn btn-outline-secondary btn-sm">Detalles</a>
+                                        <a asp-action="Imprimir" asp-route-id="@item.id" class="btn btn-outline-secondary" title="Imprimir">
+                                            <i class="fas fa-print"></i>
+                                        </a>
+                                        @if (item.Status?.Trim() == "Activo")
+                                        {
+                                            <a asp-action="Suspender" asp-route-id="@item.id" class="btn btn-danger">Cancelar</a>
+                                            <a asp-action="Activar" asp-route-id="@item.id" class="btn btn-success">Aceptar</a>
+                                        }
                                     </td>
                                 </tr>
                             }
