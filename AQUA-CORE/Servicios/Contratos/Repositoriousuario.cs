@@ -640,7 +640,7 @@ public class RepositorioUsuario : IRepositorioUsuario
                     usuario.ID_Diametro,
                     usuario.IDDescuento,
                     usuario.Total
-                FROM certif24_core.usuario
+                FROM  usuario
                 WHERE usuario.IDUsuario = @IdUsuario";
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
