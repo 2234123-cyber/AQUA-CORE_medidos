@@ -374,7 +374,6 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDDetRequisicion = (int)reader["IDDetRequisicion"],
                                     IDRequisicion = (int)reader["IDRequisicion"],
-
                                     Concepto = (string)reader["Concepto"],
                                     Cantidad = reader.GetDecimal(reader.GetOrdinal("Cantidad")),
                                     Costo = reader.GetDecimal(reader.GetOrdinal("Costo")),

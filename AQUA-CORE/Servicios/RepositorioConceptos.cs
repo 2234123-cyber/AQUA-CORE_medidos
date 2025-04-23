@@ -278,7 +278,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vista_conceptos where sistema='0' order by Descripcion_concepto "; // Reemplaza con el nombre de tu vista o tabla
+                    string selectQuery = "SELECT * FROM vista_conceptos where compra='1' order by Descripcion_concepto "; // Reemplaza con el nombre de tu vista o tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
