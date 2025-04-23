@@ -97,7 +97,7 @@ namespace AQUA_CORE.Servicios.Compras
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vcarritorequi where usuario='"+ usuario+"'"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM VCarritoRequi where usuario='" + usuario+"'"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {

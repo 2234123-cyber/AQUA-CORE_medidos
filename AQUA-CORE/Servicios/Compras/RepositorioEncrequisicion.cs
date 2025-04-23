@@ -215,7 +215,7 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
 
-                    string selectQuery = "SELECT * FROM vencrequisicion order by idrequisicion desc"; // Reemplaza con el nombre de tu tabla
+                    string selectQuery = "SELECT * FROM VEncRequisicion order by idrequisicion desc"; // Reemplaza con el nombre de tu tabla
 
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
@@ -232,18 +232,18 @@ namespace AQUA_CORE.Servicios
                                     Fecha = (DateTime)reader["Fecha"],
                                     FechaRequiere = (DateTime)reader["FechaRequiere"],
                                     Proveedor = (string)reader["Proveedor"],
-                                    FormaPago = (string)reader["FormaPago"],
+                                    //FormaPago = (string)reader["FormaPago"],
                                     //IDMoneda = (int)reader["IDMoneda"],
                                     Observacion = (string)reader["Observacion"],
                                     Subtotal = (decimal)reader["Subtotal"],
                                     IVA = (decimal)reader["IVA"],
                                     Total = (decimal)reader["Total"],
-                                    MetodoPago = (string)reader["MetodoPago"],
-                                    CondicionesPago = (string)reader["CondicionesPago"],
+                                    //MetodoPago = (string)reader["MetodoPago"],
+                                    //CondicionesPago = (string)reader["CondicionesPago"],
                                     Status = (string)reader["Status"],
-                                    Usuario = (string)reader["Usuario"],
+                                    //Usuario = (string)reader["Usuario"],
                                     TipoCambio = (decimal)reader["TipoCambio"],
-                                    UsoCFDI = (string)reader["UsoCFDI"]
+                                    //UsoCFDI = (string)reader["UsoCFDI"]
 
                                 };
 

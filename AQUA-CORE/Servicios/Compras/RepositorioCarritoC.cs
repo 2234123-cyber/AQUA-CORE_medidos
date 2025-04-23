@@ -148,7 +148,7 @@ namespace AQUA_CORE.Servicios.Compras
             {
 
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
-                {
+               {
                     await connection.OpenAsync();
 
                     string selectQuery = "SELECT * FROM vcarritoc  where usuario='" + usuario + "'"; // Reemplaza con el nombre de tu tabla

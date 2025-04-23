@@ -82,9 +82,17 @@ namespace AQUA_CORE.Controllers
 
             // Total de elementos después del filtrado
             int count = listadoConceptos.Count();
-
+            ViewBag.TotalPages = 1;
             // Calcular el número total de páginas
-            ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            try
+            {
+                ViewBag.TotalPages = (int)Math.Ceiling((double)count / pageSize);
+            }
+            catch (Exception e)
+            {
+                ViewBag.TotalPages =1;
+            }
+            
             ViewBag.CurrentPage = page;
             ViewBag.CurrentFilter = searchString;
 
