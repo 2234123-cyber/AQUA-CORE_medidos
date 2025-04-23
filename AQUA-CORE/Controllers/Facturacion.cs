@@ -24,7 +24,7 @@ namespace AQUA_CORE.Controllers
         // GET: Facturacion
         public async Task<ActionResult> Index()
         {
-            var lecturas = await _repositoriolecturas.ObtenerListado(); 
+            var lecturas = await _repositoriolecturas.ObtenerListado(0); 
             return View(lecturas);
         }
 

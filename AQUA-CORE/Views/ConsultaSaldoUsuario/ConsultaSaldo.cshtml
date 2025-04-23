@@ -3,56 +3,64 @@
 @{
     ViewData["Title"] = "Consulta de Saldo";
 }
+<div class="container mt-4">
+    <h2>Consulta de Saldo</h2>
 
-<h2>Consulta de Saldo</h2>
+    <!-- Formulario para ingresar el número de cuenta -->
+    <form method="get" asp-action="ConsultaSaldo">
+        <div class="mb-3">
+            <label for="cuenta" class="form-label">Número de Cuenta:</label>
+            <input type="number" id="cuenta" name="cuenta" class="form-control"
+                   required maxlength="7" min="1" style="width: 150px;" />
+        </div>
+        <button type="submit" class="btn btn-primary">Consultar</button>
+    </form>
 
-<!-- Formulario para ingresar el número de cuenta -->
-<form method="get" asp-action="ConsultaSaldo">
-    <div class="mb-3">
-        <label for="cuenta" class="form-label">Número de Cuenta:</label>
-        <input type="number" id="cuenta" name="cuenta" class="form-control" required />
-    </div>
-    <button type="submit" class="btn btn-primary">Consultar</button>
-</form>
-
-@if (Model != null)
-{
-    <p>Saldo a pagar: <strong>@Model.total.ToString("C")</strong></p>
-
-    <!-- Botón de pago, solo se muestra si hay saldo positivo -->
-    @if (Model.total > 0)
+    @if (Model != null)
     {
-        <form method="post" asp-action="Pago" asp-controller="ConsultaSaldoUsuario">
-            <input type="hidden" name="cuenta" value="@Model.cuenta" />
-            <input type="hidden" name="monto" value="@Model.total" />
-            <button type="submit" class="btn btn-success">Pagar</button>
-        </form>
-    }
+            <div class="row mt-4">
+                <!-- Card de Información del Usuario (8 columnas) -->
+                <div class="col-md-8">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Información del Usuario</h5>
+                        </div>
+                        <div class="card-body">
+                            <h4 class="card-title">@Model.Nombre</h4>
+                        @{
+                            string direccion = $"Comunidad {Model.Comunidad}, Calle {Model.Calle}, Colonia {Model.NombreAsentamiento}, Estado {Model.Estado}";
+                        }
+                            <p class="card-text"><strong>Dirección:</strong> @direccion</p>
+                          
+                        </div>
+                    </div>
+                </div>
 
-    <div class="mt-4">
-        <h4>Información del Usuario</h4>
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Nombre</th>
-                    <th>Dirección</th>
-                    <th>Total</th>
-                </tr>
-            </thead>
-            <tbody>
-                @{
-                    string direccion = "Comunidad " + Model.Comunidad + ", calle " + Model.calle + ", Asentamiento " + Model.NombreAsentamiento + ", Estado " + Model.Estado;
-                }
-                <tr>
-                    <td>@Model.NOMBRE</td>
-                    <td>@direccion</td>
-                    <td>$@Model.total</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-}
-else if (ViewContext.HttpContext.Request.Query.ContainsKey("cuenta"))
-{
-    <div class="alert alert-warning mt-3">No se encontraron resultados para la cuenta ingresada.</div>
-}
+                <!-- Card de Saldo a Pagar (4 columnas) -->
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Saldo a Pagar</h5>
+                        </div>
+                        <div class="card-body text-center">
+                            <p class="fs-4 text-success"><strong>@Model.Total.ToString("C")</strong></p>
+
+                            <!-- Botón de pago, solo si hay saldo positivo -->
+                        @if (Model.Total > 0)
+                        {
+                                    <form method="post" asp-action="Pago" asp-controller="ConsultaSaldoUsuario">
+                                        <input type="hidden" name="cuenta" value="@Model.Cuenta" />
+                                        <input type="hidden" name="monto" value="@Model.Total" />
+                                        <button type="submit" class="btn btn-success">Pagar</button>
+                                    </form>
+                        }
+                        </div>
+                    </div>
+                </div>
+            </div>
+    }
+    else if (ViewContext.HttpContext.Request.Query.ContainsKey("cuenta"))
+    {
+            <div class="alert alert-warning mt-3">No se encontraron resultados para la cuenta ingresada.</div>
+    }
+</div>

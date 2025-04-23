@@ -1,267 +1,122 @@
-﻿<link rel="stylesheet" href="~/css/estilo.css">
-<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
-
-
-@model AQUA_CORE.Models.Ordenestrabajo
+﻿@model AQUA_CORE.Models.Ordenestrabajo
 
 @{
     ViewData["Title"] = "Editar Resultado";
-    Layout = "~/Views/Shared/_Layoutordenes.cshtml"; // Cambia al layout adecuado para solicitudes
+    Layout = "~/Views/Shared/_Layoutordenes.cshtml";
+
+    var problemas = ViewBag.IDConcepto as List<AQUA_CORE.Models.ordenes.conceptos_ordenesservicio>;
+
+    var medidores = ViewBag.IDMedidor as List<AQUA_CORE.Models.CUbicacionMedidor>;
+    var marcasMedidor = ViewBag.IDMarcaMedidor as List<AQUA_CORE.Models.CMarcasmedidor>;
+    var departamentos = ViewBag.IDDepartamento as List<AQUA_CORE.Models.CDepartamentos>;
+    var materialesCalle = ViewBag.IDMaterialCalle as List<AQUA_CORE.Models.MCalle>;
+    var materialesBanqueta = ViewBag.IDMaterialBanqueta as List<AQUA_CORE.Models.MBanqueta>;
+    var materialesToma = ViewBag.IDMaterialToma as List<AQUA_CORE.Models.MToma>;
+    var fuentes = ViewBag.IDFuente as List<AQUA_CORE.Models.CFuente>;
+
+    var ubicacionMedidorSeleccionada = medidores?.FirstOrDefault(m => m.id_ubiMedidor == Model.id_ubmedidor);
+    var marcaMedidorSeleccionada = marcasMedidor?.FirstOrDefault(m => m.IdMarcaMedidor == Model.id_marcamedidor);
+    var departamentoSeleccionado = departamentos?.FirstOrDefault(d => d.idDepartamento == Model.id_departamento);
+    var materialCalleSeleccionado = materialesCalle?.FirstOrDefault(c => c.id_materialcalle == Model.id_materialcalle);
+    var materialBanquetaSeleccionado = materialesBanqueta?.FirstOrDefault(b => b.id_materialbanqueta == Model.id_materialbanqueta);
+
+    var materialTomaSeleccionado = materialesToma?.FirstOrDefault(t => t.id_materialtoma == Model.id_materialtoma);
+    var fuenteSeleccionada = fuentes?.FirstOrDefault(f => f.id == Model.id_fuente);
+
+        Console.Write("Fecha de ejecucion:" + Model.FechaEjecucion);
 }
-
-
 
 <div class="container mt-4">
     <form asp-action="EditarResultado" method="post">
         @Html.AntiForgeryToken()
-        <input name="id" id="id" value="@Model.id" type="hidden" />
-        @{
-            // var brigadas = ViewBag.IDBrigada as List<AQUA_CORE.Models.CBrigadum>;
-            var problemas = ViewBag.IDConcepto as List<AQUA_CORE.Models.ordenes.conceptos_ordenesservicio>;
-            var medidores = ViewBag.IDMedidor as List<AQUA_CORE.Models.CUbicacionMedidor>;
-            var marcasMedidor = ViewBag.IDMarcaMedidor as List<AQUA_CORE.Models.CMarcasmedidor>;
-            var departamentos = ViewBag.IDDepartamento as List<AQUA_CORE.Models.CDepartamentos>;
-            var materialesCalle = ViewBag.IDMaterialCalle as List<AQUA_CORE.Models.MCalle>;
-            var materialesBanqueta = ViewBag.IDMaterialBanqueta as List<AQUA_CORE.Models.MBanqueta>;
-            var materialesToma = ViewBag.IDMaterialToma as List<AQUA_CORE.Models.MToma>;
-            var fuentes = ViewBag.IDFuente as List<AQUA_CORE.Models.CFuente>;
+        <input type="hidden" asp-for="id" />
+        <input type="hidden" name="id_ubmedidor" value="@Model.id_ubmedidor" />
+        <input type="hidden" name="id_marcamedidor" value="@Model.id_marcamedidor" />
+        <input type="hidden" name="id_departamento" value="@Model.id_departamento" />
+        <input type="hidden" name="id_materialcalle" value="@Model.id_materialcalle" />
+        <input type="hidden" name="id_materialbanqueta" value="@Model.id_materialbanqueta" />
+        <input type="hidden" name="id_materialtoma" value="@Model.id_materialtoma" />
+        <input type="hidden" name="ultFechapago" value="@Model.ultFechapago" />
+        <input type="hidden" name="MontodeudaActual" value="@Model.MontodeudaActual" />
 
-            // var brigadaSeleccionada = brigadas?.FirstOrDefault(b => b.id == Model.id_brigada);
-            var problemaSeleccionado = problemas?.FirstOrDefault(p => p.ID == Model.idProblema);
-            var ubicacionMedidorSeleccionada = medidores?.FirstOrDefault(m => m.id_ubiMedidor == Model.id_ubmedidor);
-            var marcaMedidorSeleccionada = marcasMedidor?.FirstOrDefault(m => m.IdMarcaMedidor == Model.id_marcamedidor);
-            var departamentoSeleccionado = departamentos?.FirstOrDefault(d => d.idDepartamento == Model.id_departamento);
-            var materialCalleSeleccionado = materialesCalle?.FirstOrDefault(c => c.id_materialcalle == Model.id_materialcalle);
-            var materialBanquetaSeleccionado = materialesBanqueta?.FirstOrDefault(b => b.id_materialbanqueta == Model.id_materialbanqueta);
-            var materialTomaSeleccionado = materialesToma?.FirstOrDefault(t => t.id_materialtoma == Model.id_materialtoma);
-            var fuenteSeleccionada = fuentes?.FirstOrDefault(f => f.id == Model.id_fuente);
-        }
-
-        <div class="row">
-            <div class="col-md-4 mb-4">
-                <div class="card" style="background-color: #ecf3f1;">
-                    <div class="card-body">
-                        <label for="NoOrden" class="form-label">No.Orden</label>
-                        <p class="form-control-plaintext">@Model.NoOrden</p>
-                        <span asp-validation-for="NoOrden" class="text-danger"></span>
-                    </div>
-                </div>
+        <!-- Tarjeta 1: Datos generales y ubicación -->
+        <div class="card mb-4 shadow">
+            <div class="card-header bg-primary text-white">
+                Datos del Usuario
             </div>
-
-            <div class="col-md-4 mb-4">
-                <div class="card" style="background-color: #ecf3f1;">
-                    <div class="card-body">
-                        <label for="Cuenta" class="form-label">Cuenta</label>
-                        <p class="form-control-plaintext">@Model.Cuenta</p>
-                        <span asp-validation-for="Cuenta" class="text-danger"></span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4 mb-4">
-                <div class="card" style="background-color: #ecf3f1;">
-                    <div class="card-body">
-                        <label for="Nombree" class="form-label">Nombre</label>
-                        <p class="form-control-plaintext">@Model.Nombree</p>
-                        <span asp-validation-for="Nombree" class="text-danger"></span>
-                    </div>
-                </div>
+            <div class="card-body row g-3">
+                <div class="col-md-4"><strong>No. Orden:</strong> @Model.NoOrden</div>
+                <div class="col-md-4"><strong>Cuenta:</strong> @Model.Cuenta</div>
+                <div class="col-md-4"><strong>Nombre:</strong> @Model.Nombree</div>
+                <div class="col-md-4"><strong>Dirección:</strong> @Model.Direccion</div>
+                <div class="col-md-4"><strong>Colonia:</strong> @Model.Colonia</div>
+                <div class="col-md-4"><strong>Comunidad:</strong> @Model.Comunidad</div>
+                <div class="col-md-6"><strong>Municipio:</strong> @Model.Municipio</div>
+             
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-md-4 mb-4">
-                <div class="card" style="background-color: #ecf3f1;">
-                    <div class="card-body">
-                        <label for="Direccion" class="form-label">Direccion</label>
-                        <p class="form-control-plaintext">@Model.Direccion</p>
-                        <span asp-validation-for="Direccion" class="text-danger"></span>
-                    </div>
-                </div>
+        <!-- Tarjeta 2: Información técnica -->
+        <div class="card mb-4 shadow">
+            <div class="card-header bg-info text-white">
+                Información Técnica
             </div>
-
-            <div class="col-md-4 mb-4">
-                <div class="card" style="background-color: #ecf3f1;">
-                    <div class="card-body">
-                        <label for="Colonia" class="form-label">Colonia</label>
-                        <p class="form-control-plaintext">@Model.Colonia</p>
-                        <span asp-validation-for="Colonia" class="text-danger"></span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4 mb-4">
-                <div class="card" style="background-color: #ecf3f1;">
-                    <div class="card-body">
-                        <label for="Comunidad" class="form-label">Comunidad</label>
-                        <p class="form-control-plaintext">@Model.Comunidad</p>
-                        <span asp-validation-for="Comunidad" class="text-danger"></span>
-                    </div>
-                </div>
+            <div class="card-body row g-3">
+                <div class="col-md-4"><strong>Tarea:</strong> @Model.Tarea</div>
+                <div class="col-md-4"><strong>Ubicación Medidor:</strong> @ubicacionMedidorSeleccionada?.Descripcion</div>
+                <div class="col-md-4"><strong>Marca Medidor:</strong> @marcaMedidorSeleccionada?.descripcion</div>
+                <div class="col-md-4"><strong>Departamento:</strong> @departamentoSeleccionado?.NombreDepartamento</div>
+                <div class="col-md-4"><strong>Material Calle:</strong> @materialCalleSeleccionado?.material</div>
+                <div class="col-md-4"><strong>Material Banqueta:</strong> @materialBanquetaSeleccionado?.material</div>
+                <div class="col-md-4"><strong>Material Toma:</strong> @materialTomaSeleccionado?.material</div>
             </div>
         </div>
 
-        <!-- Información adicional -->
-        <div class="row">
-            <div class="col-md-6 mb-6">
-                <div class="card" style="background-color: #ecf3f1;">
-                    <div class="card-body">
-                        <label for="Municipio" class="form-label">Municipio</label>
-                        <p class="form-control-plaintext">@Model.Municipio</p>
-                        <span asp-validation-for="Municipio" class="text-danger"></span>
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="col-md-6 mb-6">
-                <label for="id_brigada" class="form-label">Brigada</label>
-                <select asp-for="id_brigada" class="form-select" name="id_brigada">
-                    <option value="">Seleccione un tipo de brigada</option>
-
-                    @if (ViewBag.IDBrigada != null)
-                    {
-                        foreach (AQUA_CORE.Models.CBrigadum item in ViewBag.IDBrigada)
-                        {
-                            <option value="@item.id">@item.NOMBRE</option>
-                        }
-                    }
-                </select>
-                <span asp-validation-for="id_brigada" class="text-danger"></span>
-            </div>
+        <div class="col-md-6">
+            <label asp-for="id_brigada" class="form-label fw-bold">Brigada</label>
+            <select asp-for="id_brigada" asp-items="@ViewBag.IDBrigada" class="form-select">
+                <option value="">Seleccione una brigada</option>
+            </select>
+            <span asp-validation-for="id_brigada" class="text-danger"></span>
         </div>
-        <br />
-
-        <!-- Campos relacionados -->
+        <!-- Campos editables -->
         <div class="row">
-            <div class="col-md-4 mb-4">
-                <div class="card" style="background-color: #ecf3f1;">
-                    <div class="card-body">
-                        <label for="id_ubmedidor" class="form-label">Ubicacion del Medidor</label>
-                        <p class="form-control-plaintext">
-                            @ubicacionMedidorSeleccionada?.Descripcion
-                        </p>
-                        <span asp-validation-for="id_ubmedidor" class="text-danger"></span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4 mb-4">
-                <div class="card" style="background-color: #ecf3f1;">
-                    <div class="card-body">
-                        <label for="IdMarcaMedidor" class="form-label">Marca medidor</label>
-                        <p class="form-control-plaintext">@marcaMedidorSeleccionada?.descripcion</p>
-                        <span asp-validation-for="id_marcamedidor" class="text-danger"></span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4 mb-4">
-                <div class="card" style="background-color: #ecf3f1;">
-                    <div class="card-body">
-                        <label for="id_departamento" class="form-label">Departamento</label>
-                        <p class="form-control-plaintext">@departamentoSeleccionado?.NombreDepartamento</p>
-                        <span asp-validation-for="id_departamento" class="text-danger"></span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Materiales y otros campos -->
-        <div class="row">
-            <div class="col-md-4 mb-4">
-                <div class="card" style="background-color: #ecf3f1;">
-                    <div class="card-body">
-                        <label for="id_materialcalle" class="form-label">Material calle</label>
-                        <p class="form-control-plaintext">@materialCalleSeleccionado?.material</p>
-                        <span asp-validation-for="id_materialcalle" class="text-danger"></span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4 mb-4">
-                <div class="card" style="background-color: #ecf3f1;">
-                    <div class="card-body">
-                        <label for="id_materialbanqueta" class="form-label">Material banqueta</label>
-                        <p class="form-control-plaintext">@materialBanquetaSeleccionado?.material</p>
-                        <span asp-validation-for="id_materialbanqueta" class="text-danger"></span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4 mb-4">
-                <div class="card" style="background-color: #ecf3f1;">
-                    <div class="card-body">
-                        <label for="id_materialtoma" class="form-label">Material toma</label>
-                        <p class="form-control-plaintext">@materialTomaSeleccionado?.material</p>
-                        <span asp-validation-for="id_materialtoma" class="text-danger"></span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Más información -->
-        <div class="row">
-            <div class="col-md-6 mb-6">
-                <div class="card" style="background-color: #ecf3f1;">
-                    <div class="card-body">
-                        <label for="ultFechapago" class="form-label">Ultima Fecha de Pago</label>
-                        <p class="form-control-plaintext">@Model.ultFechapago</p>
-                        <span asp-validation-for="ultFechapago" class="text-danger"></span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 mb-6">
-                <div class="card" style="background-color: #ecf3f1;">
-                    <div class="card-body">
-                        <label for="MontodeudaActual" class="form-label">Monto Deuda Actual</label>
-                        <p class="form-control-plaintext">@Model.MontodeudaActual</p>
-                        <span asp-validation-for="MontodeudaActual" class="text-danger"></span>
-                    </div>
-                </div>
-            </div>
-        
-        </div>
-    
-
-        <div class="row">
-
-            <div class="col-md-4 mb-4">
-                <label for="Resultado" class="form-label">Resultado</label>
-                <input asp-for="Resultado" class="form-control" />
+            <div class="col-md-6 mb-4">
+                <label asp-for="Resultado" class="form-label fw-bold">Resultado</label>
+                <textarea asp-for="Resultado" class="form-control" rows="3"></textarea>
                 <span asp-validation-for="Resultado" class="text-danger"></span>
             </div>
 
-            <div class="col-md-4 mb-4">
-                <div class="card" style="background-color: #ecf3f1;">
-                    <div class="card-body">
-                        <label for="Observacion" class="form-label">Observacion</label>
-                        <p class="form-control-plaintext">@Model.Observacion</p>
-                        <span asp-validation-for="Observacion" class="text-danger"></span>
-                    </div>
-                </div>
+            <div class="col-md-6 mb-4">
+                <label asp-for="Observacion" class="form-label fw-bold">Observación</label>
+                <textarea asp-for="Observacion" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Observacion" class="text-danger"></span>
             </div>
-
-            <div class="col-md-4 mb-4">
-                <div class="card" style="background-color: #ecf3f1;">
-                    <div class="card-body">
-                        <label for="id_fuente" class="form-label">Fuente</label>
-                       
-                        <span asp-validation-for="id_fuente" class="text-danger"></span>
-                    </div>
-                </div>
-            </div>
-
-        <div>
-     
-        <div class="row">
-        <!-- Botones -->
-                <div class="d-flex justify-content-between">
-                    <a href="javascript:history.back()" class="btn btn-secondary">Cancelar</a>
-                    <button type="submit" class="btn btn-primary" onclick="habilitarCampos()">Guardar</button>
-                </div>
-     
         </div>
-   </form>
+
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <label asp-for="FechaEjecucion" class="form-label fw-bold">Fecha de Realización</label>
+                <input name="FechaEjecucion" class="form-control" type="date" value="@Model.FechaEjecucion?.ToString("yyyy-MM-dd")" />
+
+                <span asp-validation-for="FechaEjecucion" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <label asp-for="id_automovil" class="form-label fw-bold">Automóvil</label>
+                <select asp-for="id_automovil" asp-items="ViewBag.IDAutomovil" class="form-select">
+                    <option value="">Seleccione un vehículo</option>
+                </select>
+                <span asp-validation-for="id_automovil" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="row mt-4">
+            <div class="d-flex justify-content-between">
+                <a href="javascript:history.back()" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </form>
 </div>

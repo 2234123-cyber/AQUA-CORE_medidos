@@ -3,12 +3,15 @@ using MySql.Data.MySqlClient;
 using System.Data;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace AQUA_CORE.Servicios
 {
     public interface IRepositorioVehiculos
     {
         Task<IEnumerable<Vehiculos>> ObtenerListado();
+
+        Task<IEnumerable<SelectListItem>> ObtenerVehiculosSelectListAsync(int? idSeleccionado = null);
         Task<Vehiculos> ObtenerPorIdAsync(int idVehiculo);
         Task CrearAsync(Vehiculos vehiculo);
         Task ActualizarAsync(Vehiculos vehiculo);
@@ -71,6 +74,44 @@ namespace AQUA_CORE.Servicios
             catch (Exception ex)
             {
                 Console.WriteLine($"Error al obtener el listado de vehículos: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+
+        public async Task<IEnumerable<SelectListItem>> ObtenerVehiculosSelectListAsync(int? idSeleccionado = null)
+        {
+            var listado = new List<SelectListItem>();
+
+            try
+            {
+                using (var connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string query = "SELECT Id, Descripcion FROM parque_vehicular ORDER BY Descripcion";
+
+                    using (var command = new MySqlCommand(query, connection))
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            var item = new SelectListItem
+                            {
+                                Value = reader["Id"].ToString(),
+                                Text = reader["Descripcion"].ToString(),
+                                Selected = idSeleccionado.HasValue && reader["Id"].ToString() == idSeleccionado.Value.ToString()
+                            };
+
+                            listado.Add(item);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener vehículos para select: {ex.Message}");
             }
 
             return listado;

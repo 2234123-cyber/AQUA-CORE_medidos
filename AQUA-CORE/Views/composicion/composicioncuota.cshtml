@@ -1,4 +1,4 @@
-﻿@model IEnumerable<AQUA_CORE.Models.composicioncuota>
+﻿@model IEnumerable<AQUA_CORE.Models.Padron.composicioncuota>
 
 @{
     ViewData["Title"] = "Lista de Composiciones de Usuarios Cuota";
@@ -35,9 +35,9 @@
                                 <tr>
                                     <td>@item.Descripcion</td>
                                     <td class="text-left">@item.CUOTA</td>
-                                    <td class="text-center">@item.cuantos</td>
+                                    <td class="text-center">@item.Cuantos</td>
                                 </tr>
-                                totalCuantos += item.cuantos;
+                                totalCuantos += item.Cuantos;
                                 index++;
                             }
                             <tr class="table-info">

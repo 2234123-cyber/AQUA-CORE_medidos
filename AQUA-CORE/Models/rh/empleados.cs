@@ -70,7 +70,10 @@ namespace AQUA_CORE.Models.rh
 
         [ForeignKey("IdEstado")]
         public virtual CEstado? estado { get; set; }
+
+
     }
+
 
     public class VEmpleados {
         public int id_empleado { get; set; }
@@ -96,5 +99,16 @@ namespace AQUA_CORE.Models.rh
         public string? estado { get; set; }
         public int? IDPais { get; set; }
     }
+
+
+    public class DetallesEmpleadoViewModel
+    {
+        public empleados Empleado { get; set; }
+        public List<Experiencia> Experiencias { get; set; }
+        public List<Estudios> Estudios { get; set; }
+        public List<Cursos> Cursos { get; set; }
+        public List<Referencia> Referencias { get; set; }
+    }
+
 
 }

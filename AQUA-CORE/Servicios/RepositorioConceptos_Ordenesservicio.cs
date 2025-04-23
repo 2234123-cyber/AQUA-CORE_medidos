@@ -28,6 +28,8 @@ namespace AQUA_CORE.Servicios
 
         Task<conceptos_ordenesservicio> ObtenerPorIDUsuarioAsync(int ID);
 
+        Task<IEnumerable<SelectListItem>> ObtenerConceptosSelectListAsync(int? idSeleccionado = null);
+
     }
 
     public class RepositorioConceptos_ordenesservicio : IRepositorioConceptos_ordenesservicio
@@ -129,7 +131,7 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
-         public async Task<IEnumerable<VConceptoOrdenesServicio>> ObtenerListadoVxconcepto(string _concepto)
+        public async Task<IEnumerable<VConceptoOrdenesServicio>> ObtenerListadoVxconcepto(string _concepto)
         {
             List<VConceptoOrdenesServicio> listado = new List<VConceptoOrdenesServicio>();
 
@@ -194,7 +196,7 @@ namespace AQUA_CORE.Servicios
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
 
-                            
+
 
                             while (await reader.ReadAsync())
                             {
@@ -207,7 +209,7 @@ namespace AQUA_CORE.Servicios
                                     Dias_normal = (int)reader["Dias_normal"],
                                     Dias_urgue = (int)reader["Dias_urgue"],
                                     EN_WEB = (bool)reader["EN_WEB"],
-                                    
+
                                 };
 
                                 listado.Add(objconcepto);
@@ -253,7 +255,7 @@ namespace AQUA_CORE.Servicios
                                     Dias_normal = (int)reader["Dias_normal"],
                                     Dias_urgue = (int)reader["Dias_urgue"],
                                     EN_WEB = (bool)reader["EN_WEB"]
-                                    
+
                                 };
                             }
                         }
@@ -508,5 +510,44 @@ namespace AQUA_CORE.Servicios
                 throw new Exception("Error al generar el catálogo de descuentos en Excel", ex);
             }
         }
+
+
+        public async Task<IEnumerable<SelectListItem>> ObtenerConceptosSelectListAsync(int? idSeleccionado = null)
+        {
+            var listado = new List<SelectListItem>();
+
+            try
+            {
+                using (var connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string query = "SELECT ID, Descripcion FROM conceptos_ordenesservicio ORDER BY Descripcion";
+
+                    using (var command = new MySqlCommand(query, connection))
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            var item = new SelectListItem
+                            {
+                                Value = reader["ID"].ToString(),
+                                Text = reader["Descripcion"].ToString(),
+                                Selected = idSeleccionado.HasValue && reader["ID"].ToString() == idSeleccionado.Value.ToString()
+                            };
+
+                            listado.Add(item);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error al obtener conceptos de orden de servicio: " + ex.Message);
+            }
+
+            return listado;
+        }
+
     }
 }

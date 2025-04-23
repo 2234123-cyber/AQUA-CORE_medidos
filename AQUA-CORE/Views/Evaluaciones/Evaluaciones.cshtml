@@ -1,0 +1,67 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+  @model IEnumerable<AQUA_CORE.Models.rh.Evaluaciones>
+
+@{
+    ViewData["Title"] = "Lista de Evaluaciones";
+    Layout = "~/Views/shared/_LayoutRH.cshtml";
+}
+
+
+
+    <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
+        <div class="card-mt">
+            <div class="card-header">Evaluaciones</div>
+            <div class="card-body">
+
+                <p>
+                    <a asp-action="Create" asp-route-id_empleado="@ViewBag.id_empleado" class="btn btn-outline-primary"> Nueva Evaluacion</a>
+                </p>
+
+                <div class="vigma-container">
+                    <table class="table-vigma" width: 100%;>
+                        <thead class="table-dark" width: 100%;>
+                        <tr>
+                            <th>No. Puesto</th>
+                            <th>Supervisor</th>
+                            <th>Fecha de Evaluación</th>
+                            <th>Calificación General</th>
+                            <th>Trabajo en Equipo</th>
+                            <th>Responsabilidad</th>
+                            <th>Innovación</th>
+                            <th>Candidato a Ascenso</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.id_puesto</td>
+                                <td>@item.id_supervisor</td>
+                                <td>@item.fecha_evaluacion</td>
+                                <td>@item.calificacion_general</td>
+                                <td>@item.trabajo_equipo</td>
+                                <td>@item.responsabilidad</td>
+                                <td>@item.innovacion</td>
+                                <td>@(item.candidato_ascenso ? "Sí" : "No")</td>
+                                <td>
+                                        <a asp-action="Edit" asp-controller="Evaluaciones" asp-route-id="@item.id_evaluacion" class="btn btn-outline-primary">Editar</a>
+                                        <a asp-action="Details" asp-controller="Evaluaciones" asp-route-id="@item.id_evaluacion" class="btn btn-outline-secondary">Detalles</a>
+                                        <a asp-action="Delete" asp-controller="Evaluaciones" asp-route-id="@item.id_evaluacion" class="btn btn-outline-danger">Eliminar</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+              
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

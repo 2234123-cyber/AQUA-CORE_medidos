@@ -38,37 +38,61 @@
                         <div class="col-md-4"><strong>Comunidad:</strong></div>
                         <div class="col-md-8">@Model.Comunidad</div>
                     </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Card 2: Información Adicional -->
-        <div class="col-md-6 col-12 mb-4">
-            <div class="card shadow">
-                <div class="card-header bg-secondary text-white">
-                    <h4 class="mb-0"> Direccion</h4>
-                </div>
-                <div class="card-body">
-                    <!-- Contenido de la tarjeta 2 -->
                     <div class="row mb-3">
                         <div class="col-md-4"><strong>Municipio:</strong></div>
                         <div class="col-md-8">@Model.Municipio</div>
                     </div>
                     <div class="row mb-3">
-                        <div class="col-md-4"><strong>Brigada:</strong></div>
-                        <div class="col-md-8">@ViewBag.brigada</div>
+                        <div class="col-md-4"><strong>Ultima Fecha de Pago:</strong></div>
+                        <div class="col-md-8">@Model.ultFechapago</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Monto Deuda Actual:</strong></div>
+                        <div class="col-md-8">@Model.MontodeudaActual</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Card 4: Detalles de la Orden -->
+        <div class="col-md-6 col-12 mb-4">
+            <div class="card shadow">
+                <div class="card-header bg-secondary text-white">
+                    <h4 class="mb-0">Detalles de la Orden</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Departamento:</strong></div>
+                        <div class="col-md-8">@ViewBag.departamento</div>
                     </div>
                     <div class="row mb-3">
                         <div class="col-md-4"><strong>Problema:</strong></div>
                         <div class="col-md-8">@ViewBag.problema</div>
                     </div>
+                    <!-- Contenido de la tarjeta 4 -->
                     <div class="row mb-3">
-                        <div class="col-md-4"><strong>Ubicación del Medidor:</strong></div>
-                        <div class="col-md-8">@ViewBag.medidor</div>
+                        <div class="col-md-4"><strong>Tarea:</strong></div>
+                        <div class="col-md-8">@Model.Tarea</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Brigada:</strong></div>
+                        <div class="col-md-8">@ViewBag.brigada</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Resultado:</strong></div>
+                        <div class="col-md-8">@Model.Resultado</div>
                     </div>
                     <div class="row mb-3">
-                        <div class="col-md-4"><strong>Departamento:</strong></div>
-                        <div class="col-md-8">@ViewBag.departamento</div>
+                        <div class="col-md-4"><strong>Observación:</strong></div>
+                        <div class="col-md-8">@Model.Observacion</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Vehiculo:</strong></div>
+                        <div class="col-md-8">@ViewBag.Vehiculo</div>
                     </div>
                 </div>
             </div>
@@ -82,6 +106,10 @@
                 </div>
                 <div class="card-body">
                     <!-- Contenido de la tarjeta 3 -->
+                    <div class="row mb-3">
+                        <div class="col-md-4"><strong>Ubicación del Medidor:</strong></div>
+                        <div class="col-md-8">@ViewBag.medidor</div>
+                    </div>
                     <div class="row mb-3">
                         <div class="col-md-4"><strong>Material Calle:</strong></div>
                         <div class="col-md-8">@ViewBag.calle</div>
@@ -102,40 +130,5 @@
             </div>
         </div>
 
-        <!-- Card 4: Detalles de la Orden -->
-        <div class="col-md-6 col-12 mb-4">
-            <div class="card shadow">
-                <div class="card-header bg-secondary text-white">
-                    <h4 class="mb-0">Detalles de la Orden</h4>
-                </div>
-                <div class="card-body">
-                    <!-- Contenido de la tarjeta 4 -->
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Tarea:</strong></div>
-                        <div class="col-md-8">@Model.Tarea</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Ultima Fecha de Pago:</strong></div>
-                        <div class="col-md-8">@Model.ultFechapago</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Monto Deuda Actual:</strong></div>
-                        <div class="col-md-8">@Model.MontodeudaActual</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Cuenta:</strong></div>
-                        <div class="col-md-8">@Model.Cuenta</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Resultado:</strong></div>
-                        <div class="col-md-8">@Model.Resultado</div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-4"><strong>Observación:</strong></div>
-                        <div class="col-md-8">@Model.Observacion</div>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 </div>

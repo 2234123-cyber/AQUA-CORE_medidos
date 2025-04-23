@@ -54,14 +54,14 @@
                 <!-- Campos Generales -->
                 <div class="mb-3">
                     <label for="cuenta" class="form-label">Cuenta</label>
-                    <input asp-for="cuenta" class="form-control" />
-                    <span asp-validation-for="cuenta" class="text-danger"></span>
+                    <input asp-for="Cuenta" class="form-control" />
+                    <span asp-validation-for="Cuenta" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
                     <label for="NOMBRE" class="form-label">Nombre</label>
-                    <input asp-for="NOMBRE" class="form-control" required/>
-                    <span asp-validation-for="NOMBRE" class="text-danger"></span>
+                    <input asp-for="Nombre" class="form-control" required/>
+                                    <span asp-validation-for="Nombre" class="text-danger"></span>
                 </div>
 
                 <!-- Dirección -->
@@ -92,6 +92,93 @@
                         <input asp-for="Numint" class="form-control" />
                         <span asp-validation-for="Numint" class="text-danger"></span>
                     </div>
+
+                      <div class="col-md-4 mb-4">
+                        <label asp-for="IDFormaServicio" class="form-label">Tipo de Servicio</label>
+                        <select asp-for="IDFormaServicio" class="form-select" name="IDFormaServicio" required>
+                            <option value="">Seleccione un tipo de servicio</option>
+
+                            @if (ViewBag.formaservicio != null)
+                            {
+                                foreach (AQUA_CORE.Models.FormaServicio item in ViewBag.formaservicio)
+                                {
+                                    <option value="@item.IDFormaservicio">@item.Descripcion</option>
+                                }
+                            }
+
+                        </select>
+                    <span asp-validation-for="IDFormaServicio" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <label asp-for="IDDescuento" class="form-label"> </label>
+                        <select asp-for="IDDescuento" class="form-select" name="IDDescuento" required>
+                            <option value="">Descuento</option>
+
+                            @if (ViewBag.descuentos != null)
+                            {
+                                foreach (AQUA_CORE.Models.caja.c_descuentos item in ViewBag.descuentos)
+                                {
+                                    <option value="@item.idDescuento">@item.xDescrip</option>
+                                }
+                            }
+
+                        </select>
+                    <span asp-validation-for="IDDescuento" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <label asp-for="IDEstadoPredio" class="form-label">Estado de Predio</label>
+                        <select asp-for="IDEstadoPredio" class="form-select" name="IDEstadoPredio" required>
+                            <option value="">Seleccione un Estado predio</option>
+
+                            @if (ViewBag.estadopredio != null)
+                            {
+                                foreach (AQUA_CORE.Models.CEstadopredio item in ViewBag.estadopredio)
+                                {
+                                    <option value="@item.idEstado_Predio">@item.Descripcion</option>
+                                }
+                            }
+
+                        </select>
+                    <span asp-validation-for="IDEstadoPredio" class="text-danger"></span>
+                    </div>
+                  <div class="col-md-4 mb-4">
+                        <label asp-for="IDTipoContrato" class="form-label">Tipo de contrato</label>
+                        <select asp-for="IDTipoContrato" class="form-select" name="IDTipoContrato" required>
+                            <option value="">Seleccione un Tipo de contrato</option>
+
+                            @if (ViewBag.tipodecontrato != null)
+                            {
+                                foreach (AQUA_CORE.Models.CTipocontrato item in ViewBag.tipodecontrato)
+                                {
+                                    <option value="@item.IDTipoContrato">@item.Descripcion</option>
+                                }
+                            }
+
+                        </select>
+                    <span asp-validation-for="IDTipoContrato" class="text-danger"></span>
+                    </div>
+
+                     <div class="col-md-4 mb-4">
+                        <label asp-for="IDTipoUsuario" class="form-label">Tipo de Usuario</label>
+                        <select asp-for="IDTipoUsuario" class="form-select" name="IDTipoUsuario" required>
+                            <option value=""> Tipo de Usuario</option>
+
+                            @if (ViewBag.tipodeusuario != null)
+                            {
+                                foreach (AQUA_CORE.Models.CTipoUsuario item in ViewBag.tipodeusuario)
+                                {
+                                    <option value="@item.id">@item.Descripcion</option>
+                                }
+                            }
+
+                        </select>
+                    <span asp-validation-for="IDTipoUsuario" class="text-danger"></span>
+                    </div>
+
+                     
+
                 </div>
 
                 <!-- Colonia, Comunidad, Municipio -->
@@ -274,9 +361,9 @@
 
                 <!-- Referencias, Teléfonos, Email -->
                 <div class="mb-3">
-                    <label asp-for="referencias" class="form-label"></label>
-                    <input asp-for="referencias" class="form-control"  required/>
-                    <span asp-validation-for="referencias" class="text-danger"></span>
+                    <label asp-for="Referencias" class="form-label"></label>
+                    <input asp-for="Referencias" class="form-control"  required/>
+                    <span asp-validation-for="Referencias" class="text-danger"></span>
                 </div>
                 <div class="row">
                     <div class="col-md-6 mb-3">
@@ -292,26 +379,26 @@
                 </div>
 
                 <div class="mb-3">
-                    <label asp-for="email" class="form-label"></label>
-                    <input asp-for="email" class="form-control" />
-                    <span asp-validation-for="email" class="text-danger"></span>
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
                 </div>
 
                 <div class="mb-3">
-                    <label asp-for="password" class="form-label"></label>
-                    <input asp-for="password" type="password" class="form-control" />
-                    <span asp-validation-for="password" class="text-danger"></span>
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" type="password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
                 </div>
                 <div class="row">
                 <div class="col-md-6 mb-3">
-                    <label asp-for="pregsect" class="form-label"></label>
-                    <input asp-for="pregsect" class="form-control" />
-                    <span asp-validation-for="pregsect" class="text-danger"></span>
+                    <label asp-for="Pregsect" class="form-label"></label>
+                    <input asp-for="Pregsect" class="form-control" />
+                    <span asp-validation-for="Pregsect" class="text-danger"></span>
                 </div>
                 <div class="col-md-6 mb-3">
-                    <label asp-for="ressect" class="form-label"></label>
-                    <input asp-for="ressect" class="form-control" />
-                    <span asp-validation-for="ressect" class="text-danger"></span>
+                    <label asp-for="Ressect" class="form-label"></label>
+                    <input asp-for="Ressect" class="form-control" />
+                    <span asp-validation-for="Ressect" class="text-danger"></span>
                 </div>
                 </div>
                 
@@ -322,6 +409,20 @@
                                         <input class="form-check-input" type="checkbox" name="altoconsumidor" id="altoconsumidor">
                                         <label class="form-check-label" for="altoconsumidor">
                                             Alto consumidor
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check" style="padding-left:10px">
+                                        <input class="form-check-input" type="checkbox" name="Alcanaraillado2" id="Alcanaraillado2">
+                                        <label class="form-check-label" for="Alcanaraillado2">
+                                            Alcantarillado
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check" style="padding-left:10px">
+                                        <input class="form-check-input" type="checkbox" name="Saneamiento2" id="Saneamiento2">
+                                        <label class="form-check-label" for="Saneamiento2">
+                                           Saneamiento
                                         </label>
                                     </div>
 
@@ -372,7 +473,7 @@
         var marker;
 
         function initMap() {
-            var ubicacion = { lat: @Model.latitud, lng: @Model.longitud }; // Ciudad de México como ejemplo
+            var ubicacion = { lat: @Model.Latitud, lng: @Model.Longitud }; // Ciudad de México como ejemplo
 
             // Crear el mapa
             map = new google.maps.Map(document.getElementById('map'),

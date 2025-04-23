@@ -13,12 +13,19 @@ namespace AQUA_CORE.Controllers.RH
         private readonly IRespositorioDatosEmpresa _repositorioempresa;
         private readonly IRepositorioEstados _repositorioestado;
         private readonly IRepositorioEmpleado _repositorioempleado;
-
-        public RHController(IRespositorioDatosEmpresa repositorioempresa, IRepositorioEstados repositorioestado, IRepositorioEmpleado repositorioempleado)
+        private readonly IRepositorioExperiencia _repositorioExperiencia;
+        private readonly IRepositorioEstudios _repositorioEstudio;
+        private readonly IRepositorioCursos _repositorioCurso;
+        private readonly IRepositorioReferencias _repositorioReferencia;
+        public RHController(IRespositorioDatosEmpresa repositorioempresa, IRepositorioEstados repositorioestado, IRepositorioEmpleado repositorioempleado, IRepositorioExperiencia repositorioExperiencia, IRepositorioEstudios repositorioEstudio, IRepositorioCursos repositorioCurso, IRepositorioReferencias repositorioReferencia)
         {
             _repositorioempresa = repositorioempresa;
             _repositorioestado = repositorioestado;
             _repositorioempleado = repositorioempleado;
+            _repositorioExperiencia = repositorioExperiencia;
+            _repositorioEstudio = repositorioEstudio;
+            _repositorioCurso = repositorioCurso;
+            _repositorioReferencia = repositorioReferencia;
         }
 
         [HttpGet("RH/Index")]
@@ -142,14 +149,27 @@ namespace AQUA_CORE.Controllers.RH
         public async Task<IActionResult> Detalles(int id)
         {
             // Obtiene el empleado según el ID
-            var empleado = await _repositorioempleado.ObtenerEmpleadoPorId(id);
+            DetallesEmpleadoViewModel detallemodel = new DetallesEmpleadoViewModel();
 
-           
+            var empleado = await _repositorioempleado.ObtenerEmpleadoPorId(id);
+            var experiencia = await _repositorioExperiencia.ObtenerListado(id);
+            var estudios = await _repositorioEstudio.ObtenerListado(id);
+            var cursos = await _repositorioCurso.ObtenerListado(id);
+            var referencia = await _repositorioReferencia.ObtenerListado(id);
+
+            detallemodel.Empleado = empleado;
+            detallemodel.Experiencias = experiencia.ToList();
+            detallemodel.Estudios = estudios.ToList();
+            detallemodel.Cursos = cursos.ToList();
+            detallemodel.Referencias = referencia.ToList();
+
+
+
             if (empleado == null)
             {
                 return NotFound(); 
             }
-            return View(empleado); 
+            return View(detallemodel); 
 
 
         }

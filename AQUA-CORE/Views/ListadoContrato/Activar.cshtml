@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Activar";
+    Layout = "~/Views/shared/Padron.cshtml";
+}
+
+@model AQUA_CORE.ViewsModels.Activar
+
+<div class="container my-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Activar</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Id</th>
+                        <th>Cuenta</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@Html.DisplayFor(model => model.id)</td>
+                        <td style="background-color:@ViewBag.color">@ViewBag.Estadotoma</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Formulario para solicitar cambio de nombre -->
+            <form asp-action="Activar" method="post" class="mt-4">
+                <input type="hidden" name="id" value="@Model.id" />
+
+                <div class="mb-3">
+                    <label for="status" class="form-label">Estado del Cliente</label>
+                    <input type="text" id="Estadotoma" name="Estadotoma" value="@ViewBag.Estado" class="form-control" disabled>
+                </div>
+
+                <div class="form-group">
+                    <label>Escribe un motivo:</label>
+                    <input name="Motivo" id="Motivo" value="" placeholder="Escribe el motivo de la activacion" />
+                </div>
+
+                <input type="hidden" name="Id" value="@Model.id" />
+                <button type="submit" class="btn btn-primary">Confirmar Activacion</button>
+            </form>

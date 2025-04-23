@@ -1,121 +1,174 @@
-﻿<div style="margin-left:10px;margin-right:10px">
-@model IEnumerable<AQUA_CORE.Models.vordenestrabajo>
+﻿@model AQUA_CORE.Models.OrdenesFiltroViewModel
 
 @{
-    ViewBag.Title = "Listado de Órdenes de Trabajo";
-    Layout = "_Layoutordenes"; // Asegúrate de tener un Layout adecuado para órdenes de trabajo
+    ViewData["Title"] = "ordenes de Trabajo";
+    Layout = "_Layoutordenes";
 }
 
-    <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
-<div class="table-vigma-container">
-    <div class="card-mt">
-        <div class="card-header">Órdenes de Trabajo</div>
-        <div class="card-body">
-            <p>
-                <a asp-action="Create" class="btn btn-outline-primary">Agregar Orden</a>
-                <a asp-action="GenerarReportePDFSolicitudes" class="btn btn-outline-warning">Imprimir Catálogo PDF</a>
-                <a asp-action="ImprimirCatalogoExcel" class="btn btn-outline-success">Imprimir Catálogo Excel</a>
-            </p>
+<div class="container mt-4">
+    <div class="card shadow rounded-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Órdenes de Trabajo</h4>
+        </div>
+        <p>
+            <a asp-action="Create" class="btn btn-outline-primary">Agregar Orden</a>
 
-           <div class="vigma-container">
-                <table class="table-vigma" width: 100%;>
-        <thead class="table-dark" width: 100%;>
-             <thead background-color: black;>
-                 <tr>
-                <th scope="col" class="th-mb">
-                                    No
-                </th>
-                <th scope="col" class="th-mb">
-                                    Nombre 
-                </th>
-                <th scope="col" class="th-mb">
-                                    Dirección
-                </th>
-                <th scope="col" class="th-mb">
-                                    Cuenta
-                </th>
-                <th scope="col" class="th-mb">
-                                    Colonia
-                </th>
-                <th scope="col" class="th-mb">
-                                    Fecha
-                </th>
-                <th scope="col" class="th-mb">
-                                    Estatus
-                </th>
-                        <th>Acciones</th>
+        </p>
+        <div class="card-body">
+            <!-- Formulario de Filtros -->
+            <form method="get" asp-action="Index" class="row g-3 mb-4">
+                <div class="col-md-2">
+                    <label class="form-label">No. Orden</label>
+                    <input type="number" name="NoOrden" value="@Model.NoOrden" class="form-control" />
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Brigada</label>
+                    <select name="id_brigada" class="form-select">
+                        <option value="">Todas</option>
+                        @foreach (var item in Model.Brigadas)
+                        {
+                            <option value="@item.Value" selected="@(item.Value == Model.id_brigada?.ToString())">@item.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Problema</label>
+                    <select name="idProblema" class="form-select">
+                        <option value="">Todos</option>
+                        @foreach (var item in Model.Problemas)
+                        {
+                            <option value="@item.Value" selected="@(item.Value == Model.idProblema?.ToString())">@item.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Departamento</label>
+                    <select name="id_departamento" class="form-select">
+                        <option value="">Todos</option>
+                        @foreach (var item in Model.Departamentos)
+                        {
+                            <option value="@item.Value" selected="@(item.Value == Model.id_departamento?.ToString())">@item.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Estatus</label>
+                    <select name="Status" class="form-select">
+                        <option value="">Todos</option>
+                        @foreach (var item in Model.Estatus)
+                        {
+                            <option value="@item.Value" selected="@(item.Value == Model.Status)">@item.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Vehiculo</label>
+                    <select name="id_automovil" class="form-select">
+                        <option value="">Todos</option>
+                        @foreach (var item in Model.Automoviles)
+                        {
+                            <option value="@item.Value" selected="@(item.Value == Model.id_automovil?.ToString())">@item.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Desde</label>
+                    <input type="date" name="FechaInicio" value="@Model.FechaInicio?.ToString("yyyy-MM-dd")" class="form-control" />
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Hasta</label>
+                    <input type="date" name="FechaFin" value="@Model.FechaFin?.ToString("yyyy-MM-dd")" class="form-control" />
+                </div>
+
+                <div class="col-md-2 align-self-end">
+                    <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                </div>
+            </form>
+
+            <!-- Tabla de Resultados -->
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-striped align-middle text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>No</th>
+                            <th>Nombre</th>
+                            <th>Dirección</th>
+                            <th>Cuenta</th>
+                            <th>Colonia</th>
+                            <th>Fecha</th>
+                            <th>Estatus</th>
+                            <th>Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
-                        @if (Model.Any()) // Si hay órdenes de trabajo
+                        @if (Model.Ordenes != null && Model.Ordenes.Any())
                         {
-                            @foreach (var item in Model)
+                            foreach (var item in Model.Ordenes)
                             {
-                                        <tr>
-                                            <td>@Html.DisplayFor(modelItem => item.NoOrden)</td>
-                                            <td>@Html.DisplayFor(modelItem => item.Nombree)</td>
-                                            <td>@Html.DisplayFor(modelItem => item.Direccion)</td>
-                                            <td>@Html.DisplayFor(modelItem => item.Cuenta)</td>
-                                            <td>@Html.DisplayFor(modelItem => item.Colonia)</td>
-                                            <td>@Html.DisplayFor(modelItem => item.Fecha)</td>
-                                            <td>@Html.DisplayFor(modelItem => item.Status)</td>
-                                            <td>@Html.DisplayFor(modelItem => item.Atendio)</td>
-                                            <td>
-                                                <a asp-action="Edit" asp-route-id="@item.id" class="btn btn-outline-primary">Editar</a> 
-                                                <a asp-action="EditarResultado" asp-route-id="@item.id" class="btn btn-outline-primary">Editar Resultados</a> 
-                                                <a asp-action="Details" asp-route-id="@item.id" class="btn btn-outline-secondary">Detalles</a> 
+                                <tr>
+                                    <td>@item.NoOrden</td>
+                                    <td>@item.Nombree</td>
+                                    <td>@item.Direccion</td>
+                                    <td>@item.Cuenta</td>
+                                    <td>@item.Colonia</td>
+                                    <td>@(item.Fecha != null ? item.Fecha?.ToString("dd/MM/yyyy") : "")</td>
+
+                                    <td>@item.Status</td>
+                                    <td>
+                                        <a asp-action="Edit" asp-route-id="@item.id" class="btn btn-outline-primary btn-sm">Editar</a>
+                                        <a asp-action="EditarResultado" asp-route-id="@item.id" class="btn btn-outline-warning btn-sm">Resultado</a>
+                                        <a asp-action="Details" asp-route-id="@item.id" class="btn btn-outline-secondary btn-sm">Detalles</a>
+                                        <a asp-action="Imprimir" asp-route-id="@item.id" class="btn btn-outline-secondary" title="Imprimir">
+                                            <i class="fas fa-print"></i>
+                                        </a>
                                         @if (item.Status?.Trim() == "Activo")
                                         {
-                                                        <a asp-action="Suspender" asp-route-id="@item.id" class="btn btn-danger">Cancelar</a>
-                                                        <a asp-action="Activar" asp-route-id="@item.id" class="btn btn-success">Aceptar</a>
+                                            <a asp-action="Suspender" asp-route-id="@item.id" class="btn btn-danger">Cancelar</a>
+                                            <a asp-action="Activar" asp-route-id="@item.id" class="btn btn-success">Aceptar</a>
                                         }
-                                            </td>
-                                        </tr>
+                                    </td>
+                                </tr>
                             }
                         }
                         else
                         {
-                                <tr>
-                                    <td colspan="9" class="text-center">No hay órdenes de trabajo registradas.</td>
-                                </tr>
+                            <tr><td colspan="8" class="text-center">No hay resultados para mostrar</td></tr>
                         }
                     </tbody>
                 </table>
             </div>
+
+            <!-- Paginación -->
+            @if (Model.TotalPaginas > 1)
+            {
+                <nav>
+                    <ul class="pagination justify-content-center">
+                        @for (int i = 1; i <= Model.TotalPaginas; i++)
+                        {
+                            <li class="page-item @(i == Model.PaginaActual ? "active" : "")">
+                                <a class="page-link" href="@Url.Action("Index", new {
+                                    NoOrden = Model.NoOrden,
+                                    id_brigada = Model.id_brigada,
+                                    idProblema = Model.idProblema,
+                                    id_departamento = Model.id_departamento,
+                                    Status = Model.Status,
+                                    FechaInicio = Model.FechaInicio?.ToString("yyyy-MM-dd"),
+                                    FechaFin = Model.FechaFin?.ToString("yyyy-MM-dd"),
+                                    PaginaActual = i })">
+                                    @i
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+            }
         </div>
     </div>
 </div>
-
-<!-- Paginación -->
-@if (ViewBag.TotalPages != null && ViewBag.TotalPages > 1)
-{
-        <nav aria-label="Page navigation">
-            <ul class="pagination justify-content-center">
-            @if (ViewBag.CurrentPage > 1)
-            {
-                        <li class="page-item">
-                            <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1 })" aria-label="Previous">
-                                <span aria-hidden="true">&laquo;</span>
-                            </a>
-                        </li>
-            }
-
-            @for (int i = 1; i <= ViewBag.TotalPages; i++)
-            {
-                        <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
-                            <a class="page-link" href="@Url.Action("Index", new { page = i })">@i</a>
-                        </li>
-            }
-
-            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
-            {
-                        <li class="page-item">
-                            <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1 })" aria-label="Next">
-                                <span aria-hidden="true">&raquo;</span>
-                            </a>
-                        </li>
-            }
-            
-            </ul>
-        </nav>
-}

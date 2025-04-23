@@ -59,6 +59,9 @@ namespace AQUA_CORE.Controllers.Padron
         private readonly IRepositorioEstadoToma _repositorioEstadoToma;
         private readonly UserManager<UsuarioCore> _userManager;
         private readonly IRepositorioDiametro _repositoriodiametro;
+        private readonly IRepositorioFormaServicio _repositorioformaservicio;
+        private readonly IRepositorioTipoContrato _repositoriotipocontrato;
+        private readonly IRepositorioTipoUsuario _repositoriotipousuario;
 
         private int page;
         private int pageSize;
@@ -69,7 +72,7 @@ namespace AQUA_CORE.Controllers.Padron
             IRepositorioMCalle repositorioMCalle, IRepositorioToma repositorioMToma, IRepositorioBanqueta RepositorioMBanqueta, IRepositorioBitacora _RepoBitacora, IRepositorioUsuarioPredio repositorioUsuarioPredio,
             IRepositorioEstadopredio repositorioestadopredio, UserManager<UsuarioCore> userManager, IRepositorioUsuarioMedidor repomed,
             IRepositorioDiametro diame, IRepositorioMarcaMedidor marmed, IRepositorioUbicacionMedidor reposisotorioubmedidor, IRepositorioc_descuentos repositorioDescuentos,
-            IRepositorioEstadoToma repoedotoma, IRepositorioDiametro repositoriodiametro)
+            IRepositorioEstadoToma repoedotoma, IRepositorioDiametro repositoriodiametro, IRepositorioFormaServicio repositorioformaservicio, IRepositorioTipoContrato repositoriotipocontrato, IRepositorioTipoUsuario repositoriotipousuario )
         {
 
             _datosEmpresaService = datosEmpresaService;
@@ -100,6 +103,9 @@ namespace AQUA_CORE.Controllers.Padron
             _repositorioEstadoToma = repoedotoma;
             _repositoriodiametro = repositoriodiametro;
             _repositoriodiametro = repositoriodiametro;
+            _repositorioformaservicio = repositorioformaservicio;
+            _repositoriotipocontrato = repositoriotipocontrato;
+            _repositoriotipousuario = repositoriotipousuario;
         }
 
 
@@ -111,7 +117,7 @@ namespace AQUA_CORE.Controllers.Padron
             // Filtra la lista de contratos según el valor de búsqueda
             var contrato = string.IsNullOrEmpty(searchstring)
                 ? await _repositorioUsuario.ObtenerListadov()
-                : await _repositorioUsuario.ObtenerListadovxconcepto(searchstring);
+                : await _repositorioUsuario.ObtenerListadovxnombre(searchstring);
 
             // Paginación: selecciona los elementos para la página actual
             var elementosPaginados = contrato.Skip((page - 1) * pageSize).Take(pageSize).ToList();
@@ -169,10 +175,26 @@ namespace AQUA_CORE.Controllers.Padron
 
             var empresa = await _datosEmpresaService.ObtenerDatosAsync();
 
+            var formaservicio = await _repositorioformaservicio.ObtenerListadoAsync();
+            ViewBag.formaservicio = formaservicio;
+
+            var estadiopredio = await _repositorioestadopredio.ObtenerListado();
+            ViewBag.estadopredio = estadiopredio;
+
+            var tipocontrato = await _repositoriotipocontrato.ObtenerListado();
+            ViewBag.tipodecontrato = tipocontrato;
+
+            var tipousuario = await _repositoriotipousuario.ObtenerListado();
+            ViewBag.tipodeusuario = tipousuario;
+
+            var descuentos = await _repositorioDescuentos.ObtenerListado();
+            ViewBag.descuentos = descuentos;
+           
+
             Usuario nuevaListaContrato = new Usuario();
 
-            nuevaListaContrato.latitud = empresa.latitud;
-            nuevaListaContrato.longitud = empresa.longitud;
+            nuevaListaContrato.Latitud = empresa.latitud;
+            nuevaListaContrato.Longitud = empresa.longitud;
 
             return View(nuevaListaContrato);
         }
@@ -183,7 +205,7 @@ namespace AQUA_CORE.Controllers.Padron
         {
             contrato.IDEstadotoma = 1;
 
-            await _repositorioUsuario.CrearAsync(contrato);
+            await _repositorioUsuario.CrearUsuario(contrato);
 
             return RedirectToAction("Index");
         }
@@ -192,7 +214,7 @@ namespace AQUA_CORE.Controllers.Padron
         {
             try
             {
-                var usuario = await _repositorioUsuario.ObtenerDetalleAsync(id);
+                var usuario = await _repositorioUsuario.ObtenerDetalleVAsync(id);
 
                 if (usuario == null)
                 {
@@ -204,7 +226,7 @@ namespace AQUA_CORE.Controllers.Padron
                 Pedirnombre pedir = new Pedirnombre
                 {
                     Id = id,
-                    Nombre = usuario.NOMBRE
+                    Nombre = usuario.Nombre
                 };
 
                 return View(pedir);
@@ -245,14 +267,15 @@ namespace AQUA_CORE.Controllers.Padron
                 // Registrar en bitácora
                 bitacora bit = new bitacora
                 {
-                    Concepto = $"Modifica el nombre. Antes: {usuario.NOMBRE} Ahora: {cambio.Nombre}",
+                    Concepto = $"Modifica el nombre. Antes: {usuario.Nombre} Ahora: {cambio.Nombre}",
                     Fecha = DateTime.Now,
                     Evento = "Cambio de Nombre",
-                    cuenta = usuario.cuenta,
+                    cuenta = usuario.Cuenta,
                     Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
                     Motivo = cambio.Motivo,
 
                 };
+
 
                 await _RepositorioBitacora.CrearAsync(bit);
 
@@ -353,7 +376,7 @@ namespace AQUA_CORE.Controllers.Padron
                     Concepto = $"Modifica el medidor. nomedidor: {usuariomed.nodemedidor} Ahora: {cambio.nodemedidor}",
                     Fecha = DateTime.Now,
                     Evento = "Cambio de Medidor",
-                    cuenta = usuario.cuenta,
+                    cuenta = usuario.Cuenta,
                     Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
                     Motivo = _Motivo
                 };
@@ -493,9 +516,12 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.IDMatbanqueta = await _RepositorioMBanqueta.ObtenerListado();
             ViewBag.IDMattoma = await _repositorioMToma.ObtenerListado();
             ViewBag.ID_Diametro = await _repositorioDiametro.ObtenerListado();
-
+            ViewBag.tipodeusuario = await _repositoriotipousuario.ObtenerListado();
             ViewBag.id_EstadoPredio = await _repositorioestadopredio.ObtenerListado();
-
+            ViewBag.estadopredio = await _repositorioestadopredio.ObtenerListado();
+            ViewBag.tipodecontrato = await _repositoriotipocontrato.ObtenerListado();
+            ViewBag.formaservicio = await _repositorioformaservicio.ObtenerListadoAsync();
+            ViewBag.descuentos = await _repositorioDescuentos.ObtenerListado();
 
             return View(contrato);
         }
@@ -517,12 +543,16 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.IDMatbanqueta = await _RepositorioMBanqueta.ObtenerListado();
             ViewBag.IDMattoma = await _repositorioMToma.ObtenerListado();
             ViewBag.ID_Diametro = await _repositorioDiametro.ObtenerListado();
-
+            ViewBag.tipodeusuario = await _repositoriotipousuario.ObtenerListado();
+            ViewBag.estadopredio = await _repositorioestadopredio.ObtenerListado();
+            ViewBag.tipodecontrato = await _repositoriotipocontrato.ObtenerListado();
+            ViewBag.formaservicio = await _repositorioformaservicio.ObtenerListadoAsync();
+            ViewBag.descuentos = await _repositorioDescuentos.ObtenerListado();
             // Establecer el estado del contrato
             // contrato.IDEstadotoma = 1;
 
             // Modificar los datos del contrato
-            await _repositorioUsuario.ModificarAsync(contrato);
+            await _repositorioUsuario.ActualizarUsuario(contrato);
 
             // Redirigir al índice después de la modificación
             return RedirectToAction("Index");
@@ -584,7 +614,7 @@ namespace AQUA_CORE.Controllers.Padron
             ViewBag.Estado = estado.Estado;
             ViewBag.Pais = pais.Pais;
             ViewBag.Tarifa = tarifa.Descripcion;
-            ViewBag.Giro = giro.codgir;
+          //  ViewBag.Giro = giro.codgir;
             ViewBag.MCalle = mcalle.material;
             ViewBag.MBanqueta = banqueta.material;
             ViewBag.MToma = toma.material;
@@ -652,7 +682,7 @@ namespace AQUA_CORE.Controllers.Padron
 
             try
             {
-                await _repositorioUsuario.EliminarAsync(id);
+                await _repositorioUsuario.EliminarUsuario(id);
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
@@ -800,7 +830,7 @@ namespace AQUA_CORE.Controllers.Padron
 
 
                     table.AddCell(new Cell().Add(new Paragraph(Usuario.IDUsuario.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                    table.AddCell(new Cell().Add(new Paragraph(Usuario.NOMBRE.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(Usuario.Nombre.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(Usuario.NombreAsentamiento).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(Usuario.Comunidad).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(Usuario.Fecha.ToShortDateString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
@@ -857,7 +887,7 @@ namespace AQUA_CORE.Controllers.Padron
             try
             {
                 var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
-                var contrato = await _repositorioUsuario.ObtenerListado();
+                var contrato = await _repositorioUsuario.ObtenerListadov();
                 var stream = await _repositorioUsuario.GenerarCatalogoExcelAsync(contrato, datosEmpresa.NombreEmpresa);
 
                 return File(stream, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "catalogo_ListadoContrato.xlsx");
@@ -873,13 +903,6 @@ namespace AQUA_CORE.Controllers.Padron
         public async Task<IActionResult> Suspender(int id)
         {
             await _repositorioUsuario.Suspender(id);
-            return RedirectToAction(nameof(Index));
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> Activar(int id)
-        {
-            await _repositorioUsuario.Activar(id);
             return RedirectToAction(nameof(Index));
         }
 
@@ -942,7 +965,7 @@ namespace AQUA_CORE.Controllers.Padron
                     Concepto = $"Modifica el estado. Antes: {usuario.EstadoToma} Ahora: Baja Definitiva",
                     Fecha = DateTime.Now,
                     Evento = "Cambio de status",
-                    cuenta = usuario.cuenta,
+                    cuenta = usuario.Cuenta,
                     Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
                     Motivo = cambio.motivo,
 
@@ -1016,7 +1039,7 @@ namespace AQUA_CORE.Controllers.Padron
                     Concepto = $"Modifica el estado. Antes: {usuario.EstadoToma} Ahora: Suspendido",
                     Fecha = DateTime.Now,
                     Evento = "Cambio de status",
-                    cuenta = usuario.cuenta,
+                    cuenta = usuario.Cuenta,
                     Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
                     Motivo = cambio.Motivo,
 
@@ -1037,109 +1060,29 @@ namespace AQUA_CORE.Controllers.Padron
 
 
         [HttpGet]
-        public async Task<IActionResult> Acti(int id)
-        {
-            try
-            {
-                
-                var usuario = await _repositorioUsuario.ObtenerDetalleVAsync(id);
-
-                if (usuario == null)
-                {
-                    ModelState.AddModelError("", "El usuario no fue encontrado.");
-                    return RedirectToAction("Index"); // Redirigir o mostrar un mensaje de error
-                }
-
-      
-                Activar activarModel = new Activar
-                {
-                    id = id,
-                    Cuenta = usuario.cuenta,
-                    MOTIVO = string.Empty 
-                };
-
-                ViewBag.Estadoactual = usuario.EstadoToma;
-                ViewBag.Color = usuario.Colorestado.ToString();
-
-                return View(activarModel);
-            }
-            catch (Exception ex)
-            {
-                ModelState.AddModelError("", $"Error al cargar los detalles del usuario: {ex.Message}");
-                return RedirectToAction("Index");
-            }
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> Acti(Activar model)
-        {
-            try
-            {
-               
-                if (model.ConfirmarActivacion == "true")  // Confirmar que el usuario eligió "Sí"
-                {
-                    var usuario = await _repositorioUsuario.ObtenerDetalleVAsync(model.id);
-                    bool resultado = await _repositorioUsuario.Acti(model.id, model.Cuenta, model.MOTIVO);
-
-                    if (resultado)
-                    {
-                       
-                        // Registrar en bitácora
-                        bitacora bit = new bitacora
-                        {
-                            Concepto = $"Modifica el Estado. Antes: {usuario.EstadoToma} Ahora: Funcionando ",
-                            Fecha = DateTime.Now,
-                            Evento = "Activar",
-                            cuenta = usuario.cuenta,
-                            Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
-                            Motivo = model.MOTIVO,
-
-                        };
-
-                        await _RepositorioBitacora.CrearAsync(bit);
-                        return RedirectToAction("Index"); 
-                    }
-                    else
-                    {
-                       
-                        ModelState.AddModelError("", "No se pudo activar la cuenta.");
-                        return View(model);  
-                    }
-                }
-                else
-                {
-                    ModelState.AddModelError("", "La activación de la cuenta fue cancelada.");
-                    return View(model); 
-                }
-            }
-            catch (Exception ex)
-            {
-                // Manejo de errores
-                ModelState.AddModelError("", $"Error al activar la cuenta: {ex.Message}");
-                return View(model);  // Devolver a la vista para mostrar el error
-            }
-        }
-
-        [HttpGet]
         public async Task<IActionResult> Descuento(int id)
         {
             try
             {
                 var usuario = await _repositorioUsuario.ObtenerDetalleAsync(id);
+                if (usuario == null)
+                {
+                    return NotFound("Usuario no encontrado");
+                }
 
-                var descuentos = await _repositorioDescuentos.ObtenerListado();  
-                var odescuento = await _repositorioDescuentos.ObtenerDetalleAsync(usuario.IDdescuento); 
-                var descripcion = odescuento.xDescrip;
+                var descuentos = await _repositorioDescuentos.ObtenerListado();
+                var odescuento = await _repositorioDescuentos.ObtenerDetalleAsync(usuario.IDDescuento);
+                var descripcion = odescuento?.xDescrip ?? "Descuento no encontrado";
 
                 ViewBag.Descuentos = descuentos;
                 ViewBag.Descripcion = descripcion;
 
-                descuento model = new descuento
+                var model = new descuento
                 {
                     Id = id,
                     Motivo = string.Empty,
-                    Iddescuento = usuario.IDdescuento,
-                   
+                    Iddescuento = usuario.IDDescuento,
+
 
                 };
 
@@ -1152,37 +1095,41 @@ namespace AQUA_CORE.Controllers.Padron
             }
         }
 
-
         [HttpPost]
         public async Task<IActionResult> Descuento(descuento descuento)
         {
             ViewBag.Id = descuento.Id;
             ViewBag.IDdescuento = descuento.Iddescuento;
 
-          
-
             try
             {
                 var usuario = await _repositorioUsuario.ObtenerDetalleAsync(descuento.Id);
+                if (usuario == null)
+                {
+                    ModelState.AddModelError("", "Usuario no encontrado");
+                    return View(descuento);
+                }
+
                 var tenia = await _repositorioDescuentos.ObtenerDetalleAsync(usuario.IDUsuario);
                 var tiene = await _repositorioDescuentos.ObtenerDetalleAsync(descuento.Iddescuento);
 
-                usuario.IDdescuento = descuento.Iddescuento;
+                usuario.IDDescuento = descuento.Iddescuento;
 
                 await _repositorioUsuario.Descuento(usuario.IDUsuario, descuento.Iddescuento);
-                // Registrar en la bitácora
+
+                var concepto = $" Tenia: {tenia?.xDescrip ?? "N/A"}, Tiene: {tiene?.xDescrip ?? "N/A"}";
+
                 var bitacora = new bitacora
                 {
-                    Concepto = $" Tenia: {tenia.xDescrip}, Tiene: {tiene.xDescrip}",
+                    Concepto = concepto,
                     Fecha = DateTime.Now,
                     Evento = "Aplicación de Descuento",
                     Hora = DateTime.Now.ToString("HH:mm"),
-                    Motivo = descuento.Descripcion
+                    Motivo = descuento.Descripcion ?? "Sin motivo"
                 };
 
                 await _RepositorioBitacora.CrearAsync(bitacora);
 
-                // Redirigir al índice o donde sea necesario
                 return RedirectToAction("Index");
             }
             catch (Exception ex)
@@ -1191,6 +1138,7 @@ namespace AQUA_CORE.Controllers.Padron
                 return View(descuento);
             }
         }
+
         [HttpGet]
         public async Task<IActionResult> BajaTemporal(int ID)
         {
@@ -1249,7 +1197,7 @@ namespace AQUA_CORE.Controllers.Padron
                     Concepto = $"Modifica el estado. Antes: {usuario.EstadoToma} Ahora: Baja Temporal",
                     Fecha = DateTime.Now,
                     Evento = "Cambio de status",
-                    cuenta = usuario.cuenta,
+                    cuenta = usuario.Cuenta,
                     Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
                     Motivo = cambio.motivo,
 
@@ -1323,7 +1271,7 @@ namespace AQUA_CORE.Controllers.Padron
             if (ModelState.IsValid)
             {
                 // Obtener las solicitudes basadas en el intervalo de fechas
-                List<VUsuario> usuario = (List<VUsuario>)await _repositorioUsuario.ObtenerUsuarioPorFecha(intervalo.Fechainicio, intervalo.Fechafinal);
+                List<VUsuario> usuario = (List<VUsuario>)await _repositorioUsuario.ObtenerListadovfechas(intervalo.Fechainicio, intervalo.Fechafinal);
 
                 string TITULODELFILTRO = "FECHA DE INICIO: " + intervalo.Fechainicio.ToShortDateString() + "  FECHA FINAL: " + intervalo.Fechafinal.ToShortDateString() + " ESTADO:ALTA";
                 // Generar el archivo PDF y retornarlo para su descarga
@@ -1338,6 +1286,86 @@ namespace AQUA_CORE.Controllers.Padron
         }
 
 
+
+        [HttpGet]
+        public async Task<IActionResult>Activar(int id)
+        {
+            try
+            {
+                var usuario = await _repositorioUsuario.ObtenerDetalleVAsync(id);
+
+                if (usuario == null)
+                {
+                    // Usuario no encontrado, puedes agregar un mensaje o redirigir a otra acción
+                    ModelState.AddModelError("", "El usuario no fue encontrado.");
+                    return RedirectToAction("Index"); // O muestra un mensaje de error
+                }
+
+                ViewBag.Estado = usuario.EstadoToma;
+                ViewBag.color = usuario.Colorestado;
+
+                Activar pedir = new Activar
+                {
+                    id = id,
+                    MOTIVO = string.Empty,
+                    ConfirmarActivacion = string.Empty,
+                    Cuenta = 0
+                };
+
+                return View(pedir);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al cargar los detalles del usuario: {ex.Message}");
+                return RedirectToAction("Index");
+            }
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult>Activar(Activar acti)
+        {
+            ViewBag.ID = acti.id;
+
+            ViewBag.motivo = acti.MOTIVO;
+            ViewBag.confirmacion = acti.ConfirmarActivacion;
+            ViewBag.cuenta = acti.Cuenta;
+
+
+
+
+            try
+            {
+                var usuario = await _repositorioUsuario.ObtenerDetalleVAsync(acti.id);
+
+                // Modificar el nombre
+                await _repositorioUsuario.Activar(acti.id);
+
+
+
+                // Registrar en bitácora
+                bitacora bit = new bitacora
+                {
+                    Concepto = $"Modifica el estado. Antes: {usuario.EstadoToma} Ahora: Funciona",
+                    Fecha = DateTime.Now,
+                    Evento = "Cambio de status",
+                    cuenta = usuario.Cuenta,
+                    Hora = DateTime.Now.Hour + ":" + DateTime.Now.Minute,
+                    Motivo = acti.MOTIVO,
+
+                };
+
+                await _RepositorioBitacora.CrearAsync(bit);
+
+
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al modificar el nombre del usuario: {ex.Message}");
+                return View(acti); // Devuelve a la vista para revisar el error
+            }
+        }
 
     }
 

@@ -1,5 +1,4 @@
-﻿
-using MySqlConnector;
+﻿using MySqlConnector;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System;
@@ -13,6 +12,7 @@ namespace AQUA_CORE.Repositories
     {
         Task CrearAsync(ClientesCxc cliente);
         Task<IEnumerable<ClientesCxc>> ObtenerListadoAsync();
+        Task<IEnumerable<VClientescxc>> ObtenerVClientesCxcAsync();
         Task<ClientesCxc> ObtenerDetalleAsync(int idCliente);
         Task ModificarAsync(ClientesCxc cliente);
         Task EliminarAsync(int idCliente);
@@ -35,7 +35,7 @@ namespace AQUA_CORE.Repositories
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string selectQuery = "SELECT * FROM clientescxc ORDER BY IDCliente";
+                    string selectQuery = "SELECT * FROM clientescxc ORDER BY idclientescxc";
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
                         using (var reader = await selectCommand.ExecuteReaderAsync())
@@ -44,6 +44,7 @@ namespace AQUA_CORE.Repositories
                             {
                                 listado.Add(new ClientesCxc
                                 {
+                                    idclientescxc = (int)reader["idclientescxc"],
                                     IDCliente = (int)reader["IDCliente"],
                                     IdConceptos = (string)reader["IdConceptos"],
                                     Subtotal = (decimal)reader["Subtotal"], // Corrección de tipo
@@ -67,13 +68,18 @@ namespace AQUA_CORE.Repositories
             using (MySqlConnection connection = new MySqlConnection(connectionString))
             {
                 await connection.OpenAsync();
-                string insertQuery = "INSERT INTO clientescxc (IdConceptos, Subtotal, IVA, Total) VALUES (@IdConceptos, @Subtotal, @IVA, @Total)";
+                string insertQuery = "INSERT INTO clientescxc (IdConceptos, Subtotal, IVA, Total, subtotalresta, ivaresta, totalresta) VALUES (@IdConceptos, @Subtotal, @IVA, @Total, @subtotalresta, @ivaresta, @totalresta)";
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
                     insertCommand.Parameters.AddWithValue("@IdConceptos", cliente.IdConceptos);
                     insertCommand.Parameters.AddWithValue("@Subtotal", cliente.Subtotal);
                     insertCommand.Parameters.AddWithValue("@IVA", cliente.IVA);
                     insertCommand.Parameters.AddWithValue("@Total", cliente.Total);
+                    insertCommand.Parameters.AddWithValue("@subtotalresta", cliente.subtotalresta);
+                    insertCommand.Parameters.AddWithValue("@ivaresta", cliente.ivaresta);
+                    insertCommand.Parameters.AddWithValue("@totalresta", cliente.totalresta);
+
+
                     await insertCommand.ExecuteNonQueryAsync();
                 }
             }
@@ -87,16 +93,17 @@ namespace AQUA_CORE.Repositories
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string selectQuery = "SELECT * FROM clientescxc WHERE IDCliente = @IDCliente";
+                    string selectQuery = "SELECT * FROM clientescxc WHERE IDCliente = @idclientescxc";
                     using (var selectCommand = new MySqlCommand(selectQuery, connection))
                     {
-                        selectCommand.Parameters.AddWithValue("@IDCliente", idCliente);
+                        selectCommand.Parameters.AddWithValue("@idclientecxc", idCliente);
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
                             if (await reader.ReadAsync())
                             {
                                 cliente = new ClientesCxc
                                 {
+                                    idclientescxc = (int)reader["ídclientescxc"],
                                     IDCliente = (int)reader["IDCliente"],
                                     IdConceptos = (string)reader["IdConceptos"],
                                     Subtotal = (decimal)reader["Subtotal"], // Corrección de tipo
@@ -115,6 +122,46 @@ namespace AQUA_CORE.Repositories
             return cliente;
         }
 
+        public async Task<IEnumerable<VClientescxc>> ObtenerVClientesCxcAsync()
+        {
+            var listado = new List<VClientescxc>();
+
+            try
+            {
+                using (var connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string query = "SELECT * FROM vclientescxc ORDER BY idclientescxc desc";
+                    using (var command = new MySqlCommand(query, connection))
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            var clienteCxc = new VClientescxc
+                            {
+                                idclientescxc = reader.GetInt32("idclientescxc"),
+                                IDCliente = reader.GetInt32("IDCliente"),
+                                IdConceptos = (string)reader["IdConceptos"],
+                                Subtotal = reader.GetDecimal("Subtotal"),
+                                IVA = reader.GetDecimal("IVA"),
+                                Total = reader.GetDecimal("Total"),
+                                
+                                Empresa = (string)reader["empresa"] 
+                            };
+                            listado.Add(clienteCxc);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error al obtener datos de vclientescxc: " + ex.Message);
+            }
+
+            return listado;
+        }
+
+
         public async Task ModificarAsync(ClientesCxc cliente)
         {
             try
@@ -122,10 +169,10 @@ namespace AQUA_CORE.Repositories
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string updateQuery = "UPDATE clientescxc SET IdConceptos = @IdConceptos, Subtotal = @Subtotal, IVA = @IVA, Total = @Total WHERE IDCliente = @IDCliente";
+                    string updateQuery = "UPDATE clientescxc SET IdConceptos = @IdConceptos, Subtotal = @Subtotal, IVA = @IVA, Total = @Total WHERE idclientescxc = @idclientescxc";
                     using (var updateCommand = new MySqlCommand(updateQuery, connection))
                     {
-                        updateCommand.Parameters.AddWithValue("@IDCliente", cliente.IDCliente);
+                        updateCommand.Parameters.AddWithValue("@idclientescxc", cliente.idclientescxc);
                         updateCommand.Parameters.AddWithValue("@IdConceptos", cliente.IdConceptos);
                         updateCommand.Parameters.AddWithValue("@Subtotal", cliente.Subtotal);
                         updateCommand.Parameters.AddWithValue("@IVA", cliente.IVA);
@@ -147,10 +194,10 @@ namespace AQUA_CORE.Repositories
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string deleteQuery = "DELETE FROM clientescxc WHERE IDCliente = @IDCliente";
+                    string deleteQuery = "DELETE FROM clientescxc WHERE IDCliente = @idcliente";
                     using (var deleteCommand = new MySqlCommand(deleteQuery, connection))
                     {
-                        deleteCommand.Parameters.AddWithValue("@IDCliente", idCliente);
+                        deleteCommand.Parameters.AddWithValue("@idcliente", idCliente);
                         await deleteCommand.ExecuteNonQueryAsync();
                     }
                 }
@@ -162,6 +209,6 @@ namespace AQUA_CORE.Repositories
         }
 
 
-      
+
     }
 }
