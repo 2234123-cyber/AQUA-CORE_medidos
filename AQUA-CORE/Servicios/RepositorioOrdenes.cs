@@ -13,6 +13,7 @@ using System;
 using System.Data;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using System.Text;
+using static AQUA_CORE.Servicios.RepositorioOrdenes;
 
 
 namespace AQUA_CORE.Servicios
@@ -31,12 +32,30 @@ namespace AQUA_CORE.Servicios
         Task EliminarAsync(int id);
         Task<IEnumerable<SelectListItem>> ObtenerComboOrdenesAsync(int id);
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Solicitud> solicitudes, string nombreEmpresa);
-        Task<byte[]> ObtenerLogotipoEmpresaAsync();
-        Task<string> ObtenerNombreEmpresaAsync();
+       
         Task<bool> Suspender(int id);
 
         Task<bool> Activar(int id);
-        
+
+
+        //IEnumerable<vordenestrabajo> ObtenerOrdenesFiltradas(DateTime fechaInicio, DateTime fechaFinal, string filtro, string valorFiltro);
+
+        //Task<IEnumerable<vordenestrabajo>> ObtenerListadoOrdenes(DateTime fechaInicio, DateTime fechaFin, int idBrigada);
+
+        IEnumerable<vordenestrabajo> ObtenerOrdenesPorBrigada(DateTime fechaInicio, DateTime fechaFinal, int brigadaId);
+        //public string ObtenerNombreBrigadaPorId(int brigadaId);
+
+        IEnumerable<vordenestrabajo> ObtenerOrdenesPorZona(DateTime fechaInicio, DateTime fechaFinal, string colonia);
+
+        IEnumerable<vordenestrabajo> ObtenerOrdenesPorRangoFecha(DateTime fechaInicio, DateTime fechaFinal);
+
+        Task<vordenestrabajo> ObtenerOrdenPorIdAsync(int id);
+
+        Task<List<EstadisticaTipoQuejaDto>> ObtenerEstadisticasTipoQuejaAsync(DateTime fechaInicio, DateTime fechaFinal, int? idDepartamento);
+
+        Task<List<EstadisticaRangosAtrasoDto>> ObtenerEstadisticasRangosAtrasoAsync(DateTime fechaInicio, DateTime fechaFinal, int? idDepartamento);
+
+
     }
 
     public class RepositorioOrdenes : IRepositorioOrdenes
@@ -198,7 +217,11 @@ namespace AQUA_CORE.Servicios
                                 id_materialtoma = reader["id_materialtoma"] != DBNull.Value ? Convert.ToInt32(reader["id_materialtoma"]) : 0,
                                 id_departamento = reader["id_departamento"] != DBNull.Value ? Convert.ToInt32(reader["id_departamento"]) : 0,
                                 id_marcamedidor = reader["id_marcamedidor"] != DBNull.Value ? Convert.ToInt32(reader["id_marcamedidor"]) : 0,
-                                ultFechapago = reader["ultFechapago"] != DBNull.Value ? Convert.ToDateTime(reader["ultFechapago"]).ToString("yyyy-MM-dd") : "",
+                                //ultFechapago = reader["ultFechapago"] != DBNull.Value ? Convert.ToDateTime(reader["ultFechapago"]).ToString("yyyy-MM-dd") : "",
+                                ultFechapago = reader["ultFechapago"] != DBNull.Value && DateTime.TryParse(reader["ultFechapago"].ToString(), out DateTime fechaPago)
+    ? fechaPago.ToString("yyyy-MM-dd")
+    : "",
+
                                 MontodeudaActual = reader["MontodeudaActual"] != DBNull.Value ? Convert.ToDecimal(reader["MontodeudaActual"]) : 0,
                                 Resultado = reader["Resultado"] as string,
                                 Observacion = reader["Observacion"] as string,
@@ -800,25 +823,66 @@ namespace AQUA_CORE.Servicios
             }
         }
 
-        public async Task<byte[]> ObtenerLogotipoEmpresaAsync()
+      
+
+
+    
+
+
+        public IEnumerable<vordenestrabajo> ObtenerOrdenesPorBrigada(DateTime fechaInicio, DateTime fechaFinal, int brigadaId)
         {
-            byte[] logotipo = null;
+            var listaOrdenes = new List<vordenestrabajo>();
 
             try
             {
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
-                    await connection.OpenAsync();
+                    connection.Open();
 
-                    string selectQuery = "SELECT Logo_Empresa FROM empresa";
+                    string query = @"SELECT * FROM vordenestrabajo 
+                             WHERE Fecha >= @fechaInicio AND Fecha <= @fechaFinal 
+                             AND id_brigada = @brigadaId";
 
-                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    using (MySqlCommand command = new MySqlCommand(query, connection))
                     {
-                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        command.Parameters.AddWithValue("@fechaInicio", fechaInicio);
+                        command.Parameters.AddWithValue("@fechaFinal", fechaFinal);
+                        command.Parameters.AddWithValue("@brigadaId", brigadaId);
+
+                        using (MySqlDataReader reader = command.ExecuteReader())
                         {
-                            if (await reader.ReadAsync())
+                            while (reader.Read())
                             {
-                                logotipo = (byte[])reader["Logo_Empresa"];
+                                listaOrdenes.Add(new vordenestrabajo
+                                {
+                                    id = (int)reader["id"],
+                                    NoOrden = (int)reader["NoOrden"],
+                                    Nombree = reader["Nombre"] as string,
+                                    Direccion = reader["Direccion"] as string,
+                                    Cuenta = (int)reader["Cuenta"],
+                                    Colonia = reader["Colonia"] as string,
+                                    Comunidad = reader["Comunidad"] as string,
+                                    Municipio = reader["Municipio"] as string,
+                                    id_brigada = (int)reader["id_brigada"],
+                                    Tarea = reader["Tarea"] as string,
+                                    idProblema = (int)reader["idProblema"],
+                                    id_fuente = (int)reader["id_fuente"],
+                                    id_ubmedidor = (int)reader["id_ubmedidor"],
+                                    id_materialcalle = (int)reader["id_materialcalle"],
+                                    id_materialbanqueta = (int)reader["id_materialbanqueta"],
+                                    id_materialtoma = (int)reader["id_materialtoma"],
+                                    id_departamento = (int)reader["id_departamento"],
+                                    id_marcamedidor = (int)reader["id_marcamedidor"],
+                                    ultFechapago = reader["ultFechapago"] as string,
+                                    MontodeudaActual = reader["MontodeudaActual"] != DBNull.Value ? (decimal)reader["MontodeudaActual"] : 0m,
+                                    Resultado = reader["Resultado"] as string,
+                                    Observacion = reader["Observacion"] != DBNull.Value ? reader["Observacion"].ToString() : null,
+                                    Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue,
+                                    FechaEjecucion = reader["FechaEjecucion"] != DBNull.Value ? (DateTime)reader["FechaEjecucion"] : DateTime.MinValue,
+                                    Esfactibilidad = Convert.ToBoolean(reader["Esfactibilidad"]),
+                                    Status = reader["Status"] as string,
+                                    Atendio = reader["Atendio"] as string
+                                });
                             }
                         }
                     }
@@ -826,31 +890,67 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al obtener el logotipo de la empresa: {ex.Message}");
+                Console.WriteLine($"Error al obtener órdenes por brigada: {ex.Message}");
             }
 
-            return logotipo;
+            return listaOrdenes;
         }
 
-        public async Task<string> ObtenerNombreEmpresaAsync()
+
+        public IEnumerable<vordenestrabajo> ObtenerOrdenesPorZona(DateTime fechaInicio, DateTime fechaFinal, string colonia)
         {
-            string nombreEmpresa = null;
+            var listaOrdenes = new List<vordenestrabajo>();
 
             try
             {
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
-                    await connection.OpenAsync();
+                    connection.Open();
 
-                    string selectQuery = "SELECT Nombre_Empresa FROM empresa";
+                    string query = @"SELECT * FROM vordenestrabajo 
+                             WHERE Fecha >= @fechaInicio AND Fecha <= @fechaFinal 
+                             AND Colonia = @colonia";
 
-                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    using (MySqlCommand command = new MySqlCommand(query, connection))
                     {
-                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        command.Parameters.AddWithValue("@fechaInicio", fechaInicio);
+                        command.Parameters.AddWithValue("@fechaFinal", fechaFinal);
+                        command.Parameters.AddWithValue("@colonia", colonia);
+
+                        using (MySqlDataReader reader = command.ExecuteReader())
                         {
-                            if (await reader.ReadAsync())
+                            while (reader.Read())
                             {
-                                nombreEmpresa = reader.GetString("Nombre_Empresa");
+                                listaOrdenes.Add(new vordenestrabajo
+                                {
+                                    id = (int)reader["id"],
+                                    NoOrden = (int)reader["NoOrden"],
+                                    Nombree = reader["Nombre"] as string,
+                                    Direccion = reader["Direccion"] as string,
+                                    Cuenta = (int)reader["Cuenta"],
+                                    Colonia = reader["Colonia"] as string,
+                                    Comunidad = reader["Comunidad"] as string,
+                                    Municipio = reader["Municipio"] as string,
+                                    id_brigada = (int)reader["id_brigada"],
+                                    Tarea = reader["Tarea"] as string,
+                                    idProblema = (int)reader["idProblema"],
+                                    id_fuente = (int)reader["id_fuente"],
+                                    id_ubmedidor = (int)reader["id_ubmedidor"],
+                                    id_materialcalle = (int)reader["id_materialcalle"],
+                                    id_materialbanqueta = (int)reader["id_materialbanqueta"],
+                                    id_materialtoma = (int)reader["id_materialtoma"],
+                                    id_departamento = (int)reader["id_departamento"],
+                                    id_marcamedidor = (int)reader["id_marcamedidor"],
+                                    ultFechapago = reader["ultFechapago"] as string,
+                                    MontodeudaActual = reader["MontodeudaActual"] != DBNull.Value ? (decimal)reader["MontodeudaActual"] : 0m,
+                                    Resultado = reader["Resultado"] as string,
+                                    Observacion = reader["Observacion"] != DBNull.Value ? reader["Observacion"].ToString() : null,
+                                    Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue,
+                                    FechaEjecucion = reader["FechaEjecucion"] != DBNull.Value ? (DateTime)reader["FechaEjecucion"] : DateTime.MinValue,
+                                    Esfactibilidad = Convert.ToBoolean(reader["Esfactibilidad"]),
+                                    Status = reader["Status"] as string,
+                                    Atendio = reader["Atendio"] as string
+                                });
                             }
                         }
                     }
@@ -858,11 +958,390 @@ namespace AQUA_CORE.Servicios
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error al obtener el nombre de la empresa: {ex.Message}");
+                Console.WriteLine($"Error al obtener órdenes por zona: {ex.Message}");
             }
 
-            return nombreEmpresa;
+            return listaOrdenes;
         }
+
+
+
+        public IEnumerable<vordenestrabajo> ObtenerOrdenesPorRangoFecha(DateTime fechaInicio, DateTime fechaFinal)
+        {
+            var listaOrdenes = new List<vordenestrabajo>();
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    connection.Open();
+
+                    string query = @"SELECT * FROM vordenestrabajo 
+                             WHERE Fecha >= @fechaInicio AND Fecha <= @fechaFinal";
+
+                    using (MySqlCommand command = new MySqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@fechaInicio", fechaInicio);
+                        command.Parameters.AddWithValue("@fechaFinal", fechaFinal);
+
+                        using (MySqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                listaOrdenes.Add(new vordenestrabajo
+                                {
+                                    id = (int)reader["id"],
+                                    NoOrden = (int)reader["NoOrden"],
+                                    Nombree = reader["Nombre"] as string,
+                                    Direccion = reader["Direccion"] as string,
+                                    Cuenta = (int)reader["Cuenta"],
+                                    Colonia = reader["Colonia"] as string,
+                                    Comunidad = reader["Comunidad"] as string,
+                                    Municipio = reader["Municipio"] as string,
+                                    id_brigada = (int)reader["id_brigada"],
+                                    Tarea = reader["Tarea"] as string,
+                                    idProblema = (int)reader["idProblema"],
+                                    id_fuente = (int)reader["id_fuente"],
+                                    id_ubmedidor = (int)reader["id_ubmedidor"],
+                                    id_materialcalle = (int)reader["id_materialcalle"],
+                                    id_materialbanqueta = (int)reader["id_materialbanqueta"],
+                                    id_materialtoma = (int)reader["id_materialtoma"],
+                                    id_departamento = (int)reader["id_departamento"],
+                                    id_marcamedidor = (int)reader["id_marcamedidor"],
+                                    ultFechapago = reader["ultFechapago"] as string,
+                                    MontodeudaActual = reader["MontodeudaActual"] != DBNull.Value ? (decimal)reader["MontodeudaActual"] : 0m,
+                                    Resultado = reader["Resultado"] as string,
+                                    Observacion = reader["Observacion"] != DBNull.Value ? reader["Observacion"].ToString() : null,
+                                    Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue,
+                                    FechaEjecucion = reader["FechaEjecucion"] != DBNull.Value ? (DateTime)reader["FechaEjecucion"] : DateTime.MinValue,
+                                    Esfactibilidad = Convert.ToBoolean(reader["Esfactibilidad"]),
+                                    Status = reader["Status"] as string,
+                                    Atendio = reader["Atendio"] as string
+                                });
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener órdenes por rango de fecha: {ex.Message}");
+            }
+
+            // Agregar un log para saber qué datos se han obtenido
+            Console.WriteLine($"Órdenes obtenidas: {listaOrdenes.Count()}");
+
+            return listaOrdenes;
+        }
+
+
+        public async Task<vordenestrabajo> ObtenerOrdenPorIdAsync(int id)
+        {
+            vordenestrabajo orden = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync(); // <- async aquí
+                    string query = "SELECT * FROM vordenestrabajo WHERE id = @id";
+
+                    using (MySqlCommand command = new MySqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@id", id);
+
+                        using (MySqlDataReader reader = await command.ExecuteReaderAsync()) // <- async aquí
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                orden = new vordenestrabajo
+                                {
+                                    id = (int)reader["id"],
+                                    NoOrden = (int)reader["NoOrden"],
+                                    Nombree = reader["Nombre"] as string,
+                                    Direccion = reader["Direccion"] as string,
+                                    Cuenta = (int)reader["Cuenta"],
+                                    Colonia = reader["Colonia"] as string,
+                                    Comunidad = reader["Comunidad"] as string,
+                                    Municipio = reader["Municipio"] as string,
+                                    id_brigada = reader["id_brigada"] != DBNull.Value ? (int)reader["id_brigada"] : 0,
+                                    Tarea = reader["Tarea"] as string,
+                                    idProblema = reader["idProblema"] != DBNull.Value ? (int)reader["idProblema"] : 0,
+                                    id_fuente = reader["id_fuente"] != DBNull.Value ? (int)reader["id_fuente"] : 0,
+                                    id_ubmedidor = reader["id_ubmedidor"] != DBNull.Value ? (int)reader["id_ubmedidor"] : 0,
+                                    id_materialcalle = reader["id_materialcalle"] != DBNull.Value ? (int)reader["id_materialcalle"] : 0,
+                                    id_materialbanqueta = reader["id_materialbanqueta"] != DBNull.Value ? (int)reader["id_materialbanqueta"] : 0,
+                                    id_materialtoma = reader["id_materialtoma"] != DBNull.Value ? (int)reader["id_materialtoma"] : 0,
+                                    id_departamento = reader["id_departamento"] != DBNull.Value ? (int)reader["id_departamento"] : 0,
+                                    id_marcamedidor = reader["id_marcamedidor"] != DBNull.Value ? (int)reader["id_marcamedidor"] : 0,
+                                    ultFechapago = reader["ultFechapago"] != DBNull.Value ? Convert.ToDateTime(reader["ultFechapago"]).ToString("yyyy-MM-dd") : "",
+                                    MontodeudaActual = reader["MontodeudaActual"] != DBNull.Value ? (decimal)reader["MontodeudaActual"] : 0m,
+                                    Resultado = reader["Resultado"] as string,
+                                    Observacion = reader["Observacion"] as string,
+                                    Brigada = reader["Brigada"] as string,
+                                    Problema = reader["Problema"] as string,
+                                    Departamento = reader["Departamento"] as string,
+                                    Automovil = reader["Automovil"] as string,
+                                    MarcaMedidor = reader["MarcaMedidor"] as string,
+                                    Ubicacion_Medidor = reader["Ubicacion_Medidor"] as string,
+                                    Fuente = reader["Fuente"] as string,
+                                    Fecha = reader["Fecha"] != DBNull.Value ? (DateTime)reader["Fecha"] : DateTime.MinValue,
+                                    FechaEjecucion = reader["FechaEjecucion"] != DBNull.Value ? (DateTime)reader["FechaEjecucion"] : DateTime.MinValue,
+                                    Esfactibilidad = reader["Esfactibilidad"] != DBNull.Value && Convert.ToBoolean(reader["Esfactibilidad"]),
+                                    Status = reader["Status"] as string,
+                                    Atendio = reader["Atendio"] as string
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener orden por ID: {ex.Message}");
+            }
+
+            return orden;
+        }
+
+
+        // para transportar datos de la consulta de SQL a la aplicación (contendor)
+        public class EstadisticaTipoQuejaDto
+        {
+            public string Departamento { get; set; }
+            public int IdProblema { get; set; }
+            public string Problema { get; set; }
+            public int Recibidas { get; set; }
+            public int CumplidasEnTiempo { get; set; }
+            public int CumplidasFueraTiempo { get; set; }
+            public int NoRealizadas { get; set; }
+        }
+
+
+
+
+        public async Task<List<EstadisticaTipoQuejaDto>> ObtenerEstadisticasTipoQuejaAsync(DateTime fechaInicio, DateTime fechaFinal, int? idDepartamento)
+        {
+            var lista = new List<EstadisticaTipoQuejaDto>();
+
+            try
+            {
+                using (var connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    using (var command = new MySqlCommand(ConstruirConsultaEstadisticas(idDepartamento), connection))
+                    {
+                        command.Parameters.AddWithValue("@fechaInicio", fechaInicio);
+                        command.Parameters.AddWithValue("@fechaFinal", fechaFinal);
+
+                        if (idDepartamento.HasValue)
+                            command.Parameters.AddWithValue("@idDepartamento", idDepartamento.Value);
+
+                        using (var reader = await command.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                lista.Add(MapearEstadistica(reader));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener estadísticas: {ex.Message}");
+            }
+
+            return lista;
+        }
+
+
+
+        private string ConstruirConsultaEstadisticas(int? idDepartamento)
+        {
+            string filtroDepto = idDepartamento.HasValue ? "AND v.id_departamento = @idDepartamento" : "";
+
+            return $@"
+        SELECT 
+            d.NombreDepartamento AS Departamento,
+            v.idProblema,
+            c.Descripcion AS Problema,
+            COUNT(v.id) AS Recibidas,
+            SUM(CASE 
+                    WHEN v.FechaEjecucion IS NOT NULL 
+                         AND DATEDIFF(v.FechaEjecucion, v.Fecha) <= c.Dias_normal 
+                    THEN 1 ELSE 0 
+                END) AS CumplidasEnTiempo,
+            SUM(CASE 
+                    WHEN v.FechaEjecucion IS NOT NULL 
+                         AND DATEDIFF(v.FechaEjecucion, v.Fecha) > c.Dias_normal 
+                    THEN 1 ELSE 0 
+                END) AS CumplidasFueraTiempo,
+            SUM(CASE 
+                    WHEN v.FechaEjecucion IS NULL OR v.FechaEjecucion = '0000-00-00 00:00:00' 
+                    THEN 1 ELSE 0 
+                END) AS NoRealizadas
+        FROM 
+            vordenestrabajo v
+        LEFT JOIN 
+            conceptos_ordenesservicio c ON v.idProblema = c.ID
+        LEFT JOIN 
+            c_departamentos d ON v.id_departamento = d.idDepartamento
+        WHERE 
+            v.Fecha BETWEEN @fechaInicio AND @fechaFinal
+            {filtroDepto}
+        GROUP BY 
+            d.NombreDepartamento, v.idProblema, c.Descripcion
+        ORDER BY 
+            d.NombreDepartamento, c.Descripcion;";
+        }
+
+
+        private EstadisticaTipoQuejaDto MapearEstadistica(MySqlDataReader reader)
+        {
+            return new EstadisticaTipoQuejaDto
+            {
+                Departamento = reader["Departamento"]?.ToString(),
+                IdProblema = Convert.ToInt32(reader["idProblema"]),
+                Problema = reader["Problema"]?.ToString(),
+                Recibidas = Convert.ToInt32(reader["Recibidas"]),
+                CumplidasEnTiempo = Convert.ToInt32(reader["CumplidasEnTiempo"]),
+                CumplidasFueraTiempo = Convert.ToInt32(reader["CumplidasFueraTiempo"]),
+                NoRealizadas = Convert.ToInt32(reader["NoRealizadas"])
+            };
+        }
+
+
+
+        // para transportar datos de la consulta de SQL a la aplicación (contendor)
+
+        //public class EstadisticaRangosAtrasoDto
+        //{
+        //    public string Departamento { get; set; }
+        //    public int IdProblema { get; set; }
+        //    public string Problema { get; set; }
+        //    public int EnTiempo { get; set; }
+        //    public int Dias1a7 { get; set; }
+        //    public int Dias8a15 { get; set; }
+        //    public int Dias16a21 { get; set; }
+        //    public int Dias22a30 { get; set; }
+        //    public int Mas30 { get; set; }
+        //    public int NoRealizadas { get; set; }
+        //    public int Total { get; set; }
+        //}
+
+
+        public class EstadisticaRangosAtrasoDto
+        {
+            public string Departamento { get; set; }
+            public int IdProblema { get; set; }
+            public string Problema { get; set; }
+
+            public int EnTiempo { get; set; }
+            public int Rango1_7 { get; set; }
+            public int Rango8_15 { get; set; }
+            public int Rango16_21 { get; set; }
+            public int Rango22_30 { get; set; }
+            public int RangoMas30 { get; set; }
+            public int NoRealizadas { get; set; }
+
+            public int Total { get; set; }
+        }
+
+
+
+
+        public async Task<List<EstadisticaRangosAtrasoDto>> ObtenerEstadisticasRangosAtrasoAsync(DateTime fechaInicio, DateTime fechaFinal, int? idDepartamento)
+        {
+            var lista = new List<EstadisticaRangosAtrasoDto>();
+
+            try
+            {
+                using var connection = new MySqlConnection(connectionString);
+                await connection.OpenAsync();
+
+                using var command = new MySqlCommand(ConstruirConsultaRangos(idDepartamento), connection);
+                command.Parameters.AddWithValue("@fechaInicio", fechaInicio);
+                command.Parameters.AddWithValue("@fechaFinal", fechaFinal);
+                if (idDepartamento.HasValue)
+                    command.Parameters.AddWithValue("@idDepartamento", idDepartamento.Value);
+
+                using var reader = await command.ExecuteReaderAsync();
+                while (await reader.ReadAsync())
+                {
+                    lista.Add(MapearEstadisticaRangos(reader));
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener estadísticas por rangos: {ex.Message}");
+            }
+
+            return lista;
+        }
+
+
+        private string ConstruirConsultaRangos(int? idDepartamento)
+        {
+            string filtroDepto = idDepartamento.HasValue ? "AND v.id_departamento = @idDepartamento" : "";
+
+            return $@"
+SELECT 
+    d.NombreDepartamento AS Departamento,
+    v.idProblema,
+    c.Descripcion AS Problema,
+    SUM(CASE WHEN v.FechaEjecucion IS NOT NULL AND DATEDIFF(v.FechaEjecucion, v.Fecha) <= c.Dias_normal THEN 1 ELSE 0 END) AS EnTiempo,
+    SUM(CASE WHEN v.FechaEjecucion IS NOT NULL AND DATEDIFF(v.FechaEjecucion, v.Fecha) > c.Dias_normal AND DATEDIFF(v.FechaEjecucion, v.Fecha) <= c.Dias_normal + 7 THEN 1 ELSE 0 END) AS Rango1_7,
+    SUM(CASE WHEN v.FechaEjecucion IS NOT NULL AND DATEDIFF(v.FechaEjecucion, v.Fecha) > c.Dias_normal + 7 AND DATEDIFF(v.FechaEjecucion, v.Fecha) <= c.Dias_normal + 15 THEN 1 ELSE 0 END) AS Rango8_15,
+    SUM(CASE WHEN v.FechaEjecucion IS NOT NULL AND DATEDIFF(v.FechaEjecucion, v.Fecha) > c.Dias_normal + 15 AND DATEDIFF(v.FechaEjecucion, v.Fecha) <= c.Dias_normal + 21 THEN 1 ELSE 0 END) AS Rango16_21,
+    SUM(CASE WHEN v.FechaEjecucion IS NOT NULL AND DATEDIFF(v.FechaEjecucion, v.Fecha) > c.Dias_normal + 21 AND DATEDIFF(v.FechaEjecucion, v.Fecha) <= c.Dias_normal + 30 THEN 1 ELSE 0 END) AS Rango22_30,
+    SUM(CASE WHEN v.FechaEjecucion IS NOT NULL AND DATEDIFF(v.FechaEjecucion, v.Fecha) > c.Dias_normal + 30 THEN 1 ELSE 0 END) AS RangoMas30,
+    SUM(CASE WHEN v.FechaEjecucion IS NULL OR v.FechaEjecucion = '0000-00-00 00:00:00' THEN 1 ELSE 0 END) AS NoRealizadas,
+    COUNT(v.id) AS Total
+FROM 
+    vordenestrabajo v
+LEFT JOIN 
+    conceptos_ordenesservicio c ON v.idProblema = c.ID
+LEFT JOIN 
+    c_departamentos d ON v.id_departamento = d.idDepartamento
+WHERE 
+    v.Fecha BETWEEN @fechaInicio AND @fechaFinal
+    {filtroDepto}
+GROUP BY 
+    d.NombreDepartamento, v.idProblema, c.Descripcion
+ORDER BY 
+    d.NombreDepartamento, c.Descripcion;";
+        }
+
+
+        private EstadisticaRangosAtrasoDto MapearEstadisticaRangos(MySqlDataReader reader)
+        {
+            return new EstadisticaRangosAtrasoDto
+            {
+                Departamento = reader["Departamento"].ToString(),
+                IdProblema = Convert.ToInt32(reader["idProblema"]),
+                Problema = reader["Problema"].ToString(),
+                EnTiempo = Convert.ToInt32(reader["EnTiempo"]),
+                Rango1_7 = Convert.ToInt32(reader["Rango1_7"]),
+                Rango8_15 = Convert.ToInt32(reader["Rango8_15"]),
+                Rango16_21 = Convert.ToInt32(reader["Rango16_21"]),
+                Rango22_30 = Convert.ToInt32(reader["Rango22_30"]),
+                RangoMas30 = Convert.ToInt32(reader["RangoMas30"]),
+                NoRealizadas = Convert.ToInt32(reader["NoRealizadas"]),
+                Total = Convert.ToInt32(reader["Total"])
+            };
+        }
+
+
+
+
+
+
+
+
+
+
 
     }
 }

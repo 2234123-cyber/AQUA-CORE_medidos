@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
+using static AQUA_CORE.Servicios.RepositorioOrdenes;
 
 namespace AQUA_CORE.Controllers.Ordenes
 {
@@ -24,13 +25,17 @@ namespace AQUA_CORE.Controllers.Ordenes
         private readonly IRepositorioMarcaMedidor _repositorioMarcaMedidor;
         private readonly IRepositorioOrdenes _repositorioOrdenes;
         private readonly IRepositorioVehiculos _repositorioVehiculos;
+        private readonly IPdfServicioOrdenesTrabajo _pdfServicio;
+        private readonly IRepositorioColonias _repositorioColonias;
+        private readonly IRespositorioDatosEmpresa _respositorioDatosEmpresa;
+
 
         public OrdenesController(IRepositorioBrigada repositorioBrigada,
             IRepositorioConceptos_ordenesservicio repositorioConceptos_ordenesservicio, IRepositorioFuente repositorioFuente,
             IRepositorioUbicacionMedidor repositorioMedidor, IRepositorioMCalle repositorioMaterialCalle,
             IRepositorioBanqueta repositorioMaterialBanqueta, IRepositorioToma repositorioMaterialToma,
             IRepositorioDepartamentos repositorioDepartamento, IRepositorioMarcaMedidor repositorioMarcaMedidor, IRepositorioOrdenes repositorioOrdenes,
-            IRepositorioVehiculos repov)
+            IRepositorioVehiculos repov, IPdfServicioOrdenesTrabajo pdfServicio, IRepositorioColonias repositorioColonias, IRespositorioDatosEmpresa respositorioDatosEmpresa)
         {
             _repositorioBrigada = repositorioBrigada;
             _repositorioConceptos_ordenesservicio = repositorioConceptos_ordenesservicio;
@@ -43,6 +48,9 @@ namespace AQUA_CORE.Controllers.Ordenes
             _repositorioMarcaMedidor = repositorioMarcaMedidor;
             _repositorioOrdenes = repositorioOrdenes;
             _repositorioVehiculos = repov;
+            _pdfServicio = pdfServicio;
+            _repositorioColonias = repositorioColonias;
+            _respositorioDatosEmpresa = respositorioDatosEmpresa;
         }
 
         // Sustituye tu método Index actual por este:
@@ -325,5 +333,183 @@ namespace AQUA_CORE.Controllers.Ordenes
             await _repositorioOrdenes.Activar(id);
             return RedirectToAction(nameof(Index));
         }
+
+
+        //ACCIONES PARA VISTAS DE GENERAR REPORTES
+        public async Task<IActionResult> TipoQueja(string tipo)
+        {
+            // Obtener el listado de departamentos de manera asincrónica
+            var departamento = await _repositorioDepartamento.ObtenerListado();
+            var direccion = await _respositorioDatosEmpresa.ObtenerDatosAsync();
+
+            // Pasar el listado de departamentos a la vista a través de ViewBag
+            ViewBag.departamento = departamento;
+            ViewBag.Siglas_Empresa = direccion;
+
+            // Pasar el tipo de queja a la vista
+            ViewBag.TipoQueja = tipo;
+
+            return View();
+        }
+
+
+
+        // Acción para "CALIDAD DE LAS ÓRDENES"
+        public async Task<IActionResult> EstadisticasCalidad(string tipo)
+        {
+            var departamento = await _repositorioDepartamento.ObtenerListado();
+
+            ViewBag.departamento = departamento;
+
+
+            ViewBag.Tipo = tipo;
+            return View();
+        }
+
+        // Acción para "LISTADO DE ÓRDENES"
+        public async Task<IActionResult> ListadoOrdenes(string orden)
+        {
+            // Obtener el listado de departamentos de manera asincrónica
+            var brigadas = await _repositorioBrigada.ObtenerListado();
+            var zona = await _repositorioColonias.ObtenerListado();
+
+            // Pasar el listado de departamentos a la vista a través de ViewBag
+            ViewBag.brigada = brigadas;
+            ViewBag.zona = zona;
+
+            // Pasar el tipo de queja a la vista
+            ViewBag.orden = orden;
+
+            return View();
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GenerarPdfOrdenes(DateTime fechaInicio, DateTime fechaFinal, string filtro, string valorFiltro)
+        {
+            try
+            {
+                var ordenesFiltradas = new List<vordenestrabajo>();
+                string valorFiltroMostrar = "";
+
+                if (filtro == "brigada" && !string.IsNullOrEmpty(valorFiltro))
+                {
+                    int brigadaId = Convert.ToInt32(valorFiltro);
+                    ordenesFiltradas = _repositorioOrdenes.ObtenerOrdenesPorBrigada(fechaInicio, fechaFinal, brigadaId).ToList();
+
+                    var brigadas = await _repositorioBrigada.ObtenerListado();
+                    valorFiltroMostrar = brigadas.FirstOrDefault(b => b.id == brigadaId)?.NOMBRE ?? valorFiltro;
+                }
+                else if (filtro == "zona" && !string.IsNullOrEmpty(valorFiltro))
+                {
+                    ordenesFiltradas = _repositorioOrdenes.ObtenerOrdenesPorZona(fechaInicio, fechaFinal, valorFiltro).ToList();
+
+                    var zonas = await _repositorioColonias.ObtenerListado();
+                    valorFiltroMostrar = zonas.FirstOrDefault(z => z.IDColonia.ToString() == valorFiltro)?.NomAsentamiento ?? valorFiltro;
+                }
+                else
+                {
+                    ordenesFiltradas = _repositorioOrdenes.ObtenerOrdenesPorRangoFecha(fechaInicio, fechaFinal).ToList();
+                }
+
+                if (!ordenesFiltradas.Any())
+                {
+                    return BadRequest("No hay órdenes disponibles para generar el PDF.");
+                }
+
+                // Enviar también filtro, valorFiltroMostrar y fechas al PDF
+                var pdfBytes = await _pdfServicio.CreatePdfAsyncItext7(ordenesFiltradas, filtro, valorFiltroMostrar, fechaInicio, fechaFinal);
+
+                string nombreArchivo = $"Ordenes_{filtro}_{fechaInicio:yyyy-MM-dd}_a_{fechaFinal:yyyy-MM-dd}.pdf";
+
+                return File(pdfBytes, "application/pdf", nombreArchivo);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al generar el PDF: {ex.Message}");
+                return BadRequest("Ocurrió un error al generar el PDF.");
+            }
+        }
+
+
+
+
+        public async Task<IActionResult> GenerarReportePDFOrdenTrabajo(int id)
+        {
+            var orden = await _repositorioOrdenes.ObtenerOrdenPorIdAsync(id);
+
+            if (orden == null)
+                return NotFound("No se encontró la orden de trabajo.");
+
+            var listaUnica = new List<vordenestrabajo> { orden };
+
+            byte[] pdfBytes = await _pdfServicio.CreatePdfOrdenCompra(listaUnica);
+
+            if (pdfBytes == null || pdfBytes.Length == 0)
+                return NotFound("No se pudo generar el reporte PDF.");
+
+            return File(pdfBytes, "application/pdf", $"OrdenTrabajo_{orden.id}.pdf");
+        }
+
+
+             
+        // Acción para generar el PDF
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReporte(DateTime fechaInicio, DateTime fechaFinal, int? id_departamento)
+        {
+            // Obtener los datos filtrados del repositorio
+            var datosEstadisticas = await _repositorioOrdenes.ObtenerEstadisticasTipoQuejaAsync(fechaInicio, fechaFinal, id_departamento);
+
+            // Si no hay datos, mostramos un mensaje
+            if (datosEstadisticas == null || !datosEstadisticas.Any())
+            {
+                return Content("No se encontraron registros para los filtros aplicados.");
+            }
+            string nombreDepartamento = "Todos";
+            if (id_departamento.HasValue)
+            {
+                var departamento = (await _repositorioDepartamento.ObtenerListado())
+                                    .FirstOrDefault(d => d.idDepartamento == id_departamento.Value);
+                if (departamento != null)
+                    nombreDepartamento = departamento.NombreDepartamento;
+            }
+            var filtro = $"Departamento: {nombreDepartamento} - Desde: {fechaInicio:dd/MM/yyyy} Hasta: {fechaFinal:dd/MM/yyyy}";
+
+            // Generar el PDF
+            byte[] pdfBytes = await _pdfServicio.GenerarEstadisticasPdfAsync(datosEstadisticas,filtro);
+
+            // Retornar el PDF como un archivo descargable
+            //return File(pdfBytes, "application/pdf", "Reporte_Estadisticas.pdf");
+            return File(pdfBytes, "application/pdf", $"Reporte_Estadisticas{DateTime.Now:yyyyMMddHHmmss}.pdf");
+
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> GenerarReporteRangosAtraso(DateTime fechaInicio, DateTime fechaFinal, int? id_departamento)
+        {
+            var datos = await _repositorioOrdenes.ObtenerEstadisticasRangosAtrasoAsync(fechaInicio, fechaFinal, id_departamento);
+
+            string nombreDepartamento = "Todos";
+            if (id_departamento.HasValue)
+            {
+                var departamento = (await _repositorioDepartamento.ObtenerListado())
+                                    .FirstOrDefault(d => d.idDepartamento == id_departamento.Value);
+                if (departamento != null)
+                    nombreDepartamento = departamento.NombreDepartamento;
+            }
+
+            var filtro = $"Departamento: {nombreDepartamento} - Desde: {fechaInicio:dd/MM/yyyy} Hasta: {fechaFinal:dd/MM/yyyy}";
+
+            byte[] pdf = await _pdfServicio.GenerarEstadisticasRangoPdfAsync(datos, filtro);
+
+            return File(pdf, "application/pdf", $"Estadisticas_RangosAtraso_{DateTime.Now:yyyyMMddHHmmss}.pdf");
+        }
+
+
+
+
+
     }
 }
