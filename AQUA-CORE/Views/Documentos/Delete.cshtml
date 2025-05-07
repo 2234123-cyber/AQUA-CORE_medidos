@@ -1,0 +1,43 @@
+﻿@model AQUA_CORE.Models.rh.Documento
+
+@{
+    ViewData["Title"] = "Eliminar Documento";
+    Layout = "~/Views/shared/_LayoutRH.cshtml";
+}
+
+<div style="margin-left:10px;margin-right:10px">
+    <div class="container mt-4">
+        <div class="card shadow">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">¿Estás seguro de que deseas eliminar este documento?</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    @Html.HiddenFor(model => model.id_documento)
+
+                    <dt class="col-sm-3">Tipo de Documento</dt>
+                    <dd class="col-sm-9">@Model.tipo</dd>
+
+                    <dt class="col-sm-3">Nombre del Archivo</dt>
+                    <dd class="col-sm-9">@Model.archivo</dd>
+
+                    <dt class="col-sm-3">Fecha de Subida</dt>
+                    <dd class="col-sm-9">@Model.fecha_subida)</dd>
+                </dl>
+
+                <form asp-action="Delete" asp-route-id_documento="@Model.id_documento" method="post" class="d-flex justify-content-between mt-4">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash3-fill"></i> Eliminar
+                    </button>
+                    <a href="@Url.Action("Detalles", "RH", new { id = Model.id_empleado })#documentos" class="btn btn-outline-secondary">
+                        <i class="bi bi-x-circle"></i> Cancelar
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

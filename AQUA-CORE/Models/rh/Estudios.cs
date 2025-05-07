@@ -15,6 +15,7 @@
         public decimal promedio { get; set; }
         public string documento { get; set; }
         public string observaciones { get; set; }
+        public string ruta { get; set; }
 
     }
 }

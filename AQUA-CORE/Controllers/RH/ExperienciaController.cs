@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AQUA_CORE.Controllers.RH
 {
+
+    [Route("Experiencia")]
     public class ExperienciaController : Controller
     {
         private readonly IRepositorioExperiencia _repositorioExperiencia;
@@ -17,7 +19,7 @@ namespace AQUA_CORE.Controllers.RH
         }
 
         // GET: ExperienciaController
-        [HttpGet("RH/Experiencia/Experiencia")]
+        [HttpGet("Experiencia")]
         public async Task<IActionResult> Experiencia(int? page, int id)
         {
             var experiencias = await _repositorioExperiencia.ObtenerListado(id);
@@ -38,10 +40,13 @@ namespace AQUA_CORE.Controllers.RH
         }
 
         // GET: ExperienciaController/Details/5
-        [HttpGet("~/Experiencia/Details/{id_experiencia}")]
+        [HttpGet("Details/{id_experiencia}")]
         public async Task<IActionResult>Details(int id_experiencia)
         {
             var experiencia = await _repositorioExperiencia.ObtenerDetalleAsync(id_experiencia);
+            var empleado = await _repositorioEmpleado.ObtenerEmpleadoPorId(experiencia.id_empleado);
+            ViewBag.empleado = empleado?.nombre_completo ?? "Empleado no encontrado";
+            ViewBag.Numempleado = empleado?.num_empleado ?? "Empleado no encontrado";
 
             if (experiencia == null)
             {
@@ -52,33 +57,168 @@ namespace AQUA_CORE.Controllers.RH
         }
 
         // GET: ExperienciaController/Create
-        [HttpGet("RH/Experiencia/Create")]
-        public ActionResult Create(int id_empleado)
+        [HttpGet("Create")]
+        public async Task<IActionResult> Create(int id_empleado)
         {
-            Experiencia experiencia = new Experiencia();
-            experiencia.id_empleado = id_empleado;
+            var empleado = await _repositorioEmpleado.ObtenerEmpleadoPorId(id_empleado);
+            ViewBag.id_empleado = id_empleado;
+            ViewBag.numempleado = empleado.num_empleado;
+            ViewBag.nombre_empleado = empleado.nombre_completo;
+            if (empleado == null)
+            {
+                return NotFound();
+            }
+            Experiencia experiencia = new Experiencia
+            {
+                id_empleado = id_empleado,
+            };
+
             return View(experiencia);
         }
 
         // POST: ExperienciaController/Create
-        [HttpPost("RH/Experiencia/Create")]
+        [HttpPost("Create")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Experiencia experiencia)
+        public async Task<IActionResult> Create(Experiencia experiencia, IFormFile documento)
         {
             try
             {
+                if (documento != null && documento.Length > 0)
+                {
+                    string carpeta = "ExperienciaAdd";
+                    string nombreArchivo = Path.GetFileName(documento.FileName);
+                    string rutaCarpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", carpeta);
+
+                    if (!Directory.Exists(rutaCarpeta))
+                    {
+                        Directory.CreateDirectory(rutaCarpeta);
+                    }
+
+                    string rutaCompleta = Path.Combine(rutaCarpeta, nombreArchivo);
+                    using (var stream = new FileStream(rutaCompleta, FileMode.Create))
+                    {
+                        await documento.CopyToAsync(stream);
+                    }
+
+                    experiencia.documento = nombreArchivo;
+                    experiencia.ruta = $"/{carpeta}/{nombreArchivo}"; // ruta relativa para poder acceder desde navegador
+                }
+
                 await _repositorioExperiencia.CrearAsync(experiencia);
-                return RedirectToAction("Experiencia", new { id = experiencia.id_empleado });
+                return RedirectToAction("Experiencias", new { id = experiencia.id_empleado });
             }
             catch (Exception ex)
             {
-                ModelState.AddModelError("", $"Error al crear la experiencia: {ex.Message}");
+                ModelState.AddModelError("", $"Error al crear el curso: {ex.Message}");
+                var empleado = await _repositorioEmpleado.ObtenerEmpleadoPorId(experiencia.id_empleado);
+                ViewBag.id_empleado = experiencia.id_empleado;
+                ViewBag.nombre_empleado = empleado?.nombre_completo;
                 return View(experiencia);
             }
         }
 
+        [HttpGet("Descargar/{id}")]
+        public async Task<IActionResult> Descargar(int id)
+        {
+            var experiencia = await _repositorioExperiencia.ObtenerPorIdAsync(id); // Ajusta esto según tu repositorio
+
+            if (experiencia == null || string.IsNullOrEmpty(experiencia.ruta))
+            {
+                return NotFound("Archivo no encontrado");
+            }
+
+            var rutaFisica = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "ExperienciaAdd", experiencia.documento);
+
+            if (!System.IO.File.Exists(rutaFisica))
+            {
+                return NotFound("El archivo no existe físicamente.");
+            }
+
+            var tipoContenido = "application/pdf"; // Puedes hacerlo dinámico si lo necesitas
+            var nombreDescarga = experiencia.documento;
+
+            var bytes = await System.IO.File.ReadAllBytesAsync(rutaFisica);
+            return File(bytes, tipoContenido, nombreDescarga);
+        }
+
+        [HttpGet("SubirArchivos/{id}")]
+        public async Task<IActionResult> SubirArchivos(int id)
+        {
+            var experiencia = await _repositorioExperiencia.ObtenerPorIdAsync(id);
+
+            if (experiencia == null)
+                return NotFound();
+
+            ViewBag.TituloCurso = experiencia.puesto;
+            return View(experiencia); // Puedes usar un modelo simple si solo necesitas el ID
+        }
+        [HttpPost("SubirArchivos/{id}")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SubirArchivos(int id, IFormFile archivo)
+        {
+            var experiencia = await _repositorioExperiencia.ObtenerPorIdAsync(id);
+
+            if (experiencia == null)
+                return NotFound();
+
+            if (archivo != null && archivo.Length > 0)
+            {
+                string carpeta = "ExperienciaAdd";
+                string nombreArchivo = $"Experiencia{id}_{Path.GetFileName(archivo.FileName)}";
+                string rutaCarpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", carpeta);
+
+                if (!Directory.Exists(rutaCarpeta))
+                {
+                    Directory.CreateDirectory(rutaCarpeta);
+                }
+
+                string rutaCompleta = Path.Combine(rutaCarpeta, nombreArchivo);
+
+                using (var stream = new FileStream(rutaCompleta, FileMode.Create))
+                {
+                    await archivo.CopyToAsync(stream);
+                }
+
+                experiencia.documento = nombreArchivo;
+                experiencia.ruta = $"/{carpeta}/{nombreArchivo}";
+
+                await _repositorioExperiencia.ModificarAsync(experiencia);
+            }
+
+            return RedirectToAction("Detalles", "RH", new { id = experiencia.id_empleado, tab = "estudios" });
+        }
+
+        [HttpPost("EliminarArchivoConfirmado")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EliminarArchivoConfirmado(int id)
+        {
+            var experiencia = await _repositorioExperiencia.ObtenerPorIdAsync(id);
+            if (experiencia == null)
+                return NotFound();
+
+            if (!string.IsNullOrEmpty(experiencia.documento))
+            {
+                string nombreArchivo = Path.GetFileName(experiencia.documento); // asegurarse de que no venga con ruta
+
+                var rutaArchivo = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "EstudiosAdd", nombreArchivo);
+
+                if (System.IO.File.Exists(rutaArchivo))
+                {
+                    System.IO.File.Delete(rutaArchivo);
+                }
+
+                experiencia.documento = null;
+                experiencia.ruta = null;
+
+                await _repositorioExperiencia.ModificarAsync(experiencia);
+            }
+
+            return RedirectToAction("Detalles", "RH", new { id = experiencia.id_empleado, tab = "experiencia" });
+        }
+
+
         // GET: ExperienciaController/Delete/5
-        [HttpGet("~/Experiencia/Delete/{id_experiencia}")]
+        [HttpGet("Delete/{id_experiencia}")]
         public async Task<IActionResult> Delete(int id_experiencia)
         {
             var experiencia = await _repositorioExperiencia.ObtenerDetalleAsync(id_experiencia);
@@ -90,7 +230,7 @@ namespace AQUA_CORE.Controllers.RH
         }
 
         // POST: ExperienciaController/Delete/5
-        [HttpPost("~/Experiencia/Delete/{id_experiencia}")]
+        [HttpPost("Delete/{id_experiencia}")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id_experiencia, IFormCollection collection)
         {
@@ -105,8 +245,8 @@ namespace AQUA_CORE.Controllers.RH
             }
         }
 
-        // GET: ExperienciaController/Edit/5
-        [HttpGet("~/Experiencia/Edit/{id_experiencia}")]
+        // GET:ExperienciaController/Edit/5
+        [HttpGet("Edit/{id_experiencia}")]
         public async Task<IActionResult> Edit(int id_experiencia)
         {
             var experiencia = await _repositorioExperiencia.ObtenerPorIdAsync(id_experiencia);
@@ -116,6 +256,8 @@ namespace AQUA_CORE.Controllers.RH
             }
 
             var empleado = await _repositorioEmpleado.ObtenerEmpleadoPorId(experiencia.id_empleado);
+            ViewBag.empleado = empleado?.nombre_completo ?? "Empleado no encontrado";
+            ViewBag.Numempleado = empleado?.num_empleado ?? "Empleado no encontrado";
             if (empleado == null)
             {
                 return NotFound();
@@ -137,49 +279,36 @@ namespace AQUA_CORE.Controllers.RH
                 documento = experiencia.documento,
                 verificado = experiencia.verificado,
                 observaciones_jefe = experiencia.observaciones_jefe,
-                id_empleado = empleado.id_empleado,
+                id_empleado = experiencia.id_empleado,
             };
 
             return View(model);
         }
 
         // POST: ExperienciaController/Edit/5
-        [HttpPost("~/Experiencia/Edit/{id_experiencia}")]
+        [HttpPost("Edit/{id_experiencia}")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id_experiencia, Experiencia experiencias)
         {
             try
             {
-                var Existente = await _repositorioExperiencia.ObtenerPorIdAsync(id_experiencia);
-                if (Existente == null)
-                {
-                    return NotFound();
-                }
-
-                if (id_experiencia != experiencias.id_experiencia)
-                {
-                    return NotFound();
-                }
-
                 var empleado = await _repositorioEmpleado.ObtenerEmpleadoPorId(experiencias.id_empleado);
-                if (empleado == null)
-                {
-                    return NotFound();
-                }
+                ViewBag.empleado = empleado?.nombre_completo ?? "Empleado no encontrado";
+                ViewBag.Numempleado = empleado?.num_empleado ?? "Empleado no encontrado";
+                await _repositorioExperiencia.ModificarAsync(experiencias);
 
-                if (ModelState.IsValid)
-                {
-                    await _repositorioExperiencia.ModificarAsync(experiencias);
-                    return RedirectToAction(nameof(Experiencia), new { id = empleado.id_empleado });
-                }
-
-                return View(experiencias);
+                return Redirect(Url.Action("Detalles", "RH", new { id = experiencias.id_empleado }) + "#experiencia");
             }
             catch (Exception ex)
             {
-                ModelState.AddModelError("", $"Error al editar la experiencia: {ex.Message}");
+                ModelState.AddModelError("", $"Error al editar el documento: {ex.Message}");
+
+                var empleado = await _repositorioEmpleado.ObtenerEmpleadoPorId(experiencias.id_empleado);
+                ViewBag.empleado = empleado?.nombre_completo ?? "Empleado no encontrado";
+
                 return View(experiencias);
             }
         }
+
     }
 }

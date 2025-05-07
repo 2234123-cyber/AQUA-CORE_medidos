@@ -1,0 +1,76 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+<link rel="stylesheet" href="~/css/estilo.css">
+
+@model AQUA_CORE.Models.rh.gestion_puestos
+
+@{
+ViewData["Title"] = "Asignar Puesto";
+}
+
+    <div class="card-mt">
+        <div class="card-header">Asignar Puesto</div>
+        <div class="card-body">
+
+            <hr />
+            <div class="row">
+                <div class="col-md-4">
+           <form asp-action="Create" enctype="multipart/form-data">
+               <div class="form-group">
+                 <label asp-for="id_empleado" class="control-label">Empleado</label>
+                            <select asp-for="id_empleado" class="form-control" asp-items="ViewBag.Empleados"></select>
+                 <span asp-validation-for="id_empleado" class="text-danger"></span>
+               </div>
+
+               <div class="mb-3">
+                 <label asp-for="id_puesto" class="form-label">Puesto</label>
+                 <select asp-for="id_puesto" asp-items="ViewBag.Puestos" class="form-select">
+                   <option value="">-- Seleccione el puesto --</option>
+                  </select>
+                  <span asp-validation-for="id_puesto" class="text-danger"></span>
+               </div>
+
+              <div class="mb-3">
+                 <label asp-for="id_departamento" class="form-label">Departamento</label>
+               <select asp-for="id_departamento" asp-items="ViewBag.Departamento" class="form-select">
+                 <option value="">-- Seleccione el departamento --</option>
+               </select>
+                 <span asp-validation-for="id_departamento" class="text-danger"></span>
+              </div>
+
+              <div class="form-group">
+                <label asp-for="fecha_asignacion" class="control-label">Fecha de asignación</label>
+                 <input asp-for="fecha_asignacion" class="form-control" type="date" />
+                <span asp-validation-for="fecha_asignacion" class="text-danger"></span>
+              </div>
+
+               <div class="form-group">
+                  <label asp-for="fecha_final" class="control-label">Fecha final</label>
+                  <input asp-for="fecha_final" class="form-control" type="date" />
+                     <span asp-validation-for="fecha_final" class="text-danger"></span>
+               </div>
+
+                <div class="form-group">
+                    <label asp-for="observacion" class="control-label">Observación</label>
+                      <textarea asp-for="observacion" class="form-control"></textarea>
+                    <span asp-validation-for="observacion" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                   <label asp-for="documento" class="control-label">Documento</label>
+                   <input asp-for="documento" class="form-control" type="file" />
+                   <span asp-validation-for="documento" class="text-danger"></span>
+                </div>
+
+            <div class="form-group mt-3">
+              <input type="submit" value="Guardar" class="btn btn-primary" />
+               <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+           </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

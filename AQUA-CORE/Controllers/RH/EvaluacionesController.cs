@@ -1,9 +1,7 @@
-﻿
-using AQUA_CORE.Models.rh;
+﻿using AQUA_CORE.Models.rh;
 using AQUA_CORE.Servicios.RH;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using System;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Threading.Tasks;
 
 namespace AQUA_CORE.Controllers.RH
@@ -11,116 +9,200 @@ namespace AQUA_CORE.Controllers.RH
     public class EvaluacionesController : Controller
     {
         private readonly IRepositorioEvaluaciones _repositorioEvaluaciones;
+        private readonly IRepositorioEmpleado _repositorioEmpleado;
+        private readonly IRepositorioEvaluador _repositorioEvaluador;
 
-        public EvaluacionesController(IRepositorioEvaluaciones repositorioEvaluaciones)
+        public EvaluacionesController(IRepositorioEvaluaciones repositorioEvaluaciones, IRepositorioEmpleado repositorioEmpleado, IRepositorioEvaluador repositorioEvaluador)
         {
             _repositorioEvaluaciones = repositorioEvaluaciones;
-        }
+            _repositorioEmpleado = repositorioEmpleado;
+            _repositorioEvaluador = repositorioEvaluador;
 
-        [HttpGet("RH/Evaluaciones/Evaluaciones")]
-        public async Task<IActionResult> Evaluaciones()
-        {
-            var evaluaciones = await _repositorioEvaluaciones.ObtenerListado();
-            return View(evaluaciones);
         }
 
         [HttpGet]
-        public ActionResult Create()
+        public async Task<IActionResult> Index(int? id_empleado, int? id_evaluador, DateTime? desde, DateTime? hasta)
         {
+            var resumenes = await _repositorioEvaluaciones.ObtenerResumen();
+
+            // Filtros en memoria
+            if (id_empleado.HasValue)
+                resumenes = resumenes.Where(x => x.id_empleado == id_empleado.Value);
+
+            if (id_evaluador.HasValue)
+                resumenes = resumenes.Where(x => x.id_evaluador == id_evaluador.Value);
+
+            if (desde.HasValue)
+                resumenes = resumenes.Where(x => x.fecha_evaluacion >= desde.Value);
+
+            if (hasta.HasValue)
+                resumenes = resumenes.Where(x => x.fecha_evaluacion <= hasta.Value);
+
+            // Combos únicos a partir de los datos
+            ViewBag.Empleados = resumenes.Select(x => new { x.id_empleado, x.empleado }).Distinct()
+                                         .OrderBy(x => x.empleado)
+                                         .Select(x => new SelectListItem { Value = x.id_empleado.ToString(), Text = x.empleado });
+
+            ViewBag.Evaluadores = resumenes.Select(x => new { x.id_evaluador, x.evaluador }).Distinct()
+                                           .OrderBy(x => x.evaluador)
+                                           .Select(x => new SelectListItem { Value = x.id_evaluador.ToString(), Text = x.evaluador });
+
+            return View(resumenes);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Create()
+        {
+            var empleados = await _repositorioEmpleado.ObtenerTodosAsync();
+            var evaluadores = await _repositorioEvaluador.ObtenerListadoAsync(); // debe devolver ID + Nombre
+
+            ViewBag.Empleados = empleados.Select(e => new SelectListItem
+            {
+                Value = e.id_empleado.ToString(),
+                Text = e.nombre_completo
+            });
+
+            ViewBag.Evaluadores = evaluadores.Select(ev => new SelectListItem
+            {
+                Value = ev.id_evaluador.ToString(),
+                Text = ev.nombre
+            });
+
             return View();
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Evaluaciones evaluacion)
+        public async Task<IActionResult> Create(Evaluaciones evaluacion, IFormFile archivo)
         {
-            try
+            await CargarCombosAsync(); // método auxiliar
+
+            if (archivo != null && archivo.Length > 0)
             {
-                if (ModelState.IsValid)
+                string nombreArchivo = Path.GetFileName(archivo.FileName);
+                string carpetaDestino = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "EvaluacionesAdd");
+
+                if (!Directory.Exists(carpetaDestino))
+                    Directory.CreateDirectory(carpetaDestino);
+
+                string rutaFisica = Path.Combine(carpetaDestino, nombreArchivo);
+                using (var stream = new FileStream(rutaFisica, FileMode.Create))
                 {
-                    await _repositorioEvaluaciones.CrearAsync(evaluacion);
-                    return RedirectToAction(nameof(Evaluaciones));
+                    await archivo.CopyToAsync(stream);
                 }
-                return View(evaluacion);
+
+                evaluacion.documento = nombreArchivo;
+                evaluacion.ruta = $"/EvaluacionesAdd/{nombreArchivo}";
             }
-            catch (Exception ex)
-            {
-                ModelState.AddModelError("", $"Error al crear la Evaluación: {ex.Message}");
-                return View(evaluacion);
-            }
+
+            await _repositorioEvaluaciones.CrearAsync(evaluacion);
+            return RedirectToAction("Index");
         }
 
-        [HttpGet]
-        public async Task<IActionResult> Details(int id)
+        private async Task CargarCombosAsync()
         {
-            var evaluacion = await _repositorioEvaluaciones.ObtenerDetalleAsync(id);
-            if (evaluacion == null)
-            {
-                return NotFound();
-            }
-            return View(evaluacion);
-        }
+            var empleados = await _repositorioEmpleado.ObtenerTodosAsync();
+            var evaluadores = await _repositorioEvaluador.ObtenerTodosAsync();
 
-        [HttpGet]
-        public async Task<IActionResult> Delete(int id)
-        {
-            var evaluacion = await _repositorioEvaluaciones.ObtenerDetalleAsync(id);
-            if (evaluacion == null)
+            ViewBag.Empleados = empleados.Select(e => new SelectListItem
             {
-                return NotFound();
-            }
-            return View(evaluacion);
-        }
+                Value = e.id_empleado.ToString(),
+                Text = e.nombre_completo
+            });
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Delete(int id, IFormCollection collection)
-        {
-            try
+            ViewBag.Evaluadores = evaluadores.Select(ev => new SelectListItem
             {
-                await _repositorioEvaluaciones.Eliminar(id);
-                return RedirectToAction(nameof(Evaluaciones));
-            }
-            catch
-            {
-                return View();
-            }
+                Value = ev.id_evaluador.ToString(),
+                Text = ev.nombre
+            });
         }
 
 
         [HttpGet]
-        public async Task<IActionResult> Edit(int id)
+        public async Task<IActionResult> Edit(int id_evaluacion)
         {
-            var evaluacion = await _repositorioEvaluaciones.ObtenerDetalleAsync(id);
+            var evaluacion = await _repositorioEvaluaciones.ObtenerDetalleAsync(id_evaluacion);
             if (evaluacion == null)
-            {
                 return NotFound();
-            }
+
+            await CargarCombosAsync();
             return View(evaluacion);
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Evaluaciones evaluacion)
+        public async Task<IActionResult> Edit(Evaluaciones evaluacion, IFormFile documento)
         {
-            try
+            
+                await CargarCombosAsync();    
+            try 
             {
-                if (id != evaluacion.id_evaluacion)
+                var evaluacionExistente = await _repositorioEvaluaciones.ObtenerDetalleAsync(evaluacion.id_evaluacion);
+                if (evaluacionExistente == null)
                 {
                     return NotFound();
                 }
-                if (ModelState.IsValid)
+                // Si suben un nuevo documento, lo procesamos
+                if (documento != null && documento.Length > 0)
                 {
-                    await _repositorioEvaluaciones.ModificarAsync(evaluacion);
-                    return RedirectToAction(nameof(Evaluaciones));
+                    string nombreArchivo = Path.GetFileName(documento.FileName);
+                    string carpetaDestino = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "EvaluacionesAdd");
+
+                    if (!Directory.Exists(carpetaDestino))
+                        Directory.CreateDirectory(carpetaDestino);
+
+                    string rutaFisica = Path.Combine(carpetaDestino, nombreArchivo);
+                    using (var stream = new FileStream(rutaFisica, FileMode.Create))
+                    {
+                        await documento.CopyToAsync(stream);
+                    }
+
+                    evaluacion.documento = nombreArchivo;
+                    evaluacion.ruta = $"/EvaluacionesAdd/{nombreArchivo}";
                 }
-                return View(evaluacion);
+                else
+                {
+                    // Si no subieron archivo, conservar el existente
+                    evaluacion.documento = evaluacionExistente.documento;
+                    evaluacion.ruta = evaluacionExistente.ruta;
+                }
+
+                await _repositorioEvaluaciones.ModificarAsync(evaluacion);
+            return RedirectToAction("Index");
             }
-            catch (Exception ex)
+            catch(Exception err)
             {
-                ModelState.AddModelError("", $"Error al editar la Evaluación: {ex.Message}");
+                Console.WriteLine(err.ToString());
+                ViewBag.Error = err.ToString();
                 return View(evaluacion);
+
             }
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Details(int id_evaluacion)
+        {
+            var evaluacion = await _repositorioEvaluaciones.ObtenerDetalleAsync(id_evaluacion);
+            if (evaluacion == null)
+                return NotFound();
+
+            return View(evaluacion);
+        }
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id_Evaluacion)
+        {
+            var evaluacion = await _repositorioEvaluaciones.ObtenerDetalleAsync(id_Evaluacion);
+            if (evaluacion == null)
+                return NotFound();
+
+            return View(evaluacion);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id_Evaluacion)
+        {
+            await _repositorioEvaluaciones.Eliminar(id_Evaluacion);
+            return RedirectToAction(nameof(Index));
         }
     }
 }

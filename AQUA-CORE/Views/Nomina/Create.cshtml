@@ -1,64 +1,53 @@
-﻿<div style="margin-left:10px;margin-right:10px">
+﻿@model AQUA_CORE.Models.rh.nomina
 
-    <link rel="stylesheet" href="~/css/estilo.css">
-
-    @model AQUA_CORE.Models.rh.nomina
-
+<div style="margin:10px">
+    <link rel="stylesheet" href="~/css/estilo.css" />
     @{
         ViewData["Title"] = "Crear Nómina";
-        Layout = "~/Views/shared/_LayoutRH.cshtml";
+        Layout = "~/Views/Shared/_LayoutRH.cshtml";
     }
 
     <div class="card-mt">
-        <div class="card-header">Agregar Nómina</div>
+        <div class="card-header">Nueva Nómina</div>
         <div class="card-body">
             <hr />
-            <div class="row">
-                <div class="col-md-6">
-                    <form asp-action="Create">
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-                        <div class="form-group">
-                            <label asp-for="FechaInicial" class="control-label">Fecha Inicial</label>
-                            <input asp-for="FechaInicial" class="form-control" type="date" />
-                            <span asp-validation-for="FechaInicial" class="text-danger"></span>
-                        </div>
+            <form asp-action="Create" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-                        <div class="form-group">
-                            <label asp-for="FechaFinal" class="control-label">Fecha Final</label>
-                            <input asp-for="FechaFinal" class="form-control" type="date" />
-                            <span asp-validation-for="FechaFinal" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label asp-for="Descripcion" class="control-label">Descripción</label>
-                            <textarea asp-for="Descripcion" class="form-control" placeholder="Ingresa la descripción de la nómina"></textarea>
-                            <span asp-validation-for="Descripcion" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label asp-for="DocumentoAdjunto" class="control-label">Documento Adjunto</label>
-                            <input asp-for="DocumentoAdjunto" class="form-control" type="file" />
-                            <span asp-validation-for="DocumentoAdjunto" class="text-danger"></span>
-                        </div>
-
-                        <br>
-
-                        <div class="form-group">
-                            <input type="submit" value="Crear Nómina" class="btn btn-primary" />
-                            <a asp-action="Nomina" class="btn btn-outline-secondary">Regresar a la lista</a>
-                        </div>
-
-                    </form>
+                <div class="form-group">
+                    <label asp-for="FechaInicial" class="control-label">Fecha Inicial</label>
+                    <input asp-for="FechaInicial" class="form-control" type="date" />
+                    <span asp-validation-for="FechaInicial" class="text-danger"></span>
                 </div>
-            </div>
+
+                <div class="form-group">
+                    <label asp-for="FechaFinal" class="control-label">Fecha Final</label>
+                    <input asp-for="FechaFinal" class="form-control" type="date" />
+                    <span asp-validation-for="FechaFinal" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Descripcion" class="control-label">Descripción</label>
+                    <textarea asp-for="Descripcion" class="form-control" placeholder="Ej. Nómina quincenal de abril…"></textarea>
+                    <span asp-validation-for="Descripcion" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="archivo" class="control-label">Subir Documento</label>
+                    <input type="file" name="archivo" class="form-control" />
+                    <span asp-validation-for="documento" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="Crear Nómina" class="btn btn-primary" />
+                    <a asp-controller="Nomina" asp-action="Nomina" class="btn btn-outline-secondary">Regresar a la lista</a>
+                </div>
+            </form>
+
         </div>
     </div>
 </div>
 
-@section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-        <partial name="_ValidationScriptsPartial" />
-    }
-}
+
+

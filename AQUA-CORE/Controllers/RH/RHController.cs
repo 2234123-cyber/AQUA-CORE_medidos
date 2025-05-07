@@ -2,6 +2,7 @@
 using AQUA_CORE.Models.rh;
 using AQUA_CORE.Servicios;
 using AQUA_CORE.Servicios.RH;
+using AQUA_CORE.ViewsModels;
 using Microsoft.AspNetCore.Mvc;
 using static AQUA_CORE.Controllers.RH.RHController;
 using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
@@ -17,17 +18,20 @@ namespace AQUA_CORE.Controllers.RH
         private readonly IRepositorioEstudios _repositorioEstudio;
         private readonly IRepositorioCursos _repositorioCurso;
         private readonly IRepositorioReferencias _repositorioReferencia;
-        public RHController(IRespositorioDatosEmpresa repositorioempresa, IRepositorioEstados repositorioestado, IRepositorioEmpleado repositorioempleado, IRepositorioExperiencia repositorioExperiencia, IRepositorioEstudios repositorioEstudio, IRepositorioCursos repositorioCurso, IRepositorioReferencias repositorioReferencia)
+        private readonly IRepositorioDocumentos _repositorioDocumento;
+        public RHController(IRespositorioDatosEmpresa repositorioempresa, IRepositorioEstados repositorioestado, IRepositorioEmpleado repositorioempleado, IRepositorioExperiencia repositorioExperiencia, IRepositorioEstudios repositorioEstudio, IRepositorioCursos repositorioCurso, IRepositorioReferencias repositorioReferencia, IRepositorioDocumentos repositorioDocumentos)
         {
+            _repositorioempleado = repositorioempleado;
             _repositorioempresa = repositorioempresa;
             _repositorioestado = repositorioestado;
-            _repositorioempleado = repositorioempleado;
             _repositorioExperiencia = repositorioExperiencia;
             _repositorioEstudio = repositorioEstudio;
-            _repositorioCurso = repositorioCurso;
             _repositorioReferencia = repositorioReferencia;
-        }
+            _repositorioCurso = repositorioCurso;
+            _repositorioDocumento = repositorioDocumentos;
 
+        }
+        
         [HttpGet("RH/Index")]
         public async Task<IActionResult> Index(
             string sortOrder,
@@ -145,32 +149,56 @@ namespace AQUA_CORE.Controllers.RH
 
 
 
+        //[HttpGet("RH/Detalles/{id}")]
+        //public async Task<IActionResult> Detalles(int id)
+        //{
+        //    // Obtiene el empleado según el ID
+        //    var empleado = await _repositorioempleado.ObtenerEmpleadoPorId(id);
+
+
+        //    if (empleado == null)
+        //    {
+        //        return NotFound(); 
+        //    }
+        //    return View(empleado); 
+
+
+        //}
+
+
         [HttpGet("RH/Detalles/{id}")]
         public async Task<IActionResult> Detalles(int id)
         {
             // Obtiene el empleado según el ID
-            DetallesEmpleadoViewModel detallemodel = new DetallesEmpleadoViewModel();
+             EmpleadoDetallesViewModel detallemodel = new EmpleadoDetallesViewModel();
 
             var empleado = await _repositorioempleado.ObtenerEmpleadoPorId(id);
             var experiencia = await _repositorioExperiencia.ObtenerListado(id);
             var estudios = await _repositorioEstudio.ObtenerListado(id);
             var cursos = await _repositorioCurso.ObtenerListado(id);
             var referencia = await _repositorioReferencia.ObtenerListado(id);
+            var documento = await _repositorioDocumento.ObtenerListado(id);
 
             detallemodel.Empleado = empleado;
             detallemodel.Experiencias = experiencia.ToList();
             detallemodel.Estudios = estudios.ToList();
             detallemodel.Cursos = cursos.ToList();
             detallemodel.Referencias = referencia.ToList();
+            detallemodel.Documento = documento.ToList();
 
-
-
-            if (empleado == null)
+            if (empleado != null)
             {
-                return NotFound(); 
+                ViewBag.id_empleado = empleado.id_empleado;
+            }
+            else
+            {
+                ViewBag.id_empleado = 0; // o cualquier valor por defecto o dejarlo sin asignar
+            }
+            if (detallemodel == null)
+            {
+                return NotFound();
             }
             return View(detallemodel); 
-
 
         }
 

@@ -1,0 +1,62 @@
+﻿@model AQUA_CORE.Models.rh.Documento
+
+@{
+    ViewData["Title"] = "Editar Documento";
+    Layout = "~/Views/shared/_LayoutRH.cshtml";
+}
+
+<div style="margin-left:10px;margin-right:10px">
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    <div class="container mt-4">
+        <div class="d-flex align-items-center">
+            <span class="fw-bold me-2">Número de Empleado:</span>
+            <span class="me-4">@Html.DisplayFor(model => model.id_empleado)</span>
+
+            <span class="fw-bold me-2">Nombre Completo:</span>
+            <span>@ViewBag.empleado</span>
+        </div>
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Editar Tipo de Documento</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" name="id_empleado" value="@Model.id_empleado" />
+                    <input type="hidden" name="id_documento" value="@Model.id_documento" />
+
+                    <div class="form-group mb-3">
+                        <label for="tipo" class="form-label">Tipo de documento:</label>
+                        <select asp-for="tipo" class="form-control">
+                            <option value="">-- Selecciona el tipo --</option>
+                            <option value="ActaNacimiento">Acta de Nacimiento</option>
+                            <option value="CartaAntecedentesNoPenales">Carta de Antecedentes No Penales</option>
+                            <option value="CartaNoInhabilitacion">Carta de No Inhabilitación</option>
+                            <option value="CartaRecomendacion">Carta de Recomendación</option>
+                            <option value="ComprobanteDomicilio">Comprobante de Domicilio</option>
+                            <option value="CSF">CSF</option>
+                            <option value="CURP">CURP</option>
+                            <option value="INE">INE</option>
+                            <option value="RFC">RFC</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                        <span asp-validation-for="tipo" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-3">
+                        <button type="submit" class="btn btn-primary me-2">
+                            <i class="bi bi-check-circle"></i> Guardar
+                        </button>
+                        <a href="@Url.Action("Detalles", "RH", new { id = Model.id_empleado })#documentos" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

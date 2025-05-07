@@ -1,0 +1,43 @@
+﻿    @model AQUA_CORE.Models.rh.vacaciones
+    @{
+        ViewData["Title"] = "Cambiar Estado";
+        Layout = "~/Views/Shared/_LayoutRH.cshtml";
+    }
+
+    <h2>Cambiar Estado de Solicitud</h2>
+    <h3>Empleado: @ViewBag.NombreEmpleado</h3>
+    <form asp-action="CambiarEstado">
+        <input type="hidden" asp-for="id_permiso" />
+        <div class="form-group">
+            <label asp-for="estado"></label>
+            <select asp-for="estado" class="form-control">
+                <option>Solicitado</option>
+                <option>Autorizado</option>
+                <option>Aplicado</option>
+                <option>No aplicado</option>
+                <option>Denegado</option>
+            </select>
+        </div>
+    <div class="form-check mb-4">
+        <input asp-for="goce_sueldo" class="form-check-input" />
+        <label asp-for="goce_sueldo" class="form-check-label">Goce de sueldo</label>
+        <span asp-validation-for="goce_sueldo" class="text-danger"></span>
+    </div>
+        <div class="form-group">
+            <label asp-for="autorizo"></label>
+            <input asp-for="autorizo" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label asp-for="fecha_autorizacion"></label>
+            <input asp-for="fecha_autorizacion" type="date" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar Estado</button>
+    </form>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <partial name="_ValidationScriptsPartial" />
+    }
+}

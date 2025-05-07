@@ -15,6 +15,10 @@
             </div>
             <div class="card-body">
                 <form asp-action="Edit" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" name="id_curso" id="id_curso" value="@Model.id_curso" />
+                    <input type="hidden" name="id_empleado" id="id_empleado" value="@Model.id_empleado" />
+
                     <div class="row">
                         <div class="col-md-6">
                             <!-- Institución -->
@@ -22,13 +26,6 @@
                                 <label asp-for="institucion" class="form-label fw-bold">Institución</label>
                                 <input asp-for="institucion" class="form-control" placeholder="Ingrese la institución" />
                                 <span asp-validation-for="institucion" class="text-danger"></span>
-                            </div>
-
-                            <!-- Nombre del Curso -->
-                            <div class="mb-3">
-                                <label asp-for="nombre" class="form-label fw-bold">Nombre del Curso</label>
-                                <input asp-for="nombre" class="form-control" placeholder="Ingrese el nombre del curso" />
-                                <span asp-validation-for="nombre" class="text-danger"></span>
                             </div>
 
                             <!-- Fecha del Curso -->
@@ -68,7 +65,7 @@
                                 <span asp-validation-for="documento" class="text-danger"></span>
                             </div>
 
-                            <!-- Descripción -->
+                           <!-- Descripción -->
                             <div class="mb-3">
                                 <label asp-for="descripcion" class="form-label fw-bold">Descripción</label>
                                 <textarea asp-for="descripcion" class="form-control" rows="4" placeholder="Ingrese una descripción del curso"></textarea>
@@ -79,6 +76,8 @@
                             <div class="mb-3">
                                 <label class="form-label fw-bold">Empleado</label>
                                 <input type="text" class="form-control" value="@Model.id_empleado" readonly />
+                                <input type="hidden" name="documento" id="documento" value="@Model.documento" />
+                                <input type="hidden" name="ruta" id="ruta" value="@Model.ruta" />
                             </div>
                         </div>
                     </div>
@@ -88,8 +87,11 @@
                         <button type="submit" class="btn btn-primary me-2">
                             <i class="bi bi-check-circle"></i> Guardar
                         </button>
-                        <a asp-action="Index" class="btn btn-secondary">
+                        @* <a asp-action="Index" class="btn btn-secondary">
                             <i class="bi bi-x-circle"></i> Cancelar
+                        </a> *@
+                       <a href="@Url.Action("Detalles", "RH", new { id = Model.id_empleado })#cursos" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle"></i>Cancelar
                         </a>
                     </div>
                 </form>

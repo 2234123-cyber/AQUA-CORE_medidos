@@ -1,31 +1,34 @@
-﻿<div style="margin-left:10px;margin-right:10px">
+﻿@model IEnumerable<AQUA_CORE.Models.rh.nomina>
 
     <link rel="stylesheet" href="~/css/estilo.css">
 
-    @model IEnumerable<AQUA_CORE.Models.rh.nomina>
+     
 
     @{
         ViewData["Title"] = "Nómina";
         Layout = "~/Views/shared/_LayoutRH.cshtml";
     }
 
+<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
+
+<div class="table-vigma-container">
     <div class="card-mt">
-        <div class="card-header">Listado de Nóminas</div>
-        <div class="card-body">
-            <div class="mb-3">
-                <a asp-action="Create" class="btn btn-success">Agregar Nueva Nómina</a>
-            </div>
+        <div class="card-header"> Nómina</div>
+        <p class="card-body">
+
+        <p>
+            <a asp-action="Create" class="btn btn-outline-primary"> Nueva Nómina</a>
+        </p>
 
             <div class="vigma-container">
-                <table class="table-vigma" width="100%">
-                    <thead class="table-dark" width="100%">
+            <table class="table-vigma" width: 100%;>
+                <thead class="table-dark" width: 100%;>
                         <tr>
                            
                             <th>Fecha Inicial</th>
                             <th>Fecha Final</th>
                             <th>Descripción</th>
-                            <th>Documento Adjunto</th>
-                            <th>Acciones</th>
+                        <th></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -33,37 +36,29 @@
                         {
                             <tr>
                                 
-                                <td>@Html.DisplayFor(modelItem => item.FechaInicial)</td>
-                                <td>@Html.DisplayFor(modelItem => item.FechaFinal)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Descripcion)</td>
+                            <td>
+                                    @Html.DisplayFor(modelItem => item.FechaInicial)
+                            </td>
+                            <td>
+                                    @Html.DisplayFor(modelItem => item.FechaFinal)
+                            </td>
                                 <td>
-                                    @if (!string.IsNullOrEmpty(item.DocumentoAdjunto))
-                                    {
-                                        <a href="@Url.Content(item.DocumentoAdjunto)" target="_blank">Ver Documento</a>
-                                    }
-                                    else
-                                    {
-                                        <span>No disponible</span>
-                                    }
+                                    @Html.DisplayFor(modelItem => item.Descripcion)
                                 </td>
                                 <td>
                                     <a asp-action="Details" asp-route-id="@item.IdNomina" class="btn btn-outline-primary">Detalles</a>
                                     <a asp-action="Edit" asp-route-id="@item.IdNomina" class="btn btn-outline-secondary">Editar</a>
                                     <a asp-action="Delete" asp-route-id="@item.IdNomina" class="btn btn-outline-danger">Eliminar</a>
+                                    
                                 </td>
                             </tr>
                         }
                     </tbody>
                 </table>
             </div>
-        </div>
+        </p>
     </div>
 
 </div>
 
-@section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-        <partial name="_ValidationScriptsPartial" />
-    }
-}
+

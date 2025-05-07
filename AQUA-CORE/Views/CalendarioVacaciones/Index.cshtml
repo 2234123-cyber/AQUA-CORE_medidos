@@ -1,0 +1,165 @@
+﻿@model IEnumerable<AQUA_CORE.ViewsModels.RH.Vacacionesemp>
+
+@{
+    ViewData["Title"] = "Calendario de Vacaciones";
+    Layout = "~/Views/Shared/_LayoutRH.cshtml";
+
+    int anioSeleccionado = ViewBag.Anio ?? DateTime.Now.Year;
+    int mesSeleccionado = ViewBag.Mes ?? DateTime.Now.Month;
+    string nombreMes = System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(mesSeleccionado);
+}
+
+<style>
+    .calendar-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 20px;
+    }
+
+    .calendar-header {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        background-color: #343a40;
+        color: white;
+        padding: 10px 0;
+        width: 100%;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .calendar {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 5px;
+        margin-top: 0;
+    }
+
+    .calendar-day {
+        border: 1px solid #ccc;
+        padding: 5px;
+        min-height: 100px;
+        position: relative;
+        font-size: 12px;
+    }
+
+    .vacation-entry {
+        background-color: #4caf50;
+        color: white;
+        margin-top: 5px;
+        padding: 2px 4px;
+        border-radius: 4px;
+    }
+
+    .permission-entry {
+        background-color: #2196f3;
+        color: white;
+        margin-top: 5px;
+        padding: 2px 4px;
+        border-radius: 4px;
+    }
+
+    .calendar-day .day-number {
+        font-weight: bold;
+        margin-bottom: 4px;
+        display: block;
+    }
+
+    form {
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+</style>
+
+<div class="calendar-container">
+    <form asp-action="Index" method="get">
+        <label for="Mes">Mes:</label>
+        <select id="Mes" name="Mes">
+            @for (int m = 1; m <= 12; m++)
+            {
+                var selectedMes = (m == mesSeleccionado) ? "selected" : "";
+                <option value="@m" selected="@selectedMes">
+                    @System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(m)
+                </option>
+            }
+        </select>
+
+        <label for="Anio">Año:</label>
+        <select id="Anio" name="Anio">
+            @for (int y = DateTime.Now.Year - 5; y <= DateTime.Now.Year + 1; y++)
+            {
+                var selectedAnio = (y == anioSeleccionado) ? "selected" : "";
+                <option value="@y" selected="@selectedAnio">
+                    @y
+                </option>
+            }
+        </select>
+
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
+    <h3 style="text-align:center; margin-bottom: 20px;">
+        Calendario de Vacaciones: @nombreMes @anioSeleccionado
+    </h3>
+    <!-- Encabezado días de la semana -->
+    <div class="calendar-header">
+        <div>Lun</div>
+        <div>Mar</div>
+        <div>Mié</div>
+        <div>Jue</div>
+        <div>Vie</div>
+        <div>Sáb</div>
+        <div>Dom</div>
+    </div>
+
+    <!-- Cuerpo del calendario -->
+    <div class="calendar">
+        @{
+            var firstDay = new DateTime(anioSeleccionado, mesSeleccionado, 1);
+            var lastDay = firstDay.AddMonths(1).AddDays(-1);
+            var startOffset = ((int)firstDay.DayOfWeek + 6) % 7; // Lunes=0
+            int totalDays = DateTime.DaysInMonth(anioSeleccionado, mesSeleccionado);
+            int currentDay = 1;
+        }
+
+        @for (int i = 0; i < 6; i++) // hasta 6 semanas
+        {
+            for (int j = 0; j < 7; j++)
+            {
+                if (i == 0 && j < startOffset)
+                {
+                    <div class="calendar-day"></div>
+                }
+                else if (currentDay <= totalDays)
+                {
+                    var currentDate = new DateTime(anioSeleccionado, mesSeleccionado, currentDay);
+                    var registrosDia = Model
+                    .Where(v => v.fecha_inicio <= currentDate && v.fecha_fin >= currentDate && v.estado != "Denegado")
+                    .ToList();
+
+                    <div class="calendar-day">
+                        <span class="day-number">@currentDate.Day</span>
+
+                        @if (registrosDia.Any())
+                        {
+                            @foreach (var r in registrosDia)
+                            {
+                               var clase = r.tipo == "Vacaciones" ? "vacation-entry" : "permission-entry";
+                                <div class="@clase">
+                                    <strong>@r.num_empleado - @r.nombre_completo</strong><br />
+                                     @r.tipo -  <strong>@r.estado</strong><br />
+                                    Desde: @r.fecha_inicio?.ToShortDateString() Hasta: @r.fecha_fin?.ToShortDateString()
+                                </div>
+                            }
+                        }
+                    </div>
+
+                    currentDay++;
+                }
+            }
+        }
+    </div>
+</div>

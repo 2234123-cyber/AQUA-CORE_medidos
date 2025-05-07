@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using MySqlConnector;
+using System.Data;
 
 namespace AQUA_CORE.Servicios.RH
 {
@@ -75,16 +76,17 @@ namespace AQUA_CORE.Servicios.RH
                 await connection.OpenAsync();
 
                 string query = @"
-                    SELECT 
-                        id_referencia,
-                        id_empleado,
-                        tipo,
-                        nombre,
-                        edad,
-                        dependiente,
-                        Telefono
-                    FROM referencias_familiares where id_empleado = @id_empleado
-                    ORDER BY nombre;";
+            SELECT 
+                id_referencia,
+                id_empleado,
+                tipo,
+                nombre,
+                edad,
+                dependiente,
+                Telefono
+            FROM referencias_familiares 
+            WHERE id_empleado = @id_empleado
+            ORDER BY nombre;";
 
                 using (MySqlCommand command = new MySqlCommand(query, connection))
                 {
@@ -96,13 +98,13 @@ namespace AQUA_CORE.Servicios.RH
                         {
                             Referencia referencia = new Referencia
                             {
-                                id_referencia = reader.GetInt32("id_referencia"),
-                                id_empleado = reader.GetInt32("id_empleado"),
-                                tipo = reader.GetString("tipo"),
-                                nombre = reader.GetString("nombre"),
-                                edad = reader.GetInt32("edad"),
-                                dependiente = reader.GetBoolean("dependiente"),
-                                Telefono = reader.GetString("Telefono")
+                                id_referencia = reader.IsDBNull("id_referencia") ? 0 : reader.GetInt32("id_referencia"),
+                                id_empleado = reader.IsDBNull("id_empleado") ? 0 : reader.GetInt32("id_empleado"),
+                                tipo = reader.IsDBNull("tipo") ? string.Empty : reader.GetString("tipo"),
+                                nombre = reader.IsDBNull("nombre") ? string.Empty : reader.GetString("nombre"),
+                                edad = reader.IsDBNull("edad") ? 0 : reader.GetInt32("edad"),
+                                dependiente = reader.IsDBNull("dependiente") ? false : reader.GetBoolean("dependiente"),
+                                Telefono = reader.IsDBNull("Telefono") ? string.Empty : reader.GetString("Telefono")
                             };
 
                             listaReferencias.Add(referencia);
@@ -114,6 +116,7 @@ namespace AQUA_CORE.Servicios.RH
             return listaReferencias;
         }
 
+
         public async Task<Referencia> ObtenerDetalleAsync(int id_referencia)
         {
             Referencia referencia = null;
@@ -123,17 +126,16 @@ namespace AQUA_CORE.Servicios.RH
                 await connection.OpenAsync();
 
                 string query = @"
-                    SELECT 
-                        id_referencia,
-                        id_empleado,
-                        tipo,
-                        nombre,
-                        edad,
-                        dependiente,
-                        Telefono
-                    FROM referencias_familiares 
-                    WHERE id_referencia = @id_referencia
-                   ;";
+            SELECT 
+                id_referencia,
+                id_empleado,
+                tipo,
+                nombre,
+                edad,
+                dependiente,
+                Telefono
+            FROM referencias_familiares 
+            WHERE id_referencia = @id_referencia;";
 
                 using (MySqlCommand command = new MySqlCommand(query, connection))
                 {
@@ -145,13 +147,13 @@ namespace AQUA_CORE.Servicios.RH
                         {
                             referencia = new Referencia
                             {
-                                id_referencia = reader.GetInt32("id_referencia"),
-                                id_empleado = reader.GetInt32("id_empleado"),
-                                tipo = reader.GetString("tipo"),
-                                nombre = reader.GetString("nombre"),
-                                edad = reader.GetInt32("edad"),
-                                dependiente = reader.GetBoolean("dependiente"),
-                                Telefono = reader.GetString("Telefono")
+                                id_referencia = reader.IsDBNull("id_referencia") ? 0 : reader.GetInt32("id_referencia"),
+                                id_empleado = reader.IsDBNull("id_empleado") ? 0 : reader.GetInt32("id_empleado"),
+                                tipo = reader.IsDBNull("tipo") ? string.Empty : reader.GetString("tipo"),
+                                nombre = reader.IsDBNull("nombre") ? string.Empty : reader.GetString("nombre"),
+                                edad = reader.IsDBNull("edad") ? 0 : reader.GetInt32("edad"),
+                                dependiente = reader.IsDBNull("dependiente") ? false : reader.GetBoolean("dependiente"),
+                                Telefono = reader.IsDBNull("Telefono") ? string.Empty : reader.GetString("Telefono")
                             };
                         }
                     }
@@ -160,6 +162,7 @@ namespace AQUA_CORE.Servicios.RH
 
             return referencia;
         }
+
 
         public async Task ModificarAsync(Referencia referencia)
         {

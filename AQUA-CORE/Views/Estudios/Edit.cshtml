@@ -29,7 +29,18 @@
 
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="tipo_estudio" class="control-label">Tipo de Estudio</label>
-                            <input asp-for="tipo_estudio" class="form-control" placeholder="Ingresa el tipo de estudio:" />
+                            @Html.DropDownListFor(model => model.tipo_estudio,
+                                     new SelectList(new[]
+                                     {
+                            "Primaria",
+                            "Secundaria",
+                            "Preparatoria",
+                            "Carrera Técnica",
+                            "Licenciatura",
+                            "Posgrado"
+                            }),
+                                     "Selecciona una opción",
+                                     new { @class = "form-control" })
                             <span asp-validation-for="tipo_estudio" class="text-danger"></span>
                         </div>
 

@@ -1,0 +1,159 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model AQUA_CORE.ViewsModels.RH.Vacacionesemp
+
+   
+    @{
+        ViewData["Title"] = "Detalle de Vacaciones";
+        Layout = "~/Views/shared/_LayoutRH.cshtml";
+        // Lógica para mostrar el progreso de la solicitud
+        var estado = Model.estado?.ToLower() ?? "";
+
+        var paso1 = estado is "solicitado" or "autorizado" or "aplicado" or "no aplicado" or "denegado";
+        var paso2 = estado is "autorizado" or "aplicado" or "no aplicado";
+        var paso3 = estado is "aplicado" or "no aplicado";
+
+        var denegado = estado == "denegado";
+    }
+
+
+    <h2 class="mb-4">Detalle de la Solicitud de Vacaciones</h2>
+
+    <!-- Seguimiento del Estado -->
+    <div class="mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="text-center flex-fill">
+                <div class="circle-step @(paso1 ? "active" : "")">1</div>
+                <div>Solicitado</div>
+            </div>
+
+            <div class="flex-fill border-top mx-2" style="height: 2px;"></div>
+
+            <div class="text-center flex-fill">
+                <div class="circle-step @(denegado ? "denied" : paso2 ? "active" : "")">2</div>
+                <div>@(denegado ? "Denegado" : "Autorizado")</div>
+            </div>
+
+            <div class="flex-fill border-top mx-2" style="height: 2px;"></div>
+
+            <div class="text-center flex-fill">
+                <div class="circle-step @(estado == "aplicado" ? "success" : estado == "no aplicado" ? "inactive" : "")">3</div>
+                <div>
+                    @if (estado == "aplicado")
+                    {
+                        <text>Aplicado</text>
+                    }
+                    else if (estado == "no aplicado")
+                    {
+                        <text>No aplicado</text>
+                    }
+                    else
+                    {
+                        <text>—</text>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Información detallada -->
+    <div class="card shadow p-4 mb-4">
+        <dl class="row">
+            <dt class="col-sm-3">Numero de Empleado</dt>
+            <dd class="col-sm-9">@Model.num_empleado</dd>
+
+            <dt class="col-sm-3">Empleado</dt>
+            <dd class="col-sm-9">@Model.nombre_completo</dd>
+
+            <dt class="col-sm-3">Tipo de Vacación</dt>
+            <dd class="col-sm-9">@Model.tipo</dd>
+
+            <dt class="col-sm-3">Fecha Solicitada</dt>
+            <dd class="col-sm-9">@Model.fecha_solicitada</dd>
+
+            <dt class="col-sm-3">Fecha de Inicio</dt>
+            <dd class="col-sm-9">@Model.fecha_inicio</dd>
+
+            <dt class="col-sm-3">Fecha de Fin</dt>
+            <dd class="col-sm-9">@Model.fecha_fin</dd>
+
+            <dt class="col-sm-3">Estado</dt>
+            <dd class="col-sm-9">
+                <span class="badge" style="background-color: @GetColor(Model.estado)">
+                    @Model.estado
+                </span>
+            </dd>
+
+            <dt class="col-sm-3">Autorizó</dt>
+            <dd class="col-sm-9">@Model.autorizo</dd>
+
+            <dt class="col-sm-3">Fecha de Autorización</dt>
+            <dd class="col-sm-9">
+                @(Model.fecha_autorizacion.HasValue
+                    ? Model.fecha_autorizacion.Value.ToString("dd/MM/yyyy")
+                    : "—")
+            </dd>
+
+            <dt class="col-sm-3">Con Goce de Sueldo</dt>
+            <dd class="col-sm-9">
+                @(Model.goce_sueldo ? "Sí" : "No")
+            </dd>
+        </dl>
+
+        <a asp-action="Vacaciones" class="btn btn-secondary">Regresar</a>
+    </div>
+
+    @section Scripts {
+        <script>
+            // Aquí podrías agregar lógica de JS adicional si deseas
+        </script>
+    }
+
+    <style>
+        .circle-step {
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            border-radius: 50%;
+            background-color: #dee2e6;
+            color: #6c757d;
+            text-align: center;
+            font-weight: bold;
+            margin: 0 auto 5px;
+            transition: all 0.3s ease;
+        }
+
+            .circle-step.active {
+                background-color: #28a745;
+                color: white;
+            }
+
+            .circle-step.success {
+                background-color: #007bff;
+                color: white;
+            }
+
+            .circle-step.inactive {
+                background-color: #6c757d;
+                color: white;
+            }
+
+            .circle-step.denied {
+                background-color: #dc3545;
+                color: white;
+            }
+    </style>
+
+    @functions {
+        private string GetColor(string estado)
+        {
+            return estado?.ToLower() switch
+            {
+                "solicitado" => "#FFC107", // amarillo
+                "autorizado" => "#28A745", // verde
+                "denegado" => "#DC3545",   // rojo
+                "no aplicado" => "#6C757D", // gris
+                "aplicado" => "#007BFF",    // azul
+                _ => "#17A2B8"              // info (azul claro)
+            };
+        }
+    }

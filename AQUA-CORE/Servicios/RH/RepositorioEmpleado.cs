@@ -5,6 +5,7 @@ using System.Configuration;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
+using AQUA_CORE.ViewsModels;
 
 
 
@@ -26,16 +27,27 @@ namespace AQUA_CORE.Servicios.RH
         Task<bool> Suspender(int id_empleado);
 
         Task<bool> Activar(int id_empleado);
+        Task<bool> llenarDetalles(int id_empleado);
+        Task<EmpleadoDetallesViewModel> llenarDetalle(int id_empleado);
+        Task<List<empleados>> ObtenerTodosAsync();
 
-     
     }
     public class RepositorioEmpleado : IRepositorioEmpleado
     {
         private readonly string connectionString;
-
-        public RepositorioEmpleado(IConfiguration configuration)
+        private readonly IRepositorioExperiencia _repositorioExperiencia;
+        private readonly IRepositorioCursos _repositorioCursos;
+        private readonly IRepositorioEstudios _repositorioEstudios;
+        private readonly IRepositorioReferencias _repositorioReferencias;
+        
+        public RepositorioEmpleado(IConfiguration configuration, IRepositorioExperiencia repositorioExperiencia, IRepositorioCursos repositorioCursos, IRepositorioEstudios repositorioEstudios, IRepositorioReferencias repositorioReferencias)
         {
             connectionString = configuration.GetConnectionString("ConexionMySql");
+            _repositorioExperiencia = repositorioExperiencia;
+            _repositorioEstudios = repositorioEstudios;
+            _repositorioCursos = repositorioCursos;
+            _repositorioReferencias = repositorioReferencias;
+
         }
 
         public async Task CrearAsync(empleados objEmpleados)
@@ -755,7 +767,44 @@ namespace AQUA_CORE.Servicios.RH
             return sehizo;
         }
 
+        public async Task<EmpleadoDetallesViewModel> llenarDetalle(int id_empleado)
+        {
+            EmpleadoDetallesViewModel empleado = new EmpleadoDetallesViewModel();
+            empleado.Empleado = await this.ObtenerDetalleAsync(id_empleado);
+            empleado.Experiencias = await _repositorioExperiencia.ObtenerListado(id_empleado);
+            empleado.Cursos = await _repositorioCursos.ObtenerListado(id_empleado);
+            empleado.Estudios = await _repositorioEstudios.ObtenerListado(id_empleado);
+            return empleado;
+           
+        }
 
+        public Task<bool> llenarDetalles(int id_empleado)
+        {
+            throw new NotImplementedException();
+        }
+
+        public async Task<List<empleados>> ObtenerTodosAsync()
+        {
+            var lista = new List<empleados>();
+            const string sql = @"
+        SELECT id_empleado, nombre_completo
+          FROM empleados
+         ORDER BY nombre_completo ASC";
+
+            await using var conn = new MySqlConnection(connectionString);
+            await conn.OpenAsync();
+            await using var cmd = new MySqlCommand(sql, conn);
+            await using var reader = await cmd.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+            {
+                lista.Add(new empleados
+                {
+                    id_empleado = reader.GetInt32("id_empleado"),
+                    nombre_completo = reader.GetString("nombre_completo")
+                });
+            }
+            return lista;
+        }
 
     }
 }

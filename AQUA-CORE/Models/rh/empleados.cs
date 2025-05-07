@@ -101,14 +101,7 @@ namespace AQUA_CORE.Models.rh
     }
 
 
-    public class DetallesEmpleadoViewModel
-    {
-        public empleados Empleado { get; set; }
-        public List<Experiencia> Experiencias { get; set; }
-        public List<Estudios> Estudios { get; set; }
-        public List<Cursos> Cursos { get; set; }
-        public List<Referencia> Referencias { get; set; }
-    }
+   
 
 
 }

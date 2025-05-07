@@ -152,11 +152,15 @@ builder.Services.AddTransient<IRepositorioVacaciones, RepositorioVacaciones>();
 builder.Services.AddTransient<IRepositorioExperiencia, RepositorioExperiencia>();
 builder.Services.AddTransient<IRepositorioCursos, RepositorioCursos>();
 builder.Services.AddTransient<IRepositorioReferencias, RepositorioReferencia>();
-builder.Services.AddTransient<IRepositorioPuestos, RepositorioPuestos>();
+builder.Services.AddTransient<IRepositorioGestionPuestos, RepositorioGestionPuestos>();
 builder.Services.AddTransient<IRepositorioEvaluaciones, RepositorioEvaluaciones>();
-builder.Services.AddTransient<IRepositorioNomina, RepositorioNomina>();
 builder.Services.AddTransient<IRepositorioIncidencias, RepositorioIncidencias>();
-
+builder.Services.AddTransient<IRepositorioDocumentos, RepositorioDocumentos>();
+builder.Services.AddTransient<IRepositorioNomina, RepositorioNomina>();
+builder.Services.AddTransient<IRepositorioVacacionesemp, RepositorioVacacionesemp>();
+builder.Services.AddTransient<IRepositorioDepartamentos, RepositorioDepartamentos>();
+builder.Services.AddTransient<IRepositorioc_puesto, Repositorioc_puesto>();
+builder.Services.AddTransient<IRepositorioEvaluador, RepositorioEvaluador>();
 
 //COBRANZA
 builder.Services.AddTransient<IRepositorioClientesCxc, RepositorioClientesCxc>();
@@ -231,14 +235,12 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 
-app.MapControllerRoute(
-    name: "Administracion",
-    pattern: "{controller=Administracion}/{action=Index}");
-
-
-
 
 IWebHostEnvironment env = app.Environment;
-Rotativa.AspNetCore.RotativaConfiguration.Setup(env.WebRootPath, "../Rotativa/Windows");
+//var rotativaPath = Path.Combine(env.WebRootPath, "../Rotativa", 
+  //  OperatingSystem.IsWindows() ? "Windows" : "Linux");
+
+//Rotativa.AspNetCore.RotativaConfiguration.Setup(env.WebRootPath, rotativaPath);
+
 app.Run();
 

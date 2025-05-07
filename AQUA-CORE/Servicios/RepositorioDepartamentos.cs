@@ -1,4 +1,5 @@
 ﻿using AQUA_CORE.Models;
+using AQUA_CORE.Models.rh;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -26,6 +27,8 @@ namespace AQUA_CORE.Servicios
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
         Task<IEnumerable<vista_departamentos>> ObtenerDepartamentoPorRolAsync(string rol);
+        Task<IEnumerable<CDepartamentos>> ObtenerDepartamentos();
+        Task<List<CDepartamentos>> ObtenerTodosAsync();
 
     }
 
@@ -523,7 +526,51 @@ namespace AQUA_CORE.Servicios
             return nombreEmpresa;
         }
 
+        public async Task<IEnumerable<CDepartamentos>> ObtenerDepartamentos()
+        {
+            var resultado = new List<CDepartamentos>();
 
+            using (var connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                using var command = new MySqlCommand("SELECT idDepartamento, NombreDepartamento FROM c_departamentos", connection);
+                using var reader = await command.ExecuteReaderAsync();
+
+                while (await reader.ReadAsync())
+                {
+                    resultado.Add(new CDepartamentos
+                    {
+                        idDepartamento = reader.GetInt32("idDepartamento"),
+                        NombreDepartamento = reader.GetString("NombreDepartamento")
+                    });
+                }
+            }
+
+            return resultado;
+        }
+        public async Task<List<CDepartamentos>> ObtenerTodosAsync()
+        {
+            var lista = new List<CDepartamentos>();
+            const string sql = @"
+        SELECT idDepartamento, NombreDepartamento
+          FROM c_departamentos
+         ORDER BY NombreDepartamento ASC";
+
+            await using var conn = new MySqlConnection(connectionString);
+            await conn.OpenAsync();
+            await using var cmd = new MySqlCommand(sql, conn);
+            await using var reader = await cmd.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+            {
+                lista.Add(new CDepartamentos
+                {
+                    idDepartamento = reader.GetInt32("idDepartamento"),
+                    NombreDepartamento = reader.GetString("NombreDepartamento")
+                });
+            }
+            return lista;
+        }
 
 
 

@@ -17,6 +17,7 @@
         public string documento { get; set; }
         public bool verificado { get; set; }
         public string observaciones_jefe { get; set; }
-        
+      public string ruta { get; set; }
+
     }
 }

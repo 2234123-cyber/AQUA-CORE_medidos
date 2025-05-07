@@ -1,10 +1,17 @@
-﻿@model AQUA_CORE.Models.rh.Experiencia
+﻿<div style="margin-left:10px;margin-right:10px">
+@model AQUA_CORE.Models.rh.Experiencia
 @{
     ViewData["Title"] = "Detalles de la Experiencia";
 }
 
 <h1>Detalles de la Experiencia</h1>
+<div class="d-flex align-items-center">
+    <span class="fw-bold me-2">Número de Empleado:</span>
+    <span class="me-4" @ViewBag.Numempleado</span>
 
+    <span class="fw-bold me-2">Nombre Completo:</span>
+    <span>@ViewBag.empleado</span>
+</div>
 <div>
     <strong>Empresa:</strong> @Model.empresa
 </div>

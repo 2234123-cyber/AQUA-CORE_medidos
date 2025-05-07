@@ -1,126 +1,208 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
-    @model IEnumerable<AQUA_CORE.Models.rh.vacaciones>
+@model IEnumerable<AQUA_CORE.ViewsModels.RH.Vacacionesemp>
 
-    @{
-        ViewData["Title"] = "Permisos";
-        Layout = "~/Views/shared/_LayoutRH.cshtml";
+@{
+    ViewData["Title"] = "Permisos y Vacaciones";
+    Layout = "~/Views/shared/_LayoutRH.cshtml";
+}
+
+<style>
+    .estado-tracker {
+        display: flex;
+        gap: 6px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: start;
     }
 
-    <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
-    <div class="table-vigma-container">
-        <div class="card-mt">
-            <div class="card-header">PERMISOS</div>
-            <div class="card-body">
+        .estado-tracker .step {
+            padding: 4px 10px;
+            border-radius: 15px;
+            background-color: #e0e0e0;
+            color: #555;
+            font-size: 13px;
+            white-space: nowrap;
+            font-weight: 500;
+            transition: all 0.3s ease-in-out;
+        }
 
-                <p>
-                    <a asp-action="Create"  class="btn btn-outline-primary">Agregar un Nuevo Permiso</a>
-                </p>
+            .estado-tracker .step.active {
+                background-color: #4caf50;
+                color: white;
+            }
 
-                <div class="vigma-container">
-                    <table class="table-vigma" width:100%>
-                        <thead class="table-dark" width:100%>
-                            <tr>
+            .estado-tracker .step.noaplicado {
+                background-color: #FFEB3B;
+                color: #000;
+            }
 
-                                <th>No.Empleado</th>
-                                <th>Tipo</th>
-                                <th>Fecha Solicitada</th>
-                                <th>Fecha Inicio</th>
-                                <th>Fecha Fin</th>
-                                <th>Estado</th>
-                                <th>Goce Sueldo</th>
-                                <th></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var item in Model)
-                            {
-                                <tr>
+            .estado-tracker .step.denied {
+                background-color: #e53935;
+                color: white;
+            }
+</style>
 
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.id_empleado)
-                                    </td>
+<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.tipo)
-                                    </td>
-
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.fecha_solicitada)
-                                    </td>
-
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.fecha_inicio)
-                                    </td>
-
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.fecha_fin)
-                                    </td>
-
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.estado)
-                                    </td>
-                                    <td>
-                                        @Html.DisplayFor(modelItem => item.goce_sueldo)
-                                    </td>
-                                    <td>
-                                        <a asp-action="Edit" asp-route-id="@item.id_permiso" class="btn btn-outline-primary">Editar</a> |
-                                        <a asp-action="Details" asp-route-id="@item.id_permiso" class="btn btn-outline-secondary">Detalles</a>|
-                                        <a asp-action="Delete" asp-route-id="@item.id_permiso" class="btn btn-outline-danger">Eliminar</a>|
-                                    </td>
-                                </tr>
+<div class="table-vigma-container">
+    <div class="card-mt">
+        <div class="card-header">Solicitudes de Permisos y Vacaciones</div>
+        <div class="card-body">
+            <form method="get" asp-controller="Vacaciones" asp-action="Vacaciones" class="mb-3">
+                <div class="row mb-2">
+                    <div class="col-md-3">
+                        <input type="text" name="nombreEmpleado" value="@ViewBag.NombreEmpleado" class="form-control" placeholder="Nombre del empleado" />
+                    </div>
+                    <div class="col-md-3">
+                        <select name="tipo" class="form-control">
+                            <option value="">-- Tipo --</option>
+                            <option value="Permiso" selected="@((ViewBag.Tipo == "Permiso") ? "selected" : "")">Permiso</option>
+                            <option value="Vacaciones" selected="@((ViewBag.Tipo == "Vacaciones") ? "selected" : "")">Vacaciones</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select name="mes" class="form-control">
+                            <option value="">-- Mes --</option>
+                            @{
+                                for (int i = 1; i <= 12; i++)
+                                {
+                                    <option value="@i" selected="@(ViewBag.Mes == i ? "selected" : null)">
+                                        @System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(i)
+                                    </option>
+                                }
                             }
-                        </tbody>
-                    </table>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="number" name="anio" class="form-control" value="@ViewBag.Anio" placeholder="Año" min="2000" max="2100" />
+                    </div>
+                    <div class="col-md-2 d-flex gap-2">
+                        <button type="submit" class="btn btn-outline-success">Filtrar</button>
+                        <a href="@Url.Action("Vacaciones", "Vacaciones")" class="btn btn-outline-secondary">Limpiar</a>
+                    </div>
                 </div>
+            </form>
+
+            <p>
+                <a asp-action="Create" class="btn btn-outline-primary">Nueva Solicitud</a>
+
+                <a asp-action="ImprimirExcel" class="btn btn-outline-primary">Imprimir Excel</a>
+            </p>
+
+            <div class="vigma-container">
+                <table class="table-vigma" width="100%">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>No.Empleado</th>
+                            <th>Nombre del Empleado</th>
+                            <th>Tipo</th>
+                            <th>Fecha Solicitada</th>
+                            <th>Fecha Inicio</th>
+                            <th>Fecha Fin</th>
+                            <th>Estado</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.HiddenFor(modelItem => item.id_empleado)
+                                    @Html.DisplayFor(modelItem => item.num_empleado)
+                                </td>
+                                <td>@Html.DisplayFor(modelItem => item.nombre_completo)</td>
+                                <td>@Html.DisplayFor(modelItem => item.tipo)</td>
+                                <td>@Html.DisplayFor(modelItem => item.fecha_solicitada)</td>
+                                <td>@Html.DisplayFor(modelItem => item.fecha_inicio)</td>
+                                <td>@Html.DisplayFor(modelItem => item.fecha_fin)</td>
+                                <td>
+                                    <div class="estado-tracker">
+                                        <div class="step @(item.estado != null ? "active" : "")">Solicitado</div>
+                                        <div class="step @(item.estado == "Autorizado" || item.estado == "Aplicado" || item.estado == "No aplicado" ? "active" : item.estado == "Denegado" ? "denied" : "")">
+                                            @(item.estado == "Denegado" ? "Denegado" : "Autorizado")
+                                        </div>
+
+                                        @if (item.estado == "Aplicado")
+                                        {
+                                            <div class="step active">Aplicado</div>
+                                        }
+                                        else if (item.estado == "No aplicado")
+                                        {
+                                            <div class="step noaplicado">No aplicado</div>
+                                        }
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (item.estado != "Denegado")
+                                    {
+                                        <a asp-action="Edit" asp-route-id_permiso="@item.id_permiso" class="btn btn-outline-primary">Editar</a>
+                                        <a asp-action="CambiarEstado" asp-route-id_permiso = "@item.id_permiso" class="btn btn-outline-warning">Autorización</a>
+                                    }
+                                        <a asp-action="Detalles" asp-route-id_permiso="@item.id_permiso" class="btn btn-outline-secondary">Detalles</a>
+                            </td>
+                        </tr>
+}
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
 </div>
 
-
 <div>
     <nav id="pagination" aria-label="Page navigation example">
         @if (ViewBag.TotalPages > 1)
-        {
-            <ul class="pagination justify-content-center">
+{
+        <ul class="pagination justify-content-center">
+            @if (ViewBag.CurrentPage > 1)
+    {
+            <li class="page-item">
+                <a class="page-link btn btn-outline-primary" href="#" data-page="@((int)ViewBag.CurrentPage - 1)">Regresar</a>
+            </li>
+    }
 
-                @if (ViewBag.CurrentPage > 1)
-                {
-                    <li class="page-item">
-                        <a class="page-link btn btn-outline-primary" href="#" data-page="@((int)ViewBag.CurrentPage - 1)">Regresar</a>
-                    </li>
-                }
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+    {
+            <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
+                <a class="page-link" href="#" data-page="@i">@i</a>
+            </li>
+    }
 
-                @for (int i = 1; i <= ViewBag.TotalPages; i++)
-                {
-                    <li class="page-item @(ViewBag.CurrentPage == i ? " active" : "" )">
-                        <a class="page-link" href="#" data-page="@i">@i</a>
-                    </li>
-                }
-
-                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
-                {
-                    <li class="page-item">
-                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
-                    </li>
-
-                    <li class="page-item">
-                        <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
-                    </li>
-                }
-
-            </ul>
-        }
+            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+    {
+            <li class="page-item">
+                <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
+            </li>
+    }
+        </ul>
+}
     </nav>
 </div>
 
 <script>
-    // Manejar clics en los enlaces de paginación
     document.getElementById("pagination").addEventListener("click", function (e) {
         if (e.target.tagName === "A") {
             e.preventDefault();
             var page = parseInt(e.target.getAttribute("data-page"));
-            window.location.href = "@Url.Action("Permisos")" + "?page=" + page;
-        }
-    });
+
+            const params = new URLSearchParams();
+            params.set("page", page);
+
+                const nombreEmpleado = document.querySelector('input[name="nombreEmpleado"]').value;
+                const tipo = document.querySelector('select[name="tipo"]').value;
+                const mes = document.querySelector('select[name="mes"]').value;
+                const anio = document.querySelector('input[name="anio"]').value;
+
+                if (nombreEmpleado) params.set("nombreEmpleado", nombreEmpleado);
+                if (tipo) params.set("tipo", tipo);
+                if (mes) params.set("mes", mes);
+                if (anio) params.set("anio", anio);
+
+                window.location.href = "@Url.Action("Vacaciones")" + "?" + params.toString();
+            }
+        });
 </script>

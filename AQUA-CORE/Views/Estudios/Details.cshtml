@@ -1,56 +1,105 @@
 ﻿@model AQUA_CORE.Models.rh.Estudios
 
 @{
-    ViewData["Title"] = "Detalles del Estudio";
+    ViewData["Title"] = "Detalles de Estudio";
     Layout = "~/Views/Shared/Catalogos.cshtml";
+
+    var extension = System.IO.Path.GetExtension(Model.documento)?.ToLowerInvariant();
+    var esImagen = extension == ".jpg" || extension == ".jpeg" || extension == ".png" || extension == ".gif";
+    var esPDF = extension == ".pdf";
+    var ruta = !string.IsNullOrEmpty(Model.ruta) ? Url.Content(Model.ruta) : null;
 }
 
 <div style="margin-left:10px;margin-right:10px">
     <link rel="stylesheet" href="~/css/estilo.css">
 
-    <div class="container mt-4">
-        <div class="card shadow-lg">
-            <div class="card-header bg-info text-white">
-                <h4 class="mb-0">Detalles del Estudio</h4>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-6">
-                        <p><strong>Institución:</strong> @Model.institucion</p>
-                        <p><strong>Tipo de Estudio:</strong> @Model.tipo_estudio</p>
-                        <p><strong>Carrera:</strong> @Model.carrera</p>
-                        <p><strong>Grado Obtenido:</strong> @Model.grado_obtenido</p>
-                        <p><strong>Fecha de Inicio:</strong> @Model.fecha_inicio.ToString("dd/MM/yyyy")</p>
-                        <p><strong>Fecha de Fin:</strong> @Model.fecha_fin.ToString("dd/MM/yyyy")</p>
-                        <p><strong>Titulado:</strong> @(Model.titulado ? "Sí" : "No")</p>
-                    </div>
-                    <div class="col-md-6">
-                        <p><strong>Número de Cédula:</strong> @Model.num_cedula</p>
-                        <p><strong>Promedio:</strong> @Model.promedio</p>
-                        <p><strong>Documento:</strong> @Model.documento</p>
-                        <p><strong>Observaciones:</strong> @Model.observaciones</p>
-                    </div>
+    <div class="d-flex align-items-center mb-3">
+        <span class="fw-bold me-2">Número de Empleado:</span>
+        <span class="me-4">@ViewBag.num_empleado</span>
+
+        <span class="fw-bold me-2">Nombre Completo:</span>
+        <span>@ViewBag.nombre_empleado</span>
+    </div>
+
+    <div class="container mt-3">
+        @if (Model != null)
+        {
+            <div class="card shadow-lg">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">Detalles del Estudio</h4>
                 </div>
 
-                <!-- Botones -->
-                <div class="d-flex justify-content-end mt-3">
-                    <a asp-action="Editar" asp-route-id="@Model.id_estudio" class="btn btn-primary me-2">
-                        <i class="bi bi-pencil"></i> Editar
-                    </a>
-                    <a asp-action="Index" class="btn btn-secondary">
-                        <i class="bi bi-arrow-left"></i> Volver
-                    </a>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Columna de datos -->
+                        <div style="display:none;">
+                            @Model.id_empleado
+                            @Model.id_estudio
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Institución:</strong> @Model.institucion</p>
+                            <p><strong>Tipo de Estudio:</strong> @Model.tipo_estudio</p>
+                            <p><strong>Carrera:</strong> @Model.carrera</p>
+                            <p><strong>Grado Obtenido:</strong> @Model.grado_obtenido</p>
+                            <p><strong>Fecha de Inicio:</strong> @Model.fecha_inicio.ToString("dd/MM/yyyy")</p>
+                            <p><strong>Fecha de Fin:</strong> @Model.fecha_fin.ToString("dd/MM/yyyy")</p>
+                            <p><strong>Titulado:</strong> @(Model.titulado ? "Sí" : "No")</p>
+                            <p><strong>Número de Cédula:</strong> @Model.num_cedula</p>
+                            <p><strong>Promedio:</strong> @Model.promedio</p>
+                            <p><strong>Observaciones:</strong> @Model.observaciones</p>
+                        </div>
+
+                        <!-- Columna del documento -->
+                        <div class="col-md-6">
+                            <p><strong>Documento:</strong></p>
+                            @if (!string.IsNullOrEmpty(ruta))
+                            {
+                                if (esPDF)
+                                {
+                                    <iframe src="@ruta" width="100%" height="400px" style="border:1px solid #ccc;" title="Documento PDF"></iframe>
+                                }
+                                else if (esImagen)
+                                {
+                                    <img src="@ruta" alt="Documento" class="img-fluid img-thumbnail" style="max-height: 400px;" />
+                                }
+                                else
+                                {
+                                    <a href="@ruta" target="_blank">Ver documento</a>
+                                }
+
+                                <div class="mt-2">
+                                    <a class="btn btn-sm btn-outline-success" href="@ruta" download>
+                                        <i class="bi bi-download"></i> Descargar Documento
+                                    </a>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-warning" role="alert">
+                                    No hay documento disponible para el registro de comprobación de este estudio.
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <a asp-action="Editar" asp-route-id="@Model.id_estudio" class="btn btn-primary me-2">
+                            <i class="bi bi-pencil"></i> Editar
+                        </a>
+                        <a href="@Url.Action("Detalles", "RH", new { id = Model.id_empleado })#estudios" class="btn btn-secondary btn-sm">Regresar</a>
+                    </div>
                 </div>
             </div>
-        </div>
+        }
+        else
+        {
+            <div class="alert alert-warning mt-4" role="alert">
+                No se ha dado de alta ningún comprobante de Estudios para este empleado.
+            </div>
+        }
     </div>
 </div>
 
-
 @section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-        <partial name="_ValidationScriptsPartial" />
-        /*se hace uso de la librería JQuery*/
-    }
+    <partial name="_ValidationScriptsPartial" />
 }

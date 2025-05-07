@@ -1,4 +1,5 @@
-﻿@model AQUA_CORE.Models.rh.DetallesEmpleadoViewModel
+﻿<div style="margin-left:10px;margin-right:10px">
+@model AQUA_CORE.ViewsModels.EmpleadoDetallesViewModel
 @{
     ViewData["Title"] = "Detalles";
     Layout = "~/Views/shared/_LayoutRH.cshtml";
@@ -12,8 +13,7 @@
     <div class="card-body">
 
         <!-- Datos Personales -->
-      
-     
+        <!-- NAV TABS -->
         <div class="d-flex align-items-center">
             <span class="fw-bold me-2">Número de Empleado:</span>
             <span class="me-4">@Html.DisplayFor(model => model.Empleado.num_empleado)</span>
@@ -39,9 +39,13 @@
             <li class="nav-item" role="presentation">
                 <a class="nav-link" id="referencias-tab" data-bs-toggle="tab" href="#referencias" role="tab">Referencias</a>
             </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link" id="documentos-tab" data-bs-toggle="tab" data-bs-target="#documentos" role="tab">Documentos </a>
+            </li>
         </ul>
-
+        <!-- TAB CONTENT -->
         <div class="tab-content mt-3" id="empleadoTabsContent">
+            <!-- TAB DETALLES -->
             <div class="tab-pane fade show active" id="empleado" role="tabpanel">
                 @*  @await Html.PartialAsync("_Experiencia", Models.rh.Experiencia) *@
                 <div class="card-body">
@@ -70,7 +74,7 @@
 
                         <dt class="col-sm-3">Extranjero</dt>
                         <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.es_extranjero)</dd>
-                        @if (Model.Empleado.es_extranjero is true)
+                        @if (Model.Empleado != null && Model.Empleado.es_extranjero)
                         {
                             <dt class="col-sm-3">Documento Migratorio</dt>
                             <dd class="col-sm-9">@Html.DisplayFor(model => model.Empleado.documento_migratorio)</dd>
@@ -140,30 +144,38 @@
                      
             </div>
             </div>
+            <!-- TAB EXPERIENCIA -->
             <div class="tab-pane fade" id="experiencia" role="tabpanel">
-                @{ 
-                    await Html.RenderPartialAsync("~/Views/Experiencia/Experiencia.cshtml", Model.Experiencias);
+                @{
+                    await Html.RenderPartialAsync("~/Views/Experiencia/_ExperienciaPartial.cshtml", Model.Experiencias);
                 }
                 @* aqui va la vista parcial de experiencia que esta en la carpeta experiencia y se llama experiencia.cshtml *@
             </div>
+            <!-- TAB ESTUDIOS -->
             <div class="tab-pane fade" id="estudios" role="tabpanel">
                      @{
-                         await Html.RenderPartialAsync("~/Views/Estudios/Estudios.cshtml", Model.Estudios);
+                    await Html.RenderPartialAsync("~/Views/Estudios/_EstudiosPartial.cshtml", Model.Estudios);
                      } 
                 
             </div>
-
+            <!-- TAB CURSOS -->
             <div class="tab-pane fade" id="cursos" role="tabpanel">
                  @{
-                    await Html.RenderPartialAsync("~/Views/Cursos/Cursos.cshtml", Model.Cursos);
+                    await Html.RenderPartialAsync("~/Views/Cursos/_CursosPartial.cshtml", Model.Cursos);
                 } 
                
             </div>
+            <!-- TAB REFERENCIAS -->
             <div class="tab-pane fade" id="referencias" role="tabpanel">
                 @{
-                    await Html.RenderPartialAsync("~/Views/Referencias/Referencia.cshtml", Model.Referencias);
+                    await Html.RenderPartialAsync("~/Views/Referencias/_ReferenciasPartial.cshtml", Model.Referencias);
                 } 
                
+            </div>
+            <!-- TAB DOCUMENTOS -->
+            <div class="tab-pane fade" id="documentos" role="tabpanel">
+
+                @await Html.PartialAsync("~/Views/Documentos/_DocumentosPartial.cshtml", Model.Documento)
             </div>
         </div>
     </div>

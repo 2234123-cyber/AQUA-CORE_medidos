@@ -35,11 +35,11 @@ namespace AQUA_CORE.Servicios.RH
                     INSERT INTO experiencia_laboral (
                         id_empleado, empresa, puesto, fecha_inicio, fecha_fin, descripcion,
                         contacto_referencia, telefono_referencia, email_referencia, tipo_contrato,
-                        motivo_salida, documento, verificado, observaciones_jefe
+                        motivo_salida, documento, verificado, observaciones_jefe,ruta
                     ) VALUES (
                         @id_empleado, @empresa, @puesto, @fecha_inicio, @fecha_fin, @descripcion,
                         @contacto_referencia, @telefono_referencia, @email_referencia, @tipo_contrato,
-                        @motivo_salida, @documento, @verificado, @observaciones_jefe
+                        @motivo_salida, @documento, @verificado, @observaciones_jefe,@ruta
                     );";
 
                 using (var command = new MySqlCommand(insertQuery, connection))
@@ -58,7 +58,7 @@ namespace AQUA_CORE.Servicios.RH
                     command.Parameters.AddWithValue("@documento", experiencia.documento);
                     command.Parameters.AddWithValue("@verificado", experiencia.verificado);
                     command.Parameters.AddWithValue("@observaciones_jefe", experiencia.observaciones_jefe);
-
+                    command.Parameters.AddWithValue("@ruta", experiencia.ruta);
                     await command.ExecuteNonQueryAsync();
                 }
             }
@@ -75,7 +75,7 @@ namespace AQUA_CORE.Servicios.RH
                     SELECT 
                         id_experiencia, id_empleado, empresa, puesto, fecha_inicio, fecha_fin, descripcion,
                         contacto_referencia, telefono_referencia, email_referencia, tipo_contrato,
-                        motivo_salida, documento, verificado, observaciones_jefe
+                        motivo_salida, documento, verificado, observaciones_jefe,ruta
                     FROM experiencia_laboral
                     WHERE id_empleado = @id_empleado
                     ORDER BY fecha_inicio DESC;";
@@ -104,7 +104,8 @@ namespace AQUA_CORE.Servicios.RH
                                 motivo_salida = reader["motivo_salida"].ToString(),
                                 documento = reader.IsDBNull(reader.GetOrdinal("documento")) ? null : reader["documento"].ToString(),
                                 verificado = reader.GetBoolean("verificado"),
-                                observaciones_jefe = reader.IsDBNull(reader.GetOrdinal("observaciones_jefe")) ? null : reader["observaciones_jefe"].ToString()
+                                observaciones_jefe = reader.IsDBNull(reader.GetOrdinal("observaciones_jefe")) ? null : reader["observaciones_jefe"].ToString(),
+                                ruta = reader.IsDBNull(reader.GetOrdinal("ruta")) ? null : reader["ruta"].ToString()
                             };
 
                             experiencias.Add(experiencia);
@@ -127,7 +128,7 @@ namespace AQUA_CORE.Servicios.RH
                     SELECT 
                         id_experiencia, id_empleado, empresa, puesto, fecha_inicio, fecha_fin, descripcion,
                         contacto_referencia, telefono_referencia, email_referencia, tipo_contrato,
-                        motivo_salida, documento, verificado, observaciones_jefe
+                        motivo_salida, documento, verificado, observaciones_jefe,ruta
                     FROM experiencia_laboral
                     WHERE id_experiencia = @id_experiencia;";
 
@@ -155,7 +156,8 @@ namespace AQUA_CORE.Servicios.RH
                                 motivo_salida = reader["motivo_salida"].ToString(),
                                 documento = reader.IsDBNull(reader.GetOrdinal("documento")) ? null : reader["documento"].ToString(),
                                 verificado = reader.GetBoolean("verificado"),
-                                observaciones_jefe = reader.IsDBNull(reader.GetOrdinal("observaciones_jefe")) ? null : reader["observaciones_jefe"].ToString()
+                                observaciones_jefe = reader.IsDBNull(reader.GetOrdinal("observaciones_jefe")) ? null : reader["observaciones_jefe"].ToString(),
+                                ruta = reader.IsDBNull(reader.GetOrdinal("ruta")) ? null : reader["ruta"].ToString()
                             };
                         }
                     }
@@ -177,7 +179,7 @@ namespace AQUA_CORE.Servicios.RH
                         contacto_referencia = @contacto_referencia, telefono_referencia = @telefono_referencia,
                         email_referencia = @email_referencia, tipo_contrato = @tipo_contrato,
                         motivo_salida = @motivo_salida, documento = @documento, verificado = @verificado,
-                        observaciones_jefe = @observaciones_jefe
+                        observaciones_jefe = @observaciones_jefe, ruta = @ruta
                     WHERE id_experiencia = @id_experiencia;";
 
                 using (var command = new MySqlCommand(updateQuery, connection))
@@ -196,6 +198,7 @@ namespace AQUA_CORE.Servicios.RH
                     command.Parameters.AddWithValue("@documento", experiencia.documento ?? (object)DBNull.Value);
                     command.Parameters.AddWithValue("@verificado", experiencia.verificado);
                     command.Parameters.AddWithValue("@observaciones_jefe", experiencia.observaciones_jefe ?? (object)DBNull.Value);
+                    command.Parameters.AddWithValue("@ruta", experiencia.ruta);
 
                     await command.ExecuteNonQueryAsync();
                 }
@@ -230,7 +233,7 @@ namespace AQUA_CORE.Servicios.RH
             SELECT 
               id_experiencia, id_empleado, empresa, puesto, fecha_inicio, fecha_fin, descripcion,
                         contacto_referencia, telefono_referencia, email_referencia, tipo_contrato,
-                        motivo_salida, documento, verificado, observaciones_jefe
+                        motivo_salida, documento, verificado, observaciones_jefe,ruta
                     FROM experiencia_laboral
                     WHERE id_experiencia = @id_experiencia;
         ";
@@ -260,7 +263,8 @@ namespace AQUA_CORE.Servicios.RH
                                 motivo_salida = reader["motivo_salida"].ToString(),
                                 documento = reader.IsDBNull(reader.GetOrdinal("documento")) ? null : reader["documento"].ToString(),
                                 verificado = reader.GetBoolean("verificado"),
-                                observaciones_jefe = reader.IsDBNull(reader.GetOrdinal("observaciones_jefe")) ? null : reader["observaciones_jefe"].ToString()
+                                observaciones_jefe = reader.IsDBNull(reader.GetOrdinal("observaciones_jefe")) ? null : reader["observaciones_jefe"].ToString(),
+                                ruta = reader.IsDBNull(reader.GetOrdinal("ruta")) ? null : reader["ruta"].ToString()
                             };
                         }
                     }

@@ -1,0 +1,67 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    @model AQUA_CORE.Models.rh.Documento
+    @{
+        ViewData["Title"] = "Crear";
+        Layout = "~/Views/shared/_LayoutRH.cshtml";
+        var nombre = ViewBag.nombre_empleado;
+    }
+
+    <div class="card-mt">
+        <div class="card-header">Agregar</div>
+        <div class="card-body">
+            <hr />
+            <div class="row">
+                <div class="col-md-4">
+                    <form asp-action="Create" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <!-- ID del empleado (oculto) -->
+                        <input type="hidden" name="id_empleado" id="id_empleado" value="@ViewBag.id_empleado" />
+                        <!-- Nombre solo visible, no editable -->
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <h4>Nombre Completo del Empleado: @nombre</h4>
+                        </div>
+
+                        <select asp-for="tipo" class="form-control">
+                            <option value="">-- Selecciona el tipo --</option>
+                            <option value="ActaNacimiento">Acta de Nacimiento</option>
+                            <option value="CartaAntecedentesNoPenales">Carta de Antecedentes No Penales</option>
+                            <option value="CartaNoInhabilitacion">Carta de No Inhabilitación</option>
+                            <option value="CartaRecomendacion">Carta de Recomendación</option>
+                            <option value="ComprobanteDomicilio">Comprobante de Domicilio</option>
+                            <option value="CSF">CSF</option>
+                            <option value="CURP">CURP</option>
+                            <option value="INE">INE</option>
+                            <option value="RFC">RFC</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+
+
+                        <input type="file" id="archivo" name="archivo" class="form-control" />
+                           <input asp-for="fecha_subida" id="fecha_subida" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" class="form-control" disabled />
+                           
+                       
+                        <br />
+
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <input type="submit" value="Crear" class="btn btn-primary" /> |
+                            <a href="@Url.Action("Index", "RH", new { id = Model.id_empleado })" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle"></i> Regresar a la lista
+                            </a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

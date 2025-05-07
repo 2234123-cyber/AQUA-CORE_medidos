@@ -5,54 +5,111 @@
     Layout = "~/Views/Shared/_LayoutRH.cshtml";
 }
 
-<div style="margin-left:10px; margin-right:10px">
-    <div class="card mt-4">
-        <div class="card-header">
-            <h4>Detalles de la Evaluación</h4>
-        </div>
-        <div class="card-body">
-            <dl class="row">
-                
+<h2>Detalle de Evaluación</h2>
 
-                <dt class="col-sm-3">No.Puesto</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.id_puesto)</dd>
+<div class="card mt-3">
+    <div class="card-body">
 
-                <dt class="col-sm-3">No.Supervisor</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.id_supervisor)</dd>
+        <dl class="row">
+            <dt class="col-sm-4">ID Evaluación</dt>
+            <dd class="col-sm-8">@Model.id_evaluacion</dd>
 
-                <dt class="col-sm-3">Fecha de Evaluación</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.fecha_evaluacion)</dd>
+            <dt class="col-sm-4">Empleado Evaluado</dt>
+            <dd class="col-sm-8">@Model.id_empleado</dd>
 
-                <dt class="col-sm-3">Comentario</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.comentario)</dd>
+            <dt class="col-sm-4">Evaluador</dt>
+            <dd class="col-sm-8">@Model.id_evaluador</dd>
 
-                <dt class="col-sm-3">Calificación General</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.calificacion_general)</dd>
+            <dt class="col-sm-4">Fecha de Evaluación</dt>
+            <dd class="col-sm-8">@Model.fecha_evaluacion.ToString("dd/MM/yyyy")</dd>
+        </dl>
 
-                <dt class="col-sm-3">Trabajo en Equipo</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.trabajo_equipo)</dd>
+        <h5 class="mt-4">Ser</h5>
+        <dl class="row">
+            <dt class="col-sm-4">Actitud</dt>
+            <dd class="col-sm-8">@Model.ser_actitud</dd>
 
-                <dt class="col-sm-3">Responsabilidad</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.responsabilidad)</dd>
+            <dt class="col-sm-4">Compromiso</dt>
+            <dd class="col-sm-8">@Model.ser_compromiso</dd>
 
-                <dt class="col-sm-3">Innovación</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.innovacion)</dd>
+            <dt class="col-sm-4">Responsabilidad</dt>
+            <dd class="col-sm-8">@Model.ser_responsabilidad</dd>
 
-                <dt class="col-sm-3">Recomendaciones</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.recomendaciones)</dd>
+            <dt class="col-sm-4">Trabajo en equipo</dt>
+            <dd class="col-sm-8">@Model.ser_trabajo_equipo</dd>
+        </dl>
 
-                <dt class="col-sm-3">Candidato a Ascenso</dt>
-                <dd class="col-sm-9">@(Model.candidato_ascenso ? "Sí" : "No")</dd>
-            </dl>
+        <h5 class="mt-4">Hacer</h5>
+        <dl class="row">
+            <dt class="col-sm-4">Calidad</dt>
+            <dd class="col-sm-8">@Model.hacer_calidad</dd>
 
-            <div class="mt-3">
-                <a asp-action="Edit" asp-route-id="@Model?.id_evaluacion" class="btn btn-primary">Editar</a>
-                <a href="~/Evaluaciones/Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+            <dt class="col-sm-4">Desempeño</dt>
+            <dd class="col-sm-8">@Model.hacer_desempeno</dd>
+
+            <dt class="col-sm-4">Productividad</dt>
+            <dd class="col-sm-8">@Model.hacer_productividad</dd>
+        </dl>
+
+        <h5 class="mt-4">Saber</h5>
+        <dl class="row">
+            <dt class="col-sm-4">Adaptabilidad</dt>
+            <dd class="col-sm-8">@Model.saber_adaptabilidad</dd>
+
+            <dt class="col-sm-4">Innovación</dt>
+            <dd class="col-sm-8">@Model.saber_innovacion</dd>
+
+            <dt class="col-sm-4">Técnica</dt>
+            <dd class="col-sm-8">@Model.saber_tecnica</dd>
+        </dl>
+
+        <dl class="row">
+            <dt class="col-sm-4 fw-bold text-primary">Calificación General</dt>
+            <dd class="col-sm-8 fw-bold text-primary">@Model.calificacion_general</dd>
+
+            <dt class="col-sm-4">Comentario</dt>
+            <dd class="col-sm-8">@Model.comentario</dd>
+
+            <dt class="col-sm-4">Recomendaciones</dt>
+            <dd class="col-sm-8">@Model.recomendaciones</dd>
+
+            <dt class="col-sm-4">¿Candidato a Ascenso?</dt>
+            <dd class="col-sm-8">@((Model.candidato_ascenso) ? "Sí" : "No")</dd>
+        </dl>
+
+        <h5 class="mt-4">Documento Anexo</h5>
+        @if (!string.IsNullOrEmpty(Model.ruta))
+        {
+            string extension = System.IO.Path.GetExtension(Model.ruta).ToLower();
+            <!-- Contenedor para visor + botón -->
+            <div class="mb-3">
+
+            @if (extension == ".pdf")
+            {
+                <embed src="@Model.ruta" type="application/pdf" width="100%" height="600px"/>
+            }
+            else if (extension == ".jpg" || extension == ".jpeg" || extension == ".png" || extension == ".gif")
+            {
+                <img src="@Model.ruta" class="img-fluid border rounded" alt="Documento Anexo" />
+            }
+            else
+            {
+                <p class="text-warning">El formato del documento no es compatible para vista previa.</p>
+                <a href="@Model.ruta" class="btn btn-info" target="_blank">Descargar documento</a>
+            }
             </div>
+           
+        }
+        else
+        {
+            <p class="text-muted fst-italic">No hay documento anexo para esta evaluación.</p>
+        }
+
+        <div class="mt-4">
+            <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+            <a asp-action="Edit" asp-route-id_evaluacion="@Model.id_evaluacion" class="btn btn-sm btn-outline-warning me-1" title="Editar">
+                <i class="bi bi-pencil-square"></i>Editar
+            </a>
         </div>
     </div>
 </div>
-
-@section Scripts {
-    @await Html.PartialAsync("_ValidationScriptsPartial")
-}

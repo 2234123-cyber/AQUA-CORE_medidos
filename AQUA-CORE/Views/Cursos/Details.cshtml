@@ -13,9 +13,6 @@
             </div>
             <div class="card-body">
                 <dl class="row">
-                    <!-- Nombre del Curso -->
-                    <dt class="col-sm-3">Nombre del Curso</dt>
-                    <dd class="col-sm-9">@Model.nombre</dd>
 
                     <!-- Institución -->
                     <dt class="col-sm-3">Institución</dt>
@@ -47,8 +44,8 @@
                 </dl>
 
                 <!-- Botón de Regresar -->
-                <a href="~/Cursos/Index" class="btn btn-secondary">
-                    <i class="bi bi-arrow-left-circle"></i> Regresar a la lista
+                <a href="@Url.Action("Detalles", "RH", new { id = Model.id_empleado })#cursos" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-circle"></i>Regresar a la lista
                 </a>
             </div>
         </div>

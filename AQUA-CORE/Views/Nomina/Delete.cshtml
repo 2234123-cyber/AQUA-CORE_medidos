@@ -1,46 +1,44 @@
-﻿@model AQUA_CORE.Models.rh.nomina
+﻿<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    @model AQUA_CORE.Models.rh.nomina
 
 @{
     ViewData["Title"] = "Eliminar Nómina";
-    Layout = "~/Views/Shared/_LayoutRH.cshtml";
+        Layout = "~/Views/shared/_LayoutRH.cshtml";
 }
 
-<div style="margin-left:10px; margin-right:10px">
-    <div class="card mt-4">
-        <div class="card-header">
-            <h4>Eliminar Nómina</h4>
-        </div>
+    <div class="card-mt">
+        <div class="card-header">Eliminar Nómina</div>
         <div class="card-body">
+            <hr />
+            <h4>¿Está seguro de que desea eliminar esta Nómina?</h4>
+            <div class="alert alert-warning">
+                <strong>Advertencia:</strong> Una vez eliminada, no podrá recuperarla.
+            </div>
+
             <dl class="row">
 
                 <dt class="col-sm-3">Fecha Inicial</dt>
                 <dd class="col-sm-9">@Html.DisplayFor(model => model.FechaInicial)</dd>
 
-                <dt class="col-sm-3">Fecha Final</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.FechaFinal)</dd>
+                <dt class="col-sm-4">Fecha Inicial</dt>
+                <dd class="col-sm-8">@Model.FechaInicial.ToShortDateString()</dd>
 
-                <dt class="col-sm-3">Descripción</dt>
-                <dd class="col-sm-9">@Html.DisplayFor(model => model.Descripcion)</dd>
+                <dt class="col-sm-4">Fecha Final</dt>
+                <dd class="col-sm-8">@Model.FechaFinal.ToShortDateString()</dd>
 
-                <dt class="col-sm-3">Documento Adjunto</dt>
-                <dd class="col-sm-9">
-                    @if (!string.IsNullOrEmpty(Model.DocumentoAdjunto))
-                    {
-                        <a href="@Url.Content("~/Documents/" + Model.DocumentoAdjunto)" target="_blank">Ver Documento</a>
-                    }
-                    else
-                    {
-                        <span>No disponible</span>
-                    }
-                </dd>
+                <dt class="col-sm-4">Descripción</dt>
+                <dd class="col-sm-8">@Model.Descripcion</dd>
             </dl>
 
-            <div class="mt-3">
-                <p>¿Estás seguro de que deseas eliminar esta nómina?</p>
-
-                <form asp-action="Delete" asp-route-id="@Model.IdNomina" method="post">
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="IdNomina" />
+                <div class="form-group">
                     <button type="submit" class="btn btn-danger">Eliminar</button>
-                    <a href="~/Nomina/Nomina" class="btn btn-outline-secondary">Cancelar</a>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
                 </form>
             </div>
         </div>

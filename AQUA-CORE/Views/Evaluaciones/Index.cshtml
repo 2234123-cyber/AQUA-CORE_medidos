@@ -1,0 +1,77 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model IEnumerable<AQUA_CORE.Models.rh.Evaluacionesresumen>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/shared/_LayoutRH.cshtml";
+}
+
+<div class="container mt-3">
+    <h2 class="mb-4">Resumen de Evaluaciones</h2>
+
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-3">
+            <label>Empleado</label>
+            @Html.DropDownList("id_empleado", new SelectList(ViewBag.Empleados, "Value", "Text"), "Todos", new { @class = "form-select" })
+        </div>
+        <div class="col-md-3">
+            <label>Evaluador</label>
+            @Html.DropDownList("id_evaluador", new SelectList(ViewBag.Evaluadores, "Value", "Text"), "Todos", new { @class = "form-select" })
+        </div>
+        <div class="col-md-2">
+            <label>Desde</label>
+            <input type="date" name="desde" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <label>Hasta</label>
+            <input type="date" name="hasta" class="form-control" />
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-outline-primary">Buscar</button>
+        </div>
+    </form>
+
+    <div class="mt-4 mb-3">
+        <a asp-action="Create" class="btn btn-success">+ Nueva Evaluación</a>
+    </div>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Empleado</th>
+                <th>Evaluador</th>
+                <th>Fecha</th>
+                <th>Ser</th>
+                <th>Hacer</th>
+                <th>Saber</th>
+                <th>Promedio</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.empleado</td>
+                    <td>@item.evaluador</td>
+                    <td>@item.fecha_evaluacion.ToString("dd/MM/yyyy")</td>
+                    <td>@item.ser</td>
+                    <td>@item.hacer</td>
+                    <td>@item.saber</td>
+                    <td class="fw-bold text-primary">@item.calificacion_general</td>
+                    <td class="text-center">
+                        <a asp-action="Details" asp-route-id_evaluacion="@item.id_evaluacion" class="btn btn-sm btn-outline-info me-1" title="Ver">
+                            <i class="bi bi-eye"></i>Detalles
+                        </a>
+                        <a asp-action="Edit" asp-route-id_evaluacion="@item.id_evaluacion" class="btn btn-sm btn-outline-warning me-1" title="Editar">
+                            <i class="bi bi-pencil-square"></i>Editar
+                        </a>
+                            @*<a  asp-action="Delete" asp-route-id_evaluacion="@item.id_evaluacion" class="btn btn-sm btn-outline-danger" title="Eliminar">
+                            <i class="bi bi-trash"></i>Eliminar
+                        </a> *@
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

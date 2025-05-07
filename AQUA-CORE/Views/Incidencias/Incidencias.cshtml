@@ -1,87 +1,88 @@
 ﻿<div style="margin-left:10px;margin-right:10px">
 
-    <link rel="stylesheet" href="~/css/estilo.css">
+@model AQUA_CORE.ViewsModels.RH.IncidenciasViewModel
+@{
+    ViewData["Title"] = "Incidencias";
+    Layout = "~/Views/Shared/_LayoutRH.cshtml";
+}
 
-    @model IEnumerable<AQUA_CORE.Models.rh.Incidencias>
+<h2 class="mb-4">Gestión de Incidencias</h2>
 
-    @{
-        ViewData["Title"] = "Incidencias";
-        Layout = "~/Views/shared/_LayoutRH.cshtml";
-    }
-
-    <div class="card-mt">
-        <div class="card-header">Listado de Incidencias</div>
-        <div class="card-body">
-            <div class="mb-3">
-                <a asp-action="Create" class="btn btn-success">Agregar Nueva Incidencia</a>
-            </div>
-
-            <div class="vigma-container">
-                <table class="table-vigma" width="100%">
-                    <thead class="table-dark" width="100%">
-                        <tr>
-                            <th>Tipo de Incidencia</th>
-                            <th>Gravedad</th>
-                            <th>Descripción</th>
-                            <th>Fecha de Incidencia</th>
-                            <th>Fecha de Resolucion</th>
-                            <th>ID Empleado</th>
-                            <th>Firma Supervisor</th>
-                            <th>Observaciones</th>
-                            <th>Documento Adjunto</th>
-                            <th>Responsable</th>
-                            <th>Accion Tomada</th>
-                            <th>Estado</th>
-                            <th> Impacto del Desempeño</th>
-                            <th>Nota del comite</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var item in Model)
-                        {
-                            <tr>
-                                <td>@Html.DisplayFor(modelItem => item.TipoIncidencia)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Gravedad)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Descripcion)</td>
-                                <td>@Html.DisplayFor(modelItem => item.FechaIncidencia)</td>
-                                <td>@Html.DisplayFor(modelItem => item.FechaResolucion)</td>
-                                <td>@Html.DisplayFor(modelItem => item.IdEmpleado)</td>
-                                <td>@Html.DisplayFor(modelItem => item.FirmaSupervisor)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Observaciones)</td>
-                                <td>@Html.DisplayFor(modelItem => item.DocumentoAdjunto)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Responsable)</td>
-                                <td>@Html.DisplayFor(modelItem => item.AccionTomada)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Estado)</td>
-                                <td>@Html.DisplayFor(modelItem => item.ImpactoDesempeno)</td>
-                                <td>@Html.DisplayFor(modelItem => item.NotasComite)</td>
-                                <td>
-                                    @if (!string.IsNullOrEmpty(item.DocumentoAdjunto))
-                                    {
-                                        <a href="@Url.Content("~/Documents/" + item.DocumentoAdjunto)" target="_blank">Ver Documento</a>
-                                    }
-                                    else
-                                    {
-                                        <span>No disponible</span>
-                                    }
-                                </td>
-                                <td>
-                                    <a asp-action="Details" asp-route-id="@item.IdIncidencia" class="btn btn-outline-primary">Detalles</a>
-                                    <a asp-action="Edit" asp-route-id="@item.IdIncidencia" class="btn btn-outline-secondary">Editar</a>
-                                    <a asp-action="Delete" asp-route-id="@item.IdIncidencia" class="btn btn-outline-danger">Eliminar</a>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
+<!-- Botón Crear -->
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Nueva Incidencia
+    </a>
 </div>
 
-@section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-        <partial name="_ValidationScriptsPartial" />
-    }
-}
+<!-- Filtros de búsqueda -->
+<form method="get" asp-action="Incidencias" class="mb-3">
+    <div class="row">
+        <div class="col-md-3">
+            <input type="text" name="nombreEmpleado" value="@Model.NombreEmpleado" class="form-control" placeholder="Nombre del empleado" />
+        </div>
+        <div class="col-md-2">
+            <input type="date" name="fechaInicio" value="@(Model.FechaInicio?.ToString("yyyy-MM-dd"))" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <input type="date" name="fechaFin" value="@(Model.FechaFin?.ToString("yyyy-MM-dd"))" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <select name="estado" class="form-control">
+                <option value="">Todos los estados</option>
+                @foreach (var estado in (List<string>)ViewBag.Estados)
+                {
+                        <option value="@estado" selected="@(estado == Model.Estado ? "selected" : null)">@estado</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Buscar</button>
+        </div>
+    </div>
+</form>
+
+<!-- Tabla de resultados -->
+<table class="table table-bordered table-striped mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Empleado</th>
+            <th>Tipo</th>
+            <th>Gravedad</th>
+            <th>Fecha Incidencia</th>
+            <th>Responsable del seguimiento</th>
+            <th>Acción Tomada</th>
+            <th>Estado</th>
+            <th>Fecha Resolución</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Resultados)
+        {
+            <tr>
+                <td>@item.IdIncidencia</td>
+                <td>@item.nombre_completo</td>
+                <td>@item.TipoIncidencia</td>
+                <td>@item.Gravedad</td>
+                <td>@item.FechaIncidencia.ToString("dd/MM/yyyy")</td>
+                <td>@item.Responsable</td>
+                <td>@item.AccionTomada</td>
+                <td>@item.Estado</td>
+                <td>@(item.FechaResolucion?.ToString("dd/MM/yyyy") ?? "-")</td>
+                <td>
+                        <a asp-action="Details" asp-controller="Incidencias" asp-route-IdIncidencia="@item.IdIncidencia" class="btn btn-sm btn-info me-1">
+                        <i class="bi bi-eye"></i> Detalles
+                    </a>
+                        <a asp-action="Edit" asp-controller="Incidencias" asp-route-IdIncidencia="@item.IdIncidencia" class="btn btn-sm btn-warning me-1">
+                        <i class="bi bi-pencil-square"></i> Editar
+                    </a>
+                        <a asp-action="Delete" asp-controller="Incidencias" asp-route-IdIncidencia="@item.IdIncidencia" class="btn btn-sm btn-danger">
+                        <i class="bi bi-trash"></i> Eliminar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

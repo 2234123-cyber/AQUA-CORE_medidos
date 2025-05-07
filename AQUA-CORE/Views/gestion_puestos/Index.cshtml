@@ -1,0 +1,78 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+@model IEnumerable<AQUA_CORE.ViewsModels.RH.GestionPuestoViewModel>
+
+    @{
+        ViewData["Title"] = "Gestión de Puestos";
+        Layout = "~/Views/shared/_LayoutRH.cshtml";
+    }
+
+    <!-- Formulario de búsqueda -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <form class="row g-3" method="get" action="@Url.Action("Index", "gestion_puestos")">
+                <div class="col-md-3">
+                    <input type="text" name="search" class="form-control" placeholder="Número de Empleado, Nombre, RFC,Curp" value="@ViewBag.CurrentSearch" />
+                </div>
+
+                <div class="col-md-12 d-flex justify-content-between">
+                    <div>
+                        <button type="submit" class="btn btn-primary me-2">Buscar</button>
+                        <a href="@Url.Action("Index", "gestion_puestos")" class="btn btn-outline-secondary">Limpiar</a>
+                    </div>
+                    <div>
+                        <a href="@Url.Action("Create", "gestion_puestos")" class="btn btn-success">Registrar un nuevo puesto</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Lista de resultados -->
+    <div class="table-responsive shadow-sm">
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-dark">
+            <tr>
+                <th>No. Empleado</th>
+                <th>Nombre del Empleado</th>
+                <th>Departamento</th>
+                <th>Puesto</th>
+                <th>Fecha Asignación</th>
+                <th>Fecha Final</th>
+                <th>Observación</th>
+                <th>Documento</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.num_empleado</td>
+                    <td>@item.nombre_completo</td>
+                    <td>@item.NombreDepartamento</td>
+                    <td>@item.nom_puesto</td>
+                    <td>@item.fecha_asignacion.ToShortDateString()</td>
+                    <td>@(item.fecha_final.HasValue ? item.fecha_final.Value.ToShortDateString() : "N/A")</td>
+                    <td>@item.observacion</td>
+                    <td>@item.documento</td>
+                    <td>
+                            <a href="@Url.Action("Details", "gestion_puestos", new { id_gestionpuesto = item.id_gestionpuesto })" class="btn btn-info">Detalles</a>
+                            <a href="@Url.Action("Edit", "gestion_puestos", new { id_gestionpuesto= item.id_gestionpuesto })" class="btn btn-primary btn-sm me-1">Editar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // Manejar clics en los enlaces de paginación
+    document.getElementById("pagination").addEventListener("click", function (e) {
+        if (e.target.tagName === "A") {
+            e.preventDefault();
+            var page = parseInt(e.target.getAttribute("data-page"));
+            window.location.href = "@Url.Action("Index")" + "?page=" + page;
+        }
+    });
+</script>

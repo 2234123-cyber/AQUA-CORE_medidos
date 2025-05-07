@@ -1,4 +1,5 @@
 ﻿using AQUA_CORE.Models.rh;
+
 using MySqlConnector;
 
 namespace AQUA_CORE.Servicios.RH
@@ -13,7 +14,8 @@ namespace AQUA_CORE.Servicios.RH
         Task Eliminar(int id_curso);
 
         Task<Cursos> ObtenerPorIdAsync(int id_curso);
-
+        Task ActualizarAsync(int id_curso);
+       
     }
 
     public class RepositorioCursos : IRepositorioCursos
@@ -34,38 +36,38 @@ namespace AQUA_CORE.Servicios.RH
                 string insertQuery = @"
             INSERT INTO cursos (
                 id_empleado,
-                nombre,
                 institucion,
                 fecha,
                 horas,
                 tipo,
                 titulo,
+                descripcion,
                 documento,
-                descripcion
+                ruta
             ) VALUES (
                 @id_empleado,
-                @nombre,
                 @institucion,
                 @fecha,
                 @horas,
                 @tipo,
                 @titulo,
+                @descripcion,
                 @documento,
-                @descripcion
+                @ruta
             );";
 
                 using (var insertCommand = new MySqlCommand(insertQuery, connection))
                 {
                     // Parámetros obligatorios
                     insertCommand.Parameters.AddWithValue("@id_empleado", objCursos.id_empleado);
-                    insertCommand.Parameters.AddWithValue("@nombre", objCursos.nombre);
                     insertCommand.Parameters.AddWithValue("@institucion", objCursos.institucion);
                     insertCommand.Parameters.AddWithValue("@fecha", objCursos.fecha);
                     insertCommand.Parameters.AddWithValue("@horas", objCursos.horas);
                     insertCommand.Parameters.AddWithValue("@tipo", objCursos.tipo);
                     insertCommand.Parameters.AddWithValue("@titulo", objCursos.titulo);
-                    insertCommand.Parameters.AddWithValue("@documento", objCursos.documento);
                     insertCommand.Parameters.AddWithValue("@descripcion", objCursos.descripcion);
+                    insertCommand.Parameters.AddWithValue("@documento", objCursos.documento);
+                    insertCommand.Parameters.AddWithValue("@ruta", objCursos.ruta);
 
                     await insertCommand.ExecuteNonQueryAsync();
                 }
@@ -84,14 +86,15 @@ namespace AQUA_CORE.Servicios.RH
         SELECT 
             id_curso,
             id_empleado,
-            nombre,
             institucion,
             fecha,
             horas,
             tipo,
             titulo,
+            descripcion,
             documento,
-            descripcion
+            ruta
+            
         FROM cursos
         WHERE  id_curso = @id_curso ";
 
@@ -107,20 +110,19 @@ namespace AQUA_CORE.Servicios.RH
                             {
                                 id_curso = reader.GetInt32("id_curso"),
                                 id_empleado = reader.GetInt32("id_empleado"),
-                                nombre = reader["nombre"].ToString(),
                                 institucion = reader["institucion"].ToString(),
                                 fecha = reader.GetDateTime("fecha"),
                                 horas = reader.GetInt32("horas"),
                                 tipo = reader["tipo"].ToString(),
                                 titulo = reader["titulo"].ToString(),
+                                descripcion = reader.IsDBNull(reader.GetOrdinal("descripcion")) ? null : reader.GetString("descripcion"),
                                 documento = reader.IsDBNull(reader.GetOrdinal("documento")) ? null : reader.GetString("documento"),
-                                descripcion = reader.IsDBNull(reader.GetOrdinal("descripcion")) ? null : reader.GetString("descripcion")
+                                ruta = reader.IsDBNull(reader.GetOrdinal("ruta")) ? null : reader.GetString("ruta")
                             };
                         }
                     }
                 }
             }
-
             return curso;
         }
 
@@ -133,28 +135,50 @@ namespace AQUA_CORE.Servicios.RH
                 string updateQuery = @"
         UPDATE cursos SET
             id_empleado = @id_empleado,
-            nombre = @nombre,
             institucion = @institucion,
             fecha = @fecha,
             horas = @horas,
             tipo = @tipo,
             titulo = @titulo,
+            descripcion = @descripcion,
             documento = @documento,
-            descripcion = @descripcion
+            ruta = @ruta
         WHERE id_curso = @id_curso;
         ";
 
                 using (MySqlCommand command = new MySqlCommand(updateQuery, connection))
                 {
                     command.Parameters.AddWithValue("@id_empleado", objCurso.id_empleado);
-                    command.Parameters.AddWithValue("@nombre", objCurso.nombre);
                     command.Parameters.AddWithValue("@institucion", objCurso.institucion);
                     command.Parameters.AddWithValue("@fecha", objCurso.fecha);
                     command.Parameters.AddWithValue("@horas", objCurso.horas);
                     command.Parameters.AddWithValue("@tipo", objCurso.tipo);
                     command.Parameters.AddWithValue("@titulo", objCurso.titulo);
-                    command.Parameters.AddWithValue("@documento", (object)objCurso.documento ?? DBNull.Value);
                     command.Parameters.AddWithValue("@descripcion", (object)objCurso.descripcion ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@documento", (object)objCurso.documento ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@ruta", (object)objCurso.ruta ?? DBNull.Value);
+                    command.Parameters.AddWithValue("@id_curso", objCurso.id_curso);
+
+                    await command.ExecuteNonQueryAsync();
+                }
+            }
+        }
+
+        public async Task ActualizarAsync(Cursos objCurso)
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                await connection.OpenAsync();
+
+                string updateQuery = @"
+            UPDATE cursos SET
+                documento = NULL,
+                ruta = NULL
+            WHERE id_curso = @id_curso;
+        ";
+
+                using (MySqlCommand command = new MySqlCommand(updateQuery, connection))
+                {
                     command.Parameters.AddWithValue("@id_curso", objCurso.id_curso);
 
                     await command.ExecuteNonQueryAsync();
@@ -173,16 +197,16 @@ namespace AQUA_CORE.Servicios.RH
             SELECT 
                 id_curso,
                 id_empleado,
-                nombre,
                 institucion,
                 fecha,
                 horas,
                 tipo,
                 titulo,
+                descripcion,
                 documento,
-                descripcion
+                ruta
             FROM cursos where id_empleado=@id_empleado
-            ORDER BY nombre;
+            ORDER BY fecha DESC;
         ";
 
                 using (MySqlCommand command = new MySqlCommand(query, connection))
@@ -199,14 +223,14 @@ namespace AQUA_CORE.Servicios.RH
                             {
                                 id_curso = reader.GetInt32("id_curso"),
                                 id_empleado = reader.GetInt32("id_empleado"),
-                                nombre = reader["nombre"].ToString(),
                                 institucion = reader["institucion"].ToString(),
                                 fecha = reader.GetDateTime("fecha"),
                                 horas = reader.GetInt32("horas"),
                                 tipo = reader["tipo"].ToString(),
                                 titulo = reader["titulo"].ToString(),
+                                descripcion = reader.IsDBNull(reader.GetOrdinal("descripcion")) ? null : reader.GetString("descripcion"),
                                 documento = reader.IsDBNull(reader.GetOrdinal("documento")) ? null : reader.GetString("documento"),
-                                descripcion = reader.IsDBNull(reader.GetOrdinal("descripcion")) ? null : reader.GetString("descripcion")
+                                ruta = reader.IsDBNull(reader.GetOrdinal("ruta")) ? null : reader.GetString("ruta")
                             };
 
                             listaCursos.Add(curso);
@@ -214,10 +238,6 @@ namespace AQUA_CORE.Servicios.RH
                     }
                 }
             }
-
-
-
-
             return listaCursos;
         }
         public async Task Eliminar(int id_curso)
@@ -247,14 +267,14 @@ namespace AQUA_CORE.Servicios.RH
             SELECT 
                 id_curso,
                 id_empleado,
-                nombre,
                 institucion,
                 fecha,
                 horas,
                 tipo,
                 titulo,
+                descripcion,
                 documento,
-                descripcion
+                ruta
             FROM cursos
             WHERE id_curso = @id_curso;
         ";
@@ -272,24 +292,26 @@ namespace AQUA_CORE.Servicios.RH
                             {
                                 id_curso = reader.GetInt32("id_curso"),
                                 id_empleado = reader.GetInt32("id_empleado"),
-                                nombre = reader["nombre"].ToString(),
                                 institucion = reader["institucion"].ToString(),
                                 fecha = reader.GetDateTime("fecha"),
                                 horas = reader.GetInt32("horas"),
                                 tipo = reader["tipo"].ToString(),
                                 titulo = reader["titulo"].ToString(),
+                                descripcion = reader.IsDBNull(reader.GetOrdinal("descripcion")) ? null : reader.GetString("descripcion"),
                                 documento = reader.IsDBNull(reader.GetOrdinal("documento")) ? null : reader.GetString("documento"),
-                                descripcion = reader.IsDBNull(reader.GetOrdinal("descripcion")) ? null : reader.GetString("descripcion")
+                                ruta = reader.IsDBNull(reader.GetOrdinal("ruta")) ? null : reader.GetString("ruta")
                             };
                         }
                     }
                 }
             }
-
             return curso;
         }
 
-
+        public Task ActualizarAsync(int id_curso)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
 

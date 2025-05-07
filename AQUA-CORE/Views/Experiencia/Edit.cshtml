@@ -5,9 +5,17 @@
         ViewData["Title"] = "Editar Experiencia Laboral";
         Layout = "~/Views/shared/_LayoutRH.cshtml";
     }
+    <div class="container mt-4">
+        <div class="d-flex align-items-center">
+            <span class="fw-bold me-2">Número de Empleado:</span>
+            <span class="me-4">@ViewBag.Numempleado</span>
 
+            <span class="fw-bold me-2">Nombre Completo:</span>
+            <span>@ViewBag.empleado</span>
+        </div>
     <div class="card-mt">
         <div class="card-header">Editar la Experiencia Laboral del Empleado</div>
+
         <div class="card-body">
             <hr />
             <div class="row">

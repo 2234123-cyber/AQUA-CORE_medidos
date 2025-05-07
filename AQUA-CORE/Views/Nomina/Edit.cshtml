@@ -1,53 +1,79 @@
-﻿@model AQUA_CORE.Models.rh.nomina
+﻿<div style="margin-left:10px;margin-right:10px">
+
+    <link rel="stylesheet" href="~/css/estilo.css">
+
+    @model AQUA_CORE.Models.rh.nomina
 
 @{
     ViewData["Title"] = "Editar Nómina";
-    Layout = "~/Views/Shared/_LayoutRH.cshtml";
+        Layout = "~/Views/shared/_LayoutRH.cshtml";
 }
 
-<div style="margin-left:10px; margin-right:10px">
-    <div class="card mt-4">
-        <div class="card-header">
-            <h4>Editar Nómina</h4>
-        </div>
-        <div class="card-body">
-            <form asp-action="Edit"  method="post" >
-                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                <input type="hidden" asp-for="IdNomina" />
+    <div class="card-mt">
+        <div class="card-header">Editar Nómina</div>
+            <div class="card-body">
+                <hr />
+                <div class="row">
+                    <div class="col-md-6">
+                        <form asp-action="Edit" enctype="multipart/form-data">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <input type="hidden" asp-for="IdNomina" />
 
-                <div class="form-group">
-                    <label asp-for="FechaInicial" class="control-label">Fecha Inicial</label>
-                    <input asp-for="FechaInicial" class="form-control" type="date" />
-                    <span asp-validation-for="FechaInicial" class="text-danger"></span>
-                </div>
+                            <div class="form-group">
+                                <label asp-for="FechaInicial" class="control-label">Fecha Inicial</label>
+                                <input asp-for="FechaInicial" class="form-control" type="date" />
+                                <span asp-validation-for="FechaInicial" class="text-danger"></span>
+                            </div>
 
-                <div class="form-group">
-                    <label asp-for="FechaFinal" class="control-label">Fecha Final</label>
-                    <input asp-for="FechaFinal" class="form-control" type="date" />
-                    <span asp-validation-for="FechaFinal" class="text-danger"></span>
-                </div>
+                            <div class="form-group">
+                                        <label asp-for="FechaFinal" class="control-label">Fecha Final</label>
+                                        <input asp-for="FechaFinal" class="form-control" type="date" />
+                                        <span asp-validation-for="FechaFinal" class="text-danger"></span>
+                            </div>
 
-                <div class="form-group">
-                    <label asp-for="Descripcion" class="control-label">Descripción</label>
-                    <input asp-for="Descripcion" class="form-control" placeholder="Descripción de la nómina" />
-                    <span asp-validation-for="Descripcion" class="text-danger"></span>
-                </div>
+                            <div class="form-group">
+                                        <label asp-for="Descripcion" class="control-label">Descripción</label>
+                                        <textarea asp-for="Descripcion" class="form-control" placeholder="Ej. Nómina semanal, segunda semana de abril..."></textarea>
+                                        <span asp-validation-for="Descripcion" class="text-danger"></span>
+                            </div>
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Documento actual</label><br />
+                                @if (!string.IsNullOrEmpty(Model.ruta))
+                                {
+                                    string ext = System.IO.Path.GetExtension(Model.ruta).ToLower();
+                                    if (ext == ".pdf")
+                                    {
+                                        <embed src="@Model.ruta" type="application/pdf" width="100%" height="400px" />
+                                    }
+                                    else
+                                    {
+                                        <img src="@Model.ruta" alt="Documento actual" class="img-fluid border rounded" />
+                                    }
 
-                <div class="form-group">
-                    <label asp-for="DocumentoAdjunto" class="control-label">Documento Adjunto</label>
-                    <input asp-for="DocumentoAdjunto" type="file" class="form-control" />
-                    <span asp-validation-for="DocumentoAdjunto" class="text-danger"></span>
-                </div>
+                                    <p class="mt-2"><strong>Nombre del archivo:</strong> @Model.documento</p>
+                                }
+                                else
+                                {
+                                    <p class="text-muted fst-italic">No hay documento asociado</p>
+                                    <p class="mt-2"><strong>Nombre del archivo:</strong> Ningún archivo seleccionado</p>
+                                }
 
-                <div class="form-group mt-3">
-                    <button type="submit" class="btn btn-primary">Grabar</button>
-                    <a href="~/Nomina/Nomina" class="btn btn-outline-secondary">Cancelar</a>
-                </div>
-            </form>
+                                <label for="documento" class="form-label mt-3">Reemplazar documento (opcional)</label>
+                                <input type="file" name="documento" class="form-control" accept=".pdf,.jpg,.jpeg,.png" />
+                            </div>
+                        </div>
+
+
+                            <br>
+
+                            <div class="form-group">
+                                <input type="submit" value="Crear Nómina" class="btn btn-primary" />
+                            <a asp-controller="Nomina" asp-action="Nomina" class="btn btn-outline-secondary">Regresar a la lista</a>
+                            </div>
+                        </form>
+                 </div>
+            </div>
         </div>
     </div>
-</div>
 
-@section Scripts {
-    @await Html.PartialAsync("_ValidationScriptsPartial")
-}

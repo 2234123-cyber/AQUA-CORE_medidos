@@ -75,8 +75,7 @@
                             {
                                 <a href="@Url.Action("Activar", "RH", new { id = empleado.id_empleado })" class="btn btn-success btn-sm me-1">Activar</a>
                             }
-                        <a href="@Url.Action("Curriculo", "RH", new { id = empleado.id_empleado })" class="btn btn-success btn-sm me-1">Curriculo</a>
-                            
+                            <a href="/RH/Curriculo/GenerarPDF?id_empleado=@empleado.id_empleado" class="btn btn-success btn-sm me-1">Currículo</a>
                         </td>
                        
                     </tr>

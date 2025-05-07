@@ -3,56 +3,63 @@
     <link rel="stylesheet" href="~/css/estilo.css">
 
     @model AQUA_CORE.Models.rh.Cursos
-
     @{
         ViewData["Title"] = "Crear";
         Layout = "~/Views/shared/_LayoutRH.cshtml";
+        var nombre = ViewBag.nombre_empleado;
     }
 
     <div class="card-mt">
         <div class="card-header">Agregar</div>
         <div class="card-body">
-
             <hr />
             <div class="row">
                 <div class="col-md-4">
-                    <form asp-action="Create">
+                    <form asp-action="Create" enctype="multipart/form-data">
                         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                        <input type="hidden" name="id_empleado" id="id_empleado" value="@Model.id_empleado" />
 
+                        <!-- ID del empleado (oculto) -->
+                        <input type="hidden" name="id_empleado" id="id_empleado" value="@ViewBag.id_empleado" />
+                        <!-- Nombre solo visible, no editable -->
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="nombre" class="control-label">Nombre Completo del Empleado</label>
-                            <input asp-for="nombre" class="form-control" placeholder="Ingresa el Nombre del Usuario:" />
-                            <span asp-validation-for="nombre" class="text-danger"></span>
+                            <h3>Nombre Completo del Empleado: @nombre</h3>
                         </div>
 
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="institucion" class="control-label">Institución</label>
-                            <input asp-for="institucion" class="form-control" placeholder="Ingresa la institución:" />
+                            <input asp-for="institucion" class="form-control" placeholder="Ingresa la institución que lo otorga" />
                             <span asp-validation-for="institucion" class="text-danger"></span>
                         </div>
 
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="fecha" class="control-label">Fecha</label>
-                            <input asp-for="fecha" class="form-control" placeholder="Ingresa la Fecha" />
-                            <span asp-validation-for="fecha" class="text-danger"></span>
+                            <label asp-for="fecha" class="control-label">Fecha de expedición</label>
+                            <input asp-for="fecha" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" class="form-control" />
+                            
                         </div>
 
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="horas" class="control-label">Horas</label>
-                            <input asp-for="horas" class="form-control" placeholder="Ingresa las Horas" />
+                            <input asp-for="horas" class="form-control" placeholder="Ingresa las Horas cubiertas" />
                             <span asp-validation-for="horas" class="text-danger"></span>
                         </div>
 
+                        <!-- Combo para tipo de constancia -->
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="tipo" class="control-label">Tipo</label>
-                            <input asp-for="tipo" class="form-control" placeholder="Ingresa el tipo" />
+                            <label asp-for="tipo" class="control-label">Tipo de documento</label>
+                            <select asp-for="tipo" class="form-control">
+                                <option value="">-- Selecciona el tipo --</option>
+                                <option value="Certificado">Certificado</option>
+                                <option value="Constancia">Constancia</option>
+                                <option value="Diploma">Diploma</option>
+                                <option value="Reconocimiento">Reconocimiento</option>
+                                <option value="Otro">Otro</option>
+                            </select>
                             <span asp-validation-for="tipo" class="text-danger"></span>
                         </div>
 
                         <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="titulo" class="control-label">Titulo</label>
-                            <input asp-for="titulo" class="form-control" placeholder="Ingresa el Titulo" />
+                            <label asp-for="titulo" class="control-label">Título</label>
+                            <input asp-for="titulo" class="form-control" placeholder="Ingresa el Título del documento" />
                             <span asp-validation-for="titulo" class="text-danger"></span>
                         </div>
 
@@ -63,18 +70,14 @@
                             <span asp-validation-for="documento" class="text-danger"></span>
                         </div>
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="descripcion" class="control-label">Descripcion</label>
-                            <input asp-for="descripcion" class="form-control" placeholder="Ingresa una descripción:" />
-                            <span asp-validation-for="descripcion" class="text-danger"></span>
-                        </div>
 
-                        
-                        <br>
+                        <br />
 
                         <div class="form-group" style="margin-bottom: 15px;">
                             <input type="submit" value="Crear" class="btn btn-primary" /> |
-                            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
+                            <a href="@Url.Action("Index", "RH", new { id = Model.id_empleado })" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle"></i> Regresar a la lista
+                            </a>
                         </div>
 
                     </form>
@@ -84,11 +87,8 @@
     </div>
 </div>
 
-
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
-        <partial name="_ValidationScriptsPartial" />
-        /*se hace uso de la librería JQuery*/
     }
 }

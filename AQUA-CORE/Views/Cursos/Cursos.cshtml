@@ -15,16 +15,13 @@
                         <table class="table-vigma" width: 100%;>
                             <thead class="table-dark" width: 100%;>
                                 <tr>
-                                    <th>
-                                        Nombre
-                                    </th>
-                                    <th>  Instituciòn </th>
+                                    <th>Instituciòn </th>
                                     <th>Fecha    </th>
-                                    <th> Horas   </th>
-                                    <th>  Tipo</th>
-                                    <th>  Titulo   </th>
-                                    <th>       Documento  </th>
-                                    <th>      Descripciòn   </th>
+                                    <th>Horas   </th>
+                                    <th>Tipo</th>
+                                    <th>Titulo   </th>
+                                    <th>Documento  </th>
+                                    <th>Descripciòn   </th>
                                     <th></th>
                                 </tr>
                             </thead>
@@ -32,9 +29,7 @@
                                 @foreach (var item in Model)
                                 {
                                     <tr>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.nombre)
-                                        </td>
+
                                         <td>
                                             @Html.DisplayFor(modelItem => item.institucion)
                                         </td>

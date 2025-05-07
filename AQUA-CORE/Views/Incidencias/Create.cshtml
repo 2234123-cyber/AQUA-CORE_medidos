@@ -10,97 +10,154 @@
     }
 
     <div class="card-mt">
-        <div class="card-header">Crear Nueva Incidencia</div>
+        <div class="card-header">Nueva Incidencia</div>
         <div class="card-body">
-            <form asp-action="Create" >
-             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-               
-                <div class="form-group">
-                    <label for="IdEmpleado">Numero del Empleado</label>
-                    <input asp-for="IdEmpleado" class="form-control" />
-                    <span asp-validation-for="IdEmpleado" class="text-danger"></span>
-                </div>
+            <hr />
+            <div class="row">
+                <div class="col-md-6">
+                    <form asp-action="Create" method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                      
+             <!-- Select para elegir el empleado -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="id_empleado" class="form-label"></label>
+                                @Html.DropDownListFor(m => m.id_empleado, (IEnumerable<SelectListItem>)ViewBag.Empleados, "Seleccione un empleado", new { @class = "form-select" })
+                                <span asp-validation-for="id_empleado" class="text-danger"></span>
+                            </div>
 
-                <div class="form-group">
-                    <label for="TipoIncidencia">Tipo de Incidencia</label>
-                    <input asp-for="TipoIncidencia" class="form-control" />
-                    <span asp-validation-for="TipoIncidencia" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label for="Gravedad">Gravedad</label>
-                    <input asp-for="Gravedad" class="form-control" />
-                    <span asp-validation-for="Gravedad" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label for="Descripcion">Descripción</label>
-                    <textarea asp-for="Descripcion" class="form-control"></textarea>
-                    <span asp-validation-for="Descripcion" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label for="FechaIncidencia">Fecha de Incidencia</label>
-                    <input asp-for="FechaIncidencia" class="form-control" type="date" />
-                    <span asp-validation-for="FechaIncidencia" class="text-danger"></span>
-                </div>
+                            <div class="form-group">
+                                <label asp-for="TipoIncidencia" class="control-label">Tipo de Incidencia</label>
+                                <select asp-for="TipoIncidencia" class="form-select">
+                                    <option value="">-- Seleccione --</option>
+                                    <option value="Falta Injustificada">Falta Injustificada</option>
+                                    <option value="Falta Administrativa">Falta Administrativa</option>
+                                    <option value="Salida Anticipada">Salida Anticipada</option>
+                                    <option value="Permiso sin Goce de Sueldo">Permiso sin Goce de Sueldo</option>
+                                    <option value="Permiso con Goce de Sueldo">Permiso con Goce de Sueldo</option>
+                                    <option value="Incumplimiento de Normas">Incumplimiento de Normas</option>
+                                    <option value="Actitud Negativa">Actitud Negativa</option>
+                                    <option value="Error en Procedimientos">Error en Procedimientos</option>
+                                    <option value="Ausencia sin Aviso">Ausencia sin Aviso</option>
+                                    <option value="Conducta Inapropiada">Conducta Inapropiada</option>
+                                    <option value="Desobediencia">Desobediencia</option>
+                                    <option value="Negligencia">Negligencia</option>
+                                </select>
+                                <span asp-validation-for="TipoIncidencia" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Gravedad" class="control-label">Gravedad</label>
+                                <select asp-for="Gravedad" class="form-select">
+                                    <option value="">-- Seleccione --</option>
+                                    <option value="Alta">Alta</option>
+                                    <option value="Media">Media</option>
+                                    <option value="Baja">Baja</option>
+                                </select>
+                                <span asp-validation-for="Gravedad" class="text-danger"></span>
+                            </div>
 
-                <div class="form-group">
-                    <label for="FechaResolucion">Fecha de Resolucion</label>
-                    <input asp-for="FechaResolucion" class="form-control" type="date" />
-                    <span asp-validation-for="FechaResolucion" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label for="Responsable">Responsable</label>
-                    <input asp-for="Responsable" class="form-control" />
-                    <span asp-validation-for="Responsable" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label for="AccionTomada">Acción Tomada</label>
-                    <input asp-for="AccionTomada" class="form-control" />
-                    <span asp-validation-for="AccionTomada" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label for="Estado">Estado</label>
-                    <input asp-for="Estado" class="form-control" />
-                    <span asp-validation-for="Estado" class="text-danger"></span>
-                </div>
+                            <div class="form-group">
+                                        <label asp-for="Descripcion" class="control-label">Descripción</label>
+                                        <textarea asp-for="Descripcion" class="form-control" placeholder="Detalles de la incidencia..."></textarea>
+                                <span asp-validation-for="Descripcion" class="text-danger"></span>
+                            </div>
 
-                <div class="form-group">
-                    <label for="Observaciones">Observaciones</label>
-                    <input asp-for="Observaciones" class="form-control" />
+                            <div class="form-group">
+                                        <label asp-for="FechaIncidencia" class="control-label">Fecha de la Incidencia</label>
+                                <input asp-for="FechaIncidencia" class="form-control" type="date" />
+                                <span asp-validation-for="FechaIncidencia" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                        <label asp-for="Responsable" class="control-label">Responsable</label>
+                                        <input asp-for="Responsable" class="form-control" placeholder="Nombre del responsable del seguimiento" />
+                                <span asp-validation-for="Responsable" class="text-danger"></span>
+                            </div>
+
+
+                            <div class="mb-3">
+                                <label asp-for="AccionTomada" class="form-label">Acción Tomada</label>
+                                <select asp-for="AccionTomada" class="form-select">
+                                    <option value="">-- Seleccione --</option>
+                                    <option value="Advertencia verbal">Advertencia verbal</option>
+                                    <option value="Llamada de atención escrita">Llamada de atención escrita</option>
+                                    <option value="Suspensión sin goce de sueldo">Suspensión sin goce de sueldo</option>
+                                    <option value="Inabilitación de funciones">Inabilitación de funciones</option>
+                                    <option value="Capacitación obligatoria">Capacitación obligatoria</option>
+                                    <option value="Cambio de puesto o área">Cambio de puesto o área</option>
+                                    <option value="Multa económica">Multa económica</option>
+                                    <option value="Baja voluntaria">Baja voluntaria del empleado</option>
+                                    <option value="Despido justificado">Despido justificado</option>
+                                </select>
+                                <span asp-validation-for="AccionTomada" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Estado" class="form-label">Estado</label>
+                                <select asp-for="Estado" class="form-select">
+                                    <option value="">-- Seleccione --</option>
+                                    <option value="Iniciada">Iniciada</option>
+                                    <option value="En Revisión">En Revisión</option>
+                                    <option value="Pendiente de Acción">Pendiente de Acción</option>
+                                    <option value="En Proceso">En Proceso</option>
+                                    <option value="Resuelta">Resuelta</option>
+                                    <option value="Cancelada">Cancelada</option>
+                                </select>
+                                <span asp-validation-for="Estado" class="text-danger"></span>
+                            </div>
+
+
+                            <div class="mb-3">
+                                <label asp-for="ImpactoDesempeno" class="form-label">Impacto de De Desempeño</label>
+                                <select asp-for="ImpactoDesempeno" class="form-select">
+                                    <option value="">-- Seleccione --</option>
+                                    <option value="Alto">Alto</option>
+                                    <option value="Bajo">Bajo</option>
+                                    <option value="Medio">Medio</option>
+                                </select>
+                                <span asp-validation-for="AccionTomada" class="text-danger"></span>
+                            </div>
+                         <div class="form-group">
+                            <label asp-for="FechaResolucion" class="control-label">Fecha de Resolución</label>
+                            <input asp-for="FechaResolucion" class="form-control" type="date" />
+                            <span asp-validation-for="FechaResolucion" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Observaciones" class="control-label">Observaciones</label>
+                            <input asp-for="Observaciones" class="form-control" placeholder="Observaciones adicionales..." />
                     <span asp-validation-for="Observaciones" class="text-danger"></span>
                 </div>
 
                 <div class="form-group">
-                    <label for="DocumentoAdjunto">Documento Adjunto</label>
-                    <input asp-for="DocumentoAdjunto" class="form-control" type="file" />
-                    <span asp-validation-for="DocumentoAdjunto" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label for="ImpactoDesempeno">Impacto en el Desempeño</label>
-                    <input asp-for="ImpactoDesempeno" class="form-control" />
-                    <span asp-validation-for="ImpactoDesempeno" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label for="NotasComite">Notas del Comité</label>
-                    <input asp-for="NotasComite" class="form-control" />
-                    <span asp-validation-for="NotasComite" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label for="FirmaSupervisor">Firma del Supervisor</label>
-                    <input asp-for="FirmaSupervisor" class="form-control" />
-                    <span asp-validation-for="FirmaSupervisor" class="text-danger"></span>
-                </div>
+                            <label asp-for="FirmaSupervisor" class="control-label">Firma del Supervisor</label>
+                            <input asp-for="FirmaSupervisor" class="form-control" placeholder="Nombre del supervisor o firma escaneada" />
+                            <span asp-validation-for="FirmaSupervisor" class="text-danger"></span>
+                        </div>
 
-                <button type="submit" class="btn btn-success">Guardar Incidencia</button>
-                <a asp-action="Incidencias" class="btn btn-secondary">Cancelar</a>
-            </form>
+
+
+                        <div class="form-group">
+                                    <label asp-for="NotasComite" class="control-label">Notas del Comité</label>
+                                    <input asp-for="NotasComite" class="form-control" placeholder="Observaciones del comité disciplinario" />
+                            <span asp-validation-for="NotasComite" class="text-danger"></span>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <label for="documento" class="form-label">Documento de la incidencia (PDF)</label>
+                                <input type="file" name="documento" class="form-control" accept=".pdf,.jpg,.jpeg,.png" />
+                            </div>
+                        </div>
+
+                        <br>
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-success">Guardar</button>
+                                <a asp-action="Incidencias" asp-controller="Incidencias" class="btn btn-secondary">Cancelar</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
         </div>
     </div>
-
 </div>
 
-@section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-        <partial name="_ValidationScriptsPartial" />
-    }
-}

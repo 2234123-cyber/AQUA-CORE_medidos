@@ -5,101 +5,164 @@
     @model AQUA_CORE.Models.rh.Evaluaciones
 
     @{
-        ViewData["Title"] = "Editar Evaluación";
+        ViewData["Title"] = "Edit";
         Layout = "~/Views/shared/_LayoutRH.cshtml";
     }
 
-    <div class="card-mt">
-        <div class="card-header">Editar Evaluación</div>
-        <div class="card-body">
+    <h2>Editar Evaluación</h2>
 
-            <hr />
-            <div class="row">
-                <div class="col-md-4">
-                    <form asp-action="Edit"  method="post">
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                        <input type="hidden" asp-for="id_evaluacion" />
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        @Html.HiddenFor(m => m.id_evaluacion)
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="id_puesto" class="control-label">No. Puesto</label>
-                            <input asp-for="id_puesto" class="form-control" placeholder="Ingresa el Numero del Puesto:" />
-                            <span asp-validation-for="id_puesto" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="id_supervisor" class="control-label">ID Supervisor</label>
-                            <input asp-for="id_supervisor" class="form-control" placeholder="Ingresa el Numero del supervisor:" />
-                            <span asp-validation-for="id_supervisor" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="fecha_evaluacion" class="control-label">Fecha de Evaluación</label>
-                            <input asp-for="fecha_evaluacion" class="form-control" type="date" />
-                            <span asp-validation-for="fecha_evaluacion" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="comentario" class="control-label">Comentario</label>
-                            <textarea asp-for="comentario" class="form-control" placeholder="Ingresa el comentario:"></textarea>
-                            <span asp-validation-for="comentario" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="calificacion_general" class="control-label">Calificación General</label>
-                            <input asp-for="calificacion_general" class="form-control" placeholder="Ingresa la calificación general:" type="number" step="0.01" />
-                            <span asp-validation-for="calificacion_general" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="trabajo_equipo" class="control-label">Trabajo en Equipo</label>
-                            <input asp-for="trabajo_equipo" class="form-control" placeholder="Ingresa la calificación del trabajo en equipo:" type="number" step="0.01" />
-                            <span asp-validation-for="trabajo_equipo" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="recomendaciones" class="control-label">Recomendaciones</label>
-                            <textarea asp-for="recomendaciones" class="form-control" placeholder="Ingresa las recomendaciones:"></textarea>
-                            <span asp-validation-for="recomendaciones" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="candidato_ascenso" class="control-label">Candidato a Ascenso</label>
-                            <input asp-for="candidato_ascenso" class="form-check-input" type="checkbox" />
-                            <span asp-validation-for="candidato_ascenso" class="text-danger"></span>
-                        </div>
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
 
-                        <div class="form-group" style="margin-bottom: 15px;">
-                            <label asp-for="responsabilidad" class="control-label">Responsabilidad</label>
-                            <input asp-for="responsabilidad" class="form-control" placeholder="Ingresa la calificación de responsabilidad:" type="number" step="0.01" />
-                            <span asp-validation-for="responsabilidad" class="text-danger"></span>
-                        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="id_empleado" class="form-label"></label>
+                @Html.DropDownListFor(m => m.id_empleado, (IEnumerable<SelectListItem>)ViewBag.Empleados, "Seleccione un empleado", new { @class = "form-select" })
+                <span asp-validation-for="id_empleado" class="text-danger"></span>
+            </div>
 
-                          <div class="form-group" style="margin-bottom: 15px;">
-                           <label asp-for="innovacion" class="control-label">Innovación</label>
-                           <input asp-for="innovacion" class="form-control" placeholder="Ingresa la calificación de innovación:" type="number" step="0.01" />
-                             <span asp-validation-for="innovacion" class="text-danger"></span>
-                           </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="id_evaluador" class="form-label"></label>
+                @Html.DropDownListFor(m => m.id_evaluador, (IEnumerable<SelectListItem>)ViewBag.Evaluadores, "Seleccione un evaluador", new { @class = "form-select" })
+                <span asp-validation-for="id_evaluador" class="text-danger"></span>
+            </div>
 
-                    <br>
-
-                    <div class="form-group" style="margin-bottom: 15px;">
-                        <input type="submit" value="Guardar Cambios" class="btn btn-primary" /> |
-                        <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
-                    </div>
-                    </form>
-                        
-
-                   
-                </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="fecha_evaluacion" class="form-label"></label>
+                <input asp-for="fecha_evaluacion" type="date" class="form-control" />
+                <span asp-validation-for="fecha_evaluacion" class="text-danger"></span>
             </div>
         </div>
-    </div>
-</div>
 
-@section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        <h4 class="mt-4">Ser</h4>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label asp-for="ser_actitud" class="form-label"></label>
+                <input asp-for="ser_actitud" class="form-control calificacion" type="number" step="0.01" min="0" max="10" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="ser_compromiso" class="form-label"></label>
+                <input asp-for="ser_compromiso" class="form-control calificacion" type="number" step="0.01" min="0" max="10" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="ser_responsabilidad" class="form-label"></label>
+                <input asp-for="ser_responsabilidad" class="form-control calificacion" type="number" step="0.01" min="0" max="10" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="ser_trabajo_equipo" class="form-label"></label>
+                <input asp-for="ser_trabajo_equipo" class="form-control calificacion" type="number" step="0.01" min="0" max="10" />
+            </div>
+        </div>
+
+        <h4 class="mt-4">Hacer</h4>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label asp-for="hacer_calidad" class="form-label"></label>
+                <input asp-for="hacer_calidad" class="form-control calificacion" type="number" step="0.01" min="0" max="10" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="hacer_desempeno" class="form-label"></label>
+                <input asp-for="hacer_desempeno" class="form-control calificacion" type="number" step="0.01" min="0" max="10" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="hacer_productividad" class="form-label"></label>
+                <input asp-for="hacer_productividad" class="form-control calificacion" type="number" step="0.01" min="0" max="10" />
+            </div>
+        </div>
+
+        <h4 class="mt-4">Saber</h4>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label asp-for="saber_adaptabilidad" class="form-label"></label>
+                <input asp-for="saber_adaptabilidad" class="form-control calificacion" type="number" step="0.01" min="0" max="10" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="saber_innovacion" class="form-label"></label>
+                <input asp-for="saber_innovacion" class="form-control calificacion" type="number" step="0.01" min="0" max="10" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="saber_tecnica" class="form-label"></label>
+                <input asp-for="saber_tecnica" class="form-control calificacion" type="number" step="0.01" min="0" max="10" />
+            </div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="calificacion_general" class="form-label fw-bold text-primary"></label>
+            <input asp-for="calificacion_general" class="form-control fw-bold text-primary" readonly />
+        </div>
+
+        <h4 class="mt-4">Otros datos</h4>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="comentario" class="form-label"></label>
+                <textarea asp-for="comentario" class="form-control"></textarea>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label asp-for="recomendaciones" class="form-label"></label>
+                <textarea asp-for="recomendaciones" class="form-control"></textarea>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <label asp-for="candidato_ascenso" class="form-check-label"></label>
+                <input asp-for="candidato_ascenso" class="form-check-input" type="checkbox" />
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <label class="form-label">Documento actual</label><br />
+                @if (!string.IsNullOrEmpty(Model.ruta))
+                {
+                    string ext = System.IO.Path.GetExtension(Model.ruta).ToLower();
+                    if (ext == ".pdf")
+                    {
+                        <embed src="@Model.ruta" type="application/pdf" width="100%" height="400px" />
+                    }
+                    else
+                    {
+                        <img src="@Model.ruta" alt="Documento actual" class="img-fluid border rounded" />
+                    }
+                }
+                else
+                {
+                    <p class="text-muted fst-italic">No hay documento asociado</p>
+                }
+
+                <label for="documento" class="form-label mt-3">Reemplazar documento (opcional)</label>
+                <input type="file" name="documento" class="form-control" accept=".pdf,.jpg,.jpeg,.png" />
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+   @ViewBag.Error
+    @section Scripts {
         <partial name="_ValidationScriptsPartial" />
+        <script>
+            function calcularPromedioGeneral() {
+                let total = 0;
+                let count = 0;
+                document.querySelectorAll('.calificacion').forEach(input => {
+                    const value = parseFloat(input.value);
+                    if (!isNaN(value)) {
+                        total += value;
+                        count++;
+                    }
+                });
+
+                const promedio = count > 0 ? (total / count).toFixed(2) : '';
+                document.querySelector('[name="calificacion_general"]').value = promedio;
+            }
+
+            document.querySelectorAll('.calificacion').forEach(input => {
+                input.addEventListener('input', calcularPromedioGeneral);
+            });
+        </script>
     }
-}
+

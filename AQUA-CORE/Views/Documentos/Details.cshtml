@@ -1,0 +1,78 @@
+﻿@model AQUA_CORE.Models.rh.Documento
+
+@{
+    ViewData["Title"] = "Detalles del Documento";
+    Layout = "~/Views/shared/_LayoutRH.cshtml";
+
+    var extension = System.IO.Path.GetExtension(Model.ruta)?.ToLowerInvariant();
+    var esImagen = extension == ".jpg" || extension == ".jpeg" || extension == ".png" || extension == ".gif";
+    var esPDF = extension == ".pdf";
+    var ruta = !string.IsNullOrEmpty(Model.ruta) ? Url.Content(Model.ruta) : null;
+}
+
+<div class="d-flex align-items-center">
+    <span class="fw-bold me-2">Número de Empleado:</span>
+    <span class="me-4">@Html.DisplayFor(model => model.id_empleado)</span>
+
+    <span class="fw-bold me-2">Nombre Completo:</span>
+    <span>@ViewBag.empleado</span>
+</div>
+
+<div style="margin-left:10px;margin-right:10px">
+    <div class="container mt-4">
+        <div class="card shadow-lg">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">Detalles del Documento</h4>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">Tipo de Documento</dt>
+                    <dd class="col-sm-9">@Model.tipo</dd>
+
+                    <dt class="col-sm-3">Fecha de Subida</dt>
+                    <dd class="col-sm-9">@Model.fecha_subida</dd>
+
+                    <dt class="col-sm-3">Visualización</dt>
+                    <dd class="col-sm-9">
+                        @if (!string.IsNullOrEmpty(ruta))
+                        {
+                            if (esPDF)
+                            {
+                                <iframe src="@ruta" width="100%" height="600px" style="border:1px solid #ccc;" title="Documento PDF"></iframe>
+                            }
+                            else if (esImagen)
+                            {
+                                <img src="@ruta" alt="Documento" class="img-fluid img-thumbnail" style="max-height: 500px;" />
+                            }
+                            else
+                            {
+                                <a href="@ruta" target="_blank">Ver documento</a>
+                            }
+                        }
+                        else
+                        {
+                            <span class="text-muted">No hay documento disponible</span>
+                        }
+                    </dd>
+                </dl>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="@Url.Action("Detalles", "RH", new { id = Model.id_empleado })#documentos" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left-circle"></i> Regresar a la lista
+                    </a>
+
+                    @if (!string.IsNullOrEmpty(ruta))
+                    {
+                        <a class="btn btn-success" href="@ruta" download>
+                            <i class="bi bi-download"></i> Descargar Documento
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

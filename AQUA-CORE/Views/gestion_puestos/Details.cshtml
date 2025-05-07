@@ -1,0 +1,78 @@
+﻿@model AQUA_CORE.ViewsModels.RH.GestionPuestoViewModel;
+@{
+    ViewData["Title"] = "Detalles";
+    Layout = "~/Views/Shared/_LayoutRH.cshtml";
+}
+<div style="margin-left:10px;margin-right:10px">
+<h2>Detalle de la Gestión de Puestos</h2>
+
+<div class="card mt-3">
+    <div class="card-body">
+
+        <dl class="row">
+            <dt class="col-sm-4">ID </dt>
+            <dd class="col-sm-8">@Model.id_gestionpuesto</dd>
+            <dt class="col-sm-4">Num. Empleado</dt>
+            <dd class="col-sm-8">@Model.num_empleado</dd>
+            <dt class="col-sm-4">Empleado</dt>
+            <dd class="col-sm-8">@Model.nombre_completo</dd>
+            <dt class="col-sm-4">Departamento</dt>
+            <dd class="col-sm-8">@Model.NombreDepartamento</dd>
+            <dt class="col-sm-4">Puesto</dt>
+            <dd class="col-sm-8">@Model.nom_puesto</dd>
+            <dt class="col-sm-4">Fecha de Asignación</dt>
+            <dd class="col-sm-8">@Model.fecha_asignacion.ToString("dd/MM/yyyy")</dd>
+            <dt class="col-sm-4">Fecha Final</dt>
+                <dd class="col-sm-8">
+                @if (Model.fecha_final.HasValue)
+                {
+                    @Model.fecha_final.Value.ToString("dd/MM/yyyy")
+                }
+                else
+                {
+                    <text>Vigente</text>
+                }
+                </dd>
+            <dt class="col-sm-4">Observación</dt>
+            <dd class="col-sm-8">@Model.observacion</dd>
+        </dl>
+
+       
+
+        <h5 class="mt-4">Documento Anexo</h5>
+        @if (!string.IsNullOrEmpty(Model.ruta))
+        {
+            string extension = System.IO.Path.GetExtension(Model.ruta).ToLower();
+            <!-- Contenedor para visor + botón -->
+            <div class="mb-3">
+
+            @if (extension == ".pdf")
+            {
+                <embed src="@Model.ruta" type="application/pdf" width="100%" height="600px"/>
+            }
+            else if (extension == ".jpg" || extension == ".jpeg" || extension == ".png" || extension == ".gif")
+            {
+                <img src="@Model.ruta" class="img-fluid border rounded" alt="Documento Anexo" />
+            }
+            else
+            {
+                <p class="text-warning">El formato del documento no es compatible para vista previa.</p>
+                <a href="@Model.ruta" class="btn btn-info" target="_blank">Descargar documento</a>
+            }
+            </div>
+           
+        }
+        else
+        {
+            <p class="text-muted fst-italic">No hay documento anexo para esta evaluación.</p>
+        }
+
+        <div class="mt-4">
+            <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+            <a asp-action="Edit" asp-route-id_gestionpuesto="@Model.id_gestionpuesto" class="btn btn-sm btn-outline-warning me-1" title="Editar">
+                <i class="bi bi-pencil-square"></i>Editar
+            </a>
+        </div>
+    </div>
+</div>
+</div>

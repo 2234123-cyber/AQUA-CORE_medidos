@@ -5,12 +5,19 @@
     @model AQUA_CORE.Models.rh.Estudios
 
     @{
-        ViewData["Title"] = "Crear";
+        ViewData["Title"] = "Agregar un estudio";
         Layout = "~/Views/shared/_LayoutRH.cshtml";
     }
 
     <div class="card-mt">
         <div class="card-header">Agregar Estudio</div>
+        <div class="d-flex align-items-center">
+            <span class="fw-bold me-2">Número de Empleado:</span>
+            <span class="me-4">@ViewBag.num_empleado</span>
+
+            <span class="fw-bold me-2">Nombre Completo:</span>
+            <span>@ViewBag.nombre_empleado</span>
+        </div>
         <div class="card-body">
 
             <hr />
@@ -28,7 +35,18 @@
 
                         <div class="form-group" style="margin-bottom: 15px;">
                             <label asp-for="tipo_estudio" class="control-label">Tipo de Estudio</label>
-                            <input asp-for="tipo_estudio" class="form-control" placeholder="Ingresa el tipo de estudio:" />
+                            @Html.DropDownListFor(model => model.tipo_estudio,
+                                     new SelectList(new[]
+                                     {
+                            "Primaria",
+                            "Secundaria",
+                            "Preparatoria",
+                            "Carrera Técnica",
+                            "Licenciatura",
+                            "Posgrado"
+                            }),
+                                     "Selecciona una opción",
+                                     new { @class = "form-control" })
                             <span asp-validation-for="tipo_estudio" class="text-danger"></span>
                         </div>
 
@@ -91,7 +109,7 @@
 
                         <div class="form-group" style="margin-bottom: 15px;">
                             <input type="submit" value="Crear" class="btn btn-primary" /> |
-                            <a asp-action="Referencias" class="btn btn-outline-secondary">Regresar a la lista</a>
+                            <a href="@Url.Action("Detalles", "RH", new { id = Model.id_empleado })#estudios" class="btn btn-secondary" btn-sm me-1"> Regresar</a>
                         </div>
 
                     </form>
