@@ -1,0 +1,214 @@
+﻿@model AQUA_CORE.Models.Ordenestrabajo
+<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
+
+@{
+    ViewData["Title"] = "Listado de Órdenes";
+    Layout = "_Layoutordenes";
+}
+
+<div class="table-vigma-container">
+    <div class="container mt-4">
+
+        <form method="GET" action="@Url.Action("GenerarPdfOrdenes", "Ordenes")" id="formGenerarPdf">
+            <input type="hidden" id="fechaInicioInput" name="fechaInicio">
+            <input type="hidden" id="fechaFinalInput" name="fechaFinal">
+            <input type="hidden" id="filtroSeleccionado" name="filtro">
+            <input type="hidden" id="valorFiltroSeleccionado" name="valorFiltro">
+
+            <div class="card shadow-lg p-4">
+                <h3 class="text-center fw-bold">LISTADO DE ORDENES</h3>
+
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">Fecha Inicio</label>
+                        <input type="text" id="fechaInicio" class="form-control datepicker shadow-sm" placeholder="Seleccione una fecha" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">Fecha Final</label>
+                        <input type="text" id="fechaFinal" class="form-control datepicker shadow-sm" placeholder="Seleccione una fecha" />
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-12 text-center">
+                        <h5 class="fw-bold mb-3">Filtrar por:</h5>
+
+                        <!-- RADIO BUTTON: TODOS -->
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="filtro" id="todos" value="todos" checked>
+                            <label class="form-check-label" for="todos">Todos</label>
+                        </div>
+
+                        <!-- RADIO BUTTON: BRIGADA -->
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="filtro" id="id_brigada" value="brigada">
+                            <label class="form-label" for="id_brigada">Brigada</label>
+                        </div>
+
+                        <!-- RADIO BUTTON: ZONA -->
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="filtro" id="IDColonia" value="zona">
+                            <label class="form-label" for="IDColonia">Zona</label>
+                        </div>
+
+
+                        <!-- SELECT: BRIGADA -->
+                        <div id="selectBrigadaWrapper" class="mt-2">
+                            <select id="selectBrigada" class="form-select shadow-sm" name="valorFiltro">
+                                <option value="">Seleccione un Tipo de Brigada</option>
+                                @if (ViewBag.brigada != null)
+                                {
+                                    foreach (AQUA_CORE.Models.CBrigadum item in ViewBag.brigada)
+                                    {
+                                        <option value="@item.id">@item.NOMBRE</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <!-- SELECT: ZONA -->
+                        <div id="selectZonaWrapper" class="mt-2">
+                            <select id="selectZona" class="form-select shadow-sm" name="valorFiltro">
+                                <option value="">Seleccione un Tipo de Zona</option>
+                                @if (ViewBag.zona != null)
+                                {
+                                    foreach (AQUA_CORE.Models.CColonias item in ViewBag.zona)
+                                    {
+                                        <option value="@item.IDColonia">@item.NomAsentamiento</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 d-flex justify-content-start align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-print"></i> GENERAR PDF
+                    </button>
+                </div>
+
+        </form>
+
+        <div class="col-md-6 d-flex justify-content-start align-items-start">
+            <a asp-action="Index" asp-controller="Ordenes" class="btn btn-secondary w-100">
+                <i class="fas fa-arrow-left"></i> Regresar
+            </a>
+        </div>
+
+    </div>
+</div>
+<!-- Paginación -->
+<nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center">
+        @if (ViewBag.TotalPages > 1)
+        {
+            @if (ViewBag.CurrentPage > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1 })" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+            }
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
+                    <a class="page-link" href="@Url.Action("Index", new { page = i })">@i</a>
+                </li>
+            }
+            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1 })" aria-label="Next">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+            }
+        }
+    </ul>
+</nav>
+
+<!-- Agregar Flatpickr -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+
+
+
+<!-- SCRIPT: OCULTAR/MOSTRAR SELECTS -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const selects = {
+            todos: [],
+            id_brigada: ["selectBrigadaWrapper"],
+            IDColonia: ["selectZonaWrapper"]
+        };
+
+        function updateVisibility() {
+            const selected = document.querySelector('input[name="filtro"]:checked').id;
+            for (const key in selects) {
+                selects[key].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.style.display = (key === selected) ? "block" : "none";
+                });
+            }
+        }
+
+        document.querySelectorAll('input[name="filtro"]').forEach(radio => {
+            radio.addEventListener("change", updateVisibility);
+        });
+
+        updateVisibility(); // Ejecutar al cargar la página
+    });
+</script>
+
+
+<script>
+    // Configuración de flatpickr
+    flatpickr(".datepicker", {
+        dateFormat: "d-m-Y", // Formato mostrado en el input
+        locale: "es" // Meses y días en español
+    });
+
+    document.getElementById('formGenerarPdf').onsubmit = function () {
+        // Obtener las fechas desde los inputs con flatpickr
+        var fechaInicioRaw = document.getElementById("fechaInicio").value; // Fecha de inicio
+        var fechaFinalRaw = document.getElementById("fechaFinal").value;   // Fecha final
+
+        // Validar que las fechas estén correctamente seleccionadas
+        if (!fechaInicioRaw || !fechaFinalRaw) {
+            alert("Por favor, asegúrese de que ambas fechas estén seleccionadas.");
+            return false; // Evita enviar el formulario si las fechas no están completas
+        }
+
+        // Convertir las fechas al formato yyyy-MM-dd (ISO)
+        var fechaInicio = new Date(fechaInicioRaw.split("-").reverse().join("-")).toISOString().split("T")[0];
+        var fechaFinal = new Date(fechaFinalRaw.split("-").reverse().join("-")).toISOString().split("T")[0];
+
+        // Asignar las fechas a los campos ocultos del formulario
+        document.getElementById("fechaInicioInput").value = fechaInicio;
+        document.getElementById("fechaFinalInput").value = fechaFinal;
+
+        // Obtener el filtro seleccionado y valor del filtro
+        var filtroSeleccionado = document.querySelector('input[name="filtro"]:checked')?.value;
+        var valorFiltroSeleccionado = "";
+
+        if (filtroSeleccionado === "brigada") {
+            valorFiltroSeleccionado = document.getElementById("selectBrigada").value;
+        } else if (filtroSeleccionado === "zona") {
+            valorFiltroSeleccionado = document.getElementById("selectZona").value;
+        }
+
+        // Asignar los valores de filtro y valorFiltro
+        document.getElementById("filtroSeleccionado").value = filtroSeleccionado;
+        document.getElementById("valorFiltroSeleccionado").value = valorFiltroSeleccionado;
+    };
+
+</script>
+
+
+

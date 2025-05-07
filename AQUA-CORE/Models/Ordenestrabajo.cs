@@ -61,6 +61,7 @@ public partial class Ordenestrabajo
     public decimal total { get; set; }
      
     public string Atendio { get; set; } 
+    public int idempresa { get; set; } 
 
 }
 public partial class vordenestrabajo : Ordenestrabajo
@@ -79,6 +80,7 @@ public partial class vordenestrabajo : Ordenestrabajo
     public string? MarcaMedidor { get; set; }  // c_marcasmedidor.descripcion
     public string? Fuente { get; set; }
     public string? Automovil { get; set; }
+    public string? Siglas_Empresa { get; set; } //empresa.Siglas_Empresa
 
 
 }
@@ -106,4 +108,7 @@ public class OrdenesFiltroViewModel
     public int PaginaActual { get; set; } = 1;
     public int TotalPaginas { get; set; }
     public int RegistrosPorPagina { get; set; } = 50;
+
+
+
 }

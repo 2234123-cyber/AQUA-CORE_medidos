@@ -125,8 +125,11 @@
                                         <a asp-action="Edit" asp-route-id="@item.id" class="btn btn-outline-primary btn-sm">Editar</a>
                                         <a asp-action="EditarResultado" asp-route-id="@item.id" class="btn btn-outline-warning btn-sm">Resultado</a>
                                         <a asp-action="Details" asp-route-id="@item.id" class="btn btn-outline-secondary btn-sm">Detalles</a>
-                                        <a asp-action="Imprimir" asp-route-id="@item.id" class="btn btn-outline-secondary" title="Imprimir">
+                                     @*    <a asp-action="Imprimir" asp-route-id="@item.id" class="btn btn-outline-secondary" title="Imprimir">
                                             <i class="fas fa-print"></i>
+                                        </a> *@
+                                        <a asp-action="GenerarReportePDFOrdenTrabajo" asp-route-id="@item.id" class="btn btn-danger" title="Descargar PDF">
+                                            <i class="fas fa-file-pdf"></i>
                                         </a>
                                         @if (item.Status?.Trim() == "Activo")
                                         {
