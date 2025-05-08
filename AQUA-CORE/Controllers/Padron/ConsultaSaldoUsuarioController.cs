@@ -62,9 +62,9 @@ namespace AQUA_CORE.Controllers.Padron
                 password = "CONTRASEÑA",
                 mode = "AUT", // "AUT" para pruebas, "PRD" para producción
                 controlNumber = $"Pago-{cuenta}-{DateTime.Now.Ticks}",
-                terminalId = "12345",
+                terminalId = "95580971",
                 amount = monto.ToString("F2"),
-                merchantName = "Mi Comercio",
+                merchantName = "CAPASHH",
                 merchantCity = "HUEJUTLA",
                 lang = "ES"
             };
