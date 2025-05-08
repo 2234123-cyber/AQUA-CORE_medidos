@@ -46,10 +46,11 @@ namespace AQUA_CORE.Servicios
             Task<int> ObtenerTotalUsuarios();
             Task<List<graficausuarios>> ObtenerDatosGrafica();
             Task<List<graficausuarios>> ObtenerDatosTablaAsync();
-
+        Task InsertarPagoAsync(pago_en_linea pago);
         Task<VUsuario> ObtenerDetalleVAsync(int idUsuario);
         Task<VUsuario> ObtenerDetalleVporcuentaAsync(int cuenta);
-
+        Task<pago_en_linea> ObtenerDetallePL(int cuenta);
+        Task EliminarTodosPagosAsync();
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VUsuario> listaUsuarios, string nombreEmpresa);
         }
     
@@ -63,6 +64,57 @@ public class RepositorioUsuario : IRepositorioUsuario
         public RepositorioUsuario(IConfiguration configuration)
         {
             connectionString = configuration.GetConnectionString("ConexionMySql");
+        }
+
+        public async Task EliminarTodosPagosAsync()
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+                    string deleteQuery = "DELETE FROM pago_en_linea";
+
+                    using (var command = new MySqlCommand(deleteQuery, connection))
+                    {
+                        await command.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al eliminar registros de pago_en_linea: {ex.Message}");
+                throw;
+            }
+        }
+
+        public async Task InsertarPagoAsync(pago_en_linea pago)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string insertQuery = @"INSERT INTO pago_en_linea (cuenta, nombre, direccion, total) 
+                                       VALUES (@cuenta, @nombre, @direccion, @total)";
+
+                    using (var command = new MySqlCommand(insertQuery, connection))
+                    {
+                        command.Parameters.AddWithValue("@cuenta", pago.cuenta);
+                        command.Parameters.AddWithValue("@nombre", pago.nombre);
+                        command.Parameters.AddWithValue("@direccion", pago.direccion);
+                        command.Parameters.AddWithValue("@total", pago.total);
+                        
+                        await command.ExecuteNonQueryAsync();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al insertar el pago: {ex.Message}");
+                throw;
+            }
         }
 
 
@@ -1621,6 +1673,50 @@ public class RepositorioUsuario : IRepositorioUsuario
         }
 
 
+        public async Task<pago_en_linea> ObtenerDetallePL(int cuenta)
+        {
+            pago_en_linea vUsuario = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = @"
+                SELECT 
+                    * FROM pago_en_linea
+                WHERE cuenta = @ID";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@ID", cuenta);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                vUsuario = new pago_en_linea
+                                {
+                                    id = reader.GetInt32("id"),
+                                    cuenta = reader.GetString("cuenta"),
+                                    nombre = reader.GetString("Nombre"),
+                                    direccion = reader.GetString("direccion"),
+                                    total = reader.GetDecimal("total")
+
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el detalle del usuario: {ex.Message}");
+            }
+
+            return vUsuario;
+        }
 
         public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VUsuario> listaUsuarios, string nombreEmpresa)
         {
@@ -1740,6 +1836,7 @@ public class RepositorioUsuario : IRepositorioUsuario
             }
         }
 
+        
     }
 
     }
