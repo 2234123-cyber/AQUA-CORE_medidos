@@ -1,0 +1,125 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model IEnumerable<AQUA_CORE.Models.rh.Referencia>
+    <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
+        <div class="card-mt">
+            <div class="card-header">REFERENCIAS</div>
+            <div class="card-body">
+
+                <p>
+                    <a asp-action="Create" asp-controller="Referencias" asp-route-id_empleado="@ViewBag.id_empleado" class="btn btn-outline-primary">Agregar una Nueva Referencia</a>
+                    
+                </p>
+
+                <div class="vigma-container">
+                    <table class="table-vigma" width: 100%;>
+                        <thead class="table-dark" width: 100%;>
+                        
+                            <tr>
+                                <th>TIPO</th>
+                                <th>NOMBRE</th>
+                                <th>EDAD</th>
+                                <th>DEPENDIENTE</th>
+                                <th>Dependiente</th>
+                                <th>Telefono</th>
+                                <th></th>
+                                
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.tipo)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.nombre)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.edad)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.dependiente)
+                                    </td>
+                                    <td>
+                                            <a asp-action="Edit" asp-controller="Referencias" asp-route-id="@item.id_referencia" asp-route-id_empleado="@ViewBag.id_empleado" class="btn btn-outline-success">Editar</a>
+                                        <a asp-action="Details" asp-controller="Referencias" asp-route-id="@item.id_referencia" class="btn btn-outline-primary">Detalles</a>
+                                        <a asp-action="Delete" asp-controller="Referencias" asp-route-id="@item.id_referencia" class="btn btn-outline-danger">Eliminar</a>
+                                    </td>
+                                </tr>
+                            }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center">No hay referencias registradas.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Espera a que el documento esté listo
+    $(document).ready(function () {
+        // Selecciona el botón por su identificador
+        $('#btnCrearNuevo').click(function () {
+            // Redirige a la acción de creación
+            window.location.href = '@Url.Action("Create", "Referencia")';
+        });
+    });
+</script>
+
+<div>
+    <nav id="pagination" aria-label="Page navigation example">
+        @if (ViewBag.TotalPages > 1)
+        {
+            <ul class="pagination justify-content-center">
+
+                @if (ViewBag.CurrentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link btn btn-outline-primary" href="#" data-page="@((int)ViewBag.CurrentPage - 1)">Regresar</a>
+                    </li>
+                }
+
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(ViewBag.CurrentPage == i ? " active" : "" )">
+                        <a class="page-link" href="#" data-page="@i">@i</a>
+                    </li>
+                }
+
+                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
+                    </li>
+
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
+                    </li>
+                }
+
+            </ul>
+        }
+    </nav>
+</div>
+
+<script>
+    // Manejar clics en los enlaces de paginación
+    document.getElementById("pagination").addEventListener("click", function (e) {
+        if (e.target.tagName === "A") {
+            e.preventDefault();
+            var page = parseInt(e.target.getAttribute("data-page"));
+            window.location.href = "@Url.Action("Index")" + "?page=" + page;
+        }
+    });
+</script>
