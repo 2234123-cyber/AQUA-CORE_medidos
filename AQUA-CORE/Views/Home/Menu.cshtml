@@ -4,7 +4,7 @@
 
 
 }
-
+@using Microsoft.AspNetCore.Identity
 
 <!DOCTYPE html>
 <html lang="en">
@@ -37,7 +37,10 @@
 
 
 </head>
-
+@if (User.Identity.IsAuthenticated && User.IsInRole("Administrador"))
+{
+    <div class="alert alert-success">Bienvenido Administrador</div>
+}
     <div class="d-flex h-100 mx-auto flex-column" style="width:100%">
         <header>
             <div class="inner">
