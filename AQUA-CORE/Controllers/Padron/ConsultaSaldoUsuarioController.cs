@@ -4,6 +4,7 @@ using AQUA_CORE.Servicios;
 using System.Security.Cryptography;
 using System.Text;
 using Newtonsoft.Json;
+using OfficeOpenXml;
 
 namespace AQUA_CORE.Controllers.Padron
 {
@@ -19,7 +20,8 @@ namespace AQUA_CORE.Controllers.Padron
         // Método para consultar saldo
         public async Task<IActionResult> ConsultaSaldo(int cuenta = 0)
         {
-            var usuario = await _repositorioVUsuario.ObtenerDetalleVporcuentaAsync(cuenta);
+            //var usuario = await _repositorioVUsuario.ObtenerDetalleVporcuentaAsync(cuenta);
+            var usuario = await _repositorioVUsuario.ObtenerDetallePL(cuenta);
             return View(usuario);
         }
 
@@ -82,5 +84,66 @@ namespace AQUA_CORE.Controllers.Padron
                 return Convert.ToBase64String(encryptedData);
             }
         }
+
+
+        public IActionResult SubirExcel()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SubirExcel(IFormFile archivo)
+        {
+            if (archivo == null || archivo.Length == 0)
+            {
+                ViewBag.Mensaje = "Archivo no válido.";
+                return View();
+            }
+
+            using (var stream = new MemoryStream())
+            {
+                await archivo.CopyToAsync(stream);
+
+                // 👉 ACEPTA LA LICENCIA DE EPPLUS
+                ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+
+                using (var package = new ExcelPackage(stream))
+                {
+                    var hoja = package.Workbook.Worksheets.FirstOrDefault();
+                    if (hoja == null)
+                    {
+                        ViewBag.Mensaje = "No se encontró ninguna hoja en el archivo.";
+                        return View();
+                    }
+                    await _repositorioVUsuario.EliminarTodosPagosAsync();
+
+                    for (int row = 2; row <= hoja.Dimension.End.Row; row++)
+                    {
+                        var cuenta = hoja.Cells[row, 1].Text;
+                        var nombre = hoja.Cells[row, 2].Text;
+                        var direccion = hoja.Cells[row, 3].Text;
+                        var totalTexto = hoja.Cells[row, 4].Text;
+
+                        if (decimal.TryParse(totalTexto, out decimal total))
+                        {
+                            var pago = new pago_en_linea
+                            {
+                                cuenta = cuenta,
+                                nombre = nombre,
+                                direccion = direccion,
+                                total = total
+                            };
+
+                            await _repositorioVUsuario.InsertarPagoAsync(pago);
+                        }
+                    }
+
+                    ViewBag.Mensaje = "Archivo procesado correctamente.";
+                }
+            }
+
+            return View();
+        }
+
     }
 }

@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Subir Excel de Pagos";
+}
+
+<h2>Subir Excel de Pagos</h2>
+
+<form asp-action="SubirExcel" asp-controller="ConsultaSaldoUsuario" method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <label for="archivo">Seleccione un archivo Excel:</label>
+        <input type="file" name="archivo" id="archivo" class="form-control" accept=".xlsx" required />
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">Subir y Procesar</button>
+</form>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-info mt-3">
+        @ViewBag.Mensaje
+    </div>
+}
