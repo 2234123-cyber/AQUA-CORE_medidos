@@ -184,35 +184,6 @@
                             </div>
                         </div>
                     </div>
-                               
-
-                                        <!-- Card 1: Datos Generales -->
-                                        <div class="col-md-6 col-12 mb-4">
-                                            <div class="card shadow">
-                                                <div class="card-header bg-dark text-white">
-                                                    <h4 class="mb-0">Datos Generales</h4>
-                                                </div>
-                                                <div class="card-body">
-                                                    <div class="row mb-3">
-                                                        <div class="col-md-4"><strong>Nombre:</strong></div>
-                                                            <div class="col-md-8">@Model.Nombre</div>
-                                                    </div>
-                                                    <div class="row mb-3">
-                                                        <div class="col-md-4"><strong>Cuenta:</strong></div>
-                                                            <div class="col-md-8">@Model.Cuenta</div>
-                                                    </div>
-                                                    <div class="row mb-3">
-                                                        <div class="col-md-4"><strong>Giro:</strong></div>
-                                                        <div class="col-md-8">@ViewBag.Giro</div>
-                                                    </div>
-                                                    <div class="row mb-3">
-                                                        <div class="col-md-4"><strong>Tarifa:</strong></div>
-                                                        <div class="col-md-8">@ViewBag.Tarifa</div>
-                                                    </div>
- 
-                                                </div>
-                                            </div>
-                                        </div>
 
                     <!-- Card: Información de Contacto -->
                     <div class="col-md-6 mb-4">
@@ -228,6 +199,10 @@
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Contraseña:</strong></div>
                                     <div class="col-md-8">*****</div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-4"><strong>Pregunta Secreta:</strong></div>
+                                    <div class="col-md-8">@Model.Pregsect</div>
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Teléfono 1:</strong></div>
@@ -295,10 +270,7 @@
                                     <div class="col-md-4"><strong>Referencias:</strong></div>
                                     <div class="col-md-8">@Model.Referencias</div>
                                 </div>
-                                <div class="row mb-3">
-                                    <div class="col-md-4"><strong>Pregunta Secreta:</strong></div>
-                                    <div class="col-md-8">@Model.Pregsect</div>
-                                </div>
+                                
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Material Calle:</strong></div>
                                     <div class="col-md-8">@ViewBag.MCalle</div>
@@ -313,15 +285,15 @@
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Alto Consumidor:</strong></div>
-                                    <div class="col-md-8">@Model.AltoConsumidor</div>
+                                    <div class="col-md-8">@((Model.AltoConsumidor == true) ? "Sí" : "No")</div>
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Alcantarillado:</strong></div>
-                                    <div class="col-md-8">@Model.Alcanaraillado2</div>
+                                    <div class="col-md-8">@((Model.Alcanaraillado2 == true) ? "Sí" : "No")</div>
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Saneamiento:</strong></div>
-                                    <div class="col-md-8">@Model.Saneamiento2</div>
+                                    <div class="col-md-8">@((Model.Saneamiento2 == true) ? "Sí" : "No")</div>
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Diámetro:</strong></div>
@@ -347,11 +319,16 @@
                             <div class="card-body">
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Región:</strong></div>
-                                    <div class="col-md-8">@ViewBag.Region</div>
+                                    <div class="col-md-8">
+                                        @(string.IsNullOrWhiteSpace(ViewBag.Region as string) ? "Sin Región" : ViewBag.Region)
+                                    </div>
                                 </div>
+
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Ruta:</strong></div>
-                                    <div class="col-md-8">@ViewBag.Ruta</div>
+                                    <div class="col-md-8">
+                                        @(string.IsNullOrWhiteSpace(ViewBag.Ruta as string) ? "Sin Ruta" : ViewBag.Ruta)
+                                    </div>
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Manzana:</strong></div>
