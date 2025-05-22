@@ -563,8 +563,8 @@ namespace AQUA_CORE.Servicios.solicitudes
                        
                         insertCommand.Parameters.AddWithValue("@idregion", 0);  // Valor por defecto para idregion
                         insertCommand.Parameters.AddWithValue("@id_ruta", 0);  // Valor por defecto para id_ruta
-                        insertCommand.Parameters.AddWithValue("@Manzana", "Desconocido");  // Valor por defecto para Manzana
-                        insertCommand.Parameters.AddWithValue("@Lote", "Desconocido");  // Valor por defecto para Lote
+                        insertCommand.Parameters.AddWithValue("@Manzana", 0);  // Valor por defecto para Manzana
+                        insertCommand.Parameters.AddWithValue("@Lote", 0);  // Valor por defecto para Lote
                         insertCommand.Parameters.AddWithValue("@Ubicacion", "Desconocido");
                         insertCommand.Parameters.AddWithValue("@latitud", solicitud.latitud);
                         insertCommand.Parameters.AddWithValue("@longitud", solicitud.longitud);
