@@ -9,6 +9,10 @@
 <link rel="stylesheet" href="~/css/estilo.css" />
 <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
 
 <style>
     #map {
@@ -38,12 +42,72 @@
         .header-title span {
             color: green;
         }
+
+    .resaltado-crema {
+        background-color: #fffbe6; /* crema claro */
+        padding: 2px 6px;
+        border-radius: 5px;
+        box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.1);
+        font-weight: 600;
+    }
 </style>
 
 <div class="container my-4">
-    <!-- Título de usuario -->
-    <div class="header-title">
-        <h2>Nombre: <span>@Model.Nombre</span></h2>
+    <div class="row align-items-center mb-3">
+        <!-- Columna: Título de usuario -->
+        <div class="col-md-6 col-12 mb-2 mb-md-0">
+            <div class="header-title">
+                <h2 class="mb-0">Nombre: <span class="resaltado-crema">@Model.Nombre</span></h2>
+            </div>
+        </div>
+
+        <!-- Columna: Menú de botones -->
+        <div class="col-md-6 col-12">
+            <div class="d-flex flex-wrap justify-content-md-end gap-2">
+                <!-- Dropdown: Imprimir Documentos -->
+                <div class="btn-group">
+                    <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i data-lucide="printer" class="me-1"></i> Imprimir
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" asp-action="ContratoAgua" asp-controller="Contratos" asp-route-IDUsuario="@Model.IDUsuario"><i data-lucide="file-text" class="me-1"></i> Contrato Agua</a></li>
+                        <li><a class="dropdown-item" asp-action="ContratoNom" asp-controller="Contratos" asp-route-IDUsuario="@Model.IDUsuario"><i data-lucide="user-check" class="me-1"></i> Cambio de Nombre</a></li>
+                        <li><a class="dropdown-item" asp-action="Contratonoadeudo" asp-controller="Contratos" asp-route-IDUsuario="@Model.IDUsuario"><i data-lucide="shield-check" class="me-1"></i> No Adeudo</a></li>
+                        <li><a class="dropdown-item" asp-action="BajaTemporal" asp-controller="Contratos" asp-route-IDUsuario="@Model.IDUsuario"><i data-lucide="pause-circle" class="me-1"></i> Baja Temporal</a></li>
+                        <li><a class="dropdown-item" asp-action="BajaDefinitiva" asp-controller="Contratos" asp-route-IDUsuario="@Model.IDUsuario"><i data-lucide="x-circle" class="me-1"></i> Baja Definitiva</a></li>
+                    </ul>
+                </div>
+
+                <!-- Dropdown: Acciones del Contrato -->
+                <div class="btn-group">
+                    <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i data-lucide="settings" class="me-1"></i> Acciones Contrato
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" asp-action="PedirNom" asp-route-id="@Model.IDUsuario"><i data-lucide="edit-3" class="me-1"></i> Cambiar Nombre</a></li>
+                        <li><a class="dropdown-item" asp-action="CambioTarifa" asp-route-id="@Model.IDUsuario"><i data-lucide="dollar-sign" class="me-1"></i> Cambio Tarifa</a></li>
+                        <li><a class="dropdown-item" asp-action="Quitar" asp-route-id="@Model.IDUsuario"><i data-lucide="slash" class="me-1"></i> Suspender</a></li>
+                        <li><a class="dropdown-item" asp-action="Activar" asp-route-id="@Model.IDUsuario"><i data-lucide="play" class="me-1"></i> Conectar</a></li>
+                        <li><a class="dropdown-item" asp-action="BajaTemporal" asp-route-id="@Model.IDUsuario"><i data-lucide="pause" class="me-1"></i> Baja Temporal</a></li>
+                        <li><a class="dropdown-item" asp-action="Baja" asp-route-id="@Model.IDUsuario"><i data-lucide="x" class="me-1"></i> Baja Definitiva</a></li>
+                        <li><a class="dropdown-item" asp-action="Activar" asp-route-id="@Model.IDUsuario"><i data-lucide="refresh-ccw" class="me-1"></i> Activar Cuenta</a></li>
+                        <li><a class="dropdown-item" asp-action="cambiomedidor" asp-route-id="@Model.IDUsuario"><i data-lucide="rotate-ccw" class="me-1"></i> Cambio de Medidor</a></li>
+                        <li><a class="dropdown-item" asp-action="Descuento" asp-route-id="@Model.IDUsuario"><i data-lucide="percent" class="me-1"></i> Cambiar Descuento</a></li>
+                    </ul>
+                </div>
+
+                <!-- Dropdown: Bitácora -->
+                <div class="btn-group">
+                    <button type="button" class="btn btn-outline-dark dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i data-lucide="more-horizontal" class="me-1"></i> Bitácora
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" asp-action="Bitacora" asp-route-id="@Model.Cuenta"><i data-lucide="file-plus" class="me-1"></i> Agregar Bitácora</a></li>
+                        <li><a class="dropdown-item" asp-action="IdxUsuario" asp-controller="Bitacora" asp-route-cuenta="@Model.Cuenta"><i data-lucide="file-text" class="me-1"></i> Consultar Bitácora</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Sección de Tabs -->
@@ -90,70 +154,7 @@
         <!-- Tab: Datos Generales -->
         <div class="tab-pane fade show active" id="datos-generales" role="tabpanel" aria-labelledby="tab-datos-generales">
             <div class="container mt-4">
-                <!-- Botones de acción -->
-                <div class="container mt-4">
-                    <div class="row">
-                        <!-- Columna Izquierda: Botones verticales -->
-                        <div class="col-md-3 mb-4">
-                            <div class="d-flex flex-column">
-                                <a asp-action="ContratoAgua" asp-controller="Contratos" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary mb-2">
-                                    Imprimir contrato Agua
-                                </a>
-                                <a asp-action="ContratoNom" asp-controller="Contratos" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary mb-2">
-                                    Imprimir Cambio de Nombre
-                                </a>
-                                <a asp-action="Contratonoadeudo" asp-controller="Contratos" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary mb-2">
-                                    Imprimir Constancia de No Adeudo
-                                </a>
-                                <a asp-action="BajaTemporal" asp-controller="Contratos" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary mb-2">
-                                    Imprimir Baja Temporal
-                                </a>
-                                <a asp-action="BajaDefinitiva" asp-controller="Contratos" asp-route-IDUsuario="@Model.IDUsuario" class="btn btn-outline-primary mb-2">
-                                    Imprimir Baja Definitiva
-                                </a>
-                                <a asp-action="IdxUsuario" asp-controller="Bitacora" asp-route-cuenta="@Model.Cuenta" class="btn btn-outline-primary">
-                                    Consultar Bitácora
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Columna Derecha: Botones horizontales y contenido adicional -->
-                        <div class="col-md-9 mb-4">
-                            <div class="d-flex flex-wrap">
-                                <a asp-action="PedirNom" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary me-2 mb-2">
-                                    Cambiar Nombre
-                                </a>
-                                <a asp-action="CambioTarifa" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary me-2 mb-2">
-                                    Cambio de tarifa
-                                </a>
-                                <a asp-action="Quitar" asp-route-id="@Model.IDUsuario" class="btn btn-warning me-2 mb-2">
-                                    Suspender
-                                </a>
-                                <a asp-action="Activar" asp-route-id="@Model.IDUsuario" class="btn btn-success me-2 mb-2">
-                                    Conectar
-                                </a>
-                                <a asp-action="BajaTemporal" asp-route-id="@Model.IDUsuario" class="btn btn-info me-2 mb-2">
-                                    Baja Temporal
-                                </a>
-                                <a asp-action="Baja" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary me-2 mb-2">
-                                    Baja Definitiva
-                                </a>
-                                <a asp-action="Activar" asp-route-id="@Model.IDUsuario" class="btn btn-dark me-2 mb-2">
-                                    Activar Cuenta
-                                </a>
-                                <a asp-action="cambiomedidor" asp-route-id="@Model.IDUsuario" class="btn btn-dark me-2 mb-2">
-                                    Cambio de medidor
-                                </a>
-                                <a asp-action="Descuento" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary me-2 mb-2">
-                                    Cambiar Descuento
-                                </a>
-                                <a asp-action="Bitacora" asp-route-id="@Model.Cuenta" class="btn btn-outline-primary me-2 mb-2">
-                                    Agregar a Bitácora
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+               
 
 
                 <div class="row">
@@ -183,48 +184,6 @@
                             </div>
                         </div>
                     </div>
-                                <div class="container mt-5">
-                                    <p>
-                                        <a asp-action="PedirNom" id="PedirNom" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Nombre</a> |
-                                        <a asp-action="CambioTarifa" id="CambioTarifa" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambio de tarifa</a>
-                                        <a asp-action="Quitar" id="Quitar" asp-route-id="@Model.IDUsuario" class="btn btn-warning star-btn circle-btn">Suspender</a>
-                                        <a asp-action="Activar" asp-route-id="@Model.IDUsuario" class="btn btn-success star-btn circle-btn">Conectar</a>
-                                        <a asp-action="BajaTemporal" asp-route-id="@Model.IDUsuario" class="btn btn-info star-btn circle-btn">Baja Temporal</a>
-                                        <a asp-action="Baja" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Baja Definitiva</a>
-                                        <a asp-action="Activar" asp-route-id="@Model.IDUsuario" class="btn btn-dark star-btn circle-btn">Activar Cuenta</a>
-                                        <a asp-action="cambiomedidor" id="cammcammedidor" asp-route-id="@Model.IDUsuario" class="btn btn-darks star-btn circle-btn">cambio de medidor </a>
-                                        <a asp-action="Descuento" id="Descuento" asp-route-id="@Model.IDUsuario" class="btn btn-outline-primary">Cambiar Descuento</a>
-                                        <a asp-action="Bitacora" id="Bitacora" asp-route-id="@Model.Cuenta" class="btn btn-outline-primary">Agregar a bitacora </a>
-                                    </p>
-                                    <div class="row">
-
-                                        <!-- Card 1: Datos Generales -->
-                                        <div class="col-md-6 col-12 mb-4">
-                                            <div class="card shadow">
-                                                <div class="card-header bg-dark text-white">
-                                                    <h4 class="mb-0">Datos Generales</h4>
-                                                </div>
-                                                <div class="card-body">
-                                                    <div class="row mb-3">
-                                                        <div class="col-md-4"><strong>Nombre:</strong></div>
-                                                            <div class="col-md-8">@Model.Nombre</div>
-                                                    </div>
-                                                    <div class="row mb-3">
-                                                        <div class="col-md-4"><strong>Cuenta:</strong></div>
-                                                            <div class="col-md-8">@Model.Cuenta</div>
-                                                    </div>
-                                                    <div class="row mb-3">
-                                                        <div class="col-md-4"><strong>Giro:</strong></div>
-                                                        <div class="col-md-8">@ViewBag.Giro</div>
-                                                    </div>
-                                                    <div class="row mb-3">
-                                                        <div class="col-md-4"><strong>Tarifa:</strong></div>
-                                                        <div class="col-md-8">@ViewBag.Tarifa</div>
-                                                    </div>
- 
-                                                </div>
-                                            </div>
-                                        </div>
 
                     <!-- Card: Información de Contacto -->
                     <div class="col-md-6 mb-4">
@@ -240,6 +199,10 @@
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Contraseña:</strong></div>
                                     <div class="col-md-8">*****</div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-4"><strong>Pregunta Secreta:</strong></div>
+                                    <div class="col-md-8">@Model.Pregsect</div>
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Teléfono 1:</strong></div>
@@ -307,10 +270,7 @@
                                     <div class="col-md-4"><strong>Referencias:</strong></div>
                                     <div class="col-md-8">@Model.Referencias</div>
                                 </div>
-                                <div class="row mb-3">
-                                    <div class="col-md-4"><strong>Pregunta Secreta:</strong></div>
-                                    <div class="col-md-8">@Model.Pregsect</div>
-                                </div>
+                                
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Material Calle:</strong></div>
                                     <div class="col-md-8">@ViewBag.MCalle</div>
@@ -325,15 +285,15 @@
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Alto Consumidor:</strong></div>
-                                    <div class="col-md-8">@Model.AltoConsumidor</div>
+                                    <div class="col-md-8">@((Model.AltoConsumidor == true) ? "Sí" : "No")</div>
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Alcantarillado:</strong></div>
-                                    <div class="col-md-8">@Model.Alcanaraillado2</div>
+                                    <div class="col-md-8">@((Model.Alcanaraillado2 == true) ? "Sí" : "No")</div>
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Saneamiento:</strong></div>
-                                    <div class="col-md-8">@Model.Saneamiento2</div>
+                                    <div class="col-md-8">@((Model.Saneamiento2 == true) ? "Sí" : "No")</div>
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Diámetro:</strong></div>
@@ -359,11 +319,16 @@
                             <div class="card-body">
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Región:</strong></div>
-                                    <div class="col-md-8">@ViewBag.Region</div>
+                                    <div class="col-md-8">
+                                        @(string.IsNullOrWhiteSpace(ViewBag.Region as string) ? "Sin Región" : ViewBag.Region)
+                                    </div>
                                 </div>
+
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Ruta:</strong></div>
-                                    <div class="col-md-8">@ViewBag.Ruta</div>
+                                    <div class="col-md-8">
+                                        @(string.IsNullOrWhiteSpace(ViewBag.Ruta as string) ? "Sin Ruta" : ViewBag.Ruta)
+                                    </div>
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-md-4"><strong>Manzana:</strong></div>
@@ -425,6 +390,7 @@
         </div>
     </div>
 </div>
+    </div>
 
 <!-- Inicialización de Tabs con Bootstrap (Opcional si se usa Bootstrap 5 que inicializa automáticamente) -->
 <script>

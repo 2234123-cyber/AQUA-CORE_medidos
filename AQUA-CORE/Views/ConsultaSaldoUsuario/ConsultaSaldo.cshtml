@@ -1,4 +1,4 @@
-﻿@model AQUA_CORE.Models.Padron.VUsuario
+﻿@model AQUA_CORE.Models.Padron.pago_en_linea
 
 @{
     ViewData["Title"] = "Consulta de Saldo";
@@ -26,9 +26,9 @@
                             <h5 class="mb-0">Información del Usuario</h5>
                         </div>
                         <div class="card-body">
-                            <h4 class="card-title">@Model.Nombre</h4>
+                            <h4 class="card-title">@Model.nombre</h4>
                         @{
-                            string direccion = $"Comunidad {Model.Comunidad}, Calle {Model.Calle}, Colonia {Model.NombreAsentamiento}, Estado {Model.Estado}";
+                            string direccion = $"Direccion {Model.direccion}";
                         }
                             <p class="card-text"><strong>Dirección:</strong> @direccion</p>
                           
@@ -43,14 +43,14 @@
                             <h5 class="mb-0">Saldo a Pagar</h5>
                         </div>
                         <div class="card-body text-center">
-                            <p class="fs-4 text-success"><strong>@Model.Total.ToString("C")</strong></p>
+                            <p class="fs-4 text-success"><strong>@Model.total.ToString("C")</strong></p>
 
                             <!-- Botón de pago, solo si hay saldo positivo -->
-                        @if (Model.Total > 0)
+                        @if (Model.total > 0)
                         {
                                     <form method="post" asp-action="Pago" asp-controller="ConsultaSaldoUsuario">
-                                        <input type="hidden" name="cuenta" value="@Model.Cuenta" />
-                                        <input type="hidden" name="monto" value="@Model.Total" />
+                                        <input type="hidden" name="cuenta" value="@Model.cuenta" />
+                                        <input type="hidden" name="monto" value="@Model.total" />
                                         <button type="submit" class="btn btn-success">Pagar</button>
                                     </form>
                         }

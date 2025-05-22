@@ -21,6 +21,8 @@ namespace AQUA_CORE.Controllers.RH
         private readonly IRepositorioCursos _repositorioCursos;
         private readonly IRepositorioReferencias _repositorioReferencias;
         private readonly IRepositorioDocumentos _repositorioDocumentos;
+        private readonly IRepositorioGestionPuestos _repositoriogpuestos;
+
 
         public CurriculoController(
             IRespositorioDatosEmpresa repositorioempresa,
@@ -29,7 +31,8 @@ namespace AQUA_CORE.Controllers.RH
             IRepositorioEstudios repositorioEstudio,
             IRepositorioCursos repositorioCurso,
             IRepositorioReferencias repositorioReferencia,
-            IRepositorioDocumentos repositorioDocumentos)
+            IRepositorioDocumentos repositorioDocumentos,
+            IRepositorioGestionPuestos repositoriogpuestos)
         {
             _repositorioempresa = repositorioempresa;
             _repositorioEmpleado = repositorioempleado;
@@ -38,6 +41,7 @@ namespace AQUA_CORE.Controllers.RH
             _repositorioCursos = repositorioCurso;
             _repositorioReferencias = repositorioReferencia;
             _repositorioDocumentos = repositorioDocumentos;
+            _repositoriogpuestos = repositoriogpuestos;
         }
 
         [HttpGet("GenerarPDF")]
@@ -49,6 +53,7 @@ namespace AQUA_CORE.Controllers.RH
             var cursos = await _repositorioCursos.ObtenerListado(id_empleado);
             var referencias = await _repositorioReferencias.ObtenerListado(id_empleado);
             var documentos = await _repositorioDocumentos.ObtenerListado(id_empleado);
+            var gestionpuesto = await _repositoriogpuestos.VObtenerListadoEmp(id_empleado); ;
 
             using var ms = new MemoryStream();
             var writer = new PdfWriter(ms);
@@ -78,7 +83,22 @@ namespace AQUA_CORE.Controllers.RH
                 document.Add(new Paragraph($"Periodo: {est.fecha_inicio:dd/MM/yyyy} a {est.fecha_fin:dd/MM/yyyy} - Titulado: {(est.titulado ? "Sí" : "No")}").SetFont(fontNormal));
             }
             document.Add(new Paragraph(" "));
+            // Gestion de puestos
+            document.Add(new Paragraph("PUESTOS ASIGNADOS").SetFont(fontBold).SetFontSize(14));
+            foreach (var gpuesto in gestionpuesto)
+            {
+                var fechaFinalTexto = gpuesto.fecha_final.HasValue
+                ? gpuesto.fecha_final.Value.ToString("dd/MM/yyyy")
+                : "Actual";
 
+                var observacionTexto = string.IsNullOrWhiteSpace(gpuesto.observacion)
+                    ? "Ninguna"
+                    : gpuesto.observacion;
+
+                document.Add(new Paragraph($"{gpuesto.nom_puesto} - {gpuesto.NombreDepartamento} ({gpuesto.fecha_asignacion:dd/MM/yyyy} a {fechaFinalTexto})").SetFont(fontNormal));
+                document.Add(new Paragraph($"Descripción: {observacionTexto}").SetFont(fontNormal));
+            }
+            document.Add(new Paragraph(" "));
             // Experiencia
             document.Add(new Paragraph("EXPERIENCIA LABORAL").SetFont(fontBold).SetFontSize(14));
             foreach (var exp in experiencias)

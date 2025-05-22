@@ -10,7 +10,7 @@
 
 
     <link rel="stylesheet" href="~/Estilos/plugins/fontawesome-free/css/all.min.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Estilos/Plugins/fontawesome-free/css/fontawesome.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/plugins/fontawesome-free/css/fontawesome.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Estilos/Bootstrap/bootstrap.css" asp-append-version="true" />
 
     <link rel="stylesheet" href="~/Estilos/plugins/overlayScrollbars/css/OverlayScrollbars.min.css" asp-append-version="true" />
@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="~/Estilos/plugins/summernote/summernote-bs4.min.css" asp-append-version="true" />
 
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
-    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" asp-append-version="true" />
+    <link href="~/Estilos/vigma/vigma.css" rel="stylesheet" asp-append-version="true" />
 </head>
 <body>
 
@@ -43,29 +43,14 @@
                             <a class="nav-link" href="@Url.Action("Avisos")">Avisos</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Captura Masiva")">Captura Masiva</a>
+                            <a class="nav-link" href="@Url.Action("Lecturas")">Lecturas Individuales</a>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Captura Individual")">Captura Individual</a>
+                            <a class="nav-link" href="@Url.Action("Cierre de Mes")">Calculo</a>
                         </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" asp-controller="Facturacion" asp-action="ModificarLectura" role="button">
-                                Modificar Lecturas
-                            </a>
-                            @* <a class="nav-link dropdown-toggle" href="~/SolicitudesController/Index" class="custom-btn btn-10">Solicitudes</a> *@
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Eliminar Lectura")">Eliminar Lectura</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Calculo")">Calculo</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Reportes")">Reportes</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Create", "Facturacion")">Lectura</a>
-                        </li>
+                     
+                       
 
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="repor" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -78,7 +63,7 @@
                             </ul>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Actualizar Saldos")">Actualizar Saldos</a>
+                            <a class="nav-link" href="@Url.Action("Actualizar Saldos")">Verifica Cierre</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="@Url.Action("Dashboard")">Dashboard</a>
