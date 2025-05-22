@@ -566,15 +566,16 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 Table tablaSolicitud = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
                 tablaSolicitud.SetMarginTop(20f);
                 Paragraph paragraph = new Paragraph()
-                    .Add(new Text("Tipo de Usuario: ").SetBold().SetFontSize(fontSize: 6))
-                    .Add(new Text(tipousuario.Descripcion))
-                    .Add(new Text("          "))
-                    .Add(new Text("Tipo de Contrato: ").SetBold().SetFontSize(fontSize: 6))
-                    .Add(new Text(tipocontrtao.Descripcion))
-                    .Add(new Text("          "))
-                    .Add(new Text("Estado del Predio: ").SetBold().SetFontSize(fontSize: 6))
-                    .Add(new Text(estadopredio.Descripcion))
-                    .Add(new Text("\n"));
+                .Add(new Text("Tipo de Usuario: ").SetBold().SetFontSize(6))
+                     .Add(new Text(tipousuario?.Descripcion ?? "N/A"))
+                  .Add(new Text("          "))
+                  .Add(new Text("Tipo de Contrato: ").SetBold().SetFontSize(6))
+                 .Add(new Text(tipocontrtao?.Descripcion ?? "N/A")) // si el nombre correcto es tipocontrato, corrígelo aquí
+               .Add(new Text("          "))
+                   .Add(new Text("Estado del Predio: ").SetBold().SetFontSize(6))
+               .Add(new Text(estadopredio?.Descripcion ?? "N/A"))
+               .Add(new Text("\n"));
+
 
                 tablaSolicitud.AddCell(new Cell().Add(paragraph).SetFontSize(fontSize: 6).SetBorder(Border.NO_BORDER));
                 tablaSolicitud.AddCell(new Cell().Add(
@@ -700,13 +701,14 @@ namespace AQUA_CORE.Controllers.Solicitudes
                     .SetBorder(Border.NO_BORDER));
 
                 segundaTabla.AddCell(new Cell().Add(
-                    new Paragraph()
-                        .Add(new Text("Municipio: ").SetBold())
-                        .Add(new Text(municipio.Descripcion))
-                    )
-                    .SetFont(font)
-                    .SetFontSize(fontSize: 6)
-                    .SetBorder(Border.NO_BORDER));
+                  new Paragraph()
+                .Add(new Text("Municipio: ").SetBold())
+                  .Add(new Text(municipio?.Descripcion ?? "N/A"))
+                         )
+                     .SetFont(font)
+                .SetFontSize(fontSize: 6)
+                .SetBorder(Border.NO_BORDER));
+
 
                 segundaTabla.AddCell(new Cell().Add(
                     new Paragraph()
