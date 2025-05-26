@@ -209,7 +209,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 solicitud.NoInt = "S/N";
             }
 
-            await _repositorioSolicitud.CrearAsync(solicitud);
+             await _repositorioSolicitud.CrearAsync(solicitud);
 
             return RedirectToAction("Index");
         }
