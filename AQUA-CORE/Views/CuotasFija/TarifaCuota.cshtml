@@ -13,6 +13,8 @@
         <div class="card-mt">
             <div class="card-header">Cuotas Fijas</div>
             <div class="card-body">
+                <h4>Tipo de servicio: @ViewBag.TipoUsuario</h4>
+
 
                 <p>
                     
@@ -32,6 +34,7 @@
                                     Cuota
                                 </th>
                                 <th></th>
+
                             </tr>
                         </thead>
                         <tbody>
@@ -50,9 +53,19 @@
                                     </td>
 
                                 </tr>
+
+                             
+
                             }
+                         
                         </tbody>
                     </table>
+                    <a asp-action="Editar" asp-controller="Tarifa"
+                     
+                       class="btn btn-outline-secondary">
+                        Regresar a la lista
+                    </a>
+
                 </div>
             </div>
         </div>

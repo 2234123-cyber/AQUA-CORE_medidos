@@ -33,11 +33,17 @@
                             <span asp-validation-for="cuota" class="text-danger"></span>
                         </div>
 
-                        <br>
+                        
+                       
+
                         <div class="form-group" style="margin-bottom: 15px;">
                             <input type="submit" value="Guardar" class="btn btn-primary" />
-                            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
-                        </div>
+                            <a asp-action="Alcantarillado"
+                               asp-route-id="@Model.Id"
+                               asp-route-tipoServicio="@Model.tipo_servicio"
+                               class="btn btn-outline-secondary">
+                                Regresar a la lista
+                            </a>
                     </form>
                 </div>
             </div>
