@@ -40,14 +40,14 @@
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Avisos")">Avisos</a>
+                            <a class="nav-link" href="@Url.Action("FacturacionA/Avisos")">Avisos</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Lecturas")">Lecturas Individuales</a>
+                            <a class="nav-link" href="@Url.Action("FacturacionA/Lecturas")">Lecturas Individuales</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Cierre de Mes")">Calculo</a>
+                            <a class="nav-link" href="@Url.Action("FacturacionA/Verifica")">Calculo</a>
                         </li>
                      
                        
@@ -57,16 +57,21 @@
                                 Reportes
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">calculo</a></li>
-                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Lista deudores</a></li>
-                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Antiguedad Saldos</a></li>
+                                <li><a class="dropdown-item" asp-controller="FacturacionA" asp-action="ReporteCalculo">calculo</a></li>
+                                <li><a class="dropdown-item" asp-controller="FacturacionA" asp-action="ListaDeudores">Lista deudores</a></li>
+                                <li><a class="dropdown-item" asp-controller="FacturacionA" asp-action="AntiguedadSaldos">Antiguedad Saldos</a></li>
+                                <li><a class="dropdown-item" asp-controller="FacturacionA" asp-action="CarteraRuta">Cartera Vencida Ruta</a></li>
+                                <li><a class="dropdown-item" asp-controller="FacturacionA" asp-action="CarteraComunidades">Cartera Vencida Comunidades</a></li>
+
                             </ul>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Actualizar Saldos")">Verifica Cierre</a>
+                            <a class="nav-link" href="@Url.Action("Cierre", "FacturacionA")">Cierre Fijos</a>
                         </li>
+
+                        
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Dashboard")">Dashboard</a>
+                            <a class="nav-link" href="@Url.Action("FacturacionA/Dashboard")">Dashboard</a>
                         </li>
                     </ul>
                     </ul>
@@ -158,8 +163,13 @@
             integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8"
             crossorigin="anonymous"></script>
     <link rel="stylesheet" href="~/Estilos/plugins/jquery/jquery.js" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Estilos/plugins/jquery-ui/jquery-ui.min.js" asp-append-version="true" />
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"></script>
+
+ 
+    
     <link rel="stylesheet" href="~/Estilos/plugins/chart.js/Chart.min.js" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/plugins/jquery-ui/jquery-ui.min.js" asp-append-version="true" />
     <link rel="stylesheet" href="~/Estilos/plugins/sparklines/sparkline.js" asp-append-version="true" />
     <link rel="stylesheet" href="~/Estilos/plugins/jquery-knob/jquery.knob.min.js" asp-append-version="true" />
     <link rel="stylesheet" href="~/Estilos/plugins/moment/moment.min.js" asp-append-version="true" />

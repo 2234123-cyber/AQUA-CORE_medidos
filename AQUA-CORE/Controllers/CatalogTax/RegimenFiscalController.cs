@@ -90,10 +90,7 @@ namespace AQUA_CORE.Controllers
 
         public async Task<IActionResult> Edit(int id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            
 
 
             var ruta = await _repositorioregimenfiscal.ObtenerDetalleAsync(id);

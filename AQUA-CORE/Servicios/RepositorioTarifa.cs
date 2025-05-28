@@ -11,6 +11,8 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(CTarifa objTarifa);
         Task<IEnumerable<CTarifa>> ObtenerListadoAsync();
         Task<IEnumerable<VTarifa>> ObtenerListadoVAsync();
+        Task<IEnumerable<VTarifa>> ObtenerListadoSolofijasVAsync();
+
         Task<CTarifa> ObtenerDetalleAsync(int id);
         Task<VTarifa> ObtenerDetalleVAsync(int tarifaId);
         Task ModificarAsync(CTarifa objTarifa);
@@ -125,6 +127,53 @@ namespace AQUA_CORE.Servicios
                 {
                     await connection.OpenAsync();
                     string query = "SELECT * FROM vtarifas";
+
+                    using (var command = new MySqlCommand(query, connection))
+                    {
+                        using (var reader = await command.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                listado.Add(new VTarifa
+                                {
+                                    TarifaId = reader.GetInt32("TarifaId"),
+                                    DescripcionTarifa = reader.GetString("DescripcionTarifa"),
+                                    TipoTarifa = reader.GetString("TipoTarifa"),
+                                    TipoUsuario = reader.GetString("TipoUsuario"),
+                                    CobroAlcantarillado = reader.GetBoolean("CobroAlcantarillado"),
+                                    ModoCobroAlcantarillado = reader["ModoCobroAlcantarillado"] as string,
+                                    CobroSaneamiento = reader.GetBoolean("CobroSaneamiento"),
+                                    ModoCobroSaneamiento = reader["ModoCobroSaneamiento"] as string,
+                                    CobroRecargo = reader.GetBoolean("CobroRecargo"),
+                                    AlertaDeCaptura = reader.GetInt32("AlertaDeCaptura"),
+                                    IVAAlConsumo = reader.GetBoolean("IVAAlConsumo"),
+                                    IVAAlcantarillado = reader.GetBoolean("IVAAlcantarillado"),
+                                    IVAASaneamiento = reader.GetBoolean("IVAASaneamiento"),
+                                    ConMemoria = reader.GetInt32("ConMemoria")
+                                });
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el listado de la vista vtarifas: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        public async Task<IEnumerable<VTarifa>> ObtenerListadoSolofijasVAsync()
+        {
+            var listado = new List<VTarifa>();
+
+            try
+            {
+                using (var connection = new MySqlConnection(_connectionString))
+                {
+                    await connection.OpenAsync();
+                    string query = "SELECT * FROM vtarifas where TipoTarifa='Fijo' and Tarifa_id>0";
 
                     using (var command = new MySqlCommand(query, connection))
                     {

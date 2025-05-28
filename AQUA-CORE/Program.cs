@@ -19,6 +19,7 @@ using AQUA_CORE.Servicios.Comercial;
 using AQUA_CORE.Servicio.Lecturas;
 using AQUA_CORE.Servicios.RH;
 using AQUA_CORE.Repositories;
+using AQUA_CORE.Servicios.Facturacion;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -165,6 +166,10 @@ builder.Services.AddTransient<IRepositorioEvaluador, RepositorioEvaluador>();
 
 //COBRANZA
 builder.Services.AddTransient<IRepositorioClientesCxc, RepositorioClientesCxc>();
+
+// facturacion
+builder.Services.AddScoped<IRepositorioCierreFijo, RepositorioCierreFijo>();
+builder.Services.AddScoped<IRepositorioCierres, RepositorioCierres>();
 
 
 

@@ -26,5 +26,9 @@ namespace AQUA_CORE.Models.Padron
         [Required]
         [StringLength(50)]
         public string tipo_servicio { get; set; } // Puede ser 'Alcantarillado', 'Saneamiento' o 'Tarifa Fija'
+
+        [Required]
+        [StringLength(50)]
+        public string tipo_cobro { get; set; } // Puede ser 'Fijo', 'Prcentaje'
     }
 }
