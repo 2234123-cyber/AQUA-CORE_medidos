@@ -14,6 +14,7 @@ using iText.Kernel.Pdf.Canvas.Wmf;
 using AQUA_CORE.Models.solicitudes;
 using Microsoft.EntityFrameworkCore.SqlServer.Scaffolding.Internal;
 using AQUA_CORE.Helpers;
+using System.Reflection.PortableExecutable;
 
 
 namespace AQUA_CORE.Servicios.solicitudes
@@ -737,78 +738,77 @@ namespace AQUA_CORE.Servicios.solicitudes
         {
             try
             {
+                ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+
                 using (var package = new ExcelPackage())
                 {
-                    var worksheet = package.Workbook.Worksheets.Add("Catalogo Solicitudes");
+                    var worksheet = package.Workbook.Worksheets.Add("Catálogo Solicitudes");
                     string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
 
-                    // Establecer el título
-                    worksheet.Cells["A1:G1"].Merge = true;
+                    // Título
+                    worksheet.Cells["A1:P1"].Merge = true;
                     worksheet.Cells["A1"].Value = "Listado de Solicitudes";
                     worksheet.Cells["A1"].Style.Font.Bold = true;
                     worksheet.Cells["A1"].Style.Font.Size = 14;
                     worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-                    worksheet.Cells["A1"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
-                    worksheet.Cells["A1"].Style.Border.Top.Style = ExcelBorderStyle.Thin;
-                    worksheet.Cells["A1"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
 
-                    // Establecer la fecha
-                    worksheet.Cells["A2:G2"].Merge = true;
+                    // Fecha
+                    worksheet.Cells["A2:P2"].Merge = true;
                     worksheet.Cells["A2"].Value = fechaActual;
                     worksheet.Cells["A2"].Style.Font.Bold = true;
                     worksheet.Cells["A2"].Style.Font.Size = 10;
                     worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-                    worksheet.Cells["A2"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
-                    worksheet.Cells["A2"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
 
-                    // Establecer el nombre de la organización
-                    worksheet.Cells["A3:G3"].Merge = true;
+                    // Empresa
+                    worksheet.Cells["A3:P3"].Merge = true;
                     worksheet.Cells["A3"].Value = nombreEmpresa;
                     worksheet.Cells["A3"].Style.Font.Bold = true;
                     worksheet.Cells["A3"].Style.Font.Size = 10;
                     worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-                    worksheet.Cells["A3"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
-                    worksheet.Cells["A3"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
 
-                    // Encabezados de columnas
-                    worksheet.Cells[5, 1].Value = "ID";
-                    worksheet.Cells[5, 2].Value = "Solicitado Por";
-                    worksheet.Cells[5, 3].Value = "RFC";
-                    worksheet.Cells[5, 4].Value = "Calle";
-                    worksheet.Cells[5, 5].Value = "Colonia";
-                    worksheet.Cells[5, 6].Value = "Municipio";
-                    worksheet.Cells[5, 7].Value = "CP";
-
-                    // Establecer estilo para el encabezado
-                    using (var range = worksheet.Cells["A5:G5"])
+                    // Encabezados
+                    string[] headers = new string[]
                     {
-                        range.Style.Font.Bold = true;
-                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
-                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
-                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-                        range.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
-                        range.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                "ID Solicitud", "Solicitado Por", "Parentesco", "Referencias", "Fecha",
+                "Fecha Compromiso", "Nombre del Propietario", "No.Ext", "No.Int", "Código Postal",
+                "Status", "Teléfono 1", "Teléfono 2", "RFC", "Latitud", "Longitud"
+                    };
+
+                    for (int i = 0; i < headers.Length; i++)
+                    {
+                        worksheet.Cells[5, i + 1].Value = headers[i];
+                        worksheet.Cells[5, i + 1].Style.Font.Bold = true;
+                        worksheet.Cells[5, i + 1].Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        worksheet.Cells[5, i + 1].Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        worksheet.Cells[5, i + 1].Style.Border.BorderAround(ExcelBorderStyle.Thin);
+                        worksheet.Cells[5, i + 1].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
                     }
 
-                    // Rellenar la hoja de trabajo con los datos de las solicitudes
+                    // Datos
                     int row = 6;
                     foreach (var solicitud in solicitudes)
                     {
                         worksheet.Cells[row, 1].Value = solicitud.IDSolicitud;
                         worksheet.Cells[row, 2].Value = solicitud.solicitadopor;
-                        worksheet.Cells[row, 3].Value = solicitud.RFC;
-                        worksheet.Cells[row, 4].Value = solicitud.id_calle;
-                        worksheet.Cells[row, 5].Value = solicitud.IDColonia;
-                        worksheet.Cells[row, 6].Value = solicitud.IDMunicipio;
-                        worksheet.Cells[row, 7].Value = solicitud.CP;
-
+                        worksheet.Cells[row, 3].Value = solicitud.parentesco;
+                        worksheet.Cells[row, 4].Value = solicitud.Referencias;
+                        worksheet.Cells[row, 5].Value = solicitud.Fecha.ToString("dd/MM/yyyy");
+                        worksheet.Cells[row, 6].Value = solicitud.FechaCompromiso.ToString("dd/MM/yyyy");
+                        worksheet.Cells[row, 7].Value = solicitud.NombrePropietario;
+                        worksheet.Cells[row, 8].Value = solicitud.NoExt;
+                        worksheet.Cells[row, 9].Value = solicitud.NoInt;
+                        worksheet.Cells[row, 10].Value = solicitud.CP;
+                        worksheet.Cells[row, 11].Value = solicitud.Status;
+                        worksheet.Cells[row, 12].Value = solicitud.Telefonouno;
+                        worksheet.Cells[row, 13].Value = solicitud.Telefonodos;
+                        worksheet.Cells[row, 14].Value = solicitud.RFC;
+                        worksheet.Cells[row, 15].Value = solicitud.latitud;
+                        worksheet.Cells[row, 16].Value = solicitud.longitud;
                         row++;
                     }
 
-                    // Ajustar el tamaño de las columnas
                     worksheet.Cells.AutoFitColumns();
 
-                    // Guardar el paquete Excel en un flujo de memoria
                     var stream = new MemoryStream();
                     package.SaveAs(stream);
                     stream.Position = 0;
