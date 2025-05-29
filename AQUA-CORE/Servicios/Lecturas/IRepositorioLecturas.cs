@@ -1,6 +1,7 @@
 ﻿using AQUA_CORE.Helpers;
 using AQUA_CORE.Models;
 using AQUA_CORE.Models.Lecturas;
+using AQUA_CORE.Models.Padron;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -738,6 +739,38 @@ WHERE Id = @Id";
 
             return resultado;
         }
+        public async Task<IEnumerable<Usuario>> ObtenerUsuariosPorRegionYRutaAsync(int IDRegion, int IDRuta)
+        {
+            var resultado = new List<Usuario>();
+
+            using var connection = new MySqlConnection(connectionString);
+            await connection.OpenAsync();
+
+            string query = @"
+SELECT * 
+FROM usuario 
+WHERE IDRegion = @IDRegion AND IDRuta = @IDRuta
+ORDER BY Nombre;";
+
+            using var command = new MySqlCommand(query, connection);
+            command.Parameters.AddWithValue("@IDRegion", IDRegion);
+            command.Parameters.AddWithValue("@IDRuta", IDRuta);
+
+            using var reader = await command.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+            {
+                resultado.Add(new Usuario
+                {
+                    IDRegion = reader.GetIntOrDefault("IDRegion"),
+                    IDRuta = reader.GetIntOrDefault("IDRuta"),
+                    // Agrega aquí otros campos necesarios
+                });
+            }
+
+            return resultado;
+        }
+
+
 
     }
 
