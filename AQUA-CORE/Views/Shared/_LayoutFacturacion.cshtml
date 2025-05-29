@@ -42,8 +42,18 @@
                         <li class="nav-item">
                             <a class="nav-link" href="@Url.Action("FacturacionA/Avisos")">Avisos</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("FacturacionA/LecturasM")">Captura Masiva</a>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="repor" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Captura Masivas
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" asp-controller="CapturamasivaA" asp-action="ReporteCalculo">Reportes</a></li>
+                                <li><a class="dropdown-item" asp-controller="CapturamasivaA" asp-action="ListaDeudores">Toma de lecturas</a></li>
+                                <li><a class="dropdown-item" asp-controller="CapturamasivaA" asp-action="AntiguedadSaldos">Capturar</a></li>
+                                <li><a class="dropdown-item" asp-controller="CapturamasivaA" asp-action="CarteraRuta">Verificar</a></li>
+                                <li><a class="dropdown-item" asp-controller="CapturamasivaA" asp-action="CarteraComunidades">Actualizar</a></li>
+                                <li><a class="dropdown-item" asp-controller="CapturamasivaA" asp-action="CarteraComunidades">Montos</a></li>
+                            </ul>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="@Url.Action("FacturacionA/LecturasI")">Lecturas Individuales</a>
