@@ -32,7 +32,7 @@ namespace AQUA_CORE.Servicio.Lecturas
         Task<bool> ActualizarLecturalleonAsync(lecturas objLectura);
         Task<int?> ObtenerCuentaActualAsync(int cuentaAnterior);
 
-        Task GenerarLecturasMasivasAsync(int mes, int anio, int region, int ruta);
+        Task GenerarLecturasMasivasAsync(int mes, int anio, int region, int ruta, int Idlecturista  );
         Task<IEnumerable<lecturas>> ObtenerLecturasPorPeriodoAsync(int mes, int anio, int region, int ruta);
 
     }
@@ -664,7 +664,7 @@ WHERE Id = @Id";
 
 
 
-        public async Task GenerarLecturasMasivasAsync(int mes, int anio, int region, int ruta)
+        public async Task GenerarLecturasMasivasAsync(int mes, int anio, int region, int ruta, int IDlecturista)
         {
             try
             {
@@ -680,6 +680,7 @@ WHERE Id = @Id";
                 command.Parameters.AddWithValue("@p_anio", anio);
                 command.Parameters.AddWithValue("@p_region", region);
                 command.Parameters.AddWithValue("@p_ruta", ruta);
+                command.Parameters.AddWithValue("@p_Idlecturista", IDlecturista);
 
                 await command.ExecuteNonQueryAsync();
             }

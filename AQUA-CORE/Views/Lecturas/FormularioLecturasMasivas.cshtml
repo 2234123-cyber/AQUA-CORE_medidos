@@ -17,19 +17,19 @@
 
         <div class="col-md-2">
             <label asp-for="Anio" class="form-label">Año</label>
-            <input asp-for="Anio" type="number" class="form-control" placeholder="2025" />
+            <input asp-for="Anio" type="number" class="form-control" value="2025" placeholder="2025" required />
         </div>
 
         <div class="col-md-3">
             <label asp-for="Region" class="form-label">Región</label>
-            <select asp-for="Region" class="form-select" asp-items="ViewBag.Regiones">
+            <select asp-for="Region" id="Region" class="form-select" asp-items="ViewBag.Regiones">
                 <option value="">-- Selecciona --</option>
             </select>
         </div>
 
         <div class="col-md-3">
             <label asp-for="Ruta" class="form-label">Ruta</label>
-            <select asp-for="Ruta" class="form-select" asp-items="ViewBag.Rutas">
+            <select asp-for="Ruta" id="Ruta"  class="form-select" asp-items="ViewBag.Rutas">
                 <option value="">-- Selecciona --</option>
             </select>
         </div>
@@ -53,4 +53,38 @@
         <div class="alert alert-warning mt-4">@TempData["Mensaje"]</div>
     }
 </div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+<script>
+    $(document).ready(function () {
+        $('#Region').change(function () {
+            alert("entre a la funcion");
+            var idregion = $(this).val();
+            if (idregion) {
+                $.ajax({
+                    url: '@Url.Action("Rutasxregion", "Solicitudes")',
+                    type: 'GET',
+                    data: { idregion: idregion },
+                    success: function (data) {
+                        console.log(data);
+                        rutasData = data;
+                        var rutaSelect = $('#Ruta');
+                        rutaSelect.empty();
+                        rutaSelect.append('<option value="">Seleccione el tipo de Ruta</option>');
+                        $.each(data, function (index, item) {
+                            rutaSelect.append('<option value="' + item.id_ruta + '" data-claveruta="' + item.claveruta + '">' + item.ruta + '</option>');
+                        });
+                    },
+                    error: function () {
+                        alert("Error al cargar las rutas");
+                    }
+                });
+            } else {
+                $('#id_ruta').empty().append('<option value="">Seleccione el tipo de Ruta</option>');
+            }
+        });
+    });
+</script>
+
 

@@ -1,4 +1,4 @@
-﻿namespace AQUA_CORE.ViewsModels.Facturacion
+﻿namespace AQUA_CORE.ViewModels.Facturacion
 {
     public class FiltroLecturasMasivasViewModel
     {
