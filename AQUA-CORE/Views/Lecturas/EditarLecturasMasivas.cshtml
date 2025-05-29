@@ -1,0 +1,111 @@
+﻿@model List<AQUA_CORE.Models.Lecturas.lecturas>
+@{
+    ViewData["Title"] = "Editar Lecturas Masivas";
+    Layout = "_LayoutFacturacion";
+}
+
+<h2>Lecturas Masivas - @ViewBag.Mes/@ViewBag.Anio</h2>
+
+<form asp-action="GuardarCambiosMasivos" method="post">
+    <input type="hidden" name="mes" value="@ViewBag.Mes" />
+    <input type="hidden" name="anio" value="@ViewBag.Anio" />
+    <input type="hidden" name="region" value="@ViewBag.Region" />
+    <input type="hidden" name="ruta" value="@ViewBag.Ruta" />
+
+    <table class="table table-bordered table-sm" id="tablaLecturas">
+        <thead class="table-light">
+            <tr>
+                <th>Cuenta</th>
+                <th>Nombre</th>
+                <th>Lectura anterior</th>
+                <th>Lectura actual</th>
+                <th>Consumo m³</th>
+                <th>Situación Padrón</th>
+                <th>Situación Hidrómetro</th>
+                <th>Situación Medición</th>
+                <th>Observación</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <tr>
+                    <td>
+                        @Model[i].Cuenta
+                        <input type="hidden" name="lecturas[@i].Id" value="@Model[i].Id" />
+                        <input type="hidden" name="lecturas[@i].Cuenta" value="@Model[i].Cuenta" />
+                    </td>
+                    <td>@Model[i].Comunidad</td>
+                    <td>
+                        <input type="number" class="form-control" readonly value="@Model[i].Lectura_anterior"
+                               name="lecturas[@i].Lectura_anterior" />
+                    </td>
+                    <td>
+                        <input type="number" class="form-control lectura-actual"
+                               name="lecturas[@i].Lectura_actual"
+                               value="@Model[i].Lectura_actual"
+                               data-index="@i" />
+                    </td>
+                    <td>
+                        <input type="number" class="form-control consumo"
+                               name="lecturas[@i].Consumom3"
+                               value="@Model[i].Consumom3"
+                               readonly />
+                    </td>
+                    <td>
+                        <select class="form-control" name="lecturas[@i].SituacionPadron">
+                            <option value="">--</option>
+                            <option value="A">Casa cerrada</option>
+                            <option value="D">Servicio cancelado</option>
+                            <option value="F">Casa deshabitada</option>
+                            <option value="I">Toma no localizada</option>
+                            <!-- Agrega todas las letras válidas tipo Padrón -->
+                        </select>
+                    </td>
+                    <td>
+                        <select class="form-control" name="lecturas[@i].SituacionHidrometro">
+                            <option value="">--</option>
+                            <option value="B">Números ilegibles</option>
+                            <option value="C">Medidor trabado</option>
+                            <option value="E">Retiraron el medidor</option>
+                            <option value="G">Medidor descompuesto</option>
+                            <!-- Agrega todas las letras válidas tipo Hidrómetro -->
+                        </select>
+                    </td>
+                    <td>
+                        <select class="form-control" name="lecturas[@i].SituacionMedicion">
+                            <option value="">--</option>
+                            <option value="P">No se tomó lectura</option>
+                            <option value="Q">Se negó el usuario</option>
+                            <option value="R">Lectura disparada</option>
+                            <option value="S">Lectura promediada</option>
+                            <!-- Agrega todas las letras válidas tipo Medición -->
+                        </select>
+                    </td>
+                    <td>
+                        <input type="text" class="form-control" name="lecturas[@i].Observacion" value="@Model[i].Observacion" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="mt-3">
+        <button type="submit" class="btn btn-success">Guardar Cambios</button>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll(".lectura-actual").forEach(input => {
+            input.addEventListener("input", function () {
+                const index = this.dataset.index;
+                const anterior = parseFloat(document.getElementsByName(`lecturas[${index}].Lectura_anterior`)[0].value);
+                const actual = parseFloat(this.value);
+                const consumoInput = document.getElementsByName(`lecturas[${index}].Consumom3`)[0];
+                const consumo = isNaN(actual - anterior) ? 0 : Math.max(actual - anterior, 0);
+                consumoInput.value = consumo;
+            });
+        });
+    </script>
+}

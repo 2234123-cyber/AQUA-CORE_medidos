@@ -39,5 +39,12 @@ namespace AQUA_CORE.Helpers
         /// </summary>
         public static DateTime GetDateTimeOrDefault(this IDataRecord reader, string fieldName)
             => reader.GetValueOrDefault<DateTime>(fieldName);
+
+        public static int GetIntOrDefault(this IDataRecord reader, string fieldName)
+    => reader.GetValueOrDefault<int>(fieldName);
+
+        public static decimal GetDecimalOrDefault(this IDataRecord reader, string fieldName)
+            => reader.GetValueOrDefault<decimal>(fieldName);
+
     }
 }

@@ -1,4 +1,5 @@
-﻿using AQUA_CORE.Models;
+﻿using AQUA_CORE.Helpers;
+using AQUA_CORE.Models;
 using AQUA_CORE.Models.Lecturas;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
@@ -30,6 +31,10 @@ namespace AQUA_CORE.Servicio.Lecturas
         Task<bool> ActualizarLecturaAsync(lecturas objLectura);
         Task<bool> ActualizarLecturalleonAsync(lecturas objLectura);
         Task<int?> ObtenerCuentaActualAsync(int cuentaAnterior);
+
+        Task GenerarLecturasMasivasAsync(int mes, int anio, int region, int ruta);
+        Task<IEnumerable<lecturas>> ObtenerLecturasPorPeriodoAsync(int mes, int anio, int region, int ruta);
+
     }
 
     public class RepositorioLecturas : IRepositorioLecturas
@@ -656,6 +661,84 @@ WHERE Id = @Id";
                 return false;
             }
         }
+
+
+
+        public async Task GenerarLecturasMasivasAsync(int mes, int anio, int region, int ruta)
+        {
+            try
+            {
+                using var connection = new MySqlConnection(connectionString);
+                await connection.OpenAsync();
+
+                using var command = new MySqlCommand("GenerarLecturasMasivas", connection)
+                {
+                    CommandType = System.Data.CommandType.StoredProcedure
+                };
+
+                command.Parameters.AddWithValue("@p_mes", mes.ToString());
+                command.Parameters.AddWithValue("@p_anio", anio);
+                command.Parameters.AddWithValue("@p_region", region);
+                command.Parameters.AddWithValue("@p_ruta", ruta);
+
+                await command.ExecuteNonQueryAsync();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al ejecutar el procedimiento GenerarLecturasMasivas: {ex.Message}");
+                throw;
+            }
+        }
+
+
+
+
+        public async Task<IEnumerable<lecturas>> ObtenerLecturasPorPeriodoAsync(int mes, int anio, int region, int ruta)
+        {
+            var resultado = new List<lecturas>();
+
+            using var connection = new MySqlConnection(connectionString);
+            await connection.OpenAsync();
+
+            string query = @"
+        SELECT *
+        FROM lecturas
+        WHERE An_per = @anio AND Mes = @mes
+          AND IDRegion = @region AND IDRuta = @ruta
+        ORDER BY Cuenta";
+
+            using var command = new MySqlCommand(query, connection);
+            command.Parameters.AddWithValue("@anio", anio);
+            command.Parameters.AddWithValue("@mes", mes.ToString());
+            command.Parameters.AddWithValue("@region", region);
+            command.Parameters.AddWithValue("@ruta", ruta);
+
+            using var reader = await command.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+            {
+                resultado.Add(new lecturas
+                {
+                    Id = reader.GetIntOrDefault("Id"),
+                    Cuenta = reader.GetIntOrDefault("Cuenta"),
+                    Comunidad = reader.GetStringOrEmpty("Comunidad"),
+                    Colonia = reader.GetStringOrEmpty("Colonia"),
+                    Tarifa = reader.GetStringOrEmpty("Tarifa"),
+                    An_per = reader.GetIntOrDefault("An_per"),
+                    Mes = reader.GetStringOrEmpty("Mes"),
+                    Lectura_anterior = reader.GetIntOrDefault("Lectura_anterior"),
+                    Lectura_actual = reader.GetIntOrDefault("Lectura_actual"),
+                    Consumom3 = reader.GetIntOrDefault("Consumom3"),
+                    SituacionPadron = reader.GetStringOrEmpty("SituacionPadron"),
+                    SituacionHidrometro = reader.GetStringOrEmpty("SituacionHidrometro"),
+                    SituacionMedicion = reader.GetStringOrEmpty("SituacionMedicion"),
+                    Observacion = reader.GetStringOrEmpty("Observacion"),
+                    Monto = reader.GetDecimalOrDefault("Monto")
+                });
+            }
+
+            return resultado;
+        }
+
     }
 
 }

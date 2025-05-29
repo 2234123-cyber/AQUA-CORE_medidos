@@ -25,5 +25,9 @@
 
         public string? SituacionMedicion { get; set; }
         public decimal Monto { get; set; }
+
+        public string Observacion { get; set; }
+
+        public int IdLecturista { get; set; }
     }
 }
