@@ -15,6 +15,14 @@
             return Abreviaturas[mes - 1];
         }
 
+        public static string ObtenerAbreviaturaMes(int mes)
+        {
+            if (mes < 1 || mes > 12)
+                throw new ArgumentOutOfRangeException(nameof(mes), "Mes debe estar entre 1 y 12");
+
+            return Abreviaturas[mes - 1];
+        }
+
         public static byte ObtenerNumeroMes(string abreviatura)
         {
             if (string.IsNullOrWhiteSpace(abreviatura))

@@ -1,16 +1,19 @@
-﻿@model List<AQUA_CORE.Models.Lecturas.lecturas>
+﻿@model AQUA_CORE.ViewModels.Facturacion.LecturasMasivasInputViewModel
+
 @{
     ViewData["Title"] = "Editar Lecturas Masivas";
     Layout = "_LayoutFacturacion";
 }
 
-<h2>Lecturas Masivas - @ViewBag.Mes/@ViewBag.Anio</h2>
+<h2>Lecturas Masivas - @Model.Filtro.Mes/@Model.Filtro.Anio</h2>
+<form asp-action="EditarLecturasMasivas" method="post">
+    @Html.AntiForgeryToken()
 
-<form asp-action="GuardarCambiosMasivos" method="post">
-    <input type="hidden" name="mes" value="@ViewBag.Mes" />
-    <input type="hidden" name="anio" value="@ViewBag.Anio" />
-    <input type="hidden" name="region" value="@ViewBag.Region" />
-    <input type="hidden" name="ruta" value="@ViewBag.Ruta" />
+    <input type="hidden" name="filtro.mes" value="@Model.Filtro.Mes" />
+    <input type="hidden" name="filtro.anio" value="@Model.Filtro.Anio" />
+    <input type="hidden" name="filtro.region" value="@Model.Filtro.Region" />
+    <input type="hidden" name="filtro.ruta" value="@Model.Filtro.Ruta" />
+    <input type="hidden" name="filtro.idLecturista" value="@Model.Filtro.IdLecturista" />
 
     <table class="table table-bordered table-sm" id="tablaLecturas">
         <thead class="table-light">
@@ -27,63 +30,64 @@
             </tr>
         </thead>
         <tbody>
-            @for (int i = 0; i < Model.Count; i++)
+            @for (int i = 0; i < Model.Lecturas.Count; i++)
             {
                 <tr>
                     <td>
-                        @Model[i].Cuenta
-                        <input type="hidden" name="lecturas[@i].Id" value="@Model[i].Id" />
-                        <input type="hidden" name="lecturas[@i].Cuenta" value="@Model[i].Cuenta" />
+                        @Model.Lecturas[i].Cuenta
+                        <input type="hidden" name="Lecturas[@i].Id" value="@Model.Lecturas[i].Id" />
+                        <input type="hidden" name="Lecturas[@i].Cuenta" value="@Model.Lecturas[i].Cuenta" />
                     </td>
-                    <td>@Model[i].Comunidad</td>
+                    <td>@Model.Lecturas[i].Nombre</td>
+
                     <td>
-                        <input type="number" class="form-control" readonly value="@Model[i].Lectura_anterior"
-                               name="lecturas[@i].Lectura_anterior" />
+                        <input type="number" class="form-control" readonly
+                               name="Lecturas[@i].Lectura_anterior"
+                               value="@Model.Lecturas[i].Lectura_anterior" />
                     </td>
                     <td>
                         <input type="number" class="form-control lectura-actual"
-                               name="lecturas[@i].Lectura_actual"
-                               value="@Model[i].Lectura_actual"
+                               name="Lecturas[@i].Lectura_actual"
+                               value="@Model.Lecturas[i].Lectura_actual"
                                data-index="@i" />
                     </td>
                     <td>
                         <input type="number" class="form-control consumo"
-                               name="lecturas[@i].Consumom3"
-                               value="@Model[i].Consumom3"
+                               name="Lecturas[@i].Consumom3"
+                               value="@Model.Lecturas[i].Consumom3"
                                readonly />
                     </td>
                     <td>
-                        <select class="form-control" name="lecturas[@i].SituacionPadron">
+                        <select class="form-control" name="Lecturas[@i].SituacionPadron">
                             <option value="">--</option>
                             <option value="A">Casa cerrada</option>
                             <option value="D">Servicio cancelado</option>
                             <option value="F">Casa deshabitada</option>
                             <option value="I">Toma no localizada</option>
-                            <!-- Agrega todas las letras válidas tipo Padrón -->
                         </select>
                     </td>
                     <td>
-                        <select class="form-control" name="lecturas[@i].SituacionHidrometro">
+                        <select class="form-control" name="Lecturas[@i].SituacionHidrometro">
                             <option value="">--</option>
                             <option value="B">Números ilegibles</option>
                             <option value="C">Medidor trabado</option>
                             <option value="E">Retiraron el medidor</option>
                             <option value="G">Medidor descompuesto</option>
-                            <!-- Agrega todas las letras válidas tipo Hidrómetro -->
                         </select>
                     </td>
                     <td>
-                        <select class="form-control" name="lecturas[@i].SituacionMedicion">
+                        <select class="form-control" name="Lecturas[@i].SituacionMedicion">
                             <option value="">--</option>
                             <option value="P">No se tomó lectura</option>
                             <option value="Q">Se negó el usuario</option>
                             <option value="R">Lectura disparada</option>
                             <option value="S">Lectura promediada</option>
-                            <!-- Agrega todas las letras válidas tipo Medición -->
                         </select>
                     </td>
                     <td>
-                        <input type="text" class="form-control" name="lecturas[@i].Observacion" value="@Model[i].Observacion" />
+                        <input type="text" class="form-control"
+                               name="Lecturas[@i].Observacion"
+                               value="@Model.Lecturas[i].Observacion" />
                     </td>
                 </tr>
             }
@@ -100,9 +104,9 @@
         document.querySelectorAll(".lectura-actual").forEach(input => {
             input.addEventListener("input", function () {
                 const index = this.dataset.index;
-                const anterior = parseFloat(document.getElementsByName(`lecturas[${index}].Lectura_anterior`)[0].value);
+                const anterior = parseFloat(document.getElementsByName(`Lecturas[${index}].Lectura_anterior`)[0].value);
                 const actual = parseFloat(this.value);
-                const consumoInput = document.getElementsByName(`lecturas[${index}].Consumom3`)[0];
+                const consumoInput = document.getElementsByName(`Lecturas[${index}].Consumom3`)[0];
                 const consumo = isNaN(actual - anterior) ? 0 : Math.max(actual - anterior, 0);
                 consumoInput.value = consumo;
             });

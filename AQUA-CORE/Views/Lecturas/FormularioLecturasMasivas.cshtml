@@ -7,7 +7,7 @@
 <div class="card shadow-lg rounded-3 p-4 mb-4">
     <h3 class="mb-4 text-primary"><i class="bi bi-pencil-square me-2"></i> Generar Lecturas Masivas</h3>
 
-    <form asp-action="LecturasMasivas" method="get" class="row g-4">
+    <form asp-action="FormularioLecturasMasivas" method="post" class="row g-4">
         <div class="col-md-2">
             <label asp-for="Mes" class="form-label">Mes</label>
             <select asp-for="Mes" class="form-select" asp-items="ViewBag.Meses">
@@ -59,7 +59,7 @@
 <script>
     $(document).ready(function () {
         $('#Region').change(function () {
-            alert("entre a la funcion");
+           
             var idregion = $(this).val();
             if (idregion) {
                 $.ajax({
@@ -85,6 +85,27 @@
             }
         });
     });
+        $('form').on('submit', function (e) {
+        let isValid = true;
+        let mensaje = "";
+
+        const selects = ['#Mes', '#Anio', '#Region', '#Ruta', '#IdLecturista'];
+
+        selects.forEach(id => {
+            const value = $(id).val();
+            if (!value) {
+                isValid = false;
+                const label = $(`label[for="${id.replace('#', '')}"]`).text();
+                mensaje += `• Debes seleccionar ${label}\n`;
+            }
+        });
+
+        if (!isValid) {
+            alert("Faltan datos por completar:\n\n" + mensaje);
+            e.preventDefault();
+        }
+    });
+
 </script>
 
 
