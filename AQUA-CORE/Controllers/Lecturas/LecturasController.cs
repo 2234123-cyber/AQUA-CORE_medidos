@@ -9,6 +9,9 @@ using System.Threading.Tasks;
 using AQUA_CORE.Servicios;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using AQUA_CORE.Models;
+using AQUA_CORE.Helpers;
+using Org.BouncyCastle.Asn1.Ocsp;
+
 
 namespace AQUA_CORE.Controllers.Lecturas
 {
@@ -40,21 +43,7 @@ namespace AQUA_CORE.Controllers.Lecturas
             return View(lecturas);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> GuardarCambiosMasivos(List<lecturas> lecturas)
-        {
-            foreach (var lectura in lecturas)
-            {
-                await _repositorioLecturas.ActualizarLecturalleonAsync(lectura);
-            }
-
-            if (lecturas.Count > 0)
-            {
-                return RedirectToAction("ListarLecturas", new { id = lecturas.First().Cuenta });
-            }
-
-            return RedirectToAction("ListarLecturas");
-        }
+      
 
         public async Task<IActionResult> EliminarLectura(int id)
         {
@@ -68,55 +57,91 @@ namespace AQUA_CORE.Controllers.Lecturas
             return RedirectToAction("ListarLecturas", new { id = lectura.Cuenta });
         }
 
+        public async Task<IActionResult> FormularioLecturasMasivas()
+        {
+            var modelo = new FiltroLecturasMasivasViewModel
+            {
+                Anio = DateTime.Now.Year // ← Establece el año actual por defecto
+            };
+
+            // Meses
+            ViewBag.Meses = new SelectList(new[]
+            {
+        new { Value = "1", Text = "Enero" },
+        new { Value = "2", Text = "Febrero" },
+        new { Value = "3", Text = "Marzo" },
+        new { Value = "4", Text = "Abril" },
+        new { Value = "5", Text = "Mayo" },
+        new { Value = "6", Text = "Junio" },
+        new { Value = "7", Text = "Julio" },
+        new { Value = "8", Text = "Agosto" },
+        new { Value = "9", Text = "Septiembre" },
+        new { Value = "10", Text = "Octubre" },
+        new { Value = "11", Text = "Noviembre" },
+        new { Value = "12", Text = "Diciembre" }
+    }, "Value", "Text");
+
+            // Regiones
+            var regiones = await _repositorioRegion.ObtenerListado();
+            ViewBag.Regiones = regiones.Select(r => new SelectListItem
+            {
+                Value = r.idregion.ToString(),
+                Text = r.Region
+            }).ToList();
+
+            // Rutas vacías inicialmente
+
+            ViewBag.Rutas = new List<SelectListItem>();
+
+            // Lecturistas
+            var lecturistas = await _repositoriolecturistas.ObtenerListado();
+            ViewBag.Lecturistas = lecturistas.Select(l => new SelectListItem
+            {
+                Value = l.id.ToString(),
+                Text = l.NOMBRE
+            }).ToList();
+
+            return View("FormularioLecturasMasivas", modelo);
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> FormularioLecturasMasivas(FiltroLecturasMasivasViewModel modelo)
+        {
+
+            _repositorioLecturas.GenerarLecturasMasivasAsync(modelo);
+            return RedirectToAction("EditarLecturasMasivas",modelo); // Mostrará un formulario con dropdowns para región, ruta, mes, año
+        }
 
 
         [HttpGet]
-        public async Task<IActionResult> LecturasMasivas(int Mes, int Anio, int Region, int Ruta, int IdLecturista)
+        public async Task<IActionResult> EditarLecturasMasivas(FiltroLecturasMasivasViewModel modelo)
         {
-            FiltroLecturasMasivasViewModel m= new FiltroLecturasMasivasViewModel();
-            ViewBag.Lecturistas = await _repositoriolecturistas.ObtenerListado();
 
-            return View(); // Mostrará un formulario con dropdowns para región, ruta, mes, año
-        }
+            LecturasMasivasInputViewModel modelo2 = new LecturasMasivasInputViewModel();
+            var lecturas = await _repositorioLecturas.ObtenerLecturasPorPeriodoAsync(modelo.Mes, modelo.Anio, modelo.Region, modelo.Ruta);
+            modelo2.Lecturas = (List<lecturas>)lecturas;
 
-
-        [HttpGet]
-        public async Task<IActionResult> EditarLecturasMasivas(int mes, int anio, int region, int ruta, int? Idlecturista = null)
-        {
-            var lecturas = await _repositorioLecturas.ObtenerLecturasPorPeriodoAsync(mes, anio, region, ruta);
-            ViewBag.Mes = mes;
-            ViewBag.Anio = anio;
-            ViewBag.Region = region;
-            ViewBag.Ruta = ruta;
-            ViewBag.IdLecturista = Idlecturista;
-            ViewBag.Lecturistas = await _repositoriolecturistas.ObtenerListado();
-            return View(lecturas);
+            modelo2.Filtro = modelo; 
+           
+            return View(modelo2);
         }
 
         [HttpPost]
-        public async Task<IActionResult> GuardarCambiosMasivos(List<lecturas> lecturas, int mes, int anio, int region, int ruta, int idlecturista)
+        public async Task<IActionResult> EditarLecturasMasivas(LecturasMasivasInputViewModel modelo)
         {
-            foreach (var lectura in lecturas)
+            foreach (var lectura in modelo.Lecturas)
             {
-                lectura.IdLecturista = idlecturista;
-                await _repositorioLecturas.ActualizarLecturaAsync(lectura);
+                lectura.IdLecturista = modelo.Filtro.IdLecturista;
+                await _repositorioLecturas.ActualizadeMasivaAsync(lectura);
             }
 
             TempData["Mensaje"] = "Cambios guardados correctamente.";
-            return RedirectToAction("EditarLecturasMasivas", new { mes, anio, region, ruta, idlecturista });
+            return RedirectToAction("FormularioLecturasMasivas");
         }
 
-        [HttpPost]
-        public async Task<IActionResult> GuardarCambiosMasivos(List<lecturas> lecturas, int mes, int anio, int region, int ruta)
-        {
-            foreach (var lectura in lecturas)
-            {
-                await _repositorioLecturas.ActualizarLecturaAsync(lectura);
-            }
+    
 
-            TempData["Mensaje"] = "Cambios guardados correctamente.";
-            return RedirectToAction("EditarLecturasMasivas", new { mes, anio, region, ruta });
-        }
 
 
         public async Task<IActionResult> TomaLectura()
@@ -153,7 +178,6 @@ namespace AQUA_CORE.Controllers.Lecturas
 
     }
 
-        
 
-    
+    }
 }
