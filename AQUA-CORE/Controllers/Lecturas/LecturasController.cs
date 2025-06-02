@@ -140,40 +140,7 @@ namespace AQUA_CORE.Controllers.Lecturas
             return RedirectToAction("FormularioLecturasMasivas");
         }
 
-        //[HttpPost]
-        //public async Task<IActionResult> GuardarCambiosMasivos()
-        //{
-        //    using var reader = new StreamReader(Request.Body);
-        //    var body = await reader.ReadToEndAsync();
-
-        //    Console.WriteLine("JSON recibido:");
-        //    Console.WriteLine(body);
-
-        //    return Ok();
-        ////}
-        //[HttpPost]
-        //public IActionResult GuardarCambiosMasivos([FromForm]  IFormCollection form)
-        //{
-        //    // Solo para depuración: muestra todos los valores recibidos
-        //    foreach (var key in form.Keys)
-        //    {
-        //        Console.WriteLine($"{key} = {form[key]}");
-        //    }
-
-        //    // También puedes extraer campos directamente
-        //    var mes = form["filtro.mes"];
-        //    var anio = form["filtro.anio"];
-        //    var region = form["filtro.region"];
-        //    var ruta = form["filtro.ruta"];
-        //    var idLecturista = form["filtro.idLecturista"];
-
-        //    // Ejemplo de acceso a una lectura individual
-        //    var cuentaPrimera = form["Lecturas[0].Cuenta"];
-        //    var lecturaActualPrimera = form["Lecturas[0].Lectura_actual"];
-
-        //    TempData["Mensaje"] = "Datos recibidos correctamente.";
-        //    return RedirectToAction("EditarLecturasMasivas");
-        //}
+    
 
 
 
