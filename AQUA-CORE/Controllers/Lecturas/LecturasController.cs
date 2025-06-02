@@ -16,11 +16,17 @@ namespace AQUA_CORE.Controllers.Lecturas
     {
         private readonly IRepositorioLecturas _repositorioLecturas;
         private readonly IRepositorioLecturistas _repositoriolecturistas;
+        private readonly IRepositorioRegion _repositorioRegion;
+        private readonly IRepositorioRutas repositorioRutas;
+        private readonly IRepositorioUsuario _repositoriousuarios;
 
-        public LecturasController(IRepositorioLecturas repolec, IRepositorioLecturistas repositoriolecturistas)
+        public LecturasController(IRepositorioLecturas repolec, IRepositorioLecturistas repositoriolecturistas, IRepositorioRegion repositorioRegion, IRepositorioRutas repositorioRutas, IRepositorioUsuario repositoriousuarios)
         {
             _repositorioLecturas = repolec;
             _repositoriolecturistas = repositoriolecturistas;
+            this._repositorioRegion = repositorioRegion;
+            this.repositorioRutas = repositorioRutas;
+            _repositoriousuarios = repositoriousuarios;
         }
 
         public async Task<IActionResult> ListarLecturas(int id)
@@ -113,10 +119,13 @@ namespace AQUA_CORE.Controllers.Lecturas
         }
 
 
-    }
+        public async Task<IActionResult> TomaLectura()
+        {
+            // Cargar las regiones en la vista inicial
+            ViewBag.Regiones = await _repositorioRegion.ObtenerListado();
 
             // Inicializar Rutas como lista vacía solo si no se selecciona una región
-            ViewBag.Rutas = new List<Rutas>(); 
+            ViewBag.Rutas = new List<Rutas>();
 
             // También podrías agregar un valor para indicar que no se ha seleccionado aún ninguna región
             ViewBag.SelectedRegion = null;
@@ -127,21 +136,24 @@ namespace AQUA_CORE.Controllers.Lecturas
 
 
         [HttpPost]
-        public async Task<IActionResult> IndexLectura(string IDRegion, int IDRuta)
+        public async Task<IActionResult> TomaLectura(string IDRegion, int IDRuta)
         {
             // Cargar las regiones siempre
-            ViewBag.Regiones = await _repositorioRegiones.ObtenerListado();
+            ViewBag.Regiones = await _repositorioRegion.ObtenerListado();
 
             // Obtener las rutas de la región seleccionada
-            ViewBag.Rutas = await _repositorioRutas.ObtenerRutaPorRegionAsync(IDRegion);
+
 
             // Obtener usuarios para la región y ruta seleccionadas
-            var usuarios = await _repositorioUsuarios.ObtenerUsuariosPorRegionYRutaAsync(IDRegion, IDRuta);
+            var usuarios = await _repositoriousuarios.ObtenerUsuariosPorRegionYRutaAsync(IDRegion, IDRuta);
             ViewBag.Resultado = usuarios;
 
             return View();
         }
 
-
     }
+
+        
+
+    
 }

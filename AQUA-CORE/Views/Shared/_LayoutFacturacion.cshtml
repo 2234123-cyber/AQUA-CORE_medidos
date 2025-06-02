@@ -7,18 +7,18 @@
     <meta name="description" content="">
     <meta name="author" content="">
     <title>AQUA CORE </title>
-
-
     <link rel="stylesheet" href="~/Estilos/plugins/fontawesome-free/css/all.min.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Estilos/plugins/fontawesome-free/css/fontawesome.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/Plugins/fontawesome-free/css/fontawesome.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Estilos/Bootstrap/bootstrap.css" asp-append-version="true" />
 
     <link rel="stylesheet" href="~/Estilos/plugins/overlayScrollbars/css/OverlayScrollbars.min.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Estilos/plugins/daterangepicker/daterangepicker.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Estilos/plugins/summernote/summernote-bs4.min.css" asp-append-version="true" />
 
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
-    <link href="~/Estilos/vigma/vigma.css" rel="stylesheet" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link href="~/Estilos/vigma/tablavigma.css" rel="stylesheet" />
+
 </head>
 <body>
 
@@ -43,7 +43,7 @@
                             <a class="nav-link" href="@Url.Action("FacturacionA/Avisos")">Avisos</a>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="repor" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <a class="nav-link dropdown-toggle" href="#" id="lect" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 Captura Masivas
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
@@ -79,7 +79,7 @@
                             </ul>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Cierre", "FacturacionA")">Cierre Fijos</a>
+                            <a class="nav-link" href="@Url.Action("Cierre", "FacturacionA")">Cierre</a>
                         </li>
 
                         
@@ -170,19 +170,13 @@
         <!-- /.control-sidebar -->
     </div>
     <!-- /#page-wrapper contenido -->
-    <!-- /#wrapper 1-->
     @await RenderSectionAsync("Scripts", required: false)
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8"
             crossorigin="anonymous"></script>
     <link rel="stylesheet" href="~/Estilos/plugins/jquery/jquery.js" asp-append-version="true" />
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"></script>
-
- 
-    
-    <link rel="stylesheet" href="~/Estilos/plugins/chart.js/Chart.min.js" asp-append-version="true" />
     <link rel="stylesheet" href="~/Estilos/plugins/jquery-ui/jquery-ui.min.js" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Estilos/plugins/chart.js/Chart.min.js" asp-append-version="true" />
     <link rel="stylesheet" href="~/Estilos/plugins/sparklines/sparkline.js" asp-append-version="true" />
     <link rel="stylesheet" href="~/Estilos/plugins/jquery-knob/jquery.knob.min.js" asp-append-version="true" />
     <link rel="stylesheet" href="~/Estilos/plugins/moment/moment.min.js" asp-append-version="true" />
@@ -193,15 +187,9 @@
     <link rel="stylesheet" href="~/Estilos/Menu/js/demo.js" asp-append-version="true" />
     <link rel="stylesheet" href="~/Estilos/Menu/js/pages/dashboard.js" asp-append-version="true" />
 
-
-    <script>
-        function Vermodal(valor) {
+  
 
 
-            $('#btn_modal').modal("show");
-
-
-        }
-    </script>
+    
 </body>
 </html>

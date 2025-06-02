@@ -51,6 +51,9 @@ namespace AQUA_CORE.Servicios
         Task<VUsuario> ObtenerDetalleVporcuentaAsync(int cuenta);
         Task<pago_en_linea> ObtenerDetallePL(int cuenta);
         Task EliminarTodosPagosAsync();
+
+        Task<IEnumerable<Usuario>> ObtenerUsuariosPorRegionYRutaAsync(string IDRegion, int IDRuta);
+
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VUsuario> listaUsuarios, string nombreEmpresa);
         }
     
@@ -1864,37 +1867,10 @@ public class RepositorioUsuario : IRepositorioUsuario
                 throw new Exception("Error al generar el catálogo de clientes en Excel", ex);
             }
         }
-        public async Task<IEnumerable<Usuario>> ObtenerUsuariosPorRegionYRutaAsync(string IDRegion, int IDRuta)
-        {
-            var resultado = new List<Usuario>();
+       
 
-            using var connection = new MySqlConnection(connectionString);
-            await connection.OpenAsync();
 
-            string query = @"
-                SELECT * 
-                FROM usuario 
-                WHERE IDRegion = @IDRegion AND IDRuta = @IDRuta
-                ORDER BY Nombre;";
 
-            using var command = new MySqlCommand(query, connection);
-            command.Parameters.AddWithValue("@IDRegion", IDRegion);
-            command.Parameters.AddWithValue("@IDRuta", IDRuta);
-
-            using var reader = await command.ExecuteReaderAsync();
-            while (await reader.ReadAsync())
-            {
-                resultado.Add(new Usuario
-                {
-                    IDRegion = reader.GetInt32("IDRegion"),
-                    IDRuta = reader.GetInt32("IDRuta"),
-                    Nombre = reader.GetString("Nombre"),
-                    // O cualquier otro campo que necesites
-                });
-            }
-
-            return resultado;
-        }
 
     }
 
