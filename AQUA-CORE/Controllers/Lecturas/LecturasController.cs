@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using AQUA_CORE.Models;
 using AQUA_CORE.Helpers;
 using Org.BouncyCastle.Asn1.Ocsp;
+using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 
 
 namespace AQUA_CORE.Controllers.Lecturas
@@ -176,8 +177,20 @@ namespace AQUA_CORE.Controllers.Lecturas
             return View();
         }
 
+        [HttpGet]
+        public async Task<IActionResult> ObtenerCuenta(int cuenta)
+        {
+            var lecturas = await _repositorioLecturas.ObtenerPorCuenta(cuenta);
+
+            if (lecturas == null || !lecturas.Any())
+                return NotFound("No se encontraron lecturas para la cuenta.");
+
+            return View("LecturasCuenta", lecturas);
+        }
+
+
     }
 
-   
+
 
 }

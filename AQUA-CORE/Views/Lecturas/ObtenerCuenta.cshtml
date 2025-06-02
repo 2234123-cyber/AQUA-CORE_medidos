@@ -1,0 +1,36 @@
+﻿@model IEnumerable<AQUA_CORE.Models.Lecturas.lecturas>
+
+@{
+    ViewData["Title"] = "Historial de Lecturas";
+    Layout = "_LayoutFacturacion";
+}
+
+<h2>Lecturas de la cuenta @Model.FirstOrDefault()?.Cuenta</h2>
+
+<table class="table table-bordered table-sm">
+    <thead class="table-light">
+        <tr>
+            <th>Año</th>
+            <th>Mes</th>
+            <th>Lectura Anterior</th>
+            <th>Lectura Actual</th>
+            <th>Consumo</th>
+            <th>Monto</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var lectura in Model)
+        {
+            <tr>
+                <td>@lectura.An_per</td>
+                <td>@lectura.Mes</td>
+                <td>@lectura.Lectura_anterior</td>
+                <td>@lectura.Lectura_actual</td>
+                <td>@lectura.Consumom3</td>
+                <td>$@lectura.Monto</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="ObtenerListado" class="btn btn-secondary">← Volver</a>
