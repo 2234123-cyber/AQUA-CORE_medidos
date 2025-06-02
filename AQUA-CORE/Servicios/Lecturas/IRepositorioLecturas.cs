@@ -5,6 +5,7 @@ using AQUA_CORE.Models.Padron;
 using AQUA_CORE.ViewModels.Facturacion;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
+using iText.StyledXmlParser.Jsoup.Select;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MySqlConnector;
 using OfficeOpenXml;
@@ -37,6 +38,7 @@ namespace AQUA_CORE.Servicio.Lecturas
 
         Task GenerarLecturasMasivasAsync(FiltroLecturasMasivasViewModel modelo );
         Task<IEnumerable<lecturas>> ObtenerLecturasPorPeriodoAsync(int mes, int anio, int region, int ruta);
+        Task<IEnumerable<lecturas>> ObtenerPorCuenta(int cuenta);
 
     }
 
@@ -832,6 +834,64 @@ WHERE Id = @Id";
             }
 
             return resultado;
+        }
+
+
+        public async Task<IEnumerable<lecturas>> ObtenerPorCuenta(int cuenta)
+        {
+            List<lecturas> listado = new List<lecturas>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = " SELECT * FROM lecturas WHERE cuenta = @cuenta "; 
+
+
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Cuenta", cuenta);
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                lecturas objLectura = new lecturas
+
+                             
+                                {
+
+
+                                    Id = (int)reader["Id"],
+                                    Cuenta = (int)reader["Cuenta"],
+
+                                    An_per = (int)reader["An_per"],
+                                    Mes = (string)reader["Mes"],
+                                    Lectura_anterior = (int)reader["lectant"],
+                                    Lectura_actual = (int)reader["lectura"],
+                                    Consumom3 = (int)reader["Consumo"],
+
+                                    Monto = (decimal)reader["Monto"]
+
+                                };
+
+                                listado.Add(objLectura);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
         }
 
 
