@@ -1,19 +1,30 @@
 ﻿@model AQUA_CORE.ViewModels.Facturacion.LecturasMasivasInputViewModel
 
 @{
-    ViewData["Title"] = "Editar Lecturas Masivas";
+    ViewData["Title"] = "Editar Lecturas Masivas";  
     Layout = "_LayoutFacturacion";
 }
 
-<h2>Lecturas Masivas - @Model.Filtro.Mes/@Model.Filtro.Anio</h2>
 <form asp-action="EditarLecturasMasivas" method="post">
     @Html.AntiForgeryToken()
+
+    <div style="display: flex; align-items: center; justify-content: start;">
+        <h2 style="margin: 0;">Lecturas Masivas - @Model.Filtro.Mes/@Model.Filtro.Anio</h2>
+        <a asp-action="Index" asp-controller="Situacion" class="btn btn-outline-primary"
+           style="margin-left: 15px; font-size: 1.1rem; padding: 10px 20px;">
+            Situaciones
+        </a>
+    </div>
+
 
     <input type="hidden" name="filtro.mes" value="@Model.Filtro.Mes" />
     <input type="hidden" name="filtro.anio" value="@Model.Filtro.Anio" />
     <input type="hidden" name="filtro.region" value="@Model.Filtro.Region" />
     <input type="hidden" name="filtro.ruta" value="@Model.Filtro.Ruta" />
     <input type="hidden" name="filtro.idLecturista" value="@Model.Filtro.IdLecturista" />
+
+
+
 
     <table class="table table-bordered table-sm" id="tablaLecturas">
         <thead class="table-light">
