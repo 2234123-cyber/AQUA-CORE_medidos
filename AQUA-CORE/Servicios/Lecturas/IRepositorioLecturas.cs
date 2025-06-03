@@ -870,9 +870,9 @@ WHERE Id = @Id";
 
                                     An_per = (int)reader["An_per"],
                                     Mes = (string)reader["Mes"],
-                                    Lectura_anterior = (int)reader["lectant"],
-                                    Lectura_actual = (int)reader["lectura"],
-                                    Consumom3 = (int)reader["Consumo"],
+                                    Lectura_anterior = (int)reader["Lectura_anterior"],
+                                    Lectura_actual = (int)reader["lectura_actual"],
+                                    Consumom3 = (int)reader["Consumom3"],
 
                                     Monto = (decimal)reader["Monto"]
 

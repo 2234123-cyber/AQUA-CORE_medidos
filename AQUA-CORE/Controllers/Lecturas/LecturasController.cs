@@ -33,14 +33,13 @@ namespace AQUA_CORE.Controllers.Lecturas
             _repositoriousuarios = repositoriousuarios;
         }
 
-        public async Task<IActionResult> ListarLecturas(int id)
+        public async Task<IActionResult> ListarLecturas(int cuenta)
         {
-            var cuenta = await _repositorioLecturas.ObtenerCuentaActualAsync(id);
+            var lecturas = await _repositorioLecturas.ObtenerPorCuenta(cuenta);
 
-            if (cuenta == null)
-                return NotFound("Cuenta no encontrada.");
+            if (lecturas == null || !lecturas.Any())
+                lecturas = new List<lecturas>();
 
-            var lecturas = await _repositorioLecturas.ObtenerListado(cuenta.Value);
             return View(lecturas);
         }
 
@@ -183,9 +182,9 @@ namespace AQUA_CORE.Controllers.Lecturas
             var lecturas = await _repositorioLecturas.ObtenerPorCuenta(cuenta);
 
             if (lecturas == null || !lecturas.Any())
-                return NotFound("No se encontraron lecturas para la cuenta.");
+                lecturas = new List<lecturas>();
 
-            return View("LecturasCuenta", lecturas);
+            return View(lecturas);
         }
 
 

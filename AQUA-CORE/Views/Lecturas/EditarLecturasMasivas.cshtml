@@ -93,9 +93,9 @@
                       
                     </td>
                     <td class="d-flex align-items-center">
-                        <a asp-action="ObtenerCuenta"
+                        <a asp-action="ListarLecturas"
                            asp-controller="Lecturas"
-                           asp-route-id="@Model.Lecturas[i].Cuenta"
+                           asp-route-cuenta="@Model.Lecturas[i].Cuenta"
                            class="btn btn-sm btn-primary ">
                             Ver lecturas
                         </a>
