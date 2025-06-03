@@ -19,7 +19,7 @@ namespace AQUA_CORE.Models
 
         [Required(ErrorMessage = "El campo Tipo es requerido")]
         public string Tipo { get; set; }
-      
+        public string Accion { get; set; }
 
     }
 
