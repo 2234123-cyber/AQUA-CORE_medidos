@@ -22,6 +22,8 @@ using iText.Layout.Element;
 using iText.Layout.Properties;
 using iText.Layout;
 using iText.Layout.Borders;
+using iText.IO.Image;
+using SIAAPI.Reportes;
 
 
 namespace AQUA_CORE.Controllers.Lecturas
@@ -34,9 +36,10 @@ namespace AQUA_CORE.Controllers.Lecturas
         private readonly IRepositorioRutas repositorioRutas;
         private readonly IRepositorioUsuario _repositoriousuarios;
         private readonly IRepositorioSituacion _repositorioSituacion;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
         public LecturasController(IRepositorioLecturas repolec, IRepositorioLecturistas repositoriolecturistas, IRepositorioRegion repositorioRegion, IRepositorioRutas repositorioRutas, IRepositorioUsuario repositoriousuarios
-             , IRepositorioSituacion repositorioSitacion)
+             , IRepositorioSituacion repositorioSitacion, IRespositorioDatosEmpresa datosEmpresaService)
         {
             _repositorioLecturas = repolec;
             _repositoriolecturistas = repositoriolecturistas;
@@ -44,6 +47,7 @@ namespace AQUA_CORE.Controllers.Lecturas
             this.repositorioRutas = repositorioRutas;
             _repositoriousuarios = repositoriousuarios;
             _repositorioSituacion = repositorioSitacion;
+            _datosEmpresaService = datosEmpresaService;
         }
 
         public async Task<IActionResult> ListarLecturas(int cuenta)
@@ -272,33 +276,36 @@ namespace AQUA_CORE.Controllers.Lecturas
                 var document = new Document(pdf, PageSize.LETTER.Rotate());
                 document.SetMargins(40, 40, 40, 40);
 
+                // Fuente y colores
                 PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
                 PdfFont bold = PdfFontFactory.CreateFont(StandardFonts.HELVETICA_BOLD);
-                Color blue = new DeviceRgb(0, 102, 204);
 
-                // Encabezado
-                var headerTable = new Table(UnitValue.CreatePercentArray(new float[] { 7, 3 })).UseAllAvailableWidth();
+                var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+                if (datosEmpresa?.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
+                {
+                    return NotFound("No se encontró el logo de la empresa.");
+                }
+
+                // Crear imagen del logo y colocarla arriba a la izquierda
+                ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
+                Image imagen = new Image(imageData)
+                    .ScaleToFit(100, 70)
+                    .SetFixedPosition(1, 40, 500); // ↤ Ajusta la posición Y si necesitas moverlo más arriba o abajo
+
+                document.Add(imagen);
+
+                // Colores de reporte desde configuración
+                ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
+                DeviceRgb ColordeReporte = new DeviceRgb(color.Red, color.Green, color.Blue);
+
+                // Título del reporte
                 var title = new Paragraph("REPORTE DE USUARIOS POR REGIÓN Y RUTA")
                     .SetFont(bold)
                     .SetFontSize(20)
-                    .SetFontColor(blue)
-                    .SetTextAlignment(TextAlignment.LEFT);
-                headerTable.AddCell(new Cell().Add(title).SetBorder(Border.NO_BORDER).SetVerticalAlignment(VerticalAlignment.MIDDLE));
-
-                string logoPath = "wwwroot/images/logo.png";
-                if (System.IO.File.Exists(logoPath))
-                {
-                    var logoData = System.IO.File.ReadAllBytes(logoPath);
-                    var imageData = iText.IO.Image.ImageDataFactory.Create(logoData);
-                    var logo = new Image(imageData).ScaleToFit(100, 50).SetHorizontalAlignment(HorizontalAlignment.RIGHT);
-                    headerTable.AddCell(new Cell().Add(logo).SetBorder(Border.NO_BORDER).SetVerticalAlignment(VerticalAlignment.MIDDLE).SetTextAlignment(TextAlignment.RIGHT));
-                }
-                else
-                {
-                    headerTable.AddCell(new Cell().Add(new Paragraph("")).SetBorder(Border.NO_BORDER));
-                }
-
-                document.Add(headerTable);
+                    .SetFontColor(ColordeReporte)
+                    .SetTextAlignment(TextAlignment.CENTER)
+                    .SetMarginTop(20);
+                document.Add(title);
 
                 var subtitle = new Paragraph($"Región: {IDRegion}    |    Ruta: {IDRuta}    |    Fecha: {DateTime.Now:dd/MM/yyyy}")
                     .SetFont(font)
@@ -310,20 +317,20 @@ namespace AQUA_CORE.Controllers.Lecturas
 
                 document.Add(new LineSeparator(new SolidLine(1f)).SetMarginBottom(10));
 
-                // Ajustar distribución de columnas: total debe sumar aprox. 20
+                // Tabla de datos
                 var table = new Table(UnitValue.CreatePercentArray(new float[] { 2, 3.5f, 3.5f, 1.2f, 1.2f, 2, 2, 2 }))
                     .UseAllAvailableWidth();
 
                 string[] encabezados = new[]
                 {
-                     "Cuenta", "Nombre", "Domicilio", "MZ", "Lote", "Lect. Ant", "Lect. Act", "Situación"
-                 };
+            "Cuenta", "Nombre", "Domicilio", "MZ", "Lote", "Lect. Ant", "Lect. Act", "Situación"
+        };
 
                 foreach (var encabezado in encabezados)
                 {
                     table.AddHeaderCell(new Cell()
                         .Add(new Paragraph(encabezado).SetFont(bold).SetFontSize(8).SetFontColor(ColorConstants.WHITE))
-                        .SetBackgroundColor(blue)
+                        .SetBackgroundColor(ColordeReporte)
                         .SetTextAlignment(TextAlignment.CENTER)
                         .SetPadding(3));
                 }
@@ -346,13 +353,14 @@ namespace AQUA_CORE.Controllers.Lecturas
                 document.Add(new Paragraph($"Total de usuarios encontrados: {usuarios.Count()}")
                     .SetFont(bold)
                     .SetFontSize(13)
-                    .SetFontColor(blue)
+                    .SetFontColor(ColordeReporte)
                     .SetTextAlignment(TextAlignment.RIGHT));
 
                 document.Close();
                 return File(ms.ToArray(), "application/pdf", "Reporte_Usuarios.pdf");
             }
         }
+
 
     }
 
