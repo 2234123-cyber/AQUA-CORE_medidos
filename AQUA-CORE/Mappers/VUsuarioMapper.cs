@@ -125,7 +125,7 @@ namespace AQUA_CORE.Mappers
             usuario.Lote = reader.GetIntOrDefault("Lote");
 
             // Ubicación adicional (si la vista la retorna)
-            usuario.Ubicacion = reader.GetStringOrEmpty("Ubicacion";
+            usuario.Ubicacion = reader.GetStringOrEmpty("Ubicacion");
 
             return usuario;
         }
