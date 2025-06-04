@@ -1,4 +1,5 @@
 ﻿using AQUA_CORE.Helpers;
+using AQUA_CORE.Mappers;
 using AQUA_CORE.Models;
 using AQUA_CORE.Models.Lecturas;
 using AQUA_CORE.Models.Padron;
@@ -39,7 +40,7 @@ namespace AQUA_CORE.Servicio.Lecturas
         Task GenerarLecturasMasivasAsync(FiltroLecturasMasivasViewModel modelo );
         Task<IEnumerable<lecturas>> ObtenerLecturasPorPeriodoAsync(int mes, int anio, int region, int ruta);
         Task<IEnumerable<lecturas>> ObtenerPorCuenta(int cuenta);
-
+        Task<IEnumerable<VUsuario>> ObtenerUsuariosPorRegionYRutaAsync(int IDRegion, int IDRuta);
     }
 
     public class RepositorioLecturas : IRepositorioLecturas
@@ -812,11 +813,13 @@ WHERE Id = @Id";
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
 
-                        string query = @"
-            SELECT * 
-            FROM vusuario 
-            WHERE IDRegion = @IDRegion AND IDRuta = @IDRuta
-            ORDER BY lote;";
+            string query = @"
+        SELECT *
+        FROM vusuario
+        WHERE IDRegion = @IDRegion
+          AND IDRuta = @IDRuta
+        ORDER BY Lote;
+    ";
 
             using var command = new MySqlCommand(query, connection);
             command.Parameters.AddWithValue("@IDRegion", IDRegion);
@@ -825,12 +828,9 @@ WHERE Id = @Id";
             using var reader = await command.ExecuteReaderAsync();
             while (await reader.ReadAsync())
             {
-                resultado.Add(new VUsuario
-                {
-                    IDRegion = reader.GetIntOrDefault("IDRegion"),
-                    IDRuta = reader.GetIntOrDefault("IDRuta"),
-                    Nombre= reader.GetStringOrEmpty("Nombre")
-                });
+
+                var usuario = reader.MapToVUsuario();
+                resultado.Add(usuario);
             }
 
             return resultado;
@@ -894,6 +894,8 @@ WHERE Id = @Id";
             return listado;
         }
 
+
+      
 
 
     }
