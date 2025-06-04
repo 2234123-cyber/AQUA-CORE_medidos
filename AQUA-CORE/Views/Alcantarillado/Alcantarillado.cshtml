@@ -31,6 +31,10 @@
                                 <th scope="col" class="th-mb">
                                     Cuota
                                 </th>
+                                </th>
+                                <th scope="col" class="th-mb">
+                                    Tipo Cobro
+                                </th>
                                 <th></th>
                             </tr>
                         </thead>
@@ -43,6 +47,9 @@
                                     </td>
                                     <td>
                                         @Html.DisplayFor(modelItem => item.cuota)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.tipo_cobro)
                                     </td>
 
                                     <td class="th-mb">
