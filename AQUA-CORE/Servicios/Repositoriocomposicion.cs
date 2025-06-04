@@ -8,14 +8,14 @@ using AQUA_CORE.Models;
 using Microsoft.Extensions.Configuration;
 using System.Data;
 using AQUA_CORE.Models.Padron;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace AQUA_CORE.Servicios
 {
     public interface IRepositorioComposicion
     {
         Task<List<composicioncolonia>> ObtenerTodas(string colonia);
-        Task<composicioncolonia> ObtenerPorId(int id);
-       
+      
         Task<List<composiciongiro>> ObtenerTodosGiros();
         Task<composiciongiro> ObtenerGiroPorId(int id);
 
@@ -45,12 +45,20 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = "SELECT * FROM composicioncolonia ";
+                    string query = "SELECT * FROM composicioncolonia where 1=1 ";
 
+                    if (colonia != "")
+                    {
+                        query += " and colonia=@Colonia";
+                    }
+                    query += " order by Colonia";
                     using (var command = new MySqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@Colonia", colonia);
-
+                        
+                        if (colonia != "")
+                        {
+                            command.Parameters.AddWithValue("@Colonia", colonia);
+                        }
                         using (var reader = await command.ExecuteReaderAsync())
                         {
                             while (await reader.ReadAsync())
@@ -123,7 +131,7 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = "SELECT * FROM composicioncomunidad";
+                    string query = "SELECT * FROM composicioncomunidad order by comunidad";
 
                     using (var command = new MySqlCommand(query, connection))
                     {
@@ -159,7 +167,7 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = "SELECT * FROM composiciontarifa";
+                    string query = "SELECT * FROM composiciontarifa order by Tarifa";
 
                     using (var command = new MySqlCommand(query, connection))
                     {
@@ -231,7 +239,7 @@ namespace AQUA_CORE.Servicios
                 using (var connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = "SELECT * FROM composiciongiro";
+                    string query = "SELECT * FROM composiciongiro order by Giro";
 
                     using (var command = new MySqlCommand(query, connection))
                     {
@@ -295,78 +303,7 @@ namespace AQUA_CORE.Servicios
             return composicion;
         }
 
-        public async Task CrearGiro(composiciongiro composicion)
-        {
-            try
-            {
-                using (var connection = new MySqlConnection(connectionString))
-                {
-                    await connection.OpenAsync();
-                    string query = "INSERT INTO composiciongiro (Giro, Cuantos) VALUES (@Giro, @Cuantos)";
+       
 
-                    using (var command = new MySqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@Giro", composicion.Giro);
-                        command.Parameters.AddWithValue("@Cuantos", composicion.Cuantos);
-                        await command.ExecuteNonQueryAsync();
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error al crear el giro: {ex.Message}");
-            }
-        }
-
-        public async Task EditarGiro(composiciongiro composicion)
-        {
-            try
-            {
-                using (var connection = new MySqlConnection(connectionString))
-                {
-                    await connection.OpenAsync();
-                    string query = "UPDATE composiciongiro SET Giro = @Giro, Cuantos = @Cuantos WHERE IDGiro = @Id";
-
-                    using (var command = new MySqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@Id", composicion.IDGiro);
-                        command.Parameters.AddWithValue("@Giro", composicion.Giro);
-                        command.Parameters.AddWithValue("@Cuantos", composicion.Cuantos);
-                        await command.ExecuteNonQueryAsync();
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error al editar el giro: {ex.Message}");
-            }
-        }
-
-        public async Task EliminarGiro(int id)
-        {
-            try
-            {
-                using (var connection = new MySqlConnection(connectionString))
-                {
-                    await connection.OpenAsync();
-                    string query = "DELETE FROM composiciongiro WHERE IDGiro = @Id";
-
-                    using (var command = new MySqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@Id", id);
-                        await command.ExecuteNonQueryAsync();
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Error al eliminar el giro: {ex.Message}");
-            }
-        }
-
-        public Task<composicioncolonia> ObtenerPorId(int id)
-        {
-            throw new NotImplementedException();
-        }
     }
 }

@@ -16,6 +16,8 @@ namespace AQUA_CORE.Servicios
         Task CrearAsync(CSituacion objSituacion);
         Task<IEnumerable<CSituacion>> ObtenerListado();
 
+        Task<IEnumerable<CSituacion>> ObtenerListado(string Tipo);
+
         Task ModificarAsync(CSituacion objSituacion);
         Task<CSituacion> ObtenerDetalleAsync(int idSituacion);
         Task<VsituacionAlgoritmo> ObtenerDetalleV(int clave);
@@ -65,7 +67,58 @@ namespace AQUA_CORE.Servicios
                                     Situacion = (string)reader["Situacion"],
                                     Algoritmo = (int)reader["Algoritmo"],
                                     Tipo = (reader["Tipo"].ToString()),
-                                    Accion = (reader["Accion"].ToString())
+                                 
+
+                                };
+
+                                listado.Add(objSituacion);
+                            }
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                // Manejo de excepciones
+                Console.WriteLine($"Error al Obtener Listado: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+        public async Task<IEnumerable<CSituacion>> ObtenerListado(string Tipo)
+        {
+            List<CSituacion> listado = new List<CSituacion>();
+
+            try
+            {
+
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT Clave, Letra, Situacion, Algoritmo, Tipo FROM situacion WHERE Tipo = @Tipo ORDER BY Letra"; // Reemplaza con el nombre de tu tabla
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@Tipo", Tipo);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                CSituacion objSituacion = new CSituacion
+
+                                {
+                                    // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
+
+                                    Clave = (int)reader["Clave"],
+                                    Letra = (string)reader["Letra"],
+                                    Situacion = (string)reader["Situacion"],
+                                    Algoritmo = (int)reader["Algoritmo"],
+                                    Tipo = (reader["Tipo"].ToString()),
+                                  
 
 
                                 };

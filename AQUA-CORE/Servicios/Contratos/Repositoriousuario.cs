@@ -1213,7 +1213,7 @@ public class RepositorioUsuario : IRepositorioUsuario
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = "SELECT * FROM vcomposiciontcuota";
+                    string query = "SELECT * FROM composiciontcuota";
 
                     using (var command = new MySqlCommand(query, connection))
                     {

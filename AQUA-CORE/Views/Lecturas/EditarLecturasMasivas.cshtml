@@ -1,30 +1,89 @@
 ﻿@model AQUA_CORE.ViewModels.Facturacion.LecturasMasivasInputViewModel
 
 @{
-    ViewData["Title"] = "Editar Lecturas Masivas";  
+    ViewData["Title"] = "Editar Lecturas Masivas";
     Layout = "_LayoutFacturacion";
 }
 
+<div style="display: flex; align-items: center; justify-content: start; margin-bottom: 1rem;">
+    <h2 style="margin: 0;">Lecturas Masivas – @Model.Filtro.Mes/@Model.Filtro.Anio (Página @Model.Page de @Model.TotalPages)</h2>
+    <a asp-action="Index"
+       asp-controller="Situacion"
+       class="btn btn-outline-primary"
+       style="margin-left: 15px; font-size: 1.1rem; padding: 10px 20px;">
+        Situaciones
+    </a>
+</div>
+
+<!-- ============================= -->
+<!-- 1) BARRA DE PAGINACIÓN (GET)  -->
+<!-- ============================= -->
+<nav aria-label="Paginación de lecturas">
+    <ul class="pagination justify-content-center">
+        @* “Anterior” *@
+        <li class="page-item @(Model.Page == 1 ? "disabled" : "")">
+            <a class="page-link"
+               href="@(Url.Action("EditarLecturasMasivas") 
+                   + "?modelo.Mes=" + Model.Filtro.Mes
+                   + "&modelo.Anio=" + Model.Filtro.Anio
+                   + "&modelo.Region=" + Model.Filtro.Region
+                   + "&modelo.Ruta=" + Model.Filtro.Ruta
+                   + "&modelo.IdLecturista=" + Model.Filtro.IdLecturista
+                   + "&page=" + (Model.Page - 1))">
+                Anterior
+            </a>
+        </li>
+
+        @* Números de página: de Page-2 a Page+2 (ajusta según convenga) *@
+        @{
+            int startPage = Math.Max(1, Model.Page - 2);
+            int endPage   = Math.Min(Model.TotalPages, Model.Page + 2);
+            for (int p = startPage; p <= endPage; p++)
+            {
+                <li class="page-item @(p == Model.Page ? "active" : "")">
+                    <a class="page-link"
+                       href="@(Url.Action("EditarLecturasMasivas")
+                           + "?modelo.Mes=" + Model.Filtro.Mes
+                           + "&modelo.Anio=" + Model.Filtro.Anio
+                           + "&modelo.Region=" + Model.Filtro.Region
+                           + "&modelo.Ruta=" + Model.Filtro.Ruta
+                           + "&modelo.IdLecturista=" + Model.Filtro.IdLecturista
+                           + "&page=" + p)">
+                        @p
+                    </a>
+                </li>
+            }
+        }
+
+        @* “Siguiente” *@
+        <li class="page-item @(Model.Page == Model.TotalPages ? "disabled" : "")">
+            <a class="page-link"
+               href="@(Url.Action("EditarLecturasMasivas")
+                   + "?modelo.Mes=" + Model.Filtro.Mes
+                   + "&modelo.Anio=" + Model.Filtro.Anio
+                   + "&modelo.Region=" + Model.Filtro.Region
+                   + "&modelo.Ruta=" + Model.Filtro.Ruta
+                   + "&modelo.IdLecturista=" + Model.Filtro.IdLecturista
+                   + "&page=" + (Model.Page + 1))">
+                Siguiente
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<!-- ======================================= -->
+<!-- 2) FORMULARIO DE GUARDADO (POST, hasta 50) -->
+<!-- ======================================= -->
 <form asp-action="EditarLecturasMasivas" method="post">
     @Html.AntiForgeryToken()
 
-    <div style="display: flex; align-items: center; justify-content: start;">
-        <h2 style="margin: 0;">Lecturas Masivas - @Model.Filtro.Mes/@Model.Filtro.Anio</h2>
-        <a asp-action="Index" asp-controller="Situacion" class="btn btn-outline-primary"
-           style="margin-left: 15px; font-size: 1.1rem; padding: 10px 20px;">
-            Situaciones
-        </a>
-    </div>
-
-
-    <input type="hidden" name="filtro.mes" value="@Model.Filtro.Mes" />
-    <input type="hidden" name="filtro.anio" value="@Model.Filtro.Anio" />
-    <input type="hidden" name="filtro.region" value="@Model.Filtro.Region" />
-    <input type="hidden" name="filtro.ruta" value="@Model.Filtro.Ruta" />
-    <input type="hidden" name="filtro.idLecturista" value="@Model.Filtro.IdLecturista" />
-
-
-
+    @* → Campos ocultos para reenviar el filtro y la página actual al POST ← *@
+    <input type="hidden" name="Filtro.Mes"          value="@Model.Filtro.Mes" />
+    <input type="hidden" name="Filtro.Anio"         value="@Model.Filtro.Anio" />
+    <input type="hidden" name="Filtro.Region"       value="@Model.Filtro.Region" />
+    <input type="hidden" name="Filtro.Ruta"         value="@Model.Filtro.Ruta" />
+    <input type="hidden" name="Filtro.IdLecturista" value="@Model.Filtro.IdLecturista" />
+    <input type="hidden" name="Page"                value="@Model.Page" />
 
     <table class="table table-bordered table-sm" id="tablaLecturas">
         <thead class="table-light">
@@ -38,6 +97,7 @@
                 <th>Situación Hidrómetro</th>
                 <th>Situación Medición</th>
                 <th>Observación</th>
+                <th></th>
             </tr>
         </thead>
         <tbody>
@@ -52,18 +112,22 @@
                     <td>@Model.Lecturas[i].Nombre</td>
 
                     <td>
-                        <input type="number" class="form-control" readonly
+                        <input type="number"
+                               class="form-control"
+                               readonly
                                name="Lecturas[@i].Lectura_anterior"
                                value="@Model.Lecturas[i].Lectura_anterior" />
                     </td>
                     <td>
-                        <input type="number" class="form-control lectura-actual"
+                        <input type="number"
+                               class="form-control lectura-actual"
                                name="Lecturas[@i].Lectura_actual"
                                value="@Model.Lecturas[i].Lectura_actual"
                                data-index="@i" />
                     </td>
                     <td>
-                        <input type="number" class="form-control consumo"
+                        <input type="number"
+                               class="form-control consumo"
                                name="Lecturas[@i].Consumom3"
                                value="@Model.Lecturas[i].Consumom3"
                                readonly />
@@ -71,77 +135,181 @@
                     <td>
                         <select class="form-control" name="Lecturas[@i].SituacionPadron">
                             <option value="">--</option>
-                            <option value="A">Casa cerrada</option>
-                            <option value="D">Servicio cancelado</option>
-                            <option value="F">Casa deshabitada</option>
-                            <option value="I">Toma no localizada</option>
+                            @foreach (var sp in (IEnumerable<CSituacion>)Model.SituacionesPadron)
+                            {
+                                if (Model.Lecturas[i].SituacionPadron == sp.Letra)
+                                {
+                                    <option value="@sp.Letra" selected>@sp.Letra – @sp.Situacion</option>
+                                }
+                                else
+                                {
+                                    <option value="@sp.Letra">@sp.Letra – @sp.Situacion</option>
+                                }
+                            }
                         </select>
                     </td>
                     <td>
                         <select class="form-control" name="Lecturas[@i].SituacionHidrometro">
                             <option value="">--</option>
-                            <option value="B">Números ilegibles</option>
-                            <option value="C">Medidor trabado</option>
-                            <option value="E">Retiraron el medidor</option>
-                            <option value="G">Medidor descompuesto</option>
+                            @foreach (var sh in (IEnumerable<CSituacion>)Model.SituacionesHidrometro)
+                            {
+                                if (Model.Lecturas[i].SituacionHidrometro == sh.Letra)
+                                {
+                                    <option value="@sh.Letra" selected>@sh.Letra – @sh.Situacion</option>
+                                }
+                                else
+                                {
+                                    <option value="@sh.Letra">@sh.Letra – @sh.Situacion</option>
+                                }
+                            }
                         </select>
                     </td>
                     <td>
                         <select class="form-control" name="Lecturas[@i].SituacionMedicion">
                             <option value="">--</option>
-                            <option value="P">No se tomó lectura</option>
-                            <option value="Q">Se negó el usuario</option>
-                            <option value="R">Lectura disparada</option>
-                            <option value="S">Lectura promediada</option>
+                            @foreach (var sm in (IEnumerable<CSituacion>)Model.SituacionesMedicion)
+                            {
+                                if (Model.Lecturas[i].SituacionMedicion == sm.Letra)
+                                {
+                                    <option value="@sm.Letra" selected>@sm.Letra – @sm.Situacion</option>
+                                }
+                                else
+                                {
+                                    <option value="@sm.Letra">@sm.Letra – @sm.Situacion</option>
+                                }
+                            }
                         </select>
                     </td>
                     <td>
-                        <input type="text" class="form-control"
+                        <input type="text"
+                               class="form-control"
                                name="Lecturas[@i].Observacion"
                                value="@Model.Lecturas[i].Observacion" />
-                    
-
-                      
                     </td>
                     <td class="d-flex align-items-center">
                         <a asp-action="ListarLecturas"
                            asp-controller="Lecturas"
                            asp-route-cuenta="@Model.Lecturas[i].Cuenta"
-                           class="btn btn-sm btn-primary ">
+                           class="btn btn-sm btn-primary">
                             Ver lecturas
                         </a>
                     </td>
-
-
                 </tr>
-           
-
             }
-
-
         </tbody>
-
-
     </table>
 
     <div class="mt-3">
-        <button type="submit" class="btn btn-success">Guardar Cambios</button>
+        <button type="submit" class="btn btn-success">Guardar Cambios (Página @Model.Page)</button>
     </div>
-
-
 </form>
 
+<!-- ============================= -->
+<!-- 3) SCRIPTS (sin cambios)      -->
+<!-- ============================= -->
 @section Scripts {
-    <script>
-        document.querySelectorAll(".lectura-actual").forEach(input => {
-            input.addEventListener("input", function () {
-                const index = this.dataset.index;
-                const anterior = parseFloat(document.getElementsByName(`Lecturas[${index}].Lectura_anterior`)[0].value);
-                const actual = parseFloat(this.value);
-                const consumoInput = document.getElementsByName(`Lecturas[${index}].Consumom3`)[0];
-                const consumo = isNaN(actual - anterior) ? 0 : Math.max(actual - anterior, 0);
-                consumoInput.value = consumo;
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const lecturasActuales = document.querySelectorAll(".lectura-actual");
+        const formEditar = document.querySelector("form[asp-action='EditarLecturasMasivas']");
+        let saltoAuto = false;
+        formEditar.addEventListener("submit", function () {
+            lecturasActuales.forEach(el => el.blur()); // Forzar blur
+            sessionStorage.setItem("scrollEditarLecturas", window.scrollY);
+        });
+
+        // Función que recalcula consumo y marca fila
+        function procesarFila(input) {
+            const index = input.dataset.index;
+            const anteriorVal = parseFloat(
+                document.getElementsByName(`Lecturas[${index}].Lectura_anterior`)[0].value
+            ) || 0;
+            const actualVal = parseFloat(input.value) || 0;
+
+            // Recalcular consumo
+            const consumoInput = document.getElementsByName(`Lecturas[${index}].Consumom3`)[0];
+            const consumo = Math.max(actualVal - anteriorVal, 0);
+            consumoInput.value = consumo;
+
+            // Marcar fila si actual < anterior
+            const fila = input.closest("tr");
+            const primerTD = fila.querySelector("td");
+
+            // Limpiar marcas previas
+            primerTD.querySelectorAll(".circle-warning").forEach(c => c.remove());
+            fila.classList.remove("border", "border-warning");
+
+            if (actualVal < anteriorVal) {
+                const span = document.createElement("span");
+                span.classList.add("circle-warning");
+                span.style.display = "inline-block";
+                span.style.width = "10px";
+                span.style.height = "10px";
+                span.style.backgroundColor = "yellow";
+                span.style.borderRadius = "50%";
+                span.style.marginRight = "5px";
+
+                primerTD.insertBefore(span, primerTD.firstChild);
+                fila.classList.add("border", "border-warning");
+            }
+        }
+
+        // Asignar eventos a cada .lectura-actual
+        lecturasActuales.forEach(function (input, idx) {
+            ["input", "change"].forEach(evtName => {
+                input.addEventListener(evtName, function () {
+                    procesarFila(input);
+                });
+            });
+
+            input.addEventListener("blur", function () {
+                const siguiente = lecturasActuales[idx + 1];
+                if (siguiente) {
+                    saltoAuto = true; // Activamos el flag antes del salto
+                    siguiente.focus();
+                }
+            });
+
+            // Procesar al cargar (por si ya hay “inversión” en BD)
+            procesarFila(input);
+        });
+
+        // Focus que limpia solo si no fue salto automático
+        lecturasActuales.forEach(function (input) {
+            input.addEventListener('focus', function () {
+                if (!this.dataset.cleared && !saltoAuto) {
+                    this.dataset.original = this.value;
+                    this.value = '';
+                    this.dataset.cleared = 'true';
+                }
+                saltoAuto = false; // Reiniciar el flag una vez que se ejecutó
+            });
+
+            input.addEventListener('blur', function () {
+                if (this.value.trim() === '') {
+                    this.value = this.dataset.original || '';
+                    this.dataset.cleared = ''; // permitir limpiar otra vez
+                }
             });
         });
-    </script>
+
+        // Guardar/restaurar scroll al enviar
+        (function () {
+            const scrollKey = "scrollEditarLecturas";
+            const scrollGuardado = sessionStorage.getItem(scrollKey);
+            if (scrollGuardado) {
+                window.scrollTo(0, parseInt(scrollGuardado));
+                sessionStorage.removeItem(scrollKey);
+            }
+            if (formEditar) {
+                formEditar.addEventListener("submit", function () {
+                    sessionStorage.setItem(scrollKey, window.scrollY);
+                });
+            }
+        })();
+    });
+</script>
+}
+
+
 }

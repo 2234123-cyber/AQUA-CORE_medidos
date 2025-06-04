@@ -23,14 +23,17 @@ namespace AQUA_CORE.Controllers.Lecturas
         private readonly IRepositorioRegion _repositorioRegion;
         private readonly IRepositorioRutas repositorioRutas;
         private readonly IRepositorioUsuario _repositoriousuarios;
+        private readonly IRepositorioSituacion _repositorioSituacion;
 
-        public LecturasController(IRepositorioLecturas repolec, IRepositorioLecturistas repositoriolecturistas, IRepositorioRegion repositorioRegion, IRepositorioRutas repositorioRutas, IRepositorioUsuario repositoriousuarios)
+        public LecturasController(IRepositorioLecturas repolec, IRepositorioLecturistas repositoriolecturistas, IRepositorioRegion repositorioRegion, IRepositorioRutas repositorioRutas, IRepositorioUsuario repositoriousuarios
+             ,IRepositorioSituacion repositorioSitacion)
         {
             _repositorioLecturas = repolec;
             _repositoriolecturistas = repositoriolecturistas;
             this._repositorioRegion = repositorioRegion;
             this.repositorioRutas = repositorioRutas;
             _repositoriousuarios = repositoriousuarios;
+            _repositorioSituacion = repositorioSitacion;
         }
 
         public async Task<IActionResult> ListarLecturas(int cuenta)
@@ -105,27 +108,56 @@ namespace AQUA_CORE.Controllers.Lecturas
         }
 
 
-        [HttpPost]
-        public async Task<IActionResult> FormularioLecturasMasivas(FiltroLecturasMasivasViewModel modelo)
-        {
-
-            _repositorioLecturas.GenerarLecturasMasivasAsync(modelo);
-            return RedirectToAction("EditarLecturasMasivas",modelo); // Mostrará un formulario con dropdowns para región, ruta, mes, año
-        }
-
 
         [HttpGet]
-        public async Task<IActionResult> EditarLecturasMasivas(FiltroLecturasMasivasViewModel modelo)
+        public async Task<IActionResult> EditarLecturasMasivas(
+            FiltroLecturasMasivasViewModel modelo,
+            int page = 1)   // Por defecto, página 1
         {
+            const int pageSize = 50;
 
-            LecturasMasivasInputViewModel modelo2 = new LecturasMasivasInputViewModel();
-            var lecturas = await _repositorioLecturas.ObtenerLecturasPorPeriodoAsync(modelo.Mes, modelo.Anio, modelo.Region, modelo.Ruta);
-            modelo2.Lecturas = (List<lecturas>)lecturas;
+            // 1) Obtén todas las lecturas según el filtro
+            var todasLecturas = await _repositorioLecturas
+                .ObtenerLecturasPorPeriodoAsync(
+                    modelo.Mes,
+                    modelo.Anio,
+                    modelo.Region,
+                    modelo.Ruta);
 
-            modelo2.Filtro = modelo; 
-           
+            // 2) Cuenta cuántas lecturas hay en total
+            int totalCount = todasLecturas.Count();
+
+            // 3) Usa Skip/Take para quedarte solo con la “página” solicitada
+            var lecturasPagina = todasLecturas
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            // 4) Obtén las listas de situaciones de manera asíncrona
+            var situacionesPadron = await _repositorioSituacion.ObtenerListado("Padrón");
+            var situacionesHidrometro = await _repositorioSituacion.ObtenerListado("Hidrómetro");
+            var situacionesMedicion = await _repositorioSituacion.ObtenerListado("Medición");
+
+            // 5) Llena el ViewModel con todos los datos
+            var modelo2 = new LecturasMasivasInputViewModel
+            {
+                Filtro = modelo,
+
+                // Paginación:
+                TotalItems = totalCount,
+                Page = page,
+                PageSize = pageSize,
+                Lecturas = lecturasPagina,
+
+                // Listas para dropdowns:
+                SituacionesPadron = situacionesPadron.ToList(),
+                SituacionesHidrometro = situacionesHidrometro.ToList(),
+                SituacionesMedicion = situacionesMedicion.ToList()
+            };
+
             return View(modelo2);
         }
+
 
         [HttpPost]
         public async Task<IActionResult> EditarLecturasMasivas(LecturasMasivasInputViewModel modelo)
@@ -135,12 +167,30 @@ namespace AQUA_CORE.Controllers.Lecturas
                 lectura.IdLecturista = modelo.Filtro.IdLecturista;
                 await _repositorioLecturas.ActualizadeMasivaAsync(lectura);
             }
+           
+
+
 
             TempData["Mensaje"] = "Cambios guardados correctamente.";
-            return RedirectToAction("FormularioLecturasMasivas");
+            return RedirectToAction("EditarLecturasMasivas", new
+            {
+                modelo.Filtro.Mes,
+                modelo.Filtro.Anio,
+                modelo.Filtro.Region,
+                modelo.Filtro.Ruta,
+                modelo.Filtro.IdLecturista,
+                page = modelo.Page
+            });
         }
 
-    
+
+        [HttpPost]
+        public async Task<IActionResult> FormularioLecturasMasivas(FiltroLecturasMasivasViewModel modelo)
+        {
+
+            _repositorioLecturas.GenerarLecturasMasivasAsync(modelo);
+            return RedirectToAction("EditarLecturasMasivas", modelo); // Mostrará un formulario con dropdowns para región, ruta, mes, año
+        }
 
 
 
