@@ -112,7 +112,9 @@ namespace AQUA_CORE.Mappers
             usuario.Total = reader.GetDecimalOrDefault("total");
 
             // Última lectura mediante la función ULTIMALECTURA()
-            usuario.UltimaLectura = reader.GetDecimalOrDefault("UltimaLectura");
+            usuario.UltimaLectura = (int)reader.GetInt64(reader.GetOrdinal("UltimaLectura"));
+
+
 
             // Región y ruta
             usuario.IDRegion = reader.GetIntOrDefault("IDRegion");

@@ -351,7 +351,7 @@ public class Usuario
         public decimal Total { get; set; }
 
         [Display(Name = "Última Lectura")]
-        public decimal UltimaLectura { get; set; }
+        public int UltimaLectura { get; set; }
     }
 
 
