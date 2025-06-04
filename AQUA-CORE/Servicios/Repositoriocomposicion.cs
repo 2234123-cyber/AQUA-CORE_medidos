@@ -47,10 +47,7 @@ namespace AQUA_CORE.Servicios
                     await connection.OpenAsync();
                     string query = "SELECT * FROM composicioncolonia where 1=1 ";
 
-                    if (colonia != "")
-                    {
-                        query += " and colonia=@Colonia";
-                    }
+                    
                     query += " order by Colonia";
                     using (var command = new MySqlCommand(query, connection))
                     {
@@ -67,7 +64,8 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDColonia = reader.GetInt32("IDColonia"),
                                     Colonia = reader.GetString("Colonia"),
-                                    Cuantos = reader.GetInt32("Cuantos")
+                                    Cuantos = reader.GetInt32("Cuantos"),
+                                    Total = reader.GetInt32("Total")
                                 });
                             }
                         }
@@ -107,7 +105,9 @@ namespace AQUA_CORE.Servicios
                                    
                                     Cuantos = reader.GetInt32("Cuantos"),
                                     Descripcion = reader.GetString("Descripcion"),
-                                    CUOTA = reader.GetString("CUOTA")
+                                    CUOTA = reader.GetString("CUOTA"),
+                                    Total = reader.GetInt32("Total")
+
                                 });
                             }
                         }
@@ -144,6 +144,7 @@ namespace AQUA_CORE.Servicios
                                     IDComunidad = reader.GetInt32("IDComunidad"),
                                     Comunidad = reader.GetString("Comunidad"),
                                     Cuantos = reader.GetInt64("Cuantos")
+                                    
                                 });
                             }
                         }
@@ -179,7 +180,8 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDTarifa = reader.GetInt32("IDTarifa"),
                                     Tarifa = reader.GetString("Tarifa"),
-                                    Cuantos = reader.GetInt64("Cuantos")
+                                    Cuantos = reader.GetInt64("Cuantos"),
+                                    Total = reader.GetInt32("Total")
                                 });
                             }
                         }
@@ -215,7 +217,8 @@ namespace AQUA_CORE.Servicios
                                 {
                                     ID_Diametro = reader.GetInt32("ID_Diametro"),
                                     Diametro = reader.GetString("Diametro"),
-                                    Cuantos = reader.GetInt64("Cuantos")
+                                    Cuantos = reader.GetInt64("Cuantos"),
+                                    Total = reader.GetInt32("Total")
                                 });
                             }
                         }
@@ -252,6 +255,7 @@ namespace AQUA_CORE.Servicios
                                     IDGiro = reader.GetInt32("IDGiro"),
                                     Giro = reader.GetString("Giro"),
                                     Cuantos =reader.GetInt32("Cuantos"),
+                                    Total = reader.GetInt32("Total")
                                 });
                             }
                         }
@@ -288,7 +292,8 @@ namespace AQUA_CORE.Servicios
                                 {
                                     IDGiro = reader.GetInt32("IDGiro"),
                                     Giro = reader.GetString("Giro"),
-                                    Cuantos = reader.GetInt32("Cuantos")
+                                    Cuantos = reader.GetInt32("Cuantos"),
+                                    Total = reader.GetInt32("Total")
                                 };
                             }
                         }

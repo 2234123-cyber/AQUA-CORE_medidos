@@ -7,5 +7,6 @@
         public string Diametro { get; set; }
 
         public long Cuantos { get; set; }
+        public long Total { get; set; }
     }
 }
