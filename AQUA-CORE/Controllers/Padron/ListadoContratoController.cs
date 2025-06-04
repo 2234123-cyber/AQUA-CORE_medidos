@@ -821,8 +821,8 @@ namespace AQUA_CORE.Controllers.Padron
                 table.AddHeaderCell(headerCell.Clone(false).Add(new Paragraph("Status")));
 
                 int totalRegistros = usuario.Count;
-                var conteoPorEstado = usuario.GroupBy(s => s.Status)
-                                                 .Select(g => new { Status = g.Key, Conteo = g.Count() })
+                var conteoPorEstado = usuario.GroupBy(s => s.EstadoToma)
+                                                 .Select(g => new { EstadoToma = g.Key, Conteo = g.Count() })
                                                  .ToList();
                 // Llenar las filas con los datos
                 foreach (var Usuario in usuario)
@@ -834,7 +834,7 @@ namespace AQUA_CORE.Controllers.Padron
                     table.AddCell(new Cell().Add(new Paragraph(Usuario.NombreAsentamiento).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(Usuario.Comunidad).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(Usuario.Fecha.ToShortDateString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-                    table.AddCell(new Cell().Add(new Paragraph(Usuario.Status).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                    table.AddCell(new Cell().Add(new Paragraph(Usuario.EstadoToma).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
 
                     table.StartNewRow();
                 }
@@ -855,7 +855,7 @@ namespace AQUA_CORE.Controllers.Padron
                 // Añadir las filas del conteo por estado
                 foreach (var item in conteoPorEstado)
                 {
-                    estadoTable.AddCell(new Cell().Add(new Paragraph(item.Status).SetFont(font).SetFontSize(fontSize7)));
+                    estadoTable.AddCell(new Cell().Add(new Paragraph(item.EstadoToma).SetFont(font).SetFontSize(fontSize7)));
                     estadoTable.AddCell(new Cell().Add(new Paragraph(item.Conteo.ToString()).SetFont(font).SetFontSize(fontSize7)));
                 }
 
