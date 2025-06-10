@@ -1,6 +1,12 @@
-﻿namespace AQUA_CORE.Models.GC
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
+using System;
+using System.Collections.Generic;
+
+
+
+namespace AQUA_CORE.Models.GC
 {
-    public class Correspondencia
+    public partial class Correspondencia
     {
 
 
@@ -32,7 +38,7 @@
 
         public string DepartamentoDirigido { get; set; }
 
-        public bool ReciboApoyo { get; set; }
+        public bool RecibioApoyo { get; set; }
 
         public int IDBeneficio { get; set; }
 
@@ -51,5 +57,25 @@
         public string Ruta { get; set; }
 
         public string Documento { get; set; }
+    }
+
+
+
+
+    public class GCFiltroviewModel
+    {
+        public int? id_departamento { get; set; }
+        public int? ID { get; set; }
+
+        public string Status { get; set; }
+
+        public IEnumerable<Correspondencia> Correspondencia { get; set; }
+        public IEnumerable<SelectListItem> Departamentos { get; set; }
+        public IEnumerable<SelectListItem> Estatus { get; set; }
+
+        public int PaginaActual { get; set; } = 1;
+        public int TotalPaginas { get; set; }
+        public int RegistrosPorPagina { get; set; } = 50;
+
     }
 }

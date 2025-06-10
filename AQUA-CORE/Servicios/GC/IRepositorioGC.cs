@@ -1,4 +1,6 @@
-﻿using AQUA_CORE.Models.GC;
+﻿using System.Text;
+using AQUA_CORE.Models.GC;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using MySqlConnector;
 
 namespace AQUA_CORE.Servicios
@@ -10,6 +12,8 @@ namespace AQUA_CORE.Servicios
         Task<Correspondencia> ObtenerDetalleAsync(int id);
         Task ModificarAsync(Correspondencia correspondencia);
         Task EliminarAsync(int id);
+        Task<IEnumerable<Correspondencia>> FiltrarCorrespondencia(GCFiltroviewModel filtro);
+       
     }
 
 
@@ -30,12 +34,12 @@ namespace AQUA_CORE.Servicios
             var query = @"INSERT INTO correspondencia 
                 (Clasificacion, NoOficio, IDTipoDocto, FechaHora, EntidadEmisora, Asunto, Telefono, 
                  SellosCorrespondientes, UsuarioFirma, Observaciones, IDEstado, Area, DepartamentoDirigido, 
-                 ReciboApoyo, IDBeneficio, PorcentajeBeneficio, ApoyoEconomicoMonto, Facebook, Twitter, 
+                 RecibioApoyo, IDBeneficio, PorcentajeBeneficio, ApoyoEconomicoMonto, Facebook, Twitter, 
                  OtraRedSocial, Status, Ruta, Documento)
                 VALUES 
                 (@Clasificacion, @NoOficio, @IDTipoDocto, @FechaHora, @EntidadEmisora, @Asunto, @Telefono, 
                  @SellosCorrespondientes, @UsuarioFirma, @Observaciones, @IDEstado, @Area, @DepartamentoDirigido, 
-                 @ReciboApoyo, @IDBeneficio, @PorcentajeBeneficio, @ApoyoEconomicoMonto, @Facebook, @Twitter, 
+                 @RecibioApoyo, @IDBeneficio, @PorcentajeBeneficio, @ApoyoEconomicoMonto, @Facebook, @Twitter, 
                  @OtraRedSocial, @Status, @Ruta, @Documento)";
 
             using var command = new MySqlCommand(query, connection);
@@ -52,7 +56,7 @@ namespace AQUA_CORE.Servicios
             command.Parameters.AddWithValue("@IDEstado", c.IDEstado);
             command.Parameters.AddWithValue("@Area", c.Area);
             command.Parameters.AddWithValue("@DepartamentoDirigido", c.DepartamentoDirigido);
-            command.Parameters.AddWithValue("@ReciboApoyo", c.ReciboApoyo);
+            command.Parameters.AddWithValue("@RecibioApoyo", c.RecibioApoyo);
             command.Parameters.AddWithValue("@IDBeneficio", c.IDBeneficio);
             command.Parameters.AddWithValue("@PorcentajeBeneficio", c.PorcentajeBeneficio);
             command.Parameters.AddWithValue("@ApoyoEconomicoMonto", c.ApoyoEconomicoMonto);
@@ -127,7 +131,7 @@ namespace AQUA_CORE.Servicios
                 IDEstado = @IDEstado,
                 Area = @Area,
                 DepartamentoDirigido = @DepartamentoDirigido,
-                ReciboApoyo = @ReciboApoyo,
+                RecibioApoyo = @RecibioApoyo,
                 IDBeneficio = @IDBeneficio,
                 PorcentajeBeneficio = @PorcentajeBeneficio,
                 ApoyoEconomicoMonto = @ApoyoEconomicoMonto,
@@ -154,7 +158,7 @@ namespace AQUA_CORE.Servicios
             command.Parameters.AddWithValue("@IDEstado", c.IDEstado);
             command.Parameters.AddWithValue("@Area", c.Area);
             command.Parameters.AddWithValue("@DepartamentoDirigido", c.DepartamentoDirigido);
-            command.Parameters.AddWithValue("@ReciboApoyo", c.ReciboApoyo);
+            command.Parameters.AddWithValue("@RecibioApoyo", c.RecibioApoyo);
             command.Parameters.AddWithValue("@IDBeneficio", c.IDBeneficio);
             command.Parameters.AddWithValue("@PorcentajeBeneficio", c.PorcentajeBeneficio);
             command.Parameters.AddWithValue("@ApoyoEconomicoMonto", c.ApoyoEconomicoMonto);
@@ -199,13 +203,76 @@ namespace AQUA_CORE.Servicios
                 IDEstado = Convert.ToInt32(reader["IDEstado"]),
                 Area = reader["Area"].ToString(),
                 DepartamentoDirigido = reader["DepartamentoDirigido"].ToString(),
-                ReciboApoyo = Convert.ToBoolean(reader["ReciboApoyo"]),
+                RecibioApoyo = Convert.ToBoolean(reader["ReciboApoyo"]),
                 IDBeneficio = Convert.ToInt32(reader["ID"])
 
 
             };
 
         }
+
+        public async Task<IEnumerable<Correspondencia>> FiltrarCorrespondencia(GCFiltroviewModel filtro)
+        {
+            var listado = new List<Correspondencia>();
+
+            try
+            {
+                using (var connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    var query = new StringBuilder("SELECT * FROM correspondencia WHERE 1=1");
+
+                    if (filtro.ID.HasValue)
+                        query.Append(" AND ID = @ID");
+
+                    if (filtro.id_departamento.HasValue)
+                        query.Append(" AND id_departamento = @id_departamento");
+
+                    if (!string.IsNullOrEmpty(filtro.Status))
+                        query.Append(" AND Status = @Status");
+
+                    using (var command = new MySqlCommand(query.ToString(), connection))
+                    {
+                        if (filtro.ID.HasValue)
+                            command.Parameters.AddWithValue("@ID", filtro.ID);
+
+                        if (filtro.id_departamento.HasValue)
+                            command.Parameters.AddWithValue("@id_departamento", filtro.id_departamento);
+
+                        if (!string.IsNullOrEmpty(filtro.Status))
+                            command.Parameters.AddWithValue("@Status", filtro.Status);
+
+                        using (var reader = await command.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                var c = new Correspondencia
+                                {
+                                    ID = (int)reader["ID"],
+                                    Asunto =(string) reader["Asunto"],
+                                    FechaHora = (DateTime)reader["FechaHora"],
+                                    Status = reader["Status"]?.ToString(),
+                                    DepartamentoDirigido = reader["DepartamentoDirigido"]?.ToString()
+                                   
+                                };
+
+                                listado.Add(c);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al filtrar correspondencia: {ex.Message}");
+            }
+
+            return listado;
+        }
+
+       
+
     }
 }
   

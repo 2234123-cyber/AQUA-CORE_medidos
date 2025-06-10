@@ -1,8 +1,14 @@
-﻿using AQUA_CORE.Models.GC;
+﻿using AQUA_CORE.Models;
+using AQUA_CORE.Models.GC;
 using AQUA_CORE.Servicios;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+
+
 using System.Threading.Tasks;
 
 namespace AQUA_CORE.Controllers.GC
@@ -10,21 +16,67 @@ namespace AQUA_CORE.Controllers.GC
     public class GCController : Controller
     {
         private readonly IRepositorioGC _repositorioCorrespondencia;
+        private readonly IRepositorioDepartamentos _repositorioDepartamento;
 
-        public GCController(IRepositorioGC repositorioCorrespondencia)
+        public GCController(IRepositorioGC repositorioCorrespondencia, IRepositorioDepartamentos repositorioDepartamento)
         {
             _repositorioCorrespondencia = repositorioCorrespondencia;
+            _repositorioDepartamento = repositorioDepartamento;
+
         }
 
         // GET: Correspondencia/Index
         [HttpGet("GC/Index")]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(GCFiltroviewModel filtro)
         {
-            var correspondencias = await _repositorioCorrespondencia.ObtenerListado();
-            return View(correspondencias);
+           
+          
+                filtro.Departamentos = await _repositorioDepartamento.ObtenerDepartamentosSelectListAsync(filtro.id_departamento);
+               
+                filtro.Estatus = new List<SelectListItem>
+    {
+        new("Aceptado", "Aceptado"),
+        new("Cancelado", "Cancelado"),
+        new("Pendiente", "Pendiente")
+    };
+
+                var todas = await _repositorioCorrespondencia.FiltrarCorrespondencia(filtro);
+
+                int totalRegistros = todas.Count();
+                filtro.TotalPaginas = (int)Math.Ceiling((double)totalRegistros / filtro.RegistrosPorPagina);
+
+                filtro.Correspondencia = todas
+                    .Skip((filtro.PaginaActual - 1) * filtro.RegistrosPorPagina)
+                    .Take(filtro.RegistrosPorPagina);
+
+                return View(filtro);
+            }
+
+        // GET: Correspondencia/Create
+        public async Task<IActionResult> Create()
+        {
+
+            var departamento = await _repositorioDepartamento.ObtenerListado();
+            ViewBag.departamento = departamento;
+
+            return View();
         }
 
-        // GET: Correspondencia/Details/5
+        // POST: Correspondencia/Create
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(Correspondencia GC)
+        {
+            GC.Status = "Activo";
+
+            var departamento = await _repositorioDepartamento.ObtenerListado();
+            ViewBag.departamento = departamento;
+
+            await _repositorioCorrespondencia.CrearAsync(GC); // Aquí se debería usar el repositorio adecuado para crear la orden
+            return RedirectToAction("Index");
+        }
+
+
         public async Task<IActionResult> Details(int id)
         {
             var correspondencia = await _repositorioCorrespondencia.ObtenerDetalleAsync(id);
@@ -35,33 +87,7 @@ namespace AQUA_CORE.Controllers.GC
             return View(correspondencia);
         }
 
-        // GET: Correspondencia/Create
-        public IActionResult Create()
-        {
-            return View();
-        }
-
-        // POST: Correspondencia/Create
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Correspondencia correspondencia)
-        {
-            try
-            {
-                if (ModelState.IsValid)
-                {
-                    await _repositorioCorrespondencia.CrearAsync(correspondencia);
-                    return RedirectToAction(nameof(Index));
-                }
-                return View(correspondencia);
-            }
-            catch (Exception ex)
-            {
-                ModelState.AddModelError("", $"Error al crear la correspondencia: {ex.Message}");
-                return View(correspondencia);
-            }
-        }
-
+       
         // GET: Correspondencia/Edit/5
         public async Task<IActionResult> Edit(int id)
         {

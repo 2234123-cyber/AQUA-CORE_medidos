@@ -1,4 +1,4 @@
-﻿@model IEnumerable<AQUA_CORE.Models.GC.Correspondencia>
+﻿@model AQUA_CORE.Models.GC.GCFiltroviewModel
 
 @{
     ViewData["Title"] = "Index";
@@ -62,27 +62,57 @@
             <table class="table table-bordered table-striped mt-4">
                 <thead class="table-light">
                     <tr>
-                        <th>No. Oficio</th>
                         <th>Clasificación</th>
+                        <th>No. Oficio</th>
+                        <th>Tipo de documento</th>
                         <th>Fecha</th>
                         <th>Entidad Emisora</th>
                         <th>Asunto</th>
-                        <th>Acciones</th>
+                        <th>Telefono</th>
+                        
+                        <th>Observaciones</th>
+                        <th>Estado</th>
+                        <th>Area</th>
+                        <th>Departamento Dirigido</th>
+                        <th>Recibo de apoyo</th>
+                        <th>Beneficio</th>
+                        <th>porcentaje de Beneficio</th>
+                        <th>Apoyo Economico</th>
+                        
+                        <th>Status</th>
+                        <th>Documento</th>
+                       
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var item in Model)
+
+                  
+                    @foreach (var item in Model.Correspondencia)
                     {
                         <tr>
-                            <td>@item.NoOficio</td>
                             <td>@item.Clasificacion</td>
+                            <td>@item.NoOficio</td>
+                            <td>@item.IDTipoDocto</td>
                             <td>@item.FechaHora.ToString("dd/MM/yyyy")</td>
                             <td>@item.EntidadEmisora</td>
                             <td>@item.Asunto</td>
+                            <td>@item.Telefono</td>
+                            
+                            <td>@item.Observaciones</td>
+                            <td>@item.IDEstado</td>
+                            <td>@item.Area</td>
+                            <td>@item.DepartamentoDirigido</td>
+                            <td>@item.RecibioApoyo</td>
+                            <td>@item.IDBeneficio</td>
+                            <td>@item.PorcentajeBeneficio</td>
+                            <td>@item.ApoyoEconomicoMonto</td>
+                           
+                            <td>@item.Status</td>
+                            <td>@item.Documento</td>
                             <td>
                                 <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-sm btn-info">Detalles</a>
                                 <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-sm btn-warning">Editar</a>
-                                <a asp-action="Delete" asp-route-id="@item.ID" class="btn btn-sm btn-danger">Eliminar</a>
+
                             </td>
                         </tr>
                     }
