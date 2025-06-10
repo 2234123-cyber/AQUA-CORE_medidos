@@ -101,6 +101,7 @@
   <ItemGroup>
     <Folder Include="Controllers\CatalogoCompras\" />
     <Folder Include="Models\Agua\" />
+    <Folder Include="Models\NewFolder\" />
     <Folder Include="Servicios\Agua\" />
     <Folder Include="Servicios\caja\" />
     <Folder Include="Views\FactuLecu\" />

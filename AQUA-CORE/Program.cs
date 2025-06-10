@@ -177,6 +177,9 @@ builder.Services.AddScoped<IRepositorioCierres, RepositorioCierres>();
 
 builder.Services.AddTransient<IRepositorioVehiculos, RepositorioVehiculos>();
 
+// CORRESPONDENCIA
+builder.Services.AddTransient<IRepositorioGC, RepositorioGC>();
+
 
 
 var connectionString = builder.Configuration.GetConnectionString("ConexionMySql");

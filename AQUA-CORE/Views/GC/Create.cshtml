@@ -1,0 +1,132 @@
+﻿@model AQUA_CORE.Models.GC.Correspondencia
+
+@{
+    ViewData["Title"] = "Nueva Correspondencia";
+    Layout = "~/Views/Shared/_LayoutGC.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow rounded-4">
+        <div class="card-header bg-primary text-white text-center">
+            <h4 class="mb-0">Nueva Correspondencia</h4>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                <div class="row g-3">
+
+                    <!-- Clasificación -->
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Clasificación</label>
+                        <select asp-for="Clasificacion" class="form-select" required>
+                            <option value="">Seleccione...</option>
+                            <option>Externa</option>
+                            <option>Interna</option>
+                            <option>Apoyo</option>
+                        </select>
+                    </div>
+
+                    <!-- No. Oficio -->
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">No. Oficio</label>
+                        <input asp-for="NoOficio" class="form-control" required />
+                    </div>
+
+                    <!-- Fecha y Hora -->
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Fecha y Hora</label>
+                        <input asp-for="FechaHora" type="datetime-local" class="form-control" required />
+                    </div>
+
+                    <!-- Entidad Emisora -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Entidad Emisora</label>
+                        <input asp-for="EntidadEmisora" class="form-control" />
+                    </div>
+
+                    <!-- Asunto -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Asunto</label>
+                        <input asp-for="Asunto" class="form-control" />
+                    </div>
+
+                    <!-- Teléfono -->
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Teléfono</label>
+                        <input asp-for="Telefono" class="form-control" />
+                    </div>
+
+                    <!-- Sellos Correspondientes -->
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Sellos Correspondientes</label>
+                        <input asp-for="SellosCorrespondientes" class="form-control" />
+                    </div>
+
+                    <!-- Usuario Firma -->
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Usuario Firma</label>
+                        <input asp-for="UsuarioFirma" class="form-control" />
+                    </div>
+
+                    <!-- Observaciones -->
+                    <div class="col-md-12">
+                        <label class="form-label fw-bold">Observaciones</label>
+                        <textarea asp-for="Observaciones" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <!-- Área -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Área</label>
+                        <input asp-for="Area" class="form-control" />
+                    </div>
+
+                    <!-- Departamento Dirigido -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Departamento Dirigido</label>
+                        <input asp-for="DepartamentoDirigido" class="form-control" />
+                    </div>
+
+                    <!-- Monto Apoyo -->
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Apoyo Económico</label>
+                        <input asp-for="ApoyoEconomicoMonto" class="form-control" />
+                    </div>
+
+                    <!-- Redes Sociales -->
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Facebook</label>
+                        <input asp-for="Facebook" class="form-control" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Twitter</label>
+                        <input asp-for="Twitter" class="form-control" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Otra Red Social</label>
+                        <input asp-for="OtraRedSocial" class="form-control" />
+                    </div>
+
+                    <!-- Status -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Status</label>
+                        <input asp-for="Status" class="form-control" />
+                    </div>
+
+                    <!-- Ruta -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Ruta (Archivo/Documento)</label>
+                        <input asp-for="Ruta" class="form-control" />
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="col-md-12 text-end mt-4">
+                        <button type="submit" class="btn btn-success">Guardar</button>
+                        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
