@@ -1213,7 +1213,7 @@ public class RepositorioUsuario : IRepositorioUsuario
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = "SELECT * FROM vcomposiciontcuota";
+                    string query = "SELECT * FROM composiciontcuota";
 
                     using (var command = new MySqlCommand(query, connection))
                     {
@@ -1293,7 +1293,7 @@ public class RepositorioUsuario : IRepositorioUsuario
                                 usuario.Password = reader["password"] as string;
                                 usuario.Pregsect = reader["pregsect"] as string;
                                 usuario.Ressect = reader["ressect"] as string;
-                                usuario.IDUser = reader["IDUser"] as string;
+                              
                                 usuario.Numlec = (int)reader["numlec"];
                                 usuario.IDGiro = (int)reader["IDGiro"];
                                 usuario.Giro = reader["Giro"] as string;
@@ -1573,7 +1573,7 @@ public class RepositorioUsuario : IRepositorioUsuario
                                     Password = reader.IsDBNull(reader.GetOrdinal("Password")) ? null : reader.GetString("Password"),
                                     Pregsect = reader.IsDBNull(reader.GetOrdinal("Pregsect")) ? null : reader.GetString("Pregsect"),
                                     Ressect = reader.IsDBNull(reader.GetOrdinal("Ressect")) ? null : reader.GetString("Ressect"),
-                                    IDUser = reader.IsDBNull(reader.GetOrdinal("IDUser")) ? null : reader.GetString("IDUser"),
+                                   
                                     Numlec = reader.GetInt32("Numlec"),
                                     Total = reader.GetDecimal("Total")
                                 };
@@ -1644,7 +1644,7 @@ public class RepositorioUsuario : IRepositorioUsuario
                                     Password = reader.IsDBNull(reader.GetOrdinal("Password")) ? null : reader.GetString("Password"),
                                     Pregsect = reader.IsDBNull(reader.GetOrdinal("Pregsect")) ? null : reader.GetString("Pregsect"),
                                     Ressect = reader.IsDBNull(reader.GetOrdinal("Ressect")) ? null : reader.GetString("Ressect"),
-                                    IDUser = reader.IsDBNull(reader.GetOrdinal("IDUser")) ? null : reader.GetString("IDUser"),
+                                 
                                     Numlec = reader.GetInt32("Numlec"),
                                     IDRegion = reader.GetInt32("IDRegion"),
                                     Region = reader.IsDBNull(reader.GetOrdinal("Region")) ? null : reader.GetString("Region"),

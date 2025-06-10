@@ -56,17 +56,25 @@ public class ComposicionTerifaController : Controller
             table.AddHeaderCell(new Cell().Add(new Paragraph("Cuantos").SetBold()));
             table.AddHeaderCell(new Cell().Add(new Paragraph("Total").SetBold()));
 
+            long sumatotal = 0;
+
             foreach (var item in data)
             {
                 table.AddCell(new Cell().Add(new Paragraph(item.IDTarifa.ToString(""))));
                 table.AddCell(new Cell().Add(new Paragraph(item.Tarifa)));
                 table.AddCell(new Cell().Add(new Paragraph(item.Cuantos.ToString(""))));
+
+                sumatotal += item.Cuantos;
             }
+
+            // Agregar fila de Total General
+            table.AddCell(new Cell(1, 2).Add(new Paragraph("Total General").SetBold())); // Celda combinada de 2 columnas
+            table.AddCell(new Cell().Add(new Paragraph(sumatotal.ToString()).SetBold()));
 
             document.Add(table);
             document.Close();
 
-            return File(ms.ToArray(), "application/pdf", "ComposicionTerifa.pdf");
+            return File(ms.ToArray(), "application/pdf", "ComposicionTarifa.pdf");
         }
     }
 
@@ -87,7 +95,7 @@ public class ComposicionTerifaController : Controller
         ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
         Image imagen = new Image(imageData);
 
-        imagen.ScaleToFit(100, 70);
+        imagen.ScaleToFit(55, 70);
         imagen.SetFixedPosition(20, 780);
 
         ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);

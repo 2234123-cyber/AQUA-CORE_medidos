@@ -87,7 +87,7 @@ public class ComposicionComunidadController : Controller
         ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
         Image imagen = new Image(imageData);
 
-        imagen.ScaleToFit(100, 70);
+        imagen.ScaleToFit(55, 70);
         imagen.SetFixedPosition(20, 780);
 
         ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);

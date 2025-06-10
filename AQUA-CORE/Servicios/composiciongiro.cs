@@ -7,6 +7,7 @@
         public string? Giro { get; set; }
 
         public int Cuantos { get; set; }
+        public long Total { get; set; }
 
     }
 }
