@@ -14,7 +14,7 @@
         <div class="row mb-3">
             <div class="col-md-6">
                 <label for="IDRegion" class="form-label">Selecciona una región</label>
-                <select class="form-select" id="IDRegion" name="IDRegion" >
+                <select class="form-select" id="IDRegion" name="IDRegion">
                     <option value="">-- Selecciona región --</option>
                     @foreach (var region in regiones)
                     {
@@ -26,42 +26,83 @@
             <div class="col-md-6">
                 <label for="IDRuta" class="form-label">Selecciona una ruta</label>
                 <select class="form-select" id="IDRuta" name="IDRuta">
-                    
+                    <option value="">-- Selecciona ruta --</option>
+                    @foreach (var ruta in rutas)
+                    {
+                        <option value="@ruta.id_ruta">@ruta.Ruta</option>
+                    }
                 </select>
             </div>
         </div>
 
         <div class="text-end">
-            <button type="submit" class="btn btn-success">
+            <button type="button" id="generarPDF" class="btn btn-success">
                 <i class="bi bi-search"></i> Genera Reporte
             </button>
         </div>
     </form>
 
-   
+    <!-- Aquí mostraremos los usuarios seleccionados si hay resultados -->
+    <div class="mt-4" id="usuarios-container">
+        @if (resultado != null && resultado.Any())
+        {
+            <h4>Usuarios para la región @ViewBag.SelectedRegion y ruta @ViewBag.SelectedRuta</h4>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Medidor</th>
+                        <th>Contrato</th>
+                        <th>Nombre</th>
+                        <th>Domicilio</th>
+                        <th>Mz</th>
+                        <th>Lote</th>
+                        <th>Lec Ant</th>
+                        <th>Lectura</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var usuario in resultado)
+                    {
+                        <tr>
+                            <td>@usuario.Medidor</td>
+                            <td>@usuario.Contrato</td>
+                            <td>@usuario.Nombre</td>
+                            <td>@usuario.Domicilio</td>
+                            <td>@usuario.Mz</td>
+                            <td>@usuario.Lote</td>
+                            <td>@usuario.LecAnt</td>
+                            <td>@usuario.Lectura</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>No se encontraron usuarios para la región y ruta seleccionadas.</p>
+        }
+    </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
 
 <script>
     $(document).ready(function () {
+        // Cargar las rutas al seleccionar una región
         $('#IDRegion').change(function () {
-         
             var idregion = $(this).val();
             if (idregion) {
                 $.ajax({
-                    url: '@Url.Action("Rutasxregion", "Solicitudes")',
+                    url: '@Url.Action("RutasPorRegion", "Lecturas")',
                     type: 'GET',
                     data: { idregion: idregion },
                     success: function (data) {
-                        console.log(data);
-                        rutasData = data;
                         var rutaSelect = $('#IDRuta');
                         rutaSelect.empty();
-                        rutaSelect.append('<option value="">Seleccione el tipo de Ruta</option>');
+                        rutaSelect.append('<option value="">-- Selecciona ruta --</option>');
                         $.each(data, function (index, item) {
-                            rutaSelect.append('<option value="' + item.id_ruta + '" data-claveruta="' + item.claveruta + '">' + item.ruta + '</option>');
+                            rutaSelect.append('<option value="' + item.value + '">' + item.text + '</option>');
                         });
                     },
                     error: function () {
@@ -69,9 +110,74 @@
                     }
                 });
             } else {
-                $('#id_ruta').empty().append('<option value="">Seleccione el tipo de Ruta</option>');
+                $('#IDRuta').empty().append('<option value="">-- Selecciona ruta --</option>');
             }
+        });
+
+        // Generación del PDF al hacer clic en el botón
+        $('#generarPDF').click(function () {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // Obtener los valores seleccionados
+            var regionSeleccionada = $('#IDRegion').find('option:selected').text();
+            var rutaSeleccionada = $('#IDRuta').find('option:selected').text();
+
+            // Validación para asegurarse de que se haya seleccionado una región y una ruta
+            if (!regionSeleccionada || !rutaSeleccionada) {
+                alert("Por favor, selecciona una región y una ruta.");
+                return;
+            }
+
+            // Logo (puedes insertar base64 si lo deseas)
+            doc.rect(10, 10, 40, 25); // Marco del logo
+
+            // Fecha
+            doc.text("Fecha: ___________________", 10, 40);
+
+            // Título del reporte
+            doc.setFontSize(12);
+            doc.text("REPORTE PARA LA TOMA DE LECTURAS", 60, 20);
+            doc.setFontSize(10);
+            doc.text("REGIÓN: " + regionSeleccionada + "   RUTA: " + rutaSeleccionada, 60, 26);
+
+            // Línea roja del encabezado de tabla
+            doc.setDrawColor(150, 0, 0);
+            doc.setLineWidth(0.5);
+            doc.line(10, 50, 200, 50);
+
+            // Encabezados
+            doc.setFontSize(9);
+            doc.setTextColor(0, 0, 0);
+            doc.text("Medidor", 10, 55);
+            doc.text("Contrato", 30, 55);
+            doc.text("Nombre", 60, 55);
+            doc.text("Domicilio", 90, 55);
+            doc.text("mz", 130, 55);
+            doc.text("Lote", 140, 55);
+            doc.text("Lec Ant", 160, 55);
+            doc.text("Lectura", 180, 55);
+
+            // Línea horizontal de división
+            doc.setDrawColor(0);
+            doc.line(10, 58, 200, 58);
+
+            // Agregar los datos de los usuarios a la tabla del PDF
+            let yPosition = 65;
+    @foreach (var usuario in resultado)
+    {
+        doc.text("@usuario.Medidor", 10, yPosition);
+        doc.text("@usuario.Contrato", 30, yPosition);
+        doc.text("@usuario.Nombre", 60, yPosition);
+        doc.text("@usuario.Domicilio", 90, yPosition);
+        doc.text("@usuario.Mz", 130, yPosition);
+        doc.text("@usuario.Lote", 140, yPosition);
+        doc.text("@usuario.LecAnt", 160, yPosition);
+        doc.text("@usuario.Lectura", 180, yPosition);
+        yPosition += 10;
+    }
+
+                doc.save("reporte.pdf");
         });
     });
 </script>
-
