@@ -64,23 +64,11 @@
                     <tr>
                         <th>Clasificación</th>
                         <th>No. Oficio</th>
-                        <th>Tipo de documento</th>
                         <th>Fecha</th>
                         <th>Entidad Emisora</th>
                         <th>Asunto</th>
-                        <th>Telefono</th>
-                        
-                        <th>Observaciones</th>
                         <th>Estado</th>
-                        <th>Area</th>
-                        <th>Departamento Dirigido</th>
-                        <th>Recibo de apoyo</th>
-                        <th>Beneficio</th>
-                        <th>porcentaje de Beneficio</th>
-                        <th>Apoyo Economico</th>
-                        
-                        <th>Status</th>
-                        <th>Documento</th>
+                        <th>Departamento Dirigido</th>  
                        
                     </tr>
                 </thead>
@@ -92,26 +80,17 @@
                         <tr>
                             <td>@item.Clasificacion</td>
                             <td>@item.NoOficio</td>
-                            <td>@item.IDTipoDocto</td>
                             <td>@item.FechaHora.ToString("dd/MM/yyyy")</td>
                             <td>@item.EntidadEmisora</td>
                             <td>@item.Asunto</td>
-                            <td>@item.Telefono</td>
-                            
-                            <td>@item.Observaciones</td>
                             <td>@item.IDEstado</td>
-                            <td>@item.Area</td>
                             <td>@item.DepartamentoDirigido</td>
-                            <td>@item.RecibioApoyo</td>
-                            <td>@item.IDBeneficio</td>
-                            <td>@item.PorcentajeBeneficio</td>
-                            <td>@item.ApoyoEconomicoMonto</td>
-                           
-                            <td>@item.Status</td>
-                            <td>@item.Documento</td>
+                            
                             <td>
                                 <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-sm btn-info">Detalles</a>
                                 <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-sm btn-warning">Editar</a>
+                                <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-sm btn-info">Seguimiento Correspondencia</a>
+                                <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-sm btn-warning">Turnar Correspondencia</a>
 
                             </td>
                         </tr>

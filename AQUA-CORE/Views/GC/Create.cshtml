@@ -74,6 +74,22 @@ e
                         <textarea asp-for="Observaciones" class="form-control" rows="3"></textarea>
                     </div>
 
+                    <div class="col-md-4 mb-4">
+                        <label for="IDTipoDocto" class="form-label">Tipo de Documento</label>
+                        <select asp-for="IDTipoDocto" class="form-select" name="IDTipoDocto">
+                            <option value="">Seleccione un Documento</option>
+
+                            @if (ViewBag.TipoDoc != null)
+                            {
+                                foreach (AQUA_CORE.Models.GC.tipocorrespondencia item in ViewBag.TipoDoc)
+                                {
+                                    <option value="@item.IDTipoDocto">@item.Descripcion</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="IDTipoDocto" class="text-danger"></span>
+                    </div>
+
                     <!-- Área -->
                     <div class="col-md-6">
                         <label class="form-label fw-bold">Área</label>
@@ -98,7 +114,21 @@ e
                         <span asp-validation-for="DepartamentoDirigido" class="text-danger"></span>
                     </div>
 
+                    <div class="col-md-4 mb-4">
+                        <label for="IDEstado" class="form-label">Estado</label>
+                        <select asp-for="IDEstado" class="form-select" name="IDEstado">
+                            <option value="">Seleccione un Estado</option>
 
+                            @if (ViewBag.ec != null)
+                            {
+                                foreach (AQUA_CORE.Models.GC.Estado item in ViewBag.ec)
+                                {
+                                    <option value="@item.IDEstado">@item.estado</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="IDEstado" class="text-danger"></span>
+                    </div>
 
                     <!-- Apoyo Económico -->
                     <div class="col-md-3">
@@ -107,6 +137,23 @@ e
                             <label asp-for="RecibioApoyo" class="form-check-label fw-bold">¿Apoyo Económico?</label>
                         </div>
                     </div>
+
+                    <div class="col-md-4 mb-4">
+                        <label for="IDBeneficio" class="form-label">Tipo de Beneficio</label>
+                        <select asp-for="IDBeneficio" class="form-select" name="IDBeneficio">
+                            <option value="">Seleccione Tipo de Beneficio</option>
+
+                            @if (ViewBag.TB != null)
+                            {
+                                foreach (AQUA_CORE.Models.GC.TipoBeneficio item in ViewBag.TB)
+                                {
+                                    <option value="@item.IDBeneficio">@item.Beneficio</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="IDBeneficio" class="text-danger"></span>
+                    </div>
+
 
                     <!-- Redes Sociales -->
                     <div class="col-md-4">

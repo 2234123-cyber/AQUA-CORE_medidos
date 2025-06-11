@@ -1,6 +1,7 @@
 ﻿using AQUA_CORE.Models;
 using AQUA_CORE.Models.GC;
 using AQUA_CORE.Servicios;
+using AQUA_CORE.Servicios.GC;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System;
@@ -17,12 +18,19 @@ namespace AQUA_CORE.Controllers.GC
     {
         private readonly IRepositorioGC _repositorioCorrespondencia;
         private readonly IRepositorioDepartamentos _repositorioDepartamento;
+        private readonly IRepositorioEstados _repositorioestados;
+        private readonly IRepositorioTipoCorrespondencia _repositorioTPC;
+        private readonly IRepositorioTB _repositoriTB;
+        private readonly IRepositorioEstadoCorrespondecia _repositorioEstadoCorrespondecia;
 
-        public GCController(IRepositorioGC repositorioCorrespondencia, IRepositorioDepartamentos repositorioDepartamento)
+        public GCController(IRepositorioGC repositorioCorrespondencia, IRepositorioDepartamentos repositorioDepartamento, IRepositorioEstados repositorioEstados, IRepositorioTipoCorrespondencia repositorioTPC, IRepositorioTB repositoriTB, IRepositorioEstadoCorrespondecia repositorioEstadoCorrespondecia)
         {
             _repositorioCorrespondencia = repositorioCorrespondencia;
             _repositorioDepartamento = repositorioDepartamento;
-
+            _repositorioestados = repositorioEstados;
+            _repositorioTPC = repositorioTPC;
+            _repositoriTB = repositoriTB;
+            _repositorioEstadoCorrespondecia = repositorioEstadoCorrespondecia;
         }
 
         // GET: Correspondencia/Index
@@ -31,9 +39,11 @@ namespace AQUA_CORE.Controllers.GC
         {
            
           
-                filtro.Departamentos = await _repositorioDepartamento.ObtenerDepartamentosSelectListAsync(filtro.id_departamento);
-               
-                filtro.Estatus = new List<SelectListItem>
+            filtro.Departamentos = await _repositorioDepartamento.ObtenerDepartamentosSelectListAsync(filtro.id_departamento);
+            filtro.TipoBeneficio = await _repositoriTB.ObtenerTipoBeneficioSelectListAsync(filtro.IDBeneficio);
+            filtro.TipoDoc = await _repositorioTPC.ObtenerTipoCorrespondenciaSelectListAsync(filtro.IDTipoDocto);
+            filtro.Estado = await _repositorioEstadoCorrespondecia.ObtenerEstadoSelectListAsync(filtro.IDEstado);
+            filtro.Estatus = new List<SelectListItem>
     {
         new("Aceptado", "Aceptado"),
         new("Cancelado", "Cancelado"),
@@ -59,6 +69,14 @@ namespace AQUA_CORE.Controllers.GC
             var departamento = await _repositorioDepartamento.ObtenerListado();
             ViewBag.departamento = departamento;
 
+            var TipoDoc = await _repositorioTPC.ObtenerListado();
+            ViewBag.TipoDoc = TipoDoc;
+            var TB = await _repositoriTB.ObtenerListado();
+            ViewBag.TB = TB;
+
+            var ec = await _repositorioEstadoCorrespondecia.ObtenerListado();
+            ViewBag.ec = ec;
+
             return View();
         }
 
@@ -71,6 +89,16 @@ namespace AQUA_CORE.Controllers.GC
 
             var departamento = await _repositorioDepartamento.ObtenerListado();
             ViewBag.departamento = departamento;
+
+            var TipoDocumento = await _repositorioTPC.ObtenerListado();
+            ViewBag.TipoDocumento = TipoDocumento;
+
+            var TB = await _repositoriTB.ObtenerListado();
+            ViewBag.TB = TB;
+
+            var ec = await _repositorioEstadoCorrespondecia.ObtenerListado();
+            ViewBag.ec = ec;
+
 
             await _repositorioCorrespondencia.CrearAsync(GC); // Aquí se debería usar el repositorio adecuado para crear la orden
             return RedirectToAction("Index");

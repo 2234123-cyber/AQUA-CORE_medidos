@@ -26,6 +26,7 @@ namespace AQUA_CORE.Servicios
         Task<byte[]> ObtenerLogotipoEmpresaAsync();
         Task<string> ObtenerNombreEmpresaAsync();
         Task<string> ObtenerNombreEstadoPorClaveAsync(string claveEstado);
+        Task<IEnumerable<SelectListItem>> ObtenerEstadosSelectListAsync(int? idSeleccionado = null);
 
     }
 
@@ -504,6 +505,44 @@ namespace AQUA_CORE.Servicios
 
             return nombreEstado;
         }
+
+        public async Task<IEnumerable<SelectListItem>> ObtenerEstadosSelectListAsync(int? idSeleccionado = null)
+        {
+            var listado = new List<SelectListItem>();
+
+            try
+            {
+                using (var connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT IDEstado, c_estado FROM c_estados ORDER BY c_estado";
+
+                    using (var command = new MySqlCommand(selectQuery, connection))
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            var item = new SelectListItem
+                            {
+                                Value = reader["IDEstado"].ToString(),
+                                Text = reader["c_estado"].ToString(),
+                                Selected = idSeleccionado.HasValue && reader["IDEstado"].ToString() == idSeleccionado.Value.ToString()
+                            };
+
+                            listado.Add(item);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error al obtener estados: " + ex.Message);
+            }
+
+            return listado;
+        }
+
 
     }
 }
