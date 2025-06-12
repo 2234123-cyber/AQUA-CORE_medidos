@@ -1,0 +1,178 @@
+﻿<div style="margin-left:10px;margin-right:10px">
+    @model IEnumerable<AQUA_CORE.Models.GC.Correspondencia>
+
+    <link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
+    <div class="table-vigma-container">
+        <div class="card-mt">
+            <div class="card-header">Correspondencia</div>
+            <div class="card-body">
+
+                <p>
+                    <a asp-controller="GC" asp-action="Create"  method="post" class="btn btn-outline-primary">Nueva Correspondencia</a>
+
+                    <!-- Filtros -->
+                    <div class="row mt-4">
+                        <div class="col-md-12">
+                            <h5 class="fw-bold mb-3">Filtros</h5>
+                        </div>
+                    </div>
+
+                    <form method="get" asp-action="Index" class="row g-3 mb-4">
+                        <!-- Clasificación -->
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Clasificación</label>
+                            <select name="Clasificacion" class="form-select">
+                                <option value="">Todas</option>
+                                <option value="Externa">Externa</option>
+                                <option value="Interna">Interna</option>
+                                <option value="Apoyo">Apoyo</option>
+                            </select>
+                        </div>
+
+                        <!-- No.Oficio -->
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">No. Oficio</label>
+                            <input type="text" name="NoOficio" class="form-control" placeholder="Ej. OF-1234" />
+                        </div>
+
+                        <!-- Fecha -->
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Fecha</label>
+                            <input type="date" name="FechaHora" class="form-control" />
+                        </div>
+
+                        <!-- Entidad Emisora -->
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Entidad Emisora</label>
+                            <input type="text" name="EntidadEmisora" class="form-control" placeholder="Ej. Secretaría de Gobierno" />
+                        </div>
+
+                        <div class="col-md-3 align-self-end">
+                            <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                        </div>
+                    </form>
+
+                    <!-- Aquí puedes mostrar la tabla de resultados -->
+                    <table class="table table-bordered table-striped mt-4">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Clasificación</th>
+                                <th>No. Oficio</th>
+                                <th>Fecha</th>
+                                <th>Entidad Emisora</th>
+                                <th>Asunto</th>
+                                <th>Estado</th>
+                                <th>Departamento Dirigido</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                                @if (Model != null && Model.Any())
+                                {
+                                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Clasificacion</td>
+                            <td>@item.NoOficio</td>
+                            <td>@item.FechaHora.ToString("dd/MM/yyyy")</td>
+                            <td>@item.EntidadEmisora</td>
+                            <td>@item.Asunto</td>
+                            <td>@item.IDEstado</td>
+                            <td>@item.DepartamentoDirigido</td>
+
+                                        <td>
+                                            <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-sm btn-info">Detalles</a>
+                                            <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-sm btn-warning">Editar</a>
+                                            <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-sm btn-info">Seguimiento Correspondencia</a>
+                                            <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-sm btn-warning">Turnar Correspondencia</a>
+                                            
+                                                @if (string.IsNullOrEmpty(item.Ruta))
+                                                {
+                                                    <!-- Mostrar botón para subir archivo -->
+                                                    <a href="@Url.Action("SubirArchivos", "GC", new { id = item.ID })" class="btn btn-outline-success btn-sm" title="Subir archivo">
+                                                        <i class="fa fa-upload"></i>
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <!-- Mostrar icono PDF, descargar y eliminar -->
+                                                    <a href="@item.Ruta" target="_blank" title="Ver PDF">
+                                                        <i class="fa fa-file-pdf" style="font-size: 1.5rem; color: red;"></i>
+                                                    </a>
+
+                                                    <a href="@Url.Action("Descargar", "GC", new { id = item.ID })" class="btn btn-outline-secondary btn-sm" title="Descargar documento">
+                                                        <i class="fa fa-download"></i>
+                                                    </a>
+
+                                                    <form asp-action="EliminarArchivoConfirmado" asp-controller="GC" method="post" asp-route-id="@item.ID" style="display:inline;">
+                                                        <button type="submit" class="btn btn-outline-danger btn-sm" title="Eliminar archivo">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="5" class="text-center">No hay cursos registrados.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div>
+    <nav id="pagination" aria-label="Page navigation example">
+        @if (ViewBag.TotalPages > 1)
+        {
+            <ul class="pagination justify-content-center">
+
+                @if (ViewBag.CurrentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link btn btn-outline-primary" href="#" data-page="@((int)ViewBag.CurrentPage - 1)">Regresar</a>
+                    </li>
+                }
+
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(ViewBag.CurrentPage == i ? " active" : "" )">
+                        <a class="page-link" href="#" data-page="@i">@i</a>
+                    </li>
+                }
+
+                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@((int)ViewBag.CurrentPage + 1)">Siguiente &rsaquo;</a>
+                    </li>
+
+                    <li class="page-item">
+                        <a class="page-link" href="#" data-page="@ViewBag.TotalPages">Última &raquo;</a>
+                    </li>
+                }
+
+            </ul>
+        }
+    </nav>
+</div>
+
+<script>
+    // Manejar clics en los enlaces de paginación
+    document.getElementById("pagination").addEventListener("click", function (e) {
+        if (e.target.tagName === "A") {
+            e.preventDefault();
+            var page = parseInt(e.target.getAttribute("data-page"));
+            window.location.href = "@Url.Action("Estudios")" + "?page=" + page;
+        }
+    });
+</script>

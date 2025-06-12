@@ -64,7 +64,7 @@ namespace AQUA_CORE.Models.GC
 
     public class GCFiltroviewModel
     {
-        public int? id_departamento { get; set; }
+      
         public int? ID { get; set; }
         public int IDBeneficio { get; set; }
         public string Status { get; set; }
@@ -75,7 +75,7 @@ namespace AQUA_CORE.Models.GC
 
 
         public IEnumerable<Correspondencia> Correspondencia { get; set; }
-        public IEnumerable<SelectListItem> Departamentos { get; set; }
+       
         public IEnumerable<SelectListItem> Estatus { get; set; }
         public IEnumerable<SelectListItem> Estado { get; set; }
         public IEnumerable<SelectListItem> TipoDoc { get; set; }

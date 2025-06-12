@@ -226,8 +226,7 @@ namespace AQUA_CORE.Servicios
                     if (filtro.ID.HasValue)
                         query.Append(" AND ID = @ID");
 
-                    if (filtro.id_departamento.HasValue)
-                        query.Append(" AND id_departamento = @id_departamento");
+                   
 
                     if (!string.IsNullOrEmpty(filtro.Status))
                         query.Append(" AND Status = @Status");
@@ -237,8 +236,6 @@ namespace AQUA_CORE.Servicios
                         if (filtro.ID.HasValue)
                             command.Parameters.AddWithValue("@ID", filtro.ID);
 
-                        if (filtro.id_departamento.HasValue)
-                            command.Parameters.AddWithValue("@id_departamento", filtro.id_departamento);
 
                         if (!string.IsNullOrEmpty(filtro.Status))
                             command.Parameters.AddWithValue("@Status", filtro.Status);

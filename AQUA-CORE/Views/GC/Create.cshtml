@@ -74,6 +74,9 @@ e
                         <textarea asp-for="Observaciones" class="form-control" rows="3"></textarea>
                     </div>
 
+                   
+
+
                     <div class="col-md-4 mb-4">
                         <label for="IDTipoDocto" class="form-label">Tipo de Documento</label>
                         <select asp-for="IDTipoDocto" class="form-select" name="IDTipoDocto">
@@ -98,27 +101,16 @@ e
 
                     <!-- Departamento Dirigido -->
 
-                    <div class="col-md-4 mb-4">
-                        <label for="id_departamento" class="form-label">Departamento</label>
-                        <select asp-for="DepartamentoDirigido" class="form-select" name="id_departamento">
-                            <option value="">Seleccione un tipo de departamento</option>
 
-                            @if (ViewBag.departamento != null)
-                            {
-                                foreach (AQUA_CORE.Models.CDepartamentos item in ViewBag.departamento)
-                                {
-                                    <option value="@item.idDepartamento">@item.NombreDepartamento</option>
-                                }
-                            }
-                        </select>
-                        <span asp-validation-for="DepartamentoDirigido" class="text-danger"></span>
+                    <div class="col-md-12">
+                        <label class="form-label fw-bold">Departamento dirigido</label>
+                        <textarea asp-for="DepartamentoDirigido" class="form-control" rows="3"></textarea>
                     </div>
-
+                  
                     <div class="col-md-4 mb-4">
                         <label for="IDEstado" class="form-label">Estado</label>
                         <select asp-for="IDEstado" class="form-select" name="IDEstado">
                             <option value="">Seleccione un Estado</option>
-
                             @if (ViewBag.ec != null)
                             {
                                 foreach (AQUA_CORE.Models.GC.Estado item in ViewBag.ec)
@@ -130,11 +122,20 @@ e
                         <span asp-validation-for="IDEstado" class="text-danger"></span>
                     </div>
 
+
+
                     <!-- Apoyo Económico -->
                     <div class="col-md-3">
                         <div class="form-check mt-4">
                             <input asp-for="RecibioApoyo" class="form-check-input" type="checkbox" />
                             <label asp-for="RecibioApoyo" class="form-check-label fw-bold">¿Apoyo Económico?</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="form-check mt-4">
+                            <input asp-for="ApoyoEconomicoMonto" class="form-check-input" type="decimal" />
+                            <label asp-for="ApoyoEconomicoMonto" class="form-check-label fw-bold">Monto de Apoyo Economico</label>
                         </div>
                     </div>
 
@@ -154,6 +155,10 @@ e
                         <span asp-validation-for="IDBeneficio" class="text-danger"></span>
                     </div>
 
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Porcentaje de Beneficio</label>
+                        <input asp-for="PorcentajeBeneficio" class="form-control" />
+                    </div>
 
                     <!-- Redes Sociales -->
                     <div class="col-md-4">

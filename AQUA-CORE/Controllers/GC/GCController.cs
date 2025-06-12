@@ -39,7 +39,7 @@ namespace AQUA_CORE.Controllers.GC
         {
            
           
-            filtro.Departamentos = await _repositorioDepartamento.ObtenerDepartamentosSelectListAsync(filtro.id_departamento);
+         
             filtro.TipoBeneficio = await _repositoriTB.ObtenerTipoBeneficioSelectListAsync(filtro.IDBeneficio);
             filtro.TipoDoc = await _repositorioTPC.ObtenerTipoCorrespondenciaSelectListAsync(filtro.IDTipoDocto);
             filtro.Estado = await _repositorioEstadoCorrespondecia.ObtenerEstadoSelectListAsync(filtro.IDEstado);
@@ -66,9 +66,7 @@ namespace AQUA_CORE.Controllers.GC
         public async Task<IActionResult> Create()
         {
 
-            var departamento = await _repositorioDepartamento.ObtenerListado();
-            ViewBag.departamento = departamento;
-
+           
             var TipoDoc = await _repositorioTPC.ObtenerListado();
             ViewBag.TipoDoc = TipoDoc;
             var TB = await _repositoriTB.ObtenerListado();
@@ -76,6 +74,7 @@ namespace AQUA_CORE.Controllers.GC
 
             var ec = await _repositorioEstadoCorrespondecia.ObtenerListado();
             ViewBag.ec = ec;
+
 
             return View();
         }
@@ -87,20 +86,17 @@ namespace AQUA_CORE.Controllers.GC
         {
             GC.Status = "Activo";
 
-            var departamento = await _repositorioDepartamento.ObtenerListado();
-            ViewBag.departamento = departamento;
+            if (!ModelState.IsValid)
+            {
+             
+                ViewBag.TipoDoc = await _repositorioTPC.ObtenerListado();
+                ViewBag.TB = await _repositoriTB.ObtenerListado();
+                ViewBag.ec = await _repositorioEstadoCorrespondecia.ObtenerListado();
 
-            var TipoDocumento = await _repositorioTPC.ObtenerListado();
-            ViewBag.TipoDocumento = TipoDocumento;
+                return View(GC);
+            }
 
-            var TB = await _repositoriTB.ObtenerListado();
-            ViewBag.TB = TB;
-
-            var ec = await _repositorioEstadoCorrespondecia.ObtenerListado();
-            ViewBag.ec = ec;
-
-
-            await _repositorioCorrespondencia.CrearAsync(GC); // Aquí se debería usar el repositorio adecuado para crear la orden
+            await _repositorioCorrespondencia.CrearAsync(GC);
             return RedirectToAction("Index");
         }
 
