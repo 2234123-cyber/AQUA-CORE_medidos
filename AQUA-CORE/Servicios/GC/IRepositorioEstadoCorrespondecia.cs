@@ -5,12 +5,23 @@ using System.Collections.Generic;
 using System.Data;
 using System.IO;
 using System.Threading.Tasks;
-using TuProyecto.Models;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
+using AQUA_CORE.Models.GC;
 
-namespace TuProyecto.Repositories
+namespace AQUA_CORE.Servicios
 {
+    public interface IRepositorioEstadoCorrespondecia
+    {
+        Task CrearAsync(Estado obj);
+        Task<IEnumerable<Estado>> ObtenerListado();
+        Task<IEnumerable<SelectListItem>> ObtenerEstadoSelectListAsync(int? idSeleccionado = null);
+        Task<Estado> ObtenerDetalleAsync(int id);
+        Task ModificarAsync(Estado obj);
+        Task EliminarAsync(int id);
+        Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Estado> listado, string nombreEmpresa);
+    }
+
     public class RepositorioEstadoCorrespondecia : IRepositorioEstadoCorrespondecia
     {
         private readonly string connectionString;
@@ -28,10 +39,10 @@ namespace TuProyecto.Repositories
                 using var connection = new MySqlConnection(connectionString);
                 await connection.OpenAsync();
 
-                string insertQuery = "INSERT INTO Estados (nombre) VALUES (@nombre)";
+                string insertQuery = "INSERT INTO estadocorrespondencia (estado) VALUES (@estado)";
 
                 using var command = new MySqlCommand(insertQuery, connection);
-                command.Parameters.AddWithValue("@nombre", obj.nombre);
+                command.Parameters.AddWithValue("@estado", obj.estado);
 
                 await command.ExecuteNonQueryAsync();
             }
@@ -52,7 +63,7 @@ namespace TuProyecto.Repositories
                 using var connection = new MySqlConnection(connectionString);
                 await connection.OpenAsync();
 
-                string selectQuery = "SELECT IDEstado, nombre FROM Estados";
+                string selectQuery = "SELECT IDEstado, estado FROM estadocorrespondencia";
 
                 using var command = new MySqlCommand(selectQuery, connection);
                 using var reader = await command.ExecuteReaderAsync();
@@ -62,7 +73,7 @@ namespace TuProyecto.Repositories
                     listado.Add(new Estado
                     {
                         IDEstado = reader.GetInt32("IDEstado"),
-                        nombre = reader.GetString("nombre")
+                        estado = reader.GetString("estado")
                     });
                 }
             }
@@ -85,7 +96,7 @@ namespace TuProyecto.Repositories
                 lista.Add(new SelectListItem
                 {
                     Value = item.IDEstado.ToString(),
-                    Text = item.nombre,
+                  
                     Selected = (idSeleccionado.HasValue && item.IDEstado == idSeleccionado.Value)
                 });
             }
@@ -102,7 +113,7 @@ namespace TuProyecto.Repositories
                 using var connection = new MySqlConnection(connectionString);
                 await connection.OpenAsync();
 
-                string selectQuery = "SELECT IDEstado, nombre FROM Estados WHERE IDEstado = @id";
+                string selectQuery = "SELECT IDEstado, estado FROM estadocorrespondencia WHERE IDEstado = @id";
 
                 using var command = new MySqlCommand(selectQuery, connection);
                 command.Parameters.AddWithValue("@id", id);
@@ -114,7 +125,7 @@ namespace TuProyecto.Repositories
                     obj = new Estado
                     {
                         IDEstado = reader.GetInt32("IDEstado"),
-                        nombre = reader.GetString("nombre")
+                        estado = reader.GetString("estado")
                     };
                 }
             }
@@ -133,10 +144,10 @@ namespace TuProyecto.Repositories
                 using var connection = new MySqlConnection(connectionString);
                 await connection.OpenAsync();
 
-                string updateQuery = "UPDATE Estados SET nombre = @nombre WHERE IDEstado = @IDEstado";
+                string updateQuery = "UPDATE estadocorrespondencia SET estado = @estado WHERE IDEstado = @IDEstado";
 
                 using var command = new MySqlCommand(updateQuery, connection);
-                command.Parameters.AddWithValue("@nombre", obj.nombre);
+                command.Parameters.AddWithValue("@estado", obj.estado);
                 command.Parameters.AddWithValue("@IDEstado", obj.IDEstado);
 
                 await command.ExecuteNonQueryAsync();
@@ -156,7 +167,7 @@ namespace TuProyecto.Repositories
                 using var connection = new MySqlConnection(connectionString);
                 await connection.OpenAsync();
 
-                string deleteQuery = "DELETE FROM Estados WHERE IDEstado = @id";
+                string deleteQuery = "DELETE FROM estadocorrespondencia WHERE IDEstado = @id";
 
                 using var command = new MySqlCommand(deleteQuery, connection);
                 command.Parameters.AddWithValue("@id", id);
@@ -178,11 +189,11 @@ namespace TuProyecto.Repositories
             try
             {
                 using var package = new ExcelPackage(stream);
-                var worksheet = package.Workbook.Worksheets.Add("Estados");
+                var worksheet = package.Workbook.Worksheets.Add("");
 
                 // Cabeceras
                 worksheet.Cells[1, 1].Value = "ID";
-                worksheet.Cells[1, 2].Value = "Nombre";
+                worksheet.Cells[1, 2].Value = "estadocorrespondencia";
 
                 using (var headerRange = worksheet.Cells[1, 1, 1, 2])
                 {
@@ -195,7 +206,7 @@ namespace TuProyecto.Repositories
                 foreach (var item in listado)
                 {
                     worksheet.Cells[row, 1].Value = item.IDEstado;
-                    worksheet.Cells[row, 2].Value = item.nombre;
+                    worksheet.Cells[row, 2].Value = item.estado;
                     row++;
                 }
 
@@ -214,3 +225,4 @@ namespace TuProyecto.Repositories
         }
     }
 }
+
