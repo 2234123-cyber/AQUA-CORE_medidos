@@ -20,6 +20,7 @@ using AQUA_CORE.Servicio.Lecturas;
 using AQUA_CORE.Servicios.RH;
 using AQUA_CORE.Repositories;
 using AQUA_CORE.Servicios.Facturacion;
+using TuProyecto.Repositories;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -179,6 +180,9 @@ builder.Services.AddTransient<IRepositorioVehiculos, RepositorioVehiculos>();
 
 // CORRESPONDENCIA
 builder.Services.AddTransient<IRepositorioGC, RepositorioGC>();
+
+
+//builder.Services.AddSingleton <IRepositorioTipoCorrespondencia, RepositorioEstadoCorrespondecia>();
 
 
 

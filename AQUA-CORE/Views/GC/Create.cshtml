@@ -1,23 +1,23 @@
 ﻿@model AQUA_CORE.Models.GC.Correspondencia
-e
+
 @{
     ViewData["Title"] = "Nueva Correspondencia";
     Layout = "~/Views/Shared/_LayoutGC.cshtml";
 }
 
-<div class="container mt-4">
-    <div class="card shadow rounded-4">
-        <div class="card-header bg-primary text-white text-center">
+<div class="container mt-5">
+    <div class="card shadow-lg rounded-4 border-0">
+        <div class="card-header bg-primary text-white text-center rounded-top-4">
             <h4 class="mb-0">Nueva Correspondencia</h4>
         </div>
 
-        <div class="card-body">
+        <div class="card-body px-4 py-4">
             <form asp-action="Create" method="post">
-                <div class="row g-3">
+                <div class="row g-4">
 
                     <!-- Clasificación -->
                     <div class="col-md-4">
-                        <label class="form-label fw-bold">Clasificación</label>
+                        <label asp-for="Clasificacion" class="form-label fw-semibold">Clasificación</label>
                         <select asp-for="Clasificacion" class="form-select" required>
                             <option value="">Seleccione...</option>
                             <option>Externa</option>
@@ -28,65 +28,63 @@ e
 
                     <!-- No. Oficio -->
                     <div class="col-md-4">
-                        <label class="form-label fw-bold">No. Oficio</label>
+                        <label asp-for="NoOficio" class="form-label fw-semibold">No. Oficio</label>
                         <input asp-for="NoOficio" class="form-control" required />
                     </div>
 
                     <!-- Fecha y Hora -->
                     <div class="col-md-4">
-                        <label class="form-label fw-bold">Fecha y Hora</label>
+                        <label asp-for="FechaHora" class="form-label fw-semibold">Fecha y Hora</label>
                         <input asp-for="FechaHora" type="datetime-local" class="form-control" required />
                     </div>
 
                     <!-- Entidad Emisora -->
                     <div class="col-md-6">
-                        <label class="form-label fw-bold">Entidad Emisora</label>
+                        <label asp-for="EntidadEmisora" class="form-label fw-semibold">Entidad Emisora</label>
                         <input asp-for="EntidadEmisora" class="form-control" />
                     </div>
 
                     <!-- Asunto -->
                     <div class="col-md-6">
-                        <label class="form-label fw-bold">Asunto</label>
+                        <label asp-for="Asunto" class="form-label fw-semibold">Asunto</label>
                         <input asp-for="Asunto" class="form-control" />
                     </div>
 
                     <!-- Teléfono -->
                     <div class="col-md-4">
-                        <label class="form-label fw-bold">Teléfono</label>
+                        <label asp-for="Telefono" class="form-label fw-semibold">Teléfono</label>
                         <input asp-for="Telefono" class="form-control" />
                     </div>
 
                     <!-- Sellos Correspondientes -->
                     <div class="col-md-4">
-                        <label class="form-label fw-bold">Sellos Correspondientes</label>
+                        <label asp-for="SellosCorrespondientes" class="form-label fw-semibold">Sellos Correspondientes</label>
                         <input asp-for="SellosCorrespondientes" class="form-control" />
                     </div>
 
                     <!-- Usuario Firma -->
                     <div class="col-md-4">
-                        <label class="form-label fw-bold">Usuario Firma</label>
+                        <label asp-for="UsuarioFirma" class="form-label fw-semibold">Usuario Firma</label>
                         <input asp-for="UsuarioFirma" class="form-control" />
                     </div>
 
                     <!-- Observaciones -->
                     <div class="col-md-12">
-                        <label class="form-label fw-bold">Observaciones</label>
+                        <label asp-for="Observaciones" class="form-label fw-semibold">Observaciones</label>
                         <textarea asp-for="Observaciones" class="form-control" rows="3"></textarea>
                     </div>
 
                     <!-- Área -->
                     <div class="col-md-6">
-                        <label class="form-label fw-bold">Área</label>
+                        <label asp-for="Area" class="form-label fw-semibold">Área</label>
                         <input asp-for="Area" class="form-control" />
                     </div>
 
                     <!-- Departamento Dirigido -->
-
-                    <div class="col-md-4 mb-4">
-                        <label for="id_departamento" class="form-label">Departamento</label>
+                    <div class="col-md-6">
+                        <label asp-for="DepartamentoDirigido" class="form-label fw-semibold">Departamento</label>
                         <select asp-for="DepartamentoDirigido" class="form-select" name="id_departamento">
-                            <option value="">Seleccione un tipo de departamento</option>
-
+                            <option value="">Seleccione un departamento</option>
                             @if (ViewBag.departamento != null)
                             {
                                 foreach (AQUA_CORE.Models.CDepartamentos item in ViewBag.departamento)
@@ -95,45 +93,45 @@ e
                                 }
                             }
                         </select>
-                        <span asp-validation-for="DepartamentoDirigido" class="text-danger"></span>
+                        <span asp-validation-for="DepartamentoDirigido" class="text-danger small"></span>
                     </div>
-
-
 
                     <!-- Apoyo Económico -->
                     <div class="col-md-3">
                         <div class="form-check mt-4">
                             <input asp-for="RecibioApoyo" class="form-check-input" type="checkbox" />
-                            <label asp-for="RecibioApoyo" class="form-check-label fw-bold">¿Apoyo Económico?</label>
+                            <label asp-for="RecibioApoyo" class="form-check-label fw-semibold">¿Apoyo Económico?</label>
                         </div>
                     </div>
 
                     <!-- Redes Sociales -->
-                    <div class="col-md-4">
-                        <label class="form-label fw-bold">Facebook</label>
+                    <div class="col-md-3">
+                        <label asp-for="Facebook" class="form-label fw-semibold">Facebook</label>
                         <input asp-for="Facebook" class="form-control" />
                     </div>
 
-                    <div class="col-md-4">
-                        <label class="form-label fw-bold">Twitter</label>
+                    <div class="col-md-3">
+                        <label asp-for="Twitter" class="form-label fw-semibold">Twitter</label>
                         <input asp-for="Twitter" class="form-control" />
                     </div>
 
-                    <div class="col-md-4">
-                        <label class="form-label fw-bold">Otra Red Social</label>
+                    <div class="col-md-3">
+                        <label asp-for="OtraRedSocial" class="form-label fw-semibold">Otra Red Social</label>
                         <input asp-for="OtraRedSocial" class="form-control" />
                     </div>
 
-                    
-
-                   
                     <!-- Botones -->
                     <div class="col-md-12 text-end mt-4">
-                        <button type="submit" class="btn btn-success">Guardar</button>
-                        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-success px-4">Guardar</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancelar</a>
                     </div>
+
                 </div>
             </form>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

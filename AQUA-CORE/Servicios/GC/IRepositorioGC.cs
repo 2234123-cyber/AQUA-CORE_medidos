@@ -1,4 +1,7 @@
-﻿using System.Text;
+﻿using System.Collections.Generic;
+using System;
+using System.Text;
+using System.Threading.Tasks;
 using AQUA_CORE.Models.GC;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MySqlConnector;
@@ -13,7 +16,12 @@ namespace AQUA_CORE.Servicios
         Task ModificarAsync(Correspondencia correspondencia);
         Task EliminarAsync(int id);
         Task<IEnumerable<Correspondencia>> FiltrarCorrespondencia(GCFiltroviewModel filtro);
-       
+        Task CrearSeguimientoAsync(SeguimientoCorrespondencia seguimiento);
+        Task<IEnumerable<SeguimientoCorrespondencia>> ObtenerSeguimientosPorCorrespondenciaAsync(int idCorrespondencia);
+
+
+
+
     }
 
 
@@ -203,13 +211,11 @@ namespace AQUA_CORE.Servicios
                 IDEstado = Convert.ToInt32(reader["IDEstado"]),
                 Area = reader["Area"].ToString(),
                 DepartamentoDirigido = reader["DepartamentoDirigido"].ToString(),
-                RecibioApoyo = Convert.ToBoolean(reader["ReciboApoyo"]),
-                IDBeneficio = Convert.ToInt32(reader["ID"])
-
-
+                RecibioApoyo = Convert.ToBoolean(reader["RecibioApoyo"]), // Corregido aquí
+                IDBeneficio = Convert.ToInt32(reader["IDBeneficio"]) // Corregido aquí
             };
-
         }
+
 
         public async Task<IEnumerable<Correspondencia>> FiltrarCorrespondencia(GCFiltroviewModel filtro)
         {
@@ -250,11 +256,10 @@ namespace AQUA_CORE.Servicios
                                 var c = new Correspondencia
                                 {
                                     ID = (int)reader["ID"],
-                                    Asunto =(string) reader["Asunto"],
+                                    Asunto = (string)reader["Asunto"],
                                     FechaHora = (DateTime)reader["FechaHora"],
                                     Status = reader["Status"]?.ToString(),
                                     DepartamentoDirigido = reader["DepartamentoDirigido"]?.ToString()
-                                   
                                 };
 
                                 listado.Add(c);
@@ -271,8 +276,64 @@ namespace AQUA_CORE.Servicios
             return listado;
         }
 
-       
+        public async Task CrearSeguimientoAsync(SeguimientoCorrespondencia s)
+        {
+            using var connection = new MySqlConnection(connectionString);
+            await connection.OpenAsync();
+
+            var query = @"INSERT INTO seguimiento_correspondencia
+        (IDCorrespondencia, TipoCorrespondencia, FechaSeguimiento, UsuarioResponsable, Observaciones, AccionesTomadas, IDEstado, DocumentoAdjunto, RutaAdjunto)
+        VALUES
+        (@IDCorrespondencia, @TipoCorrespondencia, @FechaSeguimiento, @UsuarioResponsable, @Observaciones, @AccionesTomadas, @IDEstado, @DocumentoAdjunto, @RutaAdjunto)";
+
+            using var command = new MySqlCommand(query, connection);
+            command.Parameters.AddWithValue("@IDCorrespondencia", s.IDCorrespondencia);
+            command.Parameters.AddWithValue("@TipoCorrespondencia", s.TipoCorrespondencia);
+            command.Parameters.AddWithValue("@FechaSeguimiento", s.FechaSeguimiento);
+            command.Parameters.AddWithValue("@UsuarioResponsable", s.UsuarioResponsable);
+            command.Parameters.AddWithValue("@Observaciones", s.Observaciones);
+            command.Parameters.AddWithValue("@AccionesTomadas", s.AccionesTomadas);
+            command.Parameters.AddWithValue("@IDEstado", s.IDEstado);
+            command.Parameters.AddWithValue("@DocumentoAdjunto", s.DocumentoAdjunto);
+            command.Parameters.AddWithValue("@RutaAdjunto", s.RutaAdjunto);
+
+            await command.ExecuteNonQueryAsync();
+        }
+
+        public async Task<IEnumerable<SeguimientoCorrespondencia>> ObtenerSeguimientosPorCorrespondenciaAsync(int idCorrespondencia)
+        {
+            var lista = new List<SeguimientoCorrespondencia>();
+            using var connection = new MySqlConnection(connectionString);
+            await connection.OpenAsync();
+
+            var query = "SELECT * FROM seguimiento_correspondencia WHERE IDCorrespondencia = @ID";
+
+            using var command = new MySqlCommand(query, connection);
+            command.Parameters.AddWithValue("@ID", idCorrespondencia);
+            using var reader = await command.ExecuteReaderAsync();
+
+            while (await reader.ReadAsync())
+            {
+                lista.Add(new SeguimientoCorrespondencia
+                {
+                    IDSeguimiento = Convert.ToInt32(reader["IDSeguimiento"]),
+                    IDCorrespondencia = Convert.ToInt32(reader["IDCorrespondencia"]),
+                    TipoCorrespondencia = reader["TipoCorrespondencia"]?.ToString(),
+                    FechaSeguimiento = Convert.ToDateTime(reader["FechaSeguimiento"]),
+                    UsuarioResponsable = reader["UsuarioResponsable"]?.ToString(),
+                    Observaciones = reader["Observaciones"]?.ToString(),
+                    AccionesTomadas = reader["AccionesTomadas"]?.ToString(),
+                    IDEstado = Convert.ToInt32(reader["IDEstado"]),
+                    DocumentoAdjunto = reader["DocumentoAdjunto"]?.ToString(),
+                    RutaAdjunto = reader["RutaAdjunto"]?.ToString()
+                });
+            }
+
+            return lista;
+        }
+
+
 
     }
 }
-  
+

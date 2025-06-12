@@ -76,18 +76,26 @@ namespace AQUA_CORE.Controllers.GC
             return RedirectToAction("Index");
         }
 
-
+      
         public async Task<IActionResult> Details(int id)
         {
+            // Obtener el detalle de la correspondencia usando el repositorio
             var correspondencia = await _repositorioCorrespondencia.ObtenerDetalleAsync(id);
             if (correspondencia == null)
             {
+                // Si no se encuentra la correspondencia, retornar NotFound
                 return NotFound();
             }
+
+            // Obtener la lista de departamentos para mostrar el nombre del departamento
+            var departamentos = await _repositorioDepartamento.ObtenerListado();
+            ViewBag.departamento = departamentos;
+
+            // Retornar la vista pasando el modelo de correspondencia
             return View(correspondencia);
         }
 
-       
+
         // GET: Correspondencia/Edit/5
         public async Task<IActionResult> Edit(int id)
         {
@@ -152,5 +160,65 @@ namespace AQUA_CORE.Controllers.GC
                 return View();
             }
         }
+
+        // GET: GC/AgregarSeguimiento/5
+        public async Task<IActionResult> AgregarSeguimiento(int id)
+        {
+            ViewBag.IDCorrespondencia = id;
+            return View(new SeguimientoCorrespondencia { IDCorrespondencia = id, FechaSeguimiento = DateTime.Now });
+        }
+
+        public IRepositorioDepartamentos Get_repositorioDepartamento()
+        {
+            return _repositorioDepartamento;
+        }
+
+        public async Task<IActionResult> Turnar(int id, List<int> areasSeleccionadas)
+        {
+            if (areasSeleccionadas == null || areasSeleccionadas.Count == 0)
+            {
+                ModelState.AddModelError("", "Debe seleccionar al menos un área.");
+                var departamentos = await _repositorioDepartamento.ObtenerListado();
+                ViewBag.Departamentos = departamentos;
+                return View(await _repositorioCorrespondencia.ObtenerDetalleAsync(id));
+            }
+
+            try
+            {
+                foreach (var areaId in areasSeleccionadas)
+                {
+                    var seguimiento = new SeguimientoCorrespondencia
+                    {
+                        IDCorrespondencia = id,
+                        TipoCorrespondencia = "Turno a otra área",
+                        FechaSeguimiento = DateTime.Now,
+                        UsuarioResponsable = User.Identity?.Name ?? "Sistema",
+                        Observaciones = "Turno a área: " + areaId,
+                        AccionesTomadas = "Turno a área: " + areaId,
+                        IDEstado = 1
+                    };
+
+                    await _repositorioCorrespondencia.CrearSeguimientoAsync(seguimiento);
+                }
+
+                var correspondencia = await _repositorioCorrespondencia.ObtenerDetalleAsync(id);
+                correspondencia.Status = "Enviado a áreas";
+                await _repositorioCorrespondencia.ModificarAsync(correspondencia);
+
+                return RedirectToAction(nameof(Details), new { id });
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al turnar el oficio: {ex.Message}");
+                var CDepartamentos = await _repositorioDepartamento.ObtenerListado();
+                ViewBag.Departamentos = new SelectList(CDepartamentos, "idDepartamento", "NombreDepartamento");
+
+                return View(await _repositorioCorrespondencia.ObtenerDetalleAsync(id));
+            }
+        }
+
+
+
+
     }
 }
