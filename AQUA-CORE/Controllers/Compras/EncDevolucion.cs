@@ -259,7 +259,8 @@ namespace AQUA_CORE.Controllers
                     IDMetodoPago = enc.IDMetodoPago,
                     IDFormaPago = enc.IDFormaPago,
                     IDCondicionesPago = enc.IDCondicionesPago,
-                    IDUsoCFDI = enc.IDUsoCFDI
+                    IDUsoCFDI = enc.IDUsoCFDI,
+                    Status="Activo"
                 };
 
                 // Obtener los conceptos del carrito del usuario
