@@ -43,6 +43,7 @@ namespace AQUA_CORE.Controllers.GC
             filtro.TipoBeneficio = await _repositoriTB.ObtenerTipoBeneficioSelectListAsync(filtro.IDBeneficio);
             filtro.TipoDoc = await _repositorioTPC.ObtenerTipoCorrespondenciaSelectListAsync(filtro.IDTipoDocto);
             filtro.Estado = await _repositorioEstadoCorrespondecia.ObtenerEstadoSelectListAsync(filtro.IDEstado);
+           
             filtro.Estatus = new List<SelectListItem>
     {
         new("Aceptado", "Aceptado"),
@@ -82,25 +83,58 @@ namespace AQUA_CORE.Controllers.GC
         // POST: Correspondencia/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Correspondencia GC)
+        public async Task<IActionResult> Create(Correspondencia GC, IFormFile archivo)
         {
             GC.Status = "Activo";
 
-            if (!ModelState.IsValid)
+            try
             {
-             
+                if (archivo != null && archivo.Length > 0)
+                {
+                    string carpeta = "DocumentosCorrespondencia";
+                    string nombreArchivo = Path.GetFileName(archivo.FileName);
+                    string rutaCarpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", carpeta);
+
+                    if (!Directory.Exists(rutaCarpeta))
+                    {
+                        Directory.CreateDirectory(rutaCarpeta);
+                    }
+
+                    string rutaCompleta = Path.Combine(rutaCarpeta, nombreArchivo);
+
+                    using (var stream = new FileStream(rutaCompleta, FileMode.Create))
+                    {
+                        await archivo.CopyToAsync(stream);
+                    }
+
+                    GC.Documento = nombreArchivo;
+                    GC.Ruta = $"/{carpeta}/{nombreArchivo}"; // Ruta relativa
+                }
+
+                if (!ModelState.IsValid)
+                {
+                    ViewBag.TipoDoc = await _repositorioTPC.ObtenerListado();
+                    ViewBag.TB = await _repositoriTB.ObtenerListado();
+                    ViewBag.ec = await _repositorioEstadoCorrespondecia.ObtenerListado();
+                    return View(GC);
+                }
+
+                await _repositorioCorrespondencia.CrearAsync(GC);
+                return RedirectToAction("Index");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al crear la correspondencia: {ex.Message}");
+
                 ViewBag.TipoDoc = await _repositorioTPC.ObtenerListado();
                 ViewBag.TB = await _repositoriTB.ObtenerListado();
                 ViewBag.ec = await _repositorioEstadoCorrespondecia.ObtenerListado();
 
                 return View(GC);
             }
-
-            await _repositorioCorrespondencia.CrearAsync(GC);
-            return RedirectToAction("Index");
         }
 
-      
+
         public async Task<IActionResult> Details(int id)
         {
             // Obtener el detalle de la correspondencia usando el repositorio

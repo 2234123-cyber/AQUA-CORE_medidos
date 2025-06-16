@@ -12,7 +12,9 @@
         </div>
 
         <div class="card-body px-4 py-4">
-            <form asp-action="Create" method="post">
+            <form asp-action="Create" enctype="multipart/form-data">
+
+
                 <div class="row g-4">
 
                     <!-- Clasificación -->
@@ -100,20 +102,13 @@
                     </div>
 
                     <!-- Departamento Dirigido -->
-                    <div class="col-md-6">
-                        <label asp-for="DepartamentoDirigido" class="form-label fw-semibold">Departamento</label>
-                        <select asp-for="DepartamentoDirigido" class="form-select" name="id_departamento">
-                            <option value="">Seleccione un departamento</option>
-                            @if (ViewBag.departamento != null)
-                            {
-                                foreach (AQUA_CORE.Models.GC.Estado item in ViewBag.ec)
-                                {
-                                    <option value="@item.IDEstado">@item.estado</option>
-                                }
-                            }
-                        </select>
-                        <span asp-validation-for="DepartamentoDirigido" class="text-danger"></span>
+                    <div class="col-md-3">
+                        <div class="mt-4">
+                            <label asp-for="DepartamentoDirigido" class="form-label fw-bold">Departamento Dirigido</label>
+                            <input asp-for="DepartamentoDirigido" class="form-control" type="text" />
+                        </div>
                     </div>
+
 
                     <!-- Apoyo Económico -->
                     <div class="col-md-3">
@@ -124,11 +119,13 @@
                     </div>
 
                     <div class="col-md-3">
-                        <div class="form-check mt-4">
-                            <input asp-for="ApoyoEconomicoMonto" class="form-check-input" type="decimal" />
-                            <label asp-for="ApoyoEconomicoMonto" class="form-check-label fw-bold">Monto de Apoyo Economico</label>
+                        <div class="mt-4">
+                            <label asp-for="ApoyoEconomicoMonto" class="form-label fw-bold">Monto de Apoyo Económico</label>
+                            <input asp-for="ApoyoEconomicoMonto" class="form-control" type="number" step="0.01" />
                         </div>
                     </div>
+
+
 
                     <div class="col-md-4 mb-4">
                         <label for="IDBeneficio" class="form-label">Tipo de Beneficio</label>
@@ -166,6 +163,14 @@
                         <label asp-for="OtraRedSocial" class="form-label fw-semibold">Otra Red Social</label>
                         <input asp-for="OtraRedSocial" class="form-control" />
                     </div>
+
+                    <div class="col-md-3">
+                        <div class="mt-4">
+                            <label for="Documento" class="form-label fw-bold">Subir Documento</label>
+                            <input type="file" id="Documento" name="Documento" class="form-control" />
+                        </div>
+                    </div>
+
 
                     <!-- Botones -->
                     <div class="col-md-12 text-end mt-4">

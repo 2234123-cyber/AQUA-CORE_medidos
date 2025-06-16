@@ -74,6 +74,7 @@ namespace AQUA_CORE.Models.GC
 
 
 
+
         public IEnumerable<Correspondencia> Correspondencia { get; set; }
        
         public IEnumerable<SelectListItem> Estatus { get; set; }
@@ -81,7 +82,8 @@ namespace AQUA_CORE.Models.GC
         public IEnumerable<SelectListItem> TipoDoc { get; set; }
         public IEnumerable<SelectListItem> TipoBeneficio{ get; set; }
         public IEnumerable<SelectListItem> EstadoCorrespondencia { get; set; }
-    
+        public IEnumerable<SelectListItem> Departamentos { get; set; }
+
 
         public int PaginaActual { get; set; } = 1;
         public int TotalPaginas { get; set; }

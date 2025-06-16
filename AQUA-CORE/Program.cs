@@ -20,7 +20,7 @@ using AQUA_CORE.Servicio.Lecturas;
 using AQUA_CORE.Servicios.RH;
 using AQUA_CORE.Repositories;
 using AQUA_CORE.Servicios.Facturacion;
-using TuProyecto.Repositories;
+
 using AQUA_CORE.Servicios.GC;
 
 
