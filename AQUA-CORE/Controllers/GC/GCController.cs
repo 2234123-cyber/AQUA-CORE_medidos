@@ -83,16 +83,16 @@ namespace AQUA_CORE.Controllers.GC
         // POST: Correspondencia/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Correspondencia GC, IFormFile archivo)
+        public async Task<IActionResult> Create(Correspondencia GC, IFormFile Documento)
         {
             GC.Status = "Activo";
 
             try
             {
-                if (archivo != null && archivo.Length > 0)
+                if (Documento != null && Documento.Length > 0)
                 {
                     string carpeta = "DocumentosCorrespondencia";
-                    string nombreArchivo = Path.GetFileName(archivo.FileName);
+                    string nombreArchivo = Path.GetFileName(Documento.FileName);
                     string rutaCarpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", carpeta);
 
                     if (!Directory.Exists(rutaCarpeta))
@@ -104,7 +104,7 @@ namespace AQUA_CORE.Controllers.GC
 
                     using (var stream = new FileStream(rutaCompleta, FileMode.Create))
                     {
-                        await archivo.CopyToAsync(stream);
+                        await Documento.CopyToAsync(stream);
                     }
 
                     GC.Documento = nombreArchivo;
@@ -118,6 +118,7 @@ namespace AQUA_CORE.Controllers.GC
                     ViewBag.ec = await _repositorioEstadoCorrespondecia.ObtenerListado();
                     return View(GC);
                 }
+            
 
                 await _repositorioCorrespondencia.CrearAsync(GC);
                 return RedirectToAction("Index");

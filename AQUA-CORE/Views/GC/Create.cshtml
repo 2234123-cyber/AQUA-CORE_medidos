@@ -13,6 +13,8 @@
 
         <div class="card-body px-4 py-4">
             <form asp-action="Create" enctype="multipart/form-data">
+                
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
 
                 <div class="row g-4">
@@ -26,54 +28,63 @@
                             <option>Interna</option>
                             <option>Apoyo</option>
                         </select>
+                        <span asp-validation-for="Clasificacion" class="text-danger"></span>
                     </div>
 
                     <!-- No. Oficio -->
                     <div class="col-md-4">
                         <label asp-for="NoOficio" class="form-label fw-semibold">No. Oficio</label>
                         <input asp-for="NoOficio" class="form-control" required />
+                        <span asp-validation-for="NoOficio" class="text-danger"></span>
                     </div>
 
                     <!-- Fecha y Hora -->
                     <div class="col-md-4">
                         <label asp-for="FechaHora" class="form-label fw-semibold">Fecha y Hora</label>
                         <input asp-for="FechaHora" type="datetime-local" class="form-control" required />
+                        <span asp-validation-for="FechaHora" class="text-danger"></span>
                     </div>
 
                     <!-- Entidad Emisora -->
                     <div class="col-md-6">
                         <label asp-for="EntidadEmisora" class="form-label fw-semibold">Entidad Emisora</label>
                         <input asp-for="EntidadEmisora" class="form-control" />
+                        <span asp-validation-for="EntidadEmisora" class="text-danger"></span>
                     </div>
 
                     <!-- Asunto -->
                     <div class="col-md-6">
                         <label asp-for="Asunto" class="form-label fw-semibold">Asunto</label>
                         <input asp-for="Asunto" class="form-control" />
+                        <span asp-validation-for="Asunto" class="text-danger"></span>
                     </div>
 
                     <!-- Teléfono -->
                     <div class="col-md-4">
                         <label asp-for="Telefono" class="form-label fw-semibold">Teléfono</label>
                         <input asp-for="Telefono" class="form-control" />
+                        <span asp-validation-for="Telefono" class="text-danger"></span>
                     </div>
 
                     <!-- Sellos Correspondientes -->
                     <div class="col-md-4">
                         <label asp-for="SellosCorrespondientes" class="form-label fw-semibold">Sellos Correspondientes</label>
                         <input asp-for="SellosCorrespondientes" class="form-control" />
+                        <span asp-validation-for="SellosCorrespondientes" class="text-danger"></span>
                     </div>
 
                     <!-- Usuario Firma -->
                     <div class="col-md-4">
                         <label asp-for="UsuarioFirma" class="form-label fw-semibold">Usuario Firma</label>
                         <input asp-for="UsuarioFirma" class="form-control" />
+                        <span asp-validation-for="UsuarioFirma" class="text-danger"></span>
                     </div>
 
                     <!-- Observaciones -->
                     <div class="col-md-12">
                         <label asp-for="Observaciones" class="form-label fw-semibold">Observaciones</label>
                         <textarea asp-for="Observaciones" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Observaciones" class="text-danger"></span>
                     </div>
 
                    
@@ -93,12 +104,29 @@
                             }
                         </select>
                         <span asp-validation-for="IDTipoDocto" class="text-danger"></span>
+                        
                     </div>
+                    <div class="col-md-4 mb-4">
+                        <label for="IDEstado" class="form-label">Tipo de Documento</label>
+                        <select asp-for="IDEstado" class="form-select" name="IDEstado">
+                            <option value="">Seleccione un Estado</option>
 
+                            @if (ViewBag.ec != null)
+                            {
+                                foreach (AQUA_CORE.Models.GC.Estado item in ViewBag.ec)
+                                {
+                                    <option value="@item.IDEstado">@item.estado</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for=" IDEstado" class="text-danger"></span>
+
+                    </div>
                     <!-- Área -->
                     <div class="col-md-6">
                         <label asp-for="Area" class="form-label fw-semibold">Área</label>
                         <input asp-for="Area" class="form-control" />
+                        <span asp-validation-for="Area" class="text-danger"></span>
                     </div>
 
                     <!-- Departamento Dirigido -->
@@ -106,6 +134,7 @@
                         <div class="mt-4">
                             <label asp-for="DepartamentoDirigido" class="form-label fw-bold">Departamento Dirigido</label>
                             <input asp-for="DepartamentoDirigido" class="form-control" type="text" />
+                            <span asp-validation-for="DepartamentoDirigido" class="text-danger"></span>
                         </div>
                     </div>
 
@@ -115,6 +144,7 @@
                         <div class="form-check mt-4">
                             <input asp-for="RecibioApoyo" class="form-check-input" type="checkbox" />
                             <label asp-for="RecibioApoyo" class="form-check-label fw-semibold">¿Apoyo Económico?</label>
+                            <span asp-validation-for="RecibioApoyo" class="text-danger"></span>
                         </div>
                     </div>
 
@@ -122,6 +152,7 @@
                         <div class="mt-4">
                             <label asp-for="ApoyoEconomicoMonto" class="form-label fw-bold">Monto de Apoyo Económico</label>
                             <input asp-for="ApoyoEconomicoMonto" class="form-control" type="number" step="0.01" />
+                            <span asp-validation-for="ApoyoEconomicoMonto" class="text-danger"></span>
                         </div>
                     </div>
 
@@ -146,28 +177,33 @@
                     <div class="col-md-4">
                         <label class="form-label fw-bold">Porcentaje de Beneficio</label>
                         <input asp-for="PorcentajeBeneficio" class="form-control" />
+                        <span asp-validation-for="PorcentajeBeneficio" class="text-danger"></span>
                     </div>
 
                     <!-- Redes Sociales -->
                     <div class="col-md-3">
                         <label asp-for="Facebook" class="form-label fw-semibold">Facebook</label>
                         <input asp-for="Facebook" class="form-control" />
+                        <span asp-validation-for="Facebook" class="text-danger"></span>
                     </div>
 
                     <div class="col-md-3">
                         <label asp-for="Twitter" class="form-label fw-semibold">Twitter</label>
                         <input asp-for="Twitter" class="form-control" />
+                        <span asp-validation-for="Twitter" class="text-danger"></span>
                     </div>
 
                     <div class="col-md-3">
                         <label asp-for="OtraRedSocial" class="form-label fw-semibold">Otra Red Social</label>
                         <input asp-for="OtraRedSocial" class="form-control" />
+                        <span asp-validation-for="OtraRedSocial" class="text-danger"></span>
                     </div>
 
                     <div class="col-md-3">
                         <div class="mt-4">
                             <label for="Documento" class="form-label fw-bold">Subir Documento</label>
                             <input type="file" id="Documento" name="Documento" class="form-control" />
+                            <span asp-validation-for="Documento" class="text-danger"></span>
                         </div>
                     </div>
 
