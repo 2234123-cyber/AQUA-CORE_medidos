@@ -6,6 +6,6 @@
 
         public string Descripcion { get; set; } 
 
-        public char Procedencia { get; set; } 
+        public string Procedencia { get; set; } 
     }
 }

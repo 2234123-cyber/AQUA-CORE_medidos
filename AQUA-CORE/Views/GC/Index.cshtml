@@ -30,9 +30,10 @@
                                 <option value="Externa">Externa</option>
                                 <option value="Interna">Interna</option>
                                 <option value="Apoyo">Apoyo</option>
+                                <option value="Tarjeta Informativa">Tarjeta Informativa</option>
                             </select>
                         </div>
-
+                            
                         <div class="col-md-3">
                             <label class="form-label fw-bold">No. Oficio</label>
                             <input type="text" name="NoOficio" class="form-control" placeholder="Ej. OF-1234" />
@@ -94,7 +95,7 @@
                                 <td>@item.Observaciones</td>
                                 <td>@item.IDEstado</td>
                                 <td>@item.Area</td>
-                                <td>@item.DepartamentoDirigido</td>
+                                <td>@item.idDepartamento</td>
                                 <td>@(item.RecibioApoyo ? "Sí" : "No")</td>
                                 <td>@item.IDBeneficio</td>
                                 <td>@item.PorcentajeBeneficio</td>
