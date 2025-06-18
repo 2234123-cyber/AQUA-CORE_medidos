@@ -23,6 +23,12 @@ namespace AQUA_CORE.Servicios
         Task<IEnumerable<Correspondencia>> ObtenerClasificacionesPorTipo(int idTipoDocto);
 
 
+        // Evento
+        Task<IEnumerable<Evento>> ObtenerEventosAsync();
+        Task<Evento?> ObtenerEventoPorIdAsync(int id);
+        Task CrearEventoAsync(Evento evento);
+        Task EditarEventoAsync(Evento evento);
+        Task EliminarEventoAsync(int id);
 
 
     }
@@ -409,6 +415,193 @@ namespace AQUA_CORE.Servicios
 
             return lista;
         }
+
+        // Evento
+        public async Task<IEnumerable<Evento>> ObtenerEventosAsync()
+        {
+            var lista = new List<Evento>();
+
+            using var connection = new MySqlConnection(connectionString);
+            await connection.OpenAsync();
+
+            var query = "SELECT * FROM evento ORDER BY FechaRegistro DESC";
+            using var command = new MySqlCommand(query, connection);
+            using var reader = await command.ExecuteReaderAsync();
+
+            while (await reader.ReadAsync())
+            {
+                lista.Add(new Evento
+                {
+                    IDEv = reader.GetInt32("IDEv"),
+                    TipoEvento = reader.GetString("TipoEvento"),
+                    Estatus = reader.GetString("Estatus"),
+                    EsVirtual = reader.GetBoolean("EsVirtual"),
+                    EnlaceVirtual = reader["EnlaceVirtual"]?.ToString(),
+                    DuracionMinutos = reader.GetInt32("DuracionMinutos"),
+                    Creadopor = reader.GetString("Creadopor"),
+                    FechaRegistro = reader.GetDateTime("FechaRegistro"),
+                    HoraI = reader.GetTimeSpan("HoraI"),
+                    HoraF = reader.GetTimeSpan("HoraF"),
+                    Lugar = reader["Lugar"]?.ToString(),
+                    UbicacionDetallada = reader["UbicacionDetallada"]?.ToString(),
+                    Titulo = reader.GetString("Titulo"),
+                    Tema = reader.GetString("Tema"),
+                    IDDepartamento = reader.GetInt32("IDDepartamento"),
+                    Responsable = reader.GetString("Responsable"),
+                    NoPersonas = reader.GetInt32("NoPersonas"),
+                    ParticipacionAbierta = reader.GetBoolean("ParticipacionAbierta"),
+                    PublicoObjetivo = reader["PublicoObjetivo"]?.ToString(),
+                    Observacion1 = reader["Observacion1"]?.ToString(),
+                    Observacion2 = reader["Observacion2"]?.ToString(),
+                    Ruta = reader["Ruta"]?.ToString(),
+                    Documento = reader["Documento"]?.ToString()
+                });
+            }
+
+            return lista;
+        }
+
+        public async Task<Evento?> ObtenerEventoPorIdAsync(int id)
+        {
+            using var connection = new MySqlConnection(connectionString);
+            await connection.OpenAsync();
+
+            var query = "SELECT * FROM evento WHERE IDEv = @id";
+            using var command = new MySqlCommand(query, connection);
+            command.Parameters.AddWithValue("@id", id);
+
+            using var reader = await command.ExecuteReaderAsync();
+            if (await reader.ReadAsync())
+            {
+                return new Evento
+                {
+                    IDEv = reader.GetInt32("IDEv"),
+                    TipoEvento = reader.GetString("TipoEvento"),
+                    Estatus = reader.GetString("Estatus"),
+                    EsVirtual = reader.GetBoolean("EsVirtual"),
+                    EnlaceVirtual = reader["EnlaceVirtual"]?.ToString(),
+                    DuracionMinutos = reader.GetInt32("DuracionMinutos"),
+                    Creadopor = reader.GetString("Creadopor"),
+                    FechaRegistro = reader.GetDateTime("FechaRegistro"),
+                    HoraI = reader.GetTimeSpan("HoraI"),
+                    HoraF = reader.GetTimeSpan("HoraF"),
+                    Lugar = reader["Lugar"]?.ToString(),
+                    UbicacionDetallada = reader["UbicacionDetallada"]?.ToString(),
+                    Titulo = reader.GetString("Titulo"),
+                    Tema = reader.GetString("Tema"),
+                    IDDepartamento = reader.GetInt32("IDDepartamento"),
+                    Responsable = reader.GetString("Responsable"),
+                    NoPersonas = reader.GetInt32("NoPersonas"),
+                    ParticipacionAbierta = reader.GetBoolean("ParticipacionAbierta"),
+                    PublicoObjetivo = reader["PublicoObjetivo"]?.ToString(),
+                    Observacion1 = reader["Observacion1"]?.ToString(),
+                    Observacion2 = reader["Observacion2"]?.ToString(),
+                    Ruta = reader["Ruta"]?.ToString(),
+                    Documento = reader["Documento"]?.ToString()
+                };
+            }
+
+            return null;
+        }
+
+        // En RepositorioGC.cs
+        public async Task CrearEventoAsync(Evento evento)
+        {
+            using var connection = new MySqlConnection(connectionString);
+            await connection.OpenAsync();
+
+            var query = @"INSERT INTO evento 
+        (TipoEvento, Estatus, EsVirtual, EnlaceVirtual, DuracionMinutos, Creadopor, FechaRegistro, HoraI, HoraF, Lugar, UbicacionDetallada,
+         Titulo, Tema, IDDepartamento, Responsable, NoPersonas, ParticipacionAbierta, PublicoObjetivo, Observacion1, Observacion2, Ruta, Documento)
+        VALUES
+        (@TipoEvento, @Estatus, @EsVirtual, @EnlaceVirtual, @DuracionMinutos, @Creadopor, @FechaRegistro, @HoraI, @HoraF, @Lugar, @UbicacionDetallada,
+         @Titulo, @Tema, @IDDepartamento, @Responsable, @NoPersonas, @ParticipacionAbierta, @PublicoObjetivo, @Observacion1, @Observacion2, @Ruta, @Documento)";
+
+            using var command = new MySqlCommand(query, connection);
+            command.Parameters.AddWithValue("@TipoEvento", evento.TipoEvento);
+            command.Parameters.AddWithValue("@Estatus", evento.Estatus);
+            command.Parameters.AddWithValue("@EsVirtual", evento.EsVirtual);
+            command.Parameters.AddWithValue("@EnlaceVirtual", evento.EnlaceVirtual);
+            command.Parameters.AddWithValue("@DuracionMinutos", evento.DuracionMinutos);
+            command.Parameters.AddWithValue("@Creadopor", evento.Creadopor ?? "Sistema");
+            command.Parameters.AddWithValue("@FechaRegistro", evento.FechaRegistro);
+            command.Parameters.AddWithValue("@HoraI", evento.HoraI);
+            command.Parameters.AddWithValue("@HoraF", evento.HoraF);
+            command.Parameters.AddWithValue("@Lugar", evento.Lugar);
+            command.Parameters.AddWithValue("@UbicacionDetallada", evento.UbicacionDetallada);
+            command.Parameters.AddWithValue("@Titulo", evento.Titulo);
+            command.Parameters.AddWithValue("@Tema", evento.Tema);
+            command.Parameters.AddWithValue("@IDDepartamento", evento.IDDepartamento);
+            command.Parameters.AddWithValue("@Responsable", evento.Responsable);
+            command.Parameters.AddWithValue("@NoPersonas", evento.NoPersonas);
+            command.Parameters.AddWithValue("@ParticipacionAbierta", evento.ParticipacionAbierta);
+            command.Parameters.AddWithValue("@PublicoObjetivo", evento.PublicoObjetivo);
+            command.Parameters.AddWithValue("@Observacion1", evento.Observacion1);
+            command.Parameters.AddWithValue("@Observacion2", evento.Observacion2);
+            command.Parameters.AddWithValue("@Ruta", evento.Ruta);
+            command.Parameters.AddWithValue("@Documento", evento.Documento);
+
+            await command.ExecuteNonQueryAsync();
+        }
+
+
+
+        public async Task EditarEventoAsync(Evento evento)
+        {
+            using var connection = new MySqlConnection(connectionString);
+            await connection.OpenAsync();
+
+            var query = @"UPDATE evento SET
+        TipoEvento = @TipoEvento, Estatus = @Estatus, EsVirtual = @EsVirtual,
+        EnlaceVirtual = @EnlaceVirtual, DuracionMinutos = @DuracionMinutos,
+        Creadopor = @Creadopor, FechaRegistro = @FechaRegistro,
+        HoraI = @HoraI, HoraF = @HoraF, Lugar = @Lugar, UbicacionDetallada = @UbicacionDetallada,
+        Titulo = @Titulo, Tema = @Tema, IDDepartamento = @IDDepartamento, Responsable = @Responsable,
+        NoPersonas = @NoPersonas, ParticipacionAbierta = @ParticipacionAbierta,
+        PublicoObjetivo = @PublicoObjetivo, Observacion1 = @Observacion1, Observacion2 = @Observacion2,
+        Ruta = @Ruta, Documento = @Documento
+        WHERE IDEv = @IDEv";
+
+            using var command = new MySqlCommand(query, connection);
+            command.Parameters.AddWithValue("@IDEv", evento.IDEv);
+            command.Parameters.AddWithValue("@TipoEvento", evento.TipoEvento);
+            command.Parameters.AddWithValue("@Estatus", evento.Estatus);
+            command.Parameters.AddWithValue("@EsVirtual", evento.EsVirtual);
+            command.Parameters.AddWithValue("@EnlaceVirtual", evento.EnlaceVirtual);
+            command.Parameters.AddWithValue("@DuracionMinutos", evento.DuracionMinutos);
+            command.Parameters.AddWithValue("@Creadopor", evento.Creadopor);
+            command.Parameters.AddWithValue("@FechaRegistro", evento.FechaRegistro);
+            command.Parameters.AddWithValue("@HoraI", evento.HoraI);
+            command.Parameters.AddWithValue("@HoraF", evento.HoraF);
+            command.Parameters.AddWithValue("@Lugar", evento.Lugar);
+            command.Parameters.AddWithValue("@UbicacionDetallada", evento.UbicacionDetallada);
+            command.Parameters.AddWithValue("@Titulo", evento.Titulo);
+            command.Parameters.AddWithValue("@Tema", evento.Tema);
+            command.Parameters.AddWithValue("@IDDepartamento", evento.IDDepartamento);
+            command.Parameters.AddWithValue("@Responsable", evento.Responsable);
+            command.Parameters.AddWithValue("@NoPersonas", evento.NoPersonas);
+            command.Parameters.AddWithValue("@ParticipacionAbierta", evento.ParticipacionAbierta);
+            command.Parameters.AddWithValue("@PublicoObjetivo", evento.PublicoObjetivo);
+            command.Parameters.AddWithValue("@Observacion1", evento.Observacion1);
+            command.Parameters.AddWithValue("@Observacion2", evento.Observacion2);
+            command.Parameters.AddWithValue("@Ruta", evento.Ruta);
+            command.Parameters.AddWithValue("@Documento", evento.Documento);
+
+            await command.ExecuteNonQueryAsync();
+        }
+
+        public async Task EliminarEventoAsync(int id)
+        {
+            using var connection = new MySqlConnection(connectionString);
+            await connection.OpenAsync();
+
+            var query = "DELETE FROM evento WHERE IDEv = @id";
+            using var command = new MySqlCommand(query, connection);
+            command.Parameters.AddWithValue("@id", id);
+
+            await command.ExecuteNonQueryAsync();
+        }
+
 
 
     }
