@@ -75,7 +75,7 @@ namespace AQUA_CORE.Servicios
                     {
                         IDTipoDocto = reader.GetInt32("IDTipoDocto"),
                         Descripcion = reader.GetString("Descripcion"),
-                        Procedencia = reader.GetChar("Procedencia")
+                        Procedencia = reader.GetString("Procedencia")
                     });
                 }
             }
@@ -126,7 +126,7 @@ namespace AQUA_CORE.Servicios
                     {
                         IDTipoDocto = reader.GetInt32("IDTipoDocto"),
                         Descripcion = reader.GetString("Descripcion"),
-                        Procedencia = reader.GetChar("Procedencia")
+                        Procedencia = reader.GetString("Procedencia")
                     };
                 }
             }

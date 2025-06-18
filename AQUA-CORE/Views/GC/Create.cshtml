@@ -13,22 +13,29 @@
 
         <div class="card-body px-4 py-4">
             <form asp-action="Create" enctype="multipart/form-data">
-                
-                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
                 <div class="row g-4">
 
                     <!-- Clasificación -->
-                    <div class="col-md-4">
-                        <label asp-for="Clasificacion" class="form-label fw-semibold">Clasificación</label>
-                        <select asp-for="Clasificacion" class="form-select" required>
-                            <option value="">Seleccione...</option>
-                            <option>Externa</option>
-                            <option>Interna</option>
-                            <option>Apoyo</option>
+                    <div class="form-group">
+                        <label for="Clasificacion">Clasificación</label>
+                        <select id="Clasificacion" name="Clasificacion" class="form-control">
+                            <option value="">-- Selecciona --</option>
+                            <option value="Interna">Interna</option>
+                            <option value="Externa">Externa</option>
+                            <option value="Apoyo">Apoyo</option>
+                            <option value="Tarjeta informativa">Tarjeta informativa</option>
                         </select>
-                        <span asp-validation-for="Clasificacion" class="text-danger"></span>
+                    </div>
+
+                    <!-- Tipo de correspondencia -->
+                    <div class="form-group">
+                        <label for="IDTipoDocto">Tipo de Correspondencia</label>
+                        <select id="IDTipoDocto" name="IDTipoDocto" class="form-control">
+                            <option value="">-- Selecciona Clasificación primero --</option>
+                        </select>
                     </div>
 
                     <!-- No. Oficio -->
@@ -87,30 +94,10 @@
                         <span asp-validation-for="Observaciones" class="text-danger"></span>
                     </div>
 
-                   
-
-
                     <div class="col-md-4 mb-4">
-                        <label for="IDTipoDocto" class="form-label">Tipo de Documento</label>
-                        <select asp-for="IDTipoDocto" class="form-select" name="IDTipoDocto">
-                            <option value="">Seleccione un Documento</option>
-
-                            @if (ViewBag.TipoDoc != null)
-                            {
-                                foreach (AQUA_CORE.Models.GC.tipocorrespondencia item in ViewBag.TipoDoc)
-                                {
-                                    <option value="@item.IDTipoDocto">@item.Descripcion</option>
-                                }
-                            }
-                        </select>
-                        <span asp-validation-for="IDTipoDocto" class="text-danger"></span>
-                        
-                    </div>
-                    <div class="col-md-4 mb-4">
-                        <label for="IDEstado" class="form-label">Tipo de Documento</label>
+                        <label for="IDEstado" class="form-label">Selecciona el Tipo de Estado</label>
                         <select asp-for="IDEstado" class="form-select" name="IDEstado">
                             <option value="">Seleccione un Estado</option>
-
                             @if (ViewBag.ec != null)
                             {
                                 foreach (AQUA_CORE.Models.GC.Estado item in ViewBag.ec)
@@ -119,9 +106,9 @@
                                 }
                             }
                         </select>
-                        <span asp-validation-for=" IDEstado" class="text-danger"></span>
-
+                        <span asp-validation-for="IDEstado" class="text-danger"></span>
                     </div>
+
                     <!-- Área -->
                     <div class="col-md-6">
                         <label asp-for="Area" class="form-label fw-semibold">Área</label>
@@ -130,22 +117,19 @@
                     </div>
 
                     <!-- Departamento Dirigido -->
-                    <div class="col-md-3">
-                        <div class="mt-4">
-                            <label asp-for="DepartamentoDirigido" class="form-label fw-bold">Departamento Dirigido</label>
-                            <input asp-for="DepartamentoDirigido" class="form-control" type="text" />
-                            <span asp-validation-for="DepartamentoDirigido" class="text-danger"></span>
-                        </div>
-                    </div>
-
-
-                    <!-- Apoyo Económico -->
-                    <div class="col-md-3">
-                        <div class="form-check mt-4">
-                            <input asp-for="RecibioApoyo" class="form-check-input" type="checkbox" />
-                            <label asp-for="RecibioApoyo" class="form-check-label fw-semibold">¿Apoyo Económico?</label>
-                            <span asp-validation-for="RecibioApoyo" class="text-danger"></span>
-                        </div>
+                    <div class="col-md-4 mb-4">
+                        <label for="idDepartamento" class="form-label">Selecciona el Departamento</label>
+                        <select asp-for="idDepartamento" class="form-select" name="idDepartamento">
+                            <option value="">Seleccione un Departamento</option>
+                            @if (ViewBag.d != null)
+                            {
+                                foreach (AQUA_CORE.Models.CDepartamentos item in ViewBag.d)
+                                {
+                                    <option value="@item.idDepartamento">@item.NombreDepartamento</option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="idDepartamento" class="text-danger"></span>
                     </div>
 
                     <div class="col-md-3">
@@ -156,29 +140,37 @@
                         </div>
                     </div>
 
+                    <div class="col-md-3">
+                        <div class="form-check mt-4">
+                            <input asp-for="RecibioApoyo" class="form-check-input" type="checkbox" />
+                            <label asp-for="RecibioApoyo" class="form-check-label fw-semibold">¿Apoyo Económico?</label>
+                            <span asp-validation-for="RecibioApoyo" class="text-danger"></span>
+                        </div>
+                    </div>
 
-
-                    <div class="col-md-4 mb-4">
-                        <label for="IDBeneficio" class="form-label">Tipo de Beneficio</label>
-                        <select asp-for="IDBeneficio" class="form-select" name="IDBeneficio">
-                            <option value="">Seleccione Tipo de Beneficio</option>
-
-                            @if (ViewBag.TB != null)
-                            {
-                                foreach (AQUA_CORE.Models.GC.TipoBeneficio item in ViewBag.TB)
+                    <div class="col-md-8 d-flex gap-4">
+                        <div class="flex-fill">
+                            <label for="IDBeneficio" class="form-label">Tipo de Beneficio</label>
+                            <select asp-for="IDBeneficio" class="form-select" name="IDBeneficio">
+                                <option value="">Seleccione Tipo de Beneficio</option>
+                                @if (ViewBag.TB != null)
                                 {
-                                    <option value="@item.IDBeneficio">@item.Beneficio</option>
+                                    foreach (AQUA_CORE.Models.GC.TipoBeneficio item in ViewBag.TB)
+                                    {
+                                        <option value="@item.IDBeneficio">@item.Beneficio</option>
+                                    }
                                 }
-                            }
-                        </select>
-                        <span asp-validation-for="IDBeneficio" class="text-danger"></span>
+                            </select>
+                            <span asp-validation-for="IDBeneficio" class="text-danger"></span>
+                        </div>
+
+                        <div class="flex-fill">
+                            <label class="form-label fw-bold">Porcentaje de Beneficio</label>
+                            <input asp-for="PorcentajeBeneficio" class="form-control" />
+                            <span asp-validation-for="PorcentajeBeneficio" class="text-danger"></span>
+                        </div>
                     </div>
 
-                    <div class="col-md-4">
-                        <label class="form-label fw-bold">Porcentaje de Beneficio</label>
-                        <input asp-for="PorcentajeBeneficio" class="form-control" />
-                        <span asp-validation-for="PorcentajeBeneficio" class="text-danger"></span>
-                    </div>
 
                     <!-- Redes Sociales -->
                     <div class="col-md-3">
@@ -200,13 +192,10 @@
                     </div>
 
                     <div class="col-md-3">
-                        <div class="mt-4">
-                            <label for="Documento" class="form-label fw-bold">Subir Documento</label>
-                            <input type="file" id="Documento" name="Documento" class="form-control" />
-                            <span asp-validation-for="Documento" class="text-danger"></span>
-                        </div>
+                        <label for="Documento" class="form-label fw-bold">Subir Documento</label>
+                        <input type="file" id="Documento" name="Documento" class="form-control" />
+                        <span asp-validation-for="Documento" class="text-danger"></span>
                     </div>
-
 
                     <!-- Botones -->
                     <div class="col-md-12 text-end mt-4">
@@ -219,7 +208,35 @@
         </div>
     </div>
 </div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}
+<script>
+    $(document).ready(function () {
+        $('#IDTipoDocto').change(function () {
+            var tipoDoctoId = $(this).val();
+            if (tipoDoctoId) {
+                $.ajax({
+                    url: '/GC/ObtenerClasificacionesPorTipo',
+                    type: 'GET',
+                    data: { idTipoDocto: tipoDoctoId },
+                    success: function (data) {
+                        var clasificacionSelect = $('#Clasificacion');
+                        clasificacionSelect.empty();
+                        clasificacionSelect.append('<option value="">Seleccione una clasificación</option>');
+                        $.each(data, function (index, item) {
+                            clasificacionSelect.append('<option value="' + item.valor + '">' + item.texto + '</option>');
+                        });
+                    },
+                    error: function (xhr, status, error) {
+                        alert("Error al cargar las clasificaciones: " + xhr.responseText);
+                    }
+                });
+            } else {
+                $('#Clasificacion').empty().append('<option value="">Seleccione una clasificación</option>');
+            }
+        });
+    });
+</script>
+
+
+

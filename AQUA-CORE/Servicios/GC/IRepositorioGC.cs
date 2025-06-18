@@ -19,6 +19,9 @@ namespace AQUA_CORE.Servicios
         Task CrearSeguimientoAsync(SeguimientoCorrespondencia seguimiento);
         Task<IEnumerable<SeguimientoCorrespondencia>> ObtenerSeguimientosPorCorrespondenciaAsync(int idCorrespondencia);
 
+        Task<IEnumerable<listadocorrespondencia>> ObtenerListadoV();
+        Task<IEnumerable<Correspondencia>> ObtenerClasificacionesPorTipo(int idTipoDocto);
+
 
 
 
@@ -41,12 +44,12 @@ namespace AQUA_CORE.Servicios
 
             var query = @"INSERT INTO correspondencia 
                 (Clasificacion, NoOficio, IDTipoDocto, FechaHora, EntidadEmisora, Asunto, Telefono, 
-                 SellosCorrespondientes, UsuarioFirma, Observaciones, IDEstado, Area, DepartamentoDirigido, 
+                 SellosCorrespondientes, UsuarioFirma, Observaciones, IDEstado, Area, idDepartamento, 
                  RecibioApoyo, IDBeneficio, PorcentajeBeneficio, ApoyoEconomicoMonto, Facebook, Twitter, 
                  OtraRedSocial, Status, Ruta, Documento)
                 VALUES 
                 (@Clasificacion, @NoOficio, @IDTipoDocto, @FechaHora, @EntidadEmisora, @Asunto, @Telefono, 
-                 @SellosCorrespondientes, @UsuarioFirma, @Observaciones, @IDEstado, @Area, @DepartamentoDirigido, 
+                 @SellosCorrespondientes, @UsuarioFirma, @Observaciones, @IDEstado, @Area, @idDepartamento, 
                  @RecibioApoyo, @IDBeneficio, @PorcentajeBeneficio, @ApoyoEconomicoMonto, @Facebook, @Twitter, 
                  @OtraRedSocial, @Status, @Ruta, @Documento)";
 
@@ -63,7 +66,7 @@ namespace AQUA_CORE.Servicios
             command.Parameters.AddWithValue("@Observaciones", c.Observaciones);
             command.Parameters.AddWithValue("@IDEstado", c.IDEstado);
             command.Parameters.AddWithValue("@Area", c.Area);
-            command.Parameters.AddWithValue("@DepartamentoDirigido", c.DepartamentoDirigido);
+            command.Parameters.AddWithValue("@idDepartamento", c.idDepartamento);
             command.Parameters.AddWithValue("@RecibioApoyo", c.RecibioApoyo);
             command.Parameters.AddWithValue("@IDBeneficio", c.IDBeneficio);
             command.Parameters.AddWithValue("@PorcentajeBeneficio", c.PorcentajeBeneficio);
@@ -138,7 +141,7 @@ namespace AQUA_CORE.Servicios
                 Observaciones = @Observaciones,
                 IDEstado = @IDEstado,
                 Area = @Area,
-                DepartamentoDirigido = @DepartamentoDirigido,
+                idDepartamento = @idDepartamento,
                 RecibioApoyo = @RecibioApoyo,
                 IDBeneficio = @IDBeneficio,
                 PorcentajeBeneficio = @PorcentajeBeneficio,
@@ -165,7 +168,7 @@ namespace AQUA_CORE.Servicios
             command.Parameters.AddWithValue("@Observaciones", c.Observaciones);
             command.Parameters.AddWithValue("@IDEstado", c.IDEstado);
             command.Parameters.AddWithValue("@Area", c.Area);
-            command.Parameters.AddWithValue("@DepartamentoDirigido", c.DepartamentoDirigido);
+            command.Parameters.AddWithValue("@idDepartamento", c.idDepartamento);
             command.Parameters.AddWithValue("@RecibioApoyo", c.RecibioApoyo);
             command.Parameters.AddWithValue("@IDBeneficio", c.IDBeneficio);
             command.Parameters.AddWithValue("@PorcentajeBeneficio", c.PorcentajeBeneficio);
@@ -210,7 +213,7 @@ namespace AQUA_CORE.Servicios
                 Observaciones = reader["Observaciones"].ToString(),
                 IDEstado = Convert.ToInt32(reader["IDEstado"]),
                 Area = reader["Area"].ToString(),
-                DepartamentoDirigido = reader["DepartamentoDirigido"].ToString(),
+                idDepartamento = (int)reader["idDepartamento"],
                 RecibioApoyo = Convert.ToBoolean(reader["RecibioApoyo"]), // Corregido aquí
                 IDBeneficio = Convert.ToInt32(reader["IDBeneficio"]) // Corregido aquí
             };
@@ -256,7 +259,7 @@ namespace AQUA_CORE.Servicios
                                     Asunto = (string)reader["Asunto"],
                                     FechaHora = (DateTime)reader["FechaHora"],
                                     Status = reader["Status"]?.ToString(),
-                                    DepartamentoDirigido = reader["DepartamentoDirigido"]?.ToString()
+                                    idDepartamento = (int)reader["idDepartamento"]
                                 };
 
                                 listado.Add(c);
@@ -329,6 +332,83 @@ namespace AQUA_CORE.Servicios
             return lista;
         }
 
+        public async Task<IEnumerable<listadocorrespondencia>> ObtenerListadoV()
+        {
+            var lista = new List<listadocorrespondencia>();
+
+            using var connection = new MySqlConnection(connectionString);
+            await connection.OpenAsync();
+
+            var query = "SELECT * FROM listadocorrespondencia";
+
+            using var command = new MySqlCommand(query, connection);
+            using var reader = await command.ExecuteReaderAsync();
+
+            while (await reader.ReadAsync())
+            {
+                var item = new listadocorrespondencia
+                {
+                    ID = reader.GetInt32("ID"),
+                    Clasificacion = reader["Clasificacion"]?.ToString(),
+                    NoOficio = reader["NoOficio"]?.ToString(),
+                    IDTipoDocto = reader.GetInt32("IDTipoDocto"),
+                    FechaHora = reader.GetDateTime("FechaHora"),
+                    EntidadEmisora = reader["EntidadEmisora"]?.ToString(),
+                    Asunto = reader["Asunto"]?.ToString(),
+                    Telefono = reader["Telefono"]?.ToString(),
+                    SellosCorrespondientes = reader["SellosCorrespondientes"]?.ToString(),
+                    UsuarioFirma = reader["UsuarioFirma"]?.ToString(),
+                    Observaciones = reader["Observaciones"]?.ToString(),
+                    IDEstado = reader.GetInt32("IDEstado"),
+                    Area = reader["Area"]?.ToString(),
+                    idDepartamento = reader.GetInt32("idDepartamento"),
+                    RecibioApoyo = reader.GetBoolean("RecibioApoyo"),
+                    IDBeneficio = reader.GetInt32("IDBeneficio"),
+                    PorcentajeBeneficio = reader.GetInt32("PorcentajeBeneficio"),
+                    ApoyoEconomicoMonto = reader.GetDecimal("ApoyoEconomicoMonto"),
+                    Facebook = reader["Facebook"]?.ToString(),
+                    Twitter = reader["Twitter"]?.ToString(),
+                    OtraRedSocial = reader["OtraRedSocial"]?.ToString(),
+                    Status = reader["Status"]?.ToString(),
+                    Ruta = reader["Ruta"]?.ToString(),
+                    Documento = reader["Documento"]?.ToString(),
+                    TipoCorrespondencia = reader["TipoCorrespondencia"]?.ToString(),
+                    Estado = reader["Estado"]?.ToString(),
+                    Beneficio = reader["Beneficio"]?.ToString(),
+                    NombreDepartamento = reader["NombreDepartamento"]?.ToString()
+                };
+
+                lista.Add(item);
+            }
+
+            return lista;
+        }
+
+        public async Task<IEnumerable<Correspondencia>> ObtenerClasificacionesPorTipo(int idTipoDocto)
+        {
+            var lista = new List<Correspondencia>();
+
+            using var connection = new MySqlConnection(connectionString);
+            await connection.OpenAsync();
+
+            var query = @"SELECT DISTINCT Clasificacion 
+                  FROM correspondencia 
+                  WHERE IDTipoDocto = @IDTipoDocto";
+
+            using var command = new MySqlCommand(query, connection);
+            command.Parameters.AddWithValue("@IDTipoDocto", idTipoDocto);
+
+            using var reader = await command.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+            {
+                lista.Add(new Correspondencia
+                {
+                    Clasificacion = reader["Clasificacion"].ToString()
+                });
+            }
+
+            return lista;
+        }
 
 
     }

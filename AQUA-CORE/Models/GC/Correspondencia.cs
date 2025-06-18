@@ -36,7 +36,7 @@ namespace AQUA_CORE.Models.GC
 
         public string Area { get; set; }
 
-        public string DepartamentoDirigido { get; set; }
+        public int idDepartamento { get; set; }
 
         public bool RecibioApoyo { get; set; }
 
@@ -73,10 +73,11 @@ namespace AQUA_CORE.Models.GC
         public int IDTipoDocto { get; set; }
 
 
+        public int idDepartamento { get; set; }
 
 
         public IEnumerable<Correspondencia> Correspondencia { get; set; }
-       
+        public IEnumerable<SelectListItem> DepartamentoS { get; set; }
         public IEnumerable<SelectListItem> Estatus { get; set; }
         public IEnumerable<SelectListItem> Estado { get; set; }
         public IEnumerable<SelectListItem> TipoDoc { get; set; }

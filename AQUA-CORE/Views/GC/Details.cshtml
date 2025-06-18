@@ -98,9 +98,9 @@
                     <label class="form-label fw-bold">Departamento Dirigido</label>
                     <div class="p-2 border rounded bg-light">
                         <p class="mb-0">
-                            @if (ViewBag.DepartamentoDirigido != null)
+                            @if (ViewBag.idDepartamento != null)
                             {
-                                <text>@ViewBag.DepartamentoDirigido.NombreDepartamento</text>
+                                <text>@ViewBag.idDepartamento.NombreDepartamento</text>
                             }
                             else
                             {
@@ -142,6 +142,33 @@
                         <p class="mb-0">@Model.OtraRedSocial</p>
                     </div>
                 </div>
+
+
+                <h5 class="mt-4">Documento Anexo</h5>
+                @if (!string.IsNullOrEmpty(Model.Ruta))
+                {
+                    var extension = System.IO.Path.GetExtension(Model.Ruta).ToLower();
+
+                    <div class="mb-3">
+                        @if (extension == ".pdf")
+                        {
+                            <embed src="@Model.Ruta" type="application/pdf" width="100%" height="600px" />
+                        }
+                        else if (extension is ".jpg" or ".jpeg" or ".png" or ".gif")
+                        {
+                            <img src="@Model.Ruta" class="img-fluid border rounded" alt="Documento Anexo" />
+                        }
+                        else
+                        {
+                            <p class="text-warning">El formato del documento no es compatible para vista previa.</p>
+                            <a href="@Model.Ruta" class="btn btn-info" target="_blank">Descargar documento</a>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted fst-italic">No hay documento anexo para esta incidencia.</p>
+                }
 
                 <!-- BOTONES -->
                 <div class="col-12 mt-4 d-flex justify-content-between flex-wrap gap-2">

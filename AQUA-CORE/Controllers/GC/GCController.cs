@@ -43,7 +43,9 @@ namespace AQUA_CORE.Controllers.GC
             filtro.TipoBeneficio = await _repositoriTB.ObtenerTipoBeneficioSelectListAsync(filtro.IDBeneficio);
             filtro.TipoDoc = await _repositorioTPC.ObtenerTipoCorrespondenciaSelectListAsync(filtro.IDTipoDocto);
             filtro.Estado = await _repositorioEstadoCorrespondecia.ObtenerEstadoSelectListAsync(filtro.IDEstado);
-           
+            filtro.Departamentos = await _repositorioDepartamento.ObtenerDepartamentosSelectListAsync(filtro.idDepartamento);
+
+
             filtro.Estatus = new List<SelectListItem>
     {
         new("Aceptado", "Aceptado"),
@@ -66,19 +68,22 @@ namespace AQUA_CORE.Controllers.GC
         // GET: Correspondencia/Create
         public async Task<IActionResult> Create()
         {
-
-           
             var TipoDoc = await _repositorioTPC.ObtenerListado();
             ViewBag.TipoDoc = TipoDoc;
+
             var TB = await _repositoriTB.ObtenerListado();
             ViewBag.TB = TB;
 
             var ec = await _repositorioEstadoCorrespondecia.ObtenerListado();
             ViewBag.ec = ec;
 
+            var d = await _repositorioDepartamento.ObtenerListado();
+            ViewBag.d = d;
 
+         
             return View();
         }
+
 
         // POST: Correspondencia/Create
         [HttpPost]
@@ -91,9 +96,9 @@ namespace AQUA_CORE.Controllers.GC
             {
                 if (Documento != null && Documento.Length > 0)
                 {
-                    string carpeta = "DocumentosCorrespondencia";
+                  
                     string nombreArchivo = Path.GetFileName(Documento.FileName);
-                    string rutaCarpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", carpeta);
+                    string rutaCarpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "DocumentosCorrespondencia");
 
                     if (!Directory.Exists(rutaCarpeta))
                     {
@@ -108,17 +113,9 @@ namespace AQUA_CORE.Controllers.GC
                     }
 
                     GC.Documento = nombreArchivo;
-                    GC.Ruta = $"/{carpeta}/{nombreArchivo}"; // Ruta relativa
+                    GC.Ruta = $"/DocumentosCorrespondencia/{nombreArchivo}"; // Ruta relativa
                 }
 
-                if (!ModelState.IsValid)
-                {
-                    ViewBag.TipoDoc = await _repositorioTPC.ObtenerListado();
-                    ViewBag.TB = await _repositoriTB.ObtenerListado();
-                    ViewBag.ec = await _repositorioEstadoCorrespondecia.ObtenerListado();
-                    return View(GC);
-                }
-            
 
                 await _repositorioCorrespondencia.CrearAsync(GC);
                 return RedirectToAction("Index");
@@ -130,10 +127,18 @@ namespace AQUA_CORE.Controllers.GC
                 ViewBag.TipoDoc = await _repositorioTPC.ObtenerListado();
                 ViewBag.TB = await _repositoriTB.ObtenerListado();
                 ViewBag.ec = await _repositorioEstadoCorrespondecia.ObtenerListado();
+                ViewBag.d = await _repositorioDepartamento.ObtenerListado();
+
+                // NUEVO: volver a cargar listado si hay error
+                ViewBag.ListadoCorrespondencia = await _repositorioCorrespondencia.ObtenerListadoV();
 
                 return View(GC);
             }
+
         }
+
+        
+
 
 
         public async Task<IActionResult> Details(int id)
@@ -166,6 +171,7 @@ namespace AQUA_CORE.Controllers.GC
             return View(correspondencia);
         }
 
+       
         // POST: Correspondencia/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -276,6 +282,17 @@ namespace AQUA_CORE.Controllers.GC
             }
         }
 
+        [HttpGet]
+        public async Task<IActionResult> ObtenerClasificacionesPorTipo(int idTipoDocto)
+        {
+            var clasificaciones = await _repositorioCorrespondencia.ObtenerClasificacionesPorTipo(idTipoDocto);
+
+            // Retornar como JSON para jQuery
+            return Json(clasificaciones.Select(c => new {
+                valor = c.Clasificacion,
+                texto = c.Clasificacion
+            }));
+        }
 
 
 
