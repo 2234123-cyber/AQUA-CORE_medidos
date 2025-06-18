@@ -32,25 +32,29 @@ namespace AQUA_CORE.Controllers.GC
         }
 
         // GET: Evento/Create
+        // GET: Evento/Create
+        [HttpGet]
         public IActionResult Create()
         {
             return View();
         }
 
+        // POST: Evento/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Evento evento, List<IFormFile> archivos)
         {
             if (!ModelState.IsValid)
+            {
+                TempData["Error"] = "Hay errores en el formulario.";
                 return View(evento);
+            }
 
-            // Procesar archivos
             string rutaBase = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Documentos", "Eventos");
-
             if (!Directory.Exists(rutaBase))
                 Directory.CreateDirectory(rutaBase);
 
-            List<string> nombresArchivos = new List<string>();
+            List<string> nombresArchivos = new();
 
             foreach (var archivo in archivos)
             {
@@ -59,27 +63,25 @@ namespace AQUA_CORE.Controllers.GC
                     string nombreArchivo = Path.GetFileName(archivo.FileName);
                     string rutaCompleta = Path.Combine(rutaBase, nombreArchivo);
 
-                    using (var stream = new FileStream(rutaCompleta, FileMode.Create))
-                    {
-                        await archivo.CopyToAsync(stream);
-                    }
+                    using var stream = new FileStream(rutaCompleta, FileMode.Create);
+                    await archivo.CopyToAsync(stream);
 
                     nombresArchivos.Add(nombreArchivo);
                 }
             }
 
-            // Asignar nombres de archivos al modelo (concatenado por coma o salto de línea)
-            evento.Documento = string.Join(",", nombresArchivos);
-            evento.Ruta = "/Documentos/Eventos/" + string.Join(",", nombresArchivos); // Ruta accesible desde web
-
-            // Establecer campos faltantes
+            evento.Documento = string.Join(";", nombresArchivos);
+            evento.Ruta = "/Documentos/Eventos/" + string.Join(";/Documentos/Eventos/", nombresArchivos);
             evento.FechaRegistro = DateTime.Now;
+            evento.Creadopor ??= "Sistema";
 
-            // GUARDAR evento usando tu repositorio
             await repositorio.CrearEventoAsync(evento);
 
-            return RedirectToAction("Index"); // O a donde desees redirigir
+            TempData["Success"] = "Evento creado correctamente.";
+            return RedirectToAction(nameof(Index));
         }
+
+
 
 
 
