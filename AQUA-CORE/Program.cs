@@ -21,6 +21,9 @@ using AQUA_CORE.Servicios.RH;
 using AQUA_CORE.Repositories;
 using AQUA_CORE.Servicios.Facturacion;
 
+using AQUA_CORE.Servicios.GC;
+
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -176,6 +179,14 @@ builder.Services.AddScoped<IRepositorioCierres, RepositorioCierres>();
 //VEHICULOS
 
 builder.Services.AddTransient<IRepositorioVehiculos, RepositorioVehiculos>();
+
+// CORRESPONDENCIA
+builder.Services.AddTransient<IRepositorioGC, RepositorioGC>();
+builder.Services.AddTransient<IRepositorioTipoCorrespondencia, RepositorioTipoCorrespondencia>();
+builder.Services.AddTransient<IRepositorioTB, RepositorioTB>();
+builder.Services.AddTransient<IRepositorioEstadoCorrespondecia, RepositorioEstadoCorrespondecia>();
+
+//builder.Services.AddSingleton <IRepositorioTipoCorrespondencia, RepositorioEstadoCorrespondecia>();
 
 
 

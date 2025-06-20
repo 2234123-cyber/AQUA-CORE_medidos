@@ -1,0 +1,193 @@
+﻿@model AQUA_CORE.Models.GC.Correspondencia
+
+@{
+    ViewData["Title"] = "Detalles Correspondencia";
+    Layout = "~/Views/Shared/_LayoutGC.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow rounded-4">
+        <div class="card-header bg-info text-white text-center">
+            <h4 class="mb-0">Detalles de Correspondencia</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="row g-3">
+
+                <!-- DATOS GENERALES -->
+                <div class="col-12 border-bottom mb-3">
+                    <h5 class="fw-bold">Datos Generales</h5>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Clasificación</label>
+                    <div class="p-2 border rounded bg-light">
+                        <p class="mb-0">@Model.Clasificacion</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">No. Oficio</label>
+                    <div class="p-2 border rounded bg-light">
+                        <p class="mb-0">@Model.NoOficio</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Fecha y Hora</label>
+                    <div class="p-2 border rounded bg-light">
+                        <p class="mb-0">@Model.FechaHora.ToString("yyyy-MM-dd HH:mm")</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Entidad Emisora</label>
+                    <div class="p-2 border rounded bg-light">
+                        <p class="mb-0">@Model.EntidadEmisora</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Asunto</label>
+                    <div class="p-2 border rounded bg-light">
+                        <p class="mb-0">@Model.Asunto</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Teléfono</label>
+                    <div class="p-2 border rounded bg-light">
+                        <p class="mb-0">@Model.Telefono</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Sellos Correspondientes</label>
+                    <div class="p-2 border rounded bg-light">
+                        <p class="mb-0">@Model.SellosCorrespondientes</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Usuario Firma</label>
+                    <div class="p-2 border rounded bg-light">
+                        <p class="mb-0">@Model.UsuarioFirma</p>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <label class="form-label fw-bold">Observaciones</label>
+                    <div class="p-2 border rounded bg-light">
+                        <p class="mb-0">@Model.Observaciones</p>
+                    </div>
+                </div>
+
+                <!-- DESTINO Y APOYO -->
+                <div class="col-12 border-bottom mt-4 mb-3">
+                    <h5 class="fw-bold">Destino y Apoyo</h5>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Área</label>
+                    <div class="p-2 border rounded bg-light">
+                        <p class="mb-0">@Model.Area</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Departamento Dirigido</label>
+                    <div class="p-2 border rounded bg-light">
+                        <p class="mb-0">
+                            @if (ViewBag.idDepartamento != null)
+                            {
+                                <text>@ViewBag.idDepartamento.NombreDepartamento</text>
+                            }
+                            else
+                            {
+                                <text>No asignado</text>
+                            }
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label fw-bold">¿Apoyo Económico?</label>
+                    <div class="p-2 border rounded bg-light">
+                        <p class="mb-0">@(Model.RecibioApoyo ? "Sí" : "No")</p>
+                    </div>
+                </div>
+
+                <!-- REDES SOCIALES -->
+                <div class="col-12 border-bottom mt-4 mb-3">
+                    <h5 class="fw-bold">Redes Sociales</h5>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Facebook</label>
+                    <div class="p-2 border rounded bg-light">
+                        <p class="mb-0">@Model.Facebook</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Twitter</label>
+                    <div class="p-2 border rounded bg-light">
+                        <p class="mb-0">@Model.Twitter</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Otra Red Social</label>
+                    <div class="p-2 border rounded bg-light">
+                        <p class="mb-0">@Model.OtraRedSocial</p>
+                    </div>
+                </div>
+
+
+                <h5 class="mt-4">Documento Anexo</h5>
+                @if (!string.IsNullOrEmpty(Model.Ruta))
+                {
+                    var extension = System.IO.Path.GetExtension(Model.Ruta).ToLower();
+
+                    <div class="mb-3">
+                        @if (extension == ".pdf")
+                        {
+                            <embed src="@Model.Ruta" type="application/pdf" width="100%" height="600px" />
+                        }
+                        else if (extension is ".jpg" or ".jpeg" or ".png" or ".gif")
+                        {
+                            <img src="@Model.Ruta" class="img-fluid border rounded" alt="Documento Anexo" />
+                        }
+                        else
+                        {
+                            <p class="text-warning">El formato del documento no es compatible para vista previa.</p>
+                            <a href="@Model.Ruta" class="btn btn-info" target="_blank">Descargar documento</a>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted fst-italic">No hay documento anexo para esta incidencia.</p>
+                }
+
+                <!-- BOTONES -->
+                <div class="col-12 mt-4 d-flex justify-content-between flex-wrap gap-2">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left-circle"></i> Regresar
+                    </a>
+
+                    <div class="d-flex gap-2">
+                        <a asp-controller="GC" asp-action="AgregarSeguimiento" asp-route-id="@Model.ID" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> Agregar Seguimiento
+                        </a>
+
+                        <a asp-action="Turnar" asp-route-id="@Model.ID" class="btn btn-warning text-white">
+                            <i class="bi bi-share-fill"></i> Turnar a Otra Área
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

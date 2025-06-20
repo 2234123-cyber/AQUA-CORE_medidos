@@ -23,37 +23,43 @@
                     </select>
                 </div>
 
-                <div class="col-md-6">
-                    <label for="IDRuta" class="form-label">Selecciona una ruta</label>
-                    <select class="form-select" id="IDRuta" name="idRuta" required>
-                        <option value="">-- Selecciona ruta --</option>
-                    </select>
-                </div>
+            <div class="col-md-6">
+                <label for="IDRuta" class="form-label">Selecciona una ruta</label>
+                <select class="form-select" id="IDRuta" name="IDRuta">
+                    
+                </select>
             </div>
+        </div>
 
-            <button type="submit" class="btn btn-danger">
-                <i class="bi bi-file-earmark-pdf"></i> Imprimir PDF
+        <div class="text-end">
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-search"></i> Genera Reporte
             </button>
         </div>
     </form>
+
+   
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 <script>
     $(document).ready(function () {
+        // Cargar las rutas al seleccionar una región
         $('#IDRegion').change(function () {
             var idregion = $(this).val();
             if (idregion) {
                 $.ajax({
-                    url: '@Url.Action("Rutasxregion", "Solicitudes")',
+                    url: '@Url.Action("RutasPorRegion", "Lecturas")',
                     type: 'GET',
                     data: { idregion: idregion },
                     success: function (data) {
                         var rutaSelect = $('#IDRuta');
-                        rutaSelect.empty().append('<option value="">-- Selecciona ruta --</option>');
+                        rutaSelect.empty();
+                        rutaSelect.append('<option value="">Seleccione el tipo de Ruta</option>');
                         $.each(data, function (index, item) {
-                            rutaSelect.append('<option value="' + item.id_ruta + '">' + item.ruta + '</option>');
+                            rutaSelect.append('<option value="' + item.id_ruta + '" data-claveruta="' + item.claveruta + '">' + item.ruta + '</option>');
                         });
                     },
                     error: function () {
@@ -61,9 +67,8 @@
                     }
                 });
             } else {
-                $('#IDRuta').empty().append('<option value="">-- Selecciona ruta --</option>');
+                $('#id_ruta').empty().append('<option value="">Seleccione el tipo de Ruta</option>');
             }
         });
     });
 </script>
-

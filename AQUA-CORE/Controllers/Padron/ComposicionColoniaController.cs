@@ -124,11 +124,15 @@ public class ComposicionColoniaController : Controller
     private void AddTituloContent(Document document, string tituloReporte)
     {
         PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-        float fontSize12 = 9;
+        float fontSize12 = 9;  
         float fontSize10 = 9;
         float fontSize8 = 9;
 
-        Table tableTitulo = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1 })).UseAllAvailableWidth();
+        Table tableTitulo = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1 }))
+    .UseAllAvailableWidth()
+    .SetHorizontalAlignment(HorizontalAlignment.CENTER)
+    .SetMarginBottom(10);
+
 
         Cell cell = new Cell().Add(new Paragraph("").SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER));
         tableTitulo.AddHeaderCell(cell);
