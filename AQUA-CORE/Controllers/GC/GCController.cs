@@ -37,9 +37,9 @@ namespace AQUA_CORE.Controllers.GC
         [HttpGet("GC/Index")]
         public async Task<IActionResult> Index(GCFiltroviewModel filtro)
         {
-           
-          
-         
+
+
+
             filtro.TipoBeneficio = await _repositoriTB.ObtenerTipoBeneficioSelectListAsync(filtro.IDBeneficio);
             filtro.TipoDoc = await _repositorioTPC.ObtenerTipoCorrespondenciaSelectListAsync(filtro.IDTipoDocto);
             filtro.Estado = await _repositorioEstadoCorrespondecia.ObtenerEstadoSelectListAsync(filtro.IDEstado);
@@ -53,20 +53,23 @@ namespace AQUA_CORE.Controllers.GC
         new("Pendiente", "Pendiente")
     };
 
-                var todas = await _repositorioCorrespondencia.FiltrarCorrespondencia(filtro);
+            var todas = await _repositorioCorrespondencia.FiltrarCorrespondencia(filtro);
 
-                int totalRegistros = todas.Count();
-                filtro.TotalPaginas = (int)Math.Ceiling((double)totalRegistros / filtro.RegistrosPorPagina);
+            int totalRegistros = todas.Count();
+            filtro.TotalPaginas = (int)Math.Ceiling((double)totalRegistros / filtro.RegistrosPorPagina);
 
-                filtro.Correspondencia = todas
-                    .Skip((filtro.PaginaActual - 1) * filtro.RegistrosPorPagina)
-                    .Take(filtro.RegistrosPorPagina);
+            filtro.Correspondencia = todas
+                .Skip((filtro.PaginaActual - 1) * filtro.RegistrosPorPagina)
+                .Take(filtro.RegistrosPorPagina);
 
-                return View(filtro);
-            }
+            // 👇 Agregar esta línea sin afectar lo demás
+            ViewBag.ListadoV = await _repositorioCorrespondencia.ObtenerListadoV();
 
-        // GET: Correspondencia/Create
-        public async Task<IActionResult> Create()
+            return View(filtro);
+        }
+
+            // GET: Correspondencia/Create
+            public async Task<IActionResult> Create()
         {
             var TipoDoc = await _repositorioTPC.ObtenerListado();
             ViewBag.TipoDoc = TipoDoc;
@@ -283,14 +286,26 @@ namespace AQUA_CORE.Controllers.GC
         }
 
         [HttpGet]
-        public async Task<IActionResult> ObtenerClasificacionesPorTipo(int idTipoDocto)
+        public async Task<IActionResult> ObtenerTiposPorClasificacion(string clasificacion)
         {
-            var clasificaciones = await _repositorioCorrespondencia.ObtenerClasificacionesPorTipo(idTipoDocto);
+            string inicial = clasificacion switch
+            {
+                "Interna" => "I",
+                "Externa" => "E",
+                "Apoyo" => "A",
+                "Tarjeta informativa" => "A",
+                _ => ""
+            };
 
-            // Retornar como JSON para jQuery
-            return Json(clasificaciones.Select(c => new {
-                valor = c.Clasificacion,
-                texto = c.Clasificacion
+            if (string.IsNullOrEmpty(inicial))
+                return Json(new List<object>());
+
+            var tipos = await _repositorioTPC.ObtenerPorInicialProcedenciaAsync(inicial);
+
+            return Json(tipos.Select(x => new
+            {
+                value = x.IDTipoDocto,
+                text = x.Descripcion
             }));
         }
 

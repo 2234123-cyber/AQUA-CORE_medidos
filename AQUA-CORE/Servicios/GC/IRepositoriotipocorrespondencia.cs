@@ -22,6 +22,7 @@ namespace AQUA_CORE.Servicios
         Task ModificarAsync(tipocorrespondencia obj);
         Task EliminarAsync(int id);
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<tipocorrespondencia> listado, string nombreEmpresa);
+        Task<IEnumerable<tipocorrespondencia>> ObtenerPorInicialProcedenciaAsync(string inicial);
     }
 
     public class RepositorioTipoCorrespondencia : IRepositorioTipoCorrespondencia
@@ -31,6 +32,31 @@ namespace AQUA_CORE.Servicios
         public RepositorioTipoCorrespondencia(IConfiguration configuration)
         {
             connectionString = configuration.GetConnectionString("ConexionMySql");
+        }
+
+        public async Task<IEnumerable<tipocorrespondencia>> ObtenerPorInicialProcedenciaAsync(string inicial)
+        {
+            var lista = new List<tipocorrespondencia>();
+            using var connection = new MySqlConnection(connectionString);
+            await connection.OpenAsync();
+
+            var query = @"SELECT * FROM tipocorrespondencia WHERE LEFT(Procedencia, 1) = @Inicial";
+
+            using var command = new MySqlCommand(query, connection);
+            command.Parameters.AddWithValue("@Inicial", inicial);
+
+            using var reader = await command.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+            {
+                lista.Add(new tipocorrespondencia
+                {
+                    IDTipoDocto = reader.GetInt32("IDTipoDocto"),
+                    Descripcion = reader["Descripcion"].ToString(),
+                    Procedencia = reader["Procedencia"].ToString()
+                });
+            }
+
+            return lista;
         }
 
         public async Task CrearAsync(tipocorrespondencia obj)

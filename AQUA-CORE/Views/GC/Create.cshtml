@@ -212,31 +212,60 @@
 
 <script>
     $(document).ready(function () {
-        $('#IDTipoDocto').change(function () {
-            var tipoDoctoId = $(this).val();
-            if (tipoDoctoId) {
+        $('#Clasificacion').change(function () {
+            const clasificacion = $(this).val();
+            let letra = '';
+
+            if (clasificacion === 'Interna') letra = 'I';
+            else if (clasificacion === 'Externa') letra = 'E';
+            else if (clasificacion === 'Apoyo' || clasificacion === 'Tarjeta informativa') letra = 'A';
+
+            if (letra !== '') {
                 $.ajax({
-                    url: '/GC/ObtenerClasificacionesPorTipo',
+                    url: '/GC/ObtenerTiposPorClasificacion',
                     type: 'GET',
-                    data: { idTipoDocto: tipoDoctoId },
+                    data: { inicial: letra },
                     success: function (data) {
-                        var clasificacionSelect = $('#Clasificacion');
-                        clasificacionSelect.empty();
-                        clasificacionSelect.append('<option value="">Seleccione una clasificación</option>');
-                        $.each(data, function (index, item) {
-                            clasificacionSelect.append('<option value="' + item.valor + '">' + item.texto + '</option>');
+                        var tipoSelect = $('#IDTipoDocto');
+                        tipoSelect.empty();
+                        tipoSelect.append('<option value="">-- Selecciona --</option>');
+                        $.each(data, function (i, item) {
+                            tipoSelect.append('<option value="' + item.value + '">' + item.text + '</option>');
                         });
                     },
-                    error: function (xhr, status, error) {
-                        alert("Error al cargar las clasificaciones: " + xhr.responseText);
+                    error: function () {
+                        alert('Error al cargar tipos de correspondencia.');
                     }
                 });
-            } else {
-                $('#Clasificacion').empty().append('<option value="">Seleccione una clasificación</option>');
             }
         });
     });
 </script>
 
 
+<script>
+    $(document).ready(function () {
+        $('#Clasificacion').change(function () {
+            const clasificacion = $(this).val();
 
+            if (clasificacion) {
+                $.ajax({
+                    url: '/GC/ObtenerTiposPorClasificacion',
+                    type: 'GET',
+                    data: { clasificacion: clasificacion },
+                    success: function (data) {
+                        var tipoSelect = $('#IDTipoDocto');
+                        tipoSelect.empty();
+                        tipoSelect.append('<option value="">-- Selecciona --</option>');
+                        $.each(data, function (i, item) {
+                            tipoSelect.append('<option value="' + item.value + '">' + item.text + '</option>');
+                        });
+                    },
+                    error: function () {
+                        alert('Error al cargar tipos de correspondencia.');
+                    }
+                });
+            }
+        });
+    });
+</script>
