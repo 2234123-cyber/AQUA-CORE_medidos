@@ -18,7 +18,7 @@ namespace AQUA_CORE.Models.GC
 
     public int IDTipoDocto { get; set; }
 
-    public DateTime FechaHora { get; set; }
+    public DateTime? FechaHora { get; set; }
 
     public string EntidadEmisora { get; set; }
 
@@ -68,9 +68,17 @@ namespace AQUA_CORE.Models.GC
         public int? ID { get; set; }
         public int IDBeneficio { get; set; }
         public string Status { get; set; }
+        public string Clasificacion { get; set; }
 
         public int IDEstado { get; set; }
         public int IDTipoDocto { get; set; }
+        public string NoOficio { get; set; }
+
+
+        public DateTime? FechaHora { get; set; }
+
+        public string EntidadEmisora { get; set; }
+
 
 
         public int idDepartamento { get; set; }

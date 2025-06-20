@@ -37,14 +37,10 @@ namespace AQUA_CORE.Controllers.GC
         [HttpGet("GC/Index")]
         public async Task<IActionResult> Index(GCFiltroviewModel filtro)
         {
-
-
-
             filtro.TipoBeneficio = await _repositoriTB.ObtenerTipoBeneficioSelectListAsync(filtro.IDBeneficio);
             filtro.TipoDoc = await _repositorioTPC.ObtenerTipoCorrespondenciaSelectListAsync(filtro.IDTipoDocto);
             filtro.Estado = await _repositorioEstadoCorrespondecia.ObtenerEstadoSelectListAsync(filtro.IDEstado);
             filtro.Departamentos = await _repositorioDepartamento.ObtenerDepartamentosSelectListAsync(filtro.idDepartamento);
-
 
             filtro.Estatus = new List<SelectListItem>
     {
@@ -53,23 +49,18 @@ namespace AQUA_CORE.Controllers.GC
         new("Pendiente", "Pendiente")
     };
 
+            // Obtener todos los resultados filtrados
             var todas = await _repositorioCorrespondencia.FiltrarCorrespondencia(filtro);
 
-            int totalRegistros = todas.Count();
-            filtro.TotalPaginas = (int)Math.Ceiling((double)totalRegistros / filtro.RegistrosPorPagina);
-
-            filtro.Correspondencia = todas
-                .Skip((filtro.PaginaActual - 1) * filtro.RegistrosPorPagina)
-                .Take(filtro.RegistrosPorPagina);
-
-            // 👇 Agregar esta línea sin afectar lo demás
+            // Guardar los resultados filtrados en la vista
+            ViewBag.ListadoV = todas;
             ViewBag.ListadoV = await _repositorioCorrespondencia.ObtenerListadoV();
 
             return View(filtro);
         }
 
-            // GET: Correspondencia/Create
-            public async Task<IActionResult> Create()
+        // GET: Correspondencia/Create
+        public async Task<IActionResult> Create()
         {
             var TipoDoc = await _repositorioTPC.ObtenerListado();
             ViewBag.TipoDoc = TipoDoc;

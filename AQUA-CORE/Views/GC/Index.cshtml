@@ -24,8 +24,8 @@
                 <div class="card-body">
                     <form method="get" asp-action="Index" class="row g-3">
                         <div class="col-md-3">
-                            <label class="form-label fw-bold">Clasificación</label>
-                            <select name="Clasificacion" class="form-select">
+                            <label asp-for="Clasificacion" class="form-label fw-bold">Clasificación</label>
+                            <select asp-for="Clasificacion" class="form-select">
                                 <option value="">Todas</option>
                                 <option value="Externa">Externa</option>
                                 <option value="Interna">Interna</option>
@@ -35,24 +35,25 @@
                         </div>
 
                         <div class="col-md-3">
-                            <label class="form-label fw-bold">No. Oficio</label>
-                            <input type="text" name="NoOficio" class="form-control" placeholder="Ej. OF-1234" />
+                            <label asp-for="NoOficio" class="form-label fw-bold">No. Oficio</label>
+                            <input asp-for="NoOficio" class="form-control" placeholder="Ej. OF-1234" />
                         </div>
 
                         <div class="col-md-3">
-                            <label class="form-label fw-bold">Fecha</label>
-                            <input type="date" name="FechaHora" class="form-control" />
+                            <label asp-for="FechaHora" class="form-label fw-bold">Fecha</label>
+                            <input asp-for="FechaHora" type="date" class="form-control" />
                         </div>
 
                         <div class="col-md-3">
-                            <label class="form-label fw-bold">Entidad Emisora</label>
-                            <input type="text" name="EntidadEmisora" class="form-control" placeholder="Ej. Secretaría de Gobierno" />
+                            <label asp-for="EntidadEmisora" class="form-label fw-bold">Entidad Emisora</label>
+                            <input asp-for="EntidadEmisora" class="form-control" placeholder="Ej. Secretaría de Gobierno" />
                         </div>
 
                         <div class="col-md-3 mt-3">
                             <button type="submit" class="btn btn-primary w-100">Buscar</button>
                         </div>
                     </form>
+
                 </div>
             </div>
 

@@ -232,46 +232,53 @@ namespace AQUA_CORE.Servicios
 
             try
             {
-                using (var connection = new MySqlConnection(connectionString))
+                using var connection = new MySqlConnection(connectionString);
+                await connection.OpenAsync();
+
+                var query = new StringBuilder("SELECT * FROM correspondencia WHERE 1=1");
+
+                if (filtro.ID.HasValue)
+                    query.Append(" AND ID = @ID");
+
+                if (!string.IsNullOrEmpty(filtro.Clasificacion))
+                    query.Append(" AND Clasificacion = @Clasificacion");
+
+                if (!string.IsNullOrEmpty(filtro.NoOficio))
+                    query.Append(" AND NoOficio LIKE @NoOficio");
+
+                if (!string.IsNullOrEmpty(filtro.EntidadEmisora))
+                    query.Append(" AND EntidadEmisora LIKE @EntidadEmisora");
+
+                if (filtro.FechaHora.HasValue)
+                    query.Append(" AND DATE(FechaHora) = @FechaHora");
+
+                if (!string.IsNullOrEmpty(filtro.Status))
+                    query.Append(" AND Status = @Status");
+
+                using var command = new MySqlCommand(query.ToString(), connection);
+
+                if (filtro.ID.HasValue)
+                    command.Parameters.AddWithValue("@ID", filtro.ID);
+
+                if (!string.IsNullOrEmpty(filtro.Clasificacion))
+                    command.Parameters.AddWithValue("@Clasificacion", filtro.Clasificacion);
+
+                if (!string.IsNullOrEmpty(filtro.NoOficio))
+                    command.Parameters.AddWithValue("@NoOficio", $"%{filtro.NoOficio}%");
+
+                if (!string.IsNullOrEmpty(filtro.EntidadEmisora))
+                    command.Parameters.AddWithValue("@EntidadEmisora", $"%{filtro.EntidadEmisora}%");
+
+                if (filtro.FechaHora.HasValue)
+                    command.Parameters.AddWithValue("@FechaHora", filtro.FechaHora.Value.Date);
+
+                if (!string.IsNullOrEmpty(filtro.Status))
+                    command.Parameters.AddWithValue("@Status", filtro.Status);
+
+                using var reader = await command.ExecuteReaderAsync();
+                while (await reader.ReadAsync())
                 {
-                    await connection.OpenAsync();
-
-                    var query = new StringBuilder("SELECT * FROM correspondencia WHERE 1=1");
-
-                    if (filtro.ID.HasValue)
-                        query.Append(" AND ID = @ID");
-
-                   
-
-                    if (!string.IsNullOrEmpty(filtro.Status))
-                        query.Append(" AND Status = @Status");
-
-                    using (var command = new MySqlCommand(query.ToString(), connection))
-                    {
-                        if (filtro.ID.HasValue)
-                            command.Parameters.AddWithValue("@ID", filtro.ID);
-
-
-                        if (!string.IsNullOrEmpty(filtro.Status))
-                            command.Parameters.AddWithValue("@Status", filtro.Status);
-
-                        using (var reader = await command.ExecuteReaderAsync())
-                        {
-                            while (await reader.ReadAsync())
-                            {
-                                var c = new Correspondencia
-                                {
-                                    ID = (int)reader["ID"],
-                                    Asunto = (string)reader["Asunto"],
-                                    FechaHora = (DateTime)reader["FechaHora"],
-                                    Status = reader["Status"]?.ToString(),
-                                    idDepartamento = (int)reader["idDepartamento"]
-                                };
-
-                                listado.Add(c);
-                            }
-                        }
-                    }
+                    listado.Add(MapearCorrespondencia(reader));
                 }
             }
             catch (Exception ex)
