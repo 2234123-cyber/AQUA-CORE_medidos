@@ -24,8 +24,8 @@
                 <div class="card-body">
                     <form method="get" asp-action="Index" class="row g-3">
                         <div class="col-md-3">
-                            <label class="form-label fw-bold">Clasificación</label>
-                            <select name="Clasificacion" class="form-select">
+                            <label asp-for="Clasificacion" class="form-label fw-bold">Clasificación</label>
+                            <select asp-for="Clasificacion" class="form-select">
                                 <option value="">Todas</option>
                                 <option value="Externa">Externa</option>
                                 <option value="Interna">Interna</option>
@@ -33,26 +33,27 @@
                                 <option value="Tarjeta Informativa">Tarjeta Informativa</option>
                             </select>
                         </div>
-                            
+
                         <div class="col-md-3">
-                            <label class="form-label fw-bold">No. Oficio</label>
-                            <input type="text" name="NoOficio" class="form-control" placeholder="Ej. OF-1234" />
+                            <label asp-for="NoOficio" class="form-label fw-bold">No. Oficio</label>
+                            <input asp-for="NoOficio" class="form-control" placeholder="Ej. OF-1234" />
                         </div>
 
                         <div class="col-md-3">
-                            <label class="form-label fw-bold">Fecha</label>
-                            <input type="date" name="FechaHora" class="form-control" />
+                            <label asp-for="FechaHora" class="form-label fw-bold">Fecha</label>
+                            <input asp-for="FechaHora" type="date" class="form-control" />
                         </div>
 
                         <div class="col-md-3">
-                            <label class="form-label fw-bold">Entidad Emisora</label>
-                            <input type="text" name="EntidadEmisora" class="form-control" placeholder="Ej. Secretaría de Gobierno" />
+                            <label asp-for="EntidadEmisora" class="form-label fw-bold">Entidad Emisora</label>
+                            <input asp-for="EntidadEmisora" class="form-control" placeholder="Ej. Secretaría de Gobierno" />
                         </div>
 
                         <div class="col-md-3 mt-3">
                             <button type="submit" class="btn btn-primary w-100">Buscar</button>
                         </div>
                     </form>
+
                 </div>
             </div>
 
@@ -61,8 +62,8 @@
                 <table class="table table-bordered table-hover align-middle text-center">
                     <thead class="table-primary">
                         <tr>
-                            <th>Clasificación</th>
                             <th>No. Oficio</th>
+                            <th>Clasificación</th>
                             <th>Tipo Documento</th>
                             <th>Fecha</th>
                             <th>Entidad Emisora</th>
@@ -82,32 +83,46 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @foreach (var item in Model.Correspondencia)
+                        @if (ViewBag.ListadoV != null)
+                        {
+                            foreach (var item in ViewBag.ListadoV)
+                            {
+                                <tr>
+                                    <td>@item.NoOficio</td>
+                                    <td>@item.Clasificacion</td>
+                                    <td>@item.TipoCorrespondencia</td>
+                                    <td>@item.FechaHora.ToString("dd/MM/yyyy")</td>
+                                    <td>@item.EntidadEmisora</td>
+                                    <td>@item.Asunto</td>
+                                    <td>@item.Telefono</td>
+                                    <td>@item.Observaciones</td>
+                                    <td>@item.Estado</td>
+                                    <td>@item.Area</td>
+                                    <td>@item.NombreDepartamento</td>
+                                    <td>@(item.RecibioApoyo ? "Sí" : "No")</td>
+                                    <td>@item.Beneficio</td>
+                                    <td>@item.PorcentajeBeneficio</td>
+                                    <td>@item.ApoyoEconomicoMonto</td>
+                                    <td>@item.Status</td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(item.Documento))
+                                        {
+                                            <a class="btn btn-sm btn-outline-secondary" target="_blank" href="@item.Ruta">Ver</a>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-1">
+                                            <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-sm btn-info">Detalles</a>
+                                            <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-sm btn-warning">Editar</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
                         {
                             <tr>
-                                <td>@item.Clasificacion</td>
-                                <td>@item.NoOficio</td>
-                                <td>@item.IDTipoDocto</td>
-                                <td>@item.FechaHora.ToString("dd/MM/yyyy")</td>
-                                <td>@item.EntidadEmisora</td>
-                                <td>@item.Asunto</td>
-                                <td>@item.Telefono</td>
-                                <td>@item.Observaciones</td>
-                                <td>@item.IDEstado</td>
-                                <td>@item.Area</td>
-                                <td>@item.idDepartamento</td>
-                                <td>@(item.RecibioApoyo ? "Sí" : "No")</td>
-                                <td>@item.IDBeneficio</td>
-                                <td>@item.PorcentajeBeneficio</td>
-                                <td>@item.ApoyoEconomicoMonto</td>
-                                <td>@item.Status</td>
-                                <td>@item.Documento</td>
-                                <td>
-                                    <div class="d-flex justify-content-center gap-1">
-                                        <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-sm btn-info">Detalles</a>
-                                        <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-sm btn-warning">Editar</a>
-                                    </div>
-                                </td>
+                                <td colspan="18" class="text-center">No se encontraron resultados.</td>
                             </tr>
                         }
                     </tbody>

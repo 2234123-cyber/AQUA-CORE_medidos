@@ -275,8 +275,7 @@ namespace AQUA_CORE.Controllers
                             IDConcepto = detalle.IDConcepto,
                             Cantidad = detalle.Cantidad,
                             Costo = detalle.Costo,
-                            Importe = detalle.Cantidad * detalle.Costo, // Cálculo del importe
-                            Nota = detalle.Nota,
+                                                      Nota = detalle.Nota,
                             Usuario = userId,
                             IDDetExterna = detalle.IDDetOrdenCompra
                         };
@@ -605,6 +604,7 @@ namespace AQUA_CORE.Controllers
                 {
                     return NotFound();
                 }
+                //OBTENER EL DETALLE DE LA RECEPCIO E IR POR EL IDEXTERNA QUE CORRECPONDE A LA OC Y CAMBIAR STATUS A AUTORIZADO DE LA ORDEN Y DE SU DETALLE
 
                 // Aquí se establece si la orden está cancelada o no
                 ViewBag.IsCancelled = recep.Status == "Cancelado";
