@@ -5,6 +5,8 @@ using System.Threading.Tasks;
 using AQUA_CORE.Models.GC;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MySqlConnector;
+using System.Data;
+using AQUA_CORE.Helpers;
 
 namespace AQUA_CORE.Servicios
 {
@@ -30,6 +32,11 @@ namespace AQUA_CORE.Servicios
         Task EditarEventoAsync(Evento evento);
         Task EliminarEventoAsync(int id);
 
+
+        Task<int> ObtenerTotalCorrespondencias();
+
+        // Método para obtener datos de gráfica fecha y estado
+        Task<List<GraficoFechaEstadoVMViewModels>> ObtenerDatosPorFechaYEstadoAsync();
 
     }
 
@@ -361,34 +368,34 @@ namespace AQUA_CORE.Servicios
             {
                 var item = new listadocorrespondencia
                 {
-                    ID = reader.GetInt32("ID"),
-                    Clasificacion = reader["Clasificacion"]?.ToString(),
-                    NoOficio = reader["NoOficio"]?.ToString(),
-                    IDTipoDocto = reader.GetInt32("IDTipoDocto"),
-                    FechaHora = reader.GetDateTime("FechaHora"),
-                    EntidadEmisora = reader["EntidadEmisora"]?.ToString(),
-                    Asunto = reader["Asunto"]?.ToString(),
-                    Telefono = reader["Telefono"]?.ToString(),
-                    SellosCorrespondientes = reader["SellosCorrespondientes"]?.ToString(),
-                    UsuarioFirma = reader["UsuarioFirma"]?.ToString(),
-                    Observaciones = reader["Observaciones"]?.ToString(),
-                    IDEstado = reader.GetInt32("IDEstado"),
-                    Area = reader["Area"]?.ToString(),
-                    idDepartamento = reader.GetInt32("idDepartamento"),
-                    RecibioApoyo = reader.GetBoolean("RecibioApoyo"),
-                    IDBeneficio = reader.GetInt32("IDBeneficio"),
-                    PorcentajeBeneficio = reader.GetInt32("PorcentajeBeneficio"),
-                    ApoyoEconomicoMonto = reader.GetDecimal("ApoyoEconomicoMonto"),
-                    Facebook = reader["Facebook"]?.ToString(),
-                    Twitter = reader["Twitter"]?.ToString(),
-                    OtraRedSocial = reader["OtraRedSocial"]?.ToString(),
-                    Status = reader["Status"]?.ToString(),
-                    Ruta = reader["Ruta"]?.ToString(),
-                    Documento = reader["Documento"]?.ToString(),
-                    TipoCorrespondencia = reader["TipoCorrespondencia"]?.ToString(),
-                    Estado = reader["Estado"]?.ToString(),
-                    Beneficio = reader["Beneficio"]?.ToString(),
-                    NombreDepartamento = reader["NombreDepartamento"]?.ToString()
+                    ID = reader.GetIntOrDefault("ID"),
+                    Clasificacion = reader.GetStringOrEmpty("Clasificacion"),
+                    NoOficio = reader.GetStringOrEmpty("NoOficio"),
+                    IDTipoDocto = reader.GetIntOrDefault("IDTipoDocto"),
+                    FechaHora = reader.GetDateTimeOrDefault("FechaHora"),
+                    EntidadEmisora = reader.GetStringOrEmpty("EntidadEmisora"),
+                    Asunto = reader.GetStringOrEmpty("Asunto"),
+                    Telefono = reader.GetStringOrEmpty("Telefono"),
+                    SellosCorrespondientes = reader.GetStringOrEmpty("SellosCorrespondientes"),
+                    UsuarioFirma = reader.GetStringOrEmpty("UsuarioFirma"),
+                    Observaciones = reader.GetStringOrEmpty("Observaciones"),
+                    IDEstado = reader.GetIntOrDefault("IDEstado"),
+                    Area = reader.GetStringOrEmpty("Area"),
+                    idDepartamento = reader.GetIntOrDefault("idDepartamento"),
+                    RecibioApoyo = reader.GetBoolOrFalse("RecibioApoyo"),
+                    IDBeneficio = reader.GetIntOrDefault("IDBeneficio"),
+                    PorcentajeBeneficio = reader.GetIntOrDefault("PorcentajeBeneficio"),
+                    ApoyoEconomicoMonto = reader.GetDecimalOrDefault("ApoyoEconomicoMonto"),
+                    Facebook = reader.GetStringOrEmpty("Facebook"),
+                    Twitter = reader.GetStringOrEmpty("Twitter"),
+                    OtraRedSocial = reader.GetStringOrEmpty("OtraRedSocial"),
+                    Status = reader.GetStringOrEmpty("Status"),
+                    Ruta = reader.GetStringOrEmpty("Ruta"),
+                    Documento = reader.GetStringOrEmpty("Documento"),
+                    TipoCorrespondencia = reader.GetStringOrEmpty("TipoCorrespondencia"),
+                    Estado = reader.GetStringOrEmpty("Estado"),
+                    Beneficio = reader.GetStringOrEmpty("Beneficio"),
+                    NombreDepartamento = reader.GetStringOrEmpty("NombreDepartamento")
                 };
 
                 lista.Add(item);
@@ -607,6 +614,53 @@ namespace AQUA_CORE.Servicios
 
             await command.ExecuteNonQueryAsync();
         }
+
+        public async Task<int> ObtenerTotalCorrespondencias()
+        {
+            using var conexion = new MySqlConnection(connectionString);
+            await conexion.OpenAsync();
+
+            var comando = new MySqlCommand("SELECT COUNT(*) FROM correspondencia", conexion);
+            var resultado = await comando.ExecuteScalarAsync();
+
+            return Convert.ToInt32(resultado);
+        }
+
+
+        public async Task<List<GraficoFechaEstadoVMViewModels>> ObtenerDatosPorFechaYEstadoAsync()
+        {
+            var lista = new List<GraficoFechaEstadoVMViewModels>();
+
+            using var conexion = new MySqlConnection(connectionString);
+            await conexion.OpenAsync();
+
+            var query = "SELECT Fecha, Estado, Total FROM vw_dashboard_correspondencia ORDER BY Fecha, Estado;";
+
+            using var comando = new MySqlCommand(query, conexion);
+            using var reader = await comando.ExecuteReaderAsync();
+
+            while (await reader.ReadAsync())
+            {
+                DateTime fecha = reader.IsDBNull("Fecha") ? DateTime.MinValue : reader.GetDateTime("Fecha");
+                string estado = reader.IsDBNull("Estado") ? "Sin Estado" : reader.GetString("Estado");
+                int total = reader.IsDBNull("Total") ? 0 : Convert.ToInt32(reader["Total"]);
+
+                lista.Add(new GraficoFechaEstadoVMViewModels
+                {
+                    Fecha = fecha,
+                    Estado = estado,
+                    Total = total
+                });
+            }
+
+            return lista;
+        }
+
+
+
+
+
+
 
 
 
