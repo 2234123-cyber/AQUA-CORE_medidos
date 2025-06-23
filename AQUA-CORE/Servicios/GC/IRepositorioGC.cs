@@ -67,6 +67,7 @@ namespace AQUA_CORE.Servicios
                  @OtraRedSocial, @Status, @Ruta, @Documento)";
 
             using var command = new MySqlCommand(query, connection);
+            command.Parameters.AddWithValue("@ID", c.ID);
             command.Parameters.AddWithValue("@Clasificacion", c.Clasificacion);
             command.Parameters.AddWithValue("@NoOficio", c.NoOficio);
             command.Parameters.AddWithValue("@IDTipoDocto", c.IDTipoDocto);
@@ -74,19 +75,19 @@ namespace AQUA_CORE.Servicios
             command.Parameters.AddWithValue("@EntidadEmisora", c.EntidadEmisora);
             command.Parameters.AddWithValue("@Asunto", c.Asunto);
             command.Parameters.AddWithValue("@Telefono", c.Telefono);
-            command.Parameters.AddWithValue("@SellosCorrespondientes", c.SellosCorrespondientes);
-            command.Parameters.AddWithValue("@UsuarioFirma", c.UsuarioFirma);
-            command.Parameters.AddWithValue("@Observaciones", c.Observaciones);
+            command.Parameters.AddWithValue("@SellosCorrespondientes", (object?)c.SellosCorrespondientes ?? DBNull.Value);
+            command.Parameters.AddWithValue("@UsuarioFirma", (object?)c.UsuarioFirma ?? DBNull.Value);
+            command.Parameters.AddWithValue("@Observaciones", (object?)c.Observaciones ?? DBNull.Value);
             command.Parameters.AddWithValue("@IDEstado", c.IDEstado);
             command.Parameters.AddWithValue("@Area", c.Area);
             command.Parameters.AddWithValue("@idDepartamento", c.idDepartamento);
             command.Parameters.AddWithValue("@RecibioApoyo", c.RecibioApoyo);
             command.Parameters.AddWithValue("@IDBeneficio", c.IDBeneficio);
-            command.Parameters.AddWithValue("@PorcentajeBeneficio", c.PorcentajeBeneficio);
-            command.Parameters.AddWithValue("@ApoyoEconomicoMonto", c.ApoyoEconomicoMonto);
-            command.Parameters.AddWithValue("@Facebook", c.Facebook);
-            command.Parameters.AddWithValue("@Twitter", c.Twitter);
-            command.Parameters.AddWithValue("@OtraRedSocial", c.OtraRedSocial);
+            command.Parameters.AddWithValue("@PorcentajeBeneficio", (object?)c.PorcentajeBeneficio ?? DBNull.Value);
+            command.Parameters.AddWithValue("@ApoyoEconomicoMonto", (object?)c.ApoyoEconomicoMonto ?? DBNull.Value);
+            command.Parameters.AddWithValue("@Facebook", (object?)c.Facebook ?? DBNull.Value);
+            command.Parameters.AddWithValue("@Twitter", (object?)c.Twitter ?? DBNull.Value);
+            command.Parameters.AddWithValue("@OtraRedSocial", (object?)c.OtraRedSocial ?? DBNull.Value);
             command.Parameters.AddWithValue("@Status", c.Status);
             command.Parameters.AddWithValue("@Ruta", c.Ruta);
             command.Parameters.AddWithValue("@Documento", c.Documento);
@@ -176,22 +177,26 @@ namespace AQUA_CORE.Servicios
             command.Parameters.AddWithValue("@EntidadEmisora", c.EntidadEmisora);
             command.Parameters.AddWithValue("@Asunto", c.Asunto);
             command.Parameters.AddWithValue("@Telefono", c.Telefono);
-            command.Parameters.AddWithValue("@SellosCorrespondientes", c.SellosCorrespondientes);
-            command.Parameters.AddWithValue("@UsuarioFirma", c.UsuarioFirma);
-            command.Parameters.AddWithValue("@Observaciones", c.Observaciones);
+            command.Parameters.AddWithValue("@SellosCorrespondientes", (object?)c.SellosCorrespondientes ?? DBNull.Value);
+            command.Parameters.AddWithValue("@UsuarioFirma", (object?)c.UsuarioFirma ?? DBNull.Value);
+            command.Parameters.AddWithValue("@Observaciones", (object?)c.Observaciones ?? DBNull.Value);
             command.Parameters.AddWithValue("@IDEstado", c.IDEstado);
             command.Parameters.AddWithValue("@Area", c.Area);
             command.Parameters.AddWithValue("@idDepartamento", c.idDepartamento);
             command.Parameters.AddWithValue("@RecibioApoyo", c.RecibioApoyo);
             command.Parameters.AddWithValue("@IDBeneficio", c.IDBeneficio);
-            command.Parameters.AddWithValue("@PorcentajeBeneficio", c.PorcentajeBeneficio);
-            command.Parameters.AddWithValue("@ApoyoEconomicoMonto", c.ApoyoEconomicoMonto);
-            command.Parameters.AddWithValue("@Facebook", c.Facebook);
-            command.Parameters.AddWithValue("@Twitter", c.Twitter);
-            command.Parameters.AddWithValue("@OtraRedSocial", c.OtraRedSocial);
+            command.Parameters.AddWithValue("@PorcentajeBeneficio", (object?)c.PorcentajeBeneficio ?? DBNull.Value);
+            command.Parameters.AddWithValue("@ApoyoEconomicoMonto", (object?)c.ApoyoEconomicoMonto ?? DBNull.Value);
+            command.Parameters.AddWithValue("@Facebook", (object?)c.Facebook ?? DBNull.Value);
+            command.Parameters.AddWithValue("@Twitter", (object?)c.Twitter ?? DBNull.Value);
+            command.Parameters.AddWithValue("@OtraRedSocial", (object?)c.OtraRedSocial ?? DBNull.Value);
             command.Parameters.AddWithValue("@Status", c.Status);
             command.Parameters.AddWithValue("@Ruta", c.Ruta);
             command.Parameters.AddWithValue("@Documento", c.Documento);
+        
+            
+           
+
 
             await command.ExecuteNonQueryAsync();
         }
@@ -228,7 +233,10 @@ namespace AQUA_CORE.Servicios
                 Area = reader["Area"].ToString(),
                 idDepartamento = (int)reader["idDepartamento"],
                 RecibioApoyo = Convert.ToBoolean(reader["RecibioApoyo"]), // Corregido aquí
-                IDBeneficio = Convert.ToInt32(reader["IDBeneficio"]) // Corregido aquí
+                IDBeneficio = Convert.ToInt32(reader["IDBeneficio"]), // Corregido aquí
+                ApoyoEconomicoMonto = reader["ApoyoEconomicoMonto"] != DBNull.Value ? Convert.ToDecimal(reader["ApoyoEconomicoMonto"]) : 0,
+                PorcentajeBeneficio = reader["PorcentajeBeneficio"] != DBNull.Value ? Convert.ToString(reader["PorcentajeBeneficio"]) : null
+
             };
         }
 
@@ -396,7 +404,36 @@ namespace AQUA_CORE.Servicios
                     Estado = reader.GetStringOrEmpty("Estado"),
                     Beneficio = reader.GetStringOrEmpty("Beneficio"),
                     NombreDepartamento = reader.GetStringOrEmpty("NombreDepartamento")
+                    ID = reader["ID"] != DBNull.Value ? Convert.ToInt32(reader["ID"]) : 0,
+                    Clasificacion = reader["Clasificacion"]?.ToString(),
+                    NoOficio = reader["NoOficio"]?.ToString(),
+                    IDTipoDocto = reader["IDTipoDocto"] != DBNull.Value ? Convert.ToInt32(reader["IDTipoDocto"]) : 0,
+                    FechaHora = reader["FechaHora"] != DBNull.Value ? Convert.ToDateTime(reader["FechaHora"]) : DateTime.MinValue,
+                    EntidadEmisora = reader["EntidadEmisora"]?.ToString(),
+                    Asunto = reader["Asunto"]?.ToString(),
+                    Telefono = reader["Telefono"]?.ToString(),
+                    SellosCorrespondientes = reader["SellosCorrespondientes"]?.ToString(),
+                    UsuarioFirma = reader["UsuarioFirma"]?.ToString(),
+                    Observaciones = reader["Observaciones"]?.ToString(),
+                    IDEstado = reader["IDEstado"] != DBNull.Value ? Convert.ToInt32(reader["IDEstado"]) : 0,
+                    Area = reader["Area"]?.ToString(),
+                    idDepartamento = reader["idDepartamento"] != DBNull.Value ? Convert.ToInt32(reader["idDepartamento"]) : 0,
+                    RecibioApoyo = reader["RecibioApoyo"] != DBNull.Value ? Convert.ToBoolean(reader["RecibioApoyo"]) : false,
+                    IDBeneficio = reader["IDBeneficio"] != DBNull.Value ? Convert.ToInt32(reader["IDBeneficio"]) : 0,
+                    PorcentajeBeneficio = reader["PorcentajeBeneficio"] != DBNull.Value ? Convert.ToInt32(reader["PorcentajeBeneficio"]) : 0,
+                    ApoyoEconomicoMonto = reader["ApoyoEconomicoMonto"] != DBNull.Value ? Convert.ToDecimal(reader["ApoyoEconomicoMonto"]) : 0m,
+                    Facebook = reader["Facebook"]?.ToString(),
+                    Twitter = reader["Twitter"]?.ToString(),
+                    OtraRedSocial = reader["OtraRedSocial"]?.ToString(),
+                    Status = reader["Status"]?.ToString(),
+                    Ruta = reader["Ruta"]?.ToString(),
+                    Documento = reader["Documento"]?.ToString(),
+                    TipoCorrespondencia = reader["TipoCorrespondencia"]?.ToString(),
+                    Estado = reader["Estado"]?.ToString(),
+                    Beneficio = reader["Beneficio"]?.ToString(),
+                    NombreDepartamento = reader["NombreDepartamento"]?.ToString()
                 };
+
 
                 lista.Add(item);
             }
@@ -512,6 +549,8 @@ namespace AQUA_CORE.Servicios
                     Observacion2 = reader["Observacion2"]?.ToString(),
                     Ruta = reader["Ruta"]?.ToString(),
                     Documento = reader["Documento"]?.ToString()
+                   
+
                 };
             }
 
@@ -553,6 +592,7 @@ namespace AQUA_CORE.Servicios
             command.Parameters.AddWithValue("@Observacion2", evento.Observacion2 ?? "");
             command.Parameters.AddWithValue("@Ruta", evento.Ruta ?? "");
             command.Parameters.AddWithValue("@Documento", evento.Documento ?? "");
+
 
             await command.ExecuteNonQueryAsync();
         }

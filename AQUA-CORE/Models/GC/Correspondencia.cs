@@ -26,11 +26,11 @@ namespace AQUA_CORE.Models.GC
 
     public string Telefono { get; set; }
 
-     public string SellosCorrespondientes { get; set; }
+     public string? SellosCorrespondientes { get; set; }
 
-        public string UsuarioFirma { get; set; }
+        public string? UsuarioFirma { get; set; }
 
-        public string Observaciones { get; set; }
+        public string? Observaciones { get; set; }
 
         public int IDEstado { get; set; }
 
@@ -42,15 +42,15 @@ namespace AQUA_CORE.Models.GC
 
         public int IDBeneficio { get; set; }
 
-        public string PorcentajeBeneficio { get; set; }
+        public string? PorcentajeBeneficio { get; set; }
 
-        public decimal ApoyoEconomicoMonto { get; set; }
+        public decimal? ApoyoEconomicoMonto { get; set; }
 
-        public string Facebook { get; set; }
+        public string? Facebook { get; set; }
 
-        public string Twitter { get; set; }
+        public string? Twitter { get; set; }
 
-        public string OtraRedSocial { get; set; }
+        public string? OtraRedSocial { get; set; }
 
         public string Status { get; set; }
 
