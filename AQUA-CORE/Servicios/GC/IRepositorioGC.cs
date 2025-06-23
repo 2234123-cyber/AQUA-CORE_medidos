@@ -522,7 +522,6 @@ namespace AQUA_CORE.Servicios
             return null;
         }
 
-        // En RepositorioGC.cs
         public async Task CrearEventoAsync(Evento evento)
         {
             using var connection = new MySqlConnection(connectionString);
@@ -536,28 +535,28 @@ namespace AQUA_CORE.Servicios
          @Titulo, @Tema, @IDDepartamento, @Responsable, @NoPersonas, @ParticipacionAbierta, @PublicoObjetivo, @Observacion1, @Observacion2, @Ruta, @Documento)";
 
             using var command = new MySqlCommand(query, connection);
-            command.Parameters.AddWithValue("@TipoEvento", evento.TipoEvento);
-            command.Parameters.AddWithValue("@Estatus", evento.Estatus);
+            command.Parameters.AddWithValue("@TipoEvento", evento.TipoEvento ?? "");
+            command.Parameters.AddWithValue("@Estatus", evento.Estatus ?? "");
             command.Parameters.AddWithValue("@EsVirtual", evento.EsVirtual);
-            command.Parameters.AddWithValue("@EnlaceVirtual", evento.EnlaceVirtual);
+            command.Parameters.AddWithValue("@EnlaceVirtual", evento.EnlaceVirtual ?? "");
             command.Parameters.AddWithValue("@DuracionMinutos", evento.DuracionMinutos);
             command.Parameters.AddWithValue("@Creadopor", evento.Creadopor ?? "Sistema");
             command.Parameters.AddWithValue("@FechaRegistro", evento.FechaRegistro);
             command.Parameters.AddWithValue("@HoraI", evento.HoraI);
             command.Parameters.AddWithValue("@HoraF", evento.HoraF);
-            command.Parameters.AddWithValue("@Lugar", evento.Lugar);
-            command.Parameters.AddWithValue("@UbicacionDetallada", evento.UbicacionDetallada);
-            command.Parameters.AddWithValue("@Titulo", evento.Titulo);
-            command.Parameters.AddWithValue("@Tema", evento.Tema);
+            command.Parameters.AddWithValue("@Lugar", evento.Lugar ?? "");
+            command.Parameters.AddWithValue("@UbicacionDetallada", evento.UbicacionDetallada ?? "");
+            command.Parameters.AddWithValue("@Titulo", evento.Titulo ?? "");
+            command.Parameters.AddWithValue("@Tema", evento.Tema ?? "");
             command.Parameters.AddWithValue("@IDDepartamento", evento.IDDepartamento);
-            command.Parameters.AddWithValue("@Responsable", evento.Responsable);
+            command.Parameters.AddWithValue("@Responsable", evento.Responsable ?? "");
             command.Parameters.AddWithValue("@NoPersonas", evento.NoPersonas);
             command.Parameters.AddWithValue("@ParticipacionAbierta", evento.ParticipacionAbierta);
-            command.Parameters.AddWithValue("@PublicoObjetivo", evento.PublicoObjetivo);
-            command.Parameters.AddWithValue("@Observacion1", evento.Observacion1);
-            command.Parameters.AddWithValue("@Observacion2", evento.Observacion2);
-            command.Parameters.AddWithValue("@Ruta", evento.Ruta);
-            command.Parameters.AddWithValue("@Documento", evento.Documento);
+            command.Parameters.AddWithValue("@PublicoObjetivo", evento.PublicoObjetivo ?? "");
+            command.Parameters.AddWithValue("@Observacion1", evento.Observacion1 ?? "");
+            command.Parameters.AddWithValue("@Observacion2", evento.Observacion2 ?? "");
+            command.Parameters.AddWithValue("@Ruta", evento.Ruta ?? "");
+            command.Parameters.AddWithValue("@Documento", evento.Documento ?? "");
 
 
             await command.ExecuteNonQueryAsync();

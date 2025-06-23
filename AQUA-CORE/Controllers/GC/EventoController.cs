@@ -32,84 +32,113 @@ namespace AQUA_CORE.Controllers.GC
         }
 
         // GET: Evento/Create
-        // GET: Evento/Create
         [HttpGet]
         public IActionResult Create()
         {
-            return View();
+            return View(new Evento { FechaRegistro = DateTime.Now });
         }
 
-        // POST: Evento/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Evento evento, List<IFormFile> archivos)
         {
-            if (!ModelState.IsValid)
+            try
             {
-                TempData["Error"] = "Hay errores en el formulario.";
+                // Carpeta física donde se guardarán los archivos
+                string rutaBase = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Documentos", "Eventos");
+
+                if (!Directory.Exists(rutaBase))
+                    Directory.CreateDirectory(rutaBase);
+
+                List<string> nombresArchivos = new();
+
+                foreach (var archivo in archivos)
+                {
+                    if (archivo.Length > 0)
+                    {
+                        string nombreArchivo = Path.GetFileName(archivo.FileName);
+                        string rutaCompleta = Path.Combine(rutaBase, nombreArchivo);
+
+                        using var stream = new FileStream(rutaCompleta, FileMode.Create);
+                        await archivo.CopyToAsync(stream);
+
+                        nombresArchivos.Add(nombreArchivo);
+                    }
+                }
+
+                evento.Documento = string.Join(";", nombresArchivos);
+                evento.Ruta = "/Documentos/Eventos/" + string.Join(";/Documentos/Eventos/", nombresArchivos);
+                evento.FechaRegistro = DateTime.Now;
+                evento.Creadopor ??= "Sistema";
+
+                await repositorio.CrearEventoAsync(evento);
+
+                TempData["Success"] = "El evento se registró correctamente.";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "Error al guardar el evento: " + ex.Message;
                 return View(evento);
             }
-
-            string rutaBase = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Documentos", "Eventos");
-            if (!Directory.Exists(rutaBase))
-                Directory.CreateDirectory(rutaBase);
-
-            List<string> nombresArchivos = new();
-
-            foreach (var archivo in archivos)
-            {
-                if (archivo.Length > 0)
-                {
-                    string nombreArchivo = Path.GetFileName(archivo.FileName);
-                    string rutaCompleta = Path.Combine(rutaBase, nombreArchivo);
-
-                    using var stream = new FileStream(rutaCompleta, FileMode.Create);
-                    await archivo.CopyToAsync(stream);
-
-                    nombresArchivos.Add(nombreArchivo);
-                }
-            }
-
-            evento.Documento = string.Join(";", nombresArchivos);
-            evento.Ruta = "/Documentos/Eventos/" + string.Join(";/Documentos/Eventos/", nombresArchivos);
-            evento.FechaRegistro = DateTime.Now;
-            evento.Creadopor ??= "Sistema";
-
-            await repositorio.CrearEventoAsync(evento);
-
-            TempData["Success"] = "Evento creado correctamente.";
-            return RedirectToAction(nameof(Index));
         }
 
 
 
 
 
-        // GET: Evento/Edit/5
-        public async Task<IActionResult> Edit(int id)
-        {
-            var evento = await repositorio.ObtenerEventoPorIdAsync(id);
-            if (evento == null)
-            {
-                return NotFound();
-            }
-            return View(evento);
-        }
-
-        // POST: Evento/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Evento evento)
+        public async Task<IActionResult> Edit(int id, Evento evento, List<IFormFile> archivos)
         {
             if (id != evento.IDEv)
                 return BadRequest();
 
-            if (!ModelState.IsValid)
-                return View(evento);
+            try
+            {
+                string rutaBase = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Documentos", "Eventos");
+                if (!Directory.Exists(rutaBase))
+                    Directory.CreateDirectory(rutaBase);
 
-            await repositorio.EditarEventoAsync(evento);
-            return RedirectToAction(nameof(Index));
+                List<string> nuevosArchivos = new();
+
+                foreach (var archivo in archivos)
+                {
+                    if (archivo.Length > 0)
+                    {
+                        string nombreArchivo = Path.GetFileName(archivo.FileName);
+                        string rutaCompleta = Path.Combine(rutaBase, nombreArchivo);
+
+                        using var stream = new FileStream(rutaCompleta, FileMode.Create);
+                        await archivo.CopyToAsync(stream);
+
+                        nuevosArchivos.Add(nombreArchivo);
+                    }
+                }
+
+                if (nuevosArchivos.Any())
+                {
+                    evento.Documento = string.IsNullOrEmpty(evento.Documento)
+                        ? string.Join(";", nuevosArchivos)
+                        : $"{evento.Documento};{string.Join(";", nuevosArchivos)}";
+
+                    evento.Ruta = string.IsNullOrEmpty(evento.Ruta)
+                        ? "/Documentos/Eventos/" + string.Join(";/Documentos/Eventos/", nuevosArchivos)
+                        : $"{evento.Ruta};/Documentos/Eventos/{string.Join(";/Documentos/Eventos/", nuevosArchivos)}";
+                }
+
+                await repositorio.EditarEventoAsync(evento);
+                TempData["Success"] = "El evento fue actualizado correctamente.";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "Error al editar el evento: " + ex.Message;
+                return View(evento);
+            }
         }
+
+
 
         // GET: Evento/Delete/5
         public async Task<IActionResult> Delete(int id)

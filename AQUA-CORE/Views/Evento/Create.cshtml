@@ -1,120 +1,127 @@
 ﻿@model AQUA_CORE.Models.GC.Evento
-
 @{
     ViewData["Title"] = "Nuevo Evento";
     Layout = "~/Views/Shared/_LayoutGC.cshtml";
 }
 
-<div class="container mt-4">
-    <div class="card shadow p-4 rounded-4 border-0">
-        <h4 class="mb-4 text-primary">Registrar Nuevo Evento</h4>
+<div class="container mt-5">
+    <div class="card shadow rounded-4 border-0 p-4">
+        <h3 class="text-primary mb-4"><i class="fas fa-calendar-plus"></i> Nuevo Evento</h3>
 
         @if (TempData["Error"] != null)
         {
-            <div class="alert alert-danger">@TempData["Error"]</div>
+            <div class="alert alert-danger">@Html.Raw(TempData["Error"])</div>
+        }
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
         }
 
-        <form asp-action="Create" enctype="multipart/form-data" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-            <div class="row">
-                @* Campos principales *@
-                <div class="col-md-4 mb-3">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="FechaRegistro" />
+
+            <div class="row g-3">
+                <div class="col-md-6">
                     <label asp-for="Titulo" class="form-label"></label>
                     <input asp-for="Titulo" class="form-control" />
-                    <span asp-validation-for="Titulo" class="text-danger"></span>
-                </div>
-                <div class="col-md-4 mb-3">
-                    <label asp-for="TipoEvento" class="form-label"></label>
-                    <input asp-for="TipoEvento" class="form-control" />
-                    <span asp-validation-for="TipoEvento" class="text-danger"></span>
-                </div>
-                <div class="col-md-4 mb-3">
-                    <label asp-for="Tema" class="form-label"></label>
-                    <input asp-for="Tema" class="form-control" />
-                    <span asp-validation-for="Tema" class="text-danger"></span>
                 </div>
 
-                @* Departamento y otros *@
-                <div class="col-md-3 mb-3">
+                <div class="col-md-6">
+                    <label asp-for="TipoEvento" class="form-label"></label>
+                    <input asp-for="TipoEvento" class="form-control" />
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Tema" class="form-label"></label>
+                    <input asp-for="Tema" class="form-control" />
+                </div>
+
+                <div class="col-md-3">
                     <label asp-for="IDDepartamento" class="form-label"></label>
                     <input asp-for="IDDepartamento" class="form-control" />
                 </div>
-                <div class="col-md-3 mb-3">
+
+                <div class="col-md-3">
                     <label asp-for="Responsable" class="form-label"></label>
                     <input asp-for="Responsable" class="form-control" />
                 </div>
-                <div class="col-md-3 mb-3">
-                    <label asp-for="NoPersonas" class="form-label"></label>
-                    <input asp-for="NoPersonas" class="form-control" type="number" />
-                </div>
-                <div class="col-md-3 mb-3 form-check form-switch">
-                    <input asp-for="ParticipacionAbierta" class="form-check-input" type="checkbox" />
-                    <label asp-for="ParticipacionAbierta" class="form-check-label ms-2"></label>
-                </div>
 
-                @* Ubicación y tiempo *@
-                <div class="col-md-4 mb-3">
-                    <label asp-for="Lugar" class="form-label"></label>
-                    <input asp-for="Lugar" class="form-control" />
-                </div>
-                <div class="col-md-4 mb-3">
-                    <label asp-for="UbicacionDetallada" class="form-label"></label>
-                    <textarea asp-for="UbicacionDetallada" class="form-control"></textarea>
-                </div>
-                <div class="col-md-2 mb-3">
+                <div class="col-md-3">
                     <label asp-for="HoraI" class="form-label"></label>
-                    <input asp-for="HoraI" class="form-control" type="time" />
+                    <input asp-for="HoraI" type="time" class="form-control" />
                 </div>
-                <div class="col-md-2 mb-3">
+
+                <div class="col-md-3">
                     <label asp-for="HoraF" class="form-label"></label>
-                    <input asp-for="HoraF" class="form-control" type="time" />
+                    <input asp-for="HoraF" type="time" class="form-control" />
                 </div>
 
-                @* Virtualidad *@
-                <div class="col-md-3 mb-3 form-check form-switch">
-                    <input asp-for="EsVirtual" class="form-check-input" type="checkbox" />
-                    <label asp-for="EsVirtual" class="form-check-label ms-2"></label>
-                </div>
-                <div class="col-md-9 mb-3">
-                    <label asp-for="EnlaceVirtual" class="form-label"></label>
-                    <input asp-for="EnlaceVirtual" class="form-control" />
-                </div>
-
-                @* Otros *@
-                <div class="col-md-6 mb-3">
-                    <label asp-for="PublicoObjetivo" class="form-label"></label>
-                    <input asp-for="PublicoObjetivo" class="form-control" />
-                </div>
-                <div class="col-md-3 mb-3">
+                <div class="col-md-3">
                     <label asp-for="DuracionMinutos" class="form-label"></label>
-                    <input asp-for="DuracionMinutos" class="form-control" type="number" />
+                    <input asp-for="DuracionMinutos" type="number" class="form-control" />
                 </div>
-                <div class="col-md-3 mb-3">
+
+                <div class="col-md-3">
+                    <label asp-for="NoPersonas" class="form-label"></label>
+                    <input asp-for="NoPersonas" type="number" class="form-control" />
+                </div>
+
+                <div class="col-md-3">
                     <label asp-for="Estatus" class="form-label"></label>
                     <input asp-for="Estatus" class="form-control" />
                 </div>
 
-                <div class="col-md-6 mb-3">
-                    <label asp-for="Observacion1" class="form-label"></label>
-                    <textarea asp-for="Observacion1" class="form-control"></textarea>
-                </div>
-                <div class="col-md-6 mb-3">
-                    <label asp-for="Observacion2" class="form-label"></label>
-                    <textarea asp-for="Observacion2" class="form-control"></textarea>
+                <div class="col-md-3 form-check form-switch d-flex align-items-center mt-4">
+                    <input asp-for="ParticipacionAbierta" class="form-check-input me-2" type="checkbox" />
+                    <label asp-for="ParticipacionAbierta" class="form-check-label"></label>
                 </div>
 
-                @* Archivos *@
-                <div class="col-md-12 mb-4">
-                    <label class="form-label">Cargar documentos (múltiples):</label>
+                <div class="col-md-12">
+                    <label asp-for="Lugar" class="form-label"></label>
+                    <input asp-for="Lugar" class="form-control" />
+                </div>
+
+                <div class="col-md-12">
+                    <label asp-for="UbicacionDetallada" class="form-label"></label>
+                    <textarea asp-for="UbicacionDetallada" class="form-control" rows="2"></textarea>
+                </div>
+
+                <div class="col-md-12 form-check form-switch d-flex align-items-center mt-3">
+                    <input asp-for="EsVirtual" class="form-check-input me-2" type="checkbox" />
+                    <label asp-for="EsVirtual" class="form-check-label"></label>
+                </div>
+
+                <div class="col-md-12">
+                    <label asp-for="EnlaceVirtual" class="form-label"></label>
+                    <input asp-for="EnlaceVirtual" class="form-control" />
+                </div>
+
+                <div class="col-md-12">
+                    <label asp-for="PublicoObjetivo" class="form-label"></label>
+                    <input asp-for="PublicoObjetivo" class="form-control" />
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Observacion1" class="form-label"></label>
+                    <textarea asp-for="Observacion1" class="form-control" rows="2"></textarea>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Observacion2" class="form-label"></label>
+                    <textarea asp-for="Observacion2" class="form-control" rows="2"></textarea>
+                </div>
+
+                <div class="col-md-12">
+                    <label class="form-label">Subir Archivos (múltiples)</label>
                     <input type="file" name="archivos" multiple class="form-control" />
                 </div>
             </div>
 
-            <div class="text-end">
-                <button type="submit" class="btn btn-success me-2">
-                    <i class="fas fa-save"></i> Guardar
+            <div class="text-end mt-4">
+                <button type="submit" class="btn btn-success px-4">
+                    <i class="fas fa-save"></i> Guardar Evento
                 </button>
-                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                <a asp-action="Index" class="btn btn-secondary ms-2">Cancelar</a>
             </div>
         </form>
     </div>
