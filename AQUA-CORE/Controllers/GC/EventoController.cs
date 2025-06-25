@@ -86,6 +86,17 @@ namespace AQUA_CORE.Controllers.GC
 
 
 
+        // GET: Evento/Edit/5
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id)
+        {
+            var evento = await repositorio.ObtenerEventoPorIdAsync(id);
+            if (evento == null)
+            {
+                return NotFound();
+            }
+            return View(evento);
+        }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -137,7 +148,6 @@ namespace AQUA_CORE.Controllers.GC
                 return View(evento);
             }
         }
-
 
 
         // GET: Evento/Delete/5

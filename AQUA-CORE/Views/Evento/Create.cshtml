@@ -1,4 +1,5 @@
 ﻿@model AQUA_CORE.Models.GC.Evento
+
 @{
     ViewData["Title"] = "Nuevo Evento";
     Layout = "~/Views/Shared/_LayoutGC.cshtml";
@@ -22,52 +23,52 @@
 
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label asp-for="Titulo" class="form-label"></label>
+                    <label asp-for="Titulo" class="form-label fw-bold"></label>
                     <input asp-for="Titulo" class="form-control" />
                 </div>
 
                 <div class="col-md-6">
-                    <label asp-for="TipoEvento" class="form-label"></label>
+                    <label asp-for="TipoEvento" class="form-label fw-bold"></label>
                     <input asp-for="TipoEvento" class="form-control" />
                 </div>
 
                 <div class="col-md-6">
-                    <label asp-for="Tema" class="form-label"></label>
+                    <label asp-for="Tema" class="form-label fw-bold"></label>
                     <input asp-for="Tema" class="form-control" />
                 </div>
 
-                <div class="col-md-3">
-                    <label asp-for="IDDepartamento" class="form-label"></label>
-                    <input asp-for="IDDepartamento" class="form-control" />
+                <div class="col-md-6">
+                    <label asp-for="IDDepartamento" class="form-label fw-bold">Departamento</label>
+                    <input asp-for="IDDepartamento" class="form-control" placeholder="Ej. Departamento de Agua" />
                 </div>
 
-                <div class="col-md-3">
-                    <label asp-for="Responsable" class="form-label"></label>
+                <div class="col-md-6">
+                    <label asp-for="Responsable" class="form-label fw-bold"></label>
                     <input asp-for="Responsable" class="form-control" />
                 </div>
 
                 <div class="col-md-3">
-                    <label asp-for="HoraI" class="form-label"></label>
+                    <label asp-for="HoraI" class="form-label fw-bold"></label>
                     <input asp-for="HoraI" type="time" class="form-control" />
                 </div>
 
                 <div class="col-md-3">
-                    <label asp-for="HoraF" class="form-label"></label>
+                    <label asp-for="HoraF" class="form-label fw-bold"></label>
                     <input asp-for="HoraF" type="time" class="form-control" />
                 </div>
 
                 <div class="col-md-3">
-                    <label asp-for="DuracionMinutos" class="form-label"></label>
+                    <label asp-for="DuracionMinutos" class="form-label fw-bold"></label>
                     <input asp-for="DuracionMinutos" type="number" class="form-control" />
                 </div>
 
                 <div class="col-md-3">
-                    <label asp-for="NoPersonas" class="form-label"></label>
+                    <label asp-for="NoPersonas" class="form-label fw-bold"></label>
                     <input asp-for="NoPersonas" type="number" class="form-control" />
                 </div>
 
                 <div class="col-md-3">
-                    <label asp-for="Estatus" class="form-label"></label>
+                    <label asp-for="Estatus" class="form-label fw-bold"></label>
                     <input asp-for="Estatus" class="form-control" />
                 </div>
 
@@ -77,12 +78,12 @@
                 </div>
 
                 <div class="col-md-12">
-                    <label asp-for="Lugar" class="form-label"></label>
+                    <label asp-for="Lugar" class="form-label fw-bold"></label>
                     <input asp-for="Lugar" class="form-control" />
                 </div>
 
                 <div class="col-md-12">
-                    <label asp-for="UbicacionDetallada" class="form-label"></label>
+                    <label asp-for="UbicacionDetallada" class="form-label fw-bold"></label>
                     <textarea asp-for="UbicacionDetallada" class="form-control" rows="2"></textarea>
                 </div>
 
@@ -92,27 +93,27 @@
                 </div>
 
                 <div class="col-md-12">
-                    <label asp-for="EnlaceVirtual" class="form-label"></label>
+                    <label asp-for="EnlaceVirtual" class="form-label fw-bold"></label>
                     <input asp-for="EnlaceVirtual" class="form-control" />
                 </div>
 
                 <div class="col-md-12">
-                    <label asp-for="PublicoObjetivo" class="form-label"></label>
+                    <label asp-for="PublicoObjetivo" class="form-label fw-bold"></label>
                     <input asp-for="PublicoObjetivo" class="form-control" />
                 </div>
 
                 <div class="col-md-6">
-                    <label asp-for="Observacion1" class="form-label"></label>
+                    <label asp-for="Observacion1" class="form-label fw-bold"></label>
                     <textarea asp-for="Observacion1" class="form-control" rows="2"></textarea>
                 </div>
 
                 <div class="col-md-6">
-                    <label asp-for="Observacion2" class="form-label"></label>
+                    <label asp-for="Observacion2" class="form-label fw-bold"></label>
                     <textarea asp-for="Observacion2" class="form-control" rows="2"></textarea>
                 </div>
 
                 <div class="col-md-12">
-                    <label class="form-label">Subir Archivos (múltiples)</label>
+                    <label class="form-label fw-bold">Subir Archivos (múltiples)</label>
                     <input type="file" name="archivos" multiple class="form-control" />
                 </div>
             </div>

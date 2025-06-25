@@ -6,79 +6,105 @@
 }
 
 <div class="container mt-5">
-    <div class="card shadow-lg rounded-4">
-        <div class="card-header bg-warning text-dark">
-            <h4><i class="fas fa-edit"></i> Editar Evento</h4>
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-warning text-dark rounded-top-4">
+            <h4 class="mb-0"><i class="fas fa-edit me-2"></i>Editar Evento</h4>
         </div>
+
         <div class="card-body">
-            <form asp-action="Edit" method="post" enctype="multipart/form-data">
-                @* Campo oculto para el ID *@
+            <form asp-action="Edit" asp-route-id="@Model.IDEv" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+
+                
                 <input type="hidden" asp-for="IDEv" />
+                <input type="hidden" asp-for="FechaRegistro" />
+                <input type="hidden" asp-for="Creadopor" />
+                <input type="hidden" asp-for="Documento" />
+                <input type="hidden" asp-for="Ruta" />
 
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label asp-for="Titulo" class="form-label">Título</label>
+                        <label asp-for="Titulo" class="form-label fw-bold"></label>
                         <input asp-for="Titulo" class="form-control" />
+                        <span asp-validation-for="Titulo" class="text-danger"></span>
                     </div>
 
                     <div class="col-md-6">
-                        <label asp-for="Tema" class="form-label">Tema</label>
+                        <label asp-for="Tema" class="form-label fw-bold"></label>
                         <input asp-for="Tema" class="form-control" />
+                        <span asp-validation-for="Tema" class="text-danger"></span>
                     </div>
 
                     <div class="col-md-6">
-                        <label asp-for="IDDepartamento" class="form-label">Departamento</label>
+                        <label asp-for="HoraI" class="form-label fw-bold">Hora Inicio</label>
+                        <input asp-for="HoraI" type="time" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="HoraF" class="form-label fw-bold">Hora Fin</label>
+                        <input asp-for="HoraF" type="time" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Lugar" class="form-label fw-bold"></label>
+                        <input asp-for="Lugar" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="IDDepartamento" class="form-label fw-bold">Departamento</label>
                         <input asp-for="IDDepartamento" class="form-control" />
                     </div>
 
                     <div class="col-md-6">
-                        <label asp-for="Responsable" class="form-label">Responsable</label>
+                        <label asp-for="Responsable" class="form-label fw-bold"></label>
                         <input asp-for="Responsable" class="form-control" />
                     </div>
 
                     <div class="col-md-6">
-                        <label asp-for="Lugar" class="form-label">Lugar</label>
-                        <input asp-for="Lugar" class="form-control" />
-                    </div>
-
-                    <div class="col-md-3">
-                        <label asp-for="HoraI" class="form-label">Hora Inicio</label>
-                        <input asp-for="HoraI" type="time" class="form-control" />
-                    </div>
-
-                    <div class="col-md-3">
-                        <label asp-for="HoraF" class="form-label">Hora Fin</label>
-                        <input asp-for="HoraF" type="time" class="form-control" />
-                    </div>
-
-                    <div class="col-md-3">
-                        <label asp-for="NoPersonas" class="form-label">No. Personas</label>
-                        <input asp-for="NoPersonas" type="number" min="1" class="form-control" />
+                        <label asp-for="NoPersonas" class="form-label fw-bold">Número de Personas</label>
+                        <input asp-for="NoPersonas" class="form-control" />
                     </div>
 
                     <div class="col-md-12">
-                        <label for="archivos" class="form-label">Adjuntar nuevos documentos</label>
+                        <label class="form-label fw-bold">Agregar nuevos documentos</label>
                         <input type="file" name="archivos" multiple class="form-control" />
                     </div>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Documento))
+                    {
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold">Documentos existentes:</label>
+                            <ul class="list-group">
+                                @{
+                                    var docs = Model.Documento.Split(';');
+                                    var rutas = Model.Ruta?.Split(';') ?? Array.Empty<string>();
+                                    for (int i = 0; i < docs.Length; i++)
+                                    {
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <a href="@rutas.ElementAtOrDefault(i)" target="_blank">
+                                                <i class="fas fa-file-alt me-1"></i>@docs[i]
+                                            </a>
+                                        </li>
+                                    }
+                                }
+                            </ul>
+                        </div>
+                    }
                 </div>
 
-                <div class="mt-4">
-                    <button type="submit" class="btn btn-success shadow-sm"><i class="fas fa-save"></i> Guardar Cambios</button>
-                    <a asp-action="Index" class="btn btn-secondary shadow-sm ms-2"><i class="fas fa-times"></i> Cancelar</a>
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-1"></i> Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-save me-1"></i> Guardar Cambios
+                    </button>
                 </div>
             </form>
-
-            @if (!string.IsNullOrEmpty(Model.Documento))
-            {
-                    <hr />
-                    <h5>Documentos actuales:</h5>
-                @foreach (var doc in Model.Documento.Split(';', StringSplitOptions.RemoveEmptyEntries))
-                {
-                            <a href="@($"{Model.Ruta?.TrimEnd('/')}/{doc.Trim()}")" target="_blank" class="d-block mb-1">
-                                <i class="fas fa-file-alt"></i> @doc
-                            </a>
-                }
-            }
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
