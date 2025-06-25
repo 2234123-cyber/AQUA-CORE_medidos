@@ -22,8 +22,10 @@ namespace AQUA_CORE.Controllers.GC
         private readonly IRepositorioTipoCorrespondencia _repositorioTPC;
         private readonly IRepositorioTB _repositoriTB;
         private readonly IRepositorioEstadoCorrespondecia _repositorioEstadoCorrespondecia;
+        private readonly IPdfServicioCatalogo _pdfService;
+        private readonly IRespositorioDatosEmpresa _datosEmpresaService;
 
-        public GCController(IRepositorioGC repositorioCorrespondencia, IRepositorioDepartamentos repositorioDepartamento, IRepositorioEstados repositorioEstados, IRepositorioTipoCorrespondencia repositorioTPC, IRepositorioTB repositoriTB, IRepositorioEstadoCorrespondecia repositorioEstadoCorrespondecia)
+        public GCController(IRepositorioGC repositorioCorrespondencia, IRepositorioDepartamentos repositorioDepartamento, IRepositorioEstados repositorioEstados, IRepositorioTipoCorrespondencia repositorioTPC, IRepositorioTB repositoriTB, IRepositorioEstadoCorrespondecia repositorioEstadoCorrespondecia, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService)
         {
             _repositorioCorrespondencia = repositorioCorrespondencia;
             _repositorioDepartamento = repositorioDepartamento;
@@ -31,6 +33,7 @@ namespace AQUA_CORE.Controllers.GC
             _repositorioTPC = repositorioTPC;
             _repositoriTB = repositoriTB;
             _repositorioEstadoCorrespondecia = repositorioEstadoCorrespondecia;
+            _datosEmpresaService = datosEmpresaService;
         }
 
         // GET: Correspondencia/Index
@@ -299,6 +302,39 @@ namespace AQUA_CORE.Controllers.GC
                 text = x.Descripcion
             }));
         }
+
+       [HttpGet("ImprimirExcel")]
+public async Task<IActionResult> ImprimirExcel()
+{
+    try
+    {
+        // Obtener el nombre de la empresa
+        var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
+        var nombreEmpresa = datosEmpresa?.NombreEmpresa ?? "Empresa Desconocida";
+
+        // Obtener los datos de correspondencia desde el repositorio correspondiente
+        var correspondencia = await _repositorioCorrespondencia.ObtenerCorrespondenciaAsync(); // <-- Este método debe existir
+
+        if (correspondencia == null || !correspondencia.Any())
+        {
+            return BadRequest("No hay datos de correspondencia para exportar.");
+        }
+
+        // Generar el archivo Excel
+        var excelStream = await _repositorioCorrespondencia.GenerarCatalogoVacacionesExcelAsync(correspondencia, nombreEmpresa);
+
+        return File(
+            excelStream,
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            $"correspondencia_{DateTime.Now:yyyyMMdd}.xlsx"
+        );
+    }
+    catch (Exception ex)
+    {
+        ViewBag.ErrorMessage = $"Error al generar el archivo Excel: {ex.Message}";
+        return View("Error");
+    }
+}
 
 
 

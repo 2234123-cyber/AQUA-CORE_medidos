@@ -7,6 +7,12 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using MySqlConnector;
 using System.Data;
 using AQUA_CORE.Helpers;
+using AQUA_CORE.ViewsModels.RH;
+using OfficeOpenXml.Style;
+using OfficeOpenXml;
+using AQUA_CORE.Models.rh;
+using AQUA_CORE.Models;
+using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 
 namespace AQUA_CORE.Servicios
 {
@@ -23,7 +29,10 @@ namespace AQUA_CORE.Servicios
 
         Task<IEnumerable<listadocorrespondencia>> ObtenerListadoV();
         Task<IEnumerable<Correspondencia>> ObtenerClasificacionesPorTipo(int idTipoDocto);
-
+        Task<MemoryStream> GenerarCatalogoVacacionesExcelAsync(IEnumerable<Correspondencia> correspondencia, string nombreEmpresa);
+        Task<byte[]> ObtenerLogotipoEmpresaAsync();
+        Task<string> ObtenerNombreEmpresaAsync();
+        Task<List<Correspondencia>> ObtenerCorrespondenciaAsync();
 
         // Evento
         Task<IEnumerable<Evento>> ObtenerEventosAsync();
@@ -682,9 +691,220 @@ namespace AQUA_CORE.Servicios
         }
 
 
+        public async Task<MemoryStream> GenerarCatalogoVacacionesExcelAsync(IEnumerable<Correspondencia> correspondencia, string nombreEmpresa)
+        {
+            try
+            {
+                ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+
+                using (var package = new ExcelPackage())
+                {
+                    var worksheet = package.Workbook.Worksheets.Add("Correspondencia");
+                    string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
+
+                    // Título
+                    worksheet.Cells["A1:L1"].Merge = true;
+                    worksheet.Cells["A1"].Value = "Usuarios Con correspondencia";
+                    worksheet.Cells["A1"].Style.Font.Bold = true;
+                    worksheet.Cells["A1"].Style.Font.Size = 14;
+                    worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Fecha
+                    worksheet.Cells["A2:L2"].Merge = true;
+                    worksheet.Cells["A2"].Value = fechaActual;
+                    worksheet.Cells["A2"].Style.Font.Bold = true;
+                    worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Empresa
+                    worksheet.Cells["A3:L3"].Merge = true;
+                    worksheet.Cells["A3"].Value = nombreEmpresa;
+                    worksheet.Cells["A3"].Style.Font.Bold = true;
+                    worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                    // Encabezados
+                    string[] headers = new string[]
+                    {
+                "Clasificacion","NoOficio","Tipo de Doctocumento","Fecha Hora", "Entidad Emisora", "Asunto" , "Telefono", "SellosCorrespondientes",  "UsuarioFirma","Observaciones", "Estado", "Area",
+                "Departamento", "RecibioApoyo", "Beneficio","Porcentaje de Beneficio",  " Monto de ApoyoEconomico" , "Facebook",   "  Twitter",    "OtraRedSocial",    "Status", "Documento"
+                    };
+
+                    for (int i = 0; i < headers.Length; i++)
+                    {
+                        worksheet.Cells[5, i + 1].Value = headers[i];
+                        worksheet.Cells[5, i + 1].Style.Font.Bold = true;
+                        worksheet.Cells[5, i + 1].Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        worksheet.Cells[5, i + 1].Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        worksheet.Cells[5, i + 1].Style.Border.BorderAround(ExcelBorderStyle.Thin);
+                        worksheet.Cells[5, i + 1].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    }
+
+                    // Llenar los datos
+                    int row = 6;
+                    foreach (var v in correspondencia)
+                    {
+                        worksheet.Cells[row, 1].Value = v.Clasificacion;
+                        worksheet.Cells[row, 2].Value = v.NoOficio;
+                        worksheet.Cells[row, 3].Value = v.IDTipoDocto;
+                        worksheet.Cells[row, 4].Value = v.FechaHora?.ToString("dd/MM/yyyy");
+                        worksheet.Cells[row, 5].Value = v.EntidadEmisora;
+                        worksheet.Cells[row, 6].Value = v.Asunto;
+                        worksheet.Cells[row, 7].Value = v.Telefono;
+                        worksheet.Cells[row, 8].Value = v.SellosCorrespondientes;
+                        worksheet.Cells[row, 9].Value = v.UsuarioFirma;
+                        worksheet.Cells[row, 10].Value = v.Observaciones;
+                        worksheet.Cells[row, 11].Value = v.IDEstado;
+                        worksheet.Cells[row, 12].Value = v.Area;
+                        worksheet.Cells[row, 13].Value = v.idDepartamento;
+                        worksheet.Cells[row, 14].Value = v.RecibioApoyo? "Sí" : "No";
+                        worksheet.Cells[row, 15].Value = v.IDBeneficio;
+                        worksheet.Cells[row, 16].Value = v.PorcentajeBeneficio;
+                        worksheet.Cells[row, 17].Value = v.ApoyoEconomicoMonto;
+                        worksheet.Cells[row, 18].Value = v.Facebook;
+                        worksheet.Cells[row, 19].Value = v.Twitter;
+                        worksheet.Cells[row, 20].Value = v.OtraRedSocial;
+                        worksheet.Cells[row, 21].Value = v.Status;
+                        worksheet.Cells[row, 22].Value = v.Documento;
+                        row++;
+                    }
+
+                    worksheet.Cells.AutoFitColumns();
+
+                    var stream = new MemoryStream();
+                    package.SaveAs(stream);
+                    stream.Position = 0;
+
+                    return stream;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error al generar el catálogo de vacaciones en Excel", ex);
+            }
+        }
+
+        public async Task<byte[]> ObtenerLogotipoEmpresaAsync()
+        {
+            byte[] logotipo = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT Logo_Empresa FROM empresa";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                logotipo = (byte[])reader["Logo_Empresa"];
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el logotipo de la empresa: {ex.Message}");
+            }
+
+            return logotipo;
+        }
+
+        public async Task<string> ObtenerNombreEmpresaAsync()
+        {
+            string nombreEmpresa = null;
+
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT Nombre_Empresa FROM empresa";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                nombreEmpresa = reader.GetString("Nombre_Empresa");
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener el nombre de la empresa: {ex.Message}");
+            }
+
+            return nombreEmpresa;
+        }
+
+        public async Task<List<Correspondencia>> ObtenerCorrespondenciaAsync()
+        {
+            var lista = new List<Correspondencia>();
+
+            try
+            {
+                using (var connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string query = "SELECT * FROM correspondencia"; // Ajusta el nombre de la tabla y columnas si es necesario
+
+                    using (var command = new MySqlCommand(query, connection))
+                    {
+                        using (var reader = await command.ExecuteReaderAsync())
+                        {
+                            while (await reader.ReadAsync())
+                            {
+                                var item = new Correspondencia
+                                {
+                                    Clasificacion = reader["Clasificacion"]?.ToString(),
+                                    NoOficio = reader["NoOficio"]?.ToString(),
+                                    IDTipoDocto = reader["IDTipoDocto"] != DBNull.Value ? Convert.ToInt32(reader["IDTipoDocto"]) : 0,
+                                    FechaHora = reader["FechaHora"] != DBNull.Value ? Convert.ToDateTime(reader["FechaHora"]) : (DateTime?)null,
+                                    EntidadEmisora = reader["EntidadEmisora"]?.ToString(),
+                                    Asunto = reader["Asunto"]?.ToString(),
+                                    Telefono = reader["Telefono"]?.ToString(),
+                                    SellosCorrespondientes = reader["SellosCorrespondientes"]?.ToString(),
+                                    UsuarioFirma = reader["UsuarioFirma"]?.ToString(),
+                                    Observaciones = reader["Observaciones"]?.ToString(),
+                                    IDEstado = reader["IDEstado"] != DBNull.Value ? Convert.ToInt32(reader["IDEstado"]) : 0,
+                                    Area = reader["Area"]?.ToString(),
+                                    idDepartamento = reader["idDepartamento"] != DBNull.Value ? Convert.ToInt32(reader["idDepartamento"]) : 0,
+                                    RecibioApoyo = reader["RecibioApoyo"] != DBNull.Value && Convert.ToBoolean(reader["RecibioApoyo"]),
+                                    IDBeneficio = reader["IDBeneficio"] != DBNull.Value ? Convert.ToInt32(reader["IDBeneficio"]) : 0,
+                                    PorcentajeBeneficio = reader["PorcentajeBeneficio"] != DBNull.Value ? Convert.ToString(reader["PorcentajeBeneficio"]) : null,
+                                    ApoyoEconomicoMonto = reader["ApoyoEconomicoMonto"] != DBNull.Value ? Convert.ToDecimal(reader["ApoyoEconomicoMonto"]) : (decimal?)null,
+                                    Facebook = reader["Facebook"]?.ToString(),
+                                    Twitter = reader["Twitter"]?.ToString(),
+                                    OtraRedSocial = reader["OtraRedSocial"]?.ToString(),
+                                    Status = reader["Status"]?.ToString(),
+                                    Documento = reader["Documento"]?.ToString()
+                                };
 
 
+                                lista.Add(item);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener correspondencia: {ex.Message}");
+                throw;
+            }
 
+            return lista;
+        }
 
 
 
