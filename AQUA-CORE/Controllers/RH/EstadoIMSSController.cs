@@ -41,108 +41,106 @@ namespace AQUA_CORE.Controllers.GC
         // POST: EstadoIMSS/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(estadoimss estado, List<IFormFile> archivos)
+        public async Task<IActionResult> Create(estadoimss GC, IFormFile Documento)
         {
+           
+
             try
             {
-                string rutaBase = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Documentos", "EstadoIMSS");
-
-                if (!Directory.Exists(rutaBase))
-                    Directory.CreateDirectory(rutaBase);
-
-                List<string> nombresArchivos = new();
-
-                foreach (var archivo in archivos)
+                if (Documento != null && Documento.Length > 0)
                 {
-                    if (archivo.Length > 0)
+
+                    string nombreArchivo = Path.GetFileName(Documento.FileName);
+                    string rutaCarpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "EstadoIMSS");
+
+                    if (!Directory.Exists(rutaCarpeta))
                     {
-                        string nombreArchivo = Path.GetFileName(archivo.FileName);
-                        string rutaCompleta = Path.Combine(rutaBase, nombreArchivo);
-
-                        using var stream = new FileStream(rutaCompleta, FileMode.Create);
-                        await archivo.CopyToAsync(stream);
-
-                        nombresArchivos.Add(nombreArchivo);
+                        Directory.CreateDirectory(rutaCarpeta);
                     }
+
+                    string rutaCompleta = Path.Combine(rutaCarpeta, nombreArchivo);
+
+                    using (var stream = new FileStream(rutaCompleta, FileMode.Create))
+                    {
+                        await Documento.CopyToAsync(stream);
+                    }
+
+                    GC.Documento = nombreArchivo;
+                    GC.Ruta = $"/EstadoIMSS/{nombreArchivo}"; // Ruta relativa
                 }
 
-                estado.Documento = string.Join(";", nombresArchivos);
-                estado.Ruta = "/Documentos/EstadoIMSS/" + string.Join(";/Documentos/EstadoIMSS/", nombresArchivos);
 
-                await repositorioimss.CrearEstadoIMSSAsync(estado);
-
-                TempData["Success"] = "El documento fue registrado correctamente.";
-                return RedirectToAction(nameof(Index));
+                await repositorioimss.CrearEstadoIMSSAsync(GC);
+                return RedirectToAction("Index");
             }
             catch (Exception ex)
             {
-                TempData["Error"] = "Error al guardar el documento: " + ex.Message;
-                return View(estado);
+                ModelState.AddModelError("", $"Error al crear la correspondencia: {ex.Message}");
+
+              
+                return View(GC);
             }
+
         }
 
         // GET: EstadoIMSS/Edit/5
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
-            var estado = await repositorioimss.ObtenerEstadoIMSSPorIdAsync(id);
-            if (estado == null)
+            var estadoimms = await repositorioimss.ObtenerEstadoIMSSPorIdAsync(id);
+            if (estadoimms == null)
+            {
                 return NotFound();
-
-            return View(estado);
+            }
+            return View(estadoimms);
         }
 
         // POST: EstadoIMSS/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, estadoimss estado, List<IFormFile> archivos)
+        public async Task<IActionResult> Edit(estadoimss GC, IFormFile Documento)
         {
-            if (id != estado.ID)
-                return BadRequest();
+
 
             try
             {
-                string rutaBase = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Documentos", "EstadoIMSS");
-                if (!Directory.Exists(rutaBase))
-                    Directory.CreateDirectory(rutaBase);
-
-                List<string> nuevosArchivos = new();
-
-                foreach (var archivo in archivos)
+                if (Documento != null && Documento.Length > 0)
                 {
-                    if (archivo.Length > 0)
+
+                    string nombreArchivo = Path.GetFileName(Documento.FileName);
+                    string rutaCarpeta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "EstadoIMSS");
+
+                    if (!Directory.Exists(rutaCarpeta))
                     {
-                        string nombreArchivo = Path.GetFileName(archivo.FileName);
-                        string rutaCompleta = Path.Combine(rutaBase, nombreArchivo);
-
-                        using var stream = new FileStream(rutaCompleta, FileMode.Create);
-                        await archivo.CopyToAsync(stream);
-
-                        nuevosArchivos.Add(nombreArchivo);
+                        Directory.CreateDirectory(rutaCarpeta);
                     }
+
+                    string rutaCompleta = Path.Combine(rutaCarpeta, nombreArchivo);
+
+                    using (var stream = new FileStream(rutaCompleta, FileMode.Create))
+                    {
+                        await Documento.CopyToAsync(stream);
+                    }
+
+                    GC.Documento = nombreArchivo;
+                    GC.Ruta = $"/EstadoIMSS/{nombreArchivo}"; // Ruta relativa
                 }
 
-                if (nuevosArchivos.Any())
-                {
-                    estado.Documento = string.IsNullOrEmpty(estado.Documento)
-                        ? string.Join(";", nuevosArchivos)
-                        : $"{estado.Documento};{string.Join(";", nuevosArchivos)}";
 
-                    estado.Ruta = string.IsNullOrEmpty(estado.Ruta)
-                        ? "/Documentos/EstadoIMSS/" + string.Join(";/Documentos/EstadoIMSS/", nuevosArchivos)
-                        : $"{estado.Ruta};/Documentos/EstadoIMSS/{string.Join(";/Documentos/EstadoIMSS/", nuevosArchivos)}";
-                }
-
-                await repositorioimss.EditarEstadoIMSSAsync(estado);
-                TempData["Success"] = "El documento fue actualizado correctamente.";
-                return RedirectToAction(nameof(Index));
+                await repositorioimss.EditarEstadoIMSSAsync(GC);
+                return RedirectToAction("Index");
             }
             catch (Exception ex)
             {
-                TempData["Error"] = "Error al editar: " + ex.Message;
-                return View(estado);
+                ModelState.AddModelError("", $"Error al crear la correspondencia: {ex.Message}");
+
+
+                return View(GC);
             }
+
         }
+
+
 
         // GET: EstadoIMSS/Delete/5
         public async Task<IActionResult> Delete(int id)
@@ -155,13 +153,20 @@ namespace AQUA_CORE.Controllers.GC
         }
 
         // POST: EstadoIMSS/Delete/5
-        [HttpPost, ActionName("Delete")]
+        [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public async Task<IActionResult> Delete(int id, IFormCollection collection)
         {
-            await repositorioimss.EliminarEstadoIMSSAsync(id);
-            TempData["Success"] = "El documento fue eliminado correctamente.";
-            return RedirectToAction(nameof(Index));
+            try
+            {
+                await repositorioimss.EliminarEstadoIMSSAsync(id);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error al eliminar el estado de imms: {ex.Message}");
+                return View();
+            }
         }
     }
 }
