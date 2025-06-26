@@ -1,13 +1,13 @@
 ﻿@model AQUA_CORE.Models.rh.estadoimss
 
 @{
-    ViewData["Title"] = " IMSS";
+    ViewData["Title"] = "Editar Estado IMSS";
     Layout = "~/Views/Shared/_LayoutRH.cshtml";
 }
 
 <div class="container mt-5">
     <div class="card shadow rounded-4 border-0 p-4">
-        <h3 class="text-primary mb-4"><i class="fas fa-file-medical"></i>Editar IMSS</h3>
+        <h3 class="text-primary mb-4"><i class="fas fa-file-medical"></i> Editar Estado IMSS</h3>
 
         @if (TempData["Error"] != null)
         {
@@ -19,32 +19,46 @@
         }
 
         <form asp-action="Edit" method="post" enctype="multipart/form-data">
-            <div class="row g-3">
+            <input type="hidden" asp-for="ID" />
+
+            <div class="row mb-3">
                 <div class="col-md-6">
-                    <label asp-for="Mes" class="form-label fw-bold"></label>
-                    <input asp-for="Mes" class="form-control" placeholder="Ej. Enero, Febrero..." />
+                    <label asp-for="Mes" class="form-label fw-bold">Mes</label>
+                    @Html.DropDownListFor(model => model.Mes, (SelectList)ViewBag.Mes, "Seleccione un mes", new { @class = "form-control" })
                     <span asp-validation-for="Mes" class="text-danger"></span>
                 </div>
 
                 <div class="col-md-6">
-                    <label asp-for="Año" class="form-label fw-bold"></label>
-                    <input asp-for="Año" class="form-control" type="number" placeholder="Ej. 2025" />
+                    <label asp-for="Año" class="form-label fw-bold">Año</label>
+                    @Html.DropDownListFor(model => model.Año, (SelectList)ViewBag.Anno, "Seleccione un año", new { @class = "form-control" })
                     <span asp-validation-for="Año" class="text-danger"></span>
-                </div>
-
-                <div class="col-md-12">
-                    <label asp-for="Observacion" class="form-label fw-bold"></label>
-                    <textarea asp-for="Observacion" class="form-control" rows="3" placeholder="Observaciones relevantes..."></textarea>
-                    <span asp-validation-for="Observacion" class="text-danger"></span>
-                </div>
-
-                <div class="col-md-12">
-                    <label class="form-label fw-bold">Subir Documento (PDF, Word...)</label>
-                    <input type="file" name="Documento" class="form-control" />
                 </div>
             </div>
 
-            <div class="text-end mt-4">
+            <div class="mb-3">
+                <label asp-for="Observacion" class="form-label fw-bold">Observación</label>
+                <textarea asp-for="Observacion" class="form-control" rows="3" placeholder="Observaciones relevantes..."></textarea>
+                <span asp-validation-for="Observacion" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Documento Actual</label><br />
+                @if (!string.IsNullOrEmpty(Model.Documento))
+                {
+                    <a href="@Model.Ruta" target="_blank">@Model.Documento</a>
+                }
+                else
+                {
+                    <span class="text-muted fst-italic">No se ha subido ningún documento</span>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Reemplazar Documento</label>
+                <input type="file" name="Documento" class="form-control" />
+            </div>
+
+            <div class="text-end">
                 <button type="submit" class="btn btn-success px-4">
                     <i class="fas fa-save"></i> Actualizar
                 </button>

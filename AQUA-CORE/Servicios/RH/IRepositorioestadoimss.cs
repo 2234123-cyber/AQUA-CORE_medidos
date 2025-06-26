@@ -30,7 +30,7 @@ namespace AQUA_CORE.Servicios
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
 
-            var query = @"INSERT INTO EstadoIMSS (Mes, Año, Observacion, Ruta, Documento)
+            var query = @"INSERT INTO estadoimss (Mes, Año, Observacion, Ruta, Documento)
                           VALUES (@Mes, @Año, @Observacion, @Ruta, @Documento);";
 
             using var command = new MySqlCommand(query, connection);
@@ -50,7 +50,7 @@ namespace AQUA_CORE.Servicios
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
 
-            var query = "SELECT * FROM EstadoIMSS ORDER BY FechaCreacion DESC";
+            var query = "SELECT * FROM estadoimss ORDER BY FechaCreacion DESC";
 
             using var command = new MySqlCommand(query, connection);
             using var reader = await command.ExecuteReaderAsync();
@@ -79,7 +79,7 @@ namespace AQUA_CORE.Servicios
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
 
-            var query = "SELECT * FROM EstadoIMSS WHERE ID = @ID";
+            var query = "SELECT * FROM estadoimss WHERE ID = @ID";
             using var command = new MySqlCommand(query, connection);
             command.Parameters.AddWithValue("@ID", id);
 
@@ -107,7 +107,7 @@ namespace AQUA_CORE.Servicios
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
 
-            var query = @"UPDATE EstadoIMSS 
+            var query = @"UPDATE estadoimss 
                           SET Mes = @Mes,
                               Año = @Año,
                               Observacion = @Observacion,
@@ -131,7 +131,7 @@ namespace AQUA_CORE.Servicios
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
 
-            var query = "DELETE FROM EstadoIMSS WHERE ID = @ID";
+            var query = "DELETE FROM estadoimss WHERE ID = @ID";
 
             using var command = new MySqlCommand(query, connection);
             command.Parameters.AddWithValue("@ID", id);
