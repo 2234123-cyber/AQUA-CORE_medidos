@@ -39,7 +39,7 @@ namespace AQUA_CORE.Models.GC
         [StringLength(100)]
         public string Tema { get; set; }
 
-        public int IDDepartamento { get; set; }
+        public string IDDepartamento { get; set; }
 
         [StringLength(100)]
         public string Responsable { get; set; }

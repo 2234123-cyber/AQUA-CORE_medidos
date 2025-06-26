@@ -1,0 +1,85 @@
+﻿@model IEnumerable<AQUA_CORE.Models.rh.estadoimss>
+
+@{
+    ViewData["Title"] = "Estado IMSS";
+    Layout = "~/Views/Shared/_LayoutRH.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary"><i class="fas fa-file-medical"></i> Estado de IMSS</h2>
+        <a asp-action="Create" class="btn btn-success shadow-sm">
+            <i class="fas fa-plus-circle"></i> Nuevo Estado
+        </a>
+    </div>
+
+    <div class="input-group mb-3">
+        <span class="input-group-text bg-light"><i class="fas fa-search text-secondary"></i></span>
+        <input type="text" id="filtroInput" class="form-control shadow-sm" placeholder="Buscar en la tabla..." />
+    </div>
+
+    <div class="table-responsive rounded-4 shadow-sm">
+        <table class="table table-hover table-bordered align-middle" id="tablaEstadoIMSS">
+            <thead class="table-dark text-white text-center">
+                <tr>
+                    <th>Mes</th>
+                    <th>Año</th>
+                    <th>Observación</th>
+                    <th>Documento</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        
+                        <td style="display:none;">
+                            <input type="hidden" name="ID" value="@item.ID" />
+                        </td>
+
+                        <td>@item.Mes</td>
+                        <td>@item.Año</td>
+                        <td>@item.Observacion</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.Documento))
+                            {
+                                var docs = item.Documento.Split(";", StringSplitOptions.RemoveEmptyEntries);
+                                foreach (var doc in docs)
+                                {
+                                    <a href="@($"{item.Ruta?.TrimEnd('/')}/{doc.Trim()}")" class="badge bg-info text-dark text-decoration-none d-inline-block mb-1" target="_blank" title="Ver documento">
+                                        <i class="fas fa-file-alt"></i> @doc.Trim()
+                                    </a>
+                                }
+                            }
+                        </td>
+                        <td class="text-center">
+                            <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-sm btn-outline-info me-1" title="Ver detalles">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-sm btn-outline-primary me-1" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.ID" class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                <i class="fas fa-trash-alt"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('filtroInput').addEventListener('input', function () {
+            const filtro = this.value.toLowerCase();
+            const filas = document.querySelectorAll('#tablaEstadoIMSS tbody tr');
+            filas.forEach(fila => {
+                const texto = fila.textContent.toLowerCase();
+                fila.style.display = texto.includes(filtro) ? '' : 'none';
+            });
+        });
+    </script>
+}

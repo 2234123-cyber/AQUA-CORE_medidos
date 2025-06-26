@@ -1,0 +1,79 @@
+﻿@model AQUA_CORE.Models.GC.Evento
+
+@{
+    ViewData["Title"] = "Detalle del Evento";
+    Layout = "~/Views/Shared/_LayoutGC.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg rounded-4 border-0">
+        <div class="card-header bg-primary text-white rounded-top-4">
+            <h4 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>Detalles del Evento</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row fs-5">
+                <dt class="col-sm-4">ID</dt>
+                <dd class="col-sm-8">@Model.IDEv</dd>
+
+                <dt class="col-sm-4">Fecha de Registro</dt>
+                <dd class="col-sm-8">@Model.FechaRegistro:</dd>
+
+                <dt class="col-sm-4">Hora Inicio</dt>
+                <dd class="col-sm-8">@Model.HoraI.ToString(@"hh\:mm")</dd>
+
+                <dt class="col-sm-4">Hora Fin</dt>
+                <dd class="col-sm-8">@Model.HoraF.ToString(@"hh\:mm")</dd>
+
+                <dt class="col-sm-4">Lugar</dt>
+                <dd class="col-sm-8">@Model.Lugar</dd>
+
+                <dt class="col-sm-4">Título</dt>
+                <dd class="col-sm-8">@Model.Titulo</dd>
+
+                <dt class="col-sm-4">Tema</dt>
+                <dd class="col-sm-8">@Model.Tema</dd>
+
+                <dt class="col-sm-4">Departamento</dt>
+                <dd class="col-sm-8">@Model.IDDepartamento</dd>
+
+                <dt class="col-sm-4">Responsable</dt>
+                <dd class="col-sm-8">@Model.Responsable</dd>
+
+                <dt class="col-sm-4">Número de Personas</dt>
+                <dd class="col-sm-8">@Model.NoPersonas</dd>
+
+                <dt class="col-sm-4">Documentos Adjuntos</dt>
+                <dd class="col-sm-8">
+                    @if (!string.IsNullOrWhiteSpace(Model.Documento))
+                    {
+                        var documentos = Model.Documento.Split(';');
+                        var rutas = Model.Ruta?.Split(';') ?? Array.Empty<string>();
+                        for (int i = 0; i < documentos.Length; i++)
+                        {
+                            <div class="mb-2">
+                                <a class="btn btn-sm btn-outline-secondary" target="_blank" href="@rutas.ElementAtOrDefault(i)">
+                                    <i class="fas fa-file-alt me-1"></i> @documentos[i]
+                                </a>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <span class="text-muted fst-italic">No hay documentos adjuntos</span>
+                    }
+                </dd>
+            </dl>
+        </div>
+        <div class="card-footer d-flex justify-content-between">
+            <a asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left me-1"></i>Volver</a>
+            <div>
+                <a asp-action="Edit" asp-route-id="@Model.IDEv" class="btn btn-warning me-2">
+                    <i class="fas fa-edit me-1"></i>Editar
+                </a>
+                <a asp-action="Delete" asp-route-id="@Model.IDEv" class="btn btn-danger">
+                    <i class="fas fa-trash-alt me-1"></i>Eliminar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

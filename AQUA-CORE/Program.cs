@@ -166,6 +166,7 @@ builder.Services.AddTransient<IRepositorioVacacionesemp, RepositorioVacacionesem
 builder.Services.AddTransient<IRepositorioDepartamentos, RepositorioDepartamentos>();
 builder.Services.AddTransient<IRepositorioc_puesto, Repositorioc_puesto>();
 builder.Services.AddTransient<IRepositorioEvaluador, RepositorioEvaluador>();
+builder.Services.AddTransient<IRepositorioestadoimss, Repositorioestadoimss>();
 
 //COBRANZA
 builder.Services.AddTransient<IRepositorioClientesCxc, RepositorioClientesCxc>();

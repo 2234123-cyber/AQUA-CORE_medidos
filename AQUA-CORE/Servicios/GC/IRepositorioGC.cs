@@ -466,28 +466,28 @@ namespace AQUA_CORE.Servicios
                 lista.Add(new Evento
                 {
                     IDEv = reader.GetInt32("IDEv"),
-                    TipoEvento = reader.GetString("TipoEvento"),
-                    Estatus = reader.GetString("Estatus"),
+                    TipoEvento = reader["TipoEvento"]?.ToString() ?? "",
+                    Estatus = reader["Estatus"]?.ToString() ?? "",
                     EsVirtual = reader.GetBoolean("EsVirtual"),
-                    EnlaceVirtual = reader["EnlaceVirtual"]?.ToString(),
+                    EnlaceVirtual = reader["EnlaceVirtual"]?.ToString() ?? "",
                     DuracionMinutos = reader.GetInt32("DuracionMinutos"),
-                    Creadopor = reader.GetString("Creadopor"),
+                    Creadopor = reader["Creadopor"]?.ToString() ?? "",
                     FechaRegistro = reader.GetDateTime("FechaRegistro"),
                     HoraI = reader.GetTimeSpan("HoraI"),
                     HoraF = reader.GetTimeSpan("HoraF"),
-                    Lugar = reader["Lugar"]?.ToString(),
-                    UbicacionDetallada = reader["UbicacionDetallada"]?.ToString(),
-                    Titulo = reader.GetString("Titulo"),
-                    Tema = reader.GetString("Tema"),
-                    IDDepartamento = reader.GetInt32("IDDepartamento"),
-                    Responsable = reader.GetString("Responsable"),
+                    Lugar = reader["Lugar"]?.ToString() ?? "",
+                    UbicacionDetallada = reader["UbicacionDetallada"]?.ToString() ?? "",
+                    Titulo = reader["Titulo"]?.ToString() ?? "",
+                    Tema = reader["Tema"]?.ToString() ?? "",
+                    IDDepartamento = reader["IDDepartamento"]?.ToString() ?? "",
+                    Responsable = reader["Responsable"]?.ToString() ?? "",
                     NoPersonas = reader.GetInt32("NoPersonas"),
                     ParticipacionAbierta = reader.GetBoolean("ParticipacionAbierta"),
-                    PublicoObjetivo = reader["PublicoObjetivo"]?.ToString(),
-                    Observacion1 = reader["Observacion1"]?.ToString(),
-                    Observacion2 = reader["Observacion2"]?.ToString(),
-                    Ruta = reader["Ruta"]?.ToString(),
-                    Documento = reader["Documento"]?.ToString()
+                    PublicoObjetivo = reader["PublicoObjetivo"]?.ToString() ?? "",
+                    Observacion1 = reader["Observacion1"]?.ToString() ?? "",
+                    Observacion2 = reader["Observacion2"]?.ToString() ?? "",
+                    Ruta = reader["Ruta"]?.ToString() ?? "",
+                    Documento = reader["Documento"]?.ToString() ?? ""
                 });
             }
 
@@ -509,36 +509,33 @@ namespace AQUA_CORE.Servicios
                 return new Evento
                 {
                     IDEv = reader.GetInt32("IDEv"),
-                    TipoEvento = reader.GetString("TipoEvento"),
-                    Estatus = reader.GetString("Estatus"),
+                    TipoEvento = reader["TipoEvento"]?.ToString() ?? "",
+                    Estatus = reader["Estatus"]?.ToString() ?? "",
                     EsVirtual = reader.GetBoolean("EsVirtual"),
-                    EnlaceVirtual = reader["EnlaceVirtual"]?.ToString(),
+                    EnlaceVirtual = reader["EnlaceVirtual"]?.ToString() ?? "",
                     DuracionMinutos = reader.GetInt32("DuracionMinutos"),
-                    Creadopor = reader.GetString("Creadopor"),
+                    Creadopor = reader["Creadopor"]?.ToString() ?? "",
                     FechaRegistro = reader.GetDateTime("FechaRegistro"),
                     HoraI = reader.GetTimeSpan("HoraI"),
                     HoraF = reader.GetTimeSpan("HoraF"),
-                    Lugar = reader["Lugar"]?.ToString(),
-                    UbicacionDetallada = reader["UbicacionDetallada"]?.ToString(),
-                    Titulo = reader.GetString("Titulo"),
-                    Tema = reader.GetString("Tema"),
-                    IDDepartamento = reader.GetInt32("IDDepartamento"),
-                    Responsable = reader.GetString("Responsable"),
+                    Lugar = reader["Lugar"]?.ToString() ?? "",
+                    UbicacionDetallada = reader["UbicacionDetallada"]?.ToString() ?? "",
+                    Titulo = reader["Titulo"]?.ToString() ?? "",
+                    Tema = reader["Tema"]?.ToString() ?? "",
+                    IDDepartamento = reader["IDDepartamento"]?.ToString() ?? "",
+                    Responsable = reader["Responsable"]?.ToString() ?? "",
                     NoPersonas = reader.GetInt32("NoPersonas"),
                     ParticipacionAbierta = reader.GetBoolean("ParticipacionAbierta"),
-                    PublicoObjetivo = reader["PublicoObjetivo"]?.ToString(),
-                    Observacion1 = reader["Observacion1"]?.ToString(),
-                    Observacion2 = reader["Observacion2"]?.ToString(),
-                    Ruta = reader["Ruta"]?.ToString(),
-                    Documento = reader["Documento"]?.ToString()
-                   
-
+                    PublicoObjetivo = reader["PublicoObjetivo"]?.ToString() ?? "",
+                    Observacion1 = reader["Observacion1"]?.ToString() ?? "",
+                    Observacion2 = reader["Observacion2"]?.ToString() ?? "",
+                    Ruta = reader["Ruta"]?.ToString() ?? "",
+                    Documento = reader["Documento"]?.ToString() ?? ""
                 };
             }
 
             return null;
         }
-
         public async Task CrearEventoAsync(Evento evento)
         {
             using var connection = new MySqlConnection(connectionString);
@@ -586,41 +583,56 @@ namespace AQUA_CORE.Servicios
             using var connection = new MySqlConnection(connectionString);
             await connection.OpenAsync();
 
-            var query = @"UPDATE evento SET
-        TipoEvento = @TipoEvento, Estatus = @Estatus, EsVirtual = @EsVirtual,
-        EnlaceVirtual = @EnlaceVirtual, DuracionMinutos = @DuracionMinutos,
-        Creadopor = @Creadopor, FechaRegistro = @FechaRegistro,
-        HoraI = @HoraI, HoraF = @HoraF, Lugar = @Lugar, UbicacionDetallada = @UbicacionDetallada,
-        Titulo = @Titulo, Tema = @Tema, IDDepartamento = @IDDepartamento, Responsable = @Responsable,
-        NoPersonas = @NoPersonas, ParticipacionAbierta = @ParticipacionAbierta,
-        PublicoObjetivo = @PublicoObjetivo, Observacion1 = @Observacion1, Observacion2 = @Observacion2,
-        Ruta = @Ruta, Documento = @Documento
-        WHERE IDEv = @IDEv";
+            var query = @"UPDATE evento SET 
+                    TipoEvento = @TipoEvento,
+                    Estatus = @Estatus,
+                    EsVirtual = @EsVirtual,
+                    EnlaceVirtual = @EnlaceVirtual,
+                    DuracionMinutos = @DuracionMinutos,
+                    Creadopor = @Creadopor,
+                    FechaRegistro = @FechaRegistro,
+                    HoraI = @HoraI,
+                    HoraF = @HoraF,
+                    Lugar = @Lugar,
+                    UbicacionDetallada = @UbicacionDetallada,
+                    Titulo = @Titulo,
+                    Tema = @Tema,
+                    IDDepartamento = @IDDepartamento,
+                    Responsable = @Responsable,
+                    NoPersonas = @NoPersonas,
+                    ParticipacionAbierta = @ParticipacionAbierta,
+                    PublicoObjetivo = @PublicoObjetivo,
+                    Observacion1 = @Observacion1,
+                    Observacion2 = @Observacion2,
+                    Ruta = @Ruta,
+                    Documento = @Documento
+                WHERE IDEv = @IDEv";
 
             using var command = new MySqlCommand(query, connection);
-            command.Parameters.AddWithValue("@IDEv", evento.IDEv);
+
             command.Parameters.AddWithValue("@TipoEvento", evento.TipoEvento);
             command.Parameters.AddWithValue("@Estatus", evento.Estatus);
             command.Parameters.AddWithValue("@EsVirtual", evento.EsVirtual);
-            command.Parameters.AddWithValue("@EnlaceVirtual", evento.EnlaceVirtual);
+            command.Parameters.AddWithValue("@EnlaceVirtual", evento.EnlaceVirtual ?? (object)DBNull.Value);
             command.Parameters.AddWithValue("@DuracionMinutos", evento.DuracionMinutos);
             command.Parameters.AddWithValue("@Creadopor", evento.Creadopor);
             command.Parameters.AddWithValue("@FechaRegistro", evento.FechaRegistro);
             command.Parameters.AddWithValue("@HoraI", evento.HoraI);
             command.Parameters.AddWithValue("@HoraF", evento.HoraF);
-            command.Parameters.AddWithValue("@Lugar", evento.Lugar);
-            command.Parameters.AddWithValue("@UbicacionDetallada", evento.UbicacionDetallada);
+            command.Parameters.AddWithValue("@Lugar", evento.Lugar ?? (object)DBNull.Value);
+            command.Parameters.AddWithValue("@UbicacionDetallada", evento.UbicacionDetallada ?? (object)DBNull.Value);
             command.Parameters.AddWithValue("@Titulo", evento.Titulo);
             command.Parameters.AddWithValue("@Tema", evento.Tema);
-            command.Parameters.AddWithValue("@IDDepartamento", evento.IDDepartamento);
+            command.Parameters.AddWithValue("@IDDepartamento", evento.IDDepartamento ?? "");
             command.Parameters.AddWithValue("@Responsable", evento.Responsable);
             command.Parameters.AddWithValue("@NoPersonas", evento.NoPersonas);
             command.Parameters.AddWithValue("@ParticipacionAbierta", evento.ParticipacionAbierta);
-            command.Parameters.AddWithValue("@PublicoObjetivo", evento.PublicoObjetivo);
-            command.Parameters.AddWithValue("@Observacion1", evento.Observacion1);
-            command.Parameters.AddWithValue("@Observacion2", evento.Observacion2);
-            command.Parameters.AddWithValue("@Ruta", evento.Ruta);
-            command.Parameters.AddWithValue("@Documento", evento.Documento);
+            command.Parameters.AddWithValue("@PublicoObjetivo", evento.PublicoObjetivo ?? (object)DBNull.Value);
+            command.Parameters.AddWithValue("@Observacion1", evento.Observacion1 ?? (object)DBNull.Value);
+            command.Parameters.AddWithValue("@Observacion2", evento.Observacion2 ?? (object)DBNull.Value);
+            command.Parameters.AddWithValue("@Ruta", evento.Ruta ?? (object)DBNull.Value);
+            command.Parameters.AddWithValue("@Documento", evento.Documento ?? (object)DBNull.Value);
+            command.Parameters.AddWithValue("@IDEv", evento.IDEv);
 
             await command.ExecuteNonQueryAsync();
         }
