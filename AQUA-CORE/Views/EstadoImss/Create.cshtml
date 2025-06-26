@@ -19,30 +19,28 @@
         }
 
         <form asp-action="Create" method="post" enctype="multipart/form-data">
-            <div class="row g-3">
-                <div class="col-md-6">
-                    <label asp-for="Mes" class="form-label fw-bold"></label>
-                    <input asp-for="Mes" class="form-control" placeholder="Ej. Enero, Febrero..." />
-                    <span asp-validation-for="Mes" class="text-danger"></span>
-                </div>
+            <div class="form-group">
+                <label for="Mes">Mes</label>
+                @Html.DropDownListFor(model => model.Mes, (SelectList)ViewBag.Mes, "Seleccione un mes", new { @class = "form-control" })
+            </div>
 
-                <div class="col-md-6">
-                    <label asp-for="Año" class="form-label fw-bold"></label>
-                    <input asp-for="Año" class="form-control" type="number" placeholder="Ej. 2025" />
-                    <span asp-validation-for="Año" class="text-danger"></span>
-                </div>
+            <div class="form-group">
+                <label for="Año">Año</label>
+                @Html.DropDownListFor(model => model.Año, (SelectList)ViewBag.Anno, "Seleccione un año", new { @class = "form-control" })
+            </div>
 
-                <div class="col-md-12">
+
+            <div class="col-md-12">
                     <label asp-for="Observacion" class="form-label fw-bold"></label>
                     <textarea asp-for="Observacion" class="form-control" rows="3" placeholder="Observaciones relevantes..."></textarea>
                     <span asp-validation-for="Observacion" class="text-danger"></span>
-                </div>
+            </div>
 
-                <div class="col-md-12">
+            <div class="col-md-12">
                     <label class="form-label fw-bold">Subir Documento (PDF, Word...)</label>
                     <input type="file" name="Documento" class="form-control" />
-                </div>
             </div>
+            
 
             <div class="text-end mt-4">
                 <button type="submit" class="btn btn-success px-4">
