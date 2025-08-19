@@ -6,6 +6,7 @@
 
         public int Cuenta { get; set; }
 
+        public string Nombre { get; set; }
         public string? Comunidad { get; set; }
 
         public string? Colonia { get; set; }
@@ -25,5 +26,12 @@
 
         public string? SituacionMedicion { get; set; }
         public decimal Monto { get; set; }
+
+        public string Observacion { get; set; }
+
+        public int IdLecturista { get; set; }
+
+        public int manaza { get; set; }
+        public int lote { get; set; }
     }
 }

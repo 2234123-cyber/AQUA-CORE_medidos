@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Resultado del Cierre";
+    Layout = "_LayoutFacturacion";
+}
+<div class="container mt-5">
+    <div class="text-center">
+        <h3>Si llegaste aqui es todo salió bien</h3>
+        
+    </div>
+</div>
+
+@Html.Partial("_CierreWizardSteps", 5)
+
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var mensaje = "@Html.Raw(TempData["ResultadoCierre"] ?? "")";
+            if (!mensaje) return;
+
+            Swal.fire({
+                icon: 'success',
+                title: '¡Éxito!',
+                text: mensaje.replace("✅", "").trim(),
+                confirmButtonText: 'Aceptar'
+            });
+        });
+    </script>
+}
+

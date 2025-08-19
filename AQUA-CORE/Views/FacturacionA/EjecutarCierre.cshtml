@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Resultado del Cierre";
+    var mensaje = ViewBag.Resultado as string;
+    var exito = mensaje == "Cierre exitoso";
+    Layout = "_LayoutFacturacion";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-center bg-@((exito ? "success" : "danger")) text-white">
+                    <h4 class="my-2">@ViewData["Title"]</h4>
+                </div>
+
+                <div class="card-body text-center">
+                    <i class="bi @(exito ? "bi-check-circle-fill text-success" : "bi-exclamation-triangle-fill text-danger")" style="font-size: 3rem;"></i>
+                    <h5 class="mt-3">@mensaje</h5>
+
+                    <a href="@Url.Action("Cierre", "FacturacionA")" class="btn btn-outline-primary mt-4">
+                        <i class="bi bi-arrow-left-circle"></i> Regresar
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

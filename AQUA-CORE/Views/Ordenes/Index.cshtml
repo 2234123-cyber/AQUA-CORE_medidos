@@ -28,7 +28,7 @@
                         <option value="">Todas</option>
                         @foreach (var item in Model.Brigadas)
                         {
-                            <option value="@item.Value" selected="@(item.Value == Model.id_brigada?.ToString())">@item.Text</option>
+                            <option value="@item.Value" selected="@(item.Value == Model.id_brigada.ToString())">@item.Text</option>
                         }
                     </select>
                 </div>
@@ -39,7 +39,7 @@
                         <option value="">Todos</option>
                         @foreach (var item in Model.Problemas)
                         {
-                            <option value="@item.Value" selected="@(item.Value == Model.idProblema?.ToString())">@item.Text</option>
+                            <option value="@item.Value" selected="@(item.Value == Model.idProblema.ToString())">@item.Text</option>
                         }
                     </select>
                 </div>
@@ -50,7 +50,7 @@
                         <option value="">Todos</option>
                         @foreach (var item in Model.Departamentos)
                         {
-                            <option value="@item.Value" selected="@(item.Value == Model.id_departamento?.ToString())">@item.Text</option>
+                            <option value="@item.Value" selected="@(item.Value == Model.id_departamento.ToString())">@item.Text</option>
                         }
                     </select>
                 </div>
@@ -72,7 +72,7 @@
                         <option value="">Todos</option>
                         @foreach (var item in Model.Automoviles)
                         {
-                            <option value="@item.Value" selected="@(item.Value == Model.id_automovil?.ToString())">@item.Text</option>
+                            <option value="@item.Value" selected="@(item.Value == Model.id_automovil.ToString())">@item.Text</option>
                         }
                     </select>
                 </div>

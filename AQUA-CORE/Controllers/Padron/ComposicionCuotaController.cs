@@ -56,12 +56,20 @@ public class ComposicionCuotaController : Controller
             table.AddHeaderCell(new Cell().Add(new Paragraph("Descripcion").SetBold()));
             table.AddHeaderCell(new Cell().Add(new Paragraph("Total").SetBold()));
 
+            long sumaTotal = 0;
+
             foreach (var item in data)
             {
                 table.AddCell(new Cell().Add(new Paragraph(item.CUOTA)));
                 table.AddCell(new Cell().Add(new Paragraph(item.Descripcion)));
-                table.AddCell(new Cell().Add(new Paragraph(item.Cuantos.ToString(""))));
+                table.AddCell(new Cell().Add(new Paragraph(item.Cuantos.ToString())));
+
+                sumaTotal += item.Cuantos;
             }
+
+            // Agregar fila de Total General
+            table.AddCell(new Cell(1, 2).Add(new Paragraph("Total General").SetBold())); // Celda combinada de 2 columnas
+            table.AddCell(new Cell().Add(new Paragraph(sumaTotal.ToString()).SetBold()));
 
             document.Add(table);
             document.Close();
@@ -87,7 +95,7 @@ public class ComposicionCuotaController : Controller
         ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
         Image imagen = new Image(imageData);
 
-        imagen.ScaleToFit(100, 70);
+        imagen.ScaleToFit(55, 70);
         imagen.SetFixedPosition(20, 780);
 
         ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);

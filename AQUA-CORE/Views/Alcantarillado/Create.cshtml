@@ -33,11 +33,24 @@
                             <span asp-validation-for="cuota" class="text-danger"></span>
                         </div>
 
-                        <br>
+                        <div class="mb-3">
+                            <label asp-for="tipo_cobro" class="form-label">Tipo de Cobro</label>
+                            <select asp-for="tipo_cobro" class="form-select">
+                                <option value="">-- Seleccione --</option>
+                                <option value=" Fijo">Fijo</option>
+                                <option value="Por porcentaje">Por porcentaje</option>
+                            </select>
+                            <span asp-validation-for="tipo_cobro" class="text-danger"></span>
+                        </div>
+
                         <div class="form-group" style="margin-bottom: 15px;">
                             <input type="submit" value="Guardar" class="btn btn-primary" />
-                            <a asp-action="Index" class="btn btn-outline-secondary">Regresar a la lista</a>
-                        </div>
+                            <a asp-action="Alcantarillado"
+                               asp-route-id="@Model.Id"
+                               asp-route-tipoServicio="@Model.tipo_servicio"
+                               class="btn btn-outline-secondary">
+                                Regresar a la lista
+                            </a>
                     </form>
                 </div>
             </div>

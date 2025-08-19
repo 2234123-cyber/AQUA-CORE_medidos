@@ -204,7 +204,8 @@ namespace AQUA_CORE.Controllers.Almacenes
         // Método para generar reporte PDF
         public async Task<IActionResult> GenerarReportePDFAlmacenes()
         {
-            IEnumerable<CAlmacenes> listadoAlmacenes = await _repositorioCAlmacenes.ObtenerListado();
+            IEnumerable<CAlmacenes> enumerableAlmacenes = await _repositorioCAlmacenes.ObtenerListado();
+            List<CAlmacenes> listadoAlmacenes = enumerableAlmacenes.ToList();
             byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoAlmacenes.ToList());
 
             if (pdfBytes == null || pdfBytes.Length == 0)

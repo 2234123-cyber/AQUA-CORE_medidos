@@ -7,8 +7,6 @@
     <meta name="description" content="">
     <meta name="author" content="">
     <title>AQUA CORE </title>
-
-
     <link rel="stylesheet" href="~/Estilos/plugins/fontawesome-free/css/all.min.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Estilos/Plugins/fontawesome-free/css/fontawesome.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Estilos/Bootstrap/bootstrap.css" asp-append-version="true" />
@@ -17,8 +15,10 @@
     <link rel="stylesheet" href="~/Estilos/plugins/daterangepicker/daterangepicker.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Estilos/plugins/summernote/summernote-bs4.min.css" asp-append-version="true" />
 
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
-    <link href="~/estilos/vigma/vigma.css" rel="stylesheet" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link href="~/Estilos/vigma/tablavigma.css" rel="stylesheet" />
+
 </head>
 <body>
 
@@ -40,48 +40,51 @@
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Avisos")">Avisos</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Captura Masiva")">Captura Masiva</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Captura Individual")">Captura Individual</a>
+                            <a class="nav-link" href="@Url.Action("FacturacionA/Avisos")">Avisos</a>
                         </li>
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" asp-controller="Facturacion" asp-action="ModificarLectura" role="button">
-                                Modificar Lecturas
+                            <a class="nav-link dropdown-toggle" href="#" id="lect" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Captura Masivas
                             </a>
-                            @* <a class="nav-link dropdown-toggle" href="~/SolicitudesController/Index" class="custom-btn btn-10">Solicitudes</a> *@
+                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+
+                                <li><a class="dropdown-item" asp-controller="Lecturas" asp-action="TomaLectura">reporte Toma de lecturas</a></li>
+                                <li><a class="dropdown-item" asp-controller="Lecturas" asp-action="FormularioLecturasMasivas">Capturar</a></li>
+                                <li><a class="dropdown-item" asp-controller="CapturamasivaA" asp-action="CarteraRuta">Verificar</a></li>
+                                <li><a class="dropdown-item" asp-controller="CapturamasivaA" asp-action="CarteraComunidades">Actualizar montos</a></li>
+
+                            </ul>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Eliminar Lectura")">Eliminar Lectura</a>
+                            <a class="nav-link" href="@Url.Action("FacturacionA/LecturasI")">Lecturas Individuales</a>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Calculo")">Calculo</a>
+                            <a class="nav-link" href="@Url.Action("FacturacionA/Verifica")">Calculo</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Reportes")">Reportes</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Create", "Facturacion")">Lectura</a>
-                        </li>
+                     
+                       
 
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="repor" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 Reportes
                             </a>
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">calculo</a></li>
-                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Lista deudores</a></li>
-                                <li><a class="dropdown-item" asp-controller="GetConceptos" asp-action="Index">Antiguedad Saldos</a></li>
+                                <li><a class="dropdown-item" asp-controller="FacturacionA" asp-action="ReporteCalculo">calculo</a></li>
+                                <li><a class="dropdown-item" asp-controller="FacturacionA" asp-action="ListaDeudores">Lista deudores</a></li>
+                                <li><a class="dropdown-item" asp-controller="FacturacionA" asp-action="AntiguedadSaldos">Antiguedad Saldos</a></li>
+                                <li><a class="dropdown-item" asp-controller="FacturacionA" asp-action="CarteraRuta">Cartera Vencida Ruta</a></li>
+                                <li><a class="dropdown-item" asp-controller="FacturacionA" asp-action="CarteraComunidades">Cartera Vencida Comunidades</a></li>
+
                             </ul>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Actualizar Saldos")">Actualizar Saldos</a>
+                            <a class="nav-link" href="@Url.Action("Cierre", "FacturacionA")">Cierre</a>
                         </li>
+
+                        
                         <li class="nav-item">
-                            <a class="nav-link" href="@Url.Action("Dashboard")">Dashboard</a>
+                            <a class="nav-link" href="@Url.Action("FacturacionA/Dashboard")">Dashboard</a>
                         </li>
                     </ul>
                     </ul>
@@ -167,7 +170,6 @@
         <!-- /.control-sidebar -->
     </div>
     <!-- /#page-wrapper contenido -->
-    <!-- /#wrapper 1-->
     @await RenderSectionAsync("Scripts", required: false)
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8"
@@ -185,15 +187,9 @@
     <link rel="stylesheet" href="~/Estilos/Menu/js/demo.js" asp-append-version="true" />
     <link rel="stylesheet" href="~/Estilos/Menu/js/pages/dashboard.js" asp-append-version="true" />
 
-
-    <script>
-        function Vermodal(valor) {
+  
 
 
-            $('#btn_modal').modal("show");
-
-
-        }
-    </script>
+    
 </body>
 </html>

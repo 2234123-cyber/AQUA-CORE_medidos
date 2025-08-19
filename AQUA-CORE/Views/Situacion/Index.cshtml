@@ -28,6 +28,7 @@
                                 <th scope="col" class="th-mb">Situación</th>
                                 <th scope="col" class="th-mb"> Algoritmo</th>
                                 <th scope="col" class="th-mb">Tipo</th>
+                                <th scope="col" class="th-mb"> Accion</th>
                                 <th scope="col" class="th-mb">Estado de la toma</th>
                                         <th></th>
                                     </tr>
@@ -39,6 +40,7 @@
                                     <td>@Html.DisplayFor(modelItem => item.Situacion)</td>
                                     <td>@Html.DisplayFor(modelItem => item.Algoritmo)</td>
                                     <td>@Html.DisplayFor(modelItem => item.Tipo)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Accion)</td>
                                     <td>@Html.DisplayFor(modelItem => item.EstadoToma)</td>
                                 <td>
                                                     <a asp-action="Editar" asp-route-id="@item.Clave"

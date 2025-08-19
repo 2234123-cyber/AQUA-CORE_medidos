@@ -18,13 +18,18 @@ namespace AQUA_CORE.Controllers.RH
         private readonly IPdfServicioCatalogo _pdfService;
         private readonly IRepositorioVacacionesemp _repositorioVacacionesemp;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IRepositorioGestionPuestos _repositoriogpuestos;
+        private readonly IRepositorioDepartamentos _repositorioDepartamentos;
+        private readonly IRepositorioc_puesto _repositorioc_Puesto;
 
-        public VacacionesController(IRepositorioVacaciones repositorioVacaciones, IRepositorioEmpleado repositorioEmpleado, IRepositorioVacacionesemp repositorioVacacionesemp, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService)
+        public VacacionesController(IRepositorioVacaciones repositorioVacaciones, IRepositorioEmpleado repositorioEmpleado, IRepositorioVacacionesemp repositorioVacacionesemp, IPdfServicioCatalogo pdfService, IRespositorioDatosEmpresa datosEmpresaService, IRepositorioGestionPuestos _repositoriogpuestos, IRepositorioDepartamentos _repositorioDepartamentos, IRepositorioc_puesto _repositorioc_Puesto)
         {
             _repositorioVacaciones = repositorioVacaciones;
             _repositorioEmpleado = repositorioEmpleado;
             _repositorioVacacionesemp = repositorioVacacionesemp;
-            _datosEmpresaService = datosEmpresaService;
+            _datosEmpresaService = datosEmpresaService; 
+            //_repositoriogpuestos = repositoriogpuestos;
+
             _pdfService = pdfService;
         }
 

@@ -7,6 +7,10 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using AQUA_CORE.Models.rh;
 
 using AQUA_CORE.ViewsModels.RH;
+using OfficeOpenXml;
+using MySql.Data.MySqlClient;
+using System.Data;
+using OfficeOpenXml.Style;
 
 namespace AQUA_CORE.Controllers.RH
 {
@@ -295,6 +299,7 @@ namespace AQUA_CORE.Controllers.RH
             return RedirectToAction("Details", new { id_gestionpuesto });
         }
 
+
         private async Task LlenarViewBags()
         {
             var departamentos = await _repositorioDepartamentos.ObtenerDepartamentos();
@@ -312,6 +317,60 @@ namespace AQUA_CORE.Controllers.RH
                 Text = p.nom_puesto
             }).ToList();
         }
+  
+            
 
-    }
+            [HttpGet()]
+            public async Task<IActionResult> ExportarExcel([FromQuery] DateTime fecha_asignacion)
+            {
+            var lista = await _repositoriogpuestos.VObtenerListadoFecha(fecha_asignacion);
+
+                using var package = new ExcelPackage();
+                var ws = package.Workbook.Worksheets.Add("Gestión de Puestos");
+
+                // Encabezados
+                ws.Cells["A1"].Value = "No.";
+                ws.Cells["B1"].Value = "No. de Empleado";
+                ws.Cells["C1"].Value = "Nombre";
+                ws.Cells["D1"].Value = "Departamento";
+                ws.Cells["E1"].Value = "Puesto";
+                ws.Cells["F1"].Value = "Fecha Asignación";
+                ws.Cells["G1"].Value = "Fecha Final";
+                ws.Cells["H1"].Value = "Observación";
+
+                using (var range = ws.Cells["A1:H1"])
+                {
+                    range.Style.Font.Bold = true;
+                    range.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                    range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                }
+
+                // Contenido
+                int row = 2;
+                int num = 1;
+                foreach (var item in lista)
+                {
+                    ws.Cells[row, 1].Value = num++;
+                    ws.Cells[row, 2].Value = item.num_empleado;
+                    ws.Cells[row, 3].Value = item.nombre_completo;
+                    ws.Cells[row, 4].Value = item.NombreDepartamento;
+                    ws.Cells[row, 5].Value = item.nom_puesto;
+                    ws.Cells[row, 6].Value = item.fecha_asignacion.ToString("yyyy-MM-dd");
+                    ws.Cells[row, 7].Value = item.fecha_final?.ToString("yyyy-MM-dd") ?? "Laborando";
+                    ws.Cells[row, 8].Value = item.observacion;
+                    row++;
+                }
+
+                ws.Cells[ws.Dimension.Address].AutoFitColumns();
+
+                var fileName = $"GestionPuestos_{DateTime.Now:yyyyMMddHHmmss}.xlsx";
+                var content = package.GetAsByteArray();
+
+                return File(content,
+                            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                            fileName);
+            }
+
+
+        }
 }

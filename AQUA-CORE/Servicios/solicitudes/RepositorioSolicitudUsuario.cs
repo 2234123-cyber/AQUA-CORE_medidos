@@ -12,6 +12,9 @@ using AQUA_CORE.Models;
 using AQUA_CORE.ViewsModels;
 using iText.Kernel.Pdf.Canvas.Wmf;
 using AQUA_CORE.Models.solicitudes;
+using Microsoft.EntityFrameworkCore.SqlServer.Scaffolding.Internal;
+using AQUA_CORE.Helpers;
+using System.Reflection.PortableExecutable;
 
 
 namespace AQUA_CORE.Servicios.solicitudes
@@ -436,67 +439,65 @@ namespace AQUA_CORE.Servicios.solicitudes
                             {
                                 solicitudDetalle = new vsolicitudusuario
                                 {
-                                    IDSolicitud = (int)reader["IDSolicitud"],
-                                    Nombre = reader["Nombre"] as string,
-                                    SolicitadoPor = reader["SolicitadoPor"] as string,
-                                    Parentesco = reader["Parentesco"] as string,
-                                    IDComunidad = (int)reader["IDComunidad"],
-                                    Comunidad = reader["Comunidad"] as string,
-                                    IDEstadoPredio = (int)reader["IDEstadoPredio"],
-                                    EstadoPredio = reader["EstadoPredio"] as string,
-                                    IDTipoUsuario = (int)reader["IDTipoUsuario"],
-                                    TipoUsuario = reader["TipoUsuario"] as string,
-                                    IDTipoContrato = (int)reader["IDTipoContrato"],
-                                    TipoContrato = reader["TipoContrato"] as string,
-                                    Referencias = reader["Referencias"] as string,
-                                    Fecha = (DateTime)reader["Fecha"],
-                                    FechaCompromiso = (DateTime)reader["FechaCompromiso"],
-                                    IDRegimenFiscal = (int)reader["IDRegimenFiscal"],
-                                    RegimenFiscal = reader["RegimenFiscal"] as string,
-                                    NombrePropietario = reader["NombrePropietario"] as string,
-                                    id_calle = (int)reader["id_calle"],
-                                    Calle = reader["Calle"] as string,
-                                    NoExt = reader["NoExt"] as string,
-                                    NoInt = reader["NoInt"] as string,
-                                    IDColonia = (int)reader["IDColonia"],
-                                    NombreAsentamiento = reader["NombreAsentamiento"] as string,
-                                    IDMunicipio = (int)reader["IDMunicipio"],
-                                    Municipio = reader["Municipio"] as string,
-                                    CP = reader["CP"] as string,
-                                    IDEstado = (int)reader["IDEstado"],
-                                    Estado = reader["Estado"] as string,
-                                    IDPais = (int)reader["IDPais"],
-                                    Pais = reader["Pais"] as string,
-                                    IDMoneda = (int)reader["IDMoneda"],
-                                    Moneda = reader["Moneda"] as string,
-                                    IDFormaPago = (int)reader["IDFormaPago"],
-                                    ClaveFormaPago = reader["ClaveFormaPago"] as string,
-                                    FormaPago = reader["FormaPago"] as string,
-                                    IDMetodoPago = (int)reader["IDMetodoPago"],
-                                    ClaveMetodoPago = reader["ClaveMetodoPago"] as string,
-                                    MetodoPago = reader["MetodoPago"] as string,
-                                    IDUsoCFDI = (int)reader["IDUsoCFDI"],
-                                    ClaveCFDI = reader["ClaveCFDI"] as string,
-                                    UsoCFDI = reader["UsoCFDI"] as string,
-                                    Status = reader["Status"] as string,
-                                    IDCondicionesPago = (int)reader["IDCondicionesPago"],
-                                    ClaveCondicionesPago = reader["ClaveCondicionesPago"] as string,
-                                    Condiciones = reader["Condiciones"] as string,
-                                    Telefonouno = reader["Telefonouno"] as string,
-                                    Telefonodos = reader["Telefonodos"] as string,
-                                    RFC = reader["RFC"] as string,
-                           
-                                   
-                                    idregion = (int)reader["idregion"],
-                                    Region = reader["Region"] as string,
-                                    id_ruta = (int)reader["id_ruta"],
-                                    Ruta = reader["Ruta"] as string,
-                                    Manzana = (int)reader["Manzana"],
-                                    Lote = (int)reader["Lote"],
-                                    Ubicacion = reader["Ubicacion"] as string,
-                                    latitud = (decimal)reader["latitud"],
-                                    longitud = (decimal)reader["longitud"],
-                                    ID_Factibilidades = reader["ID_Factibilidades"] as int?
+                                    IDSolicitud = reader.GetValueOrDefault<int>("IDSolicitud"),
+                                    Nombre = reader.GetStringOrEmpty("Nombre"),
+                                    SolicitadoPor = reader.GetStringOrEmpty("SolicitadoPor"),
+                                    Parentesco = reader.GetStringOrEmpty("Parentesco"),
+                                    IDComunidad = reader.GetValueOrDefault<int>("IDComunidad"),
+                                    Comunidad = reader.GetStringOrEmpty("Comunidad"),
+                                    IDEstadoPredio = reader.GetValueOrDefault<int>("IDEstadoPredio"),
+                                    EstadoPredio = reader.GetStringOrEmpty("EstadoPredio"),
+                                    IDTipoUsuario = reader.GetValueOrDefault<int>("IDTipoUsuario"),
+                                    TipoUsuario = reader.GetStringOrEmpty("TipoUsuario"),
+                                    IDTipoContrato = reader.GetValueOrDefault<int>("IDTipoContrato"),
+                                    TipoContrato = reader.GetStringOrEmpty("TipoContrato"),
+                                    Referencias = reader.GetStringOrEmpty("Referencias"),
+                                    Fecha = reader.GetValueOrDefault<DateTime>("Fecha"),
+                                    FechaCompromiso = reader.GetValueOrDefault<DateTime>("FechaCompromiso"),
+                                    IDRegimenFiscal = reader.GetValueOrDefault<int>("IDRegimenFiscal"),
+                                    RegimenFiscal = reader.GetStringOrEmpty("RegimenFiscal"),
+                                    NombrePropietario = reader.GetStringOrEmpty("NombrePropietario"),
+                                    id_calle = reader.GetValueOrDefault<int>("id_calle"),
+                                    Calle = reader.GetStringOrEmpty("Calle"),
+                                    NoExt = reader.GetStringOrEmpty("NoExt"),
+                                    NoInt = reader.GetStringOrEmpty("NoInt"),
+                                    IDColonia = reader.GetValueOrDefault<int>("IDColonia"),
+                                    NombreAsentamiento = reader.GetStringOrEmpty("NombreAsentamiento"),
+                                    IDMunicipio = reader.GetValueOrDefault<int>("IDMunicipio"),
+                                    Municipio = reader.GetStringOrEmpty("Municipio"),
+                                    CP = reader.GetStringOrEmpty("CP"),
+                                    IDEstado = reader.GetValueOrDefault<int>("IDEstado"),
+                                    Estado = reader.GetStringOrEmpty("Estado"),
+                                    IDPais = reader.GetValueOrDefault<int>("IDPais"),
+                                    Pais = reader.GetStringOrEmpty("Pais"),
+                                    IDMoneda = reader.GetValueOrDefault<int>("IDMoneda"),
+                                    Moneda = reader.GetStringOrEmpty("Moneda"),
+                                    IDFormaPago = reader.GetValueOrDefault<int>("IDFormaPago"),
+                                    ClaveFormaPago = reader.GetStringOrEmpty("ClaveFormaPago"),
+                                    FormaPago = reader.GetStringOrEmpty("FormaPago"),
+                                    IDMetodoPago = reader.GetValueOrDefault<int>("IDMetodoPago"),
+                                    ClaveMetodoPago = reader.GetStringOrEmpty("ClaveMetodoPago"),
+                                    MetodoPago = reader.GetStringOrEmpty("MetodoPago"),
+                                    IDUsoCFDI = reader.GetValueOrDefault<int>("IDUsoCFDI"),
+                                    ClaveCFDI = reader.GetStringOrEmpty("ClaveCFDI"),
+                                    UsoCFDI = reader.GetStringOrEmpty("UsoCFDI"),
+                                    Status = reader.GetStringOrEmpty("Status"),
+                                    IDCondicionesPago = reader.GetValueOrDefault<int>("IDCondicionesPago"),
+                                    ClaveCondicionesPago = reader.GetStringOrEmpty("ClaveCondicionesPago"),
+                                    Condiciones = reader.GetStringOrEmpty("Condiciones"),
+                                    Telefonouno = reader.GetStringOrEmpty("Telefonouno"),
+                                    Telefonodos = reader.GetStringOrEmpty("Telefonodos"),
+                                    RFC = reader.GetStringOrEmpty("RFC"),
+                                    idregion = reader.GetValueOrDefault<int>("idregion"),
+                                    Region = reader.GetStringOrEmpty("Region"),
+                                    id_ruta = reader.GetValueOrDefault<int>("id_ruta"),
+                                    Ruta = reader.GetStringOrEmpty("Ruta"),
+                                    Manzana = reader.GetValueOrDefault<int>("Manzana"),
+                                    Lote = reader.GetValueOrDefault<int>("Lote"),
+                                    Ubicacion = reader.GetStringOrEmpty("Ubicacion"),
+                                    latitud = reader.GetValueOrDefault<decimal>("latitud"),
+                                    longitud = reader.GetValueOrDefault<decimal>("longitud"),
+                                    ID_Factibilidades = reader.GetValueOrDefault<int>("ID_Factibilidades")
                                 };
                             }
                         }
@@ -520,8 +521,7 @@ namespace AQUA_CORE.Servicios.solicitudes
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = @"INSERT INTO solicitudusuario (SolicitadoPor, Parentesco, IDComunidad, IDEstadoPredio, IDTipoUsuario, IDTipoContrato, Referencias, Fecha, FechaCompromiso, IDRegimenFiscal, NombrePropietario, id_calle, NoExt, NoInt, IDColonia, IDMunicipio, CP, IDEstado, IDPais, IDMoneda, IDFormaPago, IDMetodoPago, Status, IDCondicionesPago, Telefonouno, Telefonodos, RFC, IDTipoIVA, IDUsoCFDI, idregion, id_ruta, Manzana, Lote, Ubicacion, latitud, longitud) 
-                                 VALUES (@SolicitadoPor, @Parentesco, @IDComunidad, @IDEstadoPredio, @IDTipoUsuario, @IDTipoContrato, @Referencias, @Fecha, @FechaCompromiso, @IDRegimenFiscal, @NombrePropietario, @id_calle, @NoExt, @NoInt, @IDColonia, @IDMunicipio, @CP, @IDEstado, @IDPais, @IDMoneda, @IDFormaPago, @IDMetodoPago, @Status, @IDCondicionesPago, @Telefonouno, @Telefonodos, @RFC, @IDTipoIVA, @IDUsoCFDI, @idregion, @id_ruta, @Manzana, @Lote, @Ubicacion, @latitud, @longitud)";
+                    string insertQuery = "INSERT INTO solicitudusuario (SolicitadoPor, Parentesco, IDComunidad, IDEstadoPredio, IDTipoUsuario, IDTipoContrato, Referencias, Fecha, FechaCompromiso, IDRegimenFiscal, NombrePropietario, id_calle, NoExt, NoInt, IDColonia, IDMunicipio, CP, IDEstado, IDPais, IDMoneda, IDFormaPago, IDMetodoPago, Status, IDCondicionesPago, Telefonouno, Telefonodos, RFC, IDTipoIVA, IDUsoCFDI, idregion, id_ruta, Manzana, Lote, Ubicacion, latitud, longitud)  VALUES (@SolicitadoPor, @Parentesco, @IDComunidad, @IDEstadoPredio, @IDTipoUsuario, @IDTipoContrato, @Referencias, @Fecha, @FechaCompromiso, @IDRegimenFiscal, @NombrePropietario, @id_calle, @NoExt, @NoInt, @IDColonia, @IDMunicipio, @CP, @IDEstado, @IDPais, @IDMoneda, @IDFormaPago, @IDMetodoPago, @Status, @IDCondicionesPago, @Telefonouno, @Telefonodos, @RFC, @IDTipoIVA, @IDUsoCFDI, @idregion, @id_ruta, @Manzana, @Lote, @Ubicacion, @latitud, @longitud)";
 
                     solicitud.Fecha = DateTime.Now;
                     string cadenafecha = solicitud.Fecha.Year.ToString() + "/" + solicitud.Fecha.Month.ToString() + "/" + solicitud.Fecha.Day.ToString();
@@ -563,8 +563,8 @@ namespace AQUA_CORE.Servicios.solicitudes
                        
                         insertCommand.Parameters.AddWithValue("@idregion", 0);  // Valor por defecto para idregion
                         insertCommand.Parameters.AddWithValue("@id_ruta", 0);  // Valor por defecto para id_ruta
-                        insertCommand.Parameters.AddWithValue("@Manzana", "Desconocido");  // Valor por defecto para Manzana
-                        insertCommand.Parameters.AddWithValue("@Lote", "Desconocido");  // Valor por defecto para Lote
+                        insertCommand.Parameters.AddWithValue("@Manzana", 0);  // Valor por defecto para Manzana
+                        insertCommand.Parameters.AddWithValue("@Lote", 0);  // Valor por defecto para Lote
                         insertCommand.Parameters.AddWithValue("@Ubicacion", "Desconocido");
                         insertCommand.Parameters.AddWithValue("@latitud", solicitud.latitud);
                         insertCommand.Parameters.AddWithValue("@longitud", solicitud.longitud);
@@ -738,78 +738,77 @@ namespace AQUA_CORE.Servicios.solicitudes
         {
             try
             {
+                ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+
                 using (var package = new ExcelPackage())
                 {
-                    var worksheet = package.Workbook.Worksheets.Add("Catalogo Solicitudes");
+                    var worksheet = package.Workbook.Worksheets.Add("Catálogo Solicitudes");
                     string fechaActual = DateTime.UtcNow.ToString("dd-MM-yyyy");
 
-                    // Establecer el título
-                    worksheet.Cells["A1:G1"].Merge = true;
+                    // Título
+                    worksheet.Cells["A1:P1"].Merge = true;
                     worksheet.Cells["A1"].Value = "Listado de Solicitudes";
                     worksheet.Cells["A1"].Style.Font.Bold = true;
                     worksheet.Cells["A1"].Style.Font.Size = 14;
                     worksheet.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-                    worksheet.Cells["A1"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
-                    worksheet.Cells["A1"].Style.Border.Top.Style = ExcelBorderStyle.Thin;
-                    worksheet.Cells["A1"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
 
-                    // Establecer la fecha
-                    worksheet.Cells["A2:G2"].Merge = true;
+                    // Fecha
+                    worksheet.Cells["A2:P2"].Merge = true;
                     worksheet.Cells["A2"].Value = fechaActual;
                     worksheet.Cells["A2"].Style.Font.Bold = true;
                     worksheet.Cells["A2"].Style.Font.Size = 10;
                     worksheet.Cells["A2"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-                    worksheet.Cells["A2"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
-                    worksheet.Cells["A2"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
 
-                    // Establecer el nombre de la organización
-                    worksheet.Cells["A3:G3"].Merge = true;
+                    // Empresa
+                    worksheet.Cells["A3:P3"].Merge = true;
                     worksheet.Cells["A3"].Value = nombreEmpresa;
                     worksheet.Cells["A3"].Style.Font.Bold = true;
                     worksheet.Cells["A3"].Style.Font.Size = 10;
                     worksheet.Cells["A3"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-                    worksheet.Cells["A3"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
-                    worksheet.Cells["A3"].Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
 
-                    // Encabezados de columnas
-                    worksheet.Cells[5, 1].Value = "ID";
-                    worksheet.Cells[5, 2].Value = "Solicitado Por";
-                    worksheet.Cells[5, 3].Value = "RFC";
-                    worksheet.Cells[5, 4].Value = "Calle";
-                    worksheet.Cells[5, 5].Value = "Colonia";
-                    worksheet.Cells[5, 6].Value = "Municipio";
-                    worksheet.Cells[5, 7].Value = "CP";
-
-                    // Establecer estilo para el encabezado
-                    using (var range = worksheet.Cells["A5:G5"])
+                    // Encabezados
+                    string[] headers = new string[]
                     {
-                        range.Style.Font.Bold = true;
-                        range.Style.Fill.PatternType = ExcelFillStyle.Solid;
-                        range.Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
-                        range.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-                        range.Style.VerticalAlignment = ExcelVerticalAlignment.Center;
-                        range.Style.Border.Bottom.Style = ExcelBorderStyle.Thin;
+                "ID Solicitud", "Solicitado Por", "Parentesco", "Referencias", "Fecha",
+                "Fecha Compromiso", "Nombre del Propietario", "No.Ext", "No.Int", "Código Postal",
+                "Status", "Teléfono 1", "Teléfono 2", "RFC", "Latitud", "Longitud"
+                    };
+
+                    for (int i = 0; i < headers.Length; i++)
+                    {
+                        worksheet.Cells[5, i + 1].Value = headers[i];
+                        worksheet.Cells[5, i + 1].Style.Font.Bold = true;
+                        worksheet.Cells[5, i + 1].Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        worksheet.Cells[5, i + 1].Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightGray);
+                        worksheet.Cells[5, i + 1].Style.Border.BorderAround(ExcelBorderStyle.Thin);
+                        worksheet.Cells[5, i + 1].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
                     }
 
-                    // Rellenar la hoja de trabajo con los datos de las solicitudes
+                    // Datos
                     int row = 6;
                     foreach (var solicitud in solicitudes)
                     {
                         worksheet.Cells[row, 1].Value = solicitud.IDSolicitud;
                         worksheet.Cells[row, 2].Value = solicitud.solicitadopor;
-                        worksheet.Cells[row, 3].Value = solicitud.RFC;
-                        worksheet.Cells[row, 4].Value = solicitud.id_calle;
-                        worksheet.Cells[row, 5].Value = solicitud.IDColonia;
-                        worksheet.Cells[row, 6].Value = solicitud.IDMunicipio;
-                        worksheet.Cells[row, 7].Value = solicitud.CP;
-
+                        worksheet.Cells[row, 3].Value = solicitud.parentesco;
+                        worksheet.Cells[row, 4].Value = solicitud.Referencias;
+                        worksheet.Cells[row, 5].Value = solicitud.Fecha.ToString("dd/MM/yyyy");
+                        worksheet.Cells[row, 6].Value = solicitud.FechaCompromiso.ToString("dd/MM/yyyy");
+                        worksheet.Cells[row, 7].Value = solicitud.NombrePropietario;
+                        worksheet.Cells[row, 8].Value = solicitud.NoExt;
+                        worksheet.Cells[row, 9].Value = solicitud.NoInt;
+                        worksheet.Cells[row, 10].Value = solicitud.CP;
+                        worksheet.Cells[row, 11].Value = solicitud.Status;
+                        worksheet.Cells[row, 12].Value = solicitud.Telefonouno;
+                        worksheet.Cells[row, 13].Value = solicitud.Telefonodos;
+                        worksheet.Cells[row, 14].Value = solicitud.RFC;
+                        worksheet.Cells[row, 15].Value = solicitud.latitud;
+                        worksheet.Cells[row, 16].Value = solicitud.longitud;
                         row++;
                     }
 
-                    // Ajustar el tamaño de las columnas
                     worksheet.Cells.AutoFitColumns();
 
-                    // Guardar el paquete Excel en un flujo de memoria
                     var stream = new MemoryStream();
                     package.SaveAs(stream);
                     stream.Position = 0;

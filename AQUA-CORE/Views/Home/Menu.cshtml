@@ -6,7 +6,7 @@
 
 
 }
-
+@using Microsoft.AspNetCore.Identity
 
 <!DOCTYPE html>
 <html lang="en">
@@ -39,7 +39,10 @@
 
 
 </head>
-
+@if (User.Identity.IsAuthenticated && User.IsInRole("Administrador"))
+{
+    <div class="alert alert-success">Bienvenido Administrador</div>
+}
     <div class="d-flex h-100 mx-auto flex-column" style="width:100%">
         <header>
             <div class="inner">
@@ -237,6 +240,15 @@
 
                 @* <a asp-controller="Facturación" asp-action="Index" asp-route-id="" class="custom-btn btn-10"> Entrar</a> *@
                 <a href="~/RH/Index" class="custom-btn btn-10">Entrar</a>
+            </div>  
+
+            <div class="cardexp">
+                <h6>Gestion De Correspondencia</h6>
+                <div class="bar"></div>
+                <p>Expedientes</p>
+
+                @* <a asp-controller="Facturación" asp-action="Index" asp-route-id="" class="custom-btn btn-10"> Entrar</a> *@
+                <a href="~/GC/Index" class="custom-btn btn-10">Entrar</a>
             </div>
 
              

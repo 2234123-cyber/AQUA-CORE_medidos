@@ -3,17 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactividad de tarjetas</title>
+    <title>Tarjetas con opciones fijas</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         /* Estilo para las tarjetas y su comportamiento */
         .card-body {
-            display: none;
-        }
-
-        /* Al hacer hover sobre la tarjeta se muestran las opciones */
-        .card:hover .card-body {
-            display: block;
+            display: block; /* Mostrar siempre el contenido */
         }
 
         /* Distribución horizontal en dos líneas */
@@ -47,11 +42,41 @@
             background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Red_X.svg/1024px-Red_X.svg.png') no-repeat center center;
             background-size: 20px;
         }
+
+        /* Fijar las tarjetas en la pantalla */
+        .fixed-card {
+            position: fixed;
+            top: 50px; /* Ajusta la distancia desde la parte superior de la ventana */
+            left: 50px; /* Ajusta la distancia desde el lado izquierdo de la ventana */
+            width: 300px; /* O ajusta el tamaño según lo necesites */
+            z-index: 9999; /* Asegúrate de que las tarjetas estén por encima de otros elementos */
+        }
+
+        /* Opcional: Diseño con Flexbox o Grid */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        /* Si deseas que las tarjetas se ajusten a la pantalla, usa este estilo */
+        .card {
+            flex: 0 0 30%; /* Ancho fijo del 30% de las tarjetas */
+            margin-bottom: 20px;
+        }
+
+        .scrollable-card-body {
+            max-height: 300px; /* ajusta a tu necesidad */
+            overflow-y: auto;
+        }
+   
     </style>
 </head>
 <body>
     <div class="container mt-5">
-        <div class="row">
+        <div class="d-flex flex-column align-items-start">
+
+
             <!-- Línea 1: Tarjetas 1 a 5 -->
             <div class="col-md-12 d-flex justify-content-between">
                 <!-- Tarjeta 1: ADMINISTRACION -->
@@ -156,7 +181,7 @@
 
                 <!-- Tarjeta 3: ALMACENES -->
                 <div class="col-md-4 mb-4">
-                    <div class="card">
+                    <div class="card-body scrollable-card-body">
                         <div class="card-header">
                             <h5 class="card-title">cajas</h5>
                         </div>
@@ -531,7 +556,7 @@
         // Función para alternar entre palomita (check) y tache (cross) en los checkboxes
         function toggleCheckbox(checkbox) {
             if (checkbox.dataset.clicks === undefined) {
-                checkbox.dataset.clicks = 0; // inicializamos el contador de clics si no existe
+                checkbox.dataset.clicks = 0; // Inicializamos el contador de clics si no existe
             }
 
             // Incrementar el contador de clics
@@ -543,7 +568,7 @@
             } else if (checkbox.dataset.clicks == 2) {
                 checkbox.classList.add('unchecked');
                 checkbox.classList.remove('checked');
-                checkbox.dataset.clicks = 0; // resetear después del segundo clic
+                checkbox.dataset.clicks = 0; // Resetear después del segundo clic
             }
         }
     </script>

@@ -2,6 +2,7 @@
 using AQUA_CORE.Models.ordenes;
 using AQUA_CORE.Models.Padron;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using MySqlConnector;
 
 namespace AQUA_CORE.Servicios
@@ -31,8 +32,8 @@ namespace AQUA_CORE.Servicios
             using (var connection = new MySqlConnection(_connectionString))
             {
                 await connection.OpenAsync();
-                string query = @"INSERT INTO cuotas_fijas (tarifa_id, periodo, cuota, tipo_servicio) 
-                                VALUES (@TarifaId, @Periodo, @Cuota, @Tipo_Servicio);";
+                string query = @"INSERT INTO cuotas_fijas (tarifa_id, periodo, cuota, tipo_servicio, tipo_cobro) 
+                                VALUES (@TarifaId, @Periodo, @Cuota, @Tipo_Servicio,@Tipocobro);";
 
                 using (var command = new MySqlCommand(query, connection))
                 {
@@ -40,6 +41,10 @@ namespace AQUA_CORE.Servicios
                     command.Parameters.AddWithValue("@Periodo", cuotaFija.periodo);
                     command.Parameters.AddWithValue("@Cuota", cuotaFija.cuota);
                     command.Parameters.AddWithValue("@Tipo_Servicio", cuotaFija.tipo_servicio);
+                    if (cuotaFija.tipo_cobro == null || cuotaFija.tipo_cobro == string.Empty)
+                    { cuotaFija.tipo_cobro = "Fijo"; }
+                    
+                    command.Parameters.AddWithValue("@Tipocobro", cuotaFija.tipo_cobro);
 
                     await command.ExecuteNonQueryAsync();
                 }
@@ -72,7 +77,8 @@ namespace AQUA_CORE.Servicios
                                     periodo = (int)reader["Periodo"],
                                     cuota = (Decimal)reader["Cuota"],
                                     tarifaId = (int)reader["tarifa_Id"],
-                                    tipo_servicio = (string)reader["Tipo_Servicio"]
+                                    tipo_servicio = (string)reader["Tipo_Servicio"],
+                                    tipo_cobro = (string)reader["tipo_cobro"]
                                 };
                             }
                         }
@@ -92,7 +98,7 @@ namespace AQUA_CORE.Servicios
             {
                 await connection.OpenAsync();
                 string query = @"UPDATE cuotas_fijas SET tarifa_id = @TarifaId, periodo = @Periodo, 
-                                cuota = @Cuota, tipo_servicio = @Tipo_Servicio WHERE id = @Id";
+                                cuota = @Cuota, tipo_servicio = @Tipo_Servicio, tipo_cobro= @Tipocobro WHERE id = @Id";
 
                 using (var command = new MySqlCommand(query, connection))
                 {
@@ -101,6 +107,11 @@ namespace AQUA_CORE.Servicios
                     command.Parameters.AddWithValue("@Periodo", cuotaFija.periodo);
                     command.Parameters.AddWithValue("@Cuota", cuotaFija.cuota);
                     command.Parameters.AddWithValue("@Tipo_Servicio", cuotaFija.tipo_servicio);
+                    if (cuotaFija.tipo_cobro == null || cuotaFija.tipo_cobro == string.Empty)
+                    { cuotaFija.tipo_cobro = "Fijo"; }
+
+                    command.Parameters.AddWithValue("@Tipocobro", cuotaFija.tipo_cobro);
+
 
                     await command.ExecuteNonQueryAsync();
                 }
@@ -139,7 +150,8 @@ namespace AQUA_CORE.Servicios
                                     tarifaId = reader.GetInt32("tarifa_id"),
                                     periodo = reader.GetInt32("periodo"),
                                     cuota = reader.GetDecimal("cuota"),
-                                    tipo_servicio = reader.GetString("Tipo_Servicio")
+                                    tipo_servicio = reader.GetString("Tipo_Servicio"),
+                                    tipo_cobro = reader.GetString("tipo_cobro")
                                 });
                             }
                         }

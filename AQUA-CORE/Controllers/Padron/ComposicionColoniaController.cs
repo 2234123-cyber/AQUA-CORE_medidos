@@ -56,12 +56,20 @@ public class ComposicionColoniaController : Controller
             table.AddHeaderCell(new Cell().Add(new Paragraph("Colonia").SetBold()));
             table.AddHeaderCell(new Cell().Add(new Paragraph("Total").SetBold()));
 
+            long sumatotal = 0;
+
             foreach (var item in data)
             {
                 table.AddCell(new Cell().Add(new Paragraph(item.IDColonia.ToString(""))));
                 table.AddCell(new Cell().Add(new Paragraph(item.Colonia)));
                 table.AddCell(new Cell().Add(new Paragraph(item.Cuantos.ToString(""))));
+
+                sumatotal += item.Cuantos;
             }
+
+            table.AddCell(new Cell(1, 2).Add(new Paragraph("Total General").SetBold())); // Celda combinada de 2 columnas
+            table.AddCell(new Cell().Add(new Paragraph(sumatotal.ToString()).SetBold()));
+
 
             document.Add(table);
             document.Close();
@@ -87,7 +95,7 @@ public class ComposicionColoniaController : Controller
         ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
         Image imagen = new Image(imageData);
 
-        imagen.ScaleToFit(100, 70);
+        imagen.ScaleToFit(55, 70);
         imagen.SetFixedPosition(20, 780);
 
         ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
@@ -116,11 +124,15 @@ public class ComposicionColoniaController : Controller
     private void AddTituloContent(Document document, string tituloReporte)
     {
         PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-        float fontSize12 = 9;
+        float fontSize12 = 9;  
         float fontSize10 = 9;
         float fontSize8 = 9;
 
-        Table tableTitulo = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1 })).UseAllAvailableWidth();
+        Table tableTitulo = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1 }))
+    .UseAllAvailableWidth()
+    .SetHorizontalAlignment(HorizontalAlignment.CENTER)
+    .SetMarginBottom(10);
+
 
         Cell cell = new Cell().Add(new Paragraph("").SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER));
         tableTitulo.AddHeaderCell(cell);

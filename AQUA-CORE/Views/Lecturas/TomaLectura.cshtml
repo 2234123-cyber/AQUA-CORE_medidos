@@ -1,0 +1,74 @@
+﻿@using AQUA_CORE.Models.Padron
+@{
+    ViewBag.Title = "Lectura de Usuarios";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var regiones = ViewBag.Regiones as List<Regiones>;
+    var rutas = ViewBag.Rutas as List<Rutas>;
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Lectura de Usuarios</h2>
+
+    <form action="@Url.Action("GenerarPDFLecturas", "Lecturas")" method="post" target="_blank">
+        <div class="card p-4 shadow-sm">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="IDRegion" class="form-label">Selecciona una región</label>
+                    <select class="form-select" id="IDRegion" name="idRegion" required>
+                        <option value="">-- Selecciona región --</option>
+                        @foreach (var region in regiones)
+                        {
+                            <option value="@region.idregion">@region.Region</option>
+                        }
+                    </select>
+                </div>
+
+            <div class="col-md-6">
+                <label for="IDRuta" class="form-label">Selecciona una ruta</label>
+                <select class="form-select" id="IDRuta" name="IDRuta">
+                    
+                </select>
+            </div>
+        </div>
+
+        <div class="text-end">
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-search"></i> Genera Reporte
+            </button>
+        </div>
+    </form>
+
+   
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        // Cargar las rutas al seleccionar una región
+        $('#IDRegion').change(function () {
+            var idregion = $(this).val();
+            if (idregion) {
+                $.ajax({
+                    url: '@Url.Action("RutasPorRegion", "Lecturas")',
+                    type: 'GET',
+                    data: { idregion: idregion },
+                    success: function (data) {
+                        var rutaSelect = $('#IDRuta');
+                        rutaSelect.empty();
+                        rutaSelect.append('<option value="">Seleccione el tipo de Ruta</option>');
+                        $.each(data, function (index, item) {
+                            rutaSelect.append('<option value="' + item.id_ruta + '" data-claveruta="' + item.claveruta + '">' + item.ruta + '</option>');
+                        });
+                    },
+                    error: function () {
+                        alert("Error al cargar las rutas.");
+                    }
+                });
+            } else {
+                $('#id_ruta').empty().append('<option value="">Seleccione el tipo de Ruta</option>');
+            }
+        });
+    });
+</script>

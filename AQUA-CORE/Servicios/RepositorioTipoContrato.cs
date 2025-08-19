@@ -213,7 +213,8 @@ namespace AQUA_CORE.Servicios
 
                                     IDTipoContrato = (int)reader["IDTipoContrato"],
                                     ClaveTipoContrato = (string)reader["ClaveTipoContrato"],
-                                    Descripcion = (string)reader["Descripcion"]
+                                    Descripcion = reader["Descripcion"] as string ?? string.Empty
+
 
 
                                 };

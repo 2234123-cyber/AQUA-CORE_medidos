@@ -129,6 +129,11 @@ public class Usuario
     [Display(Name = "Estado del Medidor")]
     public string EstadoMedidor { get; set; }
 
+    public string Nomedidor { get; set; }
+
+    public string ubmedidor { get; set; }
+
+
     [Display(Name = "Diámetro")]
     public int ID_Diametro { get; set; }
 
@@ -136,7 +141,7 @@ public class Usuario
     [Display(Name = "Descuento para la cuenta")]
     public int IDDescuento { get; set; }
 
-   
+
 
 
 
@@ -159,145 +164,194 @@ public class Usuario
     public decimal Otros { get; internal set; }
     public decimal IVA { get; internal set; }
     public string? Periodo { get; internal set; }
-    public bool Alcanaraillado2 { get;set; }
+    public bool Alcanaraillado2 { get; set; }
     public bool Saneamiento2 { get; set; }
 }
 
-public class VUsuario
-{
-    [Key]
-    public int IDUsuario { get; set; }
+    public class VUsuario
+    {
+        [Key]
+        public int IDUsuario { get; set; }
 
-    [Required]
-    public int Cuenta { get; set; }
+        [Required]
+        public int Cuenta { get; set; }
 
-    [Required]
-    [StringLength(255)]
-    public string Nombre { get; set; }
+        [Required]
+        [StringLength(255)]
+        public string Nombre { get; set; }
 
-    public int IDCalle { get; set; }
-    public string Calle { get; set; } // Nombre de la calle
+        // Dirección compuesta (CONCAT(calle, ' ', NumExt))
+        [StringLength(500)]
+        public string Direccion { get; set; }
 
-    public int IDColonia { get; set; }
-    [StringLength(255)]
-    public string NombreAsentamiento { get; set; } // Nombre de la colonia
+        // Comunidad
+        public int IDComunidad { get; set; }
+        [StringLength(255)]
+        public string Comunidad { get; set; }
 
-    public int IDComunidad { get; set; }
-    [StringLength(255)]
-    public string Comunidad { get; set; }
+        // Estado del predio
+        public int IDEstadoPredio { get; set; }
+        [StringLength(255)]
+        public string EstadoPredio { get; set; }
 
-    public int IDMunicipio { get; set; }
-    [StringLength(255)]
-    public string Municipio { get; set; } // Descripción del municipio
+        // Tipo de usuario
+        public int IDTipoUsuario { get; set; }
+        [StringLength(255)]
+        public string TipoUsuario { get; set; }
 
-    public int IDEstado { get; set; }
-    [StringLength(255)]
-    public string Estado { get; set; } // Estado
+        // Tipo de contrato
+        public int IDTipoContrato { get; set; }
+        [StringLength(255)]
+        public string TipoContrato { get; set; }
 
-    public int IDPais { get; set; }
-    [StringLength(255)]
-    public string Pais { get; set; } // País
+        // Referencias y fecha de registro
+        [StringLength(500)]
+        public string Referencias { get; set; }
 
-    [Display(Name = "Giro")]
-    public int IDGiro { get; set; }
-    public string Giro { get; set; }
+        [Required]
+        public DateTime Fecha { get; set; }
 
-    [Display(Name = "Tarifa")]
-    public int IDTarifa { get; set; }
-    public string Tarifa { get; set; }
+        // “Descripción” genérica (viene de cmu.Descripcion sin alias específico)
+        [StringLength(255)]
+        public string Descripcion { get; set; }
 
-    [StringLength(5)]
-    public string Cp { get; set; } // Código Postal
+        // Calle y número
+        public int IDCalle { get; set; }
+        [StringLength(255)]
+        public string Calle { get; set; }
 
-    [StringLength(10)]
-    public string NumExt { get; set; } // Número exterior
+        [StringLength(10)]
+        public string NumExt { get; set; }
 
-    [StringLength(10)]
-    public string NumInt { get; set; } // Número interior
+        [StringLength(10)]
+        public string NumInt { get; set; }
 
-    [StringLength(500)]
-    public string Referencias { get; set; } // Referencias del usuario
+        // Colonia
+        public int IDColonia { get; set; }
+        [StringLength(255)]
+        public string NombreAsentamiento { get; set; }
 
-    [StringLength(20)]
-    public string Telefono { get; set; }
+        // Municipio
+        public int IDMunicipio { get; set; }
+        [StringLength(255)]
+        public string Municipio { get; set; }
 
-    [StringLength(20)]
-    public string Telefono2 { get; set; }
+        // Código Postal
+        [StringLength(5)]
+        public string Cp { get; set; }
 
-    [StringLength(255)]
-    public string Email { get; set; }
+        // Estado y país
+        public int IDEstado { get; set; }
+        [StringLength(255)]
+        public string Estado { get; set; }
 
-    [StringLength(255)]
-    public string Password { get; set; }
+        public int IDPais { get; set; }
+        [StringLength(255)]
+        public string Pais { get; set; }
 
-    [StringLength(255)]
-    public string Pregsect { get; set; } // Pregunta de seguridad
+        // Teléfonos
+        [StringLength(20)]
+        public string Telefono { get; set; }
 
-    [StringLength(255)]
-    public string Ressect { get; set; } // Respuesta de seguridad
+        [StringLength(20)]
+        public string Telefono2 { get; set; }
 
-    public string IDUser { get; set; } // ID del usuario en la tabla 'user'
+        // Email / Password / Seguridad
+        [StringLength(255)]
+        public string Email { get; set; }
 
-    public int Numlec { get; set; }
+        [StringLength(255)]
+        public string Password { get; set; }
 
-    [Display(Name = "Región")]
-    public int IDRegion { get; set; }
-    public string Region { get; set; }
+        [StringLength(255)]
+        public string Pregsect { get; set; }
 
-    [Display(Name = "Estatus")]
-    public string Status { get; set; }
+        [StringLength(255)]
+        public string Ressect { get; set; }
 
-    [Display(Name = "Ruta")]
-    public int IDRuta { get; set; }
+        // ID del usuario en la tabla ‘user’
+        public string IDUser { get; set; }
 
-    [StringLength(20)]
-    public string Ruta { get; set; }
+        public int Numlec { get; set; }
 
-    [Display(Name = "Manzana")]
-    public int Manzana { get; set; }
+        // Giro
+        [Display(Name = "Giro")]
+        public int IDGiro { get; set; }
+        [StringLength(255)]
+        public string Giro { get; set; }
 
-    [Display(Name = "Lote")]
-    public int Lote { get; set; }
+        // Tarifa y tipo
+        [Display(Name = "Tarifa")]
+        public int IDTarifa { get; set; }
+        [StringLength(255)]
+        public string Tarifa { get; set; }
 
-    [StringLength(255)]
-    [Display(Name = "Ubicación")]
-    public string Ubicacion { get; set; }
+        [StringLength(50)]
+        public string TipoTarifa { get; set; }
 
-    [Display(Name = "Latitud")]
-    public decimal Latitud { get; set; }
+        // Región y ruta
+        [Display(Name = "Región")]
+        public int IDRegion { get; set; }
+        [StringLength(255)]
+        public string Region { get; set; }
 
-    [Display(Name = "Longitud")]
-    public decimal Longitud { get; set; }
+        [Display(Name = "Ruta")]
+        public int IDRuta { get; set; }
+        [StringLength(255)]
+        public string Ruta { get; set; }
 
-    [Display(Name = "Alto consumidor")]
-    public bool AltoConsumidor { get; set; }
+        // Manzana y lote
+        [Display(Name = "Manzana")]
+        public int Manzana { get; set; }
 
-    public int IDMatcalle { get; set; }
-    [StringLength(255)]
-    public string MatCalle { get; set; }
+        [Display(Name = "Lote")]
+        public int Lote { get; set; }
 
-    public int IDMatbanqueta { get; set; }
-    [StringLength(255)]
-    public string Banqueta { get; set; }
+        // Ubicación adicional
+        [StringLength(255)]
+        [Display(Name = "Ubicación")]
+        public string Ubicacion { get; set; }
 
-    public int IDMattoma { get; set; }
-    [StringLength(255)]
-    public string Toma { get; set; }
+        // Coordenadas
+        [Display(Name = "Latitud")]
+        public decimal Latitud { get; set; }
 
-    [Required]
-    [Display(Name = "Fecha")]
-    public DateTime Fecha { get; set; }
+        [Display(Name = "Longitud")]
+        public decimal Longitud { get; set; }
 
-    public int IDEstadotoma { get; set; }
-    public string EstadoToma { get; set; }
+        // Materiales (calle, banqueta, toma)
+        public int IDMatcalle { get; set; }
+        [StringLength(255)]
+        public string MatCalle { get; set; }
 
-    public bool Mostrar { get; set; }
-    public string Colorestado { get; set; }
+        public int IDMatbanqueta { get; set; }
+        [StringLength(255)]
+        public string Banqueta { get; set; }
 
-    [Display(Name = "Total")]
-    public decimal Total { get; set; }
-}
+        public int IDMattoma { get; set; }
+        [StringLength(255)]
+        public string Toma { get; set; }
 
+        // Estado de toma
+        public int IDEstadotoma { get; set; }
+        [StringLength(255)]
+        public string EstadoToma { get; set; }
 
+        [Display(Name = "Incluir en reporte")]
+        public bool Mostrar { get; set; }
+
+        [StringLength(50)]
+        public string Colorestado { get; set; }
+
+        // Fecha de alta
+        public DateTime FechaAlta { get; set; }
+
+        // Total y última lectura
+        [Display(Name = "Total")]
+        public decimal Total { get; set; }
+
+        [Display(Name = "Última Lectura")]
+        public int UltimaLectura { get; set; }
+    }
 
 

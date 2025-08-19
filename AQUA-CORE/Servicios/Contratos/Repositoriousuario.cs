@@ -51,6 +51,9 @@ namespace AQUA_CORE.Servicios
         Task<VUsuario> ObtenerDetalleVporcuentaAsync(int cuenta);
         Task<pago_en_linea> ObtenerDetallePL(int cuenta);
         Task EliminarTodosPagosAsync();
+
+        Task<IEnumerable<Usuario>> ObtenerUsuariosPorRegionYRutaAsync(string IDRegion, int IDRuta);
+
         Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<VUsuario> listaUsuarios, string nombreEmpresa);
         }
     
@@ -1210,7 +1213,7 @@ public class RepositorioUsuario : IRepositorioUsuario
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
-                    string query = "SELECT * FROM vcomposiciontcuota";
+                    string query = "SELECT * FROM composiciontcuota";
 
                     using (var command = new MySqlCommand(query, connection))
                     {
@@ -1290,7 +1293,7 @@ public class RepositorioUsuario : IRepositorioUsuario
                                 usuario.Password = reader["password"] as string;
                                 usuario.Pregsect = reader["pregsect"] as string;
                                 usuario.Ressect = reader["ressect"] as string;
-                                usuario.IDUser = reader["IDUser"] as string;
+                              
                                 usuario.Numlec = (int)reader["numlec"];
                                 usuario.IDGiro = (int)reader["IDGiro"];
                                 usuario.Giro = reader["Giro"] as string;
@@ -1570,7 +1573,7 @@ public class RepositorioUsuario : IRepositorioUsuario
                                     Password = reader.IsDBNull(reader.GetOrdinal("Password")) ? null : reader.GetString("Password"),
                                     Pregsect = reader.IsDBNull(reader.GetOrdinal("Pregsect")) ? null : reader.GetString("Pregsect"),
                                     Ressect = reader.IsDBNull(reader.GetOrdinal("Ressect")) ? null : reader.GetString("Ressect"),
-                                    IDUser = reader.IsDBNull(reader.GetOrdinal("IDUser")) ? null : reader.GetString("IDUser"),
+                                   
                                     Numlec = reader.GetInt32("Numlec"),
                                     Total = reader.GetDecimal("Total")
                                 };
@@ -1641,7 +1644,7 @@ public class RepositorioUsuario : IRepositorioUsuario
                                     Password = reader.IsDBNull(reader.GetOrdinal("Password")) ? null : reader.GetString("Password"),
                                     Pregsect = reader.IsDBNull(reader.GetOrdinal("Pregsect")) ? null : reader.GetString("Pregsect"),
                                     Ressect = reader.IsDBNull(reader.GetOrdinal("Ressect")) ? null : reader.GetString("Ressect"),
-                                    IDUser = reader.IsDBNull(reader.GetOrdinal("IDUser")) ? null : reader.GetString("IDUser"),
+                                 
                                     Numlec = reader.GetInt32("Numlec"),
                                     IDRegion = reader.GetInt32("IDRegion"),
                                     Region = reader.IsDBNull(reader.GetOrdinal("Region")) ? null : reader.GetString("Region"),
@@ -1672,7 +1675,36 @@ public class RepositorioUsuario : IRepositorioUsuario
             return vUsuario;
         }
 
+        public async Task<IEnumerable<Usuario>> ObtenerUsuariosPorRegionYRutaAsync(string IDRegion, int IDRuta)
+        {
+            var resultado = new List<Usuario>();
 
+            using var connection = new MySqlConnection(connectionString);
+            await connection.OpenAsync();
+
+            string query = @"
+        SELECT * 
+        FROM usuario 
+        WHERE IDRegion = @IDRegion AND IDRuta = @IDRuta
+        ORDER BY Nombre;";
+
+            using var command = new MySqlCommand(query, connection);
+            command.Parameters.AddWithValue("@IDRegion", IDRegion);
+            command.Parameters.AddWithValue("@IDRuta", IDRuta);
+
+            using var reader = await command.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+            {
+                resultado.Add(new Usuario
+                {
+                    IDRegion = reader.GetInt32("IDRegion"),
+                    IDRuta = reader.GetInt32("IDRuta"),
+                    Nombre = reader.GetString("Nombre"), // O cualquier otro campo que necesites
+                });
+            }
+
+            return resultado;
+        }
         public async Task<pago_en_linea> ObtenerDetallePL(int cuenta)
         {
             pago_en_linea vUsuario = null;
@@ -1835,8 +1867,11 @@ public class RepositorioUsuario : IRepositorioUsuario
                 throw new Exception("Error al generar el catálogo de clientes en Excel", ex);
             }
         }
+       
 
-        
+
+
+
     }
 
     }

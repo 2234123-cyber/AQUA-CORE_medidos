@@ -1,0 +1,117 @@
+﻿@model AQUA_CORE.ViewModels.Facturacion.CierreViewModel
+@{
+    ViewData["Title"] = "Cierre de Facturación";
+    Layout = "_LayoutFacturacion";
+}
+
+
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow rounded-3">
+                <div class="card-header bg-primary text-white text-center">
+                    <h5 class="mb-0">Cierre de Facturación</h5>
+                </div>
+                <div class="card-body">
+
+                    @if (ViewBag.Mensaje != null)
+                    {
+                        <div class="alert alert-info">@ViewBag.Mensaje</div>
+                    }
+
+                    @if (Model.Errores != null && Model.Errores.Any())
+                    {
+
+                        @Html.Partial("_CierreWizardSteps", 1)
+                        <div class="alert alert-danger" role="alert">
+                            <h5>Se detectaron los siguientes problemas antes de ejecutar el cierre:</h5>
+                            <ul>
+                                @foreach (var error in Model.Errores)
+                                {
+                                    <li>@error</li>
+                                }
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p class="mb-2">
+                                En caso de inconsistencias:
+                            </p>
+                            <ul class="list-unstyled">
+                                <li>🔍 Dirígete al módulo <strong>Validar Lecturas por Ruta</strong> para resolver lecturas faltantes.</li>
+                                <li>🛠 Usa el módulo <strong>Contratos</strong> para asignar la tarifa correcta a los usuarios sin tarifa.</li>
+                            </ul>
+
+                            <div class="mt-4 d-flex gap-2">
+                                <a href="@Url.Action("Index", "ValidarLecturas")" class="btn btn-outline-primary">
+                                    Validar Lecturas por Ruta
+                                </a>
+                                <a href="@Url.Action("Index", "Contratos")" class="btn btn-outline-secondary">
+                                    Ir a Contratos
+                                </a>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info shadow-sm rounded-3 p-4 mb-4">
+                            <h5 class="fw-bold mb-3">
+                                📝 Acerca del proceso de Cierre de Mes
+                            </h5>
+                            <p>
+                                Este proceso se encargará de incorporar los nuevos saldos a los usuarios, incluyendo cuotas fijas, lecturas medidas y montos acumulados.
+                                Debido al volumen de información que se procesa, puede tardar algunos minutos.
+                            </p>
+                            <p>
+                                🛑 <strong>Importante:</strong> Antes de ejecutar el cierre, asegúrate de que:
+                            </p>
+                            <ul class="list-group list-group-flush mb-3">
+                                <li class="list-group-item">✔ Todos los <strong>usuarios activos</strong> tienen asignada una tarifa.</li>
+                                <li class="list-group-item">✔ Las <strong>lecturas de medidores</strong> estén completas para cada ruta.</li>
+                                <li class="list-group-item">✔ Se hayan registrado las <strong>cuotas fijas</strong> del periodo.</li>
+                            </ul>
+
+                            <p class="text-muted small mt-4 mb-0">
+                                Una vez validados todos los datos, podrás ejecutar el cierre y se mostrará un resumen con los resultados.
+                            </p>
+                        </div>
+                    }
+                    <form action="EjecutarCierre" method="post">
+
+                        <div class="mb-3">
+                            <label asp-for="Mes" class="form-label">Mes</label>
+                            <select asp-for="Mes" class="form-select">
+                                <option value="">Seleccione un mes</option>
+                                <option value="ENE">Enero</option>
+                                <option value="FEB">Febrero</option>
+                                <option value="MAR">Marzo</option>
+                                <option value="ABR">Abril</option>
+                                <option value="MAY">Mayo</option>
+                                <option value="JUN">Junio</option>
+                                <option value="JUL">Julio</option>
+                                <option value="AGO">Agosto</option>
+                                <option value="SEP">Septiembre</option>
+                                <option value="OCT">Octubre</option>
+                                <option value="NOV">Noviembre</option>
+                                <option value="DIC">Diciembre</option>
+                            </select>
+                            <span asp-validation-for="Mes" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Anio" class="form-label">Año</label>
+                            <input asp-for="Anio" class="form-control" placeholder="Ej. 2025" />
+                            <span asp-validation-for="Anio" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" id="btnEjecutarCierre" class="btn btn-success">Ejecutar Cierre</button>
+                        </div>
+                  
+                        </form>
+                </div> <!-- .card-body -->
+            </div> <!-- .card -->
+        </div>
+    </div>
+</div>

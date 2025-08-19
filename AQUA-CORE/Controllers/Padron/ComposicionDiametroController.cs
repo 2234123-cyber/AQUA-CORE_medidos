@@ -56,13 +56,22 @@ public class ComposicionDiametroController : Controller
             table.AddHeaderCell(new Cell().Add(new Paragraph("Cuantos").SetBold()));
             table.AddHeaderCell(new Cell().Add(new Paragraph("Total").SetBold()));
 
+            long sumatotal = 0;
+
+
             // Llenar la tabla con datos reales
             foreach (var item in data)
             {
                 table.AddCell(new Cell().Add(new Paragraph(item.ID_Diametro.ToString("")))); 
                 table.AddCell(new Cell().Add(new Paragraph(item.Diametro)));
-                table.AddCell(new Cell().Add(new Paragraph(item.Cuantos.ToString("")))); 
+                table.AddCell(new Cell().Add(new Paragraph(item.Cuantos.ToString(""))));
+
+                sumatotal += item.Cuantos;
             }
+
+            // Agregar fila de Total General
+            table.AddCell(new Cell(1, 2).Add(new Paragraph("Total General").SetBold())); // Celda combinada de 2 columnas
+            table.AddCell(new Cell().Add(new Paragraph(sumatotal.ToString()).SetBold()));
 
             // Agregar la tabla al documento
             document.Add(table);
@@ -97,7 +106,7 @@ public class ComposicionDiametroController : Controller
         Image imagen = new Image(imageData);
 
         // Ajustar la imagen
-        imagen.ScaleToFit(100, 70); // Escala el logo
+        imagen.ScaleToFit(55, 70); // Escala el logo
         imagen.SetFixedPosition(20, 780); // Establecer la posición en la esquina superior izquierda
 
         // Agregar la imagen al documento

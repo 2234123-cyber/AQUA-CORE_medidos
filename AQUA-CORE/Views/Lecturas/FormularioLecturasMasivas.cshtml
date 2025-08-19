@@ -1,0 +1,111 @@
+﻿@model AQUA_CORE.ViewModels.Facturacion.FiltroLecturasMasivasViewModel
+@{
+    ViewData["Title"] = "Generar Lecturas Masivas";
+    Layout = "_LayoutFacturacion";
+}
+
+<div class="card shadow-lg rounded-3 p-4 mb-4">
+    <h3 class="mb-4 text-primary"><i class="bi bi-pencil-square me-2"></i> Generar Lecturas Masivas</h3>
+
+    <form asp-action="FormularioLecturasMasivas" method="post" class="row g-4">
+        <div class="col-md-2">
+            <label asp-for="Mes" class="form-label">Mes</label>
+            <select asp-for="Mes" class="form-select" asp-items="ViewBag.Meses">
+                <option value="">-- Selecciona --</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <label asp-for="Anio" class="form-label">Año</label>
+            <input asp-for="Anio" type="number" class="form-control" value="2025" placeholder="2025" required />
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Region" class="form-label">Región</label>
+            <select asp-for="Region" id="Region" class="form-select" asp-items="ViewBag.Regiones">
+                <option value="">-- Selecciona --</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Ruta" class="form-label">Ruta</label>
+            <select asp-for="Ruta" id="Ruta"  class="form-select" asp-items="ViewBag.Rutas">
+                <option value="">-- Selecciona --</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <label asp-for="IdLecturista" class="form-label">Lecturista</label>
+            <select asp-for="IdLecturista" class="form-select" asp-items="ViewBag.Lecturistas">
+                <option value="">-- Selecciona --</option>
+            </select>
+        </div>
+
+        <div class="col-12 text-end">
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-clipboard-plus me-1"></i> Generar Lecturas
+            </button>
+        </div>
+    </form>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-warning mt-4">@TempData["Mensaje"]</div>
+    }
+</div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+<script>
+    $(document).ready(function () {
+        $('#Region').change(function () {
+           
+            var idregion = $(this).val();
+            if (idregion) {
+                $.ajax({
+                    url: '@Url.Action("Rutasxregion", "Solicitudes")',
+                    type: 'GET',
+                    data: { idregion: idregion },
+                    success: function (data) {
+                        console.log(data);
+                        rutasData = data;
+                        var rutaSelect = $('#Ruta');
+                        rutaSelect.empty();
+                        rutaSelect.append('<option value="">Seleccione el tipo de Ruta</option>');
+                        $.each(data, function (index, item) {
+                            rutaSelect.append('<option value="' + item.id_ruta + '" data-claveruta="' + item.claveruta + '">' + item.ruta + '</option>');
+                        });
+                    },
+                    error: function () {
+                        alert("Error al cargar las rutas");
+                    }
+                });
+            } else {
+                $('#id_ruta').empty().append('<option value="">Seleccione el tipo de Ruta</option>');
+            }
+        });
+    });
+        $('form').on('submit', function (e) {
+        let isValid = true;
+        let mensaje = "";
+
+        const selects = ['#Mes', '#Anio', '#Region', '#Ruta', '#IdLecturista'];
+
+        selects.forEach(id => {
+            const value = $(id).val();
+            if (!value) {
+                isValid = false;
+                const label = $(`label[for="${id.replace('#', '')}"]`).text();
+                mensaje += `• Debes seleccionar ${label}\n`;
+            }
+        });
+
+        if (!isValid) {
+            alert("Faltan datos por completar:\n\n" + mensaje);
+            e.preventDefault();
+        }
+    });
+
+</script>
+
+

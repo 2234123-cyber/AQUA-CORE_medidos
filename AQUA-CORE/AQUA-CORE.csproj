@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
    
     <ImplicitUsings>enable</ImplicitUsings>
@@ -10,7 +10,6 @@
 
   <ItemGroup>
     <Compile Remove="Controllers\CatalogoCartaPorte\**" />
-    <Compile Remove="Controllers\NewFolder\**" />
     <Compile Remove="Migrations\**" />
     <Compile Remove="Views\conceptos_ordenesserviciocontroller\**" />
     <Compile Remove="Views\FuentesAbastecimiento\**" />
@@ -18,7 +17,6 @@
     <Compile Remove="wwwroot\Estilos\Vigma\NewFolder\**" />
     <Compile Remove="wwwroot\NewFolder\**" />
     <Content Remove="Controllers\CatalogoCartaPorte\**" />
-    <Content Remove="Controllers\NewFolder\**" />
     <Content Remove="Migrations\**" />
     <Content Remove="Views\conceptos_ordenesserviciocontroller\**" />
     <Content Remove="Views\FuentesAbastecimiento\**" />
@@ -26,7 +24,6 @@
     <Content Remove="wwwroot\Estilos\Vigma\NewFolder\**" />
     <Content Remove="wwwroot\NewFolder\**" />
     <EmbeddedResource Remove="Controllers\CatalogoCartaPorte\**" />
-    <EmbeddedResource Remove="Controllers\NewFolder\**" />
     <EmbeddedResource Remove="Migrations\**" />
     <EmbeddedResource Remove="Views\conceptos_ordenesserviciocontroller\**" />
     <EmbeddedResource Remove="Views\FuentesAbastecimiento\**" />
@@ -34,7 +31,6 @@
     <EmbeddedResource Remove="wwwroot\Estilos\Vigma\NewFolder\**" />
     <EmbeddedResource Remove="wwwroot\NewFolder\**" />
     <None Remove="Controllers\CatalogoCartaPorte\**" />
-    <None Remove="Controllers\NewFolder\**" />
     <None Remove="Migrations\**" />
     <None Remove="Views\conceptos_ordenesserviciocontroller\**" />
     <None Remove="Views\FuentesAbastecimiento\**" />
@@ -42,7 +38,6 @@
     <None Remove="wwwroot\Estilos\Vigma\NewFolder\**" />
     <None Remove="wwwroot\NewFolder\**" />
     <TypeScriptCompile Remove="Controllers\CatalogoCartaPorte\**" />
-    <TypeScriptCompile Remove="Controllers\NewFolder\**" />
     <TypeScriptCompile Remove="Migrations\**" />
     <TypeScriptCompile Remove="Views\conceptos_ordenesserviciocontroller\**" />
     <TypeScriptCompile Remove="Views\FuentesAbastecimiento\**" />
@@ -106,6 +101,7 @@
   <ItemGroup>
     <Folder Include="Controllers\CatalogoCompras\" />
     <Folder Include="Models\Agua\" />
+    <Folder Include="Models\NewFolder\" />
     <Folder Include="Servicios\Agua\" />
     <Folder Include="Servicios\caja\" />
     <Folder Include="Views\FactuLecu\" />

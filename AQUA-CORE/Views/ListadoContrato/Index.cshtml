@@ -58,7 +58,7 @@
                                         </div>
                                         <div class="col">
                                             <div class="d-grid gap-1">
-                                                @if (item.Status == "Activo")
+                                                @if (item.EstadoToma == "Activo" || item.EstadoToma=="Funcionando")
                                                 {
                                                     <a asp-action="Suspender" asp-route-id="@item.IDUsuario" class="btn btn-danger btn-sm" onclick="return confirm('¿Está seguro de que desea rechazar esta solicitud?');">Rechazar</a>
                                                     <a asp-action="Activar" asp-route-id="@item.IDUsuario" class="btn btn-success btn-sm" onclick="return confirm('¿Está seguro de que desea autorizar esta solicitud?');">Autorizar</a>

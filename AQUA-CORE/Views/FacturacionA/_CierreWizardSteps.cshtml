@@ -1,0 +1,65 @@
+﻿@model int   
+
+<link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+  rel="stylesheet" />
+
+<style>
+  .tracking-timeline {
+    border-left: 3px solid #ddd;
+    margin-left: 20px;
+    padding-left: 20px;
+  }
+  .tracking-step {
+    position: relative;
+    margin-bottom: 25px;
+  }
+  .tracking-step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -30px;
+    width: 14px;
+    height: 14px;
+    background-color: #ddd;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px #ddd;
+  }
+  .tracking-step.actual::before {
+    background-color: #ff6600;
+    box-shadow: 0 0 0 2px #ff6600;
+  }
+  .tracking-step h6 {
+    margin: 0;
+    font-weight: bold;
+  }
+  .tracking-step small {
+    color: #777;
+  }
+</style>
+
+<div class="container mt-4">
+  <div class="tracking-timeline">
+    <div class="tracking-step @(Model == 1 ? "actual" : "")">
+      <h6>Paso 1: incio Validando datos</h6>
+      <small></small>
+    </div>
+    <div class="tracking-step @(Model == 2 ? "actual" : "")">
+      <h6>Paso 2: Procesando Fijos</h6>
+      <small>Procesando fijos</small>
+    </div>
+        <div class="tracking-step @(Model == 3 ? "actual" : "")">
+            <h6>Paso 3: Procesando Medidos</h6>
+            <small>Ejecutar cierre</small>
+        </div>
+    <div class="tracking-step @(Model == 4 ? "actual" : "")">
+      <h6>Paso 4: Registrando</h6>
+      <small>Finalizar</small>
+    </div>
+        <div class="tracking-step @(Model == 5 ? "actual" : "")">
+            <h6>Paso 5: Finalizado</h6>
+            <small>Finalizar</small>
+        </div>
+  </div>
+</div>

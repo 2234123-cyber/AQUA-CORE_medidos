@@ -156,7 +156,7 @@ namespace AQUA_CORE.Servicios.Compras
                     insertCommand.Parameters.AddWithValue("@Value20", objencordencompra.Numero);
 
 
-                    //await insertCommand.ExecuteNonQueryAsync();
+                    await insertCommand.ExecuteNonQueryAsync();
 
                     // Ejecutar el comando y obtener el ID de la fila insertada
                     var IDOrdenCompra = Convert.ToInt32(await insertCommand.ExecuteScalarAsync());

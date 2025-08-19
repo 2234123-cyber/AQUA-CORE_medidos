@@ -1,0 +1,17 @@
+﻿@model AQUA_CORE.ViewModels.Facturacion.CierreViewModel
+
+@{
+    ViewBag.Title = "Procesando cierre";
+    Layout = "_LayoutFacturacion";
+}
+<div style="padding-left:20px"></div>
+<h2>Procesando cierre de @Model.Mes/@Model.Anio…</h2>
+@Html.Partial("_CierreWizardSteps", 2)
+
+
+<div class="spinner-border"></div>
+<form id="frm" asp-action="ProcesarCierre" method="post">
+    <input type="hidden" name="Mes" value="@Model.Mes" />
+    <input type="hidden" name="Anio" value="@Model.Anio" />
+</form>
+<script>document.getElementById('frm').submit();</script>

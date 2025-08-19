@@ -32,11 +32,12 @@ namespace AQUA_CORE.Controllers.ordenes
 
 
         // GET: DescuentosController/Edit/5
-        public async Task<IActionResult> TarifaCuota(int id, string tipoServicio)
+        public async Task<IActionResult> TarifaCuota(int id, string tipoServicio, string TipoUsuario)
         {
             ViewBag.IdTarifa = id;
             ViewBag.Tipo = tipoServicio;
-           
+            ViewBag.TipoUsuario = TipoUsuario;
+
             var tarifa = await _repositorioCuotasFijas.ObtenerListadoAsync(id, tipoServicio);
             if (tarifa == null)
             {

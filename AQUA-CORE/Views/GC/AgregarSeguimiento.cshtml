@@ -1,0 +1,58 @@
+﻿@model AQUA_CORE.Models.GC.SeguimientoCorrespondencia
+
+@{
+    ViewData["Title"] = "Agregar Seguimiento";
+    Layout = "~/Views/Shared/_LayoutGC.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg rounded-4">
+        <div class="card-header bg-primary text-white rounded-top-4">
+            <h4 class="mb-0">Agregar Seguimiento</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="AgregarSeguimiento" method="post">
+                <input type="hidden" asp-for="IDCorrespondencia" />
+
+                <div class="mb-3">
+                    <label asp-for="TipoCorrespondencia" class="form-label fw-semibold">Tipo de Correspondencia</label>
+                    <input asp-for="TipoCorrespondencia" class="form-control" placeholder="Ej. Oficio, Memorando, Circular" />
+                    <span asp-validation-for="TipoCorrespondencia" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="UsuarioResponsable" class="form-label fw-semibold">Responsable</label>
+                    <input asp-for="UsuarioResponsable" class="form-control" placeholder="Nombre del responsable" />
+                    <span asp-validation-for="UsuarioResponsable" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="AccionesTomadas" class="form-label fw-semibold">Acciones Tomadas</label>
+                    <textarea asp-for="AccionesTomadas" class="form-control" rows="3" placeholder="Describa las acciones realizadas..."></textarea>
+                    <span asp-validation-for="AccionesTomadas" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Observaciones" class="form-label fw-semibold">Observaciones</label>
+                    <textarea asp-for="Observaciones" class="form-control" rows="3" placeholder="Observaciones adicionales..."></textarea>
+                    <span asp-validation-for="Observaciones" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="IDEstado" class="form-label fw-semibold">Estado</label>
+                    <input asp-for="IDEstado" class="form-control" placeholder="Ej. 1 = En proceso, 2 = Finalizado..." />
+                    <span asp-validation-for="IDEstado" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <a asp-action="Details" asp-route-id="@Model.IDCorrespondencia" class="btn btn-outline-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-primary">Guardar Seguimiento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

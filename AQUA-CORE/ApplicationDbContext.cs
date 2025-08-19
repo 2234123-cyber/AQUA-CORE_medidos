@@ -17,6 +17,7 @@ using Microsoft.AspNetCore.Identity;
 
         public object ComposicionColonias { get; internal set; }
         public object Parquevehicular { get; internal set; }
+        public object Estados { get; internal set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

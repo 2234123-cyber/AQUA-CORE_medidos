@@ -135,7 +135,7 @@ namespace AQUA_CORE.Servicios.Compras
                                 {
                                     // Mapea las columnas de la base de datos a las propiedades del objeto Region (Reemplzar de acuerdo al modelo correspondiente)
 
-                                    iddevolucion = reader.IsDBNull(reader.GetOrdinal("idrecepcion")) ? 0 : (int)reader["idrecepcion"],
+                                    iddevolucion = reader.IsDBNull(reader.GetOrdinal("iddevolucion")) ? 0 : (int)reader["iddevolucion"],
                                     Fecha = (DateTime)reader["Fecha"],
                                     Observacion = reader.IsDBNull(reader.GetOrdinal("Observacion")) ? string.Empty : (string)reader["Observacion"],
                                     Usuario = reader.IsDBNull(reader.GetOrdinal("Usuario")) ? string.Empty : (string)reader["Usuario"],

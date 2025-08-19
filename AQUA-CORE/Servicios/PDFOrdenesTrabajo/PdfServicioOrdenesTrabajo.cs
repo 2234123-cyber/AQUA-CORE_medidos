@@ -363,7 +363,7 @@ namespace AQUA_CORE.Servicios
             table.AddHeaderCell(new Cell().Add(new Paragraph("COMUNIDAD").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE)).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE)).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(new Cell().Add(new Paragraph("FECHA ALTA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE)).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
-            table.AddHeaderCell(new Cell().Add(new Paragraph("FECHA ALTA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE)).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
+            table.AddHeaderCell(new Cell().Add(new Paragraph("FECHA Ejecución").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE)).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(new Cell().Add(new Paragraph("COMPROMISO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE)).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
             table.AddHeaderCell(new Cell().Add(new Paragraph("SE CUMPLIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE)).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
             //table.AddHeaderCell(new Cell().Add(new Paragraph("BRIGADA").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(ColorConstants.WHITE)).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
@@ -436,13 +436,23 @@ namespace AQUA_CORE.Servicios
             tablaUsuario.AddHeaderCell(new Cell().Add(new Paragraph("NOMBRE").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(whiteText)).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
             tablaUsuario.AddHeaderCell(new Cell().Add(new Paragraph("DIRECCION").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(whiteText)).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
             tablaUsuario.AddHeaderCell(new Cell().Add(new Paragraph("MUNICIPIO").SetFont(font).SetFontSize(fontSize9).SetBold().SetFontColor(whiteText)).SetBackgroundColor(ColordeReporte).SetBorder(Border.NO_BORDER));
-
+          
             foreach (var proveedor in orden)
             {
                 tablaUsuario.AddCell(new Cell().Add(new Paragraph(proveedor.Cuenta?.ToString() ?? "").SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 tablaUsuario.AddCell(new Cell().Add(new Paragraph(proveedor.Nombree ?? "").SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 tablaUsuario.AddCell(new Cell().Add(new Paragraph(proveedor.Direccion?.ToString() ?? "").SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 tablaUsuario.AddCell(new Cell().Add(new Paragraph(proveedor.Municipio?.ToString() ?? "").SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+                tablaUsuario.AddCell(
+      new Cell()
+          .Add(
+              new Paragraph("MONTO DE LA DEUDA ACTUAL: " + (proveedor.MontodeudaActual?.ToString() ?? ""))
+                  .SetFont(font)
+                  .SetFontSize(fontSize7)
+          )
+          .SetBorder(Border.NO_BORDER)
+  );
+
             }
 
             document.Add(tablaUsuario);
@@ -495,6 +505,17 @@ namespace AQUA_CORE.Servicios
                 tablaExtras.AddCell(new Cell().Add(new Paragraph(proveedor.Ubicacion_Medidor ?? "N/A").SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 tablaExtras.AddCell(new Cell().Add(new Paragraph(proveedor.Automovil ?? "N/A").SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                 tablaExtras.AddCell(new Cell().Add(new Paragraph(proveedor.Fuente ?? "N/A").SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
+
+
+                tablaExtras.AddCell(
+    new Cell()
+        .Add(new Paragraph("RESULTADO")
+        .SetFont(font)
+        .SetFontSize(fontSize7)
+        .SetBold())
+        .SetBorder(Border.NO_BORDER)
+);
+
             }
 
             document.Add(tablaExtras);
