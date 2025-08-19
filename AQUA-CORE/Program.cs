@@ -208,8 +208,18 @@ builder.Services.AddIdentity<UsuarioCore, IdentityRole>(options =>
 .AddDefaultTokenProviders()
 .AddSignInManager<SignInManager<UsuarioCore>>();
 
-var app = builder.Build();
 
+
+var app = builder.Build();
+builder.Services.AddAuthentication(IdentityConstants.ApplicationScheme)
+    .AddCookie(IdentityConstants.ApplicationScheme, options =>
+    {
+        options.LoginPath = "/Account/Login";
+        options.AccessDeniedPath = "/Account/FalloIdentidad";
+    });
+
+app.UseAuthentication();
+app.UseAuthorization();
 //Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {

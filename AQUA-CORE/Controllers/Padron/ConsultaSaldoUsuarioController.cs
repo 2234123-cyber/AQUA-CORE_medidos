@@ -5,6 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using Newtonsoft.Json;
 using OfficeOpenXml;
+using System.Security.Cryptography.X509Certificates;
 
 namespace AQUA_CORE.Controllers.Padron
 {
@@ -12,38 +13,58 @@ namespace AQUA_CORE.Controllers.Padron
     {
         private readonly IRepositorioUsuario _repositorioVUsuario;
 
-        public ConsultaSaldoUsuarioController(IRepositorioUsuario repoVUsuario)
+        private readonly IWebHostEnvironment _env;
+
+        public ConsultaSaldoUsuarioController(IRepositorioUsuario repoVUsuario, IWebHostEnvironment env)
         {
             _repositorioVUsuario = repoVUsuario;
+            _env = env;
         }
 
-        // Método para consultar saldo
+        // 👉 Método para consultar saldo
         public async Task<IActionResult> ConsultaSaldo(int cuenta = 0)
         {
-            //var usuario = await _repositorioVUsuario.ObtenerDetalleVporcuentaAsync(cuenta);
             var usuario = await _repositorioVUsuario.ObtenerDetallePL(cuenta);
             return View(usuario);
         }
 
-        // Método para iniciar el pago, genera la cadena cifrada y la pasa a la vista
+        // 👉 Método para iniciar el pago
         [HttpPost]
-        public IActionResult Pago(int cuenta, decimal monto)
+        public async Task<IActionResult> Pago(int cuenta, decimal monto)
         {
-            string publicKey = "CLAVE_PUBLICA_DE_BANORTE"; // Clave pública de Banorte
-            string jsonData = GeneratePaymentJson(cuenta, monto);
-            string encryptedData = EncryptData(jsonData, publicKey);
+            // Ruta al certificado
+            string cerPath = Path.Combine(_env.ContentRootPath, "certificados", "banorte.cer");
 
-            ViewBag.EncryptedData = encryptedData;
+            // Generar JSON con los datos del pago
+            string jsonData = GeneratePaymentJson(cuenta, monto);
+
+            // Cifrar con el .cer
+            string encryptedData = EncryptData(jsonData, cerPath);
+
+            // Simulación de envío a Banorte (cuando tengas endpoint se sustituye)
+            using (var client = new HttpClient())
+            {
+                var values = new Dictionary<string, string>
+                {
+                    { "xmlreq", encryptedData }
+                };
+
+                // ⚠️ Cambia la URL por la de Banorte (pruebas o producción)
+                var response = await client.PostAsync("https://banorte.endpoint/pago", new FormUrlEncodedContent(values));
+                string responseString = await response.Content.ReadAsStringAsync();
+
+                ViewBag.Respuesta = responseString;
+            }
+
             return View();
         }
 
-        // Método para manejar la confirmación del pago
         [HttpPost]
         public IActionResult ConfirmarPago(string transactionId, string resultado)
         {
             if (resultado == "Aprobada")
             {
-                // Lógica para actualizar el estado del pago en la base de datos
+                // Actualizar estado en BD
                 return RedirectToAction("ConsultaSaldo");
             }
             else
@@ -51,20 +72,17 @@ namespace AQUA_CORE.Controllers.Padron
                 return View("ErrorPago");
             }
         }
-
-        // Genera la estructura JSON con los datos del pago
+        // 👉 Genera el JSON con datos del pago
         private string GeneratePaymentJson(int cuenta, decimal monto)
         {
-            //var usuario = await _repositorioVUsuario.ObtenerDetalleVporcuenta(cuenta);
-
             var data = new
             {
-                merchantId = "TU_MERCHANT_ID",
-                name = "USUARIO",
-                password = "CONTRASEÑA",
-                mode = "AUT", // "AUT" para pruebas, "PRD" para producción
+                merchantId = "09558097",         // Banorte te lo da
+                user = "carreta85@gmacil.com",        // tu usuario
+                password = "Capash..25",              // tu contraseña
+                mode = "AUT",                         // "AUT" pruebas, "PRD" producción
                 controlNumber = $"Pago-{cuenta}-{DateTime.Now.Ticks}",
-                terminalId = "95580971",
+                terminalId = "00000001",        // Banorte te lo da
                 amount = monto.ToString("F2"),
                 merchantName = "CAPASHH",
                 merchantCity = "HUEJUTLA",
@@ -73,19 +91,19 @@ namespace AQUA_CORE.Controllers.Padron
 
             return JsonConvert.SerializeObject(data);
         }
-
-        // Método para cifrar los datos con RSA
-        private string EncryptData(string jsonData, string publicKey)
+        // 👉 Método para cifrar con el certificado .cer
+        private string EncryptData(string jsonData, string cerPath)
         {
-            using (var rsa = new RSACryptoServiceProvider())
+            var cert = new X509Certificate2(System.IO.File.ReadAllBytes(cerPath));
+            using (var rsa = cert.GetRSAPublicKey())
             {
-                rsa.FromXmlString(publicKey);
-                byte[] encryptedData = rsa.Encrypt(Encoding.UTF8.GetBytes(jsonData), true);
+                byte[] encryptedData = rsa.Encrypt(Encoding.UTF8.GetBytes(jsonData), RSAEncryptionPadding.OaepSHA1);
                 return Convert.ToBase64String(encryptedData);
             }
         }
 
 
+        // 👉 Subida de Excel
         public IActionResult SubirExcel()
         {
             return View();
@@ -104,7 +122,6 @@ namespace AQUA_CORE.Controllers.Padron
             {
                 await archivo.CopyToAsync(stream);
 
-                // 👉 ACEPTA LA LICENCIA DE EPPLUS
                 ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
 
                 using (var package = new ExcelPackage(stream))
@@ -115,6 +132,7 @@ namespace AQUA_CORE.Controllers.Padron
                         ViewBag.Mensaje = "No se encontró ninguna hoja en el archivo.";
                         return View();
                     }
+
                     await _repositorioVUsuario.EliminarTodosPagosAsync();
 
                     for (int row = 2; row <= hoja.Dimension.End.Row; row++)
@@ -144,6 +162,22 @@ namespace AQUA_CORE.Controllers.Padron
 
             return View();
         }
+        private string GetPublicKeyFromCer(string cerPath)
+        {
+            var cert = new X509Certificate2(System.IO.File.ReadAllBytes(cerPath));
+            using (var rsa = cert.GetRSAPublicKey())
+            {
+                return rsa.ToXmlString(false); // Solo clave pública
+            }
+        }
+
+
+       
+
+
+    
+
+       
 
     }
 }
