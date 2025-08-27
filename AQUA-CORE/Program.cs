@@ -217,24 +217,19 @@ builder.Services.AddIdentity<UsuarioCore, IdentityRole>(options =>
     options.Lockout.MaxFailedAccessAttempts = 5;
     options.Lockout.AllowedForNewUsers = true;
 
-
     options.User.RequireUniqueEmail = false;
-
 })
 .AddEntityFrameworkStores<ApplicationDbContext>()
 .AddDefaultTokenProviders()
 .AddSignInManager<SignInManager<UsuarioCore>>();
 
-
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/FalloIdentidad";
+});
 
 var app = builder.Build();
-builder.Services.AddAuthentication(IdentityConstants.ApplicationScheme)
-    .AddCookie(IdentityConstants.ApplicationScheme, options =>
-    {
-        options.LoginPath = "/Account/Login";
-        options.AccessDeniedPath = "/Account/FalloIdentidad";
-    });
-
 app.UseAuthentication();
 app.UseAuthorization();
 //Configure the HTTP request pipeline.

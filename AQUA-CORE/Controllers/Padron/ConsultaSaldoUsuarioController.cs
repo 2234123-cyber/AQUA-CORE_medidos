@@ -6,6 +6,7 @@ using System.Text;
 using Newtonsoft.Json;
 using OfficeOpenXml;
 using System.Security.Cryptography.X509Certificates;
+using System.Text.Json;
 
 namespace AQUA_CORE.Controllers.Padron
 {
@@ -39,7 +40,7 @@ namespace AQUA_CORE.Controllers.Padron
             string jsonData = GeneratePaymentJson(cuenta, monto);
 
             // Cifrar con el .cer
-            string encryptedData = EncryptData(jsonData, cerPath);
+            string encryptedData = EncryptDataHybrid(jsonData, cerPath);
 
             // Simulación de envío a Banorte (cuando tengas endpoint se sustituye)
             using (var client = new HttpClient())
@@ -50,13 +51,18 @@ namespace AQUA_CORE.Controllers.Padron
                 };
 
                 // ⚠️ Cambia la URL por la de Banorte (pruebas o producción)
-                var response = await client.PostAsync("https://banorte.endpoint/pago", new FormUrlEncodedContent(values));
+                var response = await client.PostAsync(
+    "https://multicobros.banorte.com/internet/CIBV2/homepublico",
+    new FormUrlEncodedContent(values)
+);
                 string responseString = await response.Content.ReadAsStringAsync();
 
                 ViewBag.Respuesta = responseString;
+
+                return RedirectToAction("ConsultaSaldo", new {cuenta=cuenta});
             }
 
-            return View();
+            //return View();
         }
 
         [HttpPost]
@@ -78,10 +84,10 @@ namespace AQUA_CORE.Controllers.Padron
             var data = new
             {
                 merchantId = "09558097",         // Banorte te lo da
-                user = "carreta85@gmacil.com",        // tu usuario
+                user = "carreta85@gmail.com",        // tu usuario
                 password = "Capash..25",              // tu contraseña
                 mode = "AUT",                         // "AUT" pruebas, "PRD" producción
-                controlNumber = $"Pago-{cuenta}-{DateTime.Now.Ticks}",
+                controlNumber = $"Pago-{cuenta}-{DateTime.Now.ToShortDateString().Replace("/","")}",
                 terminalId = "00000001",        // Banorte te lo da
                 amount = monto.ToString("F2"),
                 merchantName = "CAPASHH",
@@ -92,15 +98,45 @@ namespace AQUA_CORE.Controllers.Padron
             return JsonConvert.SerializeObject(data);
         }
         // 👉 Método para cifrar con el certificado .cer
-        private string EncryptData(string jsonData, string cerPath)
+        private string EncryptDataHybrid(string jsonData, string cerPath)
         {
+            // 1. Cargar certificado y obtener clave pública
             var cert = new X509Certificate2(System.IO.File.ReadAllBytes(cerPath));
-            using (var rsa = cert.GetRSAPublicKey())
+            using var rsa = cert.GetRSAPublicKey();
+
+            // 2. Generar clave AES
+            using var aes = Aes.Create();
+            aes.KeySize = 256;
+            aes.GenerateKey();
+            aes.GenerateIV();
+
+            // 3. Cifrar los datos con AES
+            byte[] encryptedData;
+            using (var ms = new MemoryStream())
+            using (var crypto = new CryptoStream(ms, aes.CreateEncryptor(), CryptoStreamMode.Write))
+            using (var sw = new StreamWriter(crypto))
             {
-                byte[] encryptedData = rsa.Encrypt(Encoding.UTF8.GetBytes(jsonData), RSAEncryptionPadding.OaepSHA1);
-                return Convert.ToBase64String(encryptedData);
+                sw.Write(jsonData);
+                sw.Flush();
+                crypto.FlushFinalBlock();
+                encryptedData = ms.ToArray();
             }
+
+            // 4. Cifrar la clave AES con RSA
+            byte[] encryptedKey = rsa.Encrypt(aes.Key, RSAEncryptionPadding.OaepSHA1);
+
+            // 5. Combinar clave cifrada + IV + datos cifrados
+            var result = new
+            {
+                Key = Convert.ToBase64String(encryptedKey),
+                IV = Convert.ToBase64String(aes.IV),
+                Data = Convert.ToBase64String(encryptedData)
+            };
+
+            return System.Text.Json.JsonSerializer.Serialize(result);
+
         }
+
 
 
         // 👉 Subida de Excel
