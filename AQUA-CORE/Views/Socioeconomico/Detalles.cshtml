@@ -1,0 +1,780 @@
+﻿@model AQUA_CORE.Models.rh.SocioEstudioCreateVM
+@{
+    var fv = Model?.Estudio?.fecha_vencimiento;
+    var vencido = fv.HasValue && DateTime.Today >= fv.Value;
+}
+@if (vencido)
+{
+    <div class="alert alert-warning d-flex align-items-center" role="alert" style="gap:.5rem">
+        <i class="bi bi-exclamation-triangle"></i>
+        <div>
+            Este estudio venció el <strong>@fv.Value.ToString("dd/MM/yyyy")</strong>.
+            Debe volver a aplicarse.
+        </div>
+    </div>
+}
+@using System.Globalization
+@{
+    ViewData["Title"] = "Detalles del Estudio Socioeconómico";
+    Layout = "~/Views/Shared/_LayoutRH.cshtml";
+    var mx = CultureInfo.GetCultureInfo("es-MX");
+
+    string YesNo(bool? v) => v == true ? "Sí" : "No";
+    string Check(bool? v) => v == true ? "<span class=\"badge rounded-pill text-bg-success\">Sí</span>" : "<span class=\"badge rounded-pill text-bg-secondary\">No</span>";
+    string Money(decimal? v) => (v ?? 0m).ToString("C", mx);
+    string Text(string? s) => string.IsNullOrWhiteSpace(s) ? "<span class=\"text-muted\">—</span>" : System.Net.WebUtility.HtmlEncode(s);
+}
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
+
+<div class="container py-3">
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge text-bg-info">Detalles</span>
+                <h5 class="mb-0">Estudio Socioeconómico</h5>
+            </div>
+
+            <div class="d-flex gap-2">
+                <a asp-action="Index" class="btn btn-sm btn-outline-secondary">Volver</a>
+                @* Ajusta asp-route-id si tu acción Edit requiere id *@
+                <a asp-action="Editar" asp-route-id="@Model?.Estudio?.id_estudio" class="btn btn-sm btn-primary">
+                    Editar
+                </a>
+                @* Opcional: botón para PDF si lo tienes *@
+                <a asp-action="Imprimir" asp-route-id="@Model?.Estudio?.id_estudio" class="btn btn-sm btn-outline-dark">
+                    PDF
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <!-- Resumen superior -->
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <div class="p-3 bg-light rounded-3 h-100">
+                        <div class="small text-uppercase text-muted">Cuenta</div>
+                        <div class="fs-5 fw-semibold">@Model?.Estudio?.cuenta</div>
+                        <div class="small text-muted">Solicitante</div>
+                        <div>@Html.Raw(Text(Model?.Estudio?.nombre_solicitante))</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-light rounded-3 h-100">
+                        <div class="small text-uppercase text-muted">Fecha levantamiento</div>
+                        <div class="fs-5 fw-semibold">
+                            @(Model?.Estudio?.fecha_levantamiento.ToString("dd/MM/yyyy") ?? "—")
+                        </div>
+                        <div class="small text-muted">Edad</div>
+                        <div>@(Model?.Estudio?.Edad?.ToString() ?? "—")</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-light rounded-3 h-100">
+                        <div class="small text-uppercase text-muted">Integrantes</div>
+                        <div class="fs-5 fw-semibold">
+                            @(Model?.Integrantes?.Count() ?? 0)
+                        </div>
+                        <div class="small text-muted">Gasto mensual estimado</div>
+                        @{
+                            decimal totalGastos =
+                            (Model?.Gastos?.alimentacion ?? 0) +
+                            (Model?.Gastos?.transporte ?? 0) +
+                            (Model?.Gastos?.combustible ?? 0) +
+                            (Model?.Gastos?.gas ?? 0) +
+                            (Model?.Gastos?.plan_celular ?? 0) +
+                            (Model?.Gastos?.educacion ?? 0) +
+                            (Model?.Gastos?.renta ?? 0) +
+                            (Model?.Gastos?.luz ?? 0) +
+                            (Model?.Gastos?.ropa_calzado ?? 0) +
+                            (Model?.Gastos?.diversiones ?? 0) +
+                            (Model?.Gastos?.servicios_tv ?? 0) +
+                            (Model?.Gastos?.agua ?? 0) +
+                            (Model?.Gastos?.internet ?? 0) +
+                            (Model?.Gastos?.ahorros_tandas ?? 0) +
+                            (Model?.Gastos?.otros_monto ?? 0);
+                        }
+                        <div>@totalGastos.ToString("C", mx)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <ul class="nav nav-tabs small" id="tabs" role="tablist">
+                <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t1" type="button">Solicitante</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t2" type="button">Vivienda</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t3" type="button">Gastos</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t4" type="button">Salud</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t5" type="button">Integrantes</button></li>
+            </ul>
+
+            <div class="tab-content border-start border-end border-bottom p-3 rounded-bottom">
+                <!-- Solicitante -->
+                <div class="tab-pane fade show active" id="t1">
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <div class="kv-box">
+                                <div class="kv-label">Nombre completo</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Estudio?.nombre_solicitante))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Fecha nacimiento</div>
+                                <div class="kv-value">
+                                    @(Model?.Estudio?.FechaNacimiento?.ToString("dd/MM/yyyy") ?? "—")
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Edad</div>
+                                <div class="kv-value">@((Model?.Estudio?.Edad)?.ToString() ?? "—")</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Celular</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Estudio?.Celular))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Teléfono</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Estudio?.Telefono))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-12"><span class="kv-section">Domicilio</span></div>
+
+                        <div class="col-md-6">
+                            <div class="kv-box">
+                                <div class="kv-label">Calle</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Estudio?.Calle))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">No. exterior</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Estudio?.NumExt))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">No. interior</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Estudio?.NumInt))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">C.P.</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Estudio?.CP))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="kv-box">
+                                <div class="kv-label">Colonia</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Estudio?.Colonia))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="kv-box">
+                                <div class="kv-label">Comunidad</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Estudio?.Comunidad))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Municipio</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Estudio?.Municipio))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Estado</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Estudio?.Estado))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="kv-box">
+                                <div class="kv-label">¿Cabeza de familia?</div>
+                                <div class="kv-value">@Html.Raw(Check(Model?.Estudio?.CabezaFamilia == "Sí"))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="kv-box">
+                                <div class="kv-label">Estado civil</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Estudio?.EstadoCivil))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="kv-box">
+                                <div class="kv-label">Discapacidad</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Estudio?.Discapacidad))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="kv-box">
+                                <div class="kv-label">Tenencia vivienda</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Estudio?.TenenciaVivienda))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="kv-box">
+                                <div class="kv-label">Observaciones</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Estudio?.Observaciones))</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Vivienda -->
+                <div class="tab-pane fade" id="t2">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <div class="kv-box">
+                                <div class="kv-label">Tipo de vivienda</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Vivienda?.tipo_vivienda))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Plantas</div>
+                                <div class="kv-value">@((Model?.Vivienda?.plantas)?.ToString() ?? "—")</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Recámaras</div>
+                                <div class="kv-value">@((Model?.Vivienda?.no_recamaras)?.ToString() ?? "—")</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Baños</div>
+                                <div class="kv-value">@((Model?.Vivienda?.no_banos)?.ToString() ?? "—")</div>
+                            </div>
+                        </div>
+
+                        <div class="col-12"><span class="kv-section">Espacios</span></div>
+                        <div class="col-12">
+                            <div class="kv-box">
+                                <div class="kv-label">Presentes</div>
+                                <div class="kv-value">
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @if (Model?.Vivienda?.tiene_sala == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Sala</span>
+                                        }
+                                        @if (Model?.Vivienda?.tiene_comedor == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Comedor</span>
+                                        }
+                                        @if (Model?.Vivienda?.tiene_cocina == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Cocina</span>
+                                        }
+                                        @if (Model?.Vivienda?.tiene_patio == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Patio</span>
+                                        }
+                                        @if (Model?.Vivienda?.tiene_cochera == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Cochera</span>
+                                        }
+                                        @if (!(Model?.Vivienda?.tiene_sala == true || Model?.Vivienda?.tiene_comedor == true || Model?.Vivienda?.tiene_cocina == true || Model?.Vivienda?.tiene_patio == true || Model?.Vivienda?.tiene_cochera == true))
+                                        {
+                                            <span class="text-muted">—</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="kv-box">
+                                <div class="kv-label">Piso</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Vivienda?.piso))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="kv-box">
+                                <div class="kv-label">Techo</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Vivienda?.techo))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="kv-box">
+                                <div class="kv-label">Automóvil</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Vivienda?.automovil))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="kv-box">
+                                <div class="kv-label">Condición</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Vivienda?.condicion_vivienda))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-12"><span class="kv-section">Servicios</span></div>
+                        <div class="col-12">
+                            <div class="kv-box">
+                                <div class="kv-label">Disponibles</div>
+                                <div class="kv-value">
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @if (Model?.Vivienda?.srv_energia_electrica == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-success">Electricidad</span>
+                                        }
+                                        @if (Model?.Vivienda?.srv_drenaje == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-success">Drenaje</span>
+                                        }
+                                        @if (Model?.Vivienda?.srv_agua_potable == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-success">Agua</span>
+                                        }
+                                        @if (Model?.Vivienda?.srv_instalacion_gas == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-success">Gas</span>
+                                        }
+                                        @if (Model?.Vivienda?.srv_telefono_fijo == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-success">Teléfono</span>
+                                        }
+                                        @if (Model?.Vivienda?.srv_telefono_celular == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-success">Celular</span>
+                                        }
+                                        @if (Model?.Vivienda?.srv_internet == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-success">Internet</span>
+                                        }
+                                        @if (!(Model?.Vivienda?.srv_energia_electrica == true || Model?.Vivienda?.srv_drenaje == true || Model?.Vivienda?.srv_agua_potable == true || Model?.Vivienda?.srv_instalacion_gas == true || Model?.Vivienda?.srv_telefono_fijo == true || Model?.Vivienda?.srv_telefono_celular == true || Model?.Vivienda?.srv_internet == true))
+                                        {
+                                            <span class="text-muted">—</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12"><span class="kv-section">Equipamiento</span></div>
+                        <div class="col-12">
+                            <div class="kv-box">
+                                <div class="kv-label">Incluye</div>
+                                <div class="kv-value">
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @if (Model?.Vivienda?.eq_television == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">TV</span>
+                                        }
+                                        @if (Model?.Vivienda?.eq_microondas == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Microondas</span>
+                                        }
+                                        @if (Model?.Vivienda?.eq_radio_stereo == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Radio</span>
+                                        }
+                                        @if (Model?.Vivienda?.eq_computadora == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Computadora</span>
+                                        }
+                                        @if (Model?.Vivienda?.eq_videojuegos == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Videojuegos</span>
+                                        }
+                                        @if (Model?.Vivienda?.eq_refrigerador == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Refrigerador</span>
+                                        }
+                                        @if (Model?.Vivienda?.eq_lavadora == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Lavadora</span>
+                                        }
+                                        @if (Model?.Vivienda?.eq_sala == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Sala</span>
+                                        }
+                                        @if (Model?.Vivienda?.eq_comedor == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Comedor</span>
+                                        }
+                                        @if (!(Model?.Vivienda?.eq_television == true || Model?.Vivienda?.eq_microondas == true || Model?.Vivienda?.eq_radio_stereo == true || Model?.Vivienda?.eq_computadora == true || Model?.Vivienda?.eq_videojuegos == true || Model?.Vivienda?.eq_refrigerador == true || Model?.Vivienda?.eq_lavadora == true || Model?.Vivienda?.eq_sala == true || Model?.Vivienda?.eq_comedor == true))
+                                        {
+                                            <span class="text-muted">—</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="kv-box">
+                                <div class="kv-label">Especificación del espacio</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Vivienda?.especificacion_espacio))</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Gastos -->
+                <div class="tab-pane fade" id="t3">
+                    <div class="row g-3">
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Alimentación</div>
+                                <div class="kv-value">@Money(Model?.Gastos?.alimentacion)</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Transporte</div>
+                                <div class="kv-value">@Money(Model?.Gastos?.transporte)</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Gas</div>
+                                <div class="kv-value">@Money(Model?.Gastos?.gas)</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Plan celular</div>
+                                <div class="kv-value">@Money(Model?.Gastos?.plan_celular)</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Educación</div>
+                                <div class="kv-value">@Money(Model?.Gastos?.educacion)</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Combustible</div>
+                                <div class="kv-value">@Money(Model?.Gastos?.combustible)</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Renta</div>
+                                <div class="kv-value">@Money(Model?.Gastos?.renta)</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Luz</div>
+                                <div class="kv-value">@Money(Model?.Gastos?.luz)</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Ropa/Calzado</div>
+                                <div class="kv-value">@Money(Model?.Gastos?.ropa_calzado)</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Diversiones</div>
+                                <div class="kv-value">@Money(Model?.Gastos?.diversiones)</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Servicios TV</div>
+                                <div class="kv-value">@Money(Model?.Gastos?.servicios_tv)</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Agua</div>
+                                <div class="kv-value">@Money(Model?.Gastos?.agua)</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Internet</div>
+                                <div class="kv-value">@Money(Model?.Gastos?.internet)</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="kv-box">
+                                <div class="kv-label">Ahorros/Tandas</div>
+                                <div class="kv-value">@Money(Model?.Gastos?.ahorros_tandas)</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="kv-box">
+                                <div class="kv-label">Otro (descripción)</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Gastos?.otros_descripcion))</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="kv-box">
+                                <div class="kv-label">Otro (monto)</div>
+                                <div class="kv-value">@Money(Model?.Gastos?.otros_monto)</div>
+                            </div>
+                        </div>
+
+                        <!-- Total -->
+                        <div class="col-md-3 ms-auto">
+                            <div class="kv-box">
+                                <div class="kv-label">Total mensual</div>
+                                <div class="kv-value fs-5 fw-bold">@totalGastos.ToString("C", mx)</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+
+                <!-- Salud -->
+                <div class="tab-pane fade" id="t4">
+                    <div class="row g-3">
+
+                        <div class="col-12"><span class="kv-section">Servicios de salud</span></div>
+                        <div class="col-12">
+                            <div class="kv-box">
+                                <div class="kv-label">Cobertura</div>
+                                <div class="kv-value">
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @if (Model?.Salud?.srv_imss == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-success">IMSS</span>
+                                        }
+                                        @if (Model?.Salud?.srv_issste == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-success">ISSSTE</span>
+                                        }
+                                        @if (Model?.Salud?.srv_seguro_bienestar == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-success">Seguro Bienestar</span>
+                                        }
+                                        @if (Model?.Salud?.srv_particular == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-success">Particular</span>
+                                        }
+                                        @if (!(Model?.Salud?.srv_imss == true
+                                        || Model?.Salud?.srv_issste == true
+                                        || Model?.Salud?.srv_seguro_bienestar == true
+                                        || Model?.Salud?.srv_particular == true))
+                                        {
+                                            <span class="text-muted">—</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12"><span class="kv-section">Enfermedades en la familia</span></div>
+                        <div class="col-12">
+                            <div class="kv-box">
+                                <div class="kv-label">Antecedentes</div>
+                                <div class="kv-value">
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @if (Model?.Salud?.enf_cancer == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Cáncer</span>
+                                        }
+                                        @if (Model?.Salud?.enf_presion_baja == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Presión baja</span>
+                                        }
+                                        @if (Model?.Salud?.enf_cardiopata == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Cardiópata</span>
+                                        }
+                                        @if (Model?.Salud?.enf_hipertension == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Hipertensión</span>
+                                        }
+                                        @if (Model?.Salud?.enf_cardiacos == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Cardiacos</span>
+                                        }
+                                        @if (Model?.Salud?.enf_alzheimer == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Alzheimer</span>
+                                        }
+                                        @if (Model?.Salud?.enf_epilepsia == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Epilepsia</span>
+                                        }
+                                        @if (Model?.Salud?.enf_renales == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Renales</span>
+                                        }
+                                        @if (Model?.Salud?.enf_diabetes == true)
+                                        {
+                                            <span class="badge rounded-pill text-bg-secondary">Diabetes</span>
+                                        }
+                                        @if (!(Model?.Salud?.enf_cancer == true
+                                        || Model?.Salud?.enf_presion_baja == true
+                                        || Model?.Salud?.enf_cardiopata == true
+                                        || Model?.Salud?.enf_hipertension == true
+                                        || Model?.Salud?.enf_cardiacos == true
+                                        || Model?.Salud?.enf_alzheimer == true
+                                        || Model?.Salud?.enf_epilepsia == true
+                                        || Model?.Salud?.enf_renales == true
+                                        || Model?.Salud?.enf_diabetes == true))
+                                        {
+                                            <span class="text-muted">—</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="kv-box">
+                                <div class="kv-label">Otros</div>
+                                <div class="kv-value">@Html.Raw(Text(Model?.Salud?.enf_otros_texto))</div>
+                            </div>
+                        </div>
+
+                        <hr class="my-3" />
+                        <h6 class="mb-2">Enfermedades por familiar</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Nombre completo</th>
+                                        <th>Enfermedad</th>
+                                        <th>Parentesco</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model?.SaludFamilia != null && Model.SaludFamilia.Any())
+                                    {
+                                        foreach (var f in Model.SaludFamilia)
+                                        {
+                                            <tr>
+                                                <td>@(string.IsNullOrWhiteSpace(f?.nombre_completo) ? "—" : f.nombre_completo)</td>
+                                                <td>@(string.IsNullOrWhiteSpace(f?.enfermedad) ? "—" : f.enfermedad)</td>
+                                                <td>@(string.IsNullOrWhiteSpace(f?.parentesco) ? "—" : f.parentesco)</td>
+                                            </tr>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr><td colspan="3" class="text-muted">Sin registros</td></tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Integrantes -->
+                <div class="tab-pane fade" id="t5">
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle" id="tablaIntegrantes">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Edad</th>
+                                    <th>Parentesco</th>
+                                    <th>Escolaridad</th>
+                                    <th>Ocupación</th>
+                                    <th class="text-end">Ingreso mensual</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model?.Integrantes != null && Model.Integrantes.Any())
+                                {
+                                    foreach (var i in Model.Integrantes)
+                                    {
+                                        <tr>
+                                            <td>@(string.IsNullOrWhiteSpace(i?.nombre) ? "—" : i.nombre)</td>
+                                            <td>@(i?.edad?.ToString() ?? "—")</td>
+                                            <td>@(string.IsNullOrWhiteSpace(i?.parentesco) ? "—" : i.parentesco)</td>
+                                            <td>@(string.IsNullOrWhiteSpace(i?.escolaridad) ? "—" : i.escolaridad)</td>
+                                            <td>@(string.IsNullOrWhiteSpace(i?.ocupacion) ? "—" : i.ocupacion)</td>
+                                            <td class="text-end">@((i?.ingreso_mensual ?? 0m).ToString("C", mx))</td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr><td colspan="6" class="text-muted">Sin integrantes capturados</td></tr>
+                                }
+                            </tbody>
+
+                            @if (Model?.Integrantes != null && Model.Integrantes.Any())
+                            {
+                                <tfoot>
+                                    <tr>
+                                        <th colspan="5" class="text-end">Total ingresos</th>
+                                        <th class="text-end">
+                                            @Model.Integrantes.Sum(x => x?.ingreso_mensual ?? 0m).ToString("C", mx)
+                                        </th>
+                                    </tr>
+                                </tfoot>
+                            }
+                        </table>
+                    </div>
+                </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-3 d-flex gap-2">
+                <a asp-action="Index" class="btn btn-secondary">Volver</a>
+                <a asp-action="Editar" asp-route-id="@Model?.Estudio?.id_estudio" class="btn btn-primary">Editar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+}

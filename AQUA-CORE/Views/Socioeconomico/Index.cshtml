@@ -1,0 +1,316 @@
+﻿@model IEnumerable<AQUA_CORE.Models.rh.Socioeconomico>
+
+@{
+    ViewData["Title"] = "Estudios Socioeconómicos";
+    Layout = "~/Views/Shared/_LayoutRH.cshtml";
+}
+
+<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
+<link rel="stylesheet" href="~/css/estilo.css">
+
+<div class="table-vigma-container">
+    <div class="card my-3 shadow-sm">
+        <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-2">
+                <span class="fw-semibold">Estudios Socioeconómicos</span>
+                <span class="badge bg-light text-dark border">Página @ViewBag.CurrentPage de @ViewBag.TotalPages</span>
+            </div>
+            <a asp-action="Crear" class="btn btn-primary btn-sm">
+                + Nuevo Estudio
+            </a>
+        </div>
+
+        <div class="card-body">
+
+            <!-- Buscador -->
+            <form method="get" asp-action="Index" class="row g-2 mb-3">
+                <div class="col-md-10">
+                    <div class="input-group">
+                        <input type="text" name="searchString" value="@ViewBag.SearchString"
+                               placeholder="Buscar por nombre, comunidad o cuenta..."
+                               class="form-control" />
+                        @* Botón limpiar búsqueda (si hay texto) *@
+                        @if (!string.IsNullOrWhiteSpace((string)ViewBag.SearchString ?? ""))
+                        {
+                            <a class="btn btn-outline-secondary" href="@Url.Action("Index")" title="Limpiar">Limpiar</a>
+                        }
+                    </div>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-outline-primary">Buscar</button>
+                </div>
+            </form>
+
+
+            @* Filtro y exportación a Excel *@
+            <form asp-action="ExportarExcelEstudios" method="get" class="card border-0 shadow-sm mb-3">
+                <div class="card-body">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-3">
+                            <label class="form-label">Reporte De:</label>
+                            <input type="date" name="del" class="form-control"
+                                   value="@(ViewBag.Del is DateTime d1 ? d1.ToString("yyyy-MM-dd") : "")" />
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Al:</label>
+                            <input type="date" name="al" class="form-control"
+                                   value="@(ViewBag.Al is DateTime d2 ? d2.ToString("yyyy-MM-dd") : "")" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Texto (cuenta, nombre, folio…)</label>
+                            <input type="text" name="q" class="form-control" placeholder="Buscar..."
+                                   value="@(ViewBag.Q as string ?? "")" />
+                        </div>
+                        <div class="col-md-2 d-grid">
+                            <button type="submit" class="btn btn-success">
+                                Exportar Excel
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mt-3">
+                        <div class="col-auto">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="btnHoy">Hoy</button>
+                        </div>
+                        <div class="col-auto">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="btnSemana">Esta semana</button>
+                        </div>
+                        <div class="col-auto">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="btnMes">Este mes</button>
+                        </div>
+                        <div class="col-auto">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" id="btnLimpiar">Limpiar</button>
+                        </div>
+                        <div class="col text-end text-muted small">
+                            *Si dejas fechas vacías, exporta todo el histórico.
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+
+            <!-- Mensajes -->
+            <div id="alertPlaceholder" class="mb-2" aria-live="polite"></div>
+
+            <div class="table-responsive vigma-container">
+                <table class="table table-hover align-middle table-vigma">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="text-nowrap">Cuenta</th>
+                            <th>Nombre</th>
+                            <th class="text-nowrap">Edad</th>
+                            <th>Comunidad</th>
+                            <th>Municipio</th>
+                            <th class="text-nowrap">Fecha</th>
+                            <th class="text-end text-nowrap" style="width: 140px;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr id="row-@item.id_estudio">
+                                <td class="text-nowrap">@item.cuenta</td>
+                                <td class="fw-semibold">@item.nombre_solicitante</td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">@item.Edad</span>
+                                </td>
+                                <td>@item.Comunidad</td>
+                                <td>@item.Municipio</td>
+                                <td class="text-nowrap">@item.fecha_levantamiento.ToString("dd/MM/yyyy")</td>
+                                <td class="text-end">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        @* Estado *@
+                                        @{
+                                            var vencido = item.fecha_vencimiento.HasValue && DateTime.Today >= item.fecha_vencimiento.Value;
+                                        }
+                                        <span class="badge rounded-pill @(vencido ? "text-bg-warning" : "text-bg-success")">
+                                            @(vencido ? "Vencido" : "Activo")
+                                        </span>
+                                        @if (vencido && item.fecha_vencimiento.HasValue)
+                                        {
+                                            <span class="text-muted small">
+                                                venció: @item.fecha_vencimiento.Value.ToString("dd/MM/yyyy")
+                                            </span>
+                                        }
+
+                                        <div class="btn-group btn-group-sm ms-auto" role="group" aria-label="Acciones del estudio">
+                                            <a asp-action="Detalles" asp-route-id="@item.id_estudio"
+                                               class="btn btn-outline-secondary"
+                                               data-bs-toggle="tooltip" data-bs-title="Ver detalles"
+                                               aria-label="Ver detalles del estudio @item.id_estudio">
+                                                <i class="bi bi-eye"></i> <span class="d-none d-md-inline">Detalles</span>
+                                            </a>
+
+                                            @if (!vencido && item.activo)
+                                            {
+                                                <a asp-action="Editar" asp-route-id="@item.id_estudio"
+                                                   class="btn btn-primary"
+                                                   data-bs-toggle="tooltip" data-bs-title="Editar estudio"
+                                                   aria-label="Editar estudio @item.id_estudio">
+                                                    <i class="bi bi-pencil-square"></i> <span class="d-none d-md-inline">Actualizar</span>
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <button class="btn btn-outline-secondary" disabled
+                                                        data-bs-toggle="tooltip" data-bs-title="No editable por estar vencido">
+                                                    <i class="bi bi-lock"></i> <span class="d-none d-md-inline">Actualizar</span>
+                                                </button>
+                                                <a asp-action="Reaplicar" asp-route-id="@item.id_estudio"
+                                                   class="btn btn-warning"
+                                                   data-bs-toggle="tooltip" data-bs-title="Reaplicar estudio"
+                                                   aria-label="Reaplicar estudio @item.id_estudio">
+                                                    <i class="bi bi-arrow-repeat"></i> <span class="d-none d-md-inline">Reaplicar</span>
+                                                </a>
+                                            }
+
+                                            <a asp-action="Imprimir" asp-route-id="@item.id_estudio"
+                                               class="btn btn-outline-dark"
+                                               target="_blank" rel="noopener"
+                                               data-bs-toggle="tooltip" data-bs-title="Descargar PDF"
+                                               aria-label="Descargar PDF del estudio @item.id_estudio">
+                                                <i class="bi bi-filetype-pdf"></i> <span class="d-none d-md-inline">PDF</span>
+                                            </a>
+
+                                            <button type="button" class="btn btn-outline-danger"
+                                                    data-bs-toggle="modal" data-bs-target="#del-@item.id_estudio"
+                                                    data-bs-title="Eliminar"
+                                                    aria-label="Eliminar estudio @item.id_estudio">
+                                                <i class="bi bi-trash"></i> <span class="d-none d-md-inline">Eliminar</span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    @* Modal eliminar igual que el tuyo *@
+                                    <div class="modal fade" id="del-@item.id_estudio" tabindex="-1" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <div class="modal-content border-0 shadow">
+                                                <div class="modal-header">
+                                                    <h6 class="modal-title">
+                                                        <i class="bi bi-exclamation-triangle text-danger me-1"></i> Confirmar eliminación
+                                                    </h6>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    ¿Eliminar el estudio <strong>#@item.id_estudio</strong>? Esta acción no se puede deshacer.
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+                                                    <form asp-action="Eliminar" method="post" class="d-inline">
+                                                        <input type="hidden" name="id" value="@item.id_estudio" />
+                                                        <input type="hidden" name="searchString" value="@ViewBag.SearchString" />
+                                                        <input type="hidden" name="page" value="@ViewBag.CurrentPage" />
+                                                        <input type="hidden" name="pageSize" value="10" />
+                                                        @Html.AntiForgeryToken()
+                                                        <button type="submit" class="btn btn-danger">
+                                                            <i class="bi bi-trash"></i> Eliminar
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Paginación -->
+            <nav id="pagination" aria-label="Paginación">
+                @if (ViewBag.TotalPages > 1)
+                {
+                    <ul class="pagination justify-content-center my-2">
+                        @if (ViewBag.CurrentPage > 1)
+                        {
+                            <li class="page-item">
+                                <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage - 1, searchString = ViewBag.SearchString })">Regresar</a>
+                            </li>
+                        }
+                        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                        {
+                            <li class="page-item @(ViewBag.CurrentPage == i ? "active" : "")">
+                                <a class="page-link" href="@Url.Action("Index", new { page = i, searchString = ViewBag.SearchString })">@i</a>
+                            </li>
+                        }
+                        @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                        {
+                            <li class="page-item">
+                                <a class="page-link" href="@Url.Action("Index", new { page = ViewBag.CurrentPage + 1, searchString = ViewBag.SearchString })">Siguiente</a>
+                            </li>
+                        }
+                    </ul>
+                }
+            </nav>
+        </div>
+    </div>
+</div>
+
+@* Form fantasma sólo para recuperar el AntiForgeryToken en JS *@
+<form id="__af" method="post" class="d-none">
+    @Html.AntiForgeryToken()
+</form>
+
+
+
+@section Scripts {
+    <script>
+        // Helpers de fecha (local)
+        function toISO(d) { return d.toISOString().slice(0, 10); }
+        function setRange(del, al) {
+            document.querySelector("input[name='del']").value = del || "";
+            document.querySelector("input[name='al']").value = al || "";
+        }
+        function hoyLocal() {
+            const now = new Date();
+            const local = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            return local;
+        }
+
+        document.getElementById("btnHoy").addEventListener("click", function () {
+            const h = hoyLocal();
+            const s = toISO(h);
+            setRange(s, s);
+        });
+
+        document.getElementById("btnSemana").addEventListener("click", function () {
+            const h = hoyLocal();
+            const dow = h.getDay(); // 0=domingo
+            const inicio = new Date(h); inicio.setDate(h.getDate() - (dow === 0 ? 6 : (dow - 1))); // lunes
+            const fin = new Date(inicio); fin.setDate(inicio.getDate() + 6);                    // domingo
+            setRange(toISO(inicio), toISO(fin));
+        });
+
+        document.getElementById("btnMes").addEventListener("click", function () {
+            const h = hoyLocal();
+            const inicio = new Date(h.getFullYear(), h.getMonth(), 1);
+            const fin = new Date(h.getFullYear(), h.getMonth() + 1, 0);
+            setRange(toISO(inicio), toISO(fin));
+        });
+
+        document.getElementById("btnLimpiar").addEventListener("click", function () {
+            setRange("", "");
+            document.querySelector("input[name='q']").value = "";
+        });
+
+        // Validación rápida: si Al < Del, los intercambio
+        document.querySelector("form[method='get'][asp-action='ExportarExcelEstudios']")
+            ?.addEventListener("submit", function (e) {
+                const iDel = this.querySelector("input[name='del']");
+                const iAl = this.querySelector("input[name='al']");
+                if (iDel.value && iAl.value && iDel.value > iAl.value) {
+                    const tmp = iDel.value; iDel.value = iAl.value; iAl.value = tmp;
+                }
+            });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tts = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tts.forEach(el => new bootstrap.Tooltip(el));
+        });
+    </script>
+
+}

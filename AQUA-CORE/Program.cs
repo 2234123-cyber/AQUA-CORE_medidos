@@ -34,6 +34,7 @@ builder.Services.AddTransient<ArchivoUtilidad>();
 builder.Services.AddTransient<IPdfServicioCatalogo, PdfServicioCatalogos>();
 builder.Services.AddTransient<IPdfServicioCompras, PdfServicioCompras>();
 builder.Services.AddTransient<IPdfServicioInventario, PdfServicioInventario>();
+builder.Services.AddTransient<IPdfServicioStudio, PdfServicioStudio>();
 builder.Services.AddTransient<IPdfServicioOrdenesTrabajo, PdfServicioOrdenesTrabajo>();
 
 // Se copia una línea igual a está pero reemplazando el parametro de la interfaz y el nombre de la clase que contiene los métodos
@@ -167,6 +168,8 @@ builder.Services.AddTransient<IRepositorioDepartamentos, RepositorioDepartamento
 builder.Services.AddTransient<IRepositorioc_puesto, Repositorioc_puesto>();
 builder.Services.AddTransient<IRepositorioEvaluador, RepositorioEvaluador>();
 builder.Services.AddTransient<IRepositorioestadoimss, Repositorioestadoimss>();
+builder.Services.AddTransient<IRepositorioSocioeconomico, RepositorioSocioeconomico>();
+
 
 //COBRANZA
 builder.Services.AddTransient<IRepositorioClientesCxc, RepositorioClientesCxc>();

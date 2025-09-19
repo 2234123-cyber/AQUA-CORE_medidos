@@ -1,0 +1,563 @@
+﻿@model AQUA_CORE.Models.rh.SocioEstudioCreateVM
+@{
+    ViewData["Title"] = "Nuevo Estudio Socioeconómico";
+    Layout = "~/Views/Shared/_LayoutRH.cshtml";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/estilos/vigma/tablavigma.css" rel="stylesheet" />
+
+<div class="container py-3">
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge text-bg-primary">Nuevo</span>
+                <h5 class="mb-0">Estudio Socioeconómico</h5>
+            </div>
+            <a asp-action="Index" class="btn btn-sm btn-outline-secondary">Volver</a>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="Crear" method="post" novalidate>
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <!-- Buscador / Cuenta -->
+                <div class="row g-3 align-items-end mb-1">
+                    <div class="col-lg-8 position-relative">
+                        <label class="form-label fw-semibold">Buscar usuario (nombre o cuenta)</label>
+                        <input id="buscador" class="form-control" placeholder="Ej. ACOSTA o 3" autocomplete="off" />
+                        <div id="sugerencias" class="list-group position-absolute w-100" style="z-index:1050;"></div>
+                        <div class="form-text">Selecciona de la lista para autocompletar domicilio.</div>
+                    </div>
+                    <div class="col-lg-2">
+                        <label class="form-label fw-semibold">Cuenta</label>
+                        <input asp-for="Estudio.cuenta" class="form-control" readonly />
+                        <span asp-validation-for="Estudio.cuenta" class="text-danger"></span>
+                    </div>
+                   
+                </div>
+
+                <ul class="nav nav-tabs small" id="tabs" role="tablist">
+                    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t1" type="button">Solicitante</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t2" type="button">Vivienda</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t3" type="button">Gastos</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t4" type="button">Salud</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t5" type="button">Integrantes</button></li>
+                </ul>
+
+                <div class="tab-content border-start border-end border-bottom p-3 rounded-bottom">
+                    <!-- Solicitante -->
+                    <div class="tab-pane fade show active" id="t1">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre completo</label>
+                                <input asp-for="Estudio.nombre_solicitante" class="form-control" />
+                                <span asp-validation-for="Estudio.nombre_solicitante" class="text-danger"></span>
+                                <div class="form-text">Se llena desde vusuario al seleccionar la cuenta.</div>
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">Fecha nacimiento</label>
+                                <input asp-for="Estudio.FechaNacimiento" type="date" class="form-control" id="fnac" />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">Edad</label>
+                                <input asp-for="Estudio.Edad" type="number" min="0" class="form-control" id="edad" />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">Celular</label>
+                                <input asp-for="Estudio.Celular" class="form-control" />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">Teléfono</label>
+                                <input asp-for="Estudio.Telefono" class="form-control" />
+                            </div>
+
+                            <!-- Domicilio -->
+                            <div class="col-md-6">
+                                <label class="form-label">Calle</label>
+                                <input asp-for="Estudio.Calle" class="form-control" />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">No. exterior</label>
+                                <input asp-for="Estudio.NumExt" class="form-control" />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">No. interior <span class="text-muted">(opcional)</span></label>
+                                <input asp-for="Estudio.NumInt" class="form-control" placeholder="Opcional" />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">C.P.</label>
+                                <input asp-for="Estudio.CP" class="form-control" />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Colonia</label>
+                                <input asp-for="Estudio.Colonia" class="form-control" />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Comunidad</label>
+                                <input asp-for="Estudio.Comunidad" class="form-control" />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">Municipio</label>
+                                <input asp-for="Estudio.Municipio" class="form-control" />
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">Estado</label>
+                                <input asp-for="Estudio.Estado" class="form-control" />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">¿Cabeza de familia?</label>
+                                <select asp-for="Estudio.CabezaFamilia" class="form-select">
+                                    <option value="No">No</option>
+                                    <option value="Sí">Sí</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Estado civil</label>
+                                <select asp-for="Estudio.EstadoCivil" class="form-select">
+                                    <option></option>
+                                    <option>Soltero</option>
+                                    <option>Casado</option>
+                                    <option>Unión libre</option>
+                                    <option>Separado</option>
+                                    <option>Divorciado</option>
+                                    <option>Viudo</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Discapacidad</label>
+                                <select asp-for="Estudio.Discapacidad" class="form-select">
+                                    <option>Ninguna</option>
+                                    <option>Visual</option>
+                                    <option>Fisica</option>
+                                    <option>Lenguaje</option>
+                                    <option>Auditiva</option>
+                                    <option>Motriz</option>
+                                    <option>Intelectual</option>
+                                    <option>Otra</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Tenencia vivienda</label>
+                                <select asp-for="Estudio.TenenciaVivienda" class="form-select">
+                                    <option></option>
+                                    <option>Propia escriturada</option>
+                                    <option>Vive con familiar</option>
+                                    <option>Propia pagando</option>
+                                    <option>Propia irregular</option>
+                                    <option>Alquilada</option>
+                                    <option>Prestada</option>
+                                    <option>Otro</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Observaciones <span class="text-muted">(opcional)</span></label>
+                                <textarea asp-for="Estudio.Observaciones" class="form-control" placeholder="Opcional"></textarea>
+                            </div>
+
+                            <input asp-for="Estudio.idusuario_padron" type="hidden" />
+                            <input asp-for="Estudio.fecha_levantamiento" type="hidden" />
+                        </div>
+                    </div>
+
+
+                    <!-- Vivienda -->
+                    <div class="tab-pane fade" id="t2">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label">Tipo de vivienda</label>
+                                <select asp-for="Vivienda.tipo_vivienda" class="form-select">
+                                    <option></option>
+                                    <option>Casa</option>
+                                    <option>Departamento</option>
+                                    <option>Condominio</option>
+                                    <option>Otro</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2"><label class="form-label">Plantas</label><input asp-for="Vivienda.plantas" type="number" min="0" class="form-control" /></div>
+                            <div class="col-md-2"><label class="form-label">Recámaras</label><input asp-for="Vivienda.no_recamaras" type="number" min="0" class="form-control" /></div>
+                            <div class="col-md-2"><label class="form-label">Baños</label><input asp-for="Vivienda.no_banos" type="number" min="0" class="form-control" /></div>
+
+                            <div class="col-12">
+                                <label class="form-label">Espacios</label>
+                                <div class="row gy-2 gx-3">
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.tiene_sala" class="form-check-input" type="checkbox" /> <label class="form-check-label">Sala</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.tiene_comedor" class="form-check-input" type="checkbox" /> <label class="form-check-label">Comedor</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.tiene_cocina" class="form-check-input" type="checkbox" /> <label class="form-check-label">Cocina</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.tiene_patio" class="form-check-input" type="checkbox" /> <label class="form-check-label">Patio</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.tiene_cochera" class="form-check-input" type="checkbox" /> <label class="form-check-label">Cochera</label></div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3"><label class="form-label">Piso</label><select asp-for="Vivienda.piso" class="form-select"><option></option><option>Tierra</option><option>Cemento</option></select></div>
+                            <div class="col-md-3"><label class="form-label">Techo</label><select asp-for="Vivienda.techo" class="form-select"><option></option><option>Ladrillo</option><option>Concreto</option><option>Lamina</option><option>Carton</option></select></div>
+                            <div class="col-md-3"><label class="form-label">Automóvil</label><select asp-for="Vivienda.automovil" class="form-select"><option></option><option>Propio</option><option>Prestado</option><option>No tiene</option></select></div>
+                            <div class="col-md-3"><label class="form-label">Condición</label><select asp-for="Vivienda.condicion_vivienda" class="form-select"><option>Muy buenas</option><option>Buenas</option><option>Regulares</option><option>Malas</option></select></div>
+
+                            <div class="col-12">
+                                <label class="form-label">Servicios de la vivienda</label>
+                                <div class="row gy-2 gx-3">
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.srv_energia_electrica" class="form-check-input" type="checkbox" /> <label>Electricidad</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.srv_drenaje" class="form-check-input" type="checkbox" /> <label>Drenaje</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.srv_agua_potable" class="form-check-input" type="checkbox" /> <label>Agua</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.srv_instalacion_gas" class="form-check-input" type="checkbox" /> <label>Gas</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.srv_telefono_fijo" class="form-check-input" type="checkbox" /> <label>Teléfono</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.srv_telefono_celular" class="form-check-input" type="checkbox" /> <label>Celular</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.srv_internet" class="form-check-input" type="checkbox" /> <label>Internet</label></div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Equipamiento</label>
+                                <div class="row gy-2 gx-3">
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.eq_television" class="form-check-input" type="checkbox" /> <label>TV</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.eq_microondas" class="form-check-input" type="checkbox" /> <label>Microondas</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.eq_radio_stereo" class="form-check-input" type="checkbox" /> <label>Radio</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.eq_computadora" class="form-check-input" type="checkbox" /> <label>Computadora</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.eq_videojuegos" class="form-check-input" type="checkbox" /> <label>Videojuegos</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.eq_refrigerador" class="form-check-input" type="checkbox" /> <label>Refrigerador</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.eq_lavadora" class="form-check-input" type="checkbox" /> <label>Lavadora</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.eq_sala" class="form-check-input" type="checkbox" /> <label>Sala</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Vivienda.eq_comedor" class="form-check-input" type="checkbox" /> <label>Comedor</label></div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Especificación del espacio</label>
+                                <textarea asp-for="Vivienda.especificacion_espacio" rows="2" class="form-control"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gastos -->
+                    <div class="tab-pane fade" id="t3">
+                        <div class="row g-3">
+                            <div class="col-md-2"><label class="form-label">Alimentación</label><input asp-for="Gastos.alimentacion" type="number" step="0.01" class="form-control" /></div>
+                            <div class="col-md-2"><label class="form-label">Transporte</label><input asp-for="Gastos.transporte" type="number" step="0.01" class="form-control" /></div>
+                            <div class="col-md-2"><label class="form-label">Gas</label><input asp-for="Gastos.gas" type="number" step="0.01" class="form-control" /></div>
+                            <div class="col-md-2"><label class="form-label">Plan celular</label><input asp-for="Gastos.plan_celular" type="number" step="0.01" class="form-control" /></div>
+                            <div class="col-md-2"><label class="form-label">Educación</label><input asp-for="Gastos.educacion" type="number" step="0.01" class="form-control" /></div>
+                            <div class="col-md-2"><label class="form-label">Combustible</label><input asp-for="Gastos.combustible" type="number" step="0.01" class="form-control" /></div>
+
+                            <div class="col-md-2"><label class="form-label">Renta</label><input asp-for="Gastos.renta" type="number" step="0.01" class="form-control" /></div>
+                            <div class="col-md-2"><label class="form-label">Luz</label><input asp-for="Gastos.luz" type="number" step="0.01" class="form-control" /></div>
+                            <div class="col-md-2"><label class="form-label">Ropa/Calzado</label><input asp-for="Gastos.ropa_calzado" type="number" step="0.01" class="form-control" /></div>
+                            <div class="col-md-2"><label class="form-label">Diversiones</label><input asp-for="Gastos.diversiones" type="number" step="0.01" class="form-control" /></div>
+                            <div class="col-md-2"><label class="form-label">Servicios TV</label><input asp-for="Gastos.servicios_tv" type="number" step="0.01" class="form-control" /></div>
+                            <div class="col-md-2"><label class="form-label">Agua</label><input asp-for="Gastos.agua" type="number" step="0.01" class="form-control" /></div>
+                            <div class="col-md-2"><label class="form-label">Internet</label><input asp-for="Gastos.internet" type="number" step="0.01" class="form-control" /></div>
+
+                            <div class="col-md-2"><label class="form-label">Ahorros/Tandas</label><input asp-for="Gastos.ahorros_tandas" type="number" step="0.01" class="form-control" /></div>
+                            <div class="col-md-6"><label class="form-label">Otro (descripción)</label><input asp-for="Gastos.otros_descripcion" class="form-control" /></div>
+                            <div class="col-md-4"><label class="form-label">Otro (monto)</label><input asp-for="Gastos.otros_monto" type="number" step="0.01" class="form-control" /></div>
+                       
+                            <div class="col-md-3 ms-auto">
+                                <label class="form-label fw-semibold">Total mensual</label>
+                                <input id="total_gastos" class="form-control" type="number" step="0.01" readonly />
+                                <div class="form-text">Se calcula automáticamente.</div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <!-- Salud -->
+                    <div class="tab-pane fade" id="t4">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label">Servicios de salud</label>
+                                <div class="row gy-2 gx-3">
+                                    <div class="col-auto form-check"><input asp-for="Salud.srv_imss" class="form-check-input" type="checkbox" /><label>IMSS</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Salud.srv_issste" class="form-check-input" type="checkbox" /><label>ISSSTE</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Salud.srv_seguro_bienestar" class="form-check-input" type="checkbox" /><label>Seguro Bienestar</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Salud.srv_particular" class="form-check-input" type="checkbox" /><label>Particular</label></div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Enfermedades en la familia</label>
+                                <div class="row gy-2 gx-3">
+                                    <div class="col-auto form-check"><input asp-for="Salud.enf_cancer" class="form-check-input" type="checkbox" /><label>Cáncer</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Salud.enf_presion_baja" class="form-check-input" type="checkbox" /><label>Presión baja</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Salud.enf_cardiopata" class="form-check-input" type="checkbox" /><label>Cardiópata</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Salud.enf_hipertension" class="form-check-input" type="checkbox" /><label>Hipertensión</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Salud.enf_cardiacos" class="form-check-input" type="checkbox" /><label>Cardiacos</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Salud.enf_alzheimer" class="form-check-input" type="checkbox" /><label>Alzheimer</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Salud.enf_epilepsia" class="form-check-input" type="checkbox" /><label>Epilepsia</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Salud.enf_renales" class="form-check-input" type="checkbox" /><label>Renales</label></div>
+                                    <div class="col-auto form-check"><input asp-for="Salud.enf_diabetes" class="form-check-input" type="checkbox" /><label>Diabetes</label></div>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Otros</label>
+                                <input asp-for="Salud.enf_otros_texto" class="form-control" />
+                            </div>
+
+                            <hr class="my-2" />
+                            <div class="d-flex align-items-center justify-content-between">
+                                <h6 class="mb-0">Enfermedades por familiar</h6>
+                                <button type="button" class="btn btn-outline-primary btn-sm" id="agregarSaludFam">Agregar</button>
+                            </div>
+                            <div class="table-responsive mt-2">
+                                <table class="table table-sm align-middle" id="tablaSaludFam">
+                                    <thead class="table-light">
+                                        <tr><th>Nombre completo</th><th>Enfermedad</th><th>Parentesco</th><th style="width:1%"></th></tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Integrantes -->
+                    <div class="tab-pane fade" id="t5">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <h6 class="mb-0">Integrantes del hogar</h6>
+                            <button type="button" class="btn btn-outline-primary btn-sm" id="agregarIntegrante">Agregar</button>
+                        </div>
+                        <div class="table-responsive mt-2">
+                            <table class="table table-sm align-middle" id="tablaIntegrantes">
+                                <thead class="table-light">
+                                    <tr><th>Nombre</th><th>Edad</th><th>Parentesco</th><th>Escolaridad</th><th>Ocupación</th><th>Ingreso mensual</th><th style="width:1%"></th></tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                    <button class="btn btn-primary" type="submit">Guardar</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        // helper tolerante a casing mixto
+        function pick(o, ...ks) { for (const k of ks) { if (o && o[k] != null) return o[k]; } return ""; }
+
+        // === TU FILL SIGUE IGUAL (solo usa pick) ===
+        function fillFromVUsuario(u) {
+            const g = (Pascal, camel) => pick(u, Pascal, camel);
+            $("input[name='Estudio.cuenta']").val(g("cuenta", "cuenta"));
+            $("input[name='Estudio.nombre_solicitante']").val(g("Nombre", "nombre"));
+
+            $("input[name='Estudio.Calle']").val(g("Calle", "calle"));
+            $("input[name='Estudio.NumExt']").val(g("NumExt", "numExt"));
+            $("input[name='Estudio.NumInt']").val(g("Numint", "numint")); // vusuario usa Numint
+            $("input[name='Estudio.Colonia']").val(g("NombreAsentamiento", "nombreAsentamiento"));
+            $("input[name='Estudio.CP']").val(g("CP", "cp"));
+            $("input[name='Estudio.Comunidad']").val(g("Comunidad", "comunidad"));
+            $("input[name='Estudio.Municipio']").val(g("Municipio", "municipio"));
+            $("input[name='Estudio.Estado']").val(g("Estado", "estado"));
+            $("input[name='Estudio.Telefono']").val(g("Telefono", "telefono"));
+            $("input[name='Estudio.Celular']").val(g("Telefono2", "telefono2"));
+        }
+
+        // === SUGERENCIAS ===
+        const $buscador = $("#buscador");
+        const $sugs = $("#sugerencias");
+        let typingTimer;
+        const DEBOUNCE_MS = 180;
+
+        function renderItem(u) {
+            const cuenta = pick(u, "cuenta", "Cuenta");
+            const nombre = pick(u, "Nombre", "nombre");
+            const col = pick(u, "NombreAsentamiento", "nombreAsentamiento");
+            const com = pick(u, "Comunidad", "comunidad");
+            const mun = pick(u, "Municipio", "municipio");
+            return `
+            <a href="#" class="list-group-item list-group-item-action" data-cuenta="${cuenta}" data-nombre="${nombre}">
+              <div class="fw-semibold">${cuenta} - ${nombre}</div>
+              <small class="text-muted">${[col, com, mun].filter(Boolean).join(" · ")}</small>
+            </a>`;
+        }
+
+        // Pide el OBJETO completo por cuenta y rellena
+        function cargarPorCuenta(cuenta) {
+            $.getJSON("@Url.Action("UsuarioPorCuenta", "Socioeconomico")", { cuenta })
+                .done(fillFromVUsuario)
+                .fail(x => console.error("UsuarioPorCuenta ERROR:", x.responseText));
+        }
+
+        // Búsqueda unificada: si es número → objeto; si es texto → lista
+        function buscarUnificado(q, thenSelectFirst = false) {
+            $.getJSON("@Url.Action("UsuarioPorCuenta", "Socioeconomico")", { q })
+                .done(res => {
+                    if (!Array.isArray(res)) {
+                        // OBJETO (búsqueda por cuenta) → rellenar directo
+                        $sugs.empty().hide();
+                        fillFromVUsuario(res);
+                        return;
+                    }
+                    // LISTA (búsqueda por nombre) → pintar sugerencias
+                    if (!res.length) { $sugs.empty().hide(); return; }
+                    $sugs.html(res.map(renderItem).join("")).show();
+                    if (thenSelectFirst) $sugs.find("a").first().trigger("click");
+                })
+                .fail(x => { console.error("Buscar unificado ERROR:", x.responseText); $sugs.empty().hide(); });
+        }
+
+        // Input con debounce
+        $buscador.on("input", function () {
+            const q = $(this).val().trim();
+            clearTimeout(typingTimer);
+            if (!q) { $sugs.empty().hide(); return; }
+            typingTimer = setTimeout(() => buscarUnificado(q, false), DEBOUNCE_MS);
+        });
+
+        // Enter/Tab → elegir primera sugerencia si hay
+        $buscador.on("keydown", function (e) {
+            if (e.key === "Enter" || e.key === "Tab") {
+                const q = $(this).val().trim();
+                const $first = $sugs.find("a").first();
+                if ($first.length) {
+                    e.preventDefault();
+                    $first.trigger("click");
+                } else if (q) {
+                    e.preventDefault();
+                    buscarUnificado(q, /*thenSelectFirst*/ true);
+                }
+            }
+        });
+
+        // Click en sugerencia (por nombre) → ahora sí pide por cuenta y rellena
+        $(document).on("click", "#sugerencias a", function (e) {
+            e.preventDefault();
+            const c = parseInt($(this).data("cuenta"), 10);
+            const n = $(this).data("nombre") || "";
+            if (!Number.isFinite(c) || c <= 0) return;
+
+            // pinta texto en el buscador y cierra lista
+            $buscador.val(`${c} - ${n}`);
+            $sugs.empty().hide();
+
+            // trae el payload COMPLETO por cuenta y rellena
+            cargarPorCuenta(c);
+        });
+
+        // Clic fuera → esconder sugerencias
+        $(document).on("click", function (e) {
+            if (!$(e.target).closest("#buscador,#sugerencias").length) $sugs.empty().hide();
+        });
+
+
+    </script>
+
+
+
+    <script>
+        function calcEdadFrom(dateStr) {
+            if (!dateStr) return "";
+            const hoy = new Date();
+            const nac = new Date(dateStr + "T00:00:00");
+            let e = hoy.getFullYear() - nac.getFullYear();
+            const m = hoy.getMonth() - nac.getMonth();
+            if (m < 0 || (m === 0 && hoy.getDate() < nac.getDate())) e--;
+            return e < 0 ? 0 : e;
+        }
+        $(document).on("change", "#fnac", function () {
+            $("#edad").val(calcEdadFrom(this.value));
+        });
+    </script>
+
+    <script>
+        function parseDec(v) { const n = parseFloat((v || "").toString().replace(",", ".")); return isNaN(n) ? 0 : n; }
+
+        function calcGastos() {
+            const names = [
+                "Gastos.alimentacion", "Gastos.transporte", "Gastos.combustible", "Gastos.gas",
+                "Gastos.plan_celular", "Gastos.educacion", "Gastos.renta", "Gastos.luz",
+                "Gastos.ropa_calzado", "Gastos.diversiones", "Gastos.servicios_tv", "Gastos.agua",
+                "Gastos.internet", "Gastos.ahorros_tandas", "Gastos.otros_monto"
+            ];
+            let total = 0;
+            for (const n of names) total += parseDec($(`input[name='${n}']`).val());
+            $("#total_gastos").val(total.toFixed(2));
+        }
+
+        // recalcula al cambiar cualquier número de Gastos
+        $(document).on("input", "input[name^='Gastos.'][type='number']", calcGastos);
+
+        // primer cálculo al cargar
+        $(calcGastos);
+    </script>
+
+    <script>
+        // === Integrantes ===
+        let nextIdxIntegrantes = $("#tablaIntegrantes tbody tr").length; // arranca donde vaya
+
+        function rowIntegrante(ix) {
+            return `<tr>
+            <td>
+              <!-- PISTA DE ÍNDICE + PK OCULTA -->
+              <input type="hidden" name="Integrantes.index" value="${ix}">
+              <input name="Integrantes[${ix}].id_integrante" type="hidden" value="0" />
+              <input name="Integrantes[${ix}].nombre" class="form-control" required>
+            </td>
+            <td style="max-width:110px"><input name="Integrantes[${ix}].edad" type="number" class="form-control"></td>
+            <td><input name="Integrantes[${ix}].parentesco" class="form-control"></td>
+            <td><input name="Integrantes[${ix}].escolaridad" class="form-control"></td>
+            <td><input name="Integrantes[${ix}].ocupacion" class="form-control"></td>
+            <td style="max-width:140px"><input name="Integrantes[${ix}].ingreso_mensual" type="number" step="0.01" class="form-control" value="0"></td>
+            <td><button type="button" class="btn btn-sm btn-outline-danger del-row">✕</button></td>
+          </tr>`;
+        }
+
+        $("#agregarIntegrante").on("click", function () {
+            $("#tablaIntegrantes tbody").append(rowIntegrante(nextIdxIntegrantes++));
+        });
+
+        // === Salud familiar ===
+        let nextIdxSalud = $("#tablaSaludFam tbody tr").length;
+
+        function rowSaludFam(ix) {
+            return `<tr>
+            <td>
+              <!-- PISTA DE ÍNDICE + PK OCULTA -->
+              <input type="hidden" name="SaludFamilia.index" value="${ix}">
+              <input name="SaludFamilia[${ix}].id_salud_fam" type="hidden" value="0" />
+              <input name="SaludFamilia[${ix}].nombre_completo" class="form-control" required>
+            </td>
+            <td><input name="SaludFamilia[${ix}].enfermedad" class="form-control" required></td>
+            <td><input name="SaludFamilia[${ix}].parentesco" class="form-control"></td>
+            <td><button type="button" class="btn btn-sm btn-outline-danger del-row">✕</button></td>
+          </tr>`;
+        }
+
+        $("#agregarSaludFam").on("click", function () {
+            $("#tablaSaludFam tbody").append(rowSaludFam(nextIdxSalud++));
+        });
+
+        // Eliminar fila (sin reindexar; gracias a *.index el binder acepta huecos)
+        $(document).on("click", ".del-row", function () {
+            $(this).closest("tr").remove();
+        });
+
+        // (Opcional) Antes de enviar, asegura que los decimales vacíos vayan como 0
+        $("form").on("submit", function () {
+            $("input[name$='.ingreso_mensual']").each(function () {
+                if (!this.value) this.value = "0";
+            });
+        });
+    </script>
+
+
+
+}

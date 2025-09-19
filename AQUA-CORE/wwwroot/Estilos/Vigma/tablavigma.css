@@ -83,3 +83,44 @@
         font-size: 0.75rem;
     }
 }
+
+/* --- Key–Value display --- */
+/* --- Key–Value display --- */
+.kv-box {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem
+}
+
+.kv-label {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #6c757d;
+    font-weight: 600;
+}
+
+.kv-value {
+    font-weight: 600;
+    padding: .5rem .75rem;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: .5rem;
+}
+
+.kv-section {
+    font-size: .78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: #495057;
+    margin: .75rem 0 .25rem;
+    display: inline-block;
+}
+
+/* Opcional: altura mínima para que todas las “pastillas” se vean parejas en desktop */
+@media (min-width: 992px) {
+    .kv-value {
+        min-height: 2.25rem
+    }
+}
