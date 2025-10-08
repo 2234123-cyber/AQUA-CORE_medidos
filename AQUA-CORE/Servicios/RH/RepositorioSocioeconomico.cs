@@ -141,7 +141,7 @@ FROM socio_estudio";
           IDColonia, NombreAsentamiento, CP,
           Comunidad, Municipio, Estado,
           Telefono, Telefono2
-        FROM vusuario
+        FROM vusuario_huejutla_compat
         WHERE Nombre COLLATE utf8mb4_0900_ai_ci LIKE CONCAT('%', @q, '%')
         ORDER BY Nombre
         LIMIT 20;";
@@ -195,7 +195,7 @@ FROM socio_estudio";
               IDColonia, NombreAsentamiento, CP,
               Comunidad, Municipio, Estado,
               Telefono, Telefono2
-            FROM vusuario
+            FROM vusuario_huejutla_compat
             WHERE cuenta=@c
             LIMIT 1;";
 
