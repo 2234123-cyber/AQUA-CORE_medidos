@@ -83,7 +83,6 @@ namespace AQUA_CORE.Models
         [Display(Name = "Descripción")]
         public string Descripcion { get; set; }
 
-        [Required]
         [Display(Name = "ID Brigada")]
         public int ID_Brigada { get; set; }
 
@@ -138,7 +137,6 @@ namespace AQUA_CORE.Models
         [Display(Name = "Fuente")]
         public string Fuente { get; set; }
 
-        [StringLength(50)]
         [Display(Name = "Observaciones")]
         public string Observaciones { get; set; }
 
