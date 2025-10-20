@@ -28,7 +28,7 @@ namespace AQUA_CORE.Servicios.solicitudes
 
         Task<List<vsolicitudusuario>> ObtenerListadovfechas(DateTime fechainicio, DateTime fechafinal);
 
-        Task<List<vsolicitudusuario>> ObtenerListadovfechasyestado(DateTime fechainicio, DateTime fechafinal, string estado);
+        Task<List<vsolicitudusuario>> ObtenerListadovfechasyestado(DateTime fechainicio, DateTime fechafinal, string Estado);
 
         Task<Solicitud> ObtenerDetalleAsync(int IDSolicitud);
 
@@ -157,7 +157,7 @@ namespace AQUA_CORE.Servicios.solicitudes
                                     Telefonodos = reader["Telefonodos"] as string,
                                     RFC = reader["RFC"] as string,
                                     IDTipoIVA = (int)reader["IDTipoIVA"],
-                                 
+
                                     IDUsoCFDI = (int)reader["IDUsoCFDI"],
                                     latitud = (int)reader["latitud"],
                                     longitud = (int)reader["longitud"]
@@ -241,7 +241,7 @@ namespace AQUA_CORE.Servicios.solicitudes
                                     Ubicacion = reader["Ubicacion"] as string,
                                     latitud = (decimal)reader["latitud"],
                                     longitud = (decimal)reader["longitud"],
-                                    //ID_Factibilidades = reader["ID_Factibilidades"] != DBNull.Value ? (int?)reader["ID_Factibilidades"] : null
+                                    ID_Factibilidades = reader["ID_Factibilidades"] != DBNull.Value ? (int?)reader["ID_Factibilidades"] : null
                                 };
 
                                 listado.Add(solicitud);
@@ -316,8 +316,8 @@ namespace AQUA_CORE.Servicios.solicitudes
                                     Telefonouno = reader["Telefonouno"] as string,
                                     Telefonodos = reader["Telefonodos"] as string,
                                     RFC = reader["RFC"] as string,
-                                 
-                                  
+
+
                                     Region = reader["Region"] as string,
                                     Ruta = reader["Ruta"] as string,
                                     Manzana = (int)reader["Manzana"],
@@ -394,7 +394,7 @@ namespace AQUA_CORE.Servicios.solicitudes
                                     Telefonodos = reader["Telefonodos"] as string,
                                     RFC = reader["RFC"] as string,
                                     IDTipoIVA = (int)reader["IDTipoIVA"],
-                                   
+
                                     IDUsoCFDI = (int)reader["IDUsoCFDI"],
                                     idregion = (int)reader["idregion"],
                                     id_ruta = (int)reader["id_ruta"],
@@ -558,9 +558,9 @@ namespace AQUA_CORE.Servicios.solicitudes
                         insertCommand.Parameters.AddWithValue("@Telefonodos", solicitud.Telefonodos);
                         insertCommand.Parameters.AddWithValue("@RFC", solicitud.RFC);
                         insertCommand.Parameters.AddWithValue("@IDTipoIVA", solicitud.IDTipoIVA);
-                       
+
                         insertCommand.Parameters.AddWithValue("@IDUsoCFDI", solicitud.IDUsoCFDI);
-                       
+
                         insertCommand.Parameters.AddWithValue("@idregion", 0);  // Valor por defecto para idregion
                         insertCommand.Parameters.AddWithValue("@id_ruta", 0);  // Valor por defecto para id_ruta
                         insertCommand.Parameters.AddWithValue("@Manzana", 0);  // Valor por defecto para Manzana
@@ -623,7 +623,7 @@ namespace AQUA_CORE.Servicios.solicitudes
                         updateCommand.Parameters.AddWithValue("@Telefonodos", solicitud.Telefonodos);
                         updateCommand.Parameters.AddWithValue("@RFC", solicitud.RFC);
                         updateCommand.Parameters.AddWithValue("@IDTipoIVA", solicitud.IDTipoIVA);
-                      
+
                         updateCommand.Parameters.AddWithValue("@IDUsoCFDI", solicitud.IDUsoCFDI);
                         updateCommand.Parameters.AddWithValue("@latitud", solicitud.latitud);
                         updateCommand.Parameters.AddWithValue("@longitud", solicitud.longitud);
@@ -945,7 +945,7 @@ namespace AQUA_CORE.Servicios.solicitudes
                                     Telefonodos = reader["Telefonodos"] as string,
                                     RFC = reader["RFC"] as string,
                                     Tasa = reader["Tasa"] as string,
-                                
+
                                     Region = reader["Region"] as string,
                                     Ruta = reader["Ruta"] as string,
                                     Manzana = (int)reader["Manzana"],
@@ -973,7 +973,7 @@ namespace AQUA_CORE.Servicios.solicitudes
             return listado;
         }
 
-        public async Task<List<vsolicitudusuario>> ObtenerListadovfechasyestado(DateTime fechainicio, DateTime fechafinal, string estado)
+        public async Task<List<vsolicitudusuario>> ObtenerListadovfechasyestado(DateTime fechainicio, DateTime fechafinal, string Estado)
         {
 
             List<vsolicitudusuario> listado = new List<vsolicitudusuario>();
@@ -990,7 +990,7 @@ namespace AQUA_CORE.Servicios.solicitudes
                     {
                         selectCommand.Parameters.AddWithValue("@fechainicio", fechainicio);
                         selectCommand.Parameters.AddWithValue("@fechafinal", fechafinal);
-                        selectCommand.Parameters.AddWithValue("@Estado", estado);
+                        selectCommand.Parameters.AddWithValue("@Estado", Estado);
                         using (var reader = await selectCommand.ExecuteReaderAsync())
                         {
                             while (await reader.ReadAsync())
@@ -1033,7 +1033,7 @@ namespace AQUA_CORE.Servicios.solicitudes
                                     Telefonodos = reader["Telefonodos"] as string,
                                     RFC = reader["RFC"] as string,
                                     Tasa = reader["Tasa"] as string,
-                                   
+
                                     Region = reader["Region"] as string,
                                     Ruta = reader["Ruta"] as string,
                                     Manzana = (int)reader["Manzana"],

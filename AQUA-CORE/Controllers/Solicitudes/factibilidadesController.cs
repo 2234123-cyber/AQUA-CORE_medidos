@@ -17,12 +17,11 @@ using AQUA_CORE.Models;
 using AQUA_CORE.Servicios.Administracion;
 using SIAAPI.Reportes;
 using AQUA_CORE.Servicios;
-
 using AQUA_CORE.ViewsModels;
 using static iText.StyledXmlParser.Jsoup.Select.Evaluator;
 using AQUA_CORE.Servicios.solicitudes;
 
-namespace YourNamespace.Controllers
+namespace AQUA_CORE.Controllers
 {
     public class FactibilidadesController : Controller
     {
@@ -35,7 +34,7 @@ namespace YourNamespace.Controllers
         private readonly IRepositorioDiametro _repositorioDiametro;
         private readonly IRepositoriofuenteAbastecimiento _repositoriofuenteAbaste;
         private readonly IRepositorioSolicitudUsuario _repositorioSolicitud;
-        
+
         private readonly IRepositorioRegimenFiscal _repositorioRegimenFiscal;
         private readonly IRepositorioEstados _repositorioEstados;
         private readonly IRepositorioMetodoPago _repositorioMetodoPago;
@@ -54,7 +53,6 @@ namespace YourNamespace.Controllers
         private readonly IRepositorioRegion _repositorioregion;
         private readonly IRepositorioRutas _repositoriorutas;
         private readonly IRepositorioCalle _repositoriocalle;
-
 
         public FactibilidadesController(
              IFactibilidadRepositorio repositorioFactibilidad,
@@ -116,111 +114,238 @@ namespace YourNamespace.Controllers
         [HttpGet("Factibilidades/Index")]
         public async Task<IActionResult> Index(int? page)
         {
-            var factibilidad = await _repositorioFactibilidad.ObtenerListadoAsyncv();
+            try
+            {
+                var factibilidades = await _repositorioFactibilidad.ObtenerListadoAsyncv();
 
-            int pageSize = 10;
+                Console.WriteLine($"Registros obtenidos de vfactibilidades: {factibilidades.Count()}");
+
+                if (!factibilidades.Any())
+                {
+                    ViewBag.Message = "No hay factibilidades registradas en el sistema.";
+                }
+
+                int pageSize = 10;
                 int pageNumber = page ?? 1;
 
-             var pagedfactibilidad = factibilidad
-                .Skip((pageNumber - 1) * pageSize)
-                .Take(pageSize)
-                .ToList();
+                var pagedFactibilidades = factibilidades
+                    .Skip((pageNumber - 1) * pageSize)
+                    .Take(pageSize)
+                    .ToList();
 
-                                               ViewBag.CurrentPage = pageNumber;
-            ViewBag.TotalPages = (int)Math.Ceiling(factibilidad.Count() / (double)pageSize);
+                ViewBag.CurrentPage = pageNumber;
+                ViewBag.TotalPages = (int)Math.Ceiling(factibilidades.Count() / (double)pageSize);
 
-            return View(pagedfactibilidad);
+                return View(pagedFactibilidades);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error en Index: {ex.Message}");
+                ViewBag.Error = "Error al cargar las factibilidades";
+                return View(new List<vfactibilidades>());
+            }
         }
+
         [HttpGet]
         public async Task<IActionResult> Create(int IDSolicitud)
         {
+            try
+            {
+                var solicitud = await _repositorioSolicitud.ObtenerDetalleAsync(IDSolicitud);
+                if (solicitud == null)
+                {
+                    TempData["Error"] = "La solicitud especificada no existe.";
+                    return RedirectToAction("Index", "Solicitudes");
+                }
 
-            Factibilidad factibilidad = new Factibilidad();
-            factibilidad.ID_Solicitud = IDSolicitud;
-            factibilidad.Fecha_Inspeccion = DateTime.Today;
+                bool existeFactibilidad = await _repositorioFactibilidad.ExisteFactibilidadParaSolicitud(IDSolicitud);
 
-            var brigada = await _repositorioBrigada.ObtenerListado();
-            ViewBag.ID_Brigada = brigada;
+                if (existeFactibilidad)
+                {
+                    var factibilidadExistente = await ObtenerFactibilidadPorSolicitudId(IDSolicitud);
+                    if (factibilidadExistente != null)
+                    {
+                        TempData["Warning"] = "Ya existe una factibilidad para esta solicitud. Redirigiendo a edición.";
+                        return RedirectToAction("Edit", new { id = factibilidadExistente.ID_Factibilidades });
+                    }
+                    else
+                    {
+                        TempData["Error"] = "Ya existe una factibilidad para esta solicitud, pero no se pudo encontrar.";
+                        return RedirectToAction("Index", "Solicitudes");
+                    }
+                }
 
-            var tipoUsuarios = await _repositoriotipousuario.ObtenerListado();
-            ViewBag.ID_Tipo_Verificado = tipoUsuarios;
+                Factibilidad factibilidad = new Factibilidad
+                {
+                    ID_Solicitud = IDSolicitud,
+                    Fecha_Inspeccion = DateTime.Today,
+                    Estado = "Activo"
+                };
 
-            var diametro = await _repositorioDiametro.ObtenerListado();
-            ViewBag.ID_Diametro_Toma = diametro;
-
-            var fuente = await _repositoriofuenteAbaste.ObtenerListado();
-            ViewBag.ID_FuenteAbastecimiento = fuente;
-
-          
-
-            return View(factibilidad);
+                await CargarViewBags();
+                return View(factibilidad);
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = $"Error al verificar factibilidad: {ex.Message}";
+                return RedirectToAction("Index", "Solicitudes");
+            }
         }
+
+        private async Task<Factibilidad> ObtenerFactibilidadPorSolicitudId(int idSolicitud)
+        {
+            try
+            {
+                var todasFactibilidades = await _repositorioFactibilidad.ObtenerListadoAsync();
+                return todasFactibilidades.FirstOrDefault(f => f.ID_Solicitud == idSolicitud);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener factibilidad por solicitud: {ex.Message}");
+                return null;
+            }
+        }
+
         [HttpPost]
-        // GET: Solicitudes/Create
         public async Task<IActionResult> Create(Factibilidad factibilidad)
         {
-
-            factibilidad.Estado = "Activo";
-            if (factibilidad.ID_Diametro_Toma==null)
+            try
             {
-                factibilidad.ID_Diametro_Toma = 1;
+                if (!factibilidad.ID_Solicitud.HasValue)
+                {
+                    ModelState.AddModelError("ID_Solicitud", "La solicitud es requerida");
+                    await CargarViewBags();
+                    return View(factibilidad);
+                }
+
+                factibilidad.Estado = "Activo";
+                factibilidad.ID_Diametro_Toma ??= 1;
+
+                await _repositorioFactibilidad.CrearAsync(factibilidad);
+
+                TempData["Success"] = "Factibilidad creada exitosamente";
+                return RedirectToAction("Index");
+            }
+            catch (InvalidOperationException ex)
+            {
+                ModelState.AddModelError("ID_Solicitud", ex.Message);
+                await CargarViewBags();
+                return View(factibilidad);
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", "Error al crear la factibilidad: " + ex.Message);
+                await CargarViewBags();
+                return View(factibilidad);
+            }
+        }
+
+        private async Task CargarViewBags()
+        {
+            ViewBag.ID_Brigada = await _repositorioBrigada.ObtenerListado();
+            ViewBag.ID_Tipo_Verificado = await _repositoriotipousuario.ObtenerListado();
+            ViewBag.ID_Diametro_Toma = await _repositorioDiametro.ObtenerListado();
+            ViewBag.ID_FuenteAbastecimiento = await _repositoriofuenteAbaste.ObtenerListado();
+        }
+
+        // ===========================
+        //  🔧 SOLO CAMBIADO: GET Edit
+        // ===========================
+        [HttpGet("Factibilidades/Edit/{id:int}")]
+        public async Task<IActionResult> Edit(int id)
+        {
+            // 1) Intenta cargar como ID_Factibilidades (lo normal)
+            var factibilidad = await _repositorioFactibilidad.ObtenerDetalleAsync(id);
+
+            // 2) Si no existe, prueba si el id es un ID_Solicitud
+            if (factibilidad == null)
+            {
+                var porSolicitud = await ObtenerFactibilidadPorSolicitudId(id);
+                if (porSolicitud == null)
+                {
+                    TempData["Error"] = $"No existe factibilidad con Id {id} ni asociada a la solicitud {id}.";
+                    return RedirectToAction("Index", "Solicitudes");
+                }
+
+                // Evita bucle: si el id recibido ya es el ID_Factibilidades, no redirijas, usa el modelo.
+                if (porSolicitud.ID_Factibilidades == id)
+                {
+                    factibilidad = porSolicitud;
+                }
+                else
+                {
+                    // Era efectivamente un ID de solicitud distinto → redirige a la URL canónica
+                    return RedirectToAction(nameof(Edit), new { id = porSolicitud.ID_Factibilidades });
+                }
             }
 
-            await _repositorioFactibilidad.CrearAsync(factibilidad);
-
-            return RedirectToAction("Index");
-
+            await CargarViewBags();
             return View(factibilidad);
         }
 
-
-        [HttpGet]
-        public async Task<IActionResult> Edit(int id)
+        // ===========================================
+        //  ▶️ OPCIONAL: entrar por ID de Solicitud
+        // ===========================================
+        [HttpGet("Factibilidades/EditarPorSolicitud/{idSolicitud:int}")]
+        public async Task<IActionResult> EditarPorSolicitud(int idSolicitud)
         {
-            var factibilidad = await _repositorioFactibilidad.ObtenerDetalleAsync(id);
+            var fact = await _repositorioFactibilidad.ObtenerListadoAsync();
+            var factDeEstaSolicitud = fact.FirstOrDefault(f => f.ID_Solicitud == idSolicitud);
 
-            if (factibilidad == null)
+            if (factDeEstaSolicitud == null)
+            {
+                // si no existe, manda a crearla para esa solicitud
+                return RedirectToAction("Create", new { IDSolicitud = idSolicitud });
+            }
+
+            // carga combos
+            ViewBag.ID_Tipo_Verificado = await _repositoriotipousuario.ObtenerListado();
+            ViewBag.ID_Brigada = await _repositorioBrigada.ObtenerListado();
+            ViewBag.ID_Diametro_Toma = await _repositorioDiametro.ObtenerListado();
+            ViewBag.ID_FuenteAbastecimiento = await _repositoriofuenteAbaste.ObtenerListado();
+
+            return View("Edit", factDeEstaSolicitud);
+        }
+
+        [HttpPost("Factibilidades/Edit/{id}")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, Factibilidad factibilidad)
+        {
+            if (id != factibilidad.ID_Factibilidades)
             {
                 return NotFound();
             }
 
-            ViewBag.ID_Tipo_Verificado = await _repositoriotipousuario.ObtenerListado();
-            ViewBag.ID_Brigada = await _repositorioBrigada.ObtenerListado();
-            ViewBag.ID_Diametro_Toma = await _repositorioDiametro.ObtenerListado();
-            ViewBag.ID_FuenteAbastecimiento = await _repositoriofuenteAbaste.ObtenerListado();
+            if (!ModelState.IsValid)
+            {
+                await CargarViewBags();
+                return View(factibilidad);
+            }
 
-            return View(factibilidad);
-        }
+            try
+            {
+                factibilidad.Estado = "Activo";
+                await _repositorioFactibilidad.ModificarAsync(factibilidad);
 
-        // POST: Factibilidades/Edit/5
-        [HttpPost]
-
-        public async Task<IActionResult> Edit(int id, Factibilidad factibilidad)
-        {
-
-
-            // Obtener nuevamente los listados de catálogos por si el modelo no pasa las validaciones
-            ViewBag.ID_Tipo_Verificado = await _repositoriotipousuario.ObtenerListado();
-            ViewBag.ID_Brigada = await _repositorioBrigada.ObtenerListado();
-            ViewBag.ID_Diametro_Toma = await _repositorioDiametro.ObtenerListado();
-            ViewBag.ID_FuenteAbastecimiento = await _repositoriofuenteAbaste.ObtenerListado();
-
-            factibilidad.Estado = "Activo";
-
-            await _repositorioFactibilidad.ModificarAsync(factibilidad);
-            return RedirectToAction(nameof(Index));
+                TempData["Success"] = "Factibilidad actualizada exitosamente";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", "Error al actualizar la factibilidad: " + ex.Message);
+                await CargarViewBags();
+                return View(factibilidad);
+            }
         }
 
         public async Task<IActionResult> Details(int id)
         {
-
             var Factibilidad = await _repositorioFactibilidad.ObtenerDetalleAsync(id);
 
             var tipousuario = await _repositoriotipousuario.ObtenerDetalleAsync((int)Factibilidad.ID_Tipo_Verificado);
             var brigada = await _repositorioBrigada.ObtenerDetalleAsyncint((int)Factibilidad.ID_Brigada);
             var diametro = await _repositorioDiametro.ObtenerDetalleAsync((int)Factibilidad.ID_Diametro_Toma);
             var fuente = await _repositoriofuenteAbaste.ObtenerDetalleAsynci((int)Factibilidad.ID_FuenteAbastecimiento);
-
 
             ViewBag.TipoUsuario = tipousuario.Descripcion;
             ViewBag.Brigada = brigada.NOMBRE;
@@ -229,7 +354,6 @@ namespace YourNamespace.Controllers
 
             return View(Factibilidad);
         }
-
 
         // GET: Factibilidades/Delete/5
         public async Task<IActionResult> Delete(int id)
@@ -263,11 +387,9 @@ namespace YourNamespace.Controllers
         // GET: Factibilidades/GenerarReportePDF
         public async Task<IActionResult> GenerarReportePDFFactibilidades()
         {
-            // Obtener el listado de algoritmos desde el repositorio de forma asíncrona
             IEnumerable<Factibilidad> enumerableAlgoritmos = await _repositorioFactibilidad.ObtenerListadoAsync();
             List<Factibilidad> listadoAlgoritmos = enumerableAlgoritmos.ToList();
 
-            // Generar el reporte PDF
             byte[] pdfBytes = await _pdfService.CreatePdfAsyncItext7(listadoAlgoritmos);
 
             if (pdfBytes == null || pdfBytes.Length == 0)
@@ -275,7 +397,6 @@ namespace YourNamespace.Controllers
                 return NotFound("No se pudo generar el reporte PDF.");
             }
 
-            // Retornar el PDF
             return File(pdfBytes, "application/pdf", "Reporte_Factibilidades.pdf");
         }
 
@@ -303,7 +424,6 @@ namespace YourNamespace.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // GET: Factibilidades/Activar/5
         [HttpGet]
         public async Task<IActionResult> Activar(int id)
         {
@@ -314,14 +434,12 @@ namespace YourNamespace.Controllers
         [HttpGet]
         public async Task<IActionResult> PedirFechas()
         {
-            // Crear una instancia de Intervalodefecha con valores predefinidos
             Intervalodefecha intervalo = new Intervalodefecha
             {
-                Fechainicio = DateTime.Now.AddDays(-7),               // Fecha actual para Fechainicio
-                Fechafinal = DateTime.Now   // Fecha actual + 7 días para Fechafinal
+                Fechainicio = DateTime.Now.AddDays(-7),
+                Fechafinal = DateTime.Now
             };
 
-            // Pasar el modelo a la vista
             return View(intervalo);
         }
 
@@ -330,32 +448,26 @@ namespace YourNamespace.Controllers
         {
             if (ModelState.IsValid)
             {
-                // Obtener las solicitudes basadas en el intervalo de fechas
                 List<vfactibilidades> Factibilidad = (List<vfactibilidades>)await _repositorioFactibilidad.ObtenerListadovfechas(intervalo.Fechainicio, intervalo.Fechafinal);
 
                 string TITULODELFILTRO = "FECHA DE INICIO: " + intervalo.Fechainicio.ToShortDateString() + "  FECHA FINAL: " + intervalo.Fechafinal.ToShortDateString();
-                // Generar el archivo PDF y retornarlo para su descarga
                 byte[] pdfBytes = await GenerarListadoAsync(Factibilidad, TITULODELFILTRO);
 
-                // Retornar el PDF para su descarga en el navegador
                 return File(pdfBytes, "application/pdf", "ListadoFactibilidades.pdf");
             }
 
-            // Si el modelo no es válido, volver a mostrar la vista
             return View(intervalo);
         }
 
         [HttpGet]
         public async Task<IActionResult> PedirFechasAutorizado()
         {
-            // Crear una instancia de Intervalodefecha con valores predefinidos
             Intervalodefecha intervalo = new Intervalodefecha
             {
-                Fechainicio = DateTime.Now.AddDays(-7),               // Fecha actual para Fechainicio
-                Fechafinal = DateTime.Now   // Fecha actual + 7 días para Fechafinal
+                Fechainicio = DateTime.Now.AddDays(-7),
+                Fechafinal = DateTime.Now
             };
 
-            // Pasar el modelo a la vista
             return View(intervalo);
         }
 
@@ -364,32 +476,26 @@ namespace YourNamespace.Controllers
         {
             if (ModelState.IsValid)
             {
-                // Obtener las solicitudes basadas en el intervalo de fechas
                 List<vfactibilidades> Factibilidad = (List<vfactibilidades>)await _repositorioFactibilidad.ObtenerListadovfechasyestado(intervalo.Fechainicio, intervalo.Fechafinal, "Autorizado");
 
                 string TITULODELFILTRO = "FECHA DE INICIO: " + intervalo.Fechainicio.ToShortDateString() + "  FECHA FINAL: " + intervalo.Fechafinal.ToShortDateString() + " ESTADO:AUTORIZADO";
-                // Generar el archivo PDF y retornarlo para su descarga
                 byte[] pdfBytes = await GenerarListadoAsync(Factibilidad, TITULODELFILTRO);
 
-                // Retornar el PDF para su descarga en el navegador
                 return File(pdfBytes, "application/pdf", "ListadoFactibilidad.pdf");
             }
 
-            // Si el modelo no es válido, volver a mostrar la vista
             return View(intervalo);
         }
 
         [HttpGet]
         public async Task<IActionResult> PedirFechasRechazado()
         {
-            // Crear una instancia de Intervalodefecha con valores predefinidos
             Intervalodefecha intervalo = new Intervalodefecha
             {
-                Fechainicio = DateTime.Now.AddDays(-7),               // Fecha actual para Fechainicio
-                Fechafinal = DateTime.Now   // Fecha actual + 7 días para Fechafinal
+                Fechainicio = DateTime.Now.AddDays(-7),
+                Fechafinal = DateTime.Now
             };
 
-            // Pasar el modelo a la vista
             return View(intervalo);
         }
 
@@ -398,18 +504,14 @@ namespace YourNamespace.Controllers
         {
             if (ModelState.IsValid)
             {
-                // Obtener las solicitudes basadas en el intervalo de fechas
                 List<vfactibilidades> Factibilidad = (List<vfactibilidades>)await _repositorioFactibilidad.ObtenerListadovfechasyestado(intervalo.Fechainicio, intervalo.Fechafinal, "Autorizado");
 
                 string TITULODELFILTRO = "FECHA DE INICIO: " + intervalo.Fechainicio.ToShortDateString() + "  FECHA FINAL: " + intervalo.Fechafinal.ToShortDateString() + " ESTADO:AUTORIZADO";
-                // Generar el archivo PDF y retornarlo para su descarga
                 byte[] pdfBytes = await GenerarListadoAsync(Factibilidad, TITULODELFILTRO);
 
-                // Retornar el PDF para su descarga en el navegador
                 return File(pdfBytes, "application/pdf", "ListadoFactibilidad.pdf");
             }
 
-            // Si el modelo no es válido, volver a mostrar la vista
             return View(intervalo);
         }
 
@@ -421,10 +523,8 @@ namespace YourNamespace.Controllers
                 PdfDocument pdf = new PdfDocument(writer);
                 Document document = new Document(pdf, iText.Kernel.Geom.PageSize.LETTER);
 
-                // Ajustar márgenes
                 document.SetMargins(50, 50, 70, 50);
 
-                // Definir el tamaño de la fuente
                 PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
                 float fontSize12 = 12;
                 float fontSize10 = 10;
@@ -436,10 +536,9 @@ namespace YourNamespace.Controllers
 
                 if (datosEmpresa.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
                 {
-                    return null; // Si no hay logo, no generamos el PDF
+                    return null;
                 }
 
-                // Agregar el logo
                 ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
                 Image imagen = new Image(imageData);
                 imagen.ScaleToFit(100, 70);
@@ -449,12 +548,8 @@ namespace YourNamespace.Controllers
                 ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
                 DeviceRgb ColordeReporte = new DeviceRgb(color.Red, color.Green, color.Blue);
 
-
-
-                // Crear una tabla con una columna
                 Table tableEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth();
 
-                // Agregar los encabezados de esta tabla en particular
                 Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize12).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
                 tableEncabezado.AddHeaderCell(cell);
 
@@ -464,16 +559,8 @@ namespace YourNamespace.Controllers
                 Cell cell3 = new Cell().Add(new Paragraph(datosEmpresa.RFCEmpresa).SetFont(font).SetFontSize(fontSize8).SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
                 tableEncabezado.AddHeaderCell(cell3);
 
-                // Se crea un contenedor al que se agrega la tabla y después se agrega el contenedor al documento
-                //  Div divEnc = new Div().Add(tableEncabezado);
-                // divEnc.SetFixedPosition(160, 680, 450); // X, Y, Width (ajustar según sea necesario)
-
                 document.Add(tableEncabezado);
-                // Definir tamaños de fuente
 
-
-
-                // Crear la tabla del título
                 Table tableTitulo = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1 })).UseAllAvailableWidth();
                 tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph("").SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER));
                 tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph("Listado de Factibilidades").SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER));
@@ -483,19 +570,14 @@ namespace YourNamespace.Controllers
                 tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph("").SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER));
                 tableTitulo.AddHeaderCell(new Cell().Add(new Paragraph($"Fecha de impresión: {fechaActual}").SetFont(font).SetFontSize(fontSize7).SetTextAlignment(TextAlignment.LEFT)).SetBorder(Border.NO_BORDER));
 
-
-                // Agregar el título al documento
-                //  Div divTit = new Div().Add(tableTitulo).SetFixedPosition(20, 640, 600);
                 document.Add(tableTitulo);
 
-                // Crear la tabla para el listado de solicitudes
                 Table table = new Table(UnitValue.CreatePointArray(new float[] { 40, 60, 150, 150, 70 }))
                     .SetMarginLeft(10)
                     .SetMarginRight(10)
                     .SetMarginTop(10)
                     .UseAllAvailableWidth();
 
-                // Encabezados
                 Cell headerCell = new Cell().SetBackgroundColor(ColordeReporte).SetTextAlignment(TextAlignment.CENTER)
                     .SetFont(font).SetFontSize(fontSize7).SetBold().SetFontColor(ColorConstants.WHITE).SetBorder(Border.NO_BORDER);
 
@@ -509,17 +591,14 @@ namespace YourNamespace.Controllers
                 var conteoPorEstado = Factibilidad.GroupBy(s => s.Estado)
                                                  .Select(g => new { Estado = g.Key, Conteo = g.Count() })
                                                  .ToList();
-                // Llenar las filas con los datos
+
                 foreach (var factibilidad in Factibilidad)
                 {
-
-
                     table.AddCell(new Cell().Add(new Paragraph(factibilidad.ID_Factibilidades.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(factibilidad.ID_Solicitud.ToString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(factibilidad.Fecha_Inspeccion.ToShortDateString()).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(factibilidad.Descripcion).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
                     table.AddCell(new Cell().Add(new Paragraph(factibilidad.Estado).SetFont(font).SetFontSize(fontSize7)).SetBorder(Border.NO_BORDER));
-
                     table.StartNewRow();
                 }
                 document.Add(table);
@@ -528,29 +607,21 @@ namespace YourNamespace.Controllers
                 resumenTable.AddHeaderCell(new Cell(1, 2).Add(new Paragraph("Resumen").SetFont(font).SetFontSize(fontSize7).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBackgroundColor(ColordeReporte).SetFontColor(ColorConstants.WHITE));
                 resumenTable.AddCell(new Cell().Add(new Paragraph("Total de Registros:").SetFont(font).SetFontSize(fontSize7)));
                 resumenTable.AddCell(new Cell().Add(new Paragraph(totalRegistros.ToString()).SetFont(font).SetFontSize(fontSize7)));
-
-                // Agregar la tabla de resumen al documento
                 document.Add(resumenTable);
 
-                // **Tabla de resumen (Conteo por Estado)**
                 Table estadoTable = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1 })).UseAllAvailableWidth();
                 estadoTable.AddHeaderCell(new Cell(1, 2).Add(new Paragraph("Conteo por Estado").SetFont(font).SetFontSize(fontSize7).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBackgroundColor(ColordeReporte).SetFontColor(ColorConstants.WHITE));
 
-                // Añadir las filas del conteo por estado
                 foreach (var item in conteoPorEstado)
                 {
                     estadoTable.AddCell(new Cell().Add(new Paragraph(item.Estado).SetFont(font).SetFontSize(fontSize7)));
                     estadoTable.AddCell(new Cell().Add(new Paragraph(item.Conteo.ToString()).SetFont(font).SetFontSize(fontSize7)));
                 }
 
-                // Agregar la tabla de conteo por estado al documento
                 document.Add(estadoTable);
-
-                // Agregar la tabla al documento
 
                 document.Close();
 
-                // Retornar el PDF como un arreglo de bytes
                 return ms.ToArray();
             }
         }
@@ -564,29 +635,22 @@ namespace YourNamespace.Controllers
                 PdfDocument pdf = new PdfDocument(writer);
                 Document document = new Document(pdf, iText.Kernel.Geom.PageSize.LETTER);
 
-                //Ajustar el margen inferior para que no se superoponga con el pié dde página
                 document.SetMargins(30, 50, 60, 20);
 
-                // Cargar la fuente
                 PdfFont font = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
 
                 var datosEmpresa = await _datosEmpresaService.ObtenerDatosSingletonAsync(1);
 
                 if (datosEmpresa.LogoEmpresa == null || datosEmpresa.LogoEmpresa.Length == 0)
                 {
-                    // Si el logo no se carga correctamente
                     return null;
                 }
 
-                // Cargar la imagen desde el repositorio centralizado de los datos de la empresa
                 ImageData imageData = ImageDataFactory.Create(datosEmpresa.LogoEmpresa);
                 Image imagen = new Image(imageData);
 
-                // Ajustar la imagen
                 imagen.ScaleToFit(130, 90);
                 imagen.SetFixedPosition(1, 20, 680);
-
-                // Agregar la imagen al documento
 
                 document.Add(imagen);
                 ClsColoresReporte color = new ClsColoresReporte(datosEmpresa.ColorReporte);
@@ -595,12 +659,10 @@ namespace YourNamespace.Controllers
                 int b = color.Blue;
                 DeviceRgb ColordeReporte = new DeviceRgb(r, g, b);
 
-
                 float fontSize12 = 12;
                 float fontSize10 = 10;
                 float fontSize8 = 8;
 
-                // Crear una tabla con una columna
                 Table tableEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
 
                 Cell cell = new Cell().Add(new Paragraph(datosEmpresa.NombreEmpresa).SetFont(font).SetFontSize(fontSize10).SetBold().SetTextAlignment(TextAlignment.CENTER)).SetBorder(Border.NO_BORDER);
@@ -613,16 +675,13 @@ namespace YourNamespace.Controllers
                 divEnc.SetFixedPosition(160, 700, 450);
                 document.Add(divEnc);
 
-
-                // CARGAR LOS DATOS DE LA SOLICITUD
                 Table tablatitulo = new Table(UnitValue.CreatePointArray(new float[] { 600 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
 
                 tablatitulo.SetMarginTop(80f);
                 var Factibilidad = await _repositorioFactibilidad.ObtenerDetalleAsync(id);
 
-                var solicitud = await _repositorioSolicitud.ObtenerDetalleAsync((int)Factibilidad.ID_Solicitud);
+                var solicitud = await _repositorioSolicitud.ObtenerDetallevAsync((int)Factibilidad.ID_Solicitud);
 
-                // Verifica que solicitud no sea nulo antes de continuar
                 if (solicitud == null)
                 {
                     return NotFound("No se encontró el registro de solicitud con el ID proporcionado.");
@@ -658,21 +717,17 @@ namespace YourNamespace.Controllers
                 tablatitulo.AddHeaderCell(celdatitulo);
                 document.Add(tablatitulo);
 
-               
                 Table tablaFactibilidadd = new Table(UnitValue.CreatePercentArray(new float[] { 3, 7 })).UseAllAvailableWidth().SetPadding(5f);
-                tablaFactibilidadd.SetMarginTop(20f).SetWidth(UnitValue.CreatePercentValue(80)); // Establecer el ancho máximo al 80%
-
-                // Centramos la tabla
+                tablaFactibilidadd.SetMarginTop(20f).SetWidth(UnitValue.CreatePercentValue(80));
                 tablaFactibilidadd.SetHorizontalAlignment(HorizontalAlignment.CENTER);
 
-                tablaFactibilidadd.AddCell(new Cell(1, 4).Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía para crear espacio
+                tablaFactibilidadd.AddCell(new Cell(1, 4).Add(new Paragraph("")).SetBorder(Border.NO_BORDER));
 
-                // Segunda fila: Fecha de Inspección, Tipo Verificado y enumeración a partir de aquí
                 tablaFactibilidadd.AddCell(new Cell().Add(
                     new Paragraph("1. Fecha de Inspección:").SetBold().SetFontSize(8)
                 ).SetBorder(Border.NO_BORDER));
                 tablaFactibilidadd.AddCell(new Cell().Add(
-                    new Paragraph(Factibilidad.Fecha_Inspeccion.ToString("dd/MM/yyyy")).SetFontSize(8)
+                    new Paragraph(Factibilidad.Fecha_Inspeccion.ToString()).SetFontSize(8)
                 ).SetBorder(Border.NO_BORDER));
 
                 tablaFactibilidadd.AddCell(new Cell().Add(
@@ -682,7 +737,6 @@ namespace YourNamespace.Controllers
                     new Paragraph(tipousuario.Descripcion).SetFontSize(8)
                 ).SetBorder(Border.NO_BORDER));
 
-                // Tercera fila: Capacidad de alberca, cisterna y tinaco
                 tablaFactibilidadd.AddCell(new Cell().Add(
                     new Paragraph("3. Capacidad Alberca:").SetBold().SetFontSize(8)
                 ).SetBorder(Border.NO_BORDER));
@@ -704,7 +758,6 @@ namespace YourNamespace.Controllers
                     new Paragraph(Factibilidad.Capacidad_Tinaco.ToString()).SetFontSize(8)
                 ).SetBorder(Border.NO_BORDER));
 
-                // Cuarta fila: Derivación, fechas de visita y brigada
                 tablaFactibilidadd.AddCell(new Cell().Add(
                     new Paragraph("6. Derivación:").SetBold().SetFontSize(8)
                 ).SetBorder(Border.NO_BORDER));
@@ -733,7 +786,6 @@ namespace YourNamespace.Controllers
                     new Paragraph(brigada.NOMBRE).SetFontSize(8)
                 ).SetBorder(Border.NO_BORDER));
 
-                // Quinta fila: Observaciones y Diámetro Toma
                 tablaFactibilidadd.AddCell(new Cell().Add(
                     new Paragraph("10. Observaciones:").SetBold().SetFontSize(8)
                 ).SetBorder(Border.NO_BORDER));
@@ -748,14 +800,12 @@ namespace YourNamespace.Controllers
                     new Paragraph(diametro.Descripcion).SetFontSize(8)
                 ).SetBorder(Border.NO_BORDER));
 
-                // Añadir la tabla al documento
                 document.Add(tablaFactibilidadd);
 
                 Table tablaSolicitudes = new Table(UnitValue.CreatePercentArray(new float[] { 3, 3, 3, 3 })).UseAllAvailableWidth().SetPadding(5f);
                 tablaSolicitudes.SetMarginTop(20f).SetWidth(UnitValue.CreatePercentValue(80));
                 tablaSolicitudes.SetHorizontalAlignment(HorizontalAlignment.CENTER);
 
-                // Encabezado
                 tablaSolicitudes.AddCell(new Cell(1, 4).Add(
                      new Paragraph("Número de Solicitud: " + Factibilidad.ID_Solicitud.ToString())
                     .SetBold()
@@ -763,19 +813,16 @@ namespace YourNamespace.Controllers
                     .SetTextAlignment(TextAlignment.CENTER)
                 ).SetBorder(Border.NO_BORDER));
 
-                // Celda vacía para espacio
-                tablaSolicitudes.AddCell(new Cell(1, 4).Add(new Paragraph("")).SetBorder(Border.NO_BORDER)); // Celda vacía para crear espacio
+                tablaSolicitudes.AddCell(new Cell(1, 4).Add(new Paragraph("")).SetBorder(Border.NO_BORDER));
 
-
-                // Primera columna
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Nombre del Propietario:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.NombrePropietario ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
 
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Parentesco:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
-                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.parentesco ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.Parentesco ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
 
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Solicitado por:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
-                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.solicitadopor).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.SolicitadoPor).SetFontSize(8)).SetBorder(Border.NO_BORDER));
 
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Comunidad:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(comunidad.comunidad).SetFontSize(8)).SetBorder(Border.NO_BORDER));
@@ -787,9 +834,15 @@ namespace YourNamespace.Controllers
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(tipousuario.Descripcion.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
 
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Tipo de Contrato:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
-                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(tipocontrato.Descripcion).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                try
+                { tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(tipocontrato.Descripcion).SetFontSize(8)).SetBorder(Border.NO_BORDER)); }
+                catch (Exception ex)
+                {
+                    tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("").SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                }
 
-                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Referencias:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
+
+                    tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Referencias:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.Referencias ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
 
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Fecha de Solicitud:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
@@ -810,12 +863,11 @@ namespace YourNamespace.Controllers
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Número Interior:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.NoInt ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
 
-                // Segunda columna
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Colonia:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(colonia.NomAsentamiento.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
 
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Municipio:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
-                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(municipio.Descripcion.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
+                tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.Municipio).SetFontSize(8)).SetBorder(Border.NO_BORDER));
 
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Código Postal:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.CP ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
@@ -849,7 +901,7 @@ namespace YourNamespace.Controllers
 
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Tipo de IVA:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(IVA.Descripcion.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
-                // Nuevos campos añadidos
+
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Región:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.Region ?? "N/A").SetFontSize(8)).SetBorder(Border.NO_BORDER));
 
@@ -871,16 +923,12 @@ namespace YourNamespace.Controllers
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph("Longitud:").SetBold().SetFontSize(8)).SetBorder(Border.NO_BORDER));
                 tablaSolicitudes.AddCell(new Cell().Add(new Paragraph(solicitud.longitud.ToString()).SetFontSize(8)).SetBorder(Border.NO_BORDER));
 
-                // Agregar tabla al documento
                 document.Add(tablaSolicitudes);
 
                 document.Close();
                 byte[] pdfBytes = ms.ToArray();
                 return File(pdfBytes, "application/pdf", "Factibilidad para solictud No " + id + ".pdf");
             }
-
-
         }
-
     }
 }

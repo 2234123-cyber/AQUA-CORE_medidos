@@ -239,9 +239,9 @@
                                             <option value="">Seleccione un país</option>
                                             @if (ViewBag.IDPais != null)
                                             {
-                                                foreach (AQUA_CORE.Models.CPaise item in ViewBag.IDPais)
+                                                foreach (SelectListItem item in ViewBag.IDPais)
                                                 {
-                                                    <option value="@item.IDPais">@item.Pais</option>
+                                                    <option value="@item.Value" selected="@item.Selected">@item.Text</option>
                                                 }
                                             }
                                         </select>
@@ -254,9 +254,9 @@
                                             <option value="">Seleccione un estado</option>
                                             @if (ViewBag.IDEstado != null)
                                             {
-                                                foreach (AQUA_CORE.Models.CEstado item in ViewBag.IDEstado)
+                                                foreach (SelectListItem item in ViewBag.IDEstado)
                                                 {
-                                                    <option value="@item.IDEstado">@item.Estado</option>
+                                                    <option value="@item.Value" selected="@item.Selected">@item.Text</option>
                                                 }
                                             }
                                         </select>
@@ -298,9 +298,9 @@
                                             <option value="">Seleccione una moneda</option>
                                             @if (ViewBag.IDMoneda != null)
                                             {
-                                                foreach (AQUA_CORE.Models.CMonedum item in ViewBag.IDMoneda)
+                                                foreach (SelectListItem item in ViewBag.IDMoneda)
                                                 {
-                                                    <option value="@item.Idmoneda">@item.Descripcion</option>
+                                                    <option value="@item.Value" selected="@item.Selected">@item.Text</option>
                                                 }
                                             }
                                         </select>
@@ -313,9 +313,9 @@
                                             <option value="">Seleccione una forma de pago</option>
                                             @if (ViewBag.IDFormaPago != null)
                                             {
-                                                foreach (AQUA_CORE.Models.CFormapago item in ViewBag.IDFormaPago)
+                                                foreach (SelectListItem item in ViewBag.IDFormaPago)
                                                 {
-                                                    <option value="@item.IDFormaPago">@item.Descripcion</option>
+                                                    <option value="@item.Value" selected="@item.Selected">@item.Text</option>
                                                 }
                                             }
                                         </select>
@@ -328,47 +328,46 @@
                                             <option value="">Seleccione un método de pago</option>
                                             @if (ViewBag.IDMetodoPago != null)
                                             {
-                                                foreach (AQUA_CORE.Models.CMetodopago item in ViewBag.IDMetodoPago)
+                                                foreach (SelectListItem item in ViewBag.IDMetodoPago)
                                                 {
-                                                    <option value="@item.IDMetodoPago">@item.Descripcion</option>
+                                                    <option value="@item.Value" selected="@item.Selected">@item.Text</option>
                                                 }
                                             }
                                         </select>
                                         <span asp-validation-for="IDMetodoPago" class="text-danger"></span>
                                     </div>
-                                </div>
 
                                 <!-- Condiciones de Pago, Uso CFDI, Tipo IVA -->
                                 <div class="row">
-                                    <div class="col-md-4 mb-3">
-                                        <label asp-for="IDCondicionesPago" class="form-label"></label>
-                                        <select asp-for="IDCondicionesPago" class="form-select" name="IDCondicionesPago">
-                                            <option value="">Seleccione las condiciones de pago</option>
-                                            @if (ViewBag.IDCondicionesPago != null)
-                                            {
-                                                foreach (AQUA_CORE.Models.CCondicionesPago item in ViewBag.IDCondicionesPago)
+                                        <div class="col-md-4 mb-3">
+                                            <label asp-for="IDCondicionesPago" class="form-label"></label>
+                                            <select asp-for="IDCondicionesPago" class="form-select" name="IDCondicionesPago">
+                                                <option value="">Seleccione las condiciones de pago</option>
+                                                @if (ViewBag.IDCondicionesPago != null)
                                                 {
-                                                    <option value="@item.id_condicionesPago">@item.Descripcion</option>
+                                                    foreach (SelectListItem item in ViewBag.IDCondicionesPago)
+                                                    {
+                                                        <option value="@item.Value" selected="@item.Selected">@item.Text</option>
+                                                    }
                                                 }
-                                            }
-                                        </select>
-                                        <span asp-validation-for="IDCondicionesPago" class="text-danger"></span>
-                                    </div>
+                                            </select>
+                                            <span asp-validation-for="IDCondicionesPago" class="text-danger"></span>
+                                        </div>
 
-                                    <div class="col-md-4 mb-3">
-                                        <label asp-for="IDUsoCFDI" class="form-label"></label>
-                                        <select asp-for="IDUsoCFDI" class="form-select" name="IDUsoCFDI">
-                                            <option value="">Seleccione el uso del CFDI</option>
-                                            @if (ViewBag.IDUsoCFDI != null)
-                                            {
-                                                foreach (AQUA_CORE.Models.CUsocfdi item in ViewBag.IDUsoCFDI)
+                                        <div class="col-md-4 mb-3">
+                                            <label asp-for="IDUsoCFDI" class="form-label"></label>
+                                            <select asp-for="IDUsoCFDI" class="form-select" name="IDUsoCFDI">
+                                                <option value="">Seleccione el uso del CFDI</option>
+                                                @if (ViewBag.IDUsoCFDI != null)
                                                 {
-                                                    <option value="@item.IDUsoCFDI">@item.Descripcion</option>
+                                                    foreach (SelectListItem item in ViewBag.IDUsoCFDI)
+                                                    {
+                                                        <option value="@item.Value" selected="@item.Selected">@item.Text</option>
+                                                    }
                                                 }
-                                            }
-                                        </select>
-                                        <span asp-validation-for="IDUsoCFDI" class="text-danger"></span>
-                                    </div>
+                                            </select>
+                                            <span asp-validation-for="IDUsoCFDI" class="text-danger"></span>
+                                        </div>
 
                                     <div class="col-md-4 mb-3">
                                         <label asp-for="IDTipoIVA" class="form-label"></label>
@@ -376,15 +375,14 @@
                                             <option value="">Seleccione el tipo de IVA</option>
                                             @if (ViewBag.IDTipoIVA != null)
                                             {
-                                                foreach (AQUA_CORE.Models.CTipoiva item in ViewBag.IDTipoIVA)
+                                                @foreach (SelectListItem item in ViewBag.IDTipoIVA)
                                                 {
-                                                    <option value="@item.IDTipoIva">@item.Descripcion</option>
+                                                    <option value="@item.Value" selected="@item.Selected">@item.Text</option>
                                                 }
                                             }
                                         </select>
                                         <span asp-validation-for="IDTipoIVA" class="text-danger"></span>
                                     </div>
-                                </div>
 
                                 <!-- Otros campos opcionales -->
                                 <div class="row">
