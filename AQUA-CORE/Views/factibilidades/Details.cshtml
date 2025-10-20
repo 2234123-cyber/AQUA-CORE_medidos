@@ -25,10 +25,21 @@
                     </div>
                     <div class="row mb-4">
                         <div class="col-md-4"><strong>Fecha de Inspección:</strong></div>
-                        <div class="col-md-8">@Model.Fecha_Inspeccion.ToString("dd/MM/yyyy")</div>
+                        @if (Model.Fecha_Inspeccion== null)
+                        {
+                            <div class="col-md-8">Aun no hay fecha</div>
+                        }
+                        else
+                        {
+                           
+                            <div class="col-md-8">@Model.Fecha_Inspeccion.ToString()</div>
+
+                        }
+
                     </div>
                     <div class="row mb-5">
                         <div class="col-md-4"><strong>Tipo Verificado:</strong></div>
+                        
                         <div class="col-md-8">@ViewBag.TipoUsuario</div>
                     </div>
                 </div>
@@ -81,8 +92,8 @@
                         <div class="col-md-8">@Model.Capacidad_Tinaco</div>
                     </div>
                     <div class="row mb-3">
-                        <div class="col-md-4"><strong>Derivación:</strong></div>
-                        <div class="col-md-8">@Model.Derivacion</div>
+                        <div class="col-md-4"><strong>Latitud GPS:</strong></div>
+                        <div class="col-md-8">@Model.Latitud_GPS</div>
                     </div>
                 </div>
             </div>
@@ -90,6 +101,14 @@
 
         <!-- Card 4: Ubicación y Estado -->
         <div class="col-md-6 col-12 mb-6">
+            <div class="row mb-3">
+                <div class="col-md-4"><strong>Longitud GPS:</strong></div>
+                <div class="col-md-8">@Model.Longitud_GPS</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4"><strong>Derivación:</strong></div>
+                <div class="col-md-8">@Model.Derivacion</div>
+            </div>
             <div class="card shadow">
                 <div class="card-header bg-info text-white">
 

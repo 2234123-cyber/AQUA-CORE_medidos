@@ -2,7 +2,15 @@
 
 @{
     ViewBag.Title = "Listado de Factibilidades";
-    Layout = "_layoutSolicitudes"; // Asegúrate de tener un Layout adecuado para factibilidades
+    Layout = "_layoutFactibilidades"; // Asegúrate de tener un Layout adecuado para factibilidades
+}
+
+<!-- MOSTRAR MENSAJE DE ÉXITO -->
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
 }
 
 <div class="table-vigma-container">
@@ -21,43 +29,43 @@
                 </div>
             </form>
 
-                <table class="table" style="width: 100%;">
-                    <thead class="table-dark">
+            <table class="table" style="width: 100%;">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">NO</th>
+                        <th scope="col">Numero de solicitud:</th>
+                        <th scope="col">Fecha inspeccion</th>
+                        <th scope="col">Tipo verificado</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.OrderByDescending(x => x.ID_Factibilidades))
+                    {
                         <tr>
-                            <th scope="col">NO</th>
-                            <th scope="col">Numero de solicitud:</th>
-                            <th scope="col">Fecha inspeccion</th>
-                            <th scope="col">Tipo verificado</th>
-                            <th scope="col">Estado</th>
-                            <th scope="col">Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var item in Model)
-                        {
-                            <tr>
-                                <td>@Html.DisplayFor(modelItem => item.ID_Factibilidades)</td>
-                                <td>@Html.DisplayFor(modelItem => item.ID_Solicitud)</td>
-                                <td>@item.Fecha_Inspeccion.ToString("dd/MM/yyyy")</td>
-                                <td>@Html.DisplayFor(modelItem => item.Descripcion)</td>
-                                <td>@Html.DisplayFor(modelItem => item.Estado)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ID_Factibilidades)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ID_Solicitud)</td>
+                            <td>@item.Fecha_Inspeccion.ToString("dd/MM/yyyy")</td>
+                            <td>@Html.DisplayFor(modelItem => item.Descripcion)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Estado)</td>
 
-                                <td>
+                            <td>
                                 <div class="card-body">
                                     <div class="row">
                                         <div class="col">
                                             <div class="d-grid gap-1">
-                                    <a asp-action="Edit" asp-route-id="@item.ID_Factibilidades" class="btn btn-outline-primary">Editar</a>
-                                    <a asp-action="Details" asp-route-id="@item.ID_Factibilidades" class="btn btn-outline-secondary">Detalles</a>
+                                                <a asp-action="Edit" asp-route-id="@item.ID_Factibilidades" class="btn btn-outline-primary">Editar</a>
+                                                <a asp-action="Details" asp-route-id="@item.ID_Factibilidades" class="btn btn-outline-secondary">Detalles</a>
                                             </div>
                                         </div>
                                         <div class="col">
                                             <div class="d-grid gap-1">
-                                    @if (item.Estado?.ToLower() == "activo")
-                                    {
-                                        <a asp-action="Suspender" asp-route-id="@item.ID_Factibilidades" class="btn btn-danger">Rechazar</a>
-                                        <a asp-action="Activar" asp-route-id="@item.ID_Factibilidades" class="btn btn-success">Autorizar</a>
-                                    }
+                                                @if (item.Estado?.ToLower() == "activo")
+                                                {
+                                                    <a asp-action="Suspender" asp-route-id="@item.ID_Factibilidades" class="btn btn-danger">Rechazar</a>
+                                                    <a asp-action="Activar" asp-route-id="@item.ID_Factibilidades" class="btn btn-success">Autorizar</a>
+                                                }
                                                 <a asp-action="GenerarFactibilidadPDf" asp-route-id="@item.ID_Factibilidades" class="btn btn-outline-danger btn-sm">
                                                     <i class="fas fa-file-pdf"></i>&nbsp; Imprimir Factibilidad
                                                 </a>
@@ -66,13 +74,13 @@
                                     </div>
                                 </div>
 
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
         </div>
+    </div>
 </div>
 
 <!-- Paginación -->
@@ -107,6 +115,3 @@
         }
     </ul>
 </nav>
-
-
-

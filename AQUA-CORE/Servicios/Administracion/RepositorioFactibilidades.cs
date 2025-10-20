@@ -1,5 +1,5 @@
-﻿using AQUA_CORE.Models;
-
+﻿using AQUA_CORE.Helpers;
+using AQUA_CORE.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Configuration;
 using MySqlConnector;
@@ -29,6 +29,7 @@ namespace AQUA_CORE.Servicios.Administracion
         Task<string> ObtenerNombreEmpresaAsync();
         Task<bool> Suspender(int ID_Factibilidad);
         Task<bool> Activar(int ID_Factibilidad);
+        Task<bool> ExisteFactibilidadParaSolicitud(int idSolicitud);
     }
 
     public class RepositorioFactibilidad : IFactibilidadRepositorio
@@ -38,6 +39,72 @@ namespace AQUA_CORE.Servicios.Administracion
         public RepositorioFactibilidad(IConfiguration configuration)
         {
             connectionString = configuration.GetConnectionString("ConexionMySql");
+        }
+
+        public async Task<bool> ExisteFactibilidadParaSolicitud(int idSolicitud)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT COUNT(1) FROM factibilidades WHERE ID_Solicitud = @ID_Solicitud";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@ID_Solicitud", idSolicitud);
+                        var result = await selectCommand.ExecuteScalarAsync();
+                        int count = Convert.ToInt32(result);
+                        Console.WriteLine($"DEBUG: Factibilidades encontradas para solicitud {idSolicitud}: {count}");
+                        return count > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al verificar factibilidad: {ex.Message}");
+                return false;
+            }
+        }
+
+        // Agregar este método a tu IFactibilidadRepositorio y RepositorioFactibilidad
+        public async Task<Factibilidad> ObtenerPorSolicitudIdAsync(int idSolicitud)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(connectionString))
+                {
+                    await connection.OpenAsync();
+
+                    string selectQuery = "SELECT * FROM factibilidades WHERE ID_Solicitud = @ID_Solicitud LIMIT 1";
+
+                    using (var selectCommand = new MySqlCommand(selectQuery, connection))
+                    {
+                        selectCommand.Parameters.AddWithValue("@ID_Solicitud", idSolicitud);
+
+                        using (var reader = await selectCommand.ExecuteReaderAsync())
+                        {
+                            if (await reader.ReadAsync())
+                            {
+                                return new Factibilidad
+                                {
+                                    ID_Factibilidades = (int)reader["ID_Factibilidades"],
+                                    ID_Solicitud = reader["ID_Solicitud"] as int?,
+                                    Fecha_Inspeccion = (DateTime)reader["Fecha_inspeccion"],
+                                    // ... completar con las demás propiedades
+                                };
+                            }
+                        }
+                    }
+                }
+                return null;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error al obtener factibilidad por solicitud ID: {ex.Message}");
+                return null;
+            }
         }
 
         public async Task<bool> Suspender(int ID_Factibilidad)
@@ -110,10 +177,10 @@ namespace AQUA_CORE.Servicios.Administracion
                                 Factibilidad factibilidad = new Factibilidad
                                 {
                                     ID_Factibilidades = (int)reader["ID_Factibilidades"],
-                                    ID_Solicitud = (int)reader["ID_Solicitud"],
+                                    ID_Solicitud = reader["ID_Solicitud"] as int?,
                                     Fecha_Inspeccion = (DateTime)reader["Fecha_inspeccion"],
-                                    ID_Tipo_Verificado = (int)reader["ID_tipo_verificado"],
-                                    ID_Brigada = (int)reader["ID_Brigada"],
+                                    ID_Tipo_Verificado = reader["ID_tipo_verificado"] as int?,
+                                    ID_Brigada = reader["ID_Brigada"] as int?,
                                     Visita = reader["Visita"] as DateTime?,
                                     Visitas_2 = reader["Visitas_2"] as DateTime?,
                                     ID_Diametro_Toma = reader["ID_Diametro_Toma"] as int?,
@@ -121,14 +188,15 @@ namespace AQUA_CORE.Servicios.Administracion
                                     Derivacion = reader["Derivacion"] as int?,
                                     Capacidad_Alberca = reader["Capacidad_Alberca"] as int?,
                                     Capacidad_Tinaco = reader["Capacidad_Tinaco"] as int?,
-                                    Ubicacion_GPS = (string)reader["Ubicacion_GPS"], // Cambiado a string
+                                    Latitud_GPS = reader["Latitud_GPS"] as decimal?, // Cambiado a decimal
+                                    Longitud_GPS = reader["Longitud_GPS"] as decimal?, // Cambiado a decimal
                                     Estado = reader["Estado"] as string,  // Cambiado a string
                                     ID_FuenteAbastecimiento = (int)reader["ID_FuenteAbastecimiento"],
                                     Observaciones = reader["Observaciones"] as string,
                                 };
 
 
-                                    listado.Add(factibilidad);
+                                listado.Add(factibilidad);
                             }
                         }
                     }
@@ -144,7 +212,7 @@ namespace AQUA_CORE.Servicios.Administracion
 
         public async Task<IEnumerable<vfactibilidades>> ObtenerListadoAsyncv()
         {
-             List<vfactibilidades> listado = new List<vfactibilidades>();
+            List<vfactibilidades> listado = new List<vfactibilidades>();
 
             try
             {
@@ -162,21 +230,27 @@ namespace AQUA_CORE.Servicios.Administracion
                             {
                                 vfactibilidades factibilid = new vfactibilidades
                                 {
-                                    ID_Factibilidades = (int)reader["ID_Factibilidades"],
-                                    ID_Solicitud = (int)reader["ID_Solicitud"],
-                                    Fecha_Inspeccion = (DateTime)reader["Fecha_Inspeccion"],
-                                    Descripcion = reader["Descripcion"] as string,
-                                    NOMBRE = reader["NOMBRE"] as string,
-                                    Visita = (DateTime)reader["Visita"],
-                                    Visitas_2 = (DateTime)reader["Visitas_2"],
-                                    Definicion = reader["Definicion"] as string,
-                                    Capacidad_Cisterna = (int)reader["Capacidad_Cisterna"],
-                                    Derivacion = (int)reader["Derivacion"],
-                                    Capacidad_Alberca = (int)reader["Capacidad_Alberca"],
-                                    Capacidad_Tinaco = (int)reader["Capacidad_Tinaco"],
-                                    Estado = reader["Estado"] as string,
-                                    Fuente = reader["Descripcion"] as string,
-                                    Observaciones = reader["Observaciones"] as string,
+                                    ID_Factibilidades = GetSafeInt(reader, "ID_Factibilidades"),
+                                    ID_Solicitud = GetSafeInt(reader, "ID_Solicitud"),
+                                    Fecha_Inspeccion = GetSafeDateTime(reader, "Fecha_Inspeccion"),
+                                    ID_Tipo_Verificado = GetSafeInt(reader, "ID_Tipo_Verificado"),
+                                    Descripcion = GetSafeString(reader, "Descripcion"),
+                                    ID_Brigada = GetSafeInt(reader, "ID_Brigada"),
+                                    NOMBRE = GetSafeString(reader, "NOMBRE"),
+                                    Visita = GetSafeNullableDateTime(reader, "Visita"),
+                                    Visitas_2 = GetSafeNullableDateTime(reader, "Visitas_2"),
+                                    ID_Diametro_Toma = GetSafeInt(reader, "ID_Diametro_Toma"),
+                                    Definicion = GetSafeString(reader, "Definicion"),
+                                    Capacidad_Cisterna = GetSafeInt(reader, "Capacidad_Cisterna"),
+                                    Derivacion = GetSafeInt(reader, "Derivacion"),
+                                    Capacidad_Alberca = GetSafeInt(reader, "Capacidad_Alberca"),
+                                    Capacidad_Tinaco = GetSafeInt(reader, "Capacidad_Tinaco"),
+                                    Latitud_GPS = GetSafeDecimal(reader, "Latitud_GPS"),
+                                    Longitud_GPS = GetSafeDecimal(reader, "Longitud_GPS"),
+                                    Estado = GetSafeString(reader, "Estado"),
+                                    ID_FuenteAbastecimiento = GetSafeInt(reader, "ID_FuenteAbastecimiento"),
+                                    Fuente = GetSafeString(reader, "Fuente"),
+                                    Observaciones = GetSafeString(reader, "Observaciones"),
                                 };
 
                                 listado.Add(factibilid);
@@ -191,6 +265,32 @@ namespace AQUA_CORE.Servicios.Administracion
             }
 
             return listado;
+        }
+
+        // Métodos auxiliares para manejo seguro de datos
+        private int GetSafeInt(MySqlDataReader reader, string columnName)
+        {
+            return reader[columnName] != DBNull.Value ? Convert.ToInt32(reader[columnName]) : 0;
+        }
+
+        private decimal GetSafeDecimal(MySqlDataReader reader, string columnName)
+        {
+            return reader[columnName] != DBNull.Value ? Convert.ToDecimal(reader[columnName]) : 0;
+        }
+
+        private string GetSafeString(MySqlDataReader reader, string columnName)
+        {
+            return reader[columnName] != DBNull.Value ? Convert.ToString(reader[columnName]) : string.Empty;
+        }
+
+        private DateTime GetSafeDateTime(MySqlDataReader reader, string columnName)
+        {
+            return reader[columnName] != DBNull.Value ? Convert.ToDateTime(reader[columnName]) : DateTime.MinValue;
+        }
+
+        private DateTime? GetSafeNullableDateTime(MySqlDataReader reader, string columnName)
+        {
+            return reader[columnName] != DBNull.Value ? (DateTime?)Convert.ToDateTime(reader[columnName]) : null;
         }
 
 
@@ -216,23 +316,37 @@ namespace AQUA_CORE.Servicios.Administracion
                             {
                                 factibilidaddetalle = new Factibilidad
                                 {
-                                    ID_Factibilidades = (int)reader["ID_Factibilidades"],
-                                    ID_Solicitud = (int)reader["ID_Solicitud"],
-                                    Fecha_Inspeccion = (DateTime)reader["Fecha_inspeccion"],
-                                    ID_Tipo_Verificado = (int)reader["ID_tipo_verificado"],
-                                    ID_Brigada = (int)reader["ID_Brigada"],
-                                    Visita = reader["Visita"] as DateTime?,
-                                    Visitas_2 = (DateTime)reader["Visitas_2"],
-                                    ID_Diametro_Toma = reader["ID_Diametro_Toma"] as int?,
-                                    Capacidad_Cisterna = reader["Capacidad_Cisterna"] as int?,
-                                    Derivacion = reader["Derivacion"] as int?,
-                                    Capacidad_Alberca = reader["Capacidad_Alberca"] as int?,
-                                    Capacidad_Tinaco = reader["Capacidad_Tinaco"] as int?,
-                                    Estado = reader["Estado"] as string,  
-                                    ID_FuenteAbastecimiento = (int)reader["ID_FuenteAbastecimiento"],
-                                    Observaciones = reader["Observaciones"] as string,
+                                    ID_Factibilidades = reader.GetIntOrDefault("ID_Factibilidades"),
+                                    ID_Solicitud = reader.GetIntOrDefault("ID_Solicitud"),
+
+                                    // Si Fecha_Inspeccion puede ser NULL en BD, que el modelo sea DateTime?
+                                    // y usa el helper nullable. Si NO puede ser NULL, usa GetDateTimeOrDefault.
+                                    Fecha_Inspeccion = reader.GetNullableDateTime("Fecha_inspeccion"), // <-- DateTime?
+
+                                    ID_Tipo_Verificado = reader.GetIntOrDefault("ID_tipo_verificado"),
+                                    ID_Brigada = reader.GetIntOrDefault("ID_Brigada"),
+
+                                    Visita = reader.GetNullableDateTime("Visita"),
+                                    Visitas_2 = reader.GetNullableDateTime("Visitas_2"),
+
+                                    ID_Diametro_Toma = reader.GetNullableInt("ID_Diametro_Toma"),
+                                    Capacidad_Cisterna = reader.GetNullableInt("Capacidad_Cisterna"),
+                                    Derivacion = reader.GetNullableInt("Derivacion"),
+                                    Capacidad_Alberca = reader.GetNullableInt("Capacidad_Alberca"),
+                                    Capacidad_Tinaco = reader.GetNullableInt("Capacidad_Tinaco"),
+
+                                    Latitud_GPS = reader.GetNullableDecimal("Latitud_GPS"),
+                                    Longitud_GPS = reader.GetNullableDecimal("Longitud_GPS"),
+
+                                    Estado = reader.GetStringOrEmpty("Estado"),
+
+                                    // Si es obligatoria, usa GetIntOrDefault; si puede venir null, mantén int? en el modelo.
+                                    ID_FuenteAbastecimiento = reader.GetNullableInt("ID_FuenteAbastecimiento"),
+
+                                    Observaciones = reader.GetStringOrEmpty("Observaciones")
                                 };
                             }
+
                         }
                     }
                 }
@@ -250,43 +364,57 @@ namespace AQUA_CORE.Servicios.Administracion
         {
             try
             {
+                // Validar que no exista ya una factibilidad para esta solicitud
+                bool existeFactibilidad = await ExisteFactibilidadParaSolicitud(factibilidad.ID_Solicitud.Value);
+                Console.WriteLine($"DEBUG: Validando factibilidad para solicitud {factibilidad.ID_Solicitud}. Existe: {existeFactibilidad}");
+
+                if (existeFactibilidad)
+                {
+                    throw new InvalidOperationException($"Ya existe una factibilidad para la solicitud {factibilidad.ID_Solicitud}. No se puede crear otra.");
+                }
+
                 using (MySqlConnection connection = new MySqlConnection(connectionString))
                 {
                     await connection.OpenAsync();
 
-                    string insertQuery = @"INSERT INTO factibilidades (ID_Solicitud, Fecha_inspeccion, ID_tipo_verificado,  ID_Brigada,  Visita, Visitas_2, ID_Diametro_Toma,  Capacidad_Cisterna, Derivacion, Capacidad_Alberca, Capacidad_Tinaco, Estado, ID_FuenteAbastecimiento, Observaciones) 
-                                   VALUES (@ID_Solicitud, @Fecha_inspeccion, @ID_tipo_verificado, @ID_Brigada,  @Visita, @Visitas_2, @ID_Diametro_Toma,  @Capacidad_Cisterna, @Derivacion, @Capacidad_Alberca, @Capacidad_Tinaco,  @Estado, @ID_FuenteAbastecimiento, @Observaciones)";
+                    string insertQuery = @"INSERT INTO factibilidades (ID_Solicitud, Fecha_inspeccion, ID_tipo_verificado,  ID_Brigada,  Visita, Visitas_2, ID_Diametro_Toma,  Capacidad_Cisterna, Derivacion, Capacidad_Alberca, Capacidad_Tinaco, Latitud_GPS, Longitud_GPS, Estado, ID_FuenteAbastecimiento, Observaciones) 
+                                   VALUES (@ID_Solicitud, @Fecha_inspeccion, @ID_tipo_verificado, @ID_Brigada,  @Visita, @Visitas_2, @ID_Diametro_Toma,  @Capacidad_Cisterna, @Derivacion, @Capacidad_Alberca, @Capacidad_Tinaco, @Latitud_GPS, @Longitud_GPS, @Estado, @ID_FuenteAbastecimiento, @Observaciones)";
 
 
                     using (var insertCommand = new MySqlCommand(insertQuery, connection))
                     {
                         insertCommand.Parameters.AddWithValue("@ID_Solicitud", factibilidad.ID_Solicitud);
-                        
+
                         insertCommand.Parameters.AddWithValue("@Fecha_inspeccion", factibilidad.Fecha_Inspeccion);
                         insertCommand.Parameters.AddWithValue("@ID_tipo_verificado", factibilidad.ID_Tipo_Verificado);
-                        
+
                         insertCommand.Parameters.AddWithValue("@ID_Brigada", factibilidad.ID_Brigada);
-                        
+
                         insertCommand.Parameters.AddWithValue("@Visita", factibilidad.Visita);
                         insertCommand.Parameters.AddWithValue("@Visitas_2", factibilidad.Visitas_2);
                         insertCommand.Parameters.AddWithValue("@ID_Diametro_Toma", factibilidad.ID_Diametro_Toma);
-                        
+
                         insertCommand.Parameters.AddWithValue("@Capacidad_Cisterna", factibilidad.Capacidad_Cisterna);
                         insertCommand.Parameters.AddWithValue("@Derivacion", factibilidad.Derivacion);
                         insertCommand.Parameters.AddWithValue("@Capacidad_Alberca", factibilidad.Capacidad_Alberca);
                         insertCommand.Parameters.AddWithValue("@Capacidad_Tinaco", factibilidad.Capacidad_Tinaco);
-                     
+
+                        insertCommand.Parameters.AddWithValue("@Latitud_GPS", factibilidad.Latitud_GPS);
+                        insertCommand.Parameters.AddWithValue("@Longitud_GPS", factibilidad.Longitud_GPS);
+
                         insertCommand.Parameters.AddWithValue("@Estado", factibilidad.Estado);
                         insertCommand.Parameters.AddWithValue("@ID_FuenteAbastecimiento", factibilidad.ID_FuenteAbastecimiento);
                         insertCommand.Parameters.AddWithValue("@Observaciones", factibilidad.Observaciones);
 
                         await insertCommand.ExecuteNonQueryAsync();
+                        Console.WriteLine($"DEBUG: Factibilidad creada exitosamente para solicitud {factibilidad.ID_Solicitud}");
                     }
                 }
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Error al crear factibilidad: {ex.Message}");
+                throw;
             }
         }
 
@@ -311,6 +439,8 @@ namespace AQUA_CORE.Servicios.Administracion
                                    Derivacion = @Derivacion, 
                                    Capacidad_Alberca = @Capacidad_Alberca, 
                                    Capacidad_Tinaco = @Capacidad_Tinaco, 
+                                   Latitud_GPS = @Latitud_GPS, 
+                                   Longitud_GPS = @Longitud_GPS,
                                    Estado = @Estado,
                                    ID_FuenteAbastecimiento = @ID_FuenteAbastecimiento,
                                    Observaciones = @Observaciones
@@ -333,6 +463,8 @@ namespace AQUA_CORE.Servicios.Administracion
                         updateCommand.Parameters.AddWithValue("@Derivacion", factibilidad.Derivacion);
                         updateCommand.Parameters.AddWithValue("@Capacidad_Alberca", factibilidad.Capacidad_Alberca);
                         updateCommand.Parameters.AddWithValue("@Capacidad_Tinaco", factibilidad.Capacidad_Tinaco);
+                        updateCommand.Parameters.AddWithValue("@Latitud_GPS", factibilidad.Latitud_GPS);
+                        updateCommand.Parameters.AddWithValue("@Longitud_GPS", factibilidad.Longitud_GPS);
                         updateCommand.Parameters.AddWithValue("@Estado", factibilidad.Estado);
                         updateCommand.Parameters.AddWithValue("@ID_FuenteAbastecimiento", factibilidad.ID_FuenteAbastecimiento);
                         updateCommand.Parameters.AddWithValue("@Observaciones", factibilidad.Observaciones);
@@ -403,7 +535,7 @@ namespace AQUA_CORE.Servicios.Administracion
             return listado;
         }
 
-        public async Task<MemoryStream>GenerarCatalogoExcelAsync(IEnumerable<Factibilidad> factibilidad, string nombreEmpresa)
+        public async Task<MemoryStream> GenerarCatalogoExcelAsync(IEnumerable<Factibilidad> factibilidad, string nombreEmpresa)
         {
             try
             {
@@ -446,7 +578,7 @@ namespace AQUA_CORE.Servicios.Administracion
                     worksheet.Cells[5, 3].Value = "Fecha inspeccion";
                     worksheet.Cells[5, 4].Value = "Tipo verificado";
                     worksheet.Cells[5, 5].Value = "Estado";
-                    
+
 
                     // Establecer estilo para el encabezado
                     using (var range = worksheet.Cells["A5:G5"])
@@ -463,7 +595,7 @@ namespace AQUA_CORE.Servicios.Administracion
                     int row = 6;
                     foreach (var solicitud in factibilidad)
                     {
-                        
+
                         row++;
                     }
 
@@ -584,8 +716,11 @@ namespace AQUA_CORE.Servicios.Administracion
                                     Derivacion = (int)reader["Derivacion"],
                                     Capacidad_Alberca = (int)reader["Capacidad_Alberca"],
                                     Capacidad_Tinaco = (int)reader["Capacidad_Tinaco"],
+                                    Latitud_GPS = (decimal)reader["Latitud_GPS"],
+                                    Longitud_GPS = (decimal)reader["Longitud_GPS"],
                                     Estado = reader["Estado"] as string,
-                                    Fuente = reader["Descripcion"] as string,
+                                    //Fuente = reader["Descripcion"] as string,
+                                    Fuente = (string)reader["Fuente"],
                                     Observaciones = reader["Observaciones"] as string,
 
 
@@ -642,8 +777,11 @@ namespace AQUA_CORE.Servicios.Administracion
                                     Derivacion = (int)reader["Derivacion"],
                                     Capacidad_Alberca = (int)reader["Capacidad_Alberca"],
                                     Capacidad_Tinaco = (int)reader["Capacidad_Tinaco"],
+                                    Latitud_GPS = (decimal)reader["Latitud_GPS"],
+                                    Longitud_GPS = (decimal)reader["Longitud_GPS"],
                                     Estado = reader["Estado"] as string,
-                                    Fuente = reader["Descripcion"] as string,
+                                    //Fuente = reader["Descripcion"] as string,
+                                    Fuente = (string)reader["Fuente"],
                                     Observaciones = reader["Observaciones"] as string,
 
 
