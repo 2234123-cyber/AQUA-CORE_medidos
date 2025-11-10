@@ -10,48 +10,48 @@ namespace AQUA_CORE
     {
         public static async Task Initialize(IServiceProvider serviceProvider, UserManager<UsuarioCore> userManager)
         {
-            //var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+            var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 
-            //string[] roleNames = { "Admin", "User" , "Director", "Comercial", "Cajero", "Lecturista", "Tecnico", "Atencion", "Factibilidad","Usuario","Proveedor"};
-            //IdentityResult roleResult;
+            string[] roleNames = { "Admin", "User", "Director", "Comercial", "Cajero", "Lecturista", "Tecnico", "Atencion", "Factibilidad", "Usuario", "Proveedor" };
+            IdentityResult roleResult;
 
-            //foreach (var roleName in roleNames)
-            //{
-            //    var roleExist = await roleManager.RoleExistsAsync(roleName);
-            //    if (!roleExist)
-            //    {
-            //        roleResult = await roleManager.CreateAsync(new IdentityRole(roleName));
-            //    }
-            //}
+            foreach (var roleName in roleNames)
+            {
+                var roleExist = await roleManager.RoleExistsAsync(roleName);
+                if (!roleExist)
+                {
+                    roleResult = await roleManager.CreateAsync(new IdentityRole(roleName));
+                }
+            }
 
-            //var user = await userManager.FindByEmailAsync("default@certificadodeautenticidad.com");
+            var user = await userManager.FindByEmailAsync("default@certificadodeautenticidad.com");
 
-            //if (user == null)
-            //{
-            //    user = new UsuarioCore()
-            //    {
-            //        UserName = "default",
-            //        Email = "soporte@vigmaconsultores.com",
-            //        NombreCompleto= "default"
+            if (user == null)
+            {
+                user = new UsuarioCore()
+                {
+                    UserName = "default",
+                    Email = "soporte@vigmaconsultores.com",
+                    NombreCompleto = "default"
 
-            //    };
-            //    await userManager.CreateAsync(user, "Vigma@2024*");
-            //}
-            //await userManager.AddToRoleAsync(user, "User");
+                };
+                await userManager.CreateAsync(user, "Vigma@2024*");
+            }
+            await userManager.AddToRoleAsync(user, "User");
 
-            //var user2 = await userManager.FindByEmailAsync("webmaster@vigmaconsultores.com");
+            var user2 = await userManager.FindByEmailAsync("webmaster@vigmaconsultores.com");
 
-            //if (user2 == null)
-            //{
-            //    user2 = new UsuarioCore()
-            //    {
-            //        UserName = "Admin",
-            //        Email = "webmaster@vigmaconsultores.com",
-            //        NombreCompleto ="ISRAEL VILLAR MEDINA"
-            //    };
-            //    await userManager.CreateAsync(user2, "Vigma@2024*");
-            //}
-            //await userManager.AddToRoleAsync(user2, "Admin");
+            if (user2 == null)
+            {
+                user2 = new UsuarioCore()
+                {
+                    UserName = "Admin",
+                    Email = "webmaster@vigmaconsultores.com",
+                    NombreCompleto = "ISRAEL VILLAR MEDINA"
+                };
+                await userManager.CreateAsync(user2, "Vigma@2024*");
+            }
+            await userManager.AddToRoleAsync(user2, "Admin");
         }
     }
 }

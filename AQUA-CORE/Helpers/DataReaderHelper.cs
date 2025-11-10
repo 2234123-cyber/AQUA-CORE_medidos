@@ -6,9 +6,7 @@ namespace AQUA_CORE.Helpers
 {
     public static class DataReaderHelper
     {
-        /// <summary>
-        /// Devuelve el valor convertido a T, o el default(T) si el campo es DBNull.
-        /// </summary>
+        /// Devuelve el valor convertido a T, o default(T) si es DBNull.
         public static T GetValueOrDefault<T>(this IDataRecord reader, string fieldName)
         {
             var idx = reader.GetOrdinal(fieldName);
@@ -17,9 +15,26 @@ namespace AQUA_CORE.Helpers
             return (T)reader.GetValue(idx);
         }
 
-        /// <summary>
-        /// Devuelve la cadena, o "" si el campo es DBNull.
-        /// </summary>
+        /// Versión nullable: devuelve T? o null si es DBNull.
+        public static T? GetNullable<T>(this IDataRecord reader, string fieldName) where T : struct
+        {
+            var idx = reader.GetOrdinal(fieldName);
+            if (reader.IsDBNull(idx))
+                return null;
+            return (T)reader.GetValue(idx);
+        }
+
+        /// Azúcar sintáctico específico por tipo (útiles para legibilidad)
+        public static DateTime? GetNullableDateTime(this IDataRecord reader, string fieldName)
+            => reader.GetNullable<DateTime>(fieldName);
+
+        public static int? GetNullableInt(this IDataRecord reader, string fieldName)
+            => reader.GetNullable<int>(fieldName);
+
+        public static decimal? GetNullableDecimal(this IDataRecord reader, string fieldName)
+            => reader.GetNullable<decimal>(fieldName);
+
+        /// Devuelve string o "" si es DBNull.
         public static string GetStringOrEmpty(this IDataRecord reader, string fieldName)
         {
             var idx = reader.GetOrdinal(fieldName);
@@ -28,23 +43,17 @@ namespace AQUA_CORE.Helpers
             return reader.GetString(idx);
         }
 
-        /// <summary>
-        /// Devuelve un bool, o false si el campo es DBNull.
-        /// </summary>
+        /// Otros helpers con default
         public static bool GetBoolOrFalse(this IDataRecord reader, string fieldName)
             => reader.GetValueOrDefault<bool>(fieldName);
 
-        /// <summary>
-        /// Devuelve un DateTime, o DateTime.MinValue si el campo es DBNull.
-        /// </summary>
         public static DateTime GetDateTimeOrDefault(this IDataRecord reader, string fieldName)
             => reader.GetValueOrDefault<DateTime>(fieldName);
 
         public static int GetIntOrDefault(this IDataRecord reader, string fieldName)
-    => reader.GetValueOrDefault<int>(fieldName);
+            => reader.GetValueOrDefault<int>(fieldName);
 
         public static decimal GetDecimalOrDefault(this IDataRecord reader, string fieldName)
             => reader.GetValueOrDefault<decimal>(fieldName);
-
     }
 }

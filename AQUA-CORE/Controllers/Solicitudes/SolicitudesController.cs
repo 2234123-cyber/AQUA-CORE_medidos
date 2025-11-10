@@ -18,6 +18,7 @@ using iText.Layout.Borders;
 using iText.Layout.Element;
 using iText.Layout.Properties;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using SIAAPI.Reportes;
 using System;
 using System.Collections.Generic;
@@ -28,7 +29,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
 {
     public class SolicitudesController : Controller
     {
-       
+
         private readonly IRepositorioSolicitudUsuario _repositorioSolicitud;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
         private readonly IPdfServicioCatalogo _pdfService;
@@ -111,28 +112,36 @@ namespace AQUA_CORE.Controllers.Solicitudes
             ViewBag.IDRegimenFiscal = listaregimen;
 
             var listaestado = await _repositorioEstados.ObtenerListado();
-            ViewBag.IDEstado = listaestado;
+            var selectListEstados = new SelectList(listaestado, "IDEstado", "Estado", 13);
+            ViewBag.IDEstado = selectListEstados;
 
             var listaMetodoPago = await _repositorioMetodoPago.ObtenerListado();
-            ViewBag.IDMetodoPago = listaMetodoPago;
+            var selectListMetodoPago = new SelectList(listaMetodoPago, "IDMetodoPago", "Descripcion", 1);
+            ViewBag.IDMetodoPago = selectListMetodoPago;
 
             var listaformapago = await _repositorioFormaPago.ObtenerListado();
-            ViewBag.IDFormaPago = listaformapago;
+            var selectListFormaPago = new SelectList(listaformapago, "IDFormaPago", "Descripcion", 1);
+            ViewBag.IDFormaPago = selectListFormaPago;
 
             var listacondicionespago = await _repositorioCondicionesPago.ObtenerListado();
-            ViewBag.IDCondicionesPago = listacondicionespago;
+            var selectListCondicionesPago = new SelectList(listacondicionespago, "id_condicionesPago", "Descripcion", 2);
+            ViewBag.IDCondicionesPago = selectListCondicionesPago;
 
             var listatipoiva = await _repositorioTipoIva.ObtenerListado();
-            ViewBag.IDTipoIVA = listatipoiva;
+            var selectList = new SelectList(listatipoiva, "IDTipoIva", "Descripcion", 3);
+            ViewBag.IDTipoIVA = selectList;
 
             var listaPaises = await _repositorioPaises.ObtenerListado();
-            ViewBag.IDPais = listaPaises;
+            var selectListPaises = new SelectList(listaPaises, "IDPais", "Pais", 1);
+            ViewBag.IDPais = selectListPaises;
 
             var listaamoneda = await _repositorioMoneda.ObtenerListadoAsync();
-            ViewBag.IDMoneda = listaamoneda;
+            var selectListMoneda = new SelectList(listaamoneda, "Idmoneda", "Descripcion", 1);
+            ViewBag.IDMoneda = selectListMoneda;
 
             var listauso = await _repositorioUsoCFDI.ObtenerListado();
-            ViewBag.IDUsoCFDI = listauso;
+            var selectListUsoCFDI = new SelectList(listauso, "IDUsoCFDI", "Descripcion", 22);
+            ViewBag.IDUsoCFDI = selectListUsoCFDI;
 
             var colonia = await _repositorioColonias.ObtenerListado();
             ViewBag.IDColonia = colonia;
@@ -157,11 +166,11 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
             var empresa = await _datosEmpresaService.ObtenerDatosAsync();
 
-            Solicitud nuevasolicitud= new Solicitud();
+            Solicitud nuevasolicitud = new Solicitud();
 
-            nuevasolicitud.latitud= empresa.latitud;
+            nuevasolicitud.latitud = empresa.latitud;
             nuevasolicitud.longitud = empresa.longitud;
-            nuevasolicitud.Fecha =DateTime.Now;
+            nuevasolicitud.Fecha = DateTime.Now;
             nuevasolicitud.RFC = "XAXX010101000";
 
 
@@ -209,7 +218,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 solicitud.NoInt = "S/N";
             }
 
-             await _repositorioSolicitud.CrearAsync(solicitud);
+            await _repositorioSolicitud.CrearAsync(solicitud);
 
             return RedirectToAction("Index");
         }
@@ -311,11 +320,6 @@ namespace AQUA_CORE.Controllers.Solicitudes
             ViewBag.IDTipoContrato = await _repositoriotipocontrato.ObtenerListado();
             ViewBag.IDComunidad = await _repositoriocomunidades.ObtenerListado();
             ViewBag.IDEstadoPredio = await _repositorioestadoredio.ObtenerListado();
-
-            
-
-
-
             await _repositorioSolicitud.ModificarAsync(solicitud);
             return RedirectToAction(nameof(Index));
         }
@@ -338,7 +342,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
         // POST: Solicitudes/Edit/5
         [HttpPost]
-        public async Task<IActionResult> AsignarUbicacion( Solicitud solicitud)
+        public async Task<IActionResult> AsignarUbicacion(Solicitud solicitud)
         {
             await _repositorioSolicitud.AsignarUbicacionAsync(solicitud);
             return RedirectToAction("Index");
@@ -349,12 +353,6 @@ namespace AQUA_CORE.Controllers.Solicitudes
         public async Task<IActionResult> Details(int id)
         {
             var solicitud = await _repositorioSolicitud.ObtenerDetallevAsync(id);
-
-
-
-
-
-
 
             if (solicitud == null)
             {
@@ -400,9 +398,9 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
 
         [HttpGet]
-        public async Task<IActionResult> Rutasxregion(int  idregion)
+        public async Task<IActionResult> Rutasxregion(int idregion)
         {
-           var region = await _repositorioregion.ObtenerDetalleAsync(idregion);
+            var region = await _repositorioregion.ObtenerDetalleAsync(idregion);
             var datos = await _repositorioregion.ObtenerRutasxRegion(region.Region);
             return Json(datos);
         }
@@ -495,7 +493,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 imagen.SetFixedPosition(1, 20, 700);
 
                 // Agregar la imagen al documento
-               
+
                 document.Add(imagen);
 
 
@@ -551,7 +549,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 var comunidad = await _repositoriocomunidades.ObtenerDetalleAsync(solicitud.IDComunidad);
                 var municipio = await _repositorioMunicipio.ObtenerDetalleAsync(solicitud.IDMunicipio);
                 var pais = await _repositorioPaises.ObtenerDetalleAsync(solicitud.IDPais);
-                var estado = await _repositorioEstados.ObtenerDetalleAsync(solicitud.IDEstado);
+                var Estado = await _repositorioEstados.ObtenerDetalleAsync(solicitud.IDEstado);
 
                 Cell celdatitulo = new Cell().Add(new Paragraph("SOLICITUD NO " + solicitud.IDSolicitud)).SetBorder(Border.NO_BORDER);
                 celdatitulo.SetFont(font);
@@ -582,7 +580,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
                     new Paragraph()
                         .Add(new Text("Nombre del propietario: ").SetBold())
                         .Add(new Text(solicitud.NombrePropietario))
-                      
+
                         .Add(new Text("          "))
                         .Add(new Text("Solicitado por: ").SetBold())
                         .Add(new Text(solicitud.solicitadopor))
@@ -731,7 +729,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 segundaTabla.AddCell(new Cell().Add(
                     new Paragraph()
                         .Add(new Text("Estado: ").SetBold())
-                        .Add(new Text(estado.Estado))
+                        .Add(new Text(Estado.Estado))
                         .Add(new Text("\n\n"))
                     )
                     .SetFont(font)
@@ -1290,22 +1288,22 @@ namespace AQUA_CORE.Controllers.Solicitudes
                .SetFont(font)
                .SetFontSize(fontSize: 6)
                .SetBorder(Border.NO_BORDER));
-    
-         Table tablaTexto = new Table(UnitValue.CreatePercentArray(new float[] { 1,1,1 }))
-                 .UseAllAvailableWidth().SetPadding(0).SetMargin(0)
-                 .SetBorder(Border.NO_BORDER); // Sin borde para la tabla
+
+                Table tablaTexto = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1 }))
+                        .UseAllAvailableWidth().SetPadding(0).SetMargin(0)
+                        .SetBorder(Border.NO_BORDER); // Sin borde para la tabla
 
 
                 Cell celdatexto = new Cell()
                     .SetBorder(new SolidBorder(ColorConstants.BLACK, 1)) // Borde simple negro de 1 punto
-    .           Add(new Paragraph("Fechas de visitas")
+    .Add(new Paragraph("Fechas de visitas")
                     .SetFontSize(7) // Cambia el tamaño aquí
                     .Add(new Text("1ra:____/____/____/  Hora:____")
                     .SetFontSize(7) // Asegúrate de que este también tenga el mismo tamaño
                     .SetFont(font)
                     .SetBold()))
                     .Add(new Paragraph(" ")) // Párrafo vacío para el salto de línea
-    .               Add(new Paragraph("Fechas de visitas")
+    .Add(new Paragraph("Fechas de visitas")
                     .SetFontSize(7) // Cambia el tamaño aquí también
                     .Add(new Text("2ra:____/____/____/  Hora:____")
                 .SetFontSize(7) // Asegúrate de que este tenga el mismo tamaño
@@ -1379,32 +1377,32 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
 
 
-                Table tablainterna = new Table(UnitValue.CreatePercentArray(new float[] { 1,1,1 })).UseAllAvailableWidth();
+                Table tablainterna = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1 })).UseAllAvailableWidth();
 
                 // Solo mostrar 3 cuadros
-                            for (int i = 0; i < 3; i++)
-                            {
-                                Table tablapequena = new Table(UnitValue.CreatePercentArray(new float[] { 1 }))
-                                    .UseAllAvailableWidth()
-                                    .SetPadding(0)
-                                    .SetMargin(0)
-                                    .SetWidth(UnitValue.CreatePercentValue(100))
-                                    .SetHeight(70);
+                for (int i = 0; i < 3; i++)
+                {
+                    Table tablapequena = new Table(UnitValue.CreatePercentArray(new float[] { 1 }))
+                        .UseAllAvailableWidth()
+                        .SetPadding(0)
+                        .SetMargin(0)
+                        .SetWidth(UnitValue.CreatePercentValue(100))
+                        .SetHeight(70);
 
-                                //Border bordeTablapequena = new SolidBorder(ColorConstants.BLACK, 1f);
-                                //tablapequena.SetBorder(bordeTablapequena);
+                    //Border bordeTablapequena = new SolidBorder(ColorConstants.BLACK, 1f);
+                    //tablapequena.SetBorder(bordeTablapequena);
 
-                                tablapequena.AddCell(new Cell()
-                                    .Add(new Paragraph(" "))
-                                    .SetFontSize(10)
-                                    .SetBold()
-                                    .SetBorder(Border.NO_BORDER));
+                    tablapequena.AddCell(new Cell()
+                        .Add(new Paragraph(" "))
+                        .SetFontSize(10)
+                        .SetBold()
+                        .SetBorder(Border.NO_BORDER));
 
-                                Cell celdaTablaPequena = new Cell().Add(tablapequena).SetBorder(Border.NO_BORDER);
-                                tablainterna.AddCell(celdaTablaPequena);
-                            }
+                    Cell celdaTablaPequena = new Cell().Add(tablapequena).SetBorder(Border.NO_BORDER);
+                    tablainterna.AddCell(celdaTablaPequena);
+                }
 
-                            tablaCentral.AddCell(new Cell().Add(tablainterna).SetBorder(Border.NO_BORDER));
+                tablaCentral.AddCell(new Cell().Add(tablainterna).SetBorder(Border.NO_BORDER));
 
 
                 Table tablaPrincipal = new Table(UnitValue.CreatePercentArray(new float[] { 200, 150, 150 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
@@ -1429,7 +1427,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 document.Add(tablaTexto);
 
 
-                Table tablaEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1,1,1 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
+                Table tablaEncabezado = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1 })).UseAllAvailableWidth().SetPadding(0).SetMargin(0);
 
 
 
@@ -1443,13 +1441,13 @@ namespace AQUA_CORE.Controllers.Solicitudes
                     .SetBorder(Border.NO_BORDER);
                 tablaCentrales.AddCell(cellx4);
 
-                Table tablaEncabezados = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1, 1, 1,1,1,1,1,1 }))
+                Table tablaEncabezados = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 }))
                     .UseAllAvailableWidth()
                     .SetPadding(0)
-                    
-                    
+
+
                     .SetMarginTop(20f);
-                
+
 
                 Cell cellx3 = new Cell()
                     .Add(new Paragraph("Terracería: __________")
@@ -1519,12 +1517,12 @@ namespace AQUA_CORE.Controllers.Solicitudes
                     .SetBorder(Border.NO_BORDER);
                 tablaEncabezados.AddCell(cellxnueva3);
 
-              
 
-               
+
+
                 tablaEncabezados.AddCell(cellespacioss);
 
-              
+
 
                 //Cell celdaEncabezados = new Cell().Add(tablaEncabezados).SetBorder(new SolidBorder(ColorConstants.BLACK, 1));
                 tablaCentrales.AddCell(tablaEncabezados);
@@ -1553,11 +1551,11 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
 
 
-                Table tablaequis2 = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1, 1, 1, 1}))
+                Table tablaequis2 = new Table(UnitValue.CreatePercentArray(new float[] { 1, 1, 1, 1, 1, 1 }))
                    .UseAllAvailableWidth()
                    .SetPadding(0)
                    .SetMargin(0)
-                   
+
                    .SetMarginTop(20f);
 
 
@@ -1681,19 +1679,19 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
 
                 Cell celdaInspector = new Cell()
-                   
+
                     .Add(new Paragraph("_____________________")
                         .SetFontSize(7)
-                        
+
                             .SetFont(font)
                             .SetBold())
                     .SetTextAlignment(TextAlignment.CENTER)
                    .SetBorder(Border.NO_BORDER);
 
                 Cell celdaDepartamento = new Cell()
-                    
+
                     .Add(new Paragraph("_____________________")
-                       
+
                             .SetFontSize(6)
                             .SetFont(font)
                             .SetBold())
@@ -1704,10 +1702,10 @@ namespace AQUA_CORE.Controllers.Solicitudes
 
                     .Add(new Paragraph("_____________________")
                         .SetFontSize(7)
-                       
+
                             .SetFont(font)
                             .SetBold())
-                    .SetTextAlignment(TextAlignment.CENTER) 
+                    .SetTextAlignment(TextAlignment.CENTER)
                      .SetBorder(Border.NO_BORDER);
 
 
@@ -1715,30 +1713,30 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 tablafirma.AddCell(celdaDepartamento);
                 tablafirma.AddCell(celdaLecturista);
 
-                 celdaInspector = new Cell().Add(new Paragraph("Nombre y firma del inspector: ")
-                            .SetFontSize(6)
-                            .SetFont(font)
-                            .SetBold())
-                    .SetTextAlignment(TextAlignment.CENTER)
+                celdaInspector = new Cell().Add(new Paragraph("Nombre y firma del inspector: ")
+                           .SetFontSize(6)
+                           .SetFont(font)
+                           .SetBold())
+                   .SetTextAlignment(TextAlignment.CENTER)
+                  .SetBorder(Border.NO_BORDER);
+
+                celdaDepartamento = new Cell().SetFontSize(7)
+                       .Add(new Paragraph("Departamento de Distribución: ")
+                           .SetFontSize(6)
+                           .SetFont(font)
+                           .SetBold())
+                   .SetTextAlignment(TextAlignment.CENTER)
                    .SetBorder(Border.NO_BORDER);
 
-                 celdaDepartamento = new Cell().SetFontSize(7)
-                        .Add(new Paragraph("Departamento de Distribución: ")
-                            .SetFontSize(6)
-                            .SetFont(font)
-                            .SetBold())
-                    .SetTextAlignment(TextAlignment.CENTER)
+                celdaLecturista = new Cell()
+
+
+                       .Add(new Paragraph("Lecturista: ")
+                           .SetFontSize(6)
+                           .SetFont(font)
+                           .SetBold())
+                   .SetTextAlignment(TextAlignment.CENTER)
                     .SetBorder(Border.NO_BORDER);
-
-                 celdaLecturista = new Cell()
-
-                   
-                        .Add(new Paragraph("Lecturista: ")
-                            .SetFontSize(6)
-                            .SetFont(font)
-                            .SetBold())
-                    .SetTextAlignment(TextAlignment.CENTER)
-                     .SetBorder(Border.NO_BORDER);
 
 
 
@@ -1768,7 +1766,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
             // Crear una instancia de Intervalodefecha con valores predefinidos
             Intervalodefecha intervalo = new Intervalodefecha
             {
-                Fechainicio = DateTime.Now.AddDays(-7) ,               // Fecha actual para Fechainicio
+                Fechainicio = DateTime.Now.AddDays(-7),               // Fecha actual para Fechainicio
                 Fechafinal = DateTime.Now   // Fecha actual + 7 días para Fechafinal
             };
 
@@ -1784,7 +1782,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
                 // Obtener las solicitudes basadas en el intervalo de fechas
                 List<vsolicitudusuario> solicitudes = (List<vsolicitudusuario>)await _repositorioSolicitud.ObtenerListadovfechas(intervalo.Fechainicio, intervalo.Fechafinal);
 
-                string TITULODELFILTRO = "FECHA DE INICIO: " + intervalo.Fechainicio.ToShortDateString() + "  FECHA FINAL: " + intervalo.Fechafinal.ToShortDateString(); 
+                string TITULODELFILTRO = "FECHA DE INICIO: " + intervalo.Fechainicio.ToShortDateString() + "  FECHA FINAL: " + intervalo.Fechafinal.ToShortDateString();
                 // Generar el archivo PDF y retornarlo para su descarga
                 byte[] pdfBytes = await GenerarListadoAsync(solicitudes, TITULODELFILTRO);
 
@@ -1817,7 +1815,7 @@ namespace AQUA_CORE.Controllers.Solicitudes
             if (ModelState.IsValid)
             {
                 // Obtener las solicitudes basadas en el intervalo de fechas
-                List<vsolicitudusuario> solicitudes = (List<vsolicitudusuario>)await _repositorioSolicitud.ObtenerListadovfechasyestado(intervalo.Fechainicio, intervalo.Fechafinal,"Autorizado");
+                List<vsolicitudusuario> solicitudes = (List<vsolicitudusuario>)await _repositorioSolicitud.ObtenerListadovfechasyestado(intervalo.Fechainicio, intervalo.Fechafinal, "Autorizado");
 
                 string TITULODELFILTRO = "FECHA DE INICIO: " + intervalo.Fechainicio.ToShortDateString() + "  FECHA FINAL: " + intervalo.Fechafinal.ToShortDateString() + " ESTADO:AUTORIZADO";
                 // Generar el archivo PDF y retornarlo para su descarga

@@ -72,6 +72,7 @@ namespace AQUA_CORE.Servicios
 
                                 };
 
+                                
                                 listado.Add(objEstado);
                             }
                         }

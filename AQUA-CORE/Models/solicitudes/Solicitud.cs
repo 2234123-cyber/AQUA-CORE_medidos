@@ -271,10 +271,10 @@ public class vsolicitudusuario
     [Required]
     [Display(Name = "ID Estado")]
     public int IDEstado { get; set; }
-
+    
     [StringLength(100)]
     [Display(Name = "Estado")]
-    public string Estado { get; set; }
+    public string? Estado { get; set; }
 
     [Required]
     [Display(Name = "ID País")]
