@@ -1,0 +1,132 @@
+﻿@model long
+@{
+    // Model = id_estudio
+    var idEstudio = Model;
+}
+
+<div class="row g-2 align-items-end">
+    <div class="col-md-4">
+        <label class="form-label">Archivo</label>
+        <input type="file" class="form-control" id="fileArchivo" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Categoría (opcional)</label>
+        <input type="text" class="form-control" id="catArchivo" placeholder="ej. ine, comprobante, foto" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label d-block">&nbsp;</label>
+        <button type="button" class="btn btn-primary" id="btnSubirArchivo">Subir</button>
+        <input type="hidden" id="idEstudioArch" value="@idEstudio" />
+    </div>
+</div>
+
+<hr class="my-3" />
+
+<div class="table-responsive">
+    <table class="table table-sm align-middle" id="tblArchivos">
+        <thead class="table-light">
+            <tr>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Tipo</th>
+                <th>Tamaño</th>
+                <th>Creado</th>
+                <th style="width:1%"></th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+@Html.AntiForgeryToken()
+
+<script>
+    (function () {
+        const idEstudio = Number(document.getElementById('idEstudioArch').value || 0);
+
+        function fmtBytes(b) {
+            if (!b || b <= 0) return "0 B";
+            const u = ["B", "KB", "MB", "GB"]; let i = 0; while (b >= 1024 && i < u.length - 1) { b /= 1024; i++; }
+            return b.toFixed((i === 0) ? 0 : 1) + " " + u[i];
+        }
+
+        function token() {
+            // toma el primer token del formulario de Editar
+            const $t = document.querySelector('input[name="__RequestVerificationToken"]');
+            return $t ? $t.value : "";
+        }
+
+        async function cargar() {
+            const res = await fetch(`/SocioEstudios/${idEstudio}/Archivos`);
+            const data = await res.json();
+            const tb = document.querySelector('#tblArchivos tbody');
+            tb.innerHTML = "";
+            if (!data.length) {
+                tb.innerHTML = `<tr><td colspan="6" class="text-muted">Sin archivos</td></tr>`;
+                return;
+            }
+            for (const a of data) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><a href="${a.rutaStorage}" target="_blank" rel="noopener">${a.nombreOriginal}</a></td>
+                    <td>${a.categoria ?? ''}</td>
+                    <td>${a.contentType}</td>
+                    <td>${fmtBytes(a.tamanoBytes)}</td>
+                    <td>${new Date(a.creadoEn).toLocaleString()}</td>
+                    <td class="text-end">
+                        <button type="button" class="btn btn-sm btn-outline-danger btn-del" data-id="${a.idArchivo}">✕</button>
+                    </td>`;
+                tb.appendChild(tr);
+            }
+        }
+
+        async function subir() {
+            const f = document.getElementById('fileArchivo').files?.[0];
+            if (!f) { alert('Selecciona un archivo'); return; }
+            const fd = new FormData();
+            fd.append('file', f);
+            const cat = document.getElementById('catArchivo').value;
+            if (cat) fd.append('categoria', cat);
+
+            const res = await fetch(`/SocioEstudios/${idEstudio}/Archivos`, {
+                method: 'POST',
+                body: fd,
+                headers: { 'RequestVerificationToken': token() }
+            });
+            if (!res.ok) {
+                const t = await res.text();
+                alert('Error al subir: ' + t);
+                return;
+            }
+            document.getElementById('fileArchivo').value = "";
+            document.getElementById('catArchivo').value = "";
+            await cargar();
+        }
+
+        async function eliminar(idArchivo) {
+            if (!confirm('¿Eliminar archivo?')) return;
+            const res = await fetch(`/SocioEstudios/Archivos/${idArchivo}`, {
+                method: 'DELETE',
+                headers: { 'RequestVerificationToken': token() }
+            });
+            if (!res.ok) {
+                const t = await res.text();
+                alert('No se pudo eliminar: ' + t);
+                return;
+            }
+            await cargar();
+        }
+
+        document.getElementById('btnSubirArchivo').addEventListener('click', subir);
+        document.querySelector('#tblArchivos tbody').addEventListener('click', (ev) => {
+            const btn = ev.target.closest('.btn-del');
+            if (btn) {
+                const id = btn.getAttribute('data-id');
+                eliminar(id);
+            }
+        });
+
+        // inicial
+        cargar();
+    })();
+</script>

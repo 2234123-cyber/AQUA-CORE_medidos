@@ -17,14 +17,16 @@ namespace AQUA_CORE.Controllers.RH
         private readonly IRepositorioSocioeconomico _repo;
         private readonly IPdfServicioStudio _pdfService;
         private readonly IRespositorioDatosEmpresa _datosEmpresaService;
+        private readonly IConfiguration _cfg;
 
         //public SocioeconomicoController(IRepositorioSocioeconomico repo) => _repo = repo;
 
-        public SocioeconomicoController(IRepositorioSocioeconomico repositorioSocioeconomico, IPdfServicioStudio pdfService, IRespositorioDatosEmpresa datosEmpresaService)
+        public SocioeconomicoController(IRepositorioSocioeconomico repositorioSocioeconomico, IPdfServicioStudio pdfService, IRespositorioDatosEmpresa datosEmpresaService, IConfiguration cfg)
         {
             this._repo = repositorioSocioeconomico;
             _pdfService = pdfService;
             _datosEmpresaService = datosEmpresaService;
+            _cfg = cfg;
         }
 
 
@@ -115,8 +117,11 @@ namespace AQUA_CORE.Controllers.RH
                 // NO mandes fecha_levantamiento ni folio_interno: el trigger/DEFAULT los llena.
                 var id = await _repo.CrearCompletoAsync(vm);
 
+                //TempData["Ok"] = "Estudio guardado correctamente.";
+                //return RedirectToAction(nameof(Index), new { id });
+                // OK + redirige a Detalle con el id recién creado
                 TempData["Ok"] = "Estudio guardado correctamente.";
-                return RedirectToAction(nameof(Index), new { id });
+                return RedirectToAction(nameof(Editar), new { id });
             }
             catch (Exception ex)
             {
@@ -266,6 +271,11 @@ namespace AQUA_CORE.Controllers.RH
             vm.Vivienda ??= new SocioVivienda { id_estudio = vm.Estudio.id_estudio };
             vm.Gastos ??= new SocioGastos { id_estudio = vm.Estudio.id_estudio };
             vm.Salud ??= new SocioSalud { id_estudio = vm.Estudio.id_estudio };
+            vm.Apoyos = vm.Apoyos ?? await _repo.ObtenerApoyosAsync(vm.Estudio.id_estudio) ?? new SocioApoyos { id_estudio = vm.Estudio.id_estudio };
+            vm.Verificacion = vm.Verificacion
+                  ?? await _repo.ObtenerVerificacionAsync(vm.Estudio.id_estudio)
+                  ?? new SocioVerificacion { id_estudio = vm.Estudio.id_estudio };
+
 
             return View(vm); // Vista tipada a SocioEstudioCreateVM
         }
@@ -334,6 +344,10 @@ namespace AQUA_CORE.Controllers.RH
             var estId = vm.Estudio.id_estudio;
             vm.Integrantes = await _repo.ObtenerIntegrantesAsync(estId);
             vm.SaludFamilia = await _repo.ObtenerSaludFamiliarAsync(estId);
+            vm.Apoyos = vm.Apoyos ?? await _repo.ObtenerApoyosAsync(vm.Estudio.id_estudio) ?? new SocioApoyos { id_estudio = vm.Estudio.id_estudio };
+            vm.Verificacion = vm.Verificacion
+                  ?? await _repo.ObtenerVerificacionAsync(estId)
+                  ?? new SocioVerificacion { id_estudio = estId };
 
             ModelState.Clear(); // asegura que la vista muestre los valores del VM
             return View(vm);
@@ -513,6 +527,126 @@ namespace AQUA_CORE.Controllers.RH
             return View("Crear", nuevo);
         }
 
+
+
+
+
+        // =========================
+        // ARCHIVOS
+        // =========================
+
+        [HttpGet("/SocioEstudios/{idEstudio:long}/Archivos")]
+        public async Task<IActionResult> ListarArchivos(long idEstudio)
+        {
+            var items = await _repo.ListarArchivosAsync(idEstudio);
+            return Json(items);
+        }
+
+        [HttpPost("/SocioEstudios/{idEstudio:long}/Archivos")]
+        [ValidateAntiForgeryToken]
+        [RequestSizeLimit(10_485_760)] // 10 MB
+        public async Task<IActionResult> SubirArchivo(long idEstudio, IFormFile? file, string? categoria)
+        {
+            if (file == null || file.Length == 0) return BadRequest("Archivo vacío.");
+            using var stream = file.OpenReadStream();
+
+            var id = await _repo.AgregarArchivoAsync(
+                idEstudio,
+                new ArchivoCreate { Categoria = categoria, NombreOriginal = file.FileName },
+                stream,
+                file.FileName,
+                file.ContentType,
+                userId: null // TODO: inyecta el usuario si aplica
+            );
+
+            return Ok(new { id });
+        }
+
+        [HttpDelete("/SocioEstudios/Archivos/{idArchivo:long}")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EliminarArchivo(long idArchivo)
+        {
+            var rows = await _repo.EliminarArchivoAsync(idArchivo, userId: null);
+            if (rows == 0) return NotFound();
+            return Ok();
+        }
+
+
+        // =========================
+        // FIRMAS
+        // =========================
+
+        // ÚNICO endpoint para roles de firma (corrige propiedades proyectadas)
+        [HttpGet("/SocioEstudios/RolesFirma")]
+        public async Task<IActionResult> ListarRolesFirma()
+        {
+            var roles = await _repo.ListarRolesFirmaAsync();
+            return Json(roles.Select(r => new {
+                r.id_firma_rol,
+                r.nombre,
+                r.default_nombre_firmante
+            }));
+        }
+
+        [HttpGet("/SocioEstudios/{idEstudio:long}/Firmas")]
+        public async Task<IActionResult> ListarFirmas(long idEstudio)
+        {
+            var firmas = await _repo.ListarFirmasAsync(idEstudio);
+            return Json(firmas);
+        }
+
+        // Subir firma como archivo (PNG/JPG)
+        [HttpPost("/SocioEstudios/{idEstudio:long}/Firmas/File")]
+        [ValidateAntiForgeryToken]
+        [RequestSizeLimit(10_485_760)]
+        public async Task<IActionResult> SubirFirmaArchivo(long idEstudio, int idRol, string? nombreFirmante, IFormFile? file)
+        {
+            if (file == null || file.Length == 0) return BadRequest("Archivo vacío.");
+            using var stream = file.OpenReadStream();
+
+            var id = await _repo.GuardarFirmaAsync(
+                idEstudio,
+                new FirmaCreate { IdFirmaRol = idRol, NombreFirmante = nombreFirmante },
+                stream,
+                file.FileName,
+                file.ContentType,
+                userId: null
+            );
+            return Ok(new { id });
+        }
+
+        // Subir firma desde canvas (dataURL base64 → PNG)
+        [HttpPost("/SocioEstudios/{idEstudio:long}/Firmas/Canvas")]
+        [ValidateAntiForgeryToken]
+        [RequestSizeLimit(10_485_760)]
+        public async Task<IActionResult> SubirFirmaCanvas(long idEstudio, int idRol, string? nombreFirmante, [FromForm] string dataUrlPng)
+        {
+            if (string.IsNullOrWhiteSpace(dataUrlPng) || !dataUrlPng.StartsWith("data:image/png;base64,", StringComparison.Ordinal))
+                return BadRequest("Formato de imagen inválido.");
+
+            var base64 = dataUrlPng.Substring("data:image/png;base64,".Length);
+            var bytes = Convert.FromBase64String(base64);
+            using var stream = new MemoryStream(bytes);
+
+            var id = await _repo.GuardarFirmaAsync(
+                idEstudio,
+                new FirmaCreate { IdFirmaRol = idRol, NombreFirmante = nombreFirmante },
+                stream,
+                fileName: $"firma-{Guid.NewGuid():N}.png",
+                contentType: "image/png",
+                userId: null
+            );
+            return Ok(new { id });
+        }
+
+        [HttpDelete("/SocioEstudios/Firmas/{idFirma:long}")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EliminarFirma(long idFirma)
+        {
+            var rows = await _repo.EliminarFirmaAsync(idFirma, userId: null);
+            if (rows == 0) return NotFound();
+            return Ok();
+        }
 
 
     }

@@ -1,0 +1,62 @@
+﻿@model long
+@{
+    var idEstudio = Model;
+}
+
+<div id="firmas-read" data-id="@idEstudio">
+    <div class="text-muted small mb-2">Firmas registradas para este estudio.</div>
+    <div id="firmasList" class="row g-3"></div>
+    <div id="firmasEmpty" class="alert alert-light border d-none">Sin firmas.</div>
+</div>
+
+<script>
+    (function () {
+        const root = document.querySelector("#firmas-read");
+        if (!root) return;
+
+        const id = root.dataset.id;
+        const list = document.querySelector("#firmasList");
+        const empty = document.querySelector("#firmasEmpty");
+
+        function renderCard(f) {
+            const fecha = f.firmadoEn ? new Date(f.firmadoEn).toLocaleString() : "";
+            const firmante = f.nombreFirmante || "—";
+            return `
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <div class="card h-100 shadow-sm">
+            <div class="bg-white d-flex align-items-center justify-content-center" style="height:160px">
+              <img src="${f.rutaImagen}" alt="firma" style="max-height:150px; max-width:100%; object-fit:contain;">
+            </div>
+            <div class="card-body p-2">
+              <div class="fw-semibold small">${f.rolNombre || "Rol"}</div>
+              <div class="text-muted small">Firmante: ${firmante}</div>
+              <div class="text-muted small">Fecha: ${fecha}</div>
+            </div>
+            <div class="card-footer bg-white border-0 pt-0 pb-2">
+              <a class="btn btn-sm btn-outline-primary" href="${f.rutaImagen}" target="_blank" rel="noopener">Abrir</a>
+            </div>
+          </div>
+        </div>`;
+        }
+
+        async function load() {
+            try {
+                const r = await fetch(`/SocioEstudios/${id}/Firmas`);
+                const items = await r.json();
+                if (!items || !items.length) {
+                    list.innerHTML = "";
+                    empty.classList.remove("d-none");
+                    return;
+                }
+                empty.classList.add("d-none");
+                list.innerHTML = items.map(renderCard).join("");
+            } catch {
+                list.innerHTML = `<div class="col-12"><div class="alert alert-warning">No se pudieron cargar las firmas.</div></div>`;
+            }
+        }
+
+        // Carga inmediata y al mostrar el tab correcto (#t8)
+        load();
+        document.querySelector('button[data-bs-target="#t9"]')?.addEventListener("shown.bs.tab", load);
+    })();
+</script>

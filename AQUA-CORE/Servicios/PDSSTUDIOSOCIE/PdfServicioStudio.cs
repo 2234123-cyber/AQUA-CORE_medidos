@@ -223,6 +223,12 @@ namespace AQUA_CORE.Servicios
             AddEstudio_Salud(document, vm.Salud, vm.SaludFamilia ?? new List<SocioSaludFamiliar>());
             document.Add(new Paragraph("").SetMarginTop(6));
 
+            AddEstudio_Apoyos(document, vm.Apoyos ?? new SocioApoyos());
+            document.Add(new Paragraph("").SetMarginTop(6));
+
+            AddEstudio_Verificacion(document, vm.Verificacion ?? new SocioVerificacion());
+            document.Add(new Paragraph("").SetMarginTop(6));
+
             AddEstudio_Integrantes(document, vm.Integrantes ?? new List<SocioIntegrante>());
 
             document.Close();
@@ -311,6 +317,9 @@ namespace AQUA_CORE.Servicios
             t.AddCell(LabelCell("Estado civil", f)); t.AddCell(ValueCell(Txt(e?.EstadoCivil), f));
             t.AddCell(LabelCell("Discapacidad", f)); t.AddCell(ValueCell(Txt(e?.Discapacidad), f));
             t.AddCell(LabelCell("Tenencia vivienda", f)); t.AddCell(ValueCell(Txt(e?.TenenciaVivienda), f));
+            t.AddCell(LabelCell("Ingreso mensual (solicitante)", f));
+            t.AddCell(ValueCell(MoneyMx(e?.IngresoMensual /* o e?.ingreso_mensual */), f));
+
             t.AddCell(LabelCell("Observaciones", f)); t.AddCell(ValueCell(Txt(e?.Observaciones), f));
             t.AddCell(LabelCell("Fecha de levantamiento", f)); t.AddCell(ValueCell(DateTxt(e?.fecha_levantamiento), f));
 
@@ -472,6 +481,70 @@ namespace AQUA_CORE.Servicios
 
             doc.Add(famTable);
         }
+
+
+        // =====================
+        // Sección: APOOYOS (List<Socioapoyo>)
+        // =====================
+        private void AddEstudio_Apoyos(Document doc, SocioApoyos a)
+        {
+            var f = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            var t = new Table(UnitValue.CreatePercentArray(new float[] { 28, 72 })).UseAllAvailableWidth();
+
+            t.AddCell(HeaderCell("Apoyos", f, ColordeReporte, 2));
+
+            string SiNo(bool? v) => v == true ? "Sí" : "No";
+
+            t.AddCell(LabelCell("¿Recibió apoyo?", f));
+            t.AddCell(ValueCell(Txt(a?.recibio_apoyo), f)); // ✅ compatible con string
+            t.AddCell(LabelCell("Tipo de apoyo", f));
+            t.AddCell(ValueCell(Txt(a?.tipo_apoyo), f));
+            t.AddCell(LabelCell("Monto del apoyo", f));
+            t.AddCell(ValueCell(MoneyMx(a?.monto_apoyo), f));
+            t.AddCell(LabelCell("¿Otro familiar recibe apoyo?", f));
+            t.AddCell(ValueCell(Txt(a?.otro_familiar_apoyo), f));
+            t.AddCell(LabelCell("Familiar que recibe", f));
+            t.AddCell(ValueCell(Txt(a?.familiar_que_recibe), f));
+            t.AddCell(LabelCell("Otro familiar", f));
+            t.AddCell(ValueCell(Txt(a?.otro_familiar), f));
+            t.AddCell(LabelCell("Diagnóstico", f));
+            t.AddCell(ValueCell(Txt(a?.diagnostico), f));
+
+
+            doc.Add(t);
+        }
+
+        // =====================
+        // Sección: Verificación (SocioVerificacion)
+        // =====================
+        private void AddEstudio_Verificacion(Document doc, SocioVerificacion v)
+        {
+            var f = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
+            var t = new Table(UnitValue.CreatePercentArray(new float[] { 28, 72 })).UseAllAvailableWidth();
+
+            t.AddCell(HeaderCell("Verificación", f, ColordeReporte, 2));
+
+            // Mostrar bonito los valores del ENUM de BD
+            string Pretty(string? metodo)
+            {
+                return (metodo ?? "OFICINA") switch
+                {
+                    "OFICINA" => "OFICINA",
+                    "VISITA_DOMICILIARIA" => "VISITA DOMICILIARIA",
+                    "VISITA_COLATERAL" => "VISITA COLATERAL",
+                    _ => metodo ?? "OFICINA"
+                };
+            }
+
+            t.AddCell(LabelCell("Método de verificación", f));
+            t.AddCell(ValueCell(Pretty(v?.Metodo), f));
+
+            t.AddCell(LabelCell("Observaciones", f));
+            t.AddCell(ValueCell(string.IsNullOrWhiteSpace(v?.Observaciones) ? "—" : v!.Observaciones!, f));
+
+            doc.Add(t);
+        }
+
 
         // =====================
         // Sección: Integrantes (List<SocioIntegrante>)

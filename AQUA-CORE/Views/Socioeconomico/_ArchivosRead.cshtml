@@ -1,0 +1,67 @@
+﻿@model long
+@{
+    var idEstudio = Model;
+}
+
+<div id="archivos-read" data-id="@idEstudio">
+    <div class="text-muted small mb-2">Archivos adjuntos del estudio.</div>
+    <div id="archivosList" class="row g-3"></div>
+    <div id="archivosEmpty" class="alert alert-light border d-none">Sin archivos.</div>
+</div>
+
+<script>
+    (function () {
+        const root = document.querySelector("#archivos-read");
+        if (!root) return;
+
+        const id = root.dataset.id;
+        const list = document.querySelector("#archivosList");
+        const empty = document.querySelector("#archivosEmpty");
+
+        function isImg(ct) { return /^image\//i.test(ct || ""); }
+        function fmtSize(bytes) { const b = Number(bytes || 0); if (b < 1024) return b + " B"; if (b < 1048576) return (b / 1024).toFixed(1) + " KB"; return (b / 1048576).toFixed(1) + " MB"; }
+
+        function renderCard(a) {
+            const thumb = isImg(a.contentType)
+                ? `<img src="${a.rutaStorage}" class="card-img-top" alt="preview" style="max-height:160px;object-fit:cover">`
+                : `<div class="card-img-top d-flex align-items-center justify-content-center bg-light" style="height:160px">
+               <i class="bi bi-file-earmark-text fs-1 text-secondary"></i>
+             </div>`;
+            return `
+        <div class="col-sm-6 col-md-4 col-lg-3">
+          <div class="card h-100 shadow-sm">
+            ${thumb}
+            <div class="card-body p-2">
+              <div class="small text-truncate" title="${a.nombreOriginal}">${a.nombreOriginal}</div>
+              <div class="text-muted small">${a.contentType || "?"} · ${fmtSize(a.tamanoBytes)}</div>
+              ${a.categoria ? `<div class="badge bg-secondary mt-1">${a.categoria}</div>` : ""}
+            </div>
+            <div class="card-footer bg-white border-0 pt-0 pb-2">
+              <a class="btn btn-sm btn-outline-primary" href="${a.rutaStorage}" target="_blank" rel="noopener">Abrir</a>
+            </div>
+          </div>
+        </div>`;
+        }
+
+        async function load() {
+            try {
+                const r = await fetch(`/SocioEstudios/${id}/Archivos`);
+                const items = await r.json();
+                if (!items || !items.length) {
+                    list.innerHTML = "";
+                    empty.classList.remove("d-none");
+                    return;
+                }
+                empty.classList.add("d-none");
+                list.innerHTML = items.map(renderCard).join("");
+            } catch {
+                list.innerHTML = `<div class="col-12"><div class="alert alert-warning">No se pudieron cargar los archivos.</div></div>`;
+            }
+        }
+
+        // Carga inmediata y al mostrar el tab correcto (#t7)
+        load();
+        document.querySelector('button[data-bs-target="#t8"]')?.addEventListener("shown.bs.tab", load);
+    })();
+</script>
+

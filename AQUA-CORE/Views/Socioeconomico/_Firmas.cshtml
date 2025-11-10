@@ -1,0 +1,250 @@
+﻿@model long
+@{
+    // Model = id_estudio
+    var idEstudio = Model;
+}
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <label class="form-label">Rol</label>
+        <select id="selRol" class="form-select"></select>
+        <div class="form-text">Se carga desde firma_rol (activos, ordenados).</div>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Nombre del firmante</label>
+        <input id="txtFirmante" class="form-control" placeholder="Si dejas vacío, usa default del rol" />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label d-block">Subir como archivo (PNG/JPG)</label>
+        <input type="file" id="fileFirma" accept="image/png,image/jpeg" class="form-control mb-2" />
+        <button type="button" class="btn btn-outline-primary" id="btnSubirFirmaFile">Subir firma</button>
+    </div>
+</div>
+
+<hr class="my-3" />
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label class="form-label d-block">Dibujar firma</label>
+        <div class="border rounded p-2">
+            <canvas id="canvasFirma" width="450" height="160" style="width:100%;max-width:450px;height:160px"></canvas>
+        </div>
+        <div class="mt-2 d-flex gap-2">
+            <button type="button" class="btn btn-outline-secondary" id="btnLimpiarCanvas">Limpiar</button>
+            <button type="button" class="btn btn-primary" id="btnGuardarCanvas">Guardar desde canvas</button>
+        </div>
+    </div>
+</div>
+
+<hr class="my-3" />
+
+<div class="table-responsive">
+    <table class="table table-sm align-middle" id="tblFirmas">
+        <thead class="table-light">
+            <tr>
+                <th>Rol</th>
+                <th>Firmante</th>
+                <th>Fecha</th>
+                <th>Imagen</th>
+                <th style="width:1%"></th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+@Html.AntiForgeryToken()
+<input type="hidden" id="idEstudioFirm" value="@idEstudio" />
+
+<script>
+    (function () {
+        const idEstudio = Number(document.getElementById('idEstudioFirm').value || 0);
+
+        function token() {
+            const $t = document.querySelector('input[name="__RequestVerificationToken"]');
+            return $t ? $t.value : "";
+        }
+
+        async function cargarRoles() {
+            const res = await fetch(`/SocioEstudios/RolesFirma`);
+            const roles = await res.json();
+            const sel = document.getElementById('selRol');
+            sel.innerHTML = `<option value="">-- Selecciona --</option>`;
+            for (const r of roles) {
+                const opt = document.createElement('option');
+                opt.value = r.id_firma_rol;
+                opt.textContent = r.nombre;
+                opt.dataset.defaultNombre = r.default_nombre_firmante ?? "";
+                sel.appendChild(opt);
+            }
+        }
+
+        async function cargarFirmas() {
+            const res = await fetch(`/SocioEstudios/${idEstudio}/Firmas`);
+            const firmas = await res.json();
+            const tb = document.querySelector('#tblFirmas tbody');
+            tb.innerHTML = "";
+            if (!firmas.length) {
+                tb.innerHTML = `<tr><td colspan="5" class="text-muted">Sin firmas</td></tr>`;
+                return;
+            }
+            for (const f of firmas) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${f.rolNombre}</td>
+                    <td>${f.nombreFirmante ?? ''}</td>
+                    <td>${new Date(f.firmadoEn).toLocaleString()}</td>
+                    <td>
+                        <a href="${f.rutaImagen}" target="_blank" rel="noopener">Ver</a>
+                    </td>
+                    <td class="text-end">
+                        <button type="button" class="btn btn-sm btn-outline-danger btn-del" data-id="${f.idFirma}">✕</button>
+                    </td>`;
+                tb.appendChild(tr);
+            }
+        }
+
+        // ======= Subir firma como archivo =======
+        async function subirFirmaFile() {
+            const idRol = Number(document.getElementById('selRol').value || 0);
+            if (!idRol) { alert('Selecciona un rol.'); return; }
+
+            // nombre firmante: si está vacío, usamos default del rol
+            let nombreFirmante = document.getElementById('txtFirmante').value.trim();
+            if (!nombreFirmante) {
+                const opt = document.querySelector(`#selRol option[value="${idRol}"]`);
+                nombreFirmante = (opt && opt.dataset.defaultNombre) ? opt.dataset.defaultNombre : "";
+            }
+
+            const f = document.getElementById('fileFirma').files?.[0];
+            if (!f) { alert('Selecciona una imagen PNG/JPG.'); return; }
+
+            const fd = new FormData();
+            fd.append('idRol', idRol);
+            fd.append('nombreFirmante', nombreFirmante);
+            fd.append('file', f);
+
+            const res = await fetch(`/SocioEstudios/${idEstudio}/Firmas/File`, {
+                method: 'POST',
+                body: fd,
+                headers: { 'RequestVerificationToken': token() }
+            });
+            if (!res.ok) {
+                const t = await res.text();
+                alert('Error al subir firma: ' + t);
+                return;
+            }
+            document.getElementById('fileFirma').value = "";
+            await cargarFirmas();
+        }
+
+        // ======= Canvas =======
+        const canvas = document.getElementById('canvasFirma');
+        const ctx = canvas.getContext('2d');
+        let drawing = false, last = null;
+
+        function start(e) { drawing = true; last = pos(e); }
+        function end() { drawing = false; last = null; }
+        function pos(e) {
+            const r = canvas.getBoundingClientRect();
+            const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+            const y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+            return { x, y };
+        }
+        function move(e) {
+            if (!drawing) return;
+            const p = pos(e);
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(last.x, last.y);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+            last = p;
+            e.preventDefault();
+        }
+
+        canvas.addEventListener('mousedown', start);
+        canvas.addEventListener('mousemove', move);
+        canvas.addEventListener('mouseup', end);
+        canvas.addEventListener('mouseleave', end);
+        canvas.addEventListener('touchstart', start, { passive: false });
+        canvas.addEventListener('touchmove', move, { passive: false });
+        canvas.addEventListener('touchend', end);
+
+        document.getElementById('btnLimpiarCanvas').addEventListener('click', () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        });
+
+        async function guardarCanvas() {
+            const idRol = Number(document.getElementById('selRol').value || 0);
+            if (!idRol) { alert('Selecciona un rol.'); return; }
+
+            let nombreFirmante = document.getElementById('txtFirmante').value.trim();
+            if (!nombreFirmante) {
+                const opt = document.querySelector(`#selRol option[value="${idRol}"]`);
+                nombreFirmante = (opt && opt.dataset.defaultNombre) ? opt.dataset.defaultNombre : "";
+            }
+
+            const dataUrl = canvas.toDataURL('image/png'); // "data:image/png;base64,..."
+            const fd = new FormData();
+            fd.append('idRol', idRol);
+            fd.append('nombreFirmante', nombreFirmante);
+            fd.append('dataUrlPng', dataUrl);
+
+            const res = await fetch(`/SocioEstudios/${idEstudio}/Firmas/Canvas`, {
+                method: 'POST',
+                body: fd,
+                headers: { 'RequestVerificationToken': token() }
+            });
+            if (!res.ok) {
+                const t = await res.text();
+                alert('Error al guardar firma: ' + t);
+                return;
+            }
+            await cargarFirmas();
+        }
+
+        // ======= Eliminar =======
+        async function eliminarFirma(idFirma) {
+            if (!confirm('¿Eliminar firma?')) return;
+            const res = await fetch(`/SocioEstudios/Firmas/${idFirma}`, {
+                method: 'DELETE',
+                headers: { 'RequestVerificationToken': token() }
+            });
+            if (!res.ok) {
+                const t = await res.text();
+                alert('No se pudo eliminar: ' + t);
+                return;
+            }
+            await cargarFirmas();
+        }
+
+        // hooks UI
+        document.getElementById('btnSubirFirmaFile').addEventListener('click', subirFirmaFile);
+        document.getElementById('btnGuardarCanvas').addEventListener('click', guardarCanvas);
+        document.querySelector('#tblFirmas tbody').addEventListener('click', (ev) => {
+            const btn = ev.target.closest('.btn-del');
+            if (btn) {
+                const id = btn.getAttribute('data-id');
+                eliminarFirma(id);
+            }
+        });
+
+        // Rol → sugerir default_nombre_firmante si el input está vacío
+        document.getElementById('selRol').addEventListener('change', () => {
+            const input = document.getElementById('txtFirmante');
+            if (input.value.trim()) return;
+            const opt = document.querySelector(`#selRol option:checked`);
+            const def = opt?.dataset?.defaultNombre || "";
+            input.value = def;
+        });
+
+        // inicial
+        (async function init() {
+            await cargarRoles();
+            await cargarFirmas();
+        })();
+
+    })();
+</script>

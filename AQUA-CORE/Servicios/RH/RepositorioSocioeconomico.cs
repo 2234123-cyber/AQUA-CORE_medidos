@@ -8,6 +8,7 @@ using AQUA_CORE.Models.GC;
 using AQUA_CORE.Models.rh;
 using MySqlConnector;
 using OfficeOpenXml;
+using System.Linq;
 
 namespace AQUA_CORE.Servicios.RH
 {
@@ -31,6 +32,12 @@ namespace AQUA_CORE.Servicios.RH
         Task<SocioVivienda?> ObtenerViviendaAsync(long id);
         Task<SocioGastos?> ObtenerGastosAsync(long id);
         Task<SocioSalud?> ObtenerSaludAsync(long id);
+
+        Task<SocioApoyos?> ObtenerApoyosAsync(long id); // 👈 NUEVO
+
+        // Verificación
+        Task<SocioVerificacion?> ObtenerVerificacionAsync(long id);
+
         Task<List<SocioIntegrante>> ObtenerIntegrantesAsync(long id);
         Task<List<SocioSaludFamiliar>> ObtenerSaludFamiliarAsync(long id);
 
@@ -39,14 +46,29 @@ namespace AQUA_CORE.Servicios.RH
         Task<EstudiosExcelResult> ListarEstudiosParaExcelAsync(DateTime? del, DateTime? al, string? q);
 
         Task<int> DesactivarVencidosAsync();
+
+        // Archivos
+        Task<List<SocioArchivo>> ListarArchivosAsync(long idEstudio);
+        Task<long> AgregarArchivoAsync(long idEstudio, ArchivoCreate dto, Stream fileStream, string fileName, string? contentType, int? userId);
+        Task<int> EliminarArchivoAsync(long idArchivo, int? userId);
+
+        // Firmas
+        Task<List<FirmaRol>> ListarRolesFirmaAsync();
+        Task<List<SocioFirma>> ListarFirmasAsync(long idEstudio);
+        Task<long> GuardarFirmaAsync(long idEstudio, FirmaCreate dto, Stream imagenStream, string fileName, string? contentType, int? userId);
+        Task<int> EliminarFirmaAsync(long idFirma, int? userId);
+
+
     }
 
     public class RepositorioSocioeconomico : IRepositorioSocioeconomico
     {
         private readonly string _cs;
+        private readonly IConfiguration _cfg;
         public RepositorioSocioeconomico(IConfiguration configuration)
         {
             _cs = configuration.GetConnectionString("ConexionMySql");
+            _cfg = configuration;
         }
 
         // ==================== socio_estudio ====================
@@ -283,9 +305,12 @@ FROM socio_estudio";
                         Discapacidad = N("discapacidad") ? "Ninguna" : rd.GetString(I("discapacidad")),
                         CabezaFamilia = N("cabeza_familia") ? "No" : rd.GetString(I("cabeza_familia")),
                         TenenciaVivienda = N("tenencia_vivienda") ? null : rd.GetString(I("tenencia_vivienda")),
+                        IngresoMensual = N("ingreso_mensual") ? (decimal?)null : rd.GetDecimal(I("ingreso_mensual")),
+
                         Observaciones = N("observaciones") ? null : rd.GetString(I("observaciones")),
                         fecha_vencimiento = rd.GetDateTime(I("fecha_vencimiento")),
                         activo = !rd.IsDBNull(I("activo")) && rd.GetBoolean(I("activo"))
+
                     };
                 }
             }
@@ -300,7 +325,10 @@ FROM socio_estudio";
                 Gastos = await ObtenerGastosAsync(id) ?? new SocioGastos(),
                 Salud = await ObtenerSaludAsync(id) ?? new SocioSalud(),
                 Integrantes = await ObtenerIntegrantesAsync(id) ?? new List<SocioIntegrante>(),
-                SaludFamilia = await ObtenerSaludFamiliarAsync(id) ?? new List<SocioSaludFamiliar>()
+                SaludFamilia = await ObtenerSaludFamiliarAsync(id) ?? new List<SocioSaludFamiliar>(),
+                Apoyos = await ObtenerApoyosAsync(id) ?? new SocioApoyos(),
+                Verificacion = await ObtenerVerificacionAsync(id) ?? new SocioVerificacion()   // 👈 NUEVO
+
             };
 
             return vm;
@@ -342,6 +370,13 @@ FROM socio_estudio";
 
                 // 6) Salud Familiar
                 await InsertarSaludFamiliarAsync(cn, (MySqlTransaction)tx, id, data.SaludFamilia ?? new List<SocioSaludFamiliar>());
+
+                await InsertarApoyosAsync(cn, (MySqlTransaction)tx, id, data.Apoyos ?? new SocioApoyos());
+
+                // 7) Verificación
+                await InsertarVerificacionAsync(cn, (MySqlTransaction)tx, id, data.Verificacion ?? new SocioVerificacion());
+
+
 
                 await tx.CommitAsync();
                 return id;
@@ -399,7 +434,7 @@ INSERT INTO socio_estudio
   nombre_solicitante, ap_paterno, ap_materno, fecha_nacimiento, edad,
   telefono, celular,
   calle, num_ext, num_int, colonia, cp, comunidad, municipio, estado,
-  estado_civil, discapacidad, cabeza_familia, tenencia_vivienda, observaciones, fecha_vencimiento, activo
+  estado_civil, discapacidad, cabeza_familia, tenencia_vivienda, ingreso_mensual, observaciones, fecha_vencimiento, activo
 )
 VALUES
 (
@@ -408,9 +443,10 @@ VALUES
   @nombre_solicitante, @ap_paterno, @ap_materno, @fecha_nacimiento, @edad,
   @telefono, @celular,
   @calle, @num_ext, @num_int, @colonia, @cp, @comunidad, @municipio, @estado,
-  @estado_civil, @discapacidad, @cabeza_familia, @tenencia_vivienda, @observaciones, @fecha_vencimiento, @activo
+  @estado_civil, @discapacidad, @cabeza_familia, @tenencia_vivienda, @ingreso_mensual, @observaciones, @fecha_vencimiento, @activo
 );
 SELECT LAST_INSERT_ID();";
+
 
             using var cmd = new MySqlCommand(sql, cn, tx);
       
@@ -446,6 +482,8 @@ SELECT LAST_INSERT_ID();";
             cmd.Parameters.AddWithValue("@discapacidad", string.IsNullOrWhiteSpace(e.Discapacidad) ? "Ninguna" : e.Discapacidad);
             cmd.Parameters.AddWithValue("@cabeza_familia", e.CabezaFamilia); // ya normalizado a 'Sí'/'No'
             cmd.Parameters.AddWithValue("@tenencia_vivienda", DbNullIfEmpty(e.TenenciaVivienda));
+            cmd.Parameters.AddWithValue("@ingreso_mensual", e.IngresoMensual.HasValue ? e.IngresoMensual.Value : (object)DBNull.Value);
+
             cmd.Parameters.AddWithValue("@observaciones", DbNullIfEmpty(e.Observaciones));
 
             // 👇 Estos dos son los que faltaban en tu error
@@ -624,6 +662,47 @@ VALUES (@id,@nombre,@enfer,@parentesco);";
             }
         }
 
+        private static string SiNo(string? s) =>
+        (s ?? "No").Equals("Sí", StringComparison.OrdinalIgnoreCase) || s.Equals("Si", StringComparison.OrdinalIgnoreCase) ? "Sí" : "No";
+
+        private async Task InsertarApoyosAsync(MySqlConnection cn, MySqlTransaction tx, long id, SocioApoyos a)
+        {
+            const string sql = @"
+INSERT INTO socio_apoyos
+(id_estudio, recibio_apoyo, tipo_apoyo, monto_apoyo, otro_familiar_apoyo, familiar_que_recibe, otro_familiar, diagnostico)
+VALUES
+(@id, @recibio, @tipo, @monto, @otro, @familiar, @otroFam, @diag);";
+
+            using var cmd = new MySqlCommand(sql, cn, tx);
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.Parameters.AddWithValue("@recibio", SiNo(a.recibio_apoyo));
+            cmd.Parameters.AddWithValue("@tipo", (object?)a.tipo_apoyo ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@monto", a.monto_apoyo.HasValue ? a.monto_apoyo.Value : (object)DBNull.Value);
+            cmd.Parameters.AddWithValue("@otro", SiNo(a.otro_familiar_apoyo));
+            cmd.Parameters.AddWithValue("@familiar", (object?)a.familiar_que_recibe ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@otroFam", (object?)a.otro_familiar ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@diag", (object?)a.diagnostico ?? DBNull.Value);
+            await cmd.ExecuteNonQueryAsync();
+        }
+
+
+        private async Task InsertarVerificacionAsync(MySqlConnection cn, MySqlTransaction tx, long id, SocioVerificacion v)
+        {
+            const string sql = @"
+    INSERT INTO socio_verificacion (id_estudio, metodo, observaciones)
+    VALUES (@id, @metodo, @obs);";
+
+            using var cmd = new MySqlCommand(sql, cn, tx);
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.Parameters.AddWithValue("@metodo",
+                string.IsNullOrWhiteSpace(v.Metodo) ? "OFICINA" : v.Metodo);
+            cmd.Parameters.AddWithValue("@obs",
+                string.IsNullOrWhiteSpace(v.Observaciones) ? (object)DBNull.Value : v.Observaciones);
+
+            await cmd.ExecuteNonQueryAsync();
+        }
+
+
 
         public async Task<int> EliminarAsync(long id)
         {
@@ -640,7 +719,8 @@ VALUES (@id,@nombre,@enfer,@parentesco);";
             "DELETE FROM socio_integrante WHERE id_estudio=@id;",
             "DELETE FROM socio_salud WHERE id_estudio=@id;",
             "DELETE FROM socio_gastos WHERE id_estudio=@id;",
-            "DELETE FROM socio_vivienda WHERE id_estudio=@id;"
+            "DELETE FROM socio_vivienda WHERE id_estudio=@id;",
+            "DELETE FROM socio_apoyos WHERE id_estudio=@id;" // 👈 NUEVO
         };
 
                 foreach (var s in delHijosSql)
@@ -703,8 +783,10 @@ SET
   discapacidad         = @discapacidad,
   cabeza_familia       = @cabeza_familia,
   tenencia_vivienda    = @tenencia_vivienda,
+  ingreso_mensual      = @ingreso_mensual,
   observaciones        = @observaciones
 WHERE id_estudio = @id;";
+
 
                 using (var cmd = new MySqlCommand(updPadre, cn, (MySqlTransaction)tx))
                 {
@@ -735,7 +817,10 @@ WHERE id_estudio = @id;";
                     cmd.Parameters.AddWithValue("@discapacidad", string.IsNullOrWhiteSpace(e.Discapacidad) ? "Ninguna" : e.Discapacidad);
                     cmd.Parameters.AddWithValue("@cabeza_familia", e.CabezaFamilia);
                     cmd.Parameters.AddWithValue("@tenencia_vivienda", DbNullIfEmpty(e.TenenciaVivienda));
+                    cmd.Parameters.AddWithValue("@ingreso_mensual", e.IngresoMensual.HasValue ? e.IngresoMensual.Value : (object)DBNull.Value);
+
                     cmd.Parameters.AddWithValue("@observaciones", DbNullIfEmpty(e.Observaciones));
+
 
                     await cmd.ExecuteNonQueryAsync();
                 }
@@ -744,6 +829,10 @@ WHERE id_estudio = @id;";
                 await UpsertViviendaAsync(cn, (MySqlTransaction)tx, id, data.Vivienda ?? new SocioVivienda());
                 await UpsertGastosAsync(cn, (MySqlTransaction)tx, id, data.Gastos ?? new SocioGastos());
                 await UpsertSaludAsync(cn, (MySqlTransaction)tx, id, data.Salud ?? new SocioSalud());
+                await UpsertApoyosAsync(cn, (MySqlTransaction)tx, id, data.Apoyos ?? new SocioApoyos());
+                await UpsertVerificacionAsync(cn, (MySqlTransaction)tx, id, data.Verificacion ?? new SocioVerificacion());
+
+
 
                 // ===================== 2.3) REEMPLAZO 1:N
                 await ReplaceIntegrantesAsync(cn, (MySqlTransaction)tx, id, data.Integrantes ?? new List<SocioIntegrante>());
@@ -936,6 +1025,57 @@ ON DUPLICATE KEY UPDATE
             cmd.Parameters.AddWithValue("@otros", (object?)s.enf_otros_texto ?? DBNull.Value);
             await cmd.ExecuteNonQueryAsync();
         }
+
+        private async Task UpsertApoyosAsync(MySqlConnection cn, MySqlTransaction tx, long id, SocioApoyos a)
+        {
+            const string sql = @"
+INSERT INTO socio_apoyos
+(id_estudio, recibio_apoyo, tipo_apoyo, monto_apoyo, otro_familiar_apoyo, familiar_que_recibe, otro_familiar, diagnostico)
+VALUES
+(@id, @recibio, @tipo, @monto, @otro, @familiar, @otroFam, @diag)
+ON DUPLICATE KEY UPDATE
+  recibio_apoyo       = VALUES(recibio_apoyo),
+  tipo_apoyo          = VALUES(tipo_apoyo),
+  monto_apoyo         = VALUES(monto_apoyo),
+  otro_familiar_apoyo = VALUES(otro_familiar_apoyo),
+  familiar_que_recibe = VALUES(familiar_que_recibe),
+  otro_familiar       = VALUES(otro_familiar),
+  diagnostico         = VALUES(diagnostico);";
+
+            using var cmd = new MySqlCommand(sql, cn, tx);
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.Parameters.AddWithValue("@recibio", SiNo(a.recibio_apoyo));
+            cmd.Parameters.AddWithValue("@tipo", (object?)a.tipo_apoyo ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@monto", a.monto_apoyo.HasValue ? a.monto_apoyo.Value : (object)DBNull.Value);
+            cmd.Parameters.AddWithValue("@otro", SiNo(a.otro_familiar_apoyo));
+            cmd.Parameters.AddWithValue("@familiar", (object?)a.familiar_que_recibe ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@otroFam", (object?)a.otro_familiar ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@diag", (object?)a.diagnostico ?? DBNull.Value);
+            await cmd.ExecuteNonQueryAsync();
+        }
+
+
+        private async Task UpsertVerificacionAsync(MySqlConnection cn, MySqlTransaction tx, long id, SocioVerificacion v)
+        {
+            const string sql = @"
+    INSERT INTO socio_verificacion (id_estudio, metodo, observaciones)
+    VALUES (@id, @metodo, @obs)
+    ON DUPLICATE KEY UPDATE
+        metodo = VALUES(metodo),
+        observaciones = VALUES(observaciones);";
+
+            using var cmd = new MySqlCommand(sql, cn, tx);
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.Parameters.AddWithValue("@metodo",
+                string.IsNullOrWhiteSpace(v.Metodo) ? "OFICINA" : v.Metodo);
+            cmd.Parameters.AddWithValue("@obs",
+                string.IsNullOrWhiteSpace(v.Observaciones) ? (object)DBNull.Value : v.Observaciones);
+
+            await cmd.ExecuteNonQueryAsync();
+        }
+
+
+
 
         // -------- REPLACE 1:N --------
 
@@ -1153,16 +1293,72 @@ VALUES (@id,@nombre,@enfer,@parentesco);";
         }
 
 
+        public async Task<SocioApoyos?> ObtenerApoyosAsync(long id)
+        {
+            const string sql = @"SELECT * FROM socio_apoyos WHERE id_estudio=@id LIMIT 1;";
+            using var cn = new MySqlConnection(_cs); await cn.OpenAsync();
+            using var cmd = new MySqlCommand(sql, cn); cmd.Parameters.AddWithValue("@id", id);
+            using var rd = await cmd.ExecuteReaderAsync();
+            if (!await rd.ReadAsync()) return null;
+
+            int I(string n) => rd.GetOrdinal(n);
+            bool N(string n) => rd.IsDBNull(I(n));
+            return new SocioApoyos
+            {
+                id_estudio = rd.GetInt64(I("id_estudio")),
+                recibio_apoyo = N("recibio_apoyo") ? "No" : rd.GetString(I("recibio_apoyo")),
+                tipo_apoyo = N("tipo_apoyo") ? null : rd.GetString(I("tipo_apoyo")),
+                monto_apoyo = N("monto_apoyo") ? (decimal?)null : rd.GetDecimal(I("monto_apoyo")),
+                otro_familiar_apoyo = N("otro_familiar_apoyo") ? "No" : rd.GetString(I("otro_familiar_apoyo")),
+                familiar_que_recibe = N("familiar_que_recibe") ? null : rd.GetString(I("familiar_que_recibe")),
+                otro_familiar = N("otro_familiar") ? null : rd.GetString(I("otro_familiar")),
+                diagnostico = N("diagnostico") ? null : rd.GetString(I("diagnostico")),
+            };
+        }
+
+
+
+
+        public async Task<SocioVerificacion?> ObtenerVerificacionAsync(long id)
+        {
+            const string sql = @"
+        SELECT id_estudio, metodo, observaciones
+        FROM socio_verificacion
+        WHERE id_estudio = @id
+        LIMIT 1;";
+
+            using var cn = new MySqlConnection(_cs);
+            await cn.OpenAsync();
+
+            using var cmd = new MySqlCommand(sql, cn);
+            cmd.Parameters.AddWithValue("@id", id);
+
+            using var rd = await cmd.ExecuteReaderAsync();
+            if (!await rd.ReadAsync())
+                return null;
+
+            return new SocioVerificacion
+            {
+                id_estudio = rd.GetInt64(rd.GetOrdinal("id_estudio")),
+                Metodo = rd.IsDBNull(rd.GetOrdinal("metodo"))
+                    ? "OFICINA" // valor por defecto
+                    : rd.GetString(rd.GetOrdinal("metodo")),
+                Observaciones = rd.IsDBNull(rd.GetOrdinal("observaciones"))
+                    ? null
+                    : rd.GetString(rd.GetOrdinal("observaciones"))
+            };
+        }
+
+
 
 
 
         public async Task<MemoryStream> GenerarExcelEstudiosAsync(
-    EstudiosExcelResult data,
-    string nombreEmpresa,
-    DateTime? del,
-    DateTime? al)
+        EstudiosExcelResult data,
+        string nombreEmpresa,
+        DateTime? del,
+        DateTime? al)
         {
-            // Formatos
             const string F_MXN = "$ #,##0.00";
 
             using var package = new ExcelPackage();
@@ -1178,28 +1374,13 @@ VALUES (@id,@nombre,@enfer,@parentesco);";
                 ? $"Rango: {(del?.ToString("dd/MM/yyyy") ?? "—")} a {(al?.ToString("dd/MM/yyyy") ?? "—")}"
                 : "Rango: Todos";
 
-            ws.Cells["A1:AJ1"].Merge = true; // ajusta a # de columnas
-            ws.Cells["A1"].Value = "Listado de Estudios Socioeconómicos";
-            ws.Cells["A1"].Style.Font.Bold = true;
-            ws.Cells["A1"].Style.Font.Size = 14;
-            ws.Cells["A1"].Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Center;
-
-            ws.Cells["A2:AJ2"].Merge = true;
-            ws.Cells["A2"].Value = $"{rango}   |   Fecha exportación: {DateTime.Now:dd/MM/yyyy}";
-            ws.Cells["A2"].Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Center;
-
-            ws.Cells["A3:AJ3"].Merge = true;
-            ws.Cells["A3"].Value = nombreEmpresa;
-            ws.Cells["A3"].Style.Font.Bold = true;
-            ws.Cells["A3"].Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Center;
-
             // Headers
             int r = 5, c = 1;
             string[] headers = new[]{
         // Identificación
         "ID Estudio","Cuenta","Fecha levantamiento","Folio interno",
         // Solicitante
-        "Nombre completo","Edad","Estado civil","Cabeza de familia","Discapacidad",
+        "Nombre completo","Edad","Estado civil","Cabeza de familia","Discapacidad","Ingreso mensual (solicitante)",
         // Domicilio
         "Calle","No. ext","No. int","Colonia","CP","Comunidad","Municipio","Estado",
         // Vivienda
@@ -1211,8 +1392,31 @@ VALUES (@id,@nombre,@enfer,@parentesco);";
         // Resumen familia
         "# Integrantes","Suma ingresos integrantes","# Salud fam",
         // Notas
-        "Observaciones"
+        "Observaciones",
+        // Apoyos
+        "Recibió apoyo","Tipo de apoyo","Monto apoyo","¿Otro familiar con apoyo?","Familiar que recibe","Otro familiar","Diagnóstico",
+        //Verificacion
+        "Método verificación","Obs. verificación"
+
     };
+
+            // Encabezados (A1..ancho dinámico)
+            ws.Cells[1, 1, 1, headers.Length].Merge = true;
+            ws.Cells[1, 1].Value = "Listado de Estudios Socioeconómicos";
+            ws.Cells[1, 1].Style.Font.Bold = true;
+            ws.Cells[1, 1].Style.Font.Size = 14;
+            ws.Cells[1, 1].Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Center;
+
+            ws.Cells[2, 1, 2, headers.Length].Merge = true;
+            ws.Cells[2, 1].Value = $"{rango}   |   Fecha exportación: {DateTime.Now:dd/MM/yyyy}";
+            ws.Cells[2, 1].Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Center;
+
+            ws.Cells[3, 1, 3, headers.Length].Merge = true;
+            ws.Cells[3, 1].Value = nombreEmpresa;
+            ws.Cells[3, 1].Style.Font.Bold = true;
+            ws.Cells[3, 1].Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Center;
+
+            // Títulos de columnas
             for (int i = 0; i < headers.Length; i++)
                 ws.Cells[r, i + 1].Value = headers[i];
 
@@ -1243,6 +1447,14 @@ VALUES (@id,@nombre,@enfer,@parentesco);";
                 ws.Cells[r, c++].Value = e.EstadoCivil;
                 ws.Cells[r, c++].Value = e.CabezaFamiliaBool ? "Sí" : "No";
                 ws.Cells[r, c++].Value = e.Discapacidad;
+
+                // 👇 Ingreso mensual del solicitante (formato MXN si tiene valor)
+                if (e.IngresoMensual.HasValue)
+                {
+                    ws.Cells[r, c].Value = e.IngresoMensual.Value;
+                    ws.Cells[r, c].Style.Numberformat.Format = F_MXN;
+                }
+                c++;
 
                 ws.Cells[r, c++].Value = e.Calle;
                 ws.Cells[r, c++].Value = e.NumExt;
@@ -1292,6 +1504,26 @@ VALUES (@id,@nombre,@enfer,@parentesco);";
 
                 ws.Cells[r, c++].Value = e.Observaciones;
 
+                // ===== Apoyos =====
+                ws.Cells[r, c++].Value = e.RecibioApoyo;
+                ws.Cells[r, c++].Value = e.TipoApoyo;
+
+                if (e.MontoApoyo.HasValue)
+                {
+                    ws.Cells[r, c].Value = e.MontoApoyo.Value;
+                    ws.Cells[r, c].Style.Numberformat.Format = F_MXN;
+                }
+                c++;
+
+                ws.Cells[r, c++].Value = e.OtroFamiliarApoyo;
+                ws.Cells[r, c++].Value = e.FamiliarQueRecibe;
+                ws.Cells[r, c++].Value = e.OtroFamiliar;
+                ws.Cells[r, c++].Value = e.Diagnostico;
+
+                // ===== Verificación =====  ✅ ANTES DE r++
+                ws.Cells[r, c++].Value = e.MetodoVerificacion ?? "OFICINA";        // nombre correcto en DTO
+                ws.Cells[r, c++].Value = e.Observaciones;              // nombre correcto en DTO
+
                 r++;
             }
 
@@ -1310,7 +1542,7 @@ VALUES (@id,@nombre,@enfer,@parentesco);";
                 wi.View.FreezePanes(2, 1);
                 wi.Cells[1, 1, 1, wi.Dimension.End.Column].Style.Font.Bold = true;
 
-                // Si existe columna IngresoMensual, pon formato MXN
+                // Columna IngresoMensual → MXN
                 var props = typeof(IntegranteExcelDto).GetProperties();
                 int colIngreso = Array.FindIndex(props, p => p.Name == nameof(IntegranteExcelDto.IngresoMensual)) + 1;
                 if (colIngreso > 0)
@@ -1335,6 +1567,7 @@ VALUES (@id,@nombre,@enfer,@parentesco);";
             stream.Position = 0;
             return stream;
         }
+
 
 
 
@@ -1393,16 +1626,25 @@ SELECT
   e.nombre_solicitante, e.edad, e.estado_civil, e.cabeza_familia, e.discapacidad,
   e.calle, e.num_ext, e.num_int, e.colonia, e.cp, e.comunidad, e.municipio, e.estado,
   e.observaciones,
+  e.ingreso_mensual,
   v.tipo_vivienda, v.plantas, v.no_recamaras, v.no_banos, v.piso, v.techo, v.automovil, v.condicion_vivienda,
   v.srv_energia_electrica, v.srv_drenaje, v.srv_agua_potable, v.srv_instalacion_gas, v.srv_telefono_fijo, v.srv_telefono_celular, v.srv_internet,
   g.alimentacion, g.transporte, g.gas, g.plan_celular, g.educacion, g.combustible,
   g.renta, g.luz, g.ropa_calzado, g.diversiones, g.servicios_tv, g.agua, g.internet,
-  g.ahorros_tandas, g.otros_monto
+  g.ahorros_tandas, g.otros_monto,
+  a.recibio_apoyo, a.tipo_apoyo, a.monto_apoyo, a.otro_familiar_apoyo, a.familiar_que_recibe, a.otro_familiar, a.diagnostico,
+  COALESCE(ver.metodo, 'OFICINA') AS metodo,          -- 👈 CAMBIO
+  ver.observaciones AS observaciones                  -- 👈 CAMBIO
 FROM socio_estudio e
-LEFT JOIN socio_vivienda v ON v.id_estudio = e.id_estudio
-LEFT JOIN socio_gastos   g ON g.id_estudio = e.id_estudio
+LEFT JOIN socio_vivienda v   ON v.id_estudio = e.id_estudio
+LEFT JOIN socio_gastos   g   ON g.id_estudio = e.id_estudio
+LEFT JOIN socio_apoyos   a   ON a.id_estudio = e.id_estudio
+LEFT JOIN socio_verificacion ver ON ver.id_estudio = e.id_estudio
 {where}
 ORDER BY e.fecha_levantamiento DESC, e.id_estudio DESC;";
+
+
+
 
             var estudios = new List<EstudioExcelDto>();
             using (var cmd = new MySqlCommand(sqlMaestro, cn))
@@ -1445,6 +1687,8 @@ ORDER BY e.fecha_levantamiento DESC, e.id_estudio DESC;";
                         Comunidad = N("comunidad") ? null : rd.GetString(I("comunidad")),
                         Municipio = N("municipio") ? null : rd.GetString(I("municipio")),
                         Estado = N("estado") ? null : rd.GetString(I("estado")),
+                        // Ingreso mensual del solicitante (puede ser NULL)
+                        IngresoMensual = N("ingreso_mensual") ? (decimal?)null : rd.GetDecimal(I("ingreso_mensual")),
                         Observaciones = N("observaciones") ? null : rd.GetString(I("observaciones")),
 
                         TipoVivienda = N("tipo_vivienda") ? null : rd.GetString(I("tipo_vivienda")),
@@ -1479,6 +1723,30 @@ ORDER BY e.fecha_levantamiento DESC, e.id_estudio DESC;";
                         GtoInternet = N("internet") ? 0m : rd.GetDecimal(I("internet")),
                         GtoAhorrosTandas = N("ahorros_tandas") ? 0m : rd.GetDecimal(I("ahorros_tandas")),
                         GtoOtrosMonto = N("otros_monto") ? 0m : rd.GetDecimal(I("otros_monto")),
+
+
+                        // Campos de apoyo socio_apoyos (pueden ser NULL si no hay fila)
+                        // Campos de apoyo socio_apoyos (pueden ser NULL si no hay fila)
+                        RecibioApoyo = N("recibio_apoyo")
+    ? (bool?)null
+    : rd.GetString(I("recibio_apoyo")).Trim() == "Sí",
+
+                        TipoApoyo = N("tipo_apoyo") ? null : rd.GetString(I("tipo_apoyo")),
+
+                        MontoApoyo = N("monto_apoyo") ? (decimal?)null : rd.GetDecimal(I("monto_apoyo")),
+
+                        OtroFamiliarApoyo = N("otro_familiar_apoyo")
+    ? (bool?)null
+    : rd.GetString(I("otro_familiar_apoyo")).Trim() == "Sí",
+
+                        FamiliarQueRecibe = N("familiar_que_recibe") ? null : rd.GetString(I("familiar_que_recibe")),
+                        OtroFamiliar = N("otro_familiar") ? null : rd.GetString(I("otro_familiar")),
+                        Diagnostico = N("diagnostico") ? null : rd.GetString(I("diagnostico")),
+
+                        MetodoVerificacion = N("metodo") ? null : rd.GetString(I("metodo")),
+                        ObservacionesVerificacion = N("observaciones") ? null : rd.GetString(I("observaciones")),
+
+
                     };
 
                     dto.GtoTotal =
@@ -1611,6 +1879,411 @@ WHERE activo = 1 AND fecha_vencimiento <= CURDATE();";
         }
 
 
+
+        // ==== Helpers Uploads ====
+        private record UploadsCfg(string BasePath, string EstudiosSubfolder, long MaxBytes, HashSet<string> AllowedExt, int MaxFiles);
+
+        private UploadsCfg GetUploadsCfg(IConfiguration cfg)
+        {
+            var basePath = cfg["Uploads:BasePath"] ?? "wwwroot/uploads";
+            var sub = cfg["Uploads:EstudiosSubfolder"] ?? "estudios";
+            var max = long.TryParse(cfg["Uploads:MaxFileSizeBytes"], out var x) ? x : 10_485_760; // 10MB
+            var allowed = (cfg.GetSection("Uploads:AllowedExtensions").Get<string[]>() ?? Array.Empty<string>())
+                          .Select(s => s.Trim().TrimStart('.').ToLowerInvariant())
+                          .Where(s => !string.IsNullOrWhiteSpace(s))
+                          .ToHashSet();
+            var maxFiles = int.TryParse(cfg["Uploads:MaxFilesPerEstudio"], out var mf) ? mf : 50;
+            return new UploadsCfg(basePath, sub, max, allowed, maxFiles);
+        }
+
+        private static string GetExt(string fileName)
+            => Path.GetExtension(fileName ?? "").ToLowerInvariant().TrimStart('.');
+
+        private static async Task<string> SaveToDiskAsync(string fullDir, string fileName, Stream stream)
+        {
+            Directory.CreateDirectory(fullDir);
+            var ext = Path.GetExtension(fileName).ToLowerInvariant();
+            var safe = $"{Guid.NewGuid():N}{ext}";
+            var fullPath = Path.Combine(fullDir, safe);
+            using (var fs = new FileStream(fullPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                await stream.CopyToAsync(fs);
+            return safe; // sólo el nombre nuevo
+        }
+
+        private static async Task<string> Sha256Async(Stream stream)
+        {
+            stream.Position = 0;
+            using var sha = System.Security.Cryptography.SHA256.Create();
+            var hash = await sha.ComputeHashAsync(stream);
+            stream.Position = 0;
+            return BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
+        }
+
+        // Ruta web: /uploads/estudios/{id}/{file}
+        private string BuildWebPath(UploadsCfg u, long idEstudio, string fileName)
+            => $"/uploads/{u.EstudiosSubfolder}/{idEstudio}/{fileName}";
+
+        // Ruta física
+        private string BuildPhysicalDir(UploadsCfg u, long idEstudio)
+            => Path.Combine(u.BasePath, u.EstudiosSubfolder, idEstudio.ToString());
+
+        // ==== Helpers BD/Auditoría ====
+        private async Task<int> GetCuentaPorEstudioAsync(MySqlConnection cn, MySqlTransaction? tx, long idEstudio)
+        {
+            using var cmd = new MySqlCommand("SELECT cuenta FROM socio_estudio WHERE id_estudio=@id LIMIT 1;", cn, tx);
+            cmd.Parameters.AddWithValue("@id", idEstudio);
+            var o = await cmd.ExecuteScalarAsync();
+            return o == null || o == DBNull.Value ? 0 : Convert.ToInt32(o);
+        }
+
+        private async Task RegistrarBitacoraAsync(
+     MySqlConnection cn, MySqlTransaction? tx,
+     DateTime fecha, string evento, int cuenta, int? usuario, string? concepto, string? motivo)
+        {
+            const string sql = @"
+INSERT INTO bitacora (Cuenta, Evento, Fecha, Hora, Usuario, Concepto, Motivo)
+VALUES (@c, @e, @f, @h, @u, @con, @mot);";
+
+            using var cmd = new MySqlCommand(sql, cn, tx);
+            cmd.Parameters.AddWithValue("@c", cuenta);
+            cmd.Parameters.AddWithValue("@e", evento);
+            cmd.Parameters.AddWithValue("@f", fecha); // DATETIME completo
+            cmd.Parameters.AddWithValue("@h", fecha.ToString("HH:mm:ss")); // formato 24h, compatible con TIME
+            cmd.Parameters.AddWithValue("@u", (object?)usuario?.ToString() ?? "SISTEMA"); // usuario es VARCHAR
+            cmd.Parameters.AddWithValue("@con", (object?)concepto ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@mot", (object?)motivo ?? DBNull.Value);
+            await cmd.ExecuteNonQueryAsync();
+        }
+
+
+
+
+
+        //CONTRATOS DE ARCHIVOS
+        public async Task<List<SocioArchivo>> ListarArchivosAsync(long idEstudio)
+        {
+            const string sql = @"
+SELECT id_archivo, id_estudio, nombre_original, ruta_storage, content_type, tamano_bytes,
+       categoria, checksum_sha256, creado_en, creado_por
+FROM socio_archivo
+WHERE id_estudio=@id AND eliminado_en IS NULL
+ORDER BY creado_en DESC;";
+            var list = new List<SocioArchivo>();
+            using var cn = new MySqlConnection(_cs);
+            await cn.OpenAsync();
+            using var cmd = new MySqlCommand(sql, cn);
+            cmd.Parameters.AddWithValue("@id", idEstudio);
+            using var rd = await cmd.ExecuteReaderAsync();
+            while (await rd.ReadAsync())
+            {
+                list.Add(new SocioArchivo
+                {
+                    IdArchivo = rd.GetInt64("id_archivo"),
+                    IdEstudio = rd.GetInt64("id_estudio"),
+                    NombreOriginal = rd.GetString("nombre_original"),
+                    RutaStorage = rd.GetString("ruta_storage"),
+                    ContentType = rd.GetString("content_type"),
+                    TamanoBytes = rd.GetInt64("tamano_bytes"),
+                    Categoria = rd.IsDBNull("categoria") ? null : rd.GetString("categoria"),
+                    ChecksumSha256 = rd.IsDBNull("checksum_sha256") ? null : rd.GetString("checksum_sha256"),
+                    CreadoEn = rd.GetDateTime("creado_en"),
+                    CreadoPor = rd.IsDBNull("creado_por") ? (int?)null : rd.GetInt32("creado_por"),
+                });
+            }
+            return list;
+        }
+
+        public async Task<long> AgregarArchivoAsync(
+            long idEstudio, ArchivoCreate dto, Stream fileStream, string fileName, string? contentType, int? userId)
+        {
+            if (fileStream == null || fileStream.Length == 0)
+                throw new InvalidOperationException("Archivo vacío.");
+
+            var u = GetUploadsCfg(_cfg);
+
+
+            // ^ Si no tienes ese field, usa el que ya tienes en el constructor (guárdalo en un campo _cfg).
+
+            var ext = GetExt(fileName);
+            if (u.AllowedExt.Count > 0 && !u.AllowedExt.Contains(ext))
+                throw new InvalidOperationException($"Extensión no permitida: .{ext}");
+
+            if (fileStream.Length > u.MaxBytes)
+                throw new InvalidOperationException($"El archivo excede el tamaño máximo ({u.MaxBytes} bytes).");
+
+            using var cn = new MySqlConnection(_cs);
+            await cn.OpenAsync();
+            using var tx = await cn.BeginTransactionAsync();
+
+            // Límite por estudio (si aplica)
+            if (u.MaxFiles > -1)
+            {
+                using var cmdCount = new MySqlCommand(
+                    "SELECT COUNT(*) FROM socio_archivo WHERE id_estudio=@id AND eliminado_en IS NULL;", cn, (MySqlTransaction)tx);
+                cmdCount.Parameters.AddWithValue("@id", idEstudio);
+                var count = Convert.ToInt32(await cmdCount.ExecuteScalarAsync());
+                if (count >= u.MaxFiles)
+                    throw new InvalidOperationException($"Se alcanzó el máximo de {u.MaxFiles} archivos para este estudio.");
+            }
+
+            // SHA-256 (opcional para evitar duplicados exactos)
+            var sha = await Sha256Async(fileStream);
+
+            // Guardar en disco
+            var dir = BuildPhysicalDir(u, idEstudio);
+            var newName = Path.GetFileName(await SaveToDiskAsync(dir, fileName, fileStream));
+            var webPath = BuildWebPath(u, idEstudio, newName);
+
+            // Insertar BD
+            const string ins = @"
+INSERT INTO socio_archivo
+(id_estudio, nombre_original, ruta_storage, content_type, tamano_bytes, categoria, checksum_sha256, creado_por)
+VALUES(@id,@nom,@ruta,@ct,@tam,@cat,@sha,@user);
+SELECT LAST_INSERT_ID();";
+            using (var cmd = new MySqlCommand(ins, cn, (MySqlTransaction)tx))
+            {
+                cmd.Parameters.AddWithValue("@id", idEstudio);
+                cmd.Parameters.AddWithValue("@nom", fileName);
+                cmd.Parameters.AddWithValue("@ruta", webPath);
+                cmd.Parameters.AddWithValue("@ct", (object?)contentType ?? "application/octet-stream");
+                cmd.Parameters.AddWithValue("@tam", fileStream.Length);
+                cmd.Parameters.AddWithValue("@cat", (object?)dto.Categoria ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@sha", (object?)sha ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@user", (object?)userId ?? DBNull.Value);
+                var idArchivo = Convert.ToInt64(await cmd.ExecuteScalarAsync());
+
+                // Bitácora
+                var cuenta = await GetCuentaPorEstudioAsync(cn, (MySqlTransaction)tx, idEstudio);
+                await RegistrarBitacoraAsync(cn, (MySqlTransaction)tx, DateTime.Now,
+                    "Estudio Archivo Subido", cuenta, userId, fileName, webPath);
+
+                await tx.CommitAsync();
+                return idArchivo;
+            }
+        }
+
+        public async Task<int> EliminarArchivoAsync(long idArchivo, int? userId)
+        {
+            using var cn = new MySqlConnection(_cs);
+            await cn.OpenAsync();
+            using var tx = await cn.BeginTransactionAsync();
+
+            // Obtener datos (para borrar físico y bitácora)
+            const string sel = @"SELECT id_estudio, ruta_storage FROM socio_archivo WHERE id_archivo=@id LIMIT 1;";
+            long idEstudio = 0;
+            string? ruta = null;
+            using (var s = new MySqlCommand(sel, cn, (MySqlTransaction)tx))
+            {
+                s.Parameters.AddWithValue("@id", idArchivo);
+                using var rd = await s.ExecuteReaderAsync();
+                if (await rd.ReadAsync())
+                {
+                    idEstudio = rd.GetInt64("id_estudio");
+                    ruta = rd.IsDBNull("ruta_storage") ? null : rd.GetString("ruta_storage");
+                }
+            }
+            if (idEstudio == 0) { await tx.RollbackAsync(); return 0; }
+
+            // Soft delete (registramos quién/cuándo)
+            const string upd = @"UPDATE socio_archivo SET eliminado_en=NOW(), eliminado_por=@u WHERE id_archivo=@id LIMIT 1;";
+            using (var u = new MySqlCommand(upd, cn, (MySqlTransaction)tx))
+            {
+                u.Parameters.AddWithValue("@u", (object?)userId ?? DBNull.Value);
+                u.Parameters.AddWithValue("@id", idArchivo);
+                var rows = await u.ExecuteNonQueryAsync();
+
+                // Bitácora
+                var cuenta = await GetCuentaPorEstudioAsync(cn, (MySqlTransaction)tx, idEstudio);
+                await RegistrarBitacoraAsync(cn, (MySqlTransaction)tx, DateTime.Now,
+                    "Estudio Archivo Eliminado", cuenta, userId, ruta, null);
+
+                await tx.CommitAsync();
+
+                // Borrado físico (opcionalmente puedes mantenerlo; aquí lo intentamos)
+                try
+                {
+                    if (!string.IsNullOrWhiteSpace(ruta) && ruta.StartsWith("/uploads/", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var ucfg = GetUploadsCfg(_cfg);
+
+                        var physical = Path.Combine(ucfg.BasePath, ruta.Replace("/uploads/", "").Replace("/", Path.DirectorySeparatorChar.ToString()));
+                        if (File.Exists(physical)) File.Delete(physical);
+                    }
+                }
+                catch { /* swallow */ }
+
+                return rows;
+            }
+        }
+
+
+
+
+        //CONTRATOS DE FIRMAS
+
+
+        public async Task<List<FirmaRol>> ListarRolesFirmaAsync()
+        {
+            const string sql = @"SELECT id_firma_rol, nombre, default_nombre_firmante, activo, orden
+                         FROM firma_rol
+                         WHERE activo = 1
+                         ORDER BY orden, nombre;";
+            var list = new List<FirmaRol>();
+            using var cn = new MySqlConnection(_cs);
+            await cn.OpenAsync();
+            using var cmd = new MySqlCommand(sql, cn);
+            using var rd = await cmd.ExecuteReaderAsync();
+            while (await rd.ReadAsync())
+            {
+                list.Add(new FirmaRol
+                {
+                    id_firma_rol = rd.GetInt32("id_firma_rol"),
+                    nombre = rd.GetString("nombre"),
+                    default_nombre_firmante = rd.IsDBNull(rd.GetOrdinal("default_nombre_firmante"))
+                                                ? null : rd.GetString("default_nombre_firmante"),
+                    activo = rd.GetBoolean("activo"),
+                    orden = rd.GetInt32("orden")
+                });
+            }
+            return list;
+        }
+
+
+
+
+        public async Task<List<SocioFirma>> ListarFirmasAsync(long idEstudio)
+        {
+            const string sql = @"
+SELECT f.id_firma, f.id_estudio, f.id_firma_rol, r.nombre AS rol_nombre,
+       f.nombre_firmante, f.ruta_imagen, f.firmado_en, f.creado_por
+FROM socio_firma f
+JOIN firma_rol r ON r.id_firma_rol=f.id_firma_rol
+WHERE f.id_estudio=@id
+ORDER BY r.orden, f.firmado_en DESC;";
+            var list = new List<SocioFirma>();
+            using var cn = new MySqlConnection(_cs);
+            await cn.OpenAsync();
+            using var cmd = new MySqlCommand(sql, cn);
+            cmd.Parameters.AddWithValue("@id", idEstudio);
+            using var rd = await cmd.ExecuteReaderAsync();
+            while (await rd.ReadAsync())
+            {
+                list.Add(new SocioFirma
+                {
+                    IdFirma = rd.GetInt64("id_firma"),
+                    IdEstudio = rd.GetInt64("id_estudio"),
+                    IdFirmaRol = rd.GetInt32("id_firma_rol"),
+                    RolNombre = rd.GetString("rol_nombre"),
+                    NombreFirmante = rd.IsDBNull("nombre_firmante") ? null : rd.GetString("nombre_firmante"),
+                    RutaImagen = rd.GetString("ruta_imagen"),
+                    FirmadoEn = rd.GetDateTime("firmado_en"),
+                    CreadoPor = rd.IsDBNull("creado_por") ? (int?)null : rd.GetInt32("creado_por")
+                });
+            }
+            return list;
+        }
+
+        public async Task<long> GuardarFirmaAsync(
+     long idEstudio, FirmaCreate dto, Stream imagenStream, string fileName, string? contentType, int? userId)
+        {
+            if (imagenStream == null || imagenStream.Length == 0)
+                throw new InvalidOperationException("Imagen de firma vacía.");
+
+            var u = GetUploadsCfg(_cfg);
+            var ext = GetExt(fileName);
+            var permitidas = u.AllowedExt.Count > 0 ? u.AllowedExt : new HashSet<string>(new[] { "png", "jpg", "jpeg" });
+            if (!permitidas.Contains(ext))
+                throw new InvalidOperationException($"Extensión de firma no permitida: .{ext}");
+            if (imagenStream.Length > u.MaxBytes)
+                throw new InvalidOperationException("La imagen de firma excede el tamaño permitido.");
+
+            using var cn = new MySqlConnection(_cs);
+            await cn.OpenAsync();
+            using var tx = await cn.BeginTransactionAsync();
+
+            var dir = BuildPhysicalDir(u, idEstudio);
+            var newName = Path.GetFileName(await SaveToDiskAsync(dir, fileName, imagenStream));
+            var webPath = BuildWebPath(u, idEstudio, newName);
+
+            const string upsert = @"
+INSERT INTO socio_firma (id_estudio, id_firma_rol, nombre_firmante, ruta_imagen, creado_por)
+VALUES(@id,@rol,@nombre,@ruta,@user)
+ON DUPLICATE KEY UPDATE
+  nombre_firmante = VALUES(nombre_firmante),
+  ruta_imagen     = VALUES(ruta_imagen),
+  firmado_en      = CURRENT_TIMESTAMP,
+  creado_por      = VALUES(creado_por);
+SELECT id_firma FROM socio_firma WHERE id_estudio=@id AND id_firma_rol=@rol LIMIT 1;";
+
+            using (var cmd = new MySqlCommand(upsert, cn, (MySqlTransaction)tx))
+            {
+                cmd.Parameters.AddWithValue("@id", idEstudio);
+                cmd.Parameters.AddWithValue("@rol", dto.IdFirmaRol);
+                cmd.Parameters.AddWithValue("@nombre", (object?)dto.NombreFirmante ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@ruta", webPath);
+                cmd.Parameters.AddWithValue("@user", (object?)userId ?? DBNull.Value);
+                var id = Convert.ToInt64(await cmd.ExecuteScalarAsync());
+
+                var cuenta = await GetCuentaPorEstudioAsync(cn, (MySqlTransaction)tx, idEstudio);
+                await RegistrarBitacoraAsync(cn, (MySqlTransaction)tx, DateTime.Now,
+                    "Estudio Firma Guardada", cuenta, userId, $"Rol:{dto.IdFirmaRol}", webPath);
+
+                await tx.CommitAsync();
+                return id;
+            }
+        }
+
+
+
+
+        public async Task<int> EliminarFirmaAsync(long idFirma, int? userId)
+        {
+            using var cn = new MySqlConnection(_cs);
+            await cn.OpenAsync();
+            using var tx = await cn.BeginTransactionAsync();
+
+            // Traemos estudio y ruta para log/borrado físico
+            const string sel = @"SELECT id_estudio, ruta_imagen FROM socio_firma WHERE id_firma=@id;";
+            long idEstudio = 0; string? ruta = null;
+            using (var s = new MySqlCommand(sel, cn, (MySqlTransaction)tx))
+            {
+                s.Parameters.AddWithValue("@id", idFirma);
+                using var rd = await s.ExecuteReaderAsync();
+                if (await rd.ReadAsync())
+                {
+                    idEstudio = rd.GetInt64("id_estudio");
+                    ruta = rd.IsDBNull("ruta_imagen") ? null : rd.GetString("ruta_imagen");
+                }
+            }
+            if (idEstudio == 0) { await tx.RollbackAsync(); return 0; }
+
+            const string del = @"DELETE FROM socio_firma WHERE id_firma=@id LIMIT 1;";
+            using (var d = new MySqlCommand(del, cn, (MySqlTransaction)tx))
+            {
+                d.Parameters.AddWithValue("@id", idFirma);
+                var rows = await d.ExecuteNonQueryAsync();
+
+                var cuenta = await GetCuentaPorEstudioAsync(cn, (MySqlTransaction)tx, idEstudio);
+                await RegistrarBitacoraAsync(cn, (MySqlTransaction)tx, DateTime.Now,
+                    "Estudio Firma Eliminada", cuenta, userId, ruta, null);
+
+                await tx.CommitAsync();
+
+                // Borrado físico
+                try
+                {
+                    if (!string.IsNullOrWhiteSpace(ruta) && ruta.StartsWith("/uploads/", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var ucfg = GetUploadsCfg(_cfg);
+                        var physical = Path.Combine(ucfg.BasePath, ruta.Replace("/uploads/", "").Replace("/", Path.DirectorySeparatorChar.ToString()));
+                        if (File.Exists(physical)) File.Delete(physical);
+                    }
+                }
+                catch { /* ignore */ }
+
+                return rows;
+            }
+        }
 
 
 

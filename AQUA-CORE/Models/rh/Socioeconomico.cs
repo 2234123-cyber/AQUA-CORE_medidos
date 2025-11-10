@@ -2,6 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Collections.Generic;
+using Microsoft.EntityFrameworkCore; // arriba del archivo, si usas [Precision]
 
 
 namespace AQUA_CORE.Models.rh
@@ -108,6 +109,14 @@ namespace AQUA_CORE.Models.rh
         [Column("tenencia_vivienda")]
         [StringLength(30)]
         public string TenenciaVivienda { get; set; }
+
+        // 👇 NUEVO: ingreso mensual del solicitante (NULL en BD)
+        // Socioeconomico
+        [Column("ingreso_mensual")]
+        [Precision(10, 2)] // o [Column(TypeName = "decimal(10,2)")]
+        [Range(typeof(decimal), "0", "9999999999.99", ErrorMessage = "El ingreso mensual debe ser >= 0")]
+        public decimal? IngresoMensual { get; set; }
+
 
         // Observaciones generales
         [Column("observaciones")]
@@ -263,7 +272,67 @@ namespace AQUA_CORE.Models.rh
     }
 
 
+    [Table("socio_apoyos")]
+    public class SocioApoyos
+    {
+        [Key]
+        public long id_estudio { get; set; }
 
+        [StringLength(2)]
+        public string recibio_apoyo { get; set; } = "No";
+
+        [StringLength(200)]
+        public string? tipo_apoyo { get; set; }
+
+        [Precision(10, 2)]
+        [Range(typeof(decimal), "0", "9999999999.99", ErrorMessage = "El monto debe ser >= 0")]
+        public decimal? monto_apoyo { get; set; }
+
+        [StringLength(2)]
+        public string otro_familiar_apoyo { get; set; } = "No";
+
+        [StringLength(20)]
+        public string? familiar_que_recibe { get; set; }
+
+        [StringLength(150)]
+        public string? otro_familiar { get; set; }
+
+        [StringLength(1000)]
+        public string? diagnostico { get; set; }
+
+        // 👇 Para la vista (no se guardan en BD)
+        [NotMapped]
+        public bool RecibioApoyoBool
+        {
+            get => string.Equals(recibio_apoyo, "Si", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(recibio_apoyo, "Sí", StringComparison.OrdinalIgnoreCase);
+            set => recibio_apoyo = value ? "Si" : "No";
+        }
+
+        [NotMapped]
+        public bool OtroFamiliarApoyoBool
+        {
+            get => string.Equals(otro_familiar_apoyo, "Si", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(otro_familiar_apoyo, "Sí", StringComparison.OrdinalIgnoreCase);
+            set => otro_familiar_apoyo = value ? "Si" : "No";
+        }
+    }
+
+
+    [Table("socio_verificacion")]
+    public class SocioVerificacion
+    {
+        [Key]
+        public long id_estudio { get; set; }   // clave = misma que socio_estudio
+
+        [Column("metodo_verificacion")]
+        [StringLength(20)]
+        public string? Metodo { get; set; } = "OFICINA";
+
+        [Column("observaciones_verificacion")]
+        [StringLength(500)]
+        public string? Observaciones { get; set; }
+    }
 
     public class EstudioExcelDto
     {
@@ -277,7 +346,7 @@ namespace AQUA_CORE.Models.rh
         public string? EstadoCivil { get; set; }
         public bool CabezaFamiliaBool { get; set; } // usa bool en DTO para imprimir “Sí/No”
         public string? Discapacidad { get; set; }
-
+        public decimal? IngresoMensual { get; set; }  // 👈 NUEVO (opcional)
         public string? Calle { get; set; }
         public string? NumExt { get; set; }
         public string? NumInt { get; set; }
@@ -328,6 +397,22 @@ namespace AQUA_CORE.Models.rh
         public int NumSaludFamilia { get; set; }
 
         public string? Observaciones { get; set; }
+
+        // Apoyo (en PascalCase y tipos útiles)
+        public bool? RecibioApoyo { get; set; }         // <- bool? para imprimir Sí/No
+        public string? TipoApoyo { get; set; }
+        public decimal? MontoApoyo { get; set; }
+        public bool? OtroFamiliarApoyo { get; set; }    // <- bool? (no string)
+        public string? FamiliarQueRecibe { get; set; }
+        public string? OtroFamiliar { get; set; }
+        public string? Diagnostico { get; set; }
+
+        // 👇 NUEVO
+        // Verificación
+        public string? MetodoVerificacion { get; set; }          // "OFICINA", "VISITA_DOMICILIARIA", "VISITA_COLATERAL"
+        public string? ObservacionesVerificacion { get; set; }   // comentarios opcionales
+
+
     }
 
     public class IntegranteExcelDto
@@ -371,8 +456,73 @@ namespace AQUA_CORE.Models.rh
         public SocioVivienda Vivienda { get; set; } = new SocioVivienda();
         public SocioGastos Gastos { get; set; } = new SocioGastos();
         public SocioSalud Salud { get; set; } = new SocioSalud();
+        // 👇 NUEVO
+        public SocioApoyos Apoyos { get; set; } = new SocioApoyos();
+
+        // 👇 NUEVO
+        public SocioVerificacion Verificacion { get; set; } = new SocioVerificacion();
+
         public List<SocioIntegrante> Integrantes { get; set; } = new();
         public List<SocioSaludFamiliar> SaludFamilia { get; set; } = new();
+
+
     }
+
+
+
+
+
+    // tablas firmas y archivo
+    public class ArchivoCreate
+    {
+        public string? Categoria { get; set; }
+        public string? NombreOriginal { get; set; }
+    }
+
+    public class SocioArchivo
+    {
+        public long IdArchivo { get; set; }
+        public long IdEstudio { get; set; }
+        public string NombreOriginal { get; set; } = "";
+        public string RutaStorage { get; set; } = "";
+        public string ContentType { get; set; } = "";
+        public long TamanoBytes { get; set; }
+        public string? Categoria { get; set; }
+        public string? ChecksumSha256 { get; set; }
+        public DateTime CreadoEn { get; set; }
+        public int? CreadoPor { get; set; }
+    }
+
+    public class FirmaRol
+    {
+        public int id_firma_rol { get; set; }
+        public string nombre { get; set; } = "";
+        public string? default_nombre_firmante { get; set; }
+        public bool activo { get; set; }
+        public int orden { get; set; }
+    }
+
+    public class SocioFirma
+    {
+        public long IdFirma { get; set; }
+        public long IdEstudio { get; set; }
+        public int IdFirmaRol { get; set; }
+        public string RolNombre { get; set; } = "";
+        public string? NombreFirmante { get; set; }
+        public string RutaImagen { get; set; } = "";
+        public DateTime FirmadoEn { get; set; }
+        public int? CreadoPor { get; set; }
+    }
+
+    // 👇 NUEVO: este es el que usa tu controlador
+    public class FirmaCreate
+    {
+        public int IdFirmaRol { get; set; }
+        public string? NombreFirmante { get; set; }
+    }
+
+
+
+
 }
 

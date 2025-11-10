@@ -19,7 +19,9 @@
         <div class="card-body">
          
             <!-- Cambiar acción de actualización -->
-            <form asp-action="Editar" method="post" novalidate>
+            @* <form asp-action="Editar" method="post" novalidate> *@
+            <form asp-action="Editar" asp-route-id="@Model.Estudio.id_estudio" method="post" novalidate>
+
                 @Html.AntiForgeryToken()
 
                 <!-- Primary keys (ajusta nombres si difieren) -->
@@ -51,7 +53,13 @@
                     <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t3" type="button">Gastos</button></li>
                     <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t4" type="button">Salud</button></li>
                     <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t5" type="button">Integrantes</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t6" type="button">Apoyos</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t7" type="button">Verificación</button></li>
+
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t8" type="button">Archivos</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t9" type="button">Firmas</button></li>
                 </ul>
+
 
                 <div class="tab-content border-start border-end border-bottom p-3 rounded-bottom">
                     <!-- Solicitante -->
@@ -77,6 +85,10 @@
                             <div class="col-md-2">
                                 <label class="form-label">Teléfono</label>
                                 <input asp-for="Estudio.Telefono" class="form-control" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Ingreso mensual</label>
+                                <input asp-for="Estudio.IngresoMensual" type="number" step="0.01" class="form-control" />
                             </div>
 
                             <!-- Domicilio -->
@@ -394,6 +406,86 @@
                             </table>
                         </div>
                     </div>
+
+                    <!-- Apoyos -->
+                    <div class="tab-pane fade" id="t6">
+                        <input asp-for="Apoyos.id_estudio" type="hidden" />
+
+                        <div class="row g-3">
+                            <div class="col-md-3 form-check mt-2">
+                                <input asp-for="Apoyos.RecibioApoyoBool" class="form-check-input" type="checkbox" id="recibio_apoyo">
+                                <input asp-for="Apoyos.recibio_apoyo" type="hidden" />
+                                <label class="form-check-label" for="recibio_apoyo">¿Recibió apoyo?</label>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Tipo de apoyo</label>
+                                <input asp-for="Apoyos.tipo_apoyo" class="form-control" placeholder="Ej. despensa, beca..." />
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">Monto del apoyo</label>
+                                <input asp-for="Apoyos.monto_apoyo" type="number" step="0.01" class="form-control" />
+                            </div>
+
+                            <div class="col-md-5 form-check mt-2">
+                                <input asp-for="Apoyos.OtroFamiliarApoyoBool" class="form-check-input" type="checkbox" id="otro_fam_apoyo">
+                                <input asp-for="Apoyos.otro_familiar_apoyo" type="hidden" />
+                                <label class="form-check-label" for="otro_fam_apoyo">¿Otro familiar recibe apoyo?</label>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Familiar que recibe</label>
+                                <input asp-for="Apoyos.familiar_que_recibe" class="form-control" placeholder="Ej. madre, hijo..." />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Otro familiar</label>
+                                <input asp-for="Apoyos.otro_familiar" class="form-control" />
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Diagnóstico / Nota</label>
+                                <textarea asp-for="Apoyos.diagnostico" rows="2" class="form-control" placeholder="Observaciones..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Verificación -->
+                    <div class="tab-pane fade" id="t7">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Método de verificación</label>
+                                <select asp-for="Verificacion.Metodo" class="form-select">
+                                    <option value="OFICINA">OFICINA</option>
+                                    <option value="VISITA_DOMICILIARIA">VISITA DOMICILIARIA</option>
+                                    <option value="VISITA_COLATERAL">VISITA COLATERAL</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Observaciones de verificación</label>
+                                <textarea asp-for="Verificacion.Observaciones"
+                                          rows="2"
+                                          class="form-control"
+                                          placeholder="Opcional"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Archivos ahora #t7 -->
+                    <div class="tab-pane fade" id="t8">
+                        @await Html.PartialAsync("_Archivos", Model.Estudio.id_estudio)
+                    </div>
+
+                    <!-- Firmas ahora #t8 -->
+                    <div class="tab-pane fade" id="t9">
+                        @await Html.PartialAsync("_Firmas", Model.Estudio.id_estudio)
+                    </div>
+
+
                 </div>
 
                 <div class="mt-3 d-flex gap-2">
@@ -509,4 +601,29 @@
             $(this).closest("tr").remove();
         });
     </script>
+
+    <script>
+        function getAfToken() {
+            const el = document.querySelector('input[name="__RequestVerificationToken"]');
+            return el ? el.value : null;
+        }
+    </script>
+
+    <script>
+  // Sincroniza checkboxes ↔ strings "Sí"/"No" (Apoyos) al cambiar y al enviar
+  function syncApoyosSiNo() {
+    const chkRecibio = $("#recibio_apoyo").is(":checked");
+    const chkOtro    = $("#otro_fam_apoyo").is(":checked");
+    $("input[name='Apoyos.recibio_apoyo']").val(chkRecibio ? "Sí" : "No");
+    $("input[name='Apoyos.otro_familiar_apoyo']").val(chkOtro ? "Sí" : "No");
+  }
+  $(document).on("change", "#recibio_apoyo,#otro_fam_apoyo", syncApoyosSiNo);
+  // Inicializa (útil si el VM ya trae los bool calculados desde DB)
+  $(syncApoyosSiNo);
+  // Asegura coherencia justo antes de enviar
+  $("form").on("submit", syncApoyosSiNo);
+</script>
+
+
+
 }
